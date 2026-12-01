@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% set base = "../" %}
+{% set nav = "compendium" %}
+{% block title %}Compendium — BEAM{% endblock %}
+{% block body %}
+<section class="wrap" style="padding:clamp(2.4rem,6vw,4rem) 0 1rem">
+  <p class="eyebrow">Compendium</p>
+  <h1 style="max-width:20ch">Everything we know, written down properly.</h1>
+  <p class="lede">
+    The theory, the circuits, the creatures and the parts. Written to be read in
+    order, but each piece stands alone. Where a claim comes from the archive
+    rather than from physics, it says so.
+  </p>
+</section>
+<section class="wrap" style="padding-bottom:3rem">
+  <div class="grid grid--2">
+  {% for p in pages %}
+    <a class="card" href="{{ p.slug }}/index.html">
+      <span class="card__tag">{{ p.meta.get('kicker','') }}</span>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.blurb }}</p>
+      <span class="card__n">{{ p.reading }} min · {{ p.tags|join(' · ') if p.tags else '' }}</span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

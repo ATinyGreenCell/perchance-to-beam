@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% set base = "" %}
+{% set nav = "home" %}
+{% block title %}BEAM — nervous networks, solar engines, and creatures made of almost nothing{% endblock %}
+{% block head %}
+<style>
+  .hero{padding:clamp(3rem,9vw,6.5rem) 0 clamp(2rem,5vw,3.5rem);position:relative}
+  .hero h1{font-size:clamp(2.4rem,7.5vw,4.6rem);line-height:1.02;margin-bottom:.35em;letter-spacing:-.03em}
+  .hero h1 em{font-style:normal;color:var(--copper-br)}
+  .hero .lede{font-size:clamp(1.05rem,2.3vw,1.3rem);max-width:38rem}
+  .acro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.9rem;margin:2.6rem 0 0}
+  .acro div{border-top:1px solid var(--line-str);padding-top:.7rem}
+  .acro b{display:block;font-family:var(--f-display);font-size:1.5rem;color:var(--copper-br);line-height:1}
+  .acro span{font-family:var(--f-ui);font-size:.78rem;color:var(--text-dim);letter-spacing:.04em}
+  .cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2.2rem}
+  .statline{display:flex;gap:2rem;flex-wrap:wrap;margin-top:3rem;font-family:var(--f-mono);font-size:.8rem;color:var(--text-faint)}
+  .statline b{display:block;font-size:1.5rem;color:var(--phosphor);font-weight:500;font-family:var(--f-display)}
+  .sect{padding:3.5rem 0 1rem}
+  .sect h2{margin-top:0}
+</style>
+{% endblock %}
+{% block body %}
+<section class="wrap hero">
+  <p class="eyebrow">Biology · Electronics · Aesthetics · Mechanics</p>
+  <h1>Robots that think with<br><em>twelve transistors</em> and no code at all.</h1>
+  <p class="lede">
+    In the 1990s Mark Tilden argued that you do not need a processor to get
+    convincing animal behaviour out of a machine — you need a nervous system.
+    A ring of analogue neurons, a capacitor that holds the sun, and legs.
+    An entire hobby grew around that idea, published itself onto the open web,
+    and then quietly went offline.
+  </p>
+  <div class="acro">
+    <div><b>B</b><span>Biology — borrow the nervous system, not the brain</span></div>
+    <div><b>E</b><span>Electronics — analogue, minimal, legible</span></div>
+    <div><b>A</b><span>Aesthetics — if it is ugly it is wrong</span></div>
+    <div><b>M</b><span>Mechanics — the body does half the computing</span></div>
+  </div>
+  <div class="cta">
+    <a class="btn btn--primary" href="studio/index.html">Open the Studio →</a>
+    <a class="btn" href="compendium/index.html">Read the Compendium</a>
+    <a class="btn btn--ghost" href="archive/index.html">Browse the Archive</a>
+  </div>
+  {% if archive %}
+  <div class="statline">
+    <span><b>{{ '{:,}'.format(archive.total) }}</b>URLs catalogued from the BEAM web</span>
+    <span><b>{{ archive.hosts }}</b>hosts, most of them long dead</span>
+    <span><b>{{ '{:,}'.format(archive.saved) }}</b>files mirrored so far</span>
+  </div>
+  {% endif %}
+</section>
+
+<section class="wrap sect">
+  <p class="eyebrow">Three things live here</p>
+  <div class="grid grid--3">
+    <a class="card" href="studio/index.html">
+      <span class="card__tag">Simulator</span>
+      <h3>The Studio</h3>
+      <p>Solder real parts together on a virtual bench, then press Life. A full
+      transient circuit solver runs the result and a physics world lets the
+      creature loose in it. Build sheet included, so you can make the thing for real.</p>
+      <span class="card__n">MNA solver · 29 parts · 9 classic circuits</span>
+    </a>
+    <a class="card" href="compendium/index.html">
+      <span class="card__tag">Knowledge</span>
+      <h3>The Compendium</h3>
+      <p>How an Nv neuron actually works, why a solar engine has to wait, what
+      every creature in the bestiary does, and which modern parts to buy now
+      that the originals are gone.</p>
+      <span class="card__n">{{ pages|length }} articles and growing</span>
+    </a>
+    <a class="card" href="archive/index.html">
+      <span class="card__tag">Preservation</span>
+      <h3>The Archive</h3>
+      <p>Solarbotics hosted free sites for hundreds of BEAM builders. Nearly all
+      of it is gone from the live web. This is a mirror of what the Wayback
+      Machine still holds, with the squatter spam filtered out.</p>
+      <span class="card__n">{% if archive %}{{ archive.hosts }} hosts · {{ '{:,}'.format(archive.total) }} URLs{% else %}crawl in progress{% endif %}</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap sect">
+  <p class="eyebrow">Start here</p>
+  <div class="grid grid--2">
+  {% for p in pages[:6] %}
+    <a class="card" href="compendium/{{ p.slug }}/index.html">
+      <span class="card__tag">{{ p.meta.get('kicker','Compendium') }}</span>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.blurb }}</p>
+      <span class="card__n">{{ p.reading }} min read</span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="wrap sect">
+  <div class="panel" style="padding:clamp(1.4rem,4vw,2.4rem);max-width:46rem">
+    <p class="eyebrow">Why bother</p>
+    <p style="font-size:1.08rem">
+      BEAM was never really about robots. It was an argument: that behaviour is
+      cheap if you build the body right, and expensive if you insist on
+      computing it. That argument was worked out in public, on personal websites,
+      by people who mostly were not academics — and then the hosting lapsed.
+    </p>
+    <p style="color:var(--text-dim)">
+      This site exists so the argument, the circuits and the people who made them
+      do not have to be reconstructed from memory next time.
+    </p>
+  </div>
+</section>
+{% endblock %}

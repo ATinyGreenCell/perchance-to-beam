@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar engines — BEAM</title>
+<meta name="description" content="A solar cell that cannot turn a motor, a capacitor that can, and a circuit whose only job is to decide when. The measured numbers say something the folklore does not.">
+<link rel="icon" href="../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/beam.css">
+<style>
+  .art{padding:clamp(2rem,5vw,3.4rem) 0 2rem}
+  .art h1{max-width:22ch}
+  .artbody{max-width:42rem}
+  .artbody h2{scroll-margin-top:5rem}
+  .artbody h3{scroll-margin-top:5rem}
+  .artbody figure{margin:1.8rem 0}
+  .artbody figcaption{font-family:var(--f-ui);font-size:.78rem;color:var(--text-faint);margin-top:.5rem}
+  .artbody table{font-size:.84rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-family:var(--f-ui);font-size:.85rem;flex-wrap:wrap}
+  .pager a{max-width:22rem}
+  .pager small{display:block;color:var(--text-faint);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+</style>
+<script>
+  (function(){try{var t=localStorage.getItem('beam-theme');if(t)document.documentElement.dataset.theme=t;
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="../../index.html"><span class="dot"></span>BEAM</a>
+    <nav class="nav">
+      <a href="../../compendium/index.html" aria-current="page">Compendium</a>
+      <a href="../../studio/index.html">Studio</a>
+      <a href="../../archive/index.html">Archive</a>
+      <button class="theme-btn" id="themebtn" aria-label="Switch between dark and light">◐</button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap art">
+  <p class="eyebrow">Circuits</p>
+  <h1>Solar engines</h1>
+<p class="lede">A solar cell that cannot turn a motor, a capacitor that can, and a circuit whose only job is to decide when. The measured numbers say something the folklore does not.</p>  <p class="meta" style="margin-top:1.4rem">
+    <span>5 min read</span>
+<span>power · measured · solar</span>  </p>
+  <hr>
+  <div class="artbody">
+    <p>A small amorphous solar cell in room light produces a few hundred microamps. A
+motor wants tens or hundreds of milliamps. The gap is three orders of magnitude,
+and no amount of gearing closes it — a motor below its stall threshold does not
+turn slowly, it does not turn at all.</p>
+<p>The <strong>solar engine</strong> is the answer BEAM settled on. Collect charge into a
+capacitor for as long as it takes, then dump the lot into the motor in one go.
+The robot&rsquo;s characteristic rhythm — wait, lunge, wait — is not styling. It is
+the energy budget made visible.</p>
+<blockquote>
+<p>Energy stored on a capacitor is <code>E = ½CV²</code>. Note the square: the voltage you
+charge to matters far more than the capacitance. Doubling C doubles the stored
+energy; doubling the trip voltage quadruples it.</p>
+</blockquote>
+<h2 id="type-1-the-flashing-led-engine">Type 1: the flashing LED engine<a class="headerlink" href="#type-1-the-flashing-led-engine" title="Permanent link"></a></h2>
+<p>The cheapest working solar engine uses a <strong>flashing LED</strong> as the decision-maker.
+A FLED is an ordinary LED with a tiny oscillator chip in the package. Below its
+start-up voltage — around 2 V — it is close to an open circuit. Above it, the
+oscillator runs and the LED winks.</p>
+<p>That wink is the trigger. The capacitor charges; when it passes the FLED&rsquo;s
+start-up voltage the chip fires; the resulting current pulse turns on a
+transistor pair which dumps the capacitor into the motor. It costs one LED, it
+tells you visually when it fired, and it is the circuit most people&rsquo;s first
+BEAM robot used.</p>
+<p>Its weakness is that the threshold is the FLED&rsquo;s, not yours. You get roughly 2 V
+whether you wanted it or not, and the firing rate is partly set by the FLED&rsquo;s own
+oscillator rather than by the state of charge.</p>
+<h2 id="the-voltage-trigger-engine">The voltage-trigger engine<a class="headerlink" href="#the-voltage-trigger-engine" title="Permanent link"></a></h2>
+<p>The grown-up version replaces the FLED with a <strong>voltage detector</strong>: a three-pin
+IC that watches its own supply and flips its output when the supply crosses a
+set threshold. The community standard was the Panasonic <strong>MN1381</strong>, and the part
+number became the name of the circuit — people still say &ldquo;a 1381 solar engine&rdquo;
+the way they say &ldquo;a 555 timer&rdquo;.</p>
+<figure>
+<svg viewBox="0 0 560 200" role="img" aria-label="Solar cell charging a capacitor, a three pin voltage detector sensing the rail, driving an NPN which drives a PNP which dumps the capacitor into a motor, with a flyback diode." style="width:100%;height:auto">
+  <style>
+    .w{stroke:var(--copper-br);stroke-width:2;fill:none;stroke-linecap:round}
+    .c{stroke:var(--solder);stroke-width:2;fill:none}
+    .t{fill:var(--text-dim);font:11px var(--f-mono)}
+    .r{fill:var(--copper-br);font:11px var(--f-ui);letter-spacing:.08em}
+  </style>
+  <rect x="16" y="30" width="54" height="46" class="c" fill="rgba(90,179,224,.10)"/>
+  <text class="t" x="16" y="94">solar</text>
+  <line class="w" x1="43" y1="30" x2="43" y2="16"/><line class="w" x1="43" y1="16" x2="520" y2="16"/>
+  <text class="r" x="300" y="12">V+ rail</text>
+  <line class="w" x1="43" y1="76" x2="43" y2="170"/>
+  <line class="w" x1="43" y1="170" x2="470" y2="170"/>
+  <text class="r" x="300" y="186">ground</text>
+  <!-- cap -->
+  <line class="w" x1="110" y1="16" x2="110" y2="76"/>
+  <line class="c" x1="92" y1="76" x2="128" y2="76"/><line class="c" x1="92" y1="88" x2="128" y2="88"/>
+  <line class="w" x1="110" y1="88" x2="110" y2="170"/>
+  <text class="t" x="132" y="86">C</text>
+  <!-- detector -->
+  <rect x="170" y="46" width="56" height="42" class="c"/>
+  <text class="t" x="176" y="72">1381</text>
+  <line class="w" x1="198" y1="46" x2="198" y2="16"/>
+  <line class="w" x1="198" y1="88" x2="198" y2="170"/>
+  <line class="w" x1="226" y1="67" x2="270" y2="67"/>
+  <rect x="270" y="59" width="26" height="16" class="c"/>
+  <line class="w" x1="296" y1="67" x2="330" y2="67"/>
+  <!-- NPN -->
+  <line class="c" x1="330" y1="46" x2="330" y2="88"/>
+  <line class="w" x1="330" y1="56" x2="352" y2="40"/>
+  <line class="w" x1="330" y1="78" x2="352" y2="96"/>
+  <text class="t" x="326" y="110">Q1</text>
+  <line class="w" x1="352" y1="96" x2="352" y2="170"/>
+  <line class="w" x1="352" y1="40" x2="400" y2="40"/>
+  <!-- PNP -->
+  <line class="c" x1="420" y1="20" x2="420" y2="62"/>
+  <line class="w" x1="400" y1="40" x2="420" y2="40"/>
+  <line class="w" x1="420" y1="30" x2="444" y2="16"/>
+  <line class="w" x1="420" y1="52" x2="444" y2="68"/>
+  <text class="t" x="414" y="84">Q2</text>
+  <!-- motor -->
+  <circle cx="470" cy="108" r="20" class="c"/>
+  <text class="t" x="462" y="113">M</text>
+  <line class="w" x1="444" y1="68" x2="470" y2="68"/><line class="w" x1="470" y1="68" x2="470" y2="88"/>
+  <line class="w" x1="470" y1="128" x2="470" y2="170"/>
+  <!-- flyback -->
+  <line class="w" x1="520" y1="16" x2="520" y2="88"/>
+  <polygon points="512,104 528,104 520,88" class="c"/>
+  <line class="c" x1="512" y1="104" x2="528" y2="104"/>
+  <line class="w" x1="520" y1="104" x2="520" y2="170"/>
+  <line class="w" x1="470" y1="170" x2="520" y2="170"/>
+  <text class="t" x="530" y="64">D</text>
+</svg>
+<figcaption>The canonical voltage-trigger solar engine. The flyback diode across the motor is not optional — see below.</figcaption>
+</figure>
+
+<h2 id="what-the-folklore-says-and-what-the-solver-measures">What the folklore says, and what the solver measures<a class="headerlink" href="#what-the-folklore-says-and-what-the-solver-measures" title="Permanent link"></a></h2>
+<p>The usual description is that the detector fires and the capacitor dumps. Build
+it in the <a href="../../studio/index.html">Studio</a>, put the rail on the scope, and the
+honest picture is different.</p>
+<p>With a 4700 µF store, a 22 mA panel and a detector with the datasheet&rsquo;s ~90 mV
+of hysteresis, the measurement is:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fires in 20 s</td>
+<td>685</td>
+</tr>
+<tr>
+<td>Rail swing per dump</td>
+<td>2.49 V → 2.36 V</td>
+</tr>
+<tr>
+<td>Energy delivered per dump</td>
+<td><strong>1.5 mJ</strong></td>
+</tr>
+<tr>
+<td>Motor current while firing</td>
+<td>308 mA</td>
+</tr>
+<tr>
+<td>Time spent firing</td>
+<td>1.3 ms</td>
+</tr>
+<tr>
+<td>Time spent recharging</td>
+<td>27 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The dump does not end because the capacitor is empty. It ends because the motor
+loads the rail down past the detector&rsquo;s hysteresis window and the detector
+resets. The engine <strong>buzzes at 35 Hz</strong> rather than lurching.</p>
+<p>Adding mechanical load does not fix it — the Solaroller, the Symet and the bare
+bench circuit all measure within a few percent of each other, because the limit
+is electrical, not mechanical. What <em>does</em> fix it is widening the hysteresis:</p>
+<table>
+<thead>
+<tr>
+<th>Hysteresis</th>
+<th>Dumps in 20 s</th>
+<th>Rail falls to</th>
+<th>Energy per dump</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.09 V (datasheet)</td>
+<td>685</td>
+<td>2.36 V</td>
+<td>1.5 mJ</td>
+</tr>
+<tr>
+<td>0.3 V</td>
+<td>263</td>
+<td>2.17 V</td>
+<td>3.6 mJ</td>
+</tr>
+<tr>
+<td>0.8 V</td>
+<td>98</td>
+<td>1.69 V</td>
+<td>7.9 mJ</td>
+</tr>
+<tr>
+<td>1.2 V</td>
+<td>58</td>
+<td>1.40 V</td>
+<td>10.0 mJ</td>
+</tr>
+</tbody>
+</table>
+<p>And here is the part worth sitting with: <strong>total shaft rotation over those 20
+seconds is the same in every row.</strong> The panel collects what it collects. All the
+hysteresis changes is the size of the parcels it gets delivered in. Whether your
+robot hums or lurches is a decision about packet size, not about power.</p>
+<p>This is why the historical designs all add something — a latch around the
+transistor pair, a smaller store, a detector chosen for wide hysteresis. The
+specific period schematics are among the pages the
+<a href="../../archive/index.html">Archive</a> is recovering; where this site states a
+circuit&rsquo;s behaviour it is because the solver was asked, and where it states
+history it will say so.</p>
+<h2 id="the-flyback-diode">The flyback diode<a class="headerlink" href="#the-flyback-diode" title="Permanent link"></a></h2>
+<p>In the measurements above, the rail peaks at 3.86 V on a circuit whose trip
+point is 2.5 V. That is the motor&rsquo;s inductance dumping its stored energy back
+into the rail when the transistor turns off — a real effect, and on a real bench
+it is what punches holes in transistors.</p>
+<p>Put a Schottky diode across the motor, cathode to the positive rail. It costs
+nine cents and it is the difference between a robot and a pile of dead 2N3906s.</p>
+<h2 id="modern-detectors">Modern detectors<a class="headerlink" href="#modern-detectors" title="Permanent link"></a></h2>
+<p>The MN1381 is long out of production, but the function is a commodity. Anything
+sold as a <em>voltage detector</em>, <em>supervisor</em> or <em>reset IC</em> does the same job:</p>
+<ul>
+<li><strong>TPS3839</strong> — about 150 nA quiescent. The best modern choice by a distance;
+  on a solar engine the detector&rsquo;s own standby current is competing with your
+  panel, and 150 nA against 22 mA is free.</li>
+<li><strong>TC54VN</strong> series (Microchip) — open drain, wide range of trip voltages.</li>
+<li><strong>MCP100 / MCP101</strong> — through-hole TO-92, the easiest drop-in if you want to
+  keep the original build style.</li>
+<li><strong>STM1061</strong>, <strong>NCP302/303</strong>, <strong>MAX803/809</strong> — all equivalent in function.</li>
+</ul>
+<p>All of these are selectable in the Studio, and swapping one in changes the
+measured behaviour in exactly the way you would expect.</p>
+  </div>
+  <div class="pager">
+<a href="../nervous-networks/index.html"><small>Previous</small>Nervous networks — bicores, microcores and gaits</a><a href="../bestiary/index.html" style="text-align:right"><small>Next</small>The bestiary</a>  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__grid">
+      <div>
+        <h5>The shrine</h5>
+        <ul>
+          <li><a href="../../compendium/index.html">Read the compendium</a></li>
+          <li><a href="../../studio/index.html">Open the studio</a></li>
+          <li><a href="../../archive/index.html">Browse the archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Where this came from</h5>
+        <ul>
+          <li><a href="https://web.archive.org/web/2004/http://solarbotics.net/">solarbotics.net (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2006/http://www.beam-online.com/">beam-online.com (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2010/http://www.beam-wiki.org/">beam-wiki.org (Wayback)</a></li>
+          <li><a href="https://archive.org/">The Internet Archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>On the work</h5>
+        <p style="margin:0;max-width:22rem;line-height:1.55">
+          Everything archived here was published openly by its authors and is
+          preserved for study. Every circuit in the studio is simulated from
+          device physics, not canned animation — the numbers it shows you are
+          the numbers it computed.
+        </p>
+      </div>
+    </div>
+    <p style="margin-top:2rem;opacity:.75">Built 2026-11-30. Long live BEAM.</p>
+  </div>
+</footer>
+<script>
+  document.getElementById('themebtn').addEventListener('click',function(){
+    var r=document.documentElement;
+    var t=r.dataset.theme==='light'?'dark':'light';
+    r.dataset.theme=t;
+    try{localStorage.setItem('beam-theme',t)}catch(e){}
+  });
+</script>
+</body>
+</html>

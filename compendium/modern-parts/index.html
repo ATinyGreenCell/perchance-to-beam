@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building BEAM with parts you can still buy — BEAM</title>
+<meta name="description" content="The MN1381 is gone, cadmium photocells are restricted, and a transistor that was state of the art in 1995 is now worse than a SOT-23 you can buy for pennies. Here is the substitution table.">
+<link rel="icon" href="../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/beam.css">
+<style>
+  .art{padding:clamp(2rem,5vw,3.4rem) 0 2rem}
+  .art h1{max-width:22ch}
+  .artbody{max-width:42rem}
+  .artbody h2{scroll-margin-top:5rem}
+  .artbody h3{scroll-margin-top:5rem}
+  .artbody figure{margin:1.8rem 0}
+  .artbody figcaption{font-family:var(--f-ui);font-size:.78rem;color:var(--text-faint);margin-top:.5rem}
+  .artbody table{font-size:.84rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-family:var(--f-ui);font-size:.85rem;flex-wrap:wrap}
+  .pager a{max-width:22rem}
+  .pager small{display:block;color:var(--text-faint);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+</style>
+<script>
+  (function(){try{var t=localStorage.getItem('beam-theme');if(t)document.documentElement.dataset.theme=t;
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="../../index.html"><span class="dot"></span>BEAM</a>
+    <nav class="nav">
+      <a href="../../compendium/index.html" aria-current="page">Compendium</a>
+      <a href="../../studio/index.html">Studio</a>
+      <a href="../../archive/index.html">Archive</a>
+      <button class="theme-btn" id="themebtn" aria-label="Switch between dark and light">◐</button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap art">
+  <p class="eyebrow">Practice</p>
+  <h1>Building BEAM with parts you can still buy</h1>
+<p class="lede">The MN1381 is gone, cadmium photocells are restricted, and a transistor that was state of the art in 1995 is now worse than a SOT-23 you can buy for pennies. Here is the substitution table.</p>  <p class="meta" style="margin-top:1.4rem">
+    <span>4 min read</span>
+<span>parts · practice · smd</span>  </p>
+  <hr>
+  <div class="artbody">
+    <p>Most BEAM schematics on the web are twenty to thirty years old, and a
+disconcerting number of the parts in them are obsolete, restricted, or simply
+worse than what is available now. None of that is a problem — every function is
+still a commodity — but you need the translation table.</p>
+<p>This is also where the modern case for BEAM gets interesting. A 1990s Nv neuron
+needed a 14-pin DIP. Today one neuron fits in a 2 mm SC-70 package, which means
+a nervous network that used to be the size of a matchbox is now the size of a
+grain of rice. The circuits did not get better; the packages did.</p>
+<h2 id="voltage-triggers">Voltage triggers<a class="headerlink" href="#voltage-triggers" title="Permanent link"></a></h2>
+<p>The <strong>Panasonic MN1381</strong> is the part the classic solar engine is named after and
+it has not been made for years. Replace it with any three-pin voltage detector:</p>
+<table>
+<thead>
+<tr>
+<th>Instead of</th>
+<th>Use</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MN1381</td>
+<td><strong>TPS3839</strong></td>
+<td>~150 nA quiescent. On a solar engine the detector competes with your panel for current, and this one essentially does not.</td>
+</tr>
+<tr>
+<td>MN1381</td>
+<td><strong>TC54VN</strong> series</td>
+<td>Open drain, wide choice of trip voltages, cheap.</td>
+</tr>
+<tr>
+<td>MN1381 (through-hole)</td>
+<td><strong>MCP100 / MCP101</strong></td>
+<td>TO-92, drops straight into a 1990s build.</td>
+</tr>
+<tr>
+<td>MN1381</td>
+<td><strong>STM1061</strong>, <strong>NCP302/303</strong>, <strong>MAX803/809</strong></td>
+<td>All the same function.</td>
+</tr>
+</tbody>
+</table>
+<p>Check whether the output is push-pull or open drain before you wire it — an
+open-drain part needs a pull-up resistor, and leaving it out is the single most
+common reason a rebuilt solar engine does nothing.</p>
+<h2 id="transistors">Transistors<a class="headerlink" href="#transistors" title="Permanent link"></a></h2>
+<p>The <strong>2N3904</strong> and <strong>2N3906</strong> still exist and are still perfectly good. Their
+surface-mount equivalents are <strong>MMBT3904</strong> and <strong>MMBT3906</strong> in SOT-23, same die,
+a tenth of the board area.</p>
+<p>Where you should genuinely upgrade is the output stage. A bipolar transistor
+needs base current — on a robot whose entire energy budget is a charged
+capacitor, that is energy you are throwing away. A modern logic-level MOSFET
+needs none:</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>1995</th>
+<th>Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low-side motor switch</td>
+<td>2N3904</td>
+<td><strong>AO3400</strong> (SOT-23, ~30 mΩ on)</td>
+</tr>
+<tr>
+<td>High-side switch</td>
+<td>2N3906</td>
+<td><strong>AO3401</strong> (the P-channel complement)</td>
+</tr>
+<tr>
+<td>General-purpose N-FET</td>
+<td>2N7000</td>
+<td><strong>BSS138</strong> (SOT-23, logic level)</td>
+</tr>
+</tbody>
+</table>
+<p>The AO3400 will dump a capacitor into a motor harder than any TO-92 bipolar,
+and it does it on a gate charge of a few nanocoulombs.</p>
+<h2 id="inverters-and-neurons">Inverters and neurons<a class="headerlink" href="#inverters-and-neurons" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Instead of</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>74AC240</td>
+<td><strong>74AC240</strong> — still made</td>
+<td>Strong outputs; drives small motors directly. Still the right answer if you want the neuron and the muscle in one package.</td>
+</tr>
+<tr>
+<td>CD4069UB</td>
+<td><strong>CD4069UB</strong> — still made</td>
+<td>The unbuffered transfer curve gives the softest, most analogue-feeling neuron.</td>
+</tr>
+<tr>
+<td>74HC14</td>
+<td><strong>74HC14</strong> or <strong>74LVC1G14</strong></td>
+<td>The single-gate version is one Schmitt inverter in SC-70: <strong>one neuron per 2 mm package</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>That last row is the one worth dwelling on. A microcore that needed a DIP-14 and
+a hand-wired ring in 1998 is now five SC-70 parts you could lose in the carpet.</p>
+<h2 id="eyes">Eyes<a class="headerlink" href="#eyes" title="Permanent link"></a></h2>
+<p><strong>CdS photocells</strong> (the little orange serpentine discs) are the classic BEAM
+eye: no bias, no polarity, works at any supply voltage. They also contain
+cadmium and are restricted under RoHS in the EU and UK, so new designs usually
+avoid them. They remain available for hobby use in many places, but if you want
+to make something you can sell or ship, use:</p>
+<ul>
+<li><strong>Phototransistor</strong> (LTR-4206, PT331C): milliamps in ordinary room light,
+  enough to drive a motor transistor straight from the eye. The closest
+  behavioural substitute.</li>
+<li><strong>Photodiode</strong> (BPW34, SFH 203): fast and linear, but microamps — it wants an
+  amplifier behind it.</li>
+<li><strong>TEMT6000</strong> or similar ambient-light parts in 0805: tiny, and already biased.</li>
+</ul>
+<p>Sizing the load resistor is the real work either way, and it is why every
+photovore schematic has a trimpot: the load has to put the transistor at its
+knee <em>in the light level the robot will actually live in</em>. Too small and the
+robot is blind; too large and both eyes saturate and it drives straight. The
+<a href="../../studio/index.html">Studio</a> makes this easy to feel — change the resistor
+and watch the creature stop steering.</p>
+<h2 id="solar-cells">Solar cells<a class="headerlink" href="#solar-cells" title="Permanent link"></a></h2>
+<p>Small amorphous panels of the kind Solarbotics sold are still made and still the
+right thing for the aesthetic. Monocrystalline cells of the same area give you
+more current at a lower voltage, which may or may not suit your trigger — match
+the panel&rsquo;s open-circuit voltage to the trigger, not to the motor.</p>
+<h2 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link"></a></h2>
+<p>Aluminium electrolytics are cheap and leaky; tantalums are small and
+unforgiving about reverse voltage; <strong>supercapacitors</strong> (0.1–1 F) are the modern
+option and move the whole behaviour onto a timescale of minutes. A supercap
+solar engine is a very different creature — it sits still for a long time and
+then does something substantial — and it is a corner of the design space the
+1990s hardware could not reach.</p>
+<h2 id="soldering-it">Soldering it<a class="headerlink" href="#soldering-it" title="Permanent link"></a></h2>
+<p>Freeform, as always: no board, legs bent to meet, solder where they touch. A
+quarter-watt resistor leg will span about 15 mm unsupported before it wants
+help. Surface-mount parts are not an obstacle to this style — an SOT-23 will sit
+quite happily on the ends of two bent resistor legs, and because it is tiny it
+disappears into the sculpture rather than dominating it.</p>
+<p>Tin the iron, bend the legs to shape <em>before</em> soldering so nothing is under
+tension, and keep the joints small and shiny. The
+<a href="../../studio/index.html">Build sheet</a> for any circuit in the Studio gives you
+the order to do it in.</p>
+  </div>
+  <div class="pager">
+<a href="../bestiary/index.html"><small>Previous</small>The bestiary</a><a href="../the-people/index.html" style="text-align:right"><small>Next</small>The people</a>  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__grid">
+      <div>
+        <h5>The shrine</h5>
+        <ul>
+          <li><a href="../../compendium/index.html">Read the compendium</a></li>
+          <li><a href="../../studio/index.html">Open the studio</a></li>
+          <li><a href="../../archive/index.html">Browse the archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Where this came from</h5>
+        <ul>
+          <li><a href="https://web.archive.org/web/2004/http://solarbotics.net/">solarbotics.net (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2006/http://www.beam-online.com/">beam-online.com (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2010/http://www.beam-wiki.org/">beam-wiki.org (Wayback)</a></li>
+          <li><a href="https://archive.org/">The Internet Archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>On the work</h5>
+        <p style="margin:0;max-width:22rem;line-height:1.55">
+          Everything archived here was published openly by its authors and is
+          preserved for study. Every circuit in the studio is simulated from
+          device physics, not canned animation — the numbers it shows you are
+          the numbers it computed.
+        </p>
+      </div>
+    </div>
+    <p style="margin-top:2rem;opacity:.75">Built 2026-11-30. Long live BEAM.</p>
+  </div>
+</footer>
+<script>
+  document.getElementById('themebtn').addEventListener('click',function(){
+    var r=document.documentElement;
+    var t=r.dataset.theme==='light'?'dark':'light';
+    r.dataset.theme=t;
+    try{localStorage.setItem('beam-theme',t)}catch(e){}
+  });
+</script>
+</body>
+</html>

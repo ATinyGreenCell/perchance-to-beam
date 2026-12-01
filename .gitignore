@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+*.part
+.DS_Store
+/node_modules/
+/data/*.log
+/data/mirror.log
+/data/mirror.pid
+# The crawl database holds the catalogue (small, precious) and the extracted
+# text of everything fetched (large, regenerable). The catalogue is committed
+# separately as data/catalogue.jsonl.gz -- see tools/catalogue.py -- so a fresh
+# clone can resume the mirror without re-running the slow CDX enumeration.
+/data/archive.db
+/data/archive.db-wal
+/data/archive.db-shm
+
+# ---------------------------------------------------------------------------
+# The raw mirror is deliberately NOT committed by default.
+#
+# A complete mirror of the BEAM web is on the order of 1-2 GB, which is more
+# than a Git repository or GitHub Pages wants to carry. What IS committed is
+# the part that makes the corpus usable: the catalogue of every archived URL
+# and the full-text search index built from the pages. With those, the site is
+# searchable even with no mirrored files present, and every result links
+# straight to the Wayback original.
+#
+# To build the local mirror:      tools/mirror.sh start
+# To publish a bounded subset:    git add -f archive/raw/<host>
+# ---------------------------------------------------------------------------
+/archive/raw/
+
+# crawl database: large and regenerable (see tools/catalogue.py)
+/data/archive.db
+/data/archive.db-wal
+/data/archive.db-shm

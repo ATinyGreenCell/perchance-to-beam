@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The bestiary — BEAM</title>
+<meta name="description" content="BEAM classified its robots the way a naturalist would — by what they do and how they move, not by what is inside them. The names stuck.">
+<link rel="icon" href="../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/beam.css">
+<style>
+  .art{padding:clamp(2rem,5vw,3.4rem) 0 2rem}
+  .art h1{max-width:22ch}
+  .artbody{max-width:42rem}
+  .artbody h2{scroll-margin-top:5rem}
+  .artbody h3{scroll-margin-top:5rem}
+  .artbody figure{margin:1.8rem 0}
+  .artbody figcaption{font-family:var(--f-ui);font-size:.78rem;color:var(--text-faint);margin-top:.5rem}
+  .artbody table{font-size:.84rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-family:var(--f-ui);font-size:.85rem;flex-wrap:wrap}
+  .pager a{max-width:22rem}
+  .pager small{display:block;color:var(--text-faint);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+</style>
+<script>
+  (function(){try{var t=localStorage.getItem('beam-theme');if(t)document.documentElement.dataset.theme=t;
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="../../index.html"><span class="dot"></span>BEAM</a>
+    <nav class="nav">
+      <a href="../../compendium/index.html" aria-current="page">Compendium</a>
+      <a href="../../studio/index.html">Studio</a>
+      <a href="../../archive/index.html">Archive</a>
+      <button class="theme-btn" id="themebtn" aria-label="Switch between dark and light">◐</button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap art">
+  <p class="eyebrow">Taxonomy</p>
+  <h1>The bestiary</h1>
+<p class="lede">BEAM classified its robots the way a naturalist would — by what they do and how they move, not by what is inside them. The names stuck.</p>  <p class="meta" style="margin-top:1.4rem">
+    <span>3 min read</span>
+<span>creatures · taxonomy</span>  </p>
+  <hr>
+  <div class="artbody">
+    <p>One of the quietly clever things about BEAM was that it named its robots after
+behaviours rather than mechanisms. A <em>photovore</em> is anything that moves toward
+light, whether it does so with two transistors or twenty. The taxonomy is
+functional, which means it survives changes in technology — and it reads like a
+field guide, which was the point.</p>
+<p>What follows is the working vocabulary. The classification is the community&rsquo;s,
+developed through the 1990s and consolidated in the reference sites the
+<a href="../../archive/index.html">Archive</a> is recovering; descriptions of behaviour here
+are checked against the simulator where a circuit exists for them.</p>
+<h2 id="by-how-it-gets-about">By how it gets about<a class="headerlink" href="#by-how-it-gets-about" title="Permanent link"></a></h2>
+<p><strong>Solaroller.</strong> A solar engine with wheels. The purest BEAM object, and the
+subject of the sport: the Solaroller race gave each entrant one square inch of
+solar cell and one metre of track, and asked how much of the sun you could turn
+into forward motion. That constraint drove a decade of argument about trigger
+voltages and gear ratios.</p>
+<p><strong>Symet.</strong> A solar engine on a symmetrical frame — often three or four feet and
+a motor with an off-centre weight on the shaft. It cannot steer and has no
+sensors, yet it wanders, pauses, and works its way out of corners. The
+simulator reproduces this: in the <a href="../../studio/index.html">Symet preset</a> the
+body wanders a few hundred millimetres with nothing resembling a decision
+anywhere in it.</p>
+<p><strong>Vibrobot.</strong> The same eccentric-mass trick without the solar engine — battery,
+motor, off-centre weight, bristles or springy legs. Worth understanding
+properly, because the mechanism is not &ldquo;it shakes&rdquo;. Over a full rotation the
+horizontal force averages to zero. The drift comes from the <em>vertical</em>
+component: when the weight swings up it unloads the feet, friction falls, and
+the body slides; half a turn later it presses down and the body stays put.
+Slide one way, stick the other. A vibrating parts feeder works identically, and
+the simulator&rsquo;s stick-slip model produces about 23 mm/s from a 9500 rpm pager
+motor — the right ballpark for the real thing.</p>
+<p><strong>Walker.</strong> Legs driven from a <a href="../nervous-networks/index.html">nervous network</a>.
+Two motors and a bicore gives the simplest useful gait; a microcore with more
+neurons gives longer, more elaborate sequences. The gait is the ring&rsquo;s rotation,
+not a trajectory anyone planned.</p>
+<p><strong>Turbot.</strong> A body that flips or tumbles rather than walking or rolling, usually
+with arms that drive it over. Mechanically the strangest class and the one most
+obviously designed for the aesthetics.</p>
+<p><strong>Crawler, climber, swimmer, jumper.</strong> Less common, all variations on the same
+principle: find a body shape where a crude periodic signal produces useful
+displacement.</p>
+<h2 id="by-what-it-is-for">By what it is for<a class="headerlink" href="#by-what-it-is-for" title="Permanent link"></a></h2>
+<p><strong>Photovore.</strong> Seeks light. Two eyes, two motors, wired across so that more
+light on the left drives the right motor harder and the creature swings toward
+the brighter side. There is no controller — the behaviour is a property of the
+wiring, and uncrossing one connection converts a light-seeker into a
+light-avoider. The <a href="../../studio/index.html">Photovore preset</a> starts 71° off
+axis and settles pointing at the lamp to within a few thousandths of a radian,
+with nothing in it that knows what a lamp is.</p>
+<p><strong>Photopopper.</strong> A photovore running on a solar engine rather than a battery, so
+it hunts light in discrete hops. Charmingly difficult to tune, because the thing
+it needs to see is also the thing it runs on.</p>
+<p><strong>Head.</strong> A sensor turret that tracks light or motion without a body attached.
+Often the most expressive BEAM object, since all the behaviour is visible in one
+degree of freedom.</p>
+<p><strong>Audiophile.</strong> Responds to sound. The class name is Tilden&rsquo;s, and the usual
+implementation is a piezo element as both microphone and voice.</p>
+<p><strong>Beacon, flasher, thermovore, and the rest.</strong> The taxonomy was always open —
+anything with a coherent behaviour got a name ending in <em>-vore</em>, <em>-phile</em> or
+<em>-bot</em> and joined the list.</p>
+<h2 id="by-nervous-system">By nervous system<a class="headerlink" href="#by-nervous-system" title="Permanent link"></a></h2>
+<p>Cutting the other way, you can classify by what is driving it:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type 0</strong></td>
+<td>no nervous system at all — a solar engine wired straight to a motor</td>
+</tr>
+<tr>
+<td><strong>Nv-based</strong></td>
+<td>one or more <a href="../nv-neuron/index.html">Nv neurons</a>; bicore, microcore and larger rings</td>
+</tr>
+<tr>
+<td><strong>Nu-augmented</strong></td>
+<td>neurons with a second weighted input so sensors can be mixed deliberately</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>a nervous network for locomotion with a microcontroller supervising</td>
+</tr>
+</tbody>
+</table>
+<p>The hybrid category was contentious at the time and is obviously correct in
+retrospect. Tilden himself went on to put a microcontroller in a robot that sold
+in the millions.</p>
+<h2 id="building-one">Building one<a class="headerlink" href="#building-one" title="Permanent link"></a></h2>
+<p>Every class above except the turbot has a worked preset in the
+<a href="../../studio/index.html">Studio</a>, simulated from device physics, with a
+<a href="../../studio/index.html">Build sheet</a> that gives the bill of materials, the
+solder order and the modern part numbers.</p>
+  </div>
+  <div class="pager">
+<a href="../solar-engines/index.html"><small>Previous</small>Solar engines</a><a href="../modern-parts/index.html" style="text-align:right"><small>Next</small>Building BEAM with parts you can still buy</a>  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__grid">
+      <div>
+        <h5>The shrine</h5>
+        <ul>
+          <li><a href="../../compendium/index.html">Read the compendium</a></li>
+          <li><a href="../../studio/index.html">Open the studio</a></li>
+          <li><a href="../../archive/index.html">Browse the archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Where this came from</h5>
+        <ul>
+          <li><a href="https://web.archive.org/web/2004/http://solarbotics.net/">solarbotics.net (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2006/http://www.beam-online.com/">beam-online.com (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2010/http://www.beam-wiki.org/">beam-wiki.org (Wayback)</a></li>
+          <li><a href="https://archive.org/">The Internet Archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>On the work</h5>
+        <p style="margin:0;max-width:22rem;line-height:1.55">
+          Everything archived here was published openly by its authors and is
+          preserved for study. Every circuit in the studio is simulated from
+          device physics, not canned animation — the numbers it shows you are
+          the numbers it computed.
+        </p>
+      </div>
+    </div>
+    <p style="margin-top:2rem;opacity:.75">Built 2026-11-30. Long live BEAM.</p>
+  </div>
+</footer>
+<script>
+  document.getElementById('themebtn').addEventListener('click',function(){
+    var r=document.documentElement;
+    var t=r.dataset.theme==='light'?'dark':'light';
+    r.dataset.theme=t;
+    try{localStorage.setItem('beam-theme',t)}catch(e){}
+  });
+</script>
+</body>
+</html>

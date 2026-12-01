@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}BEAM{% endblock %}</title>
+<meta name="description" content="{% block description %}An archive and working revival of BEAM robotics: nervous networks, solar engines, and creatures built from a handful of transistors.{% endblock %}">
+<link rel="icon" href="{{ base }}assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ base }}assets/css/beam.css">
+{% block head %}{% endblock %}
+<script>
+  (function(){try{var t=localStorage.getItem('beam-theme');if(t)document.documentElement.dataset.theme=t;
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="{{ base }}index.html"><span class="dot"></span>BEAM</a>
+    <nav class="nav">
+      <a href="{{ base }}compendium/index.html"{% if nav=='compendium' %} aria-current="page"{% endif %}>Compendium</a>
+      <a href="{{ base }}studio/index.html"{% if nav=='studio' %} aria-current="page"{% endif %}>Studio</a>
+      <a href="{{ base }}archive/index.html"{% if nav=='archive' %} aria-current="page"{% endif %}>Archive</a>
+      <button class="theme-btn" id="themebtn" aria-label="Switch between dark and light">◐</button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block body %}{% endblock %}
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__grid">
+      <div>
+        <h5>The shrine</h5>
+        <ul>
+          <li><a href="{{ base }}compendium/index.html">Read the compendium</a></li>
+          <li><a href="{{ base }}studio/index.html">Open the studio</a></li>
+          <li><a href="{{ base }}archive/index.html">Browse the archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Where this came from</h5>
+        <ul>
+          <li><a href="https://web.archive.org/web/2004/http://solarbotics.net/">solarbotics.net (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2006/http://www.beam-online.com/">beam-online.com (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2010/http://www.beam-wiki.org/">beam-wiki.org (Wayback)</a></li>
+          <li><a href="https://archive.org/">The Internet Archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>On the work</h5>
+        <p style="margin:0;max-width:22rem;line-height:1.55">
+          Everything archived here was published openly by its authors and is
+          preserved for study. Every circuit in the studio is simulated from
+          device physics, not canned animation — the numbers it shows you are
+          the numbers it computed.
+        </p>
+      </div>
+    </div>
+    <p style="margin-top:2rem;opacity:.75">Built {{ now }}. Long live BEAM.</p>
+  </div>
+</footer>
+<script>
+  document.getElementById('themebtn').addEventListener('click',function(){
+    var r=document.documentElement;
+    var t=r.dataset.theme==='light'?'dark':'light';
+    r.dataset.theme=t;
+    try{localStorage.setItem('beam-theme',t)}catch(e){}
+  });
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

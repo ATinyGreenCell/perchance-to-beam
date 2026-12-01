@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Nv neuron — BEAM</title>
+<meta name="description" content="One resistor, one capacitor, one inverter. It does not compute — it waits. Everything BEAM does is built from the waiting.">
+<link rel="icon" href="../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/beam.css">
+<style>
+  .art{padding:clamp(2rem,5vw,3.4rem) 0 2rem}
+  .art h1{max-width:22ch}
+  .artbody{max-width:42rem}
+  .artbody h2{scroll-margin-top:5rem}
+  .artbody h3{scroll-margin-top:5rem}
+  .artbody figure{margin:1.8rem 0}
+  .artbody figcaption{font-family:var(--f-ui);font-size:.78rem;color:var(--text-faint);margin-top:.5rem}
+  .artbody table{font-size:.84rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-family:var(--f-ui);font-size:.85rem;flex-wrap:wrap}
+  .pager a{max-width:22rem}
+  .pager small{display:block;color:var(--text-faint);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+</style>
+<script>
+  (function(){try{var t=localStorage.getItem('beam-theme');if(t)document.documentElement.dataset.theme=t;
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="../../index.html"><span class="dot"></span>BEAM</a>
+    <nav class="nav">
+      <a href="../../compendium/index.html" aria-current="page">Compendium</a>
+      <a href="../../studio/index.html">Studio</a>
+      <a href="../../archive/index.html">Archive</a>
+      <button class="theme-btn" id="themebtn" aria-label="Switch between dark and light">◐</button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap art">
+  <p class="eyebrow">Circuits</p>
+  <h1>The Nv neuron</h1>
+<p class="lede">One resistor, one capacitor, one inverter. It does not compute — it waits. Everything BEAM does is built from the waiting.</p>  <p class="meta" style="margin-top:1.4rem">
+    <span>4 min read</span>
+<span>nervous networks · theory · measured</span>  </p>
+  <hr>
+  <div class="artbody">
+    <p>The <strong>Nv neuron</strong> — &ldquo;Nervous&rdquo; neuron — is the unit cell of BEAM. It is three
+components, and if you have ever built an RC-coupled inverter you have built one
+without knowing what it was for.</p>
+<figure>
+<svg viewBox="0 0 520 190" role="img" aria-label="Schematic of an Nv neuron: a capacitor from the previous stage's output to the inverter input, a resistor from that input to ground, and an inverter driving the next stage." style="width:100%;height:auto">
+  <style>
+    .w{stroke:var(--copper-br);stroke-width:2;fill:none;stroke-linecap:round}
+    .c{stroke:var(--solder);stroke-width:2;fill:none}
+    .t{fill:var(--text-dim);font:12px var(--f-mono);}
+    .tl{fill:var(--copper-br);font:11px var(--f-ui);letter-spacing:.08em}
+  </style>
+  <!-- input from previous stage -->
+  <line class="w" x1="12" y1="70" x2="90" y2="70"/>
+  <text class="tl" x="12" y="58">FROM PREVIOUS</text>
+  <!-- capacitor -->
+  <line class="c" x1="90" y1="48" x2="90" y2="92"/>
+  <line class="c" x1="104" y1="48" x2="104" y2="92"/>
+  <text class="t" x="82" y="112">C</text>
+  <line class="w" x1="104" y1="70" x2="210" y2="70"/>
+  <!-- node dot -->
+  <circle cx="170" cy="70" r="4" fill="var(--phosphor)"/>
+  <text class="t" x="152" y="56">in</text>
+  <!-- resistor to ground -->
+  <line class="w" x1="170" y1="70" x2="170" y2="104"/>
+  <rect x="158" y="104" width="24" height="40" class="c"/>
+  <text class="t" x="190" y="128">R</text>
+  <line class="w" x1="170" y1="144" x2="170" y2="162"/>
+  <line class="c" x1="152" y1="162" x2="188" y2="162"/>
+  <line class="c" x1="158" y1="168" x2="182" y2="168"/>
+  <line class="c" x1="164" y1="174" x2="176" y2="174"/>
+  <!-- inverter -->
+  <polygon points="210,44 210,96 266,70" class="c"/>
+  <circle cx="272" cy="70" r="6" class="c"/>
+  <text class="t" x="224" y="116">inverter</text>
+  <!-- output -->
+  <line class="w" x1="278" y1="70" x2="400" y2="70"/>
+  <circle cx="340" cy="70" r="4" fill="var(--amber)"/>
+  <text class="t" x="322" y="56">out</text>
+  <text class="tl" x="330" y="104">TO NEXT</text>
+</svg>
+<figcaption>One Nv neuron. The capacitor couples the previous stage's edge in; the resistor bleeds it away; the inverter decides when enough has bled.</figcaption>
+</figure>
+
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link"></a></h2>
+<p>The inverter&rsquo;s input is high impedance, so the only things that move it are the
+capacitor and the resistor. At rest the resistor has pulled the input to ground,
+so the output sits high.</p>
+<p>Now the previous stage&rsquo;s output swings up. The capacitor cannot change its
+voltage instantly, so that entire step appears at the inverter&rsquo;s input, which is
+yanked <em>above</em> the supply rail. The inverter sees a hard logic high and its
+output slams low.</p>
+<p>Nothing is holding the input there. The charge leaks away through the resistor,
+exponentially, and when the input falls back through the inverter&rsquo;s switching
+threshold the output flips high again. The neuron has emitted one pulse, of a
+width set by the resistor and the capacitor, and gone back to sleep.</p>
+<p>That is the whole thing. <strong>An Nv neuron is a one-shot.</strong> Its only state is the
+charge on a capacitor, and its only parameter is how long that charge takes to
+drain.</p>
+<h2 id="the-pulse-width">The pulse width<a class="headerlink" href="#the-pulse-width" title="Permanent link"></a></h2>
+<p>Treat the inverter&rsquo;s threshold as a fraction <em>k</em> of the supply. The input starts
+at the full supply and decays as <code>V(t) = Vdd · exp(−t/RC)</code>, so the output stays
+flipped until</p>
+<blockquote>
+<p><strong>t = R · C · ln(1/k)</strong></p>
+</blockquote>
+<p>For a textbook CMOS inverter switching at mid-rail, <code>k = 0.5</code>, and the pulse
+width is <code>RC · ln 2</code> ≈ <strong>0.69 RC</strong>.</p>
+<p>This site&rsquo;s simulator is a full transient circuit solver, not a formula, so the
+figure can be checked rather than asserted. With R = 1 MΩ and C = 0.22 µF the
+analytic answer is 0.1525 s; the solver measures <strong>0.1526 s</strong>. Scaling holds
+too: multiply C by 4.7 and the measured width multiplies by 4.70; multiply R by
+2.2 and it multiplies by 2.20.</p>
+<table>
+<thead>
+<tr>
+<th>R</th>
+<th>C</th>
+<th>measured pulse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 MΩ</td>
+<td>0.1 µF</td>
+<td>70.6 ms</td>
+</tr>
+<tr>
+<td>1 MΩ</td>
+<td>0.47 µF</td>
+<td>331.6 ms</td>
+</tr>
+<tr>
+<td>2.2 MΩ</td>
+<td>0.1 µF</td>
+<td>155.2 ms</td>
+</tr>
+</tbody>
+</table>
+<p>So the &ldquo;programming&rdquo; of a BEAM robot is a resistor value. That is not a joke —
+it is the entire parameter space of a nervous network, and tuning one is done
+with a trimpot and your eyes.</p>
+<h2 id="the-detail-everyone-skips">The detail everyone skips<a class="headerlink" href="#the-detail-everyone-skips" title="Permanent link"></a></h2>
+<p>Go back to the moment the capacitor drives the input above the rail. Real CMOS
+inputs have protection diodes to both supply rails, and they conduct. The input
+does not actually reach <code>Vdd + Vdd</code>; it is clamped roughly a diode drop above
+the rail, and the excess charge is dumped into the supply.</p>
+<p>This matters. It means the starting point of the exponential is set by the clamp,
+not by the previous stage&rsquo;s swing, which is why Nv timing is far more repeatable
+than the naive analysis suggests — and also why the same neuron behaves slightly
+differently on a 3 V rail than on 5 V. The simulator models those clamp diodes
+explicitly, which is why running the
+<a href="../../studio/index.html">Nv neuron preset</a> and watching the input node shows it
+going <strong>violet</strong>: the colour this site uses for a node driven below ground, with
+its protection diode conducting.</p>
+<h2 id="buffered-unbuffered-schmitt">Buffered, unbuffered, Schmitt<a class="headerlink" href="#buffered-unbuffered-schmitt" title="Permanent link"></a></h2>
+<p>Which inverter you use changes the character of the neuron.</p>
+<ul>
+<li><strong>74HC04</strong> (buffered) has very high gain, so the transition is abrupt and the
+  threshold is close to mid-rail. Crisp, predictable, slightly characterless.</li>
+<li><strong>CD4069UB</strong> (unbuffered) has a single stage and a much softer transfer curve.
+  The neuron&rsquo;s edges are slower, and it behaves more like the analogue device
+  Tilden&rsquo;s papers describe.</li>
+<li><strong>74HC14</strong> (Schmitt) has explicit hysteresis — typically switching up at about
+  0.59 Vdd and back down at about 0.41 Vdd. Pulse timing becomes very stable and
+  the neuron will tolerate slow, noisy inputs that make a plain inverter chatter.</li>
+<li><strong>74AC240</strong>, an octal inverting buffer, was the BEAM community&rsquo;s favourite,
+  because its outputs can source and sink enough current to drive small motors
+  directly — the neuron and the muscle in one package.</li>
+</ul>
+<p>All four are selectable in the Studio, and the difference is visible on the
+scope.</p>
+<h2 id="one-neuron-is-not-interesting">One neuron is not interesting<a class="headerlink" href="#one-neuron-is-not-interesting" title="Permanent link"></a></h2>
+<p>A single Nv emits one pulse and stops. The interesting behaviour appears when you
+feed the output of one into the input of the next and close the loop, which is
+the subject of <a href="../nervous-networks/index.html">nervous networks</a>.</p>
+  </div>
+  <div class="pager">
+<a href="../what-beam-is/index.html"><small>Previous</small>What BEAM actually is</a><a href="../nervous-networks/index.html" style="text-align:right"><small>Next</small>Nervous networks — bicores, microcores and gaits</a>  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__grid">
+      <div>
+        <h5>The shrine</h5>
+        <ul>
+          <li><a href="../../compendium/index.html">Read the compendium</a></li>
+          <li><a href="../../studio/index.html">Open the studio</a></li>
+          <li><a href="../../archive/index.html">Browse the archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Where this came from</h5>
+        <ul>
+          <li><a href="https://web.archive.org/web/2004/http://solarbotics.net/">solarbotics.net (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2006/http://www.beam-online.com/">beam-online.com (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2010/http://www.beam-wiki.org/">beam-wiki.org (Wayback)</a></li>
+          <li><a href="https://archive.org/">The Internet Archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>On the work</h5>
+        <p style="margin:0;max-width:22rem;line-height:1.55">
+          Everything archived here was published openly by its authors and is
+          preserved for study. Every circuit in the studio is simulated from
+          device physics, not canned animation — the numbers it shows you are
+          the numbers it computed.
+        </p>
+      </div>
+    </div>
+    <p style="margin-top:2rem;opacity:.75">Built 2026-11-30. Long live BEAM.</p>
+  </div>
+</footer>
+<script>
+  document.getElementById('themebtn').addEventListener('click',function(){
+    var r=document.documentElement;
+    var t=r.dataset.theme==='light'?'dark':'light';
+    r.dataset.theme=t;
+    try{localStorage.setItem('beam-theme',t)}catch(e){}
+  });
+</script>
+</body>
+</html>

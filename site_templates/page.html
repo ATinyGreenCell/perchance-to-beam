@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set base = "../../" %}
+{% set nav = "compendium" %}
+{% block title %}{{ page.title }} — BEAM{% endblock %}
+{% block description %}{{ page.blurb }}{% endblock %}
+{% block head %}
+<style>
+  .art{padding:clamp(2rem,5vw,3.4rem) 0 2rem}
+  .art h1{max-width:22ch}
+  .artbody{max-width:42rem}
+  .artbody h2{scroll-margin-top:5rem}
+  .artbody h3{scroll-margin-top:5rem}
+  .artbody figure{margin:1.8rem 0}
+  .artbody figcaption{font-family:var(--f-ui);font-size:.78rem;color:var(--text-faint);margin-top:.5rem}
+  .artbody table{font-size:.84rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-family:var(--f-ui);font-size:.85rem;flex-wrap:wrap}
+  .pager a{max-width:22rem}
+  .pager small{display:block;color:var(--text-faint);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+</style>
+{% endblock %}
+{% block body %}
+<article class="wrap art">
+  <p class="eyebrow">{{ page.meta.get('kicker','Compendium') }}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.blurb %}<p class="lede">{{ page.blurb }}</p>{% endif %}
+  <p class="meta" style="margin-top:1.4rem">
+    <span>{{ page.reading }} min read</span>
+    {% if page.tags %}<span>{{ page.tags|join(' · ') }}</span>{% endif %}
+  </p>
+  <hr>
+  <div class="artbody">
+    {{ page.html|safe }}
+  </div>
+  <div class="pager">
+    {% if prev %}<a href="../{{ prev.slug }}/index.html"><small>Previous</small>{{ prev.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a href="../{{ next.slug }}/index.html" style="text-align:right"><small>Next</small>{{ next.title }}</a>{% endif %}
+  </div>
+</article>
+{% endblock %}

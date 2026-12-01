@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<title>The BEAM Archive</title>
+<meta name="description" content="A mirror of the BEAM robotics web: hundreds of personal sites that went offline when the hosting lapsed.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/beam.css">
+<style>
+  .srch{display:flex;gap:.5rem;margin:1.6rem 0 .6rem;max-width:40rem}
+  .srch input{flex:1;background:var(--ink-800);border:1px solid var(--line-str);border-radius:8px;padding:.62rem .8rem;font:400 1rem var(--f-ui);color:var(--text)}
+  .srch input:focus{border-color:var(--copper);outline:none}
+  .hits{margin:1.4rem 0;display:grid;gap:.1rem}
+  .hit{padding:.75rem .85rem;border-radius:8px;border:1px solid transparent;display:block;border-bottom:1px solid var(--line)}
+  .hit:hover{background:var(--ink-800);border-color:var(--line-str)}
+  .hit h3{margin:0 0 .18rem;font-size:1rem;letter-spacing:0;color:var(--copper-br)}
+  .hit .u{font-family:var(--f-mono);font-size:.68rem;color:var(--text-faint);word-break:break-all;margin-bottom:.3rem}
+  .hit p{margin:0;font-size:.85rem;color:var(--text-dim);line-height:1.5}
+  mark{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(--text);border-radius:2px;padding:0 .1em}
+  .hostgrid{display:grid;gap:.1rem;margin:1.2rem 0}
+  .hostrow{display:grid;grid-template-columns:1fr auto auto auto auto;gap:.8rem;align-items:center;padding:.48rem .6rem;border-bottom:1px solid var(--line);font-family:var(--f-ui);font-size:.86rem}
+  .hostrow:hover{background:var(--ink-800)}
+  .hostrow b{font-weight:500;color:var(--copper-br)}
+  .hostrow span{font-family:var(--f-mono);font-size:.72rem;color:var(--text-faint);text-align:right;white-space:nowrap}
+  .filelist{font-family:var(--f-mono);font-size:.78rem}
+  .filerow{display:grid;grid-template-columns:1fr 7rem 5rem;gap:.6rem;padding:.26rem .5rem;border-bottom:1px solid var(--line);align-items:baseline}
+  .filerow:hover{background:var(--ink-800)}
+  .filerow i{font-style:normal;color:var(--text-faint);font-size:.7rem;text-align:right}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:1rem;margin:1.6rem 0}
+  .statgrid div{border-top:1px solid var(--line-str);padding-top:.6rem}
+  .statgrid b{display:block;font-family:var(--f-display);font-size:1.7rem;color:var(--phosphor);line-height:1.1;font-weight:500}
+  .statgrid span{font-family:var(--f-ui);font-size:.74rem;color:var(--text-dim)}
+  .provenance{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;padding:.6rem .85rem;background:var(--ink-700);border:1px solid var(--line-str);border-radius:8px;font-family:var(--f-mono);font-size:.72rem;color:var(--text-dim);margin-bottom:.8rem}
+  .provenance b{color:var(--amber);font-weight:500}
+  .viewer{width:100%;height:calc(100vh - 16rem);min-height:28rem;border:1px solid var(--line-str);border-radius:10px;background:#fff}
+  .muted{color:var(--text-faint);font-size:.85rem}
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="site-head__in">
+  <a class="brand" href="../index.html"><span class="dot"></span>BEAM</a>
+  <nav class="nav">
+    <a href="../compendium/index.html">Compendium</a>
+    <a href="../studio/index.html">Studio</a>
+    <a href="index.html" aria-current="page">Archive</a>
+    <button class="theme-btn" id="themebtn" aria-label="Switch between dark and light">◐</button>
+  </nav>
+</div></header>
+<main id="main" class="wrap" style="padding:clamp(2.2rem,6vw,3.6rem) 0 4rem">
+  <p class="eyebrow">Preservation</p>
+  <h1 style="max-width:18ch">The BEAM web, as much of it as still exists.</h1>
+  <p class="lede">
+    Solarbotics hosted free websites for hundreds of BEAM builders. When the
+    hosting ended they went dark together. This is a mirror of what the Wayback
+    Machine still holds, with the squatter spam filtered out and the whole thing
+    made searchable.
+  </p>
+
+  <form class="srch" id="searchform" role="search">
+    <input id="q" type="search" placeholder="Search the archive — try: nv neuron, solar engine, microcore, 1381" aria-label="Search the archive">
+    <button class="btn btn--primary" type="submit">Search</button>
+  </form>
+  <p class="muted" id="searchnote"></p>
+
+  <div class="statgrid" id="stats"></div>
+
+  <h2>Hosts</h2>
+  <p class="muted">Every host is a site that once stood on its own. Click to see what survived.</p>
+  <div class="hostgrid" id="hosts"></div>
+
+  <p class="muted" id="pending" style="margin-top:2rem"></p>
+  <p style="margin-top:1.4rem"><a href="../compendium/about-the-archive/index.html">How this archive was made, and what was deliberately thrown away →</a></p>
+</main>
+<script type="module">
+import { hostsIndex, fmtBytes } from './js/archive.js';
+document.getElementById('themebtn').onclick = () => {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('beam-theme', r.dataset.theme); } catch (e) {}
+};
+try { const t = localStorage.getItem('beam-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.getElementById('searchform').onsubmit = e => {
+  e.preventDefault();
+  const q = document.getElementById('q').value.trim();
+  if (q) location.href = 'search.html?q=' + encodeURIComponent(q);
+};
+const data = await hostsIndex();
+const S = document.getElementById('stats');
+if (!data) {
+  S.innerHTML = '<p class="muted">The archive index has not been built yet. Run <code>tools/mirror.sh start</code>, then <code>tools/extract.py</code> and <code>tools/build_archive.py</code>.</p>';
+} else {
+  const saved = data.states.ok || 0, dup = data.states.dup || 0;
+  const files = data.hosts.reduce((a, h) => a + h.n, 0);
+  const bytes = data.hosts.reduce((a, h) => a + h.bytes, 0);
+  const pages = data.hosts.reduce((a, h) => a + h.pages, 0);
+  const pdfs  = data.hosts.reduce((a, h) => a + h.pdfs, 0);
+  S.innerHTML = [
+    [data.catalogued.toLocaleString(), 'URLs catalogued'],
+    [data.allHosts, 'hosts found'],
+    [files.toLocaleString(), 'files mirrored'],
+    [pages.toLocaleString(), 'pages readable'],
+    [pdfs.toLocaleString(), 'PDFs saved'],
+    [fmtBytes(bytes), 'of material'],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const H = document.getElementById('hosts');
+  H.innerHTML = data.hosts.map(h => `
+    <a class="hostrow" href="host.html?h=${encodeURIComponent(h.host)}">
+      <b>${h.host}</b>
+      <span>${h.pages} pages</span>
+      <span>${h.images} images</span>
+      <span>${h.pdfs ? h.pdfs + ' pdf' : ''}</span>
+      <span>${fmtBytes(h.bytes)}</span>
+    </a>`).join('');
+  const pend = data.states.pending || 0;
+  if (pend) document.getElementById('pending').textContent =
+    `${pend.toLocaleString()} URLs are still queued. The mirror runs at about two files a second — the rate the Internet Archive allows a single address — so it fills in over days, and this page grows with it.`;
+}
+</script>
+</body></html>

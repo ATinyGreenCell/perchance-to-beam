@@ -1,0 +1,154 @@
+# BEAM
+
+**Nervous networks, solar engines, and creatures made of almost nothing.**
+
+Three things live in this repository:
+
+| | |
+|---|---|
+| **[The Archive](archive/)** | A mirror and full-text search index of the BEAM robotics web — hundreds of personal sites that went offline when the hosting lapsed. |
+| **[The Compendium](content/)** | Written explanations of how the circuits actually work, with figures measured from the simulator rather than repeated from folklore. |
+| **[The Studio](studio/)** | A freeform soldering bench, a transient circuit solver, and a physics world the resulting creature roams. |
+
+It is a static site. GitHub Pages serves it straight from the repository root,
+and everything — including the simulator and the archive search — runs in the
+browser with no backend.
+
+---
+
+## The Studio
+
+Solder parts together on a virtual bench, press **Life**, and watch the circuit
+run a creature around a world.
+
+The simulator is not a canned animation. It is a **modified nodal analysis
+transient solver** with Newton–Raphson for the nonlinear devices, backward-Euler
+companion models for the reactive ones, adaptive time stepping, pn-junction
+limiting and Gmin stepping. Device models include Ebers–Moll bipolars with
+charge storage, level-1 MOSFETs, a single-diode photovoltaic model, behavioural
+voltage detectors, CMOS inverters with a real transfer curve and input clamp
+diodes, flashing LEDs, and brushed DC motors coupled to a rigid-body world with
+stick–slip friction and a light field.
+
+Everything is cross-checked against analytic results. The Nv neuron measures
+0.1526 s against a predicted 0.69·RC = 0.1525 s; a motor's no-load speed matches
+V/Ke; a solar cell reproduces its rated Voc and Isc.
+
+**Feeding it real parts.** The Part Lab accepts a manufacturer `.MODEL` card —
+the kind that ships with LTspice — or raw datasheet text, from which it extracts
+hFE, V<sub>CE(sat)</sub>, R<sub>DS(on)</sub>, V<sub>F</sub>, output drive and
+detection voltage, and inverts the device equations to recover model parameters.
+Parts carry min/typ/max spreads, and the corner check re-runs your bench at the
+weak and strong ends so you find out whether the design survives the components
+that actually arrive.
+
+**Build sheet.** Any bench can be turned into a bill of materials with modern
+through-hole and SMD part numbers, a solder order that starts at the ground bus,
+tuning notes, and a netlist.
+
+## The Archive
+
+The catalogue found **333 hosts** under `solarbotics.net` alone and 188,415
+archived URLs. Of those, **109,039 were rejected as squatter spam** — after the
+domains lapsed they were filled with machine-generated link farms, which the
+Wayback Machine faithfully archived. The filter keys on filename shape *combined
+with* the absence of any capture before 2010, so a real page from the heyday
+cannot be caught by it.
+
+What is left — 76,977 URLs across the BEAM web — is the mirror target.
+
+### Running the mirror
+
+```sh
+tools/mirror.sh start      # resumable; safe to stop and restart
+tools/mirror.sh status
+tools/mirror.sh stop
+```
+
+Measurement showed the Internet Archive permits about **two concurrent
+connections per IP**: one succeeds reliably, two gives the best throughput, three
+is refused outright. The crawler is fixed at two workers and parks itself
+entirely if connections start failing. That caps the whole mirror at a couple of
+files a second, so it is a multi-day job. **Please do not raise the
+concurrency.**
+
+Because an interrupted mirror should still be a readable archive, it fetches
+text and PDFs before images, and the canonical reference sites before the long
+tail of personal pages.
+
+### Rebuilding the index
+
+```sh
+python3 tools/extract.py          # mirrored HTML -> text, titles, links
+python3 tools/build_archive.py    # -> host index + BM25 search index
+python3 tools/build_site.py       # content/*.md -> the compendium
+```
+
+The raw mirror is gitignored by default (it runs to 1–2 GB complete). The
+**search index is committed**, so the published site is fully searchable even
+with no mirrored files present — every result links to the Wayback original.
+To publish a subset, `git add -f archive/raw/<host>`.
+
+## Layout
+
+```
+index.html              generated homepage
+compendium/             generated articles          <- content/*.md
+studio/                 the simulator (hand written)
+  js/sim/               MNA engine, devices, SPICE/datasheet model import
+  js/mech/              rigid-body world, light field, stick-slip friction
+archive/                browser, search, viewer
+  raw/                  the mirror (gitignored)
+content/                compendium sources, Markdown + front matter
+data/                   archive.db, search index, host index
+tools/                  crawler, extractor, builders, tests
+site_templates/         Jinja2 templates
+```
+
+## Tests
+
+```sh
+node tools/test/test_sim.mjs        # 28 - solver vs analytic results
+node tools/test/test_models.mjs     # 28 - SPICE import, datasheet inversion, corners
+node tools/test/test_creature.mjs   #  7 - circuit <-> world integration
+node tools/test/test_netlist.mjs    # 16 - solder joints -> netlist
+node tools/test/test_presets.mjs    # 57 - every classic circuit runs and behaves
+node tools/test/test_ui.mjs         # 24 - headless studio, real canvas pixels
+node tools/test/test_archive.mjs    # 22 - search quality, viewer link rewriting
+tools/test/run_all.sh               # all of the above
+```
+
+The UI and archive suites need `jsdom` and `canvas`; set `BEAM_TEST_MODULES` to
+a `node_modules` directory containing them, or they skip cleanly.
+
+## Publishing
+
+```sh
+git init && git add -A && git commit -m "BEAM"
+git remote add origin git@github.com:<you>/<repo>.git
+git push -u origin main
+```
+
+Then in the repository settings turn on **Pages**, serving from the `main`
+branch, root folder. `.nojekyll` is present, so files are served as-is. All
+internal links are relative, so it works at a user page or a project page
+without configuration.
+
+## Room to expand
+
+- **Parts** are data. Add an object to `studio/js/parts.js` and it is solderable.
+- **Devices** need `stamp()`, and optionally `commit()` and `syncLimits()`.
+  See `studio/js/sim/devices.js`.
+- **Presets** are documents built from `place` and `solder` calls in
+  `studio/js/presets.js`.
+- **Articles** are Markdown with front matter in `content/`.
+- **Seeds** for the crawler live in `data/seeds.txt`.
+
+## On the material
+
+Everything archived here was published openly on the public web by its authors
+and is preserved for study and for the people who made it. Where this project
+states what a circuit does, it is because the solver was asked; where it states
+history, it says so, and the archived pages are the authority.
+
+Long live BEAM.

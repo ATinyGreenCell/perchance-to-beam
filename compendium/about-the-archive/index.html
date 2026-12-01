@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About the archive — BEAM</title>
+<meta name="description" content="What we are saving, how it is being saved, and why nearly two thirds of what the Wayback Machine holds for these domains had to be thrown away.">
+<link rel="icon" href="../../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/beam.css">
+<style>
+  .art{padding:clamp(2rem,5vw,3.4rem) 0 2rem}
+  .art h1{max-width:22ch}
+  .artbody{max-width:42rem}
+  .artbody h2{scroll-margin-top:5rem}
+  .artbody h3{scroll-margin-top:5rem}
+  .artbody figure{margin:1.8rem 0}
+  .artbody figcaption{font-family:var(--f-ui);font-size:.78rem;color:var(--text-faint);margin-top:.5rem}
+  .artbody table{font-size:.84rem}
+  .pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-family:var(--f-ui);font-size:.85rem;flex-wrap:wrap}
+  .pager a{max-width:22rem}
+  .pager small{display:block;color:var(--text-faint);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+</style>
+<script>
+  (function(){try{var t=localStorage.getItem('beam-theme');if(t)document.documentElement.dataset.theme=t;
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="../../index.html"><span class="dot"></span>BEAM</a>
+    <nav class="nav">
+      <a href="../../compendium/index.html" aria-current="page">Compendium</a>
+      <a href="../../studio/index.html">Studio</a>
+      <a href="../../archive/index.html">Archive</a>
+      <button class="theme-btn" id="themebtn" aria-label="Switch between dark and light">◐</button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap art">
+  <p class="eyebrow">Preservation</p>
+  <h1>About the archive</h1>
+<p class="lede">What we are saving, how it is being saved, and why nearly two thirds of what the Wayback Machine holds for these domains had to be thrown away.</p>  <p class="meta" style="margin-top:1.4rem">
+    <span>3 min read</span>
+<span>archive · method</span>  </p>
+  <hr>
+  <div class="artbody">
+    <p>The BEAM web is mostly gone. Not corrupted, not paywalled — the hosting lapsed,
+the domains dropped, and several hundred personal sites went offline. The
+Wayback Machine has a great deal of it, but the Wayback Machine is a haystack:
+you cannot browse it as a corpus, you cannot search inside it, and a large part
+of what it holds for these domains is not BEAM content at all.</p>
+<p>This project is a deliberate mirror of the parts that matter.</p>
+<h2 id="what-was-found">What was found<a class="headerlink" href="#what-was-found" title="Permanent link"></a></h2>
+<p>A catalogue pass over the surviving BEAM domains turned up:</p>
+<ul>
+<li><strong>333 distinct hosts</strong> under <code>solarbotics.net</code> alone, almost all of them
+  personal sites hosted free for community members</li>
+<li><strong>188,415</strong> archived URLs under that domain</li>
+<li>plus <code>beam-wiki.org</code>, <code>beam-online.com</code>, Terry Newton&rsquo;s circuit collection at
+  <code>solorb.com</code>, and others</li>
+</ul>
+<p>After filtering (below), <strong>76,977 URLs</strong> were kept as the mirror target:
+roughly 31,000 HTML pages, 40,000 images — which in this field means schematics
+— and <strong>2,155 PDFs</strong>, which is where the Los Alamos papers and the datasheet
+library live.</p>
+<h2 id="what-was-thrown-away-and-why">What was thrown away, and why<a class="headerlink" href="#what-was-thrown-away-and-why" title="Permanent link"></a></h2>
+<p>When <code>bftgu.solarbotics.net</code> was first catalogued it appeared to have 27,000
+pages. BEAM From The Ground Up was a tutorial series; it did not have 27,000
+pages.</p>
+<p>Looking at the filenames explained it: <code>bab10657.html</code>, <code>babezeki42463.html</code>,
+<code>babidi20427.html</code>. After the domain lapsed it was filled with machine-generated
+link-farm spam, and the Wayback Machine dutifully archived all of it. Checking
+the capture dates confirmed the diagnosis — the real tutorial pages have
+captures from 2002 and 2003, while every spam page has exactly one capture, from
+2021.</p>
+<p>The filter is therefore twofold: a filename pattern (lowercase letters followed
+by four to eight digits) <em>combined with</em> the absence of any capture before 2010.
+Both conditions have to hold, which makes it safe — a real page from the heyday
+cannot be caught by it. <strong>109,039 URLs were rejected this way</strong>, against 69,890
+kept. Nearly two thirds of what the Wayback Machine holds for these domains is
+squatter spam.</p>
+<p>A second filter removes Apache directory-sort links (<code>?C=M;O=A</code>), wiki edit and
+history URLs, and session-ID variants — all of which multiply a single page into
+dozens of identical ones.</p>
+<h2 id="how-the-mirror-works">How the mirror works<a class="headerlink" href="#how-the-mirror-works" title="Permanent link"></a></h2>
+<p>Captures are fetched with the Wayback <code>id_</code> modifier, which returns the original
+archived bytes with no toolbar injection and no rewritten links. Provenance —
+original URL, capture timestamp, content digest, SHA-256 of what we received —
+lives in a database alongside the files, so the mirror can always be checked
+against the source.</p>
+<p>Two details worth recording:</p>
+<p><strong>Era preference.</strong> For each URL the crawler takes every distinct version
+captured between 1996 and 2010 and keeps the largest, which is a good proxy for
+the most complete capture. Only if a URL was never captured in that window does
+it fall back to a later one.</p>
+<p><strong>Content de-duplication.</strong> Many <code>*.solarbotics.net</code> subdomains served identical
+pages, so the same content appears under dozens of hostnames. The crawler
+de-duplicates globally by the archive&rsquo;s own content digest, which collapses that
+automatically while keeping every URL resolvable to the right file.</p>
+<h2 id="being-a-good-guest">Being a good guest<a class="headerlink" href="#being-a-good-guest" title="Permanent link"></a></h2>
+<p>The Internet Archive is a non-profit running on donations, and this is a large
+request to make of it. Measurement showed it permits about <strong>two concurrent
+connections per IP</strong> — one succeeds reliably, two gives the best throughput,
+three is refused outright. The crawler is therefore fixed at two workers, which
+caps the whole mirror at a couple of items a second and makes it a multi-day
+job rather than a multi-hour one.</p>
+<p>That constraint shapes the design: the crawl is fully resumable, it fetches
+<strong>text and PDFs before images</strong> so that an interrupted mirror is still a
+readable archive, and the canonical reference sites are fetched before the long
+tail of personal pages. It parks itself entirely if the archive starts refusing
+connections.</p>
+<p>If you are running this yourself, <code>tools/mirror.sh start</code> picks up wherever it
+left off, and <code>tools/mirror.sh status</code> tells you how far along it is. Please do
+not raise the concurrency.</p>
+<h2 id="what-this-does-not-claim">What this does not claim<a class="headerlink" href="#what-this-does-not-claim" title="Permanent link"></a></h2>
+<p>The mirror is a copy of what the Wayback Machine holds, which is a sample, not a
+census. Pages that were never crawled are gone for good. Pages behind forms,
+most forum software, and anything that was only ever in a mailing list are
+largely absent.</p>
+<p>Everything archived here was published openly on the public web by its authors,
+and is preserved for study and for the people who made it. If something here is
+yours and you would rather it were not, that is a reasonable thing to ask.</p>
+  </div>
+  <div class="pager">
+<a href="../the-people/index.html"><small>Previous</small>The people</a>  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__grid">
+      <div>
+        <h5>The shrine</h5>
+        <ul>
+          <li><a href="../../compendium/index.html">Read the compendium</a></li>
+          <li><a href="../../studio/index.html">Open the studio</a></li>
+          <li><a href="../../archive/index.html">Browse the archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Where this came from</h5>
+        <ul>
+          <li><a href="https://web.archive.org/web/2004/http://solarbotics.net/">solarbotics.net (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2006/http://www.beam-online.com/">beam-online.com (Wayback)</a></li>
+          <li><a href="https://web.archive.org/web/2010/http://www.beam-wiki.org/">beam-wiki.org (Wayback)</a></li>
+          <li><a href="https://archive.org/">The Internet Archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>On the work</h5>
+        <p style="margin:0;max-width:22rem;line-height:1.55">
+          Everything archived here was published openly by its authors and is
+          preserved for study. Every circuit in the studio is simulated from
+          device physics, not canned animation — the numbers it shows you are
+          the numbers it computed.
+        </p>
+      </div>
+    </div>
+    <p style="margin-top:2rem;opacity:.75">Built 2026-11-30. Long live BEAM.</p>
+  </div>
+</footer>
+<script>
+  document.getElementById('themebtn').addEventListener('click',function(){
+    var r=document.documentElement;
+    var t=r.dataset.theme==='light'?'dark':'light';
+    r.dataset.theme=t;
+    try{localStorage.setItem('beam-theme',t)}catch(e){}
+  });
+</script>
+</body>
+</html>

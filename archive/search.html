@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<title>Search the BEAM Archive</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/beam.css">
+<style>
+  .srch{display:flex;gap:.5rem;margin:1.6rem 0 .6rem;max-width:40rem}
+  .srch input{flex:1;background:var(--ink-800);border:1px solid var(--line-str);border-radius:8px;padding:.62rem .8rem;font:400 1rem var(--f-ui);color:var(--text)}
+  .srch input:focus{border-color:var(--copper);outline:none}
+  .hits{margin:1.4rem 0;display:grid;gap:.1rem}
+  .hit{padding:.75rem .85rem;border-radius:8px;border:1px solid transparent;display:block;border-bottom:1px solid var(--line)}
+  .hit:hover{background:var(--ink-800);border-color:var(--line-str)}
+  .hit h3{margin:0 0 .18rem;font-size:1rem;letter-spacing:0;color:var(--copper-br)}
+  .hit .u{font-family:var(--f-mono);font-size:.68rem;color:var(--text-faint);word-break:break-all;margin-bottom:.3rem}
+  .hit p{margin:0;font-size:.85rem;color:var(--text-dim);line-height:1.5}
+  mark{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(--text);border-radius:2px;padding:0 .1em}
+  .hostgrid{display:grid;gap:.1rem;margin:1.2rem 0}
+  .hostrow{display:grid;grid-template-columns:1fr auto auto auto auto;gap:.8rem;align-items:center;padding:.48rem .6rem;border-bottom:1px solid var(--line);font-family:var(--f-ui);font-size:.86rem}
+  .hostrow:hover{background:var(--ink-800)}
+  .hostrow b{font-weight:500;color:var(--copper-br)}
+  .hostrow span{font-family:var(--f-mono);font-size:.72rem;color:var(--text-faint);text-align:right;white-space:nowrap}
+  .filelist{font-family:var(--f-mono);font-size:.78rem}
+  .filerow{display:grid;grid-template-columns:1fr 7rem 5rem;gap:.6rem;padding:.26rem .5rem;border-bottom:1px solid var(--line);align-items:baseline}
+  .filerow:hover{background:var(--ink-800)}
+  .filerow i{font-style:normal;color:var(--text-faint);font-size:.7rem;text-align:right}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:1rem;margin:1.6rem 0}
+  .statgrid div{border-top:1px solid var(--line-str);padding-top:.6rem}
+  .statgrid b{display:block;font-family:var(--f-display);font-size:1.7rem;color:var(--phosphor);line-height:1.1;font-weight:500}
+  .statgrid span{font-family:var(--f-ui);font-size:.74rem;color:var(--text-dim)}
+  .provenance{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;padding:.6rem .85rem;background:var(--ink-700);border:1px solid var(--line-str);border-radius:8px;font-family:var(--f-mono);font-size:.72rem;color:var(--text-dim);margin-bottom:.8rem}
+  .provenance b{color:var(--amber);font-weight:500}
+  .viewer{width:100%;height:calc(100vh - 16rem);min-height:28rem;border:1px solid var(--line-str);border-radius:10px;background:#fff}
+  .muted{color:var(--text-faint);font-size:.85rem}
+</style>
+</head><body>
+<header class="site-head"><div class="site-head__in">
+  <a class="brand" href="../index.html"><span class="dot"></span>BEAM</a>
+  <nav class="nav">
+    <a href="../compendium/index.html">Compendium</a>
+    <a href="../studio/index.html">Studio</a>
+    <a href="index.html" aria-current="page">Archive</a>
+  </nav>
+</div></header>
+<main class="wrap" style="padding:2rem 0 4rem">
+  <p class="eyebrow">Archive search</p>
+  <form class="srch" id="searchform" role="search">
+    <input id="q" type="search" aria-label="Search the archive" placeholder="Search the archive">
+    <button class="btn btn--primary" type="submit">Search</button>
+  </form>
+  <p class="muted" id="note"></p>
+  <div class="hits" id="hits"></div>
+</main>
+<script type="module">
+import { search, highlight, fmtTs } from './js/archive.js';
+try { const t = localStorage.getItem('beam-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+const q0 = new URLSearchParams(location.search).get('q') || '';
+const input = document.getElementById('q');
+input.value = q0;
+document.getElementById('searchform').onsubmit = e => {
+  e.preventDefault();
+  const q = input.value.trim();
+  history.replaceState({}, '', 'search.html?q=' + encodeURIComponent(q));
+  run(q);
+};
+async function run(q) {
+  const note = document.getElementById('note'), out = document.getElementById('hits');
+  if (!q) { note.textContent = ''; out.innerHTML = ''; return; }
+  note.textContent = 'Searching…'; out.innerHTML = '';
+  const t0 = performance.now();
+  const { hits, meta, terms } = await search(q);
+  const ms = Math.round(performance.now() - t0);
+  if (!meta) { note.textContent = 'The search index has not been built yet.'; return; }
+  note.textContent = hits.length
+    ? `${hits.length} result${hits.length === 1 ? '' : 's'} across ${meta.ndocs.toLocaleString()} archived pages (${ms} ms).`
+    : `Nothing found for “${q}” in ${meta.ndocs.toLocaleString()} archived pages. The mirror is still filling in — try again later, or try a different word.`;
+  out.innerHTML = hits.map(h => `
+    <a class="hit" href="view.html?u=${encodeURIComponent(h.url)}">
+      <h3>${highlight(h.title, terms)}</h3>
+      <div class="u">${h.host} · ${fmtTs(h.ts)} · ${h.words.toLocaleString()} words</div>
+      <p>${highlight(h.snippet, terms)}</p>
+    </a>`).join('');
+}
+if (q0) run(q0); else input.focus();
+</script>
+</body></html>
