@@ -1,0 +1,120 @@
+<html>
+<head>
+	<title>Circuit Description</title>
+	<link href="/jwg-sb.css" type="text/css" rel="stylesheet" />
+</head>
+<body alink="#008000" link="#0000ff" vlink="#0000ff">
+
+<p align="right" style="border-bottom:2px solid gray">| 
+ <a href="default.htm">Back to Summary</a> |
+</p>
+
+<p><center><img src="media/BiDiTurbot2.gif" width="1141" /></center></p>
+
+<table width="700px" border="0">
+<tr>
+	<td valign="top" width="75"><img src="/images/notes.jpg" width="65" height="84" /></td>
+	<td valign="top">
+
+<h1>Bidirectional Turbot 2</h1>
+
+<p>"I made a new pulse generator circuit, which I am much more confident
+about. The XOR gate acts as a buffer, as it is hooked up. The
+capacitor at the input charges up slowly due to the pullup resistor.
+Once it has reached 1/2 Vcc, the output flips to Vcc. This causes the
+LED to turn on, indicating that sampling is occurring (the motor states
+will be 'locked' in as they are while the LED is off), and causes a
+second capacitor to start charging. Once that capacitor is at 1/2 Vcc,
+it turns on the final analog switch, and that shorts out the first
+capacitor. This ends the sampling, and the analog switch gets turned
+off instantly (essentially, since the capacitor keeping it on JUST got
+to 1/2 Vcc, and is now getting drained through the same resistor it
+was charged through)."</p>
+
+<p>"The two potentiometers combined set the duty cycle - the one on the
+left sets the time between samples, and the one on the right sets the
+length of the sample time."</p>
+
+<p> -- Ori Barbut</p>
+
+<h1>Bidirectional Turbot 2.1</h1>
+
+<p><center><img src="media/BiDiTurbot2-1.gif" width="645" height="398" /></center></p>
+
+<h1>Bidirectional Turbot 2.2</h1>
+
+<p><center><img src="media/BiDiTurbot2-2b.gif" width="673" height="395" /></center></p>
+
+<p>"Anyway to the Nu oscillator:"</p>
+ 
+<p>"Power up and the diode forces the input of the oscillator to the rails and the first few pulses are relatively long. But  the Nu oscillator circuit normally operates around the linear input region with small input swings and bursts of  oscillations during switching. The frequency is sensitive to gain changes which causes drift and instability of the sampling pulses.  In other words, this variation is not recommended." </p> 
+ 
+<p>"The monocore oscillator attached below is a much nicer circuit. I designed this circuit a long time ago for different application in a pulse multiplying circuit where the input pulse width determines the number of output pulses. It uses fewer components, is stable and has single clean switching transitions. In addition, the tilt switch can now be connected directly as a control input  (instead of through a diode) using pin 9 of the XOR to force the oscillator output high and sample the photobridges when the tilt switch is closed.    The timing waveform voltage swing is rail to rail. The timing of a short forced sample will be similar as it is during normal free running oscillation." </p> 
+  
+<p>"The XOR gate is normally non-inverting with positive feedback through the cap. The analog gate acts as an inverter turning on and connecting to Gnd when the control signal is high and discharges the input of the cap through the 100K pot which sets the pulse width.  When the analog gate is off, the input of the cap charges to Vcc through the 100K and the 1M pots in series which set the pulse frequency.  If desired, the pulse frequency can be made to depend only on the 1M pot by adding the diode shown in dashed lines." </p> 
+ 
+<p> "When the input of the cap reaches the threshold, the XOR output switches rapidly with the feedback cap driving the input through the threshold and resetting the charge on the cap through the XOR input protection diodes.  When the control signal on pin 9 goes positive, the XOR becomes an inverter and combined with the inverting analog gate, the circuit becomes a latch with a positive output state." </p> 
+ 
+<p> -- Wilf Rigter </p>
+
+<h1>Bidirectional Turbot 2.3</h1>
+
+<p><center><img src="media/BiDiTurbot2-3.gif" width="560" height="325" /></center></p>
+
+<h1>Bidirectional Turbot 2.5</h1>
+
+<p><center><img src="media/BiDiTurbot2-5.gif" width="722" height="326" /></center></p>
+
+<p> "One of the simplest current sensors uses a shunt resistor connected between the base and the emitter of a transistor. When the voltage drop across the shunt is greater than 500 mV the transistor turns on and the collector can be used to provide current limiting etc." </p>
+ 
+<p> "However 500 mv is a large drop and can influence the efficiency of a circuit like a motor driver." </p>
+ 
+<p> "If a transistor base can be biased on so that only a small increase in base emitter voltage is needed to turn on the transistor then the shunt resistor voltage drop can be greatly reduced and efficiency improved." </p>
+ 
+<p> "The I-mirror circuit in <a href="media/motor-load-v2.gif">motor overload sensor v2</a> uses this method.  This circuit assumes that the two transistors are identical so that the current (Ice) will be the same if the same voltage is applied between the base and the emitter (Vbe)." </p>
+ 
+<p> "The two transistors (Q1/Q2) should be the same type preferably from the same production batch." </p>
+ 
+<p> "In the top schematic, the load is disconnected and the current through the shunt resistor is 0 mA." </p> 
+ 
+<p> "Q2 is used as a amplified diode with the collector connected to the base." </p> 
+ 
+<p> "The current through the 100K resistor is about 45 uA which will generate a voltage drop (Vbe) of about 500 mV between the base and the emitter of Q2." </p>
+ 
+<p> "This voltage Vbe is also applied to the base of Q1. Given matched  characteristics, this Vbe results in a collector current Ice in Q1 being the same as Q2 (45 uA)." </p>
+ 
+<p> "Since the output resistor on the Q1 collector is 10K, Ice=45uA  results in a voltage drop of 0.45V." </p>
+ 
+<p> "Ok now look at the middle schematic with the load connected.  Let's assume that the over current  through the load is 200 mA. This results in a voltage drop across the shunt resistor of 60 mV.  That voltage also appears on the emitter of Q2 which causes the voltage on the base/collector to also rise by 60 mV." </p>
+ 
+<p> "This additional 60 mV on the base of Q1 causes Ice of Q1 to increase by 10 times." </p>
+ 
+<p> "450 uA through the 10K output resistor causes a voltage drop of 4.5V." </p> 
+ 
+<p> "A simple rule of thumb of the logarithmic relationship between Vbe and Ice for bipolar transistors is that, above 500 mV, every 60 mV of increase in Vbe causes the collector current (Ice) to increase by a factor of ten." </p> 
+ 
+<p> "The log curve of the I-mirror circuit causes the output voltage to change rapidly as the 
+200 mA overcurrent limit is approached." </p> 
+ 
+<p> "The 200 mA limit was chosen for the 74AC245 motor driver as a reasonable cutoff value above which the 245 output voltage collapses and  overheating might results." </p>
+ 
+<p> "If a 0.1 ohm shunt resistor is used, the current limit would be 600 mA , a good current limit for overload in a typical hobby servo motor." </p> 
+ 
+<p> "The lower schematic shows a variation that results in a linear relation between the shunt resistor voltage and the output voltage." </p>
+ 
+<p> "With the 100 ohm emitter resistor, Q1 acts as a voltage controlled current source. With a voltage drop of 60 mV across the shunt resistor, that same voltage appears across the 100 ohm resistor which results in a Ice of 600 uA and a drop across the 10K resistor of 6V.  However the maximum available voltage from the source is only 5V, so with Q1 saturated about 4.9V is dropped across the output resistor." </p> 
+ 
+<p> "These circuit show the extreme cases of no current and maximum current.  For currents in between the middle circuit would have an output voltage which rise logarithmically with the current through the shunt resistor. The lower circuit has an output voltage which changes linearly with the shunt current." </p>
+ 
+<p> "These are simple circuits and by no means accurate but are perfectly useful for beam applications." </p>
+
+<p> -- Wilf Rigter </p>
+
+</td>
+</tr>
+</table>
+
+
+
+</body>
+</html>

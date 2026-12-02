@@ -1,0 +1,135 @@
+<html>
+<head>
+	<title>Build Sheet</title>
+	<LINK href="/jwg-sb.css" type="text/css" rel="stylesheet">
+</head>
+<body alink="#008000" link="#0000ff" vlink="#0000ff">
+
+<p align="right" style="border-bottom:2px solid gray">|
+<a href="build_sheet.htm">Back to Build Sheet</a> |
+<a href="default.htm">Back to Summary</a> |
+</p>
+
+<h1>White Knight: Sumovore Mini-sumo Mods</h1>
+
+<span style="width:750px">
+
+<h2>Parts List</h2>
+
+1 - Sintra, 2 mm, White <br/>
+2 - Micro-switches salvaged from computer mouse <br/>
+2 - 9V Battery Snap Connectors (Radio Shack #270-325) <br/>
+1 - 5V to 24V DPDT Relay (Solarbotics RE1) <br/>
+
+<br/>
+<br/>
+
+</span>
+
+<table width="780px" Border="0px">
+<tr><td valign="top">
+	<p> <U>Building the Attack Sensor</U> </p>
+	<p> Glue the two micro-switches together so that the switching element are farthest away from each other. This is important because we want to increase our chances of the switches being triggered by spacing them apart. </p>
+	<p> Make the mounting bracket from the 2mm Sintra. The measurements are: 28mm length, 12mm height, 7mm width. </p>
+	<br/>
+</td>
+<td width="420px;" valign="top">
+	<a href="images/wk-75.jpg">
+	<img src="images/thumbs/wk-75.jpg" class="Build"/>
+	</a>
+</td></tr>
+
+<tr><td valign="top">
+	<p> Mark using the holes in between edge detector's 2 and 4 on the Sensor board. Mark using the farthest holes on the micro-switches. Drill 1/64" holes for the Sensor board screws, and 1/8" holes for the switches. </p>
+
+</td>
+<td width="420px;" valign="top">
+	<a href="images/wk-76.jpg">
+	<img src="images/thumbs/wk-76.jpg" class="Build"/>
+	</a>
+
+</td></tr>
+
+<tr><td valign="top">
+	<p> Solder the two switches together in parallel. This is so that the White Knight can make contact with an opponent from either the left or the right. Solder the in/out wires approximately 15 cm long. This has to be long enough to go up the sensor board and thru the length of the robot to the relays. </p>
+
+</td>
+<td width="420px;" valign="top">
+	<a href="images/wk-54.JPG">
+	<img src="images/thumbs/wk-54.JPG" class="Build"/>
+	</a>
+</td></tr>
+
+<tr><td valign="top">
+	<p> Build the over-drive circuit by soldering the relays, the micro-switches, and the 9V battery connectors. Leave two wires free to go to the Sumovore's main power lines. </p>
+	<p> This circuit switches the batteries from parallel to series when one of the micro-switches are tripped, effectively doubling the voltage. This circuit comes from the Junkbots, Bugbots and Bots on Wheels book (pp 270). </p> 
+	<p> The Sumovore's mainboard has a power regulator that then drops the voltage (either ~9V or 18V) to a standard 5V for the logic circuitry. The motors are run on the non-regulated power supply. The net result is that the robot doubles the power on the motors when it finds an opponent.</p>
+	<br/>
+</td>
+<td width="420px;" valign="top">
+	<a href="images/wk-55.JPG">
+	<img src="images/thumbs/wk-55.JPG" class="Build"/>
+	</a>
+	<a href="images/wk-56.JPG">
+	<img src="images/thumbs/wk-56.JPG" class="Build"/>
+	</a>
+</td></tr>
+
+<tr><td valign="top">
+	<p> Screw the bracket to the Sensor board.</p>
+</td>
+<td width="420px;" valign="top">
+	<a href="images/wk-78.jpg">
+	<img src="images/thumbs/wk-78.jpg" class="Build"/>
+	</a>
+
+</td></tr>
+
+<tr><td valign="top">
+	<p> Bend a paperclip position and use it to clip the switches to the bracket. This ensures alignment and adds strength. Glue the micro-switches to the bracket. </p>
+</td>
+<td width="420px;" valign="top">
+	<a href="images/wk-82.jpg">
+	<img src="images/thumbs/wk-82.jpg" class="Build"/>
+	</a>
+</td></tr>
+
+<tr><td valign="top">
+	<p> Put the Sumovore boards together and test out the over-drive circuit and the motors. Assuming everything is working, be very pleased.</p>
+</td>
+<td width="420px;" valign="top">
+	<a href="images/wk-59.jpg">
+	<img src="images/thumbs/wk-59.jpg" class="Build"/>
+	</a>
+</td></tr>
+
+<tr><td valign="top">
+	<p> When you go to attach the steel plate, <b>do not</b> fully tighten the screws. Leave the screws somewhat loose so that the plate can activate the switches. </p>
+</td>
+<td width="420px;" valign="top">
+	<a href="images/wk-84.jpg">
+	<img src="images/thumbs/wk-84.jpg" class="Build"/>
+	</a>
+</td></tr>
+
+</table>
+
+<h2>Lessons Learned:</h2>
+
+<p> 1) Accuracy. My setup depended upon two micro-switches (from a mouse) mounted on the edge detector board. The accuracy was in large part determined by the tension on the scoop and the rigidity of the edge board. If either of these were too loose or too tight, the sensor would either be hard on or not trip at all. </p> 
+
+<p> 2) Longevity. We burned out two sets of micro-switches before trying out a series resistor. The value we used was 47K, placed before the switch. If I was to do this again, I would use switches other than those from a mouse as they appear to be unable to handle the current.</p>
+
+<p> <b>-- Updated --</b> 2) Longevity. Using the switches to bounce from 9V to 18V and then back sometimes burned out the switches. Adding the series resistor decreased but did not resolve the problem. I discussed this in some depth with John M. and Grant at ECRG. The hypothesis is that the relays are creating back EMF which then burned out my switches. I have no way of conclusively testing this, but I will say that adding a diode in series from the switch to the relay appears to have fixed the problem. </p>
+
+<p> 3) Power filtration. The L2937 does not do a good job of filtering the GM8’s at 18V. I have had all sorts of odd issues, including possibly burning out the chips. Before ECRG, I was thinking of upping the 1000 uF capacitor, adding an input capacitor, and adding caps to the motors. Ori showed me his power setup at ECRG and described it on the Y!G Sumovore list. I am going to try it on the next White Knight. </p>
+
+<p> 4) Powering the relays. I ran the power from the batteries to the relay because I wanted to change the Sumovore as little as possible. In doing so, the "attack sensor" relays are always active. There is no power switch to disable it, and the relay is constantly picking up even though the rest of the robot is off. </p>
+
+<p> One final thought is to take the bite out of the change from 9V to 18V. One way to do this is to use a capacitor on the relay output.  When triggered, the relay would rapidly charge the cap from 9V to 18V. Then, the capacitor drops from 18V to 9V when the relay releases. Hopefully, this would be gentler on the rest of the electronics. But, the question becomes, what size capacitor to use? My guess is that 1000 uF would give a good balance between being responsive and buffered. </p>
+
+
+<hr/>
+
+</body>
+</html>

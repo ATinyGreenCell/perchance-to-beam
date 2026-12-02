@@ -1,0 +1,42 @@
+<html>
+<head>
+	<title>Circuit Description</title>
+	<link href="/jwg-sb.css" type="text/css" rel="stylesheet" />
+</head>
+<body alink="#008000" link="#0000ff" vlink="#0000ff">
+
+<p align="right" style="border-bottom:2px solid gray">| 
+ <a href="default.htm">Back to Summary</a> |
+</p>
+
+<table width="700px" border="0">
+<tr>
+	<td valign="top" width="75"><img src="/images/notes.jpg" width="65" height="84" /></td>
+	<td valign="top">
+
+<h1>Sarah Turbot Circuit Description</h1>
+
+<p><center><img src="images/sarah-cs.gif" width="415" height="475"/></center></p>
+
+<p> Nv(11,9) and Nv(8,12) form a Bicore, and hold the up/down state. If the robot is up, the tilt sensor signals Nv(8,12). The Nv becomes active. If the robot tips back over within the time-out, then the tilt sensor signals Nv(11,9). If more than three and a half seconds elapses, the Turbot automatically switches. Nv(11,9) sends either a high or low signal to a light-sensitive Bicore. </p>
+
+<p> The light-sensitive Bicore is on Nv(2,18) and Nv(17,3). The resistors are CdS cells. The neurons switch from Nv- (negative phototaxis) to Nv+ (positive phototaxis). </p>
+
+<p> Nv(2,18) and Nv(17,3) signal (e.g. charge to Vcc) two Nu- neurons, Nu(4,16) and Nu(15,5). These neurons have pull-down resistors on the inputs, and discharge in about 70 milliseconds (100K resistor with 1uF capacitor). That is to say, the Nu- will be active providing that no more than 70 ms elapses between signals from the light Bicore. </p>
+
+<p><center><img src="images/sarah-bm.gif" width="297" height="341"/></center></p>
+
+<p> If the light is balanced and bright enough (about room level), the light-sensitive Bicore duty-cycle is about equal. The Bicore is pumping up the Nus faster than they are discharging, both Nus are active. The motors spin forward. </p>
+
+<p> If one side is brighter, the duty-cycle changes. If the change is enough, one Nu will not be recharged fast enough. The corresponding motor will spin in reverse. The Turbot will turn. </p>
+
+<p> This works the same whether the robot is right-side up or up-side down. This is because the main variable is the duty-cycle, which is effectively inverted when upside-down. Even if it is inverted, however, if it is still roughly 50-50, then the robot will still move forward. </p>
+
+</td>
+</tr>
+</table>
+
+
+
+</body>
+</html>

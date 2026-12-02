@@ -1,0 +1,50 @@
+<html>
+<head>
+	<title>Circuit Description</title>
+	<link href="/jwg-sb.css" type="text/css" rel="stylesheet" />
+</head>
+<body alink="#008000" link="#0000ff" vlink="#0000ff">
+
+<p align="right" style="border-bottom:2px solid gray">| 
+ <a href="default.htm">Back to Summary</a> |
+</p>
+
+<table width="700px" border="0">
+<tr>
+	<td valign="top" width="75"><img src="/images/notes.jpg" width="65" height="84" /></td>
+	<td valign="top">
+
+<h1>Scuff Circuit</h1>
+
+<p><center><img src="images/jwg_tlatch_v3c.gif" style="width:603px;height:342;"/></center></p>
+
+<br/><p> Scuff uses a circuit I call a Solar Turbot Latch. The concept is to select a motion and latch that motion for the solar engine firing duration. Given the motor startup consumes the most current, latching instead of stopping and restarting the motor is more efficient.</p>
+
+<p> When charging, the 10K pull-up resistor disables the 74AC245 chip (pin 19). It also holds the photo voltage divider high, keeping the buffers from oscillating. </p>
+
+<p> The solar engine enables both voltage dividers when it fires. The signal passes over the 100K resistors to the buffers. The 100K resistor at 0.01uF capacitor on pin 19 forms an Nu- neuron. It provides a millisecond delay, giving the voltage divider and buffer just enough time to decide the direction.</p>
+
+<p> After a millisecond, the 74AC245 enables. The buffers’ outputs, tied to their inputs, latch the signal. A second set of buffers sits between the latch and the motor, keeping the motors from interfering with the latch. </p>
+
+<p> The Left/Right buffers and transistor inverter ensure that the two motors run in different directions (either Vcc/Gnd or Gnd/Vcc). The Up/Down buffer flips the shared motor input between Vcc or Gnd. One motor will spin either forward or reverse. </p>
+
+<p> When the Miller solar engine resets, the Vcc pulse turns off the voltage divider. It immediately disables the 74AC245 via buffer (2, 18). The turbot rests and charges.</p>
+
+<br/><p> Wilf Rigter refined this circuit. Scuff uses efficient worm gear motors. These draw around 35 mA. For more power hungry motors, Wilf recommended adding the following between the buffer outputs and the motors. </p>
+
+<p><center><img src="images/half-bridge.gif" style="width:233px;height:217px;"/></center></p>
+
+<p> Wilf wrote: It is best described as a "complementary emitter follower half bridge".  The first part describes the actual components used (bipolar transistors), their configuration (emitter output), and non-inverting logic (follower). The "half bridge" describes its use as bidirectional power driver. </p>
+
+<h2>Wiring Diagram:</h2>
+
+<p><img src="images/jwg_tlatch_wiring.gif" style="width:493; height:600" /></p>
+
+</td>
+</tr>
+</table>
+
+
+
+</body>
+</html>

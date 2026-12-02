@@ -1,0 +1,58 @@
+<html>
+<head>
+	<title>Planning Notes</title>
+	<link href="/jwg-sb.css" type="text/css" rel="stylesheet" />
+</head>
+<body alink="#008000" link="#0000ff" vlink="#0000ff">
+
+<p align="right" style="border-bottom:2px solid gray">| 
+ <a href="default.htm">Back to Summary</a> |
+</p>
+
+<table width="700px" border="0">
+<tr>
+	<td valign="top" width="75"><img src="/images/notes.jpg" width="65" height="84" /></td>
+	<td valign="top">
+
+<h1>Abcore Rover Planning Notes</h1>
+
+<P> Steve Jones has had Abcore boards made up and thoughtfully shared some with us. The boards have a sharp blue mask, and I want the boards to have a prominent, decorative place on the robot. Reverse on load and automatic biasing are the two aspects of the Abcore that I want to test out. </p>
+
+<P> We have noticed that the GM7s are good at causing noise on load. The Bicore in Head Boy will reverse often before the limit switch trips because of this. Therefore, we will use GM7s and place them so that the drive wheels can get stuck against obstacles. The goal is to have the Abcore detect when the drive wheels become stuck, and reverse the rover. </p>
+
+<P> For automatic biasing, we will have the Abcores setup to pull the Rover forward by default. Reverse is the only signal sent from the Nervous Net to the Abcores. </p>
+
+<h2>Schematic</h2>
+
+<p> <img src="images/abcore_rover.png" width="520" height="289" /> </p>
+
+<p> The motors are connected to a forward-biased Abcore. When there is no input, 
+the ABcore drives the motors forward (unless the motor experiences a very 
+heavy load). When the input is low, the motor is reversed.</p>
+
+<p> A grounded Bicore tristates the enable line. When the 
+disabled, there is no input to the Abcore, and the rover moves forward. When 
+enabled, the other half of the 74ac240 is a BeamAnt.</p>
+
+<p> The BeamAnt drives the Abcore's input and reverses the motor. Since only one 
+Abcore is triggered at a time, the Abcores move in a direction opposite each 
+other.</p>
+
+<p> The behavior is as follows: a period of forward motion ('240 tristated), a 
+period of in place light seeking ('240 enabled), then back to lunging toward 
+the light by moving forward. </p> 
+
+<h2>Advancing Thoughts</h2>
+
+<p> Another area that I have been thinking about is fault tolerance in a Nervous Net. You can break the Net down into four functional layers: Abcore for roaming and obstacle detection; slave Bicore for driving the motor inputs; master Bicore for light seeking; grounded Bicore for toggling between light seeking and roving (tristating the M/S Bicores). Excepting the Abcores, the link between any of the layers can break down and the Rover could continue to function. </p>
+
+<p> In addition to the general fault tolerance of the Nervous Net, I am struck by the resemblance to the Subsumption architecture. In Rodney Brooks Subsumption papers, he discusses several layers including Avoid, Wander, and Explore. The Abcores handle Avoid in the crudest sense (hit, backup, turn). The slave Bicore handles wander, periodically sending signals to the Abcores. In lower light levels, the phototropic master Bicore covers Explore, signaling to the slave Bicore to seek out sources of brighter light. This is a rough characterization, of course, but it does suggest the possibility of implementing a more complex Subsumption behavior set using a Beam Nervous Net. </p>
+
+</td>
+</tr>
+</table>
+
+
+
+</body>
+</html>

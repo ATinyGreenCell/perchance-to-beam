@@ -1,0 +1,163 @@
+<html><!-- #BeginTemplate "/Templates/beam-template1.dwt" -->
+
+<head>
+<meta name="keywords" content="beam, robots, robot, bots, solar, solar engine, photovore, symet, walker, robotics, RC models, spider, libelle, ant, RC">
+<!-- #BeginEditable "head" --> 
+<meta name="title" content="MV BEAM">
+<!-- #EndEditable -->
+<style>
+</style>
+<link rel="stylesheet" href="beam.css">
+</head>
+
+<body background="images/bg.jpg" tppabs="http://home.wanadoo.nl/m.m.avos/images/background.jpg">
+<div align="left"> 
+	<table border="0" width="641" cellspacing="0" cellpadding="0">
+		<tr> 
+			<td width="631"> 
+				<h1 align="center"><!-- #BeginEditable "nav_head" --><span class="nav_head">C-basic 
+					program</span><!-- #EndEditable --></h1>
+			</td>
+		</tr>
+		<tr> 
+			
+      <td width="631"><a href="index.htm" tppabs="http://home.wanadoo.nl/m.m.avos/index.htm">Main</a>&nbsp;&nbsp; 
+        <a href="beam.htm" tppabs="http://home.wanadoo.nl/m.m.avos/beam.htm">Beam</a>&nbsp;&nbsp; 
+        <a href="me.htm" tppabs="http://home.wanadoo.nl/m.m.avos/me.htm">About 
+        me</a>&nbsp;&nbsp; <a href="symets.htm" tppabs="http://home.wanadoo.nl/m.m.avos/symets.htm">Symets</a>&nbsp;&nbsp; 
+        <a href="photovores.htm" tppabs="http://home.wanadoo.nl/m.m.avos/photovores.htm">Photovores</a>&nbsp;&nbsp; 
+        <a href="others.htm" tppabs="http://home.wanadoo.nl/m.m.avos/others.htm">Others</a>&nbsp;&nbsp; 
+        <a href="walkers.htm" tppabs="http://home.wanadoo.nl/m.m.avos/walkers.htm">Walkers</a>&nbsp;&nbsp; 
+        <a href="rc-models.htm" tppabs="http://home.wanadoo.nl/m.m.avos/rc-models.htm">RC-models</a>&nbsp;&nbsp; 
+        <a href="links.htm" tppabs="http://home.wanadoo.nl/m.m.avos/links.htm">Links</a>&nbsp;&nbsp; 
+        <a href="mailto:m.m.avos@&#8230;">Mail</a></td>
+		</tr>
+	</table>
+</div>
+<p>&nbsp;</p>
+<!-- #BeginEditable "body" --> 
+<table width="99%" border="0" height="357">
+	<tr> 
+		<td>'***********************************************************************<br>
+			' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LEGTEST9<br>
+			' '**********************************************************************<br>
+			define legs byteport[1]<br>
+			define botsl port[9]<br>
+			define botsr port[11]<br>
+			define t byte<br>
+			define tel byte<br>
+			define tijd byte<br>
+			define stap byte<br>
+			define bots byte 
+			<p>tijd = 8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+				time between pulses<br>
+				legs = 0<br>
+				stap=0</p>
+			<p>#vooruitlopen &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+				walk ahead <br>
+				bots = 0<br>
+				legs = &amp;B010101 : pause tijd :if not botsl or not botsr then botsing<br>
+				legs = &amp;B101001 : pause tijd :if not botsl or not botsr then botsing<br>
+				legs = &amp;B101010 : pause tijd :if not botsl or not botsr then botsing<br>
+				legs = &amp;B010110 : pause tijd :if not botsl or not botsr then botsing<br>
+				stap = stap + 1<br>
+				goto vooruitlopen</p>
+			<p>end</p>
+			<p>' ********************* ROUTINES *************************</p>
+			<p>#botsing &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+				bumped into someting and direction ?<br>
+				if not botsl then uitwijklinks<br>
+				if not botsr then uitwijkrechts</p>
+			<p>#uitwijklinks &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+				backoff left<br>
+				BOTS = 1<br>
+				gosub geluid1<br>
+				gosub neutraal<br>
+				gosub achteruit<br>
+				gosub neutraal<br>
+				gosub links<br>
+				gosub links<br>
+				gosub neutraal<br>
+				goto vooruitlopen</p>
+			<p><br>
+				#uitwijkrechts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+				backoff right<br>
+				BOTS = 2<br>
+				gosub geluid1<br>
+				gosub neutraal<br>
+				gosub achteruit<br>
+				gosub neutraal<br>
+				gosub rechts<br>
+				gosub rechts<br>
+				gosub neutraal<br>
+				goto vooruitlopen</p>
+			<p><br>
+				#achteruit &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+				backoff straight<br>
+				FOR T =1 TO 3<br>
+				legs = &amp;B010110 : pause tijd<br>
+				legs = &amp;B101010 : pause tijd<br>
+				legs = &amp;B101001 : pause tijd<br>
+				legs = &amp;B010101 : pause tijd<br>
+				NEXT T<br>
+				if stap &lt; 5 then gosub kwaad<br>
+				STAP = 0<br>
+				return</p>
+			<p>#neutraal &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+				legs neutral<br>
+				legs = 0<br>
+				return</p>
+			<p>#links &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'left 
+				<br>
+				legs = &amp;B100110 : pause tijd<br>
+				legs = &amp;B011010 : pause tijd<br>
+				legs = &amp;B011001 : pause tijd<br>
+				legs = &amp;B100101 : pause tijd<br>
+				RETURN</p>
+			<p>#rechts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'right<br>
+				legs = &amp;B011010 : pause tijd<br>
+				legs = &amp;B100110 : pause tijd<br>
+				legs = &amp;B100101 : pause tijd<br>
+				legs = &amp;B011001 : pause tijd<br>
+				RETURN</p>
+			<p>#KWAAD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'angry 
+				sound <br>
+				gosub neutraal<br>
+				gosub geluid2<br>
+				IF BOTS = 1 THEN GOSUB DRAAILINKS ELSE GOSUB DRAAIRECHTS<br>
+				RETURN</p>
+			<p>#DRAAILINKS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'turn 
+				left <br>
+				FOR T = 1 TO 3<br>
+				GOSUB LINKS<br>
+				NEXT T<br>
+				return</p>
+			<p>#DRAAIRECHTS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'turn 
+				right <br>
+				FOR T = 1 TO 3<br>
+				GOSUB RECHTS<br>
+				NEXT T<br>
+				RETURN</p>
+			<p>#geluid1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'sound 
+				1 <br>
+				beep 77,10,1:beep 77,10,0 <br>
+				return</p>
+			<p>#GELUID2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'sound 
+				2 <br>
+				for t = 1 to 7 <br>
+				for tel = 1 to 7<br>
+				beep 77,1,1<br>
+				next tel<br>
+				pause 10<br>
+				next t<br>
+				return</p>
+			<p></p>
+		</td>
+	</tr>
+</table>
+<!-- #EndEditable --> 
+<p><a href="index.htm"><img src="images/knop_main.gif" width="331" height="39" border="0"></a></p>
+</body> 
+<!-- #EndTemplate --></html>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

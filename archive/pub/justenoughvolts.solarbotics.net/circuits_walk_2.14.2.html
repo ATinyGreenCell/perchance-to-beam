@@ -1,0 +1,515 @@
+<HTML>
+<!--This file created 12/17/02 7:00 PM by Claris Home Page version 3.0-->
+<HEAD>
+   <TITLE>The Walker 2:14:2 circuit</TITLE>
+   <META NAME=GENERATOR CONTENT="Claris Home Page 3.0">
+   <X-CLARIS-WINDOW TOP=49 BOTTOM=701 LEFT=18 RIGHT=891>
+   <X-CLARIS-TAGVIEW MODE=minimal>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<P><TABLE BORDER=0 WIDTH="100%">
+   <TR>
+      <TD VALIGN=top WIDTH=150>
+         <P><TABLE BORDER=1 WIDTH="100%">
+            <TR>
+               <TD>
+                  <P><A HREF="default.htm"><IMG SRC="pix/logo.jpg" ALT="logo" WIDTH=150 HEIGHT=60 BORDER=0 ALIGN=middle></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>&nbsp;</FONT><A HREF="default.htm"><FONT SIZE="-1">Home</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_down.gif" ALT="V" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT><FONT SIZE="-2">
+                  </FONT><A HREF="circuits.html"><FONT SIZE="-1">Circuits</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="circuits_walk_2.14.1.html"><FONT SIZE="-1">Walker
+                  2:14:1</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="-2"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><FONT SIZE="-1">Walker 2:14:2</FONT></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="-2"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="pcb.html"><FONT SIZE="-1">PCB
+                  "art"</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT><FONT SIZE="-2">
+                  </FONT><A HREF="bots.html"><FONT SIZE="-1">My
+                  robots</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT><FONT SIZE="-2">
+                  </FONT><A HREF="uC.html"><FONT SIZE="-1">uC-based
+                  stuff</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="-2"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="legal.html"><FONT SIZE="-1">Legalities</FONT></A></P>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+      </TD>
+      <TD WIDTH=30>
+         <P></P>
+      </TD>
+      <TD VALIGN=top>
+         <P><FONT SIZE="+2"><B>Walker 2:14:2<BR>
+         </B></FONT><FONT SIZE="-1">74*14 quadcore with reversible
+         74*240 motor drive<BR>
+         </FONT>
+         
+         <HR>
+         
+         <BR>
+         This <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+         started out the way so many of my projects do -- as a
+         bastardization of several of Wilf's <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>s.
+         I started with Wilf's auto-startup <A HREF="http://encyclobeamia.solarbotics.net/articles/quadcore.html" TARGET="_blank">quadcore</A>,
+         and was just going to build it the way Wilf presented
+         it:</P>
+         
+         <CENTER><IMG SRC="pix/wilf_AutoPNCuCore.gif" ALT="Wilf's auto-initializing quadcore" WIDTH=374 HEIGHT=267 ALIGN=bottom></CENTER>
+         
+         <P>Later, it occurred to me that building this wouldn't
+         really represent much of a "step up" from the <A HREF="circuits_walk_2.14.1.html">Walker
+         2:14:1</A> <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+         -- the <A HREF="http://encyclobeamia.solarbotics.net/articles/driver.html" TARGET="_blank">driver</A>
+         circuitry is different, but the same functionality is
+         provided ("vanilla" 2-motor walker). So instead, I grafted
+         on <A HREF="http://encyclobeamia.solarbotics.net/articles/driver.html" TARGET="_blank">driver</A>
+         circuitry from another of Wilf's posted <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>s:</P>
+         
+         <CENTER><IMG SRC="pix/wilf_rev_mpnc_walker_schem.gif" ALT="Wilf's reversing self-initializing quadcore" WIDTH=425 HEIGHT=243 ALIGN=bottom></CENTER>
+         
+         <P>Here, notice that the two "spare" <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74*14</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/inverter.html" TARGET="_blank">inverter</A>s
+         (so sadly wasted in the <A HREF="circuits_walk_2.14.1.html">Walker
+         2:14:1</A> <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit
+         </A>) are put to use implementing reversing logic; this
+         logic is implemented via the enable inputs of the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240">74*240</A>.
+         Wanting to keep the ability to swap timing <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>s
+         in &amp; out (note that this diagram shows variable
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>s
+         to allow for balancing each motor's run duration in each
+         direction), I merged the core of Wilf's first <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+         with the reversing logic and <A HREF="http://encyclobeamia.solarbotics.net/articles/driver.html" TARGET="_blank">driver</A>
+         circuitry of the second diagram.</P>
+         
+         <P>Here's a <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+         diagram for this hybrid (indicator <A HREF="http://encyclobeamia.solarbotics.net/articles/led.html" TARGET="_blank">LED</A>s
+         and associated current-limiting <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>s
+         not shown for clarity):</P>
+         
+         <CENTER><IMG SRC="pix/walker_2.14.2_circuit.gif" ALT="Walker 2:14:2 circuit" WIDTH=475 HEIGHT=219 X-CLARIS-USEIMAGEWIDTH X-CLARIS-USEIMAGEHEIGHT BORDER=0 ALIGN=bottom></CENTER>
+         
+         <P>Note that here, as in the second of Wilf's diagrams
+         ("Reversing MPNC uCore") above, motor 1 must be the walker's
+         front motor, and motor 2 must be the walker's rear
+         motor.</P>
+         
+         <P><TABLE BORDER=1 CELLSPACING=1>
+            <TR>
+               <TD WIDTH=150>
+                  <P><A NAME="walker_2.14.2_PCB"></A>Here's the
+                  life-size <A HREF="http://encyclobeamia.solarbotics.net/articles/pcb.html" TARGET="_blank">PCB</A>
+                  "artwork" for the Walker 2:14:2 circuit (if you
+                  have a 72 DPI display). A higher-res (x4) version
+                  is available <A HREF="pix/walker_2.14.2_pcb_big.gif">here</A>.</P>
+               </TD>
+               <TD>
+                  <CENTER><IMG SRC="pix/walker_2.14.2_pcb.gif" ALT="Walker 2:14:2 pcb (life-size)" WIDTH=140 HEIGHT=100 X-CLARIS-USEIMAGEWIDTH X-CLARIS-USEIMAGEHEIGHT ALIGN=bottom></CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD WIDTH=150>
+                  <P>Here are pictures of the top and bottom of a
+                  populated Walker 2:14:2 <A HREF="http://encyclobeamia.solarbotics.net/articles/pcb.html" TARGET="_blank">PCB</A>
+                  (an earlier version than what's shown in the
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/pcb.html" TARGET="_blank">PCB</A>
+                  "art"), on a 1/4" grid.</P>
+                  
+                  <P></P>
+               </TD>
+               <TD>
+                  <P><TABLE BORDER=0 CELLSPACING=1>
+                     <TR>
+                        <TD>
+                           <CENTER><A HREF="pix/walker_2.14.2_top.jpg" TARGET="_blank"><IMG SRC="pix/walker_2.14.2_top_thumb.gif" ALT="Walker 2:14:2 PCB top" WIDTH=100 HEIGHT=100 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+                        </TD>
+                        <TD WIDTH=30>
+                           <P></P>
+                        </TD>
+                        <TD>
+                           <CENTER><A HREF="pix/walker_2.14.2_bottom.jpg" TARGET="_blank"><IMG SRC="pix/walker_2.14.2_bottom_thumb.gif" ALT="Walker 2:14:2 PCB bottom" WIDTH=100 HEIGHT=100 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+         
+         <P>Here's how to lay out the components on a Walker 2:14:2
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/pcb.html" TARGET="_blank">PCB</A>
+         (with a 72 DPI display, these images are 2 times the size of
+         the actual <A HREF="http://encyclobeamia.solarbotics.net/articles/pcb.html" TARGET="_blank">PCB</A>):</P>
+         
+         <CENTER><IMG SRC="pix/walker_2.14.2_components.gif" ALT="component layout" WIDTH=555 HEIGHT=215 X-CLARIS-USEIMAGEWIDTH X-CLARIS-USEIMAGEHEIGHT BORDER=0 ALIGN=bottom></CENTER>
+         
+         <P>&nbsp;</P>
+         
+         <P><B>Parts list -- required items</B><TABLE BORDER=1>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P><B>Part ID</B></P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P><B># required</B></P>
+               </TD>
+               <TD>
+                  <P><B>Description</B></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>C1</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>2</P>
+               </TD>
+               <TD>
+                  <P>0.22 uF filter <A HREF="http://encyclobeamia.solarbotics.net/articles/capacitor.html" TARGET="_blank">capacitor</A>s</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>C2</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>1</P>
+               </TD>
+               <TD>
+                  <P>10 uF <A HREF="http://encyclobeamia.solarbotics.net/articles/capacitor.html" TARGET="_blank">capacitor</A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>C3</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>4</P>
+               </TD>
+               <TD>
+                  <P>0.47 uF monolithic <A HREF="http://encyclobeamia.solarbotics.net/articles/capacitor.html" TARGET="_blank">capacitor</A>s
+                  (for <A HREF="http://encyclobeamia.solarbotics.net/articles/quadcore.html" TARGET="_blank">quadcore</A>
+                  timing)</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>D1</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>2</P>
+               </TD>
+               <TD>
+                  <P>1N4148 small signal <A HREF="http://encyclobeamia.solarbotics.net/articles/diode.html" TARGET="_blank">diode</A>s
+                  (or similar)</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>R1</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>4</P>
+               </TD>
+               <TD>
+                  <P>1 MOhm <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>s
+                  (for <A HREF="http://encyclobeamia.solarbotics.net/articles/quadcore.html" TARGET="_blank">quadcore</A>
+                  timing)</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>R2</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>1</P>
+               </TD>
+               <TD>
+                  <P>2.7 MOhm <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>R3</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>1</P>
+               </TD>
+               <TD>
+                  <P>100 KOhm <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>J</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>1</P>
+               </TD>
+               <TD>
+                  <P>2-pin jack</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P><A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74*14</A></P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>1</P>
+               </TD>
+               <TD>
+                  <P>Hex <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+                  inverter</A> IC for <A HREF="http://encyclobeamia.solarbotics.net/articles/quadcore.html" TARGET="_blank">quadcore</A>
+                  and reverser logic (I recommend the 74HC14)</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P><A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240">74*240</A></P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>1</P>
+               </TD>
+               <TD>
+                  <P><A HREF="http://encyclobeamia.solarbotics.net/articles/driver.html" TARGET="_blank">Motor
+                  driver</A> IC (I recommend the 74AC240)</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>8-pin <A HREF="http://encyclobeamia.solarbotics.net/articles/dip.html" TARGET="_blank">DIP</A></P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>1</P>
+               </TD>
+               <TD>
+                  <P>8-pin <A HREF="http://encyclobeamia.solarbotics.net/articles/dip.html" TARGET="_blank">DIP</A>
+                  component socket</P>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+         
+         <P><B>Parts list -- optional items (indicator LEDs w/
+         resistors) </B><TABLE BORDER=1>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P><B>Part ID</B></P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P><B># required</B></P>
+               </TD>
+               <TD>
+                  <P><B>Description</B></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>D2</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>4</P>
+               </TD>
+               <TD>
+                  <P>Green T-1 <A HREF="http://encyclobeamia.solarbotics.net/articles/led.html" TARGET="_blank">LED</A>s</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>D3</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>4</P>
+               </TD>
+               <TD>
+                  <P>Red T-1 <A HREF="http://encyclobeamia.solarbotics.net/articles/led.html" TARGET="_blank">LED</A>s</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>D4</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>1</P>
+               </TD>
+               <TD>
+                  <P>Blue or Yellow T-1 <A HREF="http://encyclobeamia.solarbotics.net/articles/led.html" TARGET="_blank">LED</A>
+                  (see below)</P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center WIDTH=50>
+                  <P>R4</P>
+               </TD>
+               <TD ALIGN=center WIDTH=90>
+                  <P>7</P>
+               </TD>
+               <TD>
+                  <P>1 KOhm <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A></P>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+         
+         <P>The values for C3 and R1 determine the <A HREF="http://encyclobeamia.solarbotics.net/articles/neuron.html" TARGET="_blank">neuron</A>
+         firing times -- these are functions of the gear motors you
+         use, the voltage you're running this <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+         at, and the length of your walker's legs. I use Mac floppy
+         eject motors (which are efficient, if a bit slow) and run
+         the <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+         at 5V, and find that C3 = 0.47 uF and R1 = 1 MOhm works well
+         for me. Your mileage may vary.</P>
+         
+         <P>The values for C2 and R2 govern the amount of time your
+         walker spends in reverse; using the listed values results in
+         about 10 seconds of reverse (at 5V). The value for R3
+         governs how long it takes to sense a reversing switch
+         "touch" (i.e., it protects you against a "noisy" sensor). If
+         you're connecting this card to a "springy" touch sensor,
+         there's no need to mess with this value; if you're using a
+         less-noisy sensor (like the <A HREF="http://library.solarbotics.net/pieces/assy_sensors_prox.html#ir" TARGET="_blank">Sharp
+         IR proximity sensor</A>), you'll want to reduce the value of
+         R3, or replace R3 with a jumper wire. For what it's worth,
+         with R3 = 100K and C2 = 10 uF, the minimum closing time to
+         start reversing is about 1 second.</P>
+         
+         <P>Note that the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14" TARGET="_blank">74*14</A>
+         and <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240" TARGET="_blank">74*240</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/ic.html" TARGET="_blank">IC</A>s
+         are "socketed," both to protect the <A HREF="http://encyclobeamia.solarbotics.net/articles/ic.html">IC</A>s
+         during soldering, and to allow for experimentation with
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/ic.html" TARGET="_blank">IC</A>
+         subfamily. Similarly, the timing <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>s
+         and filter <A HREF="http://encyclobeamia.solarbotics.net/articles/capacitor.html" TARGET="_blank">capacitor</A>s
+         are plugged into individual sockets to allow for
+         tinkering.</P>
+         
+         <P>As is mentioned <A HREF="bots_walk_overview.html#interconnect">elsewhere</A>,
+         the 8-pin <A HREF="http://encyclobeamia.solarbotics.net/articles/dip.html" TARGET="_blank">DIP</A>
+         socket allows a variety of "brain" cards to be swapped on
+         and off a given walker.</P>
+         
+         <P>The other components (8 green and red <A HREF="http://encyclobeamia.solarbotics.net/articles/led.html" TARGET="_blank">LED</A>s,
+         and 6 associated 1 K <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>s
+         ) are there to show you when a given <A HREF="http://encyclobeamia.solarbotics.net/articles/neuron.html" TARGET="_blank">neuron</A>
+         is active.</P>
+         
+         <P><TABLE BORDER=1 CELLSPACING=1 WIDTH="100%">
+            <TR>
+               <TD BGCOLOR="#CCCCFF">
+                  <CENTER>For more information...</CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><BR>
+                  You can think of this <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+                  in two parts -- <A HREF="http://encyclobeamia.solarbotics.net/articles/quadcore.html" TARGET="_blank">quadcore</A>
+                  and <A HREF="http://encyclobeamia.solarbotics.net/articles/driver.html" TARGET="_blank">driver</A>.
+                  The <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14" TARGET="_blank">74*14</A>
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/quadcore.html" TARGET="_blank">quadcore</A>
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+                  is explained <A HREF="http://www.solarbotics.net/bftgu/starting_nvnet_quadcore.html">here</A>;
+                  while the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240" TARGET="_blank">74*240</A>
+                  reversing <A HREF="http://encyclobeamia.solarbotics.net/articles/driver.html" TARGET="_blank">driver</A>
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+                  is explained <A HREF="http://library.solarbotics.net/circuits/driver_240.html">here</A>.
+                  Note that Wilf pointed out an error in both my
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>
+                  diagram and <A HREF="http://encyclobeamia.solarbotics.net/articles/pcb.html" TARGET="_blank">PCB</A>
+                  "art"; this has now been corrected (thanks,
+                  Wilf!).</P>
+                  
+                  <P>Andrew Miller used to have a site up with a
+                  walker tutorial; his tutorial was adopted by Bram
+                  Van Zolen <A HREF="http://vsim.freeservers.com/amiller/microcore.html">here</A>
+                  when Andrew shut down his site. Andrew's tutorial
+                  is educational, but pretty font-intensive. Less
+                  "busy" versions are <A HREF="http://microcore.solarbotics.net">here</A>
+                  and <A HREF="http://bftgu.solarbotics.net/tutorials_miller.html" TARGET="_blank">here</A>.
+                  Note that Andrew's tutorial is based around an
+                  earlier version of a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14" TARGET="_blank">74*14</A>
+                  quadcore, with a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x245" TARGET="_blank">74*245</A>
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/driver.html" TARGET="_blank">driver</A>
+                  (essentially an older variant of the <A HREF="circuits_walk_2.14.1.html">Walker
+                  2:14:1</A> <A HREF="http://encyclobeamia.solarbotics.net/articles/circuit.html" TARGET="_blank">circuit</A>,
+                  with manual startup circuitry).</P>
+                  
+                  <P>Chiu-Yuan Fang's "Miller" walker tutorial is
+                  <A HREF="http://www.geocities.com/SouthBeach/6897/walk1.html">here</A>;
+                  he also has another 2-motor geometry <A HREF="http://www.geocities.com/SouthBeach/6897/walk2.html">here</A>.</P>
+                  
+                  <P>For a taste of the possibilities, you should
+                  check out Ian Bernstein's "BEAM-Online" megagallery
+                  of walkers <A HREF="http://www.beam-online.com/Robots/Galleria_other/walkers.html">here</A>,
+                  and the Solarbotics.net <A HREF="http://bestiary.solarbotics.net" TARGET="_blank">Bestiary</A>
+                  <A HREF="http://bestiary.solarbotics.net/2502_walker_2mot_gal.html" TARGET="_blank">gallery
+                  of 2-motor walkers</A>. If you're new to <A HREF="http://encyclobeamia.solarbotics.net/articles/nv_net.html" TARGET="_blank">Nv
+                  nets</A> and such, I'd recommend you check out the
+                  <A HREF="http://bftgu.solarbotics.net/starting_nvnet.html" TARGET="_blank">appropriate
+                  material</A> at <A HREF="http://bftgu.solarbotics.net" TARGET="_blank">BEAM
+                  From the Ground Up</A>.<BR>
+                  </P>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+      </TD>
+   </TR>
+</TABLE>
+
+<HR>
+
+<FONT SIZE="+1"><TABLE BORDER=0 WIDTH="100%">
+   <TR>
+      <TD WIDTH=120>
+         <P><FONT SIZE="-2" FACE="helvetica, arial, sans-serif"><SCRIPT LANGUAGE=JavaScript src="scripts/hidden_mailto.js"></SCRIPT></FONT></P>
+      </TD>
+      <TD>
+         <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">This
+         page was last updated on <SCRIPT LANGUAGE=JavaScript src="scripts/rev_date.js"></SCRIPT><BR>
+         Copyright &copy; 2001&nbsp;Eric H. Seale</FONT></CENTER>
+      </TD>
+      <TD>
+         <P></P>
+      </TD>
+   </TR>
+</TABLE>
+ </FONT></P>
+</BODY>
+</HTML>
