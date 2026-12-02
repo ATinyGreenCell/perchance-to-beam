@@ -1,6 +1,10 @@
-# BEAM
+# Perchance To BEAM
+
+> *To sleep, perchance to dream.* — Hamlet, III.i
 
 **Nervous networks, solar engines, and creatures made of almost nothing.**
+
+Live at **https://atinygreencell.github.io/perchance-to-beam/**
 
 Three things live in this repository:
 
@@ -68,9 +72,15 @@ tools/mirror.sh stop
 Measurement showed the Internet Archive permits about **two concurrent
 connections per IP**: one succeeds reliably, two gives the best throughput, three
 is refused outright. The crawler is fixed at two workers and parks itself
-entirely if connections start failing. That caps the whole mirror at a couple of
-files a second, so it is a multi-day job. **Please do not raise the
-concurrency.**
+entirely if connections start failing. Sustained, that comes to about a third of
+a file a second — roughly 30,000 a day — so it is a multi-day job. **Please do
+not raise the concurrency**, and pause the mirror (or run it with `--workers 1`)
+while anything else is querying archive.org, such as `wb_enumerate.py`.
+
+Where a systemd user manager is available, `start` runs the crawler as a
+transient user unit (`beam-mirror`), so it keeps going after the terminal that
+launched it closes. It does not survive a reboot: run `start` again and it
+resumes.
 
 Because an interrupted mirror should still be a readable archive, it fetches
 text and PDFs before images, and the canonical reference sites before the long
@@ -123,16 +133,11 @@ a `node_modules` directory containing them, or they skip cleanly.
 
 ## Publishing
 
-```sh
-git init && git add -A && git commit -m "BEAM"
-git remote add origin git@github.com:<you>/<repo>.git
-git push -u origin main
-```
-
-Then in the repository settings turn on **Pages**, serving from the `main`
-branch, root folder. `.nojekyll` is present, so files are served as-is. All
-internal links are relative, so it works at a user page or a project page
-without configuration.
+GitHub Pages serves the site from the `main` branch, root folder, so pushing to
+`main` republishes it. `.nojekyll` is present, so files are served as-is, and
+every internal link is relative, so a fork works at a user page or a project
+page without configuration. To publish a fork, push it and turn on **Pages**
+for `main` / root in the repository settings.
 
 ## Room to expand
 
