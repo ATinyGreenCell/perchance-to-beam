@@ -1,0 +1,241 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<title>13 Color LED Rainbow</title>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+
+<H1>13 Color LED Rainbow</H1>
+
+<p>
+<img src="13ledrbow1b.jpg" alt="13 Color LED Rainbow prototype">
+</p>
+
+<p>
+<img src="ledrbow1sch.jpg" alt="13 Color LED Rainbow schematic">
+</p>
+
+
+<H2>13 Color LED Rainbow</H2>
+
+<p>
+(C) 2005, G. Forrest Cook
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+Only a few years ago, the choice of LED colors was limited to IR, red, yellow,
+and green (yellowish-green).
+The LED manufacturers have been busy extending the spectrum, and filling in
+the gaps.
+The latest generation of organic LEDs (OLEDs) has added some dazzling new
+colors to the spectrum.
+This circuit uses a set of 13 differently colored LEDs to generate
+a full color spectrum.
+The photo does not fully represent the colors generated due to camera
+limitations.
+The real-world display is very eye-catching.
+If you want to "trick out" your PC or favorite electronic project, this LED
+array will work nicely.
+</p>
+
+
+<h3>Specifications</h3>
+
+<pre>
+Operating Voltage: 6-12V DC
+Operating Current: 145ma at 12V DC
+</pre>
+
+
+<h3>Theory</h3>
+
+<p>
+The LM2940T-5.0 low dropout voltage regulator converts the 6-12V DC input
+power to regulated 5 Volts.  It was chosen over a standard 7805 regulator
+so that the circuit could maintain regulation while operating on a 6V battery.
+The 1N4001 diode protects the circuit from reverse polarity, if a
+battery or power supply capable of generating over 1 amp is used, a
+1 amp fuse should be installed between the supply and the circuit.
+</p>
+
+<p>
+The regulated 5 Volts is used to drive each of the LEDs through
+individual current limiting resistors.  The resistor values were determined
+experimentally for equal brightness.  Values are given as examples only,
+different sources of LEDs will require different resistor values.
+Resistor selection turns out to be the most difficult part of the circuit's
+construction.  A 100 ohm resistor in series with a 1K pot could be used
+in place of each resistor if individual brightness adjustments are desired.
+</p>
+
+<p>
+The following table lists the LED colors and wavelengths:
+</p>
+
+<table>
+<tr> <th>LED Color</th> <th>Wavelength</th> <th>Description</th> </tr>
+<tr> <td>Deep Red</td> <td>700nm</td> <td>deep red</td> </tr>
+<tr> <td>Red</td> <td>660nm</td> <td>traditional red LED</td> </tr>
+<tr> <td>Orange Red</td> <td>635nm</td> <td>"high efficiency" red</td> </tr>
+<tr> <td>Orange</td> <td>623nm</td> <td>also called red orange</td> </tr>
+<tr> <td>Amber</td> <td>594nm</td> <td>yellow-orange</td> </tr>
+<tr> <td>Yellow</td> <td>588nm</td> <td>traditional yellow LED</td> </tr>
+<tr> <td>Yellow Green</td> <td>567nm</td> <td>traditional green LED</td> </tr>
+<tr> <td>True Green</td> <td>523mn</td> <td>emerald green</td> </tr>
+<tr> <td>Cyan</td> <td>501nm</td> <td>verde green, blue green</td> </tr>
+<tr> <td>Aqua</td> <td>495?nm</td> <td>greenish blue</td> </tr>
+<tr> <td>Deep Blue</td> <td>470nm</td> <td>ultra blue</td> </tr>
+<tr> <td>Powder Blue</td> <td>430nm</td> <td>first generation "powder blue"</td> </tr>
+<tr> <td>Violet</td> <td>410nm</td> <td>near UV</td> </tr>
+</table>
+
+
+<h3>Construction</h3>
+
+<p>
+The circuit was built on a prototype perforated board with printed solder pads.
+The circuitry is hand-wired on the back side of the circuit board.
+Be careful not to overheat the LEDs when soldering, use a clip-on heat sink
+on the LED wires.
+Care should be taken to avoid zapping the LEDs with static electricity,
+use a grounded soldering iron and a static-free workspace.
+The circuit board should be mounted on a piece of white hardboard to
+prevent shorting out the wiring on the bottom,
+the white paint reflects the colors nicely.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+Apply power to the circuit and enjoy the colorful glow.
+Be sure to apply power with the correct polarity.
+Do not stare directly into the
+array at close range for extended periods, some of the LEDs are extremely
+bright.
+</p>
+
+
+<h3>Taking The Circuit Further</h3>
+
+<p>
+The spectrum could be extended on both the IR and UV sides. 
+A brief scan through the Mouser catalog indicates the availability of
+these IR wavelengths: 940nm 880nm, 875nm, 870nm, 850nm.
+UV-A LEDs at 400nm, 395nm, 380nm, 360nm and 350nm are also available.
+Recently developed UV-B LEDs include 290nm, 280nm, 270nm, 265nm and 255nm.
+The <a href="http://ledmuseum.org/">LEDmuseum</a> has a list
+of available UV-A and UV-B LEDs.
+There are also many LED colors available with wavelengths between the 13 colors
+shown, the colors selected were chosen for an evenly spaced color spectrum.
+</p>
+
+<p>
+An open-collector LED driver circuit could
+be connected to the negative LED leads for computer control.
+</p>
+
+<p>
+The circuit could be used in conjunction with a photo detector for
+characterizing optical filter curves.  
+Typically, the photo detector output is sent to a logarithmic converter,
+the log-ratio of the direct light versus the filtered light characterizes
+the attenuation at a given wavelength.
+</p>
+
+
+<h3>Parts</h3>
+
+<p>
+Most of the LEDs were purchased from Digi-Key, Jameco, and Mouser.
+All of the parts were T1-3/4 size, all of the LEDs were in
+clear non-diffused packages.
+LEDs from different manufacturers may have different focus
+characteristics.  All of the resistors are 1/4 Watt parts.
+The LED part numbers are not shown, the rainbow was assembled from
+parts that were accumulated over several years.
+Beware that different LED manufacturers use different names for their
+colors, the wavelength is the best indicator of the color.
+The Aqua LED is the most difficult part to find,
+<a href="http://www.allelectronics.com/">All Electronics</a> 
+carries them, although the wavelength is unspecified.
+</p>
+
+<p>
+Another source of colored LEDs is
+<a href = "http://www.theledlight.com/">TheLEDLight.com</a>, they
+have a nice
+<a href ="http://www.theledlight.com/color_chart.html">LED Color Chart</a>.
+The large electronic distributors such as Mouser, DigiKey, Jameco and Newark all
+carry vast selections of LEDs, the tricky part is assembling a set of LEDs with
+similar brightness levels and lens patterns.
+The selection of available LED types and colors is expanding rapidly.
+</p>
+
+<p>
+I find it somewhat amazing that, to my knowledge, no LED manufacturer has
+produced a commercial packaging of colored LEDs similar to this
+project (as of 2009).
+It would be wonderful if a company would assemble 8 or 10 unique colors
+into a standard DIP VU meter LED block.
+I would love to hear about such a part if it ever becomes available.
+</p>
+
+<p>
+The <a href="http://www.solorb.com/elect/ledcirc/boldasLED/">
+Regulated 24 Watt Broad Spectrum LED Lamp</a>
+project takes the multi-color LED array to a higher power level but with
+fewer colors.
+</p>
+
+<p>
+See my <a href="http://www.solorb.com/elect/misc/magiceye/">
+Fluorescent Magic Eye Tubes</a> page for some older visually interesting
+electronic devices.
+</p>
+
+<p>
+You can run this circuit from solar power with a
+<a href="http://www.cirkits.com/">CirKits</a> solar kit.
+</p>
+
+<p>
+<a href="http://www.solorb.com/elect/ledcirc/"><b>Back</b></a> 
+to FC's LED Circuits page.
+</p>
+
+<hr>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

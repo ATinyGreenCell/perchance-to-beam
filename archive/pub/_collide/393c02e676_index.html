@@ -1,0 +1,189 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<HTML>
+<HEAD>
+<TITLE>Vacuum Tube B+ Delay Circuit</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Vacuum Tube B+ Delay Circuit</H1>
+(C) 2013  G. Forrest Cook
+<p>
+
+<img src="Bplusdelay1.jpg">
+<p>
+<img src="BplusDelay1.png">
+
+
+<h3>Introduction</h3>
+
+<p>
+This circuit can be added to a variety of vacuum tube devices to
+automatically delay the application of the high voltage supply until
+after the tube filaments have warmed up.
+It functions as an automatic stand-by switch.
+Older tube equipment used time delay relays to perform this job.
+Time delay relays generate heat, consume power and their contacts eventually
+burn out. 
+</p>
+
+<p>
+Vacuum tubes can be damaged or have their lifetimes shortened if high voltage
+is applied to the tube while the filament and cathode are warming up.
+Tube rectifiers do not produce rectified high voltage until their heavy
+filaments get warm, this typically takes longer than the filament warm-up
+time for other tubes in the device.
+Devices which use efficient solid-state rectifiers produce
+high voltage almost instantly after the power is applied.
+This circuit can be used with solid-state rectifiers to delay for a specified
+period of time before applying the high voltage to the tubes.
+</p>
+
+<p>
+The circuit can be added to a variety of tube circuits including amplifiers
+and radio transmitters and receivers.
+It has been tested out on my
+<a href="http://www.solorb.com/elect/musiccirc/hammonator2/">
+Hammonator 2RVT</a> and
+<a href="http://www.solorb.com/elect/musiccirc/spartacus1/">Spartacus</a>
+tube amps with success.
+</p>
+
+
+<h3>Warning</h3>
+
+<p>
+This project is used for devices with high internal AC and DC voltages.
+The project should only be taken on by someone who has experience working with
+high voltage circuitry.
+The power cord should always be removed when working on the amp.
+It is advisable to short out the B+ line before working on the amp,
+don't forget to remove the short before applying power.
+</p>
+
+
+
+<h3>Theory</h3>
+
+<p>
+The circuit can be split into two parts, the delay timer and the
+optically-isolated high voltage switch.
+The timer gets its 7.5V DC operating power from a full-wave bridge rectifier
+and electrolytic capacitor powered by the tube amp's filament transformer.
+There are several common ways to ground a filament circuit
+including grounding one side, grounding a center tap or using a pair of
+resistors to ground.
+The output of the 7.5V DC supply used in this circuit should be left
+floating (non-grounded) so that it does not interfere with the existing
+filament circuitry.
+</p>
+
+<p>
+The timer involves a standard op-amp comparator circuit with hysteresis
+(1M resistor) for a clean switching waveform.
+The output is low-active to prevent a brief activation of the output on
+power-up.
+The comparator reference input (pin 3) is set to 5V by the 20K and 10K
+resistors.
+This is 2/3 of the VCC, which extends the delay over a typical 1/2 VCC
+threshold.
+</p>
+
+<p>
+The time delay is set by the 47uF capacitor and 390K pull-up resistor,
+these create a delay of about 25 seconds.
+The delay time can be modified by changing the resistor value.
+When pin 3 reaches the 2/3 VCC point (5V), the output of the op-amp drops
+to the low state, turning on the two LEDs in the PVI1050 opto-isolator.
+The 1N5818 diode discharges the timing capacitor to insure a full
+delay when the power is switched off, then on.
+</p>
+
+<p>
+The opto-isolator is an International Rectifier photovoltaic output device
+that is specifically designed to drive power MOSFET transistors.
+It contains two sections, each includes an LED that shines on a tiny
+photovoltaic (solar) cell.
+The two PVI1050 sections are wired in series to produce around 10V of drive
+for switching on the IRF830 MOSFET.
+The PVI1050 provides input to output isolation of up to 2500V.
+The only drawback of the PVI1050 is its price, in 2013 they are selling
+for around $14.50 at Mouser.com.
+</p>
+
+<p>
+The IRF830 MOSFET is rated to switch a maximum of 500VDC with a maximum
+current of 4.5A.  It should be wired into the tube device's B+ supply
+between the rectifier and the supply's first electrolytic filter capacitor.
+The 100nF, 600V capacitor may need to be added to the rectifier output if
+it is not already there, it produces a ripple-free DC voltage that keeps
+the IRF830 from conducting before it is switched on.
+The 10M resistor discharges the 100nF capacitor when the power is shut off.
+</p>
+
+<p>
+The resistor labeled R-pad limits the inrush current to the first electrolytic
+capacitor, it can also "soften" the B+ power to better simulate a tube
+rectifier.
+A typical value for R Pad will be about 100 ohms at 5W,
+this will vary for different circuits.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The circuit was built on a piece of perforated circuit board using
+point-to-point wiring.
+In board shown in the above photo, the low voltage bridge rectifier and
+capacitor were not required.  These parts were already used in the amp.
+IC sockets were used for the 741 op-amp and the PVI1050 opto-isolator.
+All of the wiring that contains high voltage was isolated to one side
+of the circuit board and kept far from the board mounting holes. 
+A piece of insulating plastic can be mounted on top of the board to
+prevent any accidental contact with the board wiring.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+Operation of this circuit is fully automatic and totaly transparent.
+Just turn on the device that it is connected to and wait.
+The filaments will light up, the tubes will warm up, and after the
+specified delay
+time, the B+ power will turn on and the device will be ready to use.
+When you are done using the device, just turn it off.
+</p>
+
+
+<hr>
+<a href="http://www.solorb.com/elect/musiccirc/"><b>Back</b></a> 
+to FC's Music Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

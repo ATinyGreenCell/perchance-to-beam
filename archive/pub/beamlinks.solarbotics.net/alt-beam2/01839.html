@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>01839 [alt-beam] uPOPSE</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #01839</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Mon, 29 Mar 1999 07:17:12 -0800
+<BR><B>Subject:</B> [alt-beam] uPOPSE
+<BR>
+<BR>
+<BR>
+	<BR>
+--------------874ED3A01967A0EB5C748336<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+Hello beamers,<BR>
+<BR>
+Here is the promised low voltage version of the opamp solar engine with<BR>
+a nice little write up describing the details of operation. The GIF as<BR>
+usual is tiny (4K) so I hope you'll forgive the extra bandwidth.<BR>
+<BR>
+enjoy<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+<BR>
+The uPOPSEv2<BR>
+wilf rigter 1999<BR>
+<BR>
+<BR>
+<BR>
+Here is a 2.5V version of the micro power operational amplifier solar<BR>
+engine (uPOPSEv2) This one uses commonly available 2N2222A output<BR>
+transistors which happily saturate a 100-150 mA motor load. With higher<BR>
+gain NPN transistors it will perform even better. The uPOPSE switches<BR>
+on at 2.7V and off at 1.4V. <BR>
+I tested the circuit with some 15 ohm Namiki motors using a simulated<BR>
+solar cell from a 5V supply with a 100K series resistor. I also tested<BR>
+this design with a couple of 45 ohm Sony lens motors. The circuit uses<BR>
+a minimal number of parts but perhaps it can be further simplified. The<BR>
+core element is the dual cmos opamp (TLC27L2) made by TI (Cdn $1.49).<BR>
+Similar CMOS opamps should also work. The photodiodes are generic (5<BR>
+for $1.99) with build-in IR lens. The absolute value of light current is<BR>
+not that critical and a 100K pot is used to balance sensitivity. With<BR>
+components shown, the circuit draws a constant current of about 5uA but<BR>
+requires 50uA for base current at the switching threshold. A power<BR>
+mosfet eliminates this threshold current for critical low light<BR>
+applications. Total cost of all circuit components, not including the<BR>
+solar cell or motors, is less than Cdn $4.00 <BR>
+<BR>
+The micro Power OPamp Solar Engine (uPOPSEv2) works as follows:<BR>
+<BR>
+Summary<BR>
+<BR>
+The basic circuit a threshold detector with hysteresis: the opamp output<BR>
+switches positive and turns on the output transistor when the (+) input<BR>
+is more positive than the (-) input (threshold) . When the transistor<BR>
+turns on the (-) input is pulled to the 0V line reinforcing the<BR>
+difference between the (+) and (-) inputs (hysteresis) <BR>
+The transistor remains on until the voltage drops below about 1.4V when<BR>
+the output turns off driving the (-) input more positive than the (+)<BR>
+input and the cycle start over again.<BR>
+<BR>
+Detail<BR>
+<BR>
+When the main cap starts to charge, the voltage (Vcap) rises ,<BR>
+rapidly at first and then slowing down as the charge approaches the<BR>
+maximum available source voltage. This voltage appears at the transistor<BR>
+collector connected to a 5M resistor with the other end connected to the<BR>
+inverting input (-) of the opamp. The double inversion provides positive<BR>
+feedback for hysteresis. In addition a 5M resistor is connected from<BR>
+the (-) input to ground. This means the main capacitor voltage is <BR>
+divided by 2 at the (-) input of the opamp which sets the trigger point<BR>
+at Vcap /2. The capacitor voltage is also connected to the green LED<BR>
+which acts as a "soft" zener with a 1V to 1.5V voltage drop at less than<BR>
+1 uA . This means that the voltage at the (+) input is equal Vcap - 1.5V<BR>
+near the upper trigger threshold and is equal to Vcap -1V near the lower<BR>
+cut-off voltage. To be sure, the 100K pot and PDs modify this because of<BR>
+the additional voltage drop across these components. At medium light<BR>
+levels this additional voltage drop is small and is only used to<BR>
+differentiate which SE should fire. The PDs have a effective impedance<BR>
+of 10K to 1M and are connected to the cathode of the green LED through<BR>
+a 100K resistor which is used to balance the sensitivity of the PDs.<BR>
+Which SE fires first is determined how the current from the LED is<BR>
+split in proportion to the light level on each PD. The PD current is<BR>
+developed into a voltage across the 5.1M resistor to ground at the (+)<BR>
+input of the opamp. When this voltage is slight lightly higher than<BR>
+the(-) input the opamp switches the output positive and turns on the<BR>
+transistor . Since the voltage at the collector drops to 0V, the 5M<BR>
+resistor pulls the (-) input of the opamp also to 0V increasing the<BR>
+difference between the (-) and (+) inputs and provides hysteresis<BR>
+(lowering the switching threshold) The opamp output remains positive,<BR>
+supplying base current to the output transistor, until the V+ of the<BR>
+opamp falls below it minimum operating voltage (~1.4V) and the opamp<BR>
+output impedance starts to rise cutting off the base current. When the<BR>
+output transistor comes out of saturation for lack of base current the<BR>
+(-) input rapidly rises to 0.7V (1.4V/2) and since (+) input is below<BR>
+0.4V(1.4V-1V) , the opamp output switches to 0V holding off the output<BR>
+transistor and the cycle starts again..<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR>
+<BR>
+--------------874ED3A01967A0EB5C748336<BR>
+<BR>Attachment: <A HREF="images/01839a.gif">UPOPSE2.gif</A>
+<BR>
+<BR>
+--------------874ED3A01967A0EB5C748336--<BR>
+<BR>
+ <BR>
+	<BR>
+	1840	Mon, 29 Mar 1999 10:52:23 -0500	[alt-beam] OTU!!!	beam@&#8230;	Jonathan D Rogers <chessmaster14@&#8230;>	Yep, while sifting through my parts collection, I discovered an old GE<BR>
+oven timer! It still works!<BR>
+Does anyone want to buy it????<BR>
+<BR>
+Jonathan<BR>
+<BR>
+Ps. If no one wants it, then will someone tell me what the heck I'm<BR>
+supposed to do with it??<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

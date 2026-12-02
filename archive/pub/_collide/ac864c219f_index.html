@@ -1,0 +1,382 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>Lightning Activated Camera Trigger</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+
+<H1>Lightning Activated Camera Trigger</H1>
+
+<p>
+<i>Support this site by buying a
+<a href="http://www.cirkits.com/">CirKits</a> kit.</i>
+</p>
+
+<table>
+<tr>
+<td>
+<a href="http://www.cirkits.com/scc3/index.html">
+<img src="scc3bstamp.jpg" alt="SCC3b"></a>
+</td>
+<td>
+<a href="http://www.cirkits.com/spc3/index.html">
+<img src="spc3stamp.jpg" alt="SPC3"></a>
+</td>
+<td>
+<a href="http://www.cirkits.com/das1/index.html">
+<img src="das1stamp.jpg" alt="DAS1"></a>
+</td>
+<td>
+<a href="http://www.cirkits.com/lvd1/index.html">
+<img src="lvd1stamp.jpg" alt="LVD1"></a>
+</td>
+<td>
+<a href="http://www.cirkits.com/bvm1/index.html">
+<img src="BVM1frontStamp.jpg" alt="BVM1"></a>
+</td>
+</tr>
+
+<tr>
+<td width=100>
+<a href="http://www.cirkits.com/scc3/index.html">Solar Charge Controller</a>
+</td>
+<td width=100>
+<a href="http://www.cirkits.com/spc3/index.html">Solar Power Center</a>
+</td>
+<td width=100>
+<a href="http://www.cirkits.com/das1/index.html">Dark Activated Switch</a>
+</td>
+<td width=100>
+<a href="http://www.cirkits.com/lvd1/index.html">Low Voltage Disconnect</a>
+</td>
+<td width=100>
+<a href="http://www.cirkits.com/bvm1/index.html">Battery Voltage Monitor</a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width=340>
+<img src="light1.gif" alt="Picture of Lightning" WIDTH=330 HEIGHT=213>
+</td>
+<td width=237>
+<img src="light2.gif" alt="Picture of Lightning" WIDTH=227 HEIGHT=215>
+</td>
+</tr>
+</table>
+
+<p>
+<i>These photos were taken using the lightning trigger circuit.</i>
+</p>
+
+<p>
+<img src="LDetBox.jpg" alt="lightning detector prototype 2">
+</p>
+
+<p>
+<img src="LDetInside.jpg" alt="lightning detector inside">
+</p>
+
+<p>
+<img src="LDetSens.jpg" alt="lightning detector sensor">
+</p>
+
+<p>
+<img src="lightningR11.png" alt="lightning detector schematic">
+</p>
+
+
+<h2>Description</h2>
+
+<p>
+This circuit is used to trigger a camera's electronic
+shutter circuit when a flash of lightning is present.
+The circuit can also be used for photographing fireworks displays
+and other events tht involve bright flashes of light.
+The detector can be used for pointing at the sky to see if
+a storm is <i>electric</i>, it can detect flashes of light that are
+too faint or quick to see with the human eye.
+</p>
+
+<p>
+The detector can also be used as a remote indicator of nearby lighthing
+strikes.
+The circuit could be mounted in a waterproof enclosure outdoors,
+the power source and the detector output could be connected
+by a long multi-conductor wire to an indoor observation location.
+Be sure to use shielded wire that is grounded at the power supply.
+</p>
+
+
+<h2>Theory</h2>
+
+<p>
+The PDB-V113 photovoltaic detector converts light
+pulses into electrical pulses.
+The 1998 version of this detector (see Resources below) used
+a photo-darlington detector.
+The photovoltaic detector detects lightning pulses through a much wider range
+of background lighting compared to the photo-darlington.
+</p>
+
+<p>
+Two LM324 op-amp sections amplify the electrical pulses from the detector
+and are wired with a low-pass action to remove radio frequency interference.
+Capacitor C1 and resistor R2 and capacitor C4 and resistor R4
+act as a high-pass filter to remove low frequency signals.
+Together, the filters produce a band-pass action which lets the
+pulses produced by the lightning through while removing unwanted noise.
+</p>
+
+<p>
+The third LM324 op-amp is wired to produce a 4.5V reference voltage
+which is used for the first two op-amps and the comparator stage.
+The fourth LM324 op-amp is wired as a comparator, which detects electrical
+pulses that are slightly lower than the 4.5V reference voltage.
+The output of the comparator stage drives an optional piezo-electric monitor
+speaker as well as the following one-shot stage.
+</p>
+
+<p>
+A CMOS 4001 quad NOR gate is wired as a pair of one-shot timers.
+The one-shot on the right side of the schematic stretches the detected
+lightning pulse to a few hundred millisecons, which is long enough to
+trigger the output circuit and camera shutter.
+The one-shot on the left side of the schematic is trigggered after the
+first one-shot and acts to hold off the output pulse, this prevents
+multiple triggers outputs from happening in quick succession.
+Resistor R12 and capacitor C9 produce a power-on delay that prevents
+the output from triggering when power is first turned on.
+</p>
+
+<p>
+Two LEDs are connected to the outputs of the one-shots to indicate the
+trigger pulse and the hold-off delay.
+If the detector is used in bright conditions, it is a good idea to use
+ultra-bright LEDs for the indicators, a <i>true green</i> LED would be
+a good choice for the Trigger LED.
+</p>
+
+<p>
+The two IRFD110 MOSFET transistors are wired as a bipolar pair, which
+acts like a fast relay contact.
+The transzorb protects the MOSFETs from high voltage transients
+produced by any inductive circuitry that is driven by this device.
+A pair of 24V zener diodes wired cathode-to-cathode in series can be
+substituted if the V727 cannot be found.
+The bipolar MOSFET output and transzorb are optional, the circuit provides
+a convenient output closure that works with either polarity.
+A simpler polarized output circuit can be built using just one
+IRFD110 MOSFET with the source pin grounded and the load connected
+to the drain pin.
+</p>
+
+<p>
+Resistor R15 and capacitor C12 are used to provide filtered 9VDC for powering
+the op-amp.
+This voltage is further filtered through resistor R16 and capacitor C13
+to provide a low-noise bias voltage for the photovoltaic detector.
+</p>
+
+
+<h2>Parts</h2>
+
+<p>
+The most unusual part in this circuit is the PDB-V113 blue-enhanced
+photovoltaic detector, made by Advanced Photonics, Inc.
+It was purchased from DigiKey.com.
+A less expensive detector that should work in this circuit is the
+Osram BPW34, available from Jameco.com as part 1621132.
+Almost any small photovoltaic cell should work as the detector in this circuit,
+smaller cells will have less internal capacitance which should
+give better response to quick flashes of light.
+Different photovoltaic detectors will likely require adjusting the value
+of R1 to achieve the most sensitive bias point.
+</p>
+
+<p>
+The rest of the parts used in this circuit are <i>jelly bean</i> types
+that that are widely available from many sources.
+</p>
+
+
+<h2>Construction</h2>
+
+<p>
+The circuit can be built on a small piece of perforated circuit board
+material using a point-to-point wiring technique.
+A hand-etched circuit board was produced for the second version of this
+circuit as shown in the above photos.
+The circuit board should be mounted inside of a small plastic case, a
+35mm slide case was used in this build.
+Holes were cut in the case for the trigger wire, the piezo speaker,
+the sensor, the mounting screws and the sensitivity potentiometer.
+The LEDs are mounted on the circuit board and shine through the front of
+the case.
+</p>
+
+<p>
+The photovoltaic detector can be mounted in a hole on the back of the box.
+A small metal clip was fashioned to slide over the camera's
+viewfinder and hold the detector in place.
+The above photo shows a metal clip that works with Nikon cameras, there
+is a small gap between the clip and the detector's plastic case.
+The plastic case was painted black around the sensor to reduce reflections.
+Unfortunatly, different camera manufacturers use different viewfinder mounts,
+so one or more custom mounts may be required if you use multiple cameras.
+</p>
+
+
+<h2>Use</h2>
+
+<p>
+When this circuit was originally built, film-based cameras were
+the norm and digital cameras were just becoming available.
+Digital cameras are much preferred since film and processing is
+now very expensive.
+The usage info below is for film photography, most of the concepts
+can be adapted for digital photography.
+One reader has reported success using a Canon Digital Rebel EOS camera with
+this circuit.
+</p>
+
+<p>
+The camera should be set up on a tripod, the lightning trigger
+should be physically secured to the camera.
+Slower film speeds will improve the ability to capture lightning photos.
+I have had good luck with ASA 100 and 200 speed film,
+both color and black and white film have been used.
+</p>
+
+<p>
+The camera setting depends on the model used, I have taken many good shots
+with a Nikon N2000 camera in auto-exposure mode.  A newer Nikon N70 responded
+too slowly in auto-exposure mode, try using a manual exposure mode
+with a tight F setting and a long time duration.
+</p>
+
+<p>
+When shooting through the viewfinder of an SLR camera, there may
+be problems photographing against a bright sky.
+Daytime use may cause the circuit to retrigger indefinitely because
+the SLR's viewfinder goes black then bright when the photo is taken,
+causing a series of false detections.
+For daytime use, it is a good idea to mount the detector inside a black tube.
+The tube should be cut to a length that gives the detector
+an angle of view that is similar to the camera's lens setting.
+The back of the tube should be covered with something black to prevent
+light from entering the back side.
+</p>
+
+<p>
+When dealing with large thunderstorms, lightning strikes often
+create a conductive path, then strike multiple times through the
+same path.  This type of strike is the easiest to photograph.
+The most difficult strikes to catch are single zaps in the daytime.
+Daylight photos require short exposure times, lowering the chances of
+a zap being photographed.
+</p>
+
+<p>
+When using this circuit, be prepared to run through
+a lot of film or digital memory, an active storm can empty a 36 exposure
+roll in just a few minutes.
+Different storms have different "personalities",
+some storms will produce a lot of quick and nearly invisible zaps,
+while others will light the sky up with a continuous series of large and
+bright lightning bolts.
+</p>
+
+<p>
+Be sure to keep the detector pointed away from sources of
+flickering light such as street lights, fluorescent lights and LED
+lights, these will cause false triggering.
+It is normal for the circuit to activate constantly when in the presence
+of indoor lights.
+The lightning detector can be tested by pointing it at a bright sky and
+interrupting the light by passing your fingers between the sky and the sensor.
+</p>
+
+<p>
+If you get any good photos using this circuit, I would love to see them.
+</p>
+
+
+<h2>Use Caution</h2>
+
+<p>
+Lightning storms can be extremely dangerous and are potentially fatal.
+It is best to use the circuit to photograph storms that are many miles
+away from the photographer.
+Always keep an eye on the sky, storms can reform overhead fairly quickly.
+Never sit on top of a hill or in an open field when storms are nearby.
+It is possible (and advisable) to use this setup from inside of a house
+or car, just make sure to turn off all interior lights to eliminate
+false detections.
+</p>
+
+
+<h2>Resources</h2>
+
+<ul>
+ <li><a href="lightningR1.jpg">1998 version of the lightning detector</a>
+ (obsolete)
+
+ <li>David Copeland captured
+<a href="DavidCopelandLightning1.jpg">this image</a>
+of a daytime lightning strike taken with the help of this project.
+
+ <li>Matthew Cole has put together
+<a href="http://www.uscoles.com/phlightn.htm">a web page</a>
+full of interesting lightning photograpy pictures and resources.
+
+ <li>NASA's
+<a href="https://ghrc.nsstc.nasa.gov/lightning/">
+GHRC Lightning Research</a> site.
+
+ <li>Techlib.com has an
+<a href="http://www.techlib.com/electronics/lightningnew.htm">
+RF lightning detector</a> project.
+
+ <li>VK2ZAY has made a
+<a href="https://www.youtube.com/watch?v=P2-G1xPD0tI">
+video</a> of a home-made field mill project.
+
+ <li>Kevin Palivec has made a
+<a href="https://www.youtube.com/watch?v=3KArhPJNQOs">
+video</a> of an Arduino-based field mill.
+
+ <li>The <a href="http://www.qsl.net/dh1stf/">
+DH1STF field mill design</a> with lots of details (German)
+</ul>
+
+<p>
+<a href="http://www.solorb.com/elect"><b>Back</b></a> 
+to FC's Electronic Circuits page.
+</p>
+
+<hr>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6319869764928220"
+     crossorigin="anonymous"></script>
+<!-- FC's Electronic Circuits Display Unit -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6319869764928220"
+     data-ad-slot="3997840749"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+</BODY>
+</HTML>

@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13834 RE: Dummy Walker</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13834</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Thomas Pilgaard" ascii@&#8230;
+<BR><B>Date:</B> Mon, 24 Apr 2000 13:11:26 +0200
+<BR><B>Subject:</B> RE: Dummy Walker
+<BR>
+<BR>
+<BR>
+	Hi Ben,<BR>
+<BR>
+I can't wait to try out your dummy walker :)<BR>
+<BR>
+However, I have a (possibly dumb) question on how to identify the trimpots<BR>
+in the servo. I've got a coupla standard hitec HS300 servo's.<BR>
+<BR>
+Apart from + and - cords going out I've got three three wires hanging loose<BR>
+from when i hacked it. I suspect they would be going to the trimpot - am I<BR>
+right? How would I identify the different 'legs' on the trimpot?<BR>
+<BR>
+Thanks in advance,<BR>
+<BR>
+- Thomas<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: owner-beam@&#8230; [mailto:owner-beam@&#8230;]On<BR>
+> Behalf Of Ben Hitchcock<BR>
+> Sent: Wednesday, April 19, 2000 3:51 PM<BR>
+> To: beam<BR>
+> Subject: Dummy Walker<BR>
+><BR>
+><BR>
+> Well,<BR>
+><BR>
+> I've finally ironed out the bugs (I hope!) in the "getting stuck" detector<BR>
+> on my walker. Now when the walker gets stuck it will wait for a second or<BR>
+> two before spinning that motor the other way and starting the gait again.<BR>
+><BR>
+> I tried putting a reversing circuit on it before I reached this solution.<BR>
+> This used up all the inverters, and was... interesting. When a motor<BR>
+> stalled, that motor would stop, and the other motor would swing over, it<BR>
+> would wait for a bit, then the first motor would turn. This had<BR>
+> the effect<BR>
+> of slooowwwly 'backing up' forever. If you stalled a motor when<BR>
+> backing up<BR>
+> the circuit wouldn't recover.<BR>
+><BR>
+> This isn't to say that reversers can't be done. I'm sure that someone can<BR>
+> come up with a better solution than mine - perhaps a touch switch<BR>
+> that makes<BR>
+> the robot back up for a set time, or something. To reverse the gait you<BR>
+> have to move the inverter from the top (that is pointing left), and put it<BR>
+> in between the other two inverters, pointing right. This means that you<BR>
+> have to do away with the pairing of the two servo motors being<BR>
+> fed from the<BR>
+> one set of drivers. In other words, you use eight driver gates instead of<BR>
+> six.<BR>
+><BR>
+><BR>
+> There are two circuits here:<BR>
+> dummy.gif:<BR>
+> This is my original dummy walker circuit. It is simply a walker<BR>
+> circuit for<BR>
+> dummies. I couldn't get my microcore circuit to work reliably<BR>
+> (Probably had<BR>
+> something to do with the modifications I did to it! I can't just leave a<BR>
+> circuit alone!) so I made this circuit instead. I could build this one<BR>
+> without any problems. This uses two servos, a 74HC14 and a 74HC245, a few<BR>
+> batteries and that's about it. It will walk reliably, except if a motor<BR>
+> stalls for some reason (Like walking on carpet). I regard this circuit as<BR>
+> doing pretty well for the response I get out compared to the number of<BR>
+> components.<BR>
+><BR>
+> The second circuit is nsdummy.gif. This stands for Not So Dummy<BR>
+> walker. In<BR>
+> other words, it's a bit harder to put together. I don't think<BR>
+> that this is<BR>
+> the optimum solution, but it's the best I could come up with.<BR>
+> And it works!<BR>
+> I built the thing this afternoon, and it walks fine!<BR>
+><BR>
+> I have to say that I've been bitten by the walker bug now. I've got an<BR>
+> 8-servo 4 legged walker half built sitting on my desk that I hope<BR>
+> to control<BR>
+> with a CPU that was designed at wollongong university. I've got<BR>
+> a black and<BR>
+> white analog camera that I'm going to mount on it as well. The leg design<BR>
+> is quite different to that of Richards quadrapod, although we<BR>
+> will probably<BR>
+> be able to share control circuitry because the servos still do<BR>
+> much the same<BR>
+> thing - forward, back, up, down.<BR>
+><BR>
+><BR>
+> Anyway I digress.<BR>
+><BR>
+> When building the dummy walker about the only thing that can go wrong is<BR>
+> that you get the motor polarity around the wrong way. This means that<BR>
+> instead of oscillating like any sane walker does, the motor drives to the<BR>
+> endstop and tries to keep going. Turning the power off and reversing the<BR>
+> leads on the motors fixes this. Murphy must have been looking over my<BR>
+> shoulder today because both my motors did this. What's that, a 25% chance<BR>
+> of happening?<BR>
+><BR>
+> You can have a look at a fuzzy picture I took about an hour ago at:<BR>
+> <A HREF="http://wollongong.apana.org.au/~ben/nsdummy.jpg">http://wollongong.apana.org.au/~ben/nsdummy.jpg</A>
+<BR>
+><BR>
+> Although I put LDR's on the robot, and they change the center angle of the<BR>
+> front legs, I'm not convinced that the robot actually turns towards the<BR>
+> light. Has anyone gotten their walker to be light-seeking? If so, how do<BR>
+> you do it? Do you change the center position of the front or<BR>
+> back legs? By<BR>
+> how much?<BR>
+><BR>
+> One more thing, when the circuit was breadboarded occasionally when I<BR>
+> stalled the front servo the rear one would go crazy, oscillating back and<BR>
+> forth and the front one wouldn't even move. I put this down to a high<BR>
+> reistance leak on that particular track because when the circuit was<BR>
+> freeformed the problem disappeared. Weird.<BR>
+><BR>
+> Anyway,<BR>
+><BR>
+> Questions, comments?<BR>
+><BR>
+> Ben<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

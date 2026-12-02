@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04393 [alt-beam] Re: bypassing a nv</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04393</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;, davidperry@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Sat, 12 Jun 1999 22:33:51 -0700
+<BR><B>Subject:</B> [alt-beam] Re: bypassing a nv
+<BR>
+<BR>
+<BR>
+	davidperry@&#8230; wrote:<BR>
+<BR>
+>> What configuration are you using for your Nv loop(s)?<BR>
+><BR>
+> 4NV loop<BR>
+<BR>
+I used Mark Tilden's H-bridge document to understand how they work. See<BR>
+the version at:<BR>
+<BR>
+<A HREF="http://people.ne.mediaone.net/bushbo/beam/BiomechMotorBridges.html">http://people.ne.mediaone.net/bushbo/beam/BiomechMotorBridges.html</A>
+<BR>
+<BR>
+The document shows several versions of the circuit. The version Ian<BR>
+shows at Beam-Online turns on the motors when the H-bridge input goes<BR>
+high. In a typical microcore the Nv gives a low signal when it switches<BR>
+on, and a high signal when it is off. So there's an incompatibility<BR>
+here; using the circuit Ian shows, your motors would run nearly all the<BR>
+time.<BR>
+<BR>
+In his document in figure 3, Tilden shows the design for a negative<BR>
+logic H-bridge. It's nearly the same as the positive logic one, with a<BR>
+couple of minor changes. Using Ian's free-form layout, you replace the<BR>
+middle row of 2N3904 NPN transistors with 2N3906 PNP tranistors and turn<BR>
+them the other way. What you're doing when you turn them is swapping the<BR>
+collector and emitter. BTW, there's a typo in figure 3: inputs 1 and 2<BR>
+are labelled wrong -- read the caption instead.<BR>
+<BR>
+There is one other problem with the H-bridge on a 4Nv loop. If you turn<BR>
+on both sides of an H-bridge at the same time, you will create a direct<BR>
+short through your transistors -- meltdown time. Depending on which<BR>
+neurons your motors are connected to, it's possible to create this<BR>
+condition when your Nv loop starts up saturated.<BR>
+<BR>
+The guiding principle here is, it's impossible to have two adjacent Nv's<BR>
+on at the same time, so if the two sides of one H-bridge are connected<BR>
+to ADJACENT Nv's there's no problem. Any other arrangement is potential<BR>
+trouble.<BR>
+<BR>
+Tilden gets around this problem very neatly, using a 74xx139 chip to<BR>
+ensure that you can NEVER turn on both sides of an H-bridge. One chip<BR>
+will supply two independent H-bridges. The other solution is to use the<BR>
+Pulse Suppression Circuit I recently posted -- but as shown that<BR>
+requires an extra chip as well (a 74xx14). I'm experimenting right now<BR>
+with a more compact version.<BR>
+<BR>
+Hope this is reasonably clear. I can scan in some sketches for you if<BR>
+you'd like -- don't want to bog down the whole list with them, though.<BR>
+<BR>
+Regards,<BR>
+Bruce<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

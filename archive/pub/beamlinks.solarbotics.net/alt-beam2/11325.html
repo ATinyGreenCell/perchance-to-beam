@@ -1,0 +1,348 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>11325 [alt-beam] Re: My walker ain't walkin'</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #11325</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Ben Hitchcock" beh01@&#8230;
+<BR><B>Date:</B> Sat, 04 Mar 2000 07:52:10 +1100
+<BR><B>Subject:</B> [alt-beam] Re: My walker ain't walkin'
+<BR>
+<BR>
+<BR>
+	Hi,<BR>
+<BR>
+> "Simple contact switches to cut the<BR>
+> delay are what you want with high gearing."<BR>
+><BR>
+> are you saying putting the switches to cut the power feed of the motor, or<BR>
+> into the core?<BR>
+<BR>
+No, put them into the core.<BR>
+<BR>
+What you need is a normally open switch with one side connected to ground,<BR>
+and the other side connected to the input of the neuron that fires that<BR>
+motor that way.<BR>
+<BR>
+Hmmm not very well explained.<BR>
+<BR>
+Righto, what the switch does is ground the input that is high at the time.<BR>
+So you need to find the neuron that makes the back leg go left. Put the<BR>
+switch in between the input of this neuron and ground, and physically put it<BR>
+so that it trips when the leg is at its leftmost position. Repeat for the<BR>
+right hand side.<BR>
+<BR>
+As suggested, you can put a 10k or so resistor in series with this switch if<BR>
+you feel like doing things properly, but then again if you were doing things<BR>
+properly you wouldn't be using a chip to drive your motors.<BR>
+<BR>
+Ben<BR>
+<BR>
+ <BR>
+	<BR>
+	11326	Fri, 3 Mar 2000 15:55:03 EST	[alt-beam] Cricket circuit	beam@&#8230;	Gadagada@&#8230;	Hello all!<BR>
+<BR>
+I remember a "cricket" circuit coming through the mail list a while back. It <BR>
+had places where you could vary the pitch, duration of beeps, and beeps per <BR>
+minute from a piezo buzzer. Does anyone still have that? If you could email <BR>
+it to me privately, that would be great. It is quite urgent.<BR>
+<BR>
+Thanks alot<BR>
+<BR>
+Gary<BR>
+<BR>
+ <BR>
+	<BR>
+	11327	Fri, 03 Mar 2000 13:59:03 -0700	[alt-beam] Tuning (was: Current draw questions...)	beam@&#8230;	"John A. deVries II" <zozzles@&#8230;>	At 08:35 AM 3/3/00 , Wilf wrote:<BR>
+>In the end, it is total system efficiency that counts but to be able to rank<BR>
+>each major component in the system you need to make that component an<BR>
+>independent variable. So for testing the comparative efficiency of motors to<BR>
+>be used in an SE controlled wheeled robot, you could connect a simple<BR>
+>simulated load to the motor (ie a suitable fly wheel). Then charge a fixed<BR>
+>size cap (ie 4700 uf) to a fixed voltage (ie 3V or 4.5V) and use a simple<BR>
+>toggle switch to apply this fixed energy in the cap to the motor. Now count<BR>
+>the number of revolutions of the flywheel per capacitor discharge and you<BR>
+>get a numerical value you can use to compare with another motor.<BR>
+<BR>
+If you supply a motor with an insufficient amount of power, it doesn't turn <BR>
+at all (but eats the energy), right? And it takes some minimum amount of <BR>
+energy to get past the "threshold" -- that is, to get the motor to turn at <BR>
+all, given a certain load. Even once you've gotten it past the "hump" the <BR>
+power characteristics of a motor changes as it gets up to its "steady <BR>
+state" rotation (presuming you have enough power to get to that <BR>
+point.) Then, the motor will turn until you quit supplying power and even <BR>
+then there will be -some- rotational inertia.<BR>
+<BR>
+So... a similar question recently was posed: I believe it had to do with <BR>
+getting the most out of a bicore-driven system. Basically, it seemed to <BR>
+ask the question of frequency vs. pulse width ("big steps vs. little <BR>
+steps", if you will). I believe that the setup that Wilf is describing <BR>
+would go a long way towards determining what the best pulse width would be <BR>
+when you are still breadboarding if the amount of energy available for your <BR>
+'bot is severely limited (say, for example, if your motor power is derived <BR>
+from an SE). You'd be looking for the greatest number of revolutions given <BR>
+the smallest pulse (trying to maximize the ratio of <BR>
+#revolutions:pulse-width in other words).<BR>
+<BR>
+<BR>
+Z<BR>
+<BR>
+ <BR>
+	<BR>
+	11328	Fri, 3 Mar 2000 16:02:57 EST	[alt-beam] Re: My walker ain't walkin'	beam@&#8230;	BUDSCOTT@&#8230;	on the almost complete walker circuit, which are the timing resistors? i'm <BR>
+not very familiar with the workings of the bicore, but that might be a little <BR>
+too rich for my blood, mybe i'll use rubber band bungees.<BR>
+<BR>
+-Spencer<BR>
+<BR>
+ <BR>
+	<BR>
+							<BR>
+	11330	Fri, 03 Mar 2000 15:10:31 -0600	[alt-beam] Re: My walker ain't walkin'	beam@&#8230;	Richard Piotter <richfile@&#8230;>	Like I said, attach the switch in series with a small resistor and then<BR>
+take that and put it in parallel with the resistor that determines the<BR>
+timing of the =B5Core or Bicore Nv that drives that particular motor. I<BR>
+add the resistor so it's not a sudden drop of the process. It alsdo<BR>
+gives the thing a little "chaos". Keep the resistor small enough, and<BR>
+use long bars on the switches that will give a bit. Work with the timing<BR>
+and you'll figure it out.<BR>
+<BR>
+"Vermeulen, Vincent" wrote:<BR>
+>=20<BR>
+> "Simple contact switches to cut the<BR>
+> delay are what you want with high gearing."<BR>
+>=20<BR>
+> are you saying putting the switches to cut the power feed of the motor,=<BR>
+or<BR>
+> into the core?<BR>
+>=20<BR>
+> -----Original Message-----<BR>
+> From: Bruce Robinson [mailto:Bruce_Robinson@&#8230;]<BR>
+> Sent: Friday, March 03, 2000 0:16<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: My walker ain't walkin'<BR>
+>=20<BR>
+> BUDSCOTT@&#8230; wrote:<BR>
+> ><BR>
+> > i just finished *whew* my first walker, ...<BR>
+>=20<BR>
+> > ... the motors occilate, but the bot looks as if its doin a @#$&in'<BR>
+> > mating dance! What should i try ...<BR>
+>=20<BR>
+> Check the balance. If the weight is too far to the front or to the back=<BR>
+,<BR>
+> it will tend to dance around in one spot. Ideally you want the center o=<BR>
+f<BR>
+> gravity to be midway between where the feet touch the ground. The shape<BR>
+> of the legs don't matter (as long as they don't bash the 'bot), it's<BR>
+> where the feet are placed.<BR>
+>=20<BR>
+> > ... i'm gonna put motor stops so the ...<BR>
+>=20<BR>
+> Richard's right on about the stops. Simple contact switches to cut the<BR>
+> delay are what you want with high gearing.<BR>
+>=20<BR>
+> Don't get discouraged when you're close. Think about all the things tha=<BR>
+t<BR>
+> you got right, not the one thing that is giving you a hard time :)<BR>
+>=20<BR>
+> Bruce<BR>
+<BR>
+--=20<BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=3DATL147">http://www.alladvantage.com/go.asp?refid=3DATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=3Dshow_svc&fl=3D8&vid=3D3296=">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=3Dshow_svc&fl=3D8&vid=3D3296=</A>
+<BR>
+30<BR>
+<BR>
+ <BR>
+	<BR>
+	11331	Fri, 3 Mar 2000 15:25:27 -0800	[alt-beam] Re: My walker ain't walkin'	<beam@&#8230;>	"Phillip A. Ryals" <phillip@&#8230;>	>> but then again if you were doing things<BR>
+>properly you wouldn't be using a chip to drive your motors.<BR>
+<BR>
+>Ben<BR>
+<BR>
+<BR>
+Be nice! :)<BR>
+<BR>
+ <BR>
+	<BR>
+	11332	Fri, 3 Mar 2000 17:46:34 -0500 (EST)	[alt-beam] Re: Current draw questions...	beam@&#8230;	chipuser<chipuser@&#8230;>	------- Original Copy -------<BR>
+SNIP<BR>
+<BR>
+>Hi Wilf!<BR>
+><BR>
+>Thanks fotr the input! The reason that I asked was that <BR>
+the reading I was<BR>
+>getting started out at one value and then dropped to a <BR>
+lower value. It<BR>
+>seemed to be pretty low, so naturally I thought that I <BR>
+muffed it. :)<BR>
+><BR>
+>The test was using a variable bench supply set as low as I <BR>
+could get it. I<BR>
+>hooked the 0V lead to the cap, the black lead of the meter <BR>
+to the pos cap<BR>
+>lead and the red probe to the +V of the supply. I then <BR>
+turned the fine<BR>
+>current adjustment up until the cap started charging. The <BR>
+reading at that<BR>
+>point was 20.31mA. After about a half minute it dropped <BR>
+to <BR>
+just over 15mA.<BR>
+>The robot was operating the whole time that I was <BR>
+recording <BR>
+values, btw.<BR>
+><BR>
+>Would this be representative of the overall system current <BR>
+draw? I'd hate<BR>
+>to tell folks that it operated at the wrong level!<BR>
+><BR>
+>Thanks!<BR>
+><BR>
+>Richard<BR>
+<BR>
+Looks like you had the power supply in a current limiting <BR>
+mode. In circuits like a solar engine there are 3 types of <BR>
+readings you could get.<BR>
+<BR>
+Overall system current draw is difficult to define. <BR>
+reason(s)?<BR>
+<BR>
+1)The motor takes a certain amount of current when supplied <BR>
+with a fixed voltage. In a solar engine, the motor never <BR>
+sees constant voltage. So this is one part of the reading. <BR>
+You can measure the motor current by saperately feeding it <BR>
+with a fixed voltage (may be equal to the solar cell <BR>
+voltage) & loading it apropriately (use Wilf's method if you <BR>
+want). If not, when you connect the meter in series with a <BR>
+motor in a solar engine, you will see a high current reading <BR>
+quickly die out - due to the discharge characteristic of the <BR>
+capacitor.<BR>
+<BR>
+2)When the capacitor starts charging (and till the engine <BR>
+triggers to discharge it), if you connect a meter between <BR>
+the cell & the circuit, you will see a current value that is <BR>
+initially limited by the short circuit current value of the <BR>
+solar cell (at that illumination). As the capacitor <BR>
+charges, this value will start dropping. This is the second <BR>
+reading I mentioned. <BR>
+<BR>
+3)With the meter connected as above, When the capacitor is <BR>
+nearly charged to the trigger point & the engine is yet to <BR>
+trigger (this condition doesn't last long) you can get the <BR>
+third reading which is roughly equal to the consumption of <BR>
+the rest of the circuit including capacitor leakage etc. To <BR>
+measure this value, use a power supply set to just below the <BR>
+trigger point and connect the meter between supply and <BR>
+circuit. Measure the current only after a long time <BR>
+allowing the capacitor voltage to stabilize.<BR>
+<BR>
+This last reading tells you the lowest current capacity you <BR>
+must get from the solar cell in order for the solar engine <BR>
+to fire once in a while (the while will depend on how much <BR>
+current in excess of the this value you get)<BR>
+<BR>
+Because of all the fluctuating current values you encounter, <BR>
+it is useless to try to measure the overall system current <BR>
+draw. To gauge the efficiency of the overall system, use <BR>
+the methods suggested by Wilf. The only useful information <BR>
+you can get otherwise is the 3rd reading I mention above. <BR>
+Your reading of 20.31mA stayed there for you to read only <BR>
+because the power supply was in a current limiting mode.<BR>
+<BR>
+Hope this clarifies the problem you are facing.<BR>
+<BR>
+ChipUser<BR>
+<BR>
+<BR>
+Get 100% FREE Internet Access from Freei.Net. 100% FREE, 100% Anonymous, 100% Jam Packed with features. Check us out at <A HREF="http://www.freei.net.">http://www.freei.net.</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	11333	Fri, 03 Mar 2000 15:01:07 -0800	[alt-beam] Re: photoresistors	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	Sathe Dilip wrote:<BR>
+> <BR>
+> I think the standard symbol for a photo resistor is a simple resistor<BR>
+> enclosed in a circle ...<BR>
+<BR>
+Thanks. It's just become my standard :)<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	11334	Fri, 3 Mar 2000 18:29:20 EST	[alt-beam] Re: 4+ motor walkers	beam@&#8230;	Bumper314@&#8230;	In a message dated 3/3/00 7:43:54 AM Mountain Standard Time, <BR>
+sparkyg@&#8230; writes:<BR>
+<BR>
+> ????<BR>
+<BR>
+If you have aol IM or ICQ I can talk to you tonight, right me back<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	11335	Fri, 03 Mar 2000 18:21:14 -0600	[alt-beam] The Richfiles web page is back online!	BEAM <beam@&#8230;>, Twin Cities Robotics Group <tcrobots@&#8230;>	Richard Piotter <richfile@&#8230;>	Hello! My page is back online. FOr now, you must use the following<BR>
+address. My old address isn't yet reactivated. Very shortly, I should<BR>
+have a few videos online. In order to keep space down, I may cycle<BR>
+through videos every now and then, untill I either have a remote space<BR>
+to run the videos, or if I recieve an OK to use more. I'll probably<BR>
+temorarily drop the Algo's FACTory videos in favor of the robotics<BR>
+videos. I'll have to just see how things turn out.<BR>
+<BR>
+An update should occur soon. Hopefuly the new videos will go up.<BR>
+<BR>
+<A HREF="http://www.calc.org/hosted/richfiles/">http://www.calc.org/hosted/richfiles/</A>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	11336	Fri, 3 Mar 2000 20:33:17 EST	[alt-beam] Hexitiles	beam@&#8230;	BUDSCOTT@&#8230;	I keep seeing and hearing about these hexitile deals. I know that they are a <BR>
+kind of PCB, but what makes these tiles so special? the do look neat on <BR>
+Tilden's turbots and photovores, but could somebody explain what signifigance <BR>
+the shape is.<BR>
+<BR>
+-Spencer<BR>
+<BR>
+ <BR>
+	<BR>
+	11337	Fri, 03 Mar 2000 21:54:17 -0400	[alt-beam] Re: Hexitiles	alt-beam@egroups.com	michael.hirtle@&#8230; (Michael Hirtle)	I don't like the shape my self but the shape is good because they can be conected<BR>
+together better more efficiently that way, and the shape looks good to some<BR>
+people too<BR>
+<BR>
+BUDSCOTT@&#8230; wrote:<BR>
+could somebody explain what signifigance<BR>
+the shape is.<BR>
+<BR>
+> -Spencer<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

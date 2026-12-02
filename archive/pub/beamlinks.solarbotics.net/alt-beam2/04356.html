@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04356 [alt-beam] Re: SE questions not found in the FAQ.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04356</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Tue, 8 Jun 1999 18:14:45 -0700
+<BR><B>Subject:</B> [alt-beam] Re: SE questions not found in the FAQ.
+<BR>
+<BR>
+<BR>
+	Hullo Bob,<BR>
+<BR>
+The D1 works this way:<BR>
+<BR>
+Charge when bright, discharge when dark.<BR>
+<BR>
+When the light is bright the cap starts to charge through the 1N4001 diode.<BR>
+This is a 1A diode with a slightly lower Vf (ie at 100ma) than small signal<BR>
+diodes like the 1N4148 so maybe a 1N4148 is ok too. When the cap is charged<BR>
+above 2V, the voltage will be high enough to turn on the 2N7000 if the<BR>
+output of the solar panel drops significantly! When a shadow, dusk, etc<BR>
+falls across the solar panel, the output voltage will drop depending on the<BR>
+load setting of the 150K pot. The minimum setting is of course useless and<BR>
+it is generally adjusted for 10K and up. When the voltage across the solar<BR>
+panel collapses, the voltage across the 1N4001 will change from -0.6V to a<BR>
+voltage which is the difference between the cap voltage and the voltage<BR>
+across the pot. As long as that is greater than ~2V the 2N7000 will turn on<BR>
+and connect the cap to the load. Without feedback the switching will be<BR>
+soft and waste power. The D1 will reset when the light level increases.<BR>
+<BR>
+The PM1:<BR>
+<BR>
+Charge until it reaches the 1381 trigger level then discharge. Reset after<BR>
+the 1381 cap (0.47uf) is discharged (very slowly) through the 1381 and<BR>
+reversed biased 1N4001.<BR>
+<BR>
+The PM1 should work a little better since the threshold is well defined and<BR>
+the 1381 provides some "snap action". While the main cap C1 charges, the<BR>
+0.47uf on the input of the 1381 charges through the 47K resistor and the<BR>
+1N4001 diode. This 47K is required to bypass the load which may be high<BR>
+impedance or have several diode drops in series internally when turned off.<BR>
+That way the voltage on the 1381 cap is about 100mV lower than the main cap.<BR>
+When the voltage on the 0.47uf cap crosses the 1381 trigger level the 1381<BR>
+output goes high and the 2N7000 turns on. The 0.47uf across the load is<BR>
+probably not needed but may be used to filter motor noise. <BR>
+The 1N4001 is quite leaky and will eventually discharge the 0.47 cap below<BR>
+the 1381 reset threshold. A 1N4148 has very low reverse leakage and the<BR>
+circuit may take a long time to reset. <BR>
+<BR>
+Both of these circuits are simple but nasty designs and will shortly be<BR>
+obsolete.<BR>
+<BR>
+<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Bob Shannon [SMTP:bshannon@&#8230;]<BR>
+> Sent: Tuesday, June 08, 1999 4:15 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: SE questions not found in the FAQ.<BR>
+> <BR>
+> I have a few questions on the D1 and PM1 solar engine schematics found<BR>
+> at:<BR>
+> <BR>
+> <A HREF="http://www.beam-online.com/Robots/Circuits/circuits.html">http://www.beam-online.com/Robots/Circuits/circuits.html</A>
+<BR>
+> <BR>
+> This is the second version of the 'D1' schematic I've seen. Something<BR>
+> looks wrong here.<BR>
+> <BR>
+> First, if I adjust the 150k pot to its minimum resistance value, the cap<BR>
+> will never charge.<BR>
+> And if the gate of the 2N7000 is really directly connected to the<BR>
+> negative side of the solar<BR>
+> cell, what is this pot supposed to be adjusting anyway? Simulated<BR>
+> capacitor leakage?<BR>
+> <BR>
+> Maybe the gate of the 2N7000 is supposed to go to the wiper of the pot?<BR>
+> <BR>
+> Then there is that 4001 diode. Should it really be between the cap and<BR>
+> the solar cell?<BR>
+> Your going to loose a full .7 volts here alone.<BR>
+> <BR>
+> Shouldn't that really be a 1N5817, or at least a 1N4148, and place it<BR>
+> between the source<BR>
+> of the 2N7000 and the negative connection between the cap and solar<BR>
+> cell?<BR>
+> <BR>
+> Using a high-side PNP switch is a lot more efficient, and much more<BR>
+> minimal than the D1 engine<BR>
+> and rare 2N7000 fetlington.<BR>
+> <BR>
+> As drawn, I can beat this circuit in 3 parts, all from Radio Shack.<BR>
+> <BR>
+> There must be an error here somewhere, or I'm missing something big.<BR>
+> Does anyone have a detailed theory of operation for this circuit?<BR>
+> <BR>
+> Now, about that PM1 drawing...<BR>
+> <BR>
+> What is the reason for having the .47 uf cap and 47K resistor across the<BR>
+> load being controlled<BR>
+> by the PM1?<BR>
+> <BR>
+> Clearly (as drawn) we need to get current through the 4001 diode to<BR>
+> charge the .47 cap on the<BR>
+> 1381's input. (so this wont trip at the 1381's preset voltage?)<BR>
+> <BR>
+> So why not place the 47 k resistor between the positive supply and the<BR>
+> input of the 1381, with<BR>
+> the .47 uf cap to ground.<BR>
+> <BR>
+> Could we then eliminate the 1N4001 completely, or is this needed to<BR>
+> discharge the .47 uf cap?<BR>
+> (there is nothing like this needed to discharge the .22 caps in a<BR>
+> photopopper!)<BR>
+> <BR>
+> If so, lets really slash and burn, and simply connect the input of the<BR>
+> 1381 to the positive side<BR>
+> of the main capacitor, and be done with it! (we have eliminated 4 parts<BR>
+> from the circuit.)<BR>
+> <BR>
+> Does anyone understand why the published circuits are shown this way?<BR>
+> <BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

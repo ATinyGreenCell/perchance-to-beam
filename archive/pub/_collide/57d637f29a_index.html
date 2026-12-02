@@ -1,0 +1,290 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>Experiments With A 6AR8 AM/SSB Modulator</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+
+<H1>Experiments With A 6AR8 AM/SSB Modulator</H1>
+
+<p>
+(C) 2019, G. Forrest Cook W0RIO
+</p>
+
+<p>
+<img src="6AR8moduproto.jpg" alt="6AR8 Modulator Prototype">
+<br>
+A prototype of the 6AR8 modulator circuit.
+</p>
+
+<p>
+<img src="6AR8descr.png" alt="6AR8 Description from GE Ham News">
+<br>
+Description of the 6AR8 from GE Ham News.
+</p>
+
+<p>
+<img src="6AR8DSB1.png" alt="6AR8 Modulator Schematic">
+<br>
+Schematic of the 6AR8 modulator circuit.
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+The 6AR8 was introduced in the mid 1950s and was intended for use
+as a synchronous detector in color TV chroma demodulator circuits.
+The tube uses two deflection electrodes and two plates, which can be
+used to form a balanced mixer with differential inputs and outputs.
+Some circuits (not this one) use the cathode and control grid as an
+oscillator, the tube is roughly comparable to a modern NE602/SA602 IC.
+</p>
+
+<p>
+This experiment involves using 
+a 6AR8 dual plate "sheet beam" tube as both a dual sideband (DSB)
+and amplitude modulation (AM) modulator at 7.2 Mhz.
+If the balance control is positioned to null the RF carrier signal
+on the output, DSB modulation can be produced.
+If the balance control is set to produce 50% of the maximum carrier
+signal on the output with no modulation, AM modulation can be produced.
+</p>
+
+<p>
+The circuit could be the heart of a low-power DSB/AM transmitter.
+It would need to be built into a shielded enclosure and a lowpass
+filter would need to be installed between the output and the antenna
+to reduce harmonic emissions.
+</p>
+
+
+<h3>Warning</h3>
+
+<p>
+This project involves the use of potentially lethal high voltages
+including 120 VAC and 200 VDC.
+The project should only be taken on by someone who has experience working with
+high voltage circuitry.
+The power cord should always be removed and the power supply capacitors
+should be discharged when working on the circuit.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+The 200VDC B+ supply, 6.3VAC filament supply and -9VDC bias supply
+are not shown, laboratory bench supplies were used.
+A Heathkit IP-17 regulated high voltage power supply was used for
+the 200VDC and 6.3VAC voltages and an adjustable DC supply was used for
+the -9V bias voltage. 
+The Heathkit supply was powered through a 12VAC "buck" transformer to
+accomodate the modern higher line voltages (125VAC vs 115VAC) and keep
+the filament output close to 6.3VAC.
+Note that pin 5 of the tube's filament circuit should be connected to
+ground, it is connected to some internal shielding elements.
+</p>
+
+<p>
+The tube base diagram for the 6AR8 looks a lot like a pentode, but there
+is only one actual grid (G1), so the tube has more in common with cathode ray
+tubes and
+<a href="http://www.solorb.com/elect/misc/magiceye/">Magic Eye Tubes</a>.
+The accelerator element should not be confused with a pentode's screen grid,
+it consumes little current and is often connected directly to the B+ supply.
+In this circuit, it is connected with a simple R/C circuit which bypasses
+RF to ground.
+</p>
+
+<p>
+It should be noted that the 6AR8 is sensitive to magnetic fields and
+should be kept away from power transformers and anything magnetic.
+I did some tests with a fixed magnet and a tape head demagnetizer,
+it was possible to upset the tube's bias with the fixed magnet,
+the demagnetizer did not produce any significant change in the tube's
+balance after it was run near the tube.
+</p>
+
+<p>
+The control grid (G1) is biased to ground through a 1M grid leak resistor
+and the RF carrier is sent to G1 through a 10nF DC bypass capacitor.
+A 2.5V p-p 50 ohm RF signal (12dBm) produced the highest RF output from the
+tube before compression and clipping took place.
+</p>
+
+<p>
+The cathode circuit is fairly standard, the 1.2K resistor raises the cathode
+up to 4VDC with a B+ of 200VDC, this biases G1 to -4V, which is in the
+center of its linear region.
+The two capacitors across the cathode resistor bypass AC to ground,
+multiple capacitor values are used to improve the frequency response.
+</p>
+
+<p>
+The two deflection elements are driven in a differential mode by the primary
+side of a center-tapped split-bobbin 220V/6V filament transformer.
+A 150 ohm resistor was placed in one lead of the filament transformer,
+this compensates for the fact that one winding is on top of another and has
+more resistance than the other due to the larger turn radius.
+The resistor is optional since any imbalance can be corrected by the 10K pot. 
+</p>
+
+<p>
+The -9VDC deflection plate bias is applied to the center tap of the
+transformer.
+The 10K balance pot produces a variable DC shift between the two deflection
+plates.
+The deflection plates provide the most response at a bias of around -8VDC.
+The combination of transformer resistances and balance pot resistances
+produce an average deflection plate bias that is close to that value.
+Note that many 6AR8 designs bias the deflection plates at positive voltages.
+</p>
+
+<p>
+Input to the deflector transformer comes from a low impedance audio
+source such as a low power audio amplifier which would be suitable for
+driving an 8 ohm speaker.
+If the circuit is used as a transmitter, it would be necessary to provide
+some audio filtering and compression to the signal to keep the bandwidth
+narrow and improve the "talk power".
+Typical transmit filters pass audio between 300Hz and 3.5Khz.
+</p>
+
+<p>
+The output tank circuit is also wired in a differential configuration.
+The tank coil provides B+ to the plate through a center-tap that is bypassed
+to ground with a 10nF capacitor.
+A dual section variable capacitor is used to resonate the tank circuit
+at the desired output frequency, 7 Mhz in this case.
+The RF output from the mixer comes from a 2 turn link coil that is
+placed around the center of the tank coil.
+</p>
+
+<p>
+Two NOS RCA 6AR8 tubes were tried in this circuit and both showed an
+imbalance toward the same plate.
+Both the input and output circuit leads were swapped but the imbalance
+stayed on the same side, implying that it was a characteristic with the
+tubes, not the prototype circuit layout.
+Adding a 27pF silver mica capacitor across one section of the output
+circuit variable capacitor offset this balance so that the carrier
+would null out with the balance control in the center of its range.
+At resonance, the variable capacitors were each around 40pF, so this is
+a fairly large imbalance.
+Dual capacitors often have built-in trimmers that could be used for
+this balancing adjustment.
+It would be interesting to try different tube brands to see how they
+affect the balance.
+</p>
+
+
+<h3>Calibration</h3>
+
+<p>
+To calibrate the circuit for DSB usage, connect an oscilloscope to the pickup
+coil on the output tank coil to observe the output signal.
+Connect an RF source to the G1 circuit and set the level to around 12dBm.
+Disconnect any modulation signal from the input transformer.
+Adjust the balance control for the minimum carrier output level.
+Apply a modulation signal to the input transformer.
+Listen to the signal on a nearby SSB-capable ham radio receiver.
+Adjust the modulation signal below the point where distortion is heard.
+If you tune the receiver around, there should be no audible carrier.
+In the test setup shown, a small amount of residual carrier was caused by
+leakage from the RF input leads and lack of a shielded enclosure.
+</p>
+
+<p>
+To set up the circuit for AM modulation, disconnect the modulation dignal
+and set the carrier balance control so that the output carrier is at around
+50% of the level that it reaches at maximum imbalance.
+A carrier level of around 45% may be more optimum since the deflector
+response will become non-linear at the maximum levels.
+Connect the modulation source and listen to the signal on a short wave
+AM radio.
+Adjust the modulation signal below the point where distortion is heard.
+If you listen to the signal with an SSB receiver, you should be able to tune
+around and hear a definite carrier.
+</p>
+
+<p>
+It would be easy to add a switching arrangement to select between
+two balance pots, this would allow the circuit to easily be changed from
+DSB mode to AM mode.
+</p>
+
+<h3>Construction</h3>
+
+<p>
+The circuit was built on a modern IC prototyping board.
+The tube sockets, transformer leads and various other components
+had 22 gauge solid wires attached to accomodate the holes in the proto board.
+Test leads with alligator clips and short wires were used for connecting
+the output tank circuit components.
+</p>
+
+<p>
+A more permanent version of the circuit could be built, it would be a good idea
+to install everything in a shielded box.
+A tube shield should be used over the 6AR8 and the tank circuit should be
+inside of the shielded enclosure or in its own metal box.
+</p>
+
+
+<h3>Parts Sources</h3>
+
+<p>
+The 6AR8 was mass-produced in the early 1960s and new old stock (NOS)
+tubes are readily available on eBay and from vacuum tube dealers.
+It has little value to tube hi-fi enthusiasts and can be purchased for
+low prices, $5 for a NOS tube is typical.
+The modulation transformer is a common split-bobbin type that can be
+found at several large electronic distributors.
+Tube sockets and high voltage capacitors can be purchased from various
+mail-order outlets.
+</p>
+
+<h3>Resources</h3>
+
+<ul>
+ <li><a href="http://n4trb.com/AmateurRadio/GE_HamNews/sideband_handbook.htm">GE Ham News Sideband Handbook</a> (see Chapter 1)
+</ul>
+
+<p>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

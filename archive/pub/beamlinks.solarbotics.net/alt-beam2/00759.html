@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00759 [alt-beam] Re: It works, but I don't know how... new diagram</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00759</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Justin jaf60@&#8230;
+<BR><B>Date:</B> Mon, 22 Feb 1999 21:25:34 +1300
+<BR><B>Subject:</B> [alt-beam] Re: It works, but I don't know how... new diagram
+<BR>
+<BR>
+<BR>
+	> When you added the series LED ~ 1.5V forward potential and maybe some<BR>
+> "photo voltaic" effects, it set the voltage at pin 19 at about 1.5V<BR>
+> Since the logic 0 threshold of HC logic is proportional to Vcc, this<BR>
+> requires the voltage level of Vcc to rise above ~ 3V before the HC low<BR>
+> threshold rises above the 1.5V at pin 19 and is enough to turn on the<BR>
+> 245.<BR>
+> <BR>
+> Still, with so many uncontrolled variables it's hard to figure out<BR>
+> what's happening! Don't bother measuring voltages at pin 19 of this<BR>
+> "working" circuit. It will probably stop working because of the<BR>
+> extremely low currents involved.<BR>
+<BR>
+No, I think you're probably right. Further experimentation has yielded<BR>
+results that infer this... :)<BR>
+> <BR>
+> Anyway here are some questions and suggestions for improvements for you.<BR>
+> <BR>
+> What's the narrow pulse generator for? Looks like any pulse above 1.8V<BR>
+> is latched anyway. Pulse gen just a delay? Can't you just connect the 3<BR>
+> diodes to +V? The 2 feedback diodes hold the latched state until V+<BR>
+> drops below 1.2V. <BR>
+<BR>
+That's ripped directly from the SE part of the Alf circuit. Like the<BR>
+SuneaterII, it only checks the voltage a small percent of the time,<BR>
+which is where the pulse generator comes in. Given the apparent losses<BR>
+of the full circuit though, I'm not sure such efficiency is going to<BR>
+count for anything :-)<BR>
+<BR>
+The transistor inverts the latch output but the first<BR>
+> inverter in the latch has the inverted output available. Dump the<BR>
+> transistor and connect pin 19 direct to the inverted latch output.<BR>
+> Probably still needs a (1M) pull-up resistor on pin 19 to hold the 245<BR>
+> in tristate during start-up because if pin 19 is left floating it may<BR>
+> turn on the 245 at V+=1.2V and the motor current would prevent the V+<BR>
+> from rising any higher. <BR>
+<BR>
+I actually tried that, but this was before I thought of adding a<BR>
+resistor, and so it didn't work. I've just tried it now - thanks - you<BR>
+just sliced two components off the design! :-)<BR>
+<BR>
+Consider using reverse biased (Ge?) diodes from<BR>
+> the motor terminals to 0V and +V. In theory, when the 245 turns off,<BR>
+> some of the stored (magnetic and kinetic) energy is dumped back into the<BR>
+> cap through those diodes.<BR>
+<BR>
+I don't quite follow - since the motors are often running in reverse,<BR>
+wouldn't a reversed diode become a short, depending on which way the<BR>
+motor is running? or have I misunderstood what you mean?<BR>
+It sounds like a useful addition though. I suppose the amount of energy<BR>
+you get back depends a lot on the motors. (Currently it just has "TPM"<BR>
+motors, which don't have much inertia or inductance.)<BR>
+<BR>
+BTW, is there a better name than "TPM - Tiny Pager Motor"? It's the only<BR>
+one I've come accross, but to most people it would apply to any pager<BR>
+motor...)<BR>
+<BR>
+> What's in the "sensors,control circuits" box? Presumably photo diode<BR>
+> stuff to figure out which motor(s) get fired next provide full turning<BR>
+> and reverse drive capability. Shouldn't need any additional logic<BR>
+> though.<BR>
+<BR>
+I've got a full schematic up now at<BR>
+<A HREF="http://www.geocities.com/SoHo/Lofts/1121/beam/bivore.gif">http://www.geocities.com/SoHo/Lofts/1121/beam/bivore.gif</A>
+<BR>
+so you can see. It's two bicores, making a reversable photovore.<BR>
+But now I'll have to update it to remove those two componments :-)<BR>
+<BR>
+Thanks<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

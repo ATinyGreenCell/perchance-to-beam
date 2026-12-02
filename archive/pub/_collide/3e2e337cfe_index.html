@@ -1,0 +1,405 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>The W0RIO Accu-Keyer Extended Morse Code Keyer</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+
+<H1>The W0RIO Accu-Keyer Extended Morse Code Keyer</H1>
+
+<p>
+(C) 2021, G. Forrest Cook W0RIO
+</p>
+
+
+<p>
+<img src="AccuKeyerExtFront2.jpg" alt="Accu-Keyer Extended Front View">
+<br>
+Front view of the Accu-Keyer Extended, LEDs on while sending
+</p>
+
+<p>
+<img src="AccuKeyerExtIns.jpg" alt="Accu-Keyer Extended Inside View">
+<br>
+Inside view of the Accu-Keyer Extended before adding the Memory Keyer board
+</p>
+
+<p>
+<img src="AccuKeyerPCB.jpg" alt="Accu-Keyer Extended hand-wired circuit board">
+<br>
+Accu-Keyer Extended hand-wired circuit board before completion
+</p>
+
+<p>
+<img src="AccuKeyerQSK.png" alt="Accu-Keyer Extended Schematic">
+<br>
+Schematic of the Accu-Keyer Extended QSK keyer
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+This project is an extended version of the 1973 WW4VVF Accu-Keyer,
+an automatic type B iambic Morse code keying device.
+The Accu-Keyer has been time-tested and is known for being a great keyer.
+This version adds several features to the original circuit including
+time sequenced outputs for a full break-in QSK system and support for
+experimental two-tone frequency shifting CW (FSCW) transmitters.
+It also features a nice 5 color LED array that puts on a light
+show when the keyer is sending code.
+</p>
+
+<p>
+Many people would wonder why go to all of the trouble of wiring up
+a dozen TTL chips to make a keyer when there are many PIC and Atmel
+based keyers that can be purchased for under $10.
+First, there's a nostalgia element to this project.
+A 45 year old TTL project is not that different than a 50 year old vacuum
+tube project.
+</p>
+
+<p>
+Second, this keyer features extremely low-latency timing, which makes
+for more accurate Morse character generation.
+Software-based keyers can add small delays between sensing the
+paddle inputs and producing an output pulse.
+Third, having the internal logic wiring available allows for experimentation
+with ideas like frequency-shifting CW and playing with blinky LEDs.
+</p>
+
+<p>
+The original Accu-Keyer was known for sometimes having timing problems when
+the first element sent was a dit, this version fixes this problem
+by adding R-C delays inline with several of the critical signals.
+Other improvements have been made to the original circuit including the
+addition of bypass capacitors to the keyer input lines and "beefing up"
+the pull-down keying circuit so that it can drive higher current loads.
+The original circuit had a few floating input lines on the flip-flops,
+these have been tied to the +5V rail for better RF immunity and compatibility
+with CMOS logic chips.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+The majority of the circuitry is very close to the original Accu-Keyer
+circuit, with the exception that the logic family was changed from
+regular 74xx TTL chips to lower power 74LSxx TTL.
+It was later changed to 74HCxx CMOS chips for even lower power consumption.
+The original WB4VVF article explains the circuit operation in detail,
+see below.
+</p>
+
+<p>
+A few changes were made to the original logic circuitry, mostly to
+remove some unwanted glitches.
+In the WB4VVF circuit, U3 pin 1 had a small RC time delay circuit
+on the dash memory reset pin, an equivalent delay circuit was added
+to U3 pin 13, the dot memory reset pin.
+While prototyping the circuit on a plug-board with long wires,
+there were problems with the circuit occasionally sending an extra first dot.
+This was tracked down to a race condition between U3 pin 11 (clock) and
+U6 pins 12 and 13,
+a small RC delay was added to U6 pin 12 to solve this problem.
+</p>
+
+<p>
+Another glitch was found in the clock reset line, this caused the first dot
+to be too short, it was solved by adding another RC delay to this line.
+The main keyer out line also had a small glitch that showed up when
+sending dashes, it was noticed when connecting a TTL counter to the
+output line.  This glitch was snubbed out with a 15nS RC network.
+</p>
+
+<p>
+The master clock section has been completely reworked from the original
+circuit.
+Numerous articles have raised concerns about the start-up character of
+the original oscillator.
+Replacing the oscillator with a 555 timer changes the start-up problem
+but does not really fix it.
+The first pulse on a 555 timer takes longer than the following pulses
+since the timing capacitor has to change from 0V to 2/3 VCC while
+the following pulses alternate between 1/3 VCC and 2/3 VCC.
+</p>
+
+<p>
+The longer first pulse problem was solved by speeding the clock up by
+a factor of 16 and adding a 74LS93 ripple counter to divide the faster
+clock by 16.
+This reduces the longer first pulse error by 16, which makes it
+imperceptible.
+Note that in the original circuit as well as this version, the clock only
+runs when sending, this prevents any TTL switching noise from interfering
+with your receiver.
+</p>
+
+<p>
+A QSK circuit has been added to create the !rx, !tx signals and the
+active signal.
+The !rx and !tx signals add small delays around the dits and dots
+which allow for quick switching between a transmitter and receiver.
+See the All-Ears article below for a more detailed explanation of
+the QSK timing signals.
+</p>
+
+<p>
+The !dash+space signal has been brought out for experimental use
+with frequency-shifting CW transmitters.
+This is used to slightly lower the frequency of a DDS VFO when
+a dash is being sent.
+See the FSCW article below for details.
+</p>
+
+<p>
+The pull-down keying circuit has been changed to use a TIP120 darlington
+transistor, this reduces the loading on the keyer out signal while
+providing high current switching capabilities.
+Other darlington transistors can be used here.
+</p>
+
+<p>
+The 5V regulated power supply features a 6A05 diode and a 0.5A fuse
+crowbar circuit for protection against reverse input voltage.
+The regulator output is bypassed with a 22uF tantalum capacitor
+and 100nF capacitors have been added across the power input pins
+of all of the LS TTL chips.
+The circuit will work fine with a few less bypass capacitors but
+overkill is not a bad idea in an RF environment.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The keyer was built into a surplus Bud cast aluminum utility box that
+was purchased for $1 at a local recycled building materials store.
+It used to be a broken Clegg soil impact tester.
+The box already had a clear plastic window that was useful for the LED
+display, holes were drilled for the various switches, jacks and speaker.
+</p>
+
+<p>
+The majority of the circuitry for this project was built on a perforated
+prototyping circuit board.
+The board was half of an old STD-bus prototype card that was left over
+from another project, it had alternating ground and +5V bus lines printed
+on the bottom side.
+IC numbers were written in indelible ink on the on the bottom of the circuit
+board.
+</p>
+
+<p>
+All of the wiring was hand-wired and soldered, using bare 26 gauge tinned
+hookup wire.
+A small loop was added to the end of each wire, sized to fit over the IC
+socket pins.
+Connections from the 12 IC sockets to the ground and +5V bus lines on the
+proto board were added first, using short pieces of wire.
+Hard-wired input pins were also connected to the appropriate buses.
+The rest of the wiring was routed through pieces of teflon tubing.
+Teflon tubing does not melt when it is touched with a soldering iron,
+so it is easy to add new wires without damaging the existing ones.
+Wire-wrap wire could also be used here.
+</p>
+
+<p>
+Most of the fixed resistors and capacitors were mounted on the spare
+holes in the prototype board, a few of the timing resistors were mounted
+in extra pins on the IC sockets so that they could be easily changed.
+These replace the variable resistors in the schematic.
+</p>
+
+<p>
+All of the optional LEDs were mounted on a separate piece of perforated
+circuit board that was mounted so that they were visible from the front
+of the box.
+Five colors of LEDs were used to make a nice looking display:
+blue for power, green for active, yellow for element+space,
+red-orange for keyer out and deep red for dot and dash.
+</p>
+
+<p>
+After the circuit board was built and tested, it was installed in the
+Bud box and hand-wired connections were added between the board and
+the various switches and connectors.
+The LED board was added after the rest of the wiring was complete and
+tested.
+All of the LED signal connections were wired between the boards using
+one piece of ribbon cable.
+</p>
+
+<p>
+The 100K audio-taper speed control potentiometer wired to go faster
+as the knob is turned to the left.
+If you can find (or want to pay for)
+a 100K log-taper potentiometer, it can be wired the other way.
+A large round knob should be used for accurate speed control.
+<p>
+
+<p>
+All of the QSK signals, the FSCW signal, ground and +5V power were wired
+to an Amphenol 9 pin connector on the rear of the Bud box.
+This connector is pin-compatible with your author's original
+Accu-Keyer box which also has the QSK and FSCW extensions.
+</p>
+
+
+<h3>EPROM Memory Keyer</h3>
+
+<p>
+It is possible to connect an EPROM-based memory keyer extension to the
+Accu-Keyer Extended circuit.
+A 2716 2Kx8 EPROM was used, it was programmed with two selectable messages,
+a CQ sequence and a QTH/Name message.
+The circuit has much in common with my earlier
+<a href="http://www.solorb.com/elect/hamcirc/beacon/index.html">
+Beacon Keyer</a> project, but it uses the clock and output logic from
+the Accu-Keyer Extended project.
+</p>
+
+<p>
+The cw2hex program used in the Beacon Keyer project can be used to encode the
+two Morse messages into an Intel Hex file which which can then be used
+to program the 2716 EPROM. 
+Be sure to start each message with a 1 bit space and separate the messages
+with a block fill, both of these functions can be done with cw2hex.
+</p>
+
+<p>
+Connecting the memory keyer to the Accu-Keyer is simple.
+The memory keyer clock start/stop circuit is inserted in the middle of the
+Accu-Keyer clock reset line and the memory keyer's clock is tied to the
+Accu-Keyer clock signal.
+The memory keyer's output is tied to the Accu-Keyer manual key input line
+via a 2N3904 pull-down transistor.
+The +5V and ground power rails are also connected to the Accu-Keyer power
+rails.
+</p>
+
+<p>
+The memory keyer circuit consists of the start/stop logic section,
+the address counter and the message EPROM memory.
+When the circuit is started, the counter counts up and the Morse Code
+message comes out of the EPROM D0 output.
+At the end of the message, the EPROM D3 output goes high which causes
+the clock to stop and the address counter to reset.
+Either of two messages are selected by sending a low or high logic
+level to the highest address pin on the EPROM.
+</p>
+
+<p>
+Tiny glitches will show up on the EPROM output lines due to delays in
+the 4040 ripple counter outputs and delays within the EPROM.
+These glitches are removed by the small RC networks on the output pins. 
+The circuit can support larger EPROMs to allow for longer messages or more
+than two messages.
+The extra address lines will need to be connected to the two unused
+address counter outputs and/or more message select switches.
+</p>
+
+<p>
+Using the memory keyer is easy, just select either of the two messages
+and push the momentary start/stop switch to the start position.
+The message will be sent at the same speed as the Accu-Keyer paddles.
+The message will stop automatically after it has completed, it can also
+be interrupted by pushing the start/stop switch to the stop position or
+by tapping either the dot or dash paddle on the Accu-Keyer.
+</p>
+
+<p>
+<img src="AccuKeyerEPROMbrd.jpg" alt="Accu-Keyer EPROM Memory Keyer board">
+<br>
+Accu-Keyer EPROM Memory Keyer circuit board
+</p>
+<p>
+<img src="AccuKeyerROM.png" alt="Accu-Keyer EPROM Memory Keyer schematic">
+<br>
+Schematic of the Accu-Keyer EPROM Memory Keyer
+</p>
+
+
+<h3>Chip Set Modifications</h3>
+
+<p>
+The Accu-Keyer Extended circuit was originally built with 74LSXX series TTL
+chips (Low Power Schottky),
+with the exception of the 74HC14, which is required for the correct
+QSK signal timing.
+With LS TTL chips, the five status LEDs and one power LED,
+the circuit draws around 71mA when idle and 92mA when sending
+continuous dashes.
+</p>
+
+<p>
+It is possible to replace all of the LS TTL chips in the keyer and the
+memory keyer with the equivalent HC (High Speed CMOS) chips.
+This family of chips draw considerably less current and is recommended
+if battery operation is planned.
+The 556 dual timer IC can also be replaced with a TLC556CN, which is
+a lower power CMOS part.
+For more power savings, most or all of the LEDs can be left out of the
+circuit, or an LED disable switch can be added between the LED board's
++5V line and the LED anode pins.
+Using all HC chips, a 27C16 CMOS Eprom and just one LED for a power indicator,
+the entire circuit draws 20mA idle and 25mA when active.
+The final version of this project is now using all HC and CMOS chips.
+</p>
+
+
+<h3>Resources</h3>
+
+<p>
+<ul>
+<li><a href="http://www.solorb.com/elect/hamcirc/QSK1/index.html">All-Ears QSK Timing Generator</a> similar circuit in this keyer
+<li><a href="http://www.solorb.com/elect/hamcirc/modularQSK/index.html">Modular CW Transmitter Prototyping System</a> compatible with this keyer
+<li><a href="http://www.solorb.com/elect/hamcirc/fscw/index.html">Experiments with Frequency-Shifting CW (FSCW)</a> supported by this keyer
+<li><a href="http://www.solorb.com/elect/hamcirc/sidetone/index.html">Smooth Tone Clickless CW Sidetone Generator</a> for a better sounding sidetone
+<li><a href="accu-keyer.pdf">The original WB4VVF Accu-Keyer article</a>
+<li><a href="https://owenduffy.net/module/EA78Accukeyer/index.htm">EA78 Accu-Keyer mods</a>
+<li><a href="https://owenduffy.net/module/EA78Accukeyer/EA78Accukeyer.gif">EA78 schematic</a>
+<li><a href="http://www.vk6fh.com/vk6fh/iambic.htm">VK6FH Accu-Keyer build</a>
+<li><a href="http://www.vk6fh.com/vk6fh/accukeyer.GIF">VK6FH schematic</a> nice schematic, auto-space switch is missing
+</ul>
+</p>
+
+
+<p>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

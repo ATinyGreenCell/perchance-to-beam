@@ -1,0 +1,158 @@
+<HTML>
+<HEAD>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+   <META NAME="Author" CONTENT="wilf rigter">
+   <META NAME="GENERATOR" CONTENT="Mozilla/4.04 [en] (Win95; U) [Netscape]">
+   <TITLE>PSHbridge</TITLE>
+</HEAD>
+<BODY>
+
+<CENTER>POWER SMART H-BRIDGE</CENTER>
+
+<CENTER>Rev2 Sept 2001 (c) wilf rigter</CENTER>
+
+
+<P>I never ceases to amaze me that&nbsp; of even the simplest circuits
+continue to evolve with new variations, requiring just&nbsp; a dose of
+curiosity and a few extra components if any, waiting to be discovered.
+
+<P>This is the case with the good old 6 transistor Tilden h-bridge which
+has been used in hundreds of robots. But the&nbsp; application of this
+circuit can be a learning experience. There are a few variations&nbsp;
+based on transistor type, active high or low input, input resistor value.
+The last variable in particular&nbsp; is not often discussed but can have
+a profound effect on the h-bridge performance.
+
+<P>Motors used in walkers have a highly variable load. A 50 ohm motor may
+draw 120 ma @ 6V&nbsp; when lifting a the body or stretching a centering&nbsp;
+spring&nbsp; near the end of leg rotation and yet only draws a few mA at
+the start of leg rotation when aided by&nbsp; gravity or the tensioned
+spring.
+
+<P>The h-bridge input resistor is usually the recommended 47K value but
+should really be chosen to provide the required input current for a given
+motor. The input current multiplied by the overall h-bridge current gain
+provides the high peak output currents for the motor at maximum torque.
+But there is no free lunch: with the input current adjusted for high peak
+current, energy is wasted when the motor requires less current.
+
+<P>TILDEN H-BRIDGE
+
+<P>Let's follow through the operation of the 6 transistor Tilden h-bridge
+in Figure 1 :
+<CENTER><IMG SRC="PShbridge.gif" HEIGHT=422 WIDTH=481></CENTER>
+
+<CENTER>Figure 1</CENTER>
+&nbsp;
+<BR>The input current is determined&nbsp; by the value of the input resistors
+and input signal magnitude. Assuming a 5V supply and logic input signal
+and the conventional 47K input resistors, the input current will be (5V
+- 1.2V)/47K=80uA. The 1.2V term is the sum of the two series connected
+base-emitter voltage drops to ground.
+
+<P>That input current provides the base current for the input transistor
+and is multiplied by a factor of about 150 to provide 12 mA of base current
+to the 2N2222/2N2907 output transistors.
+
+<P>The output transistors have a saturated (&lt;0.6V forward voltage) gain
+of about 15. This will result in a prospective motor current of about 180
+mA at 3.8V which would match the highest current of a motor with a 3.8V/0.180mA
+= 21 ohm winding. The voltage&nbsp; across the motor is only 3.8V because
+the output transistors each&nbsp; have a forward voltage of 0.6V .
+
+<P>In this example, the 47K input resistors generate 12 mA of output transistor
+base current whether it is needed or not. Since this base current does
+not flow through the motor, it is wasted energy. At low motor currents,
+more power can be wasted in this base current than the power used by the
+motor. Simply lowering the base current is not an option as it would give
+wimpy performance when the motor is under heavy load.
+
+<P>POWER SMART H-BRIDGE
+
+<P>So far we have discussed the conventional 6 transistor h-bridge operation,
+Figure 2 shows the&nbsp; POWER SMART H-BRIDGEv1 circuit that dynamically&nbsp;
+adjusts the base current of the output transistors in proportion to the
+output current.
+<CENTER><IMG SRC="PShbridge1.gif" HEIGHT=422 WIDTH=481></CENTER>
+
+<CENTER>Figure 2</CENTER>
+To accomplish this bit of magic,&nbsp; we simply add two extra 1N4448 diodes
+to the Tilden 6 transistor h-bridge. The result is an&nbsp; efficient H-bridge
+that can deliver > 500mA at > 3.8V to a fully loaded motor and when the
+motor is unloaded, the PS H-bridge draws less than 1ma of wasted base current.
+
+<P>The principle of operation relies on the fact that the collector-emitter
+voltage of the bipolar output transistors drops to a very low (deep saturated)
+voltage when the output current is low. If we could sense that output voltage
+drop and reduce the base current accordingly, we would provide feedback
+signal that keeps the base current proportional to the collector current.
+
+<P>The addition of two diodes does just that: when the driver transistor
+collector voltage drops below 0.6V (start of saturation) the diode starts
+to turn on and shunts the input transistor base current through the low
+output to GND. The input resistors can now be made much smaller to provide
+more base current when needed since the excess input current&nbsp; will
+be shunt regulated by the diodes if the load is small.
+
+<P>With a 2K input resistor, the input current will be&nbsp; about 2 mA,
+which if required can easily generate up to 100ma of output transistor
+base current to provide up to 1000 mA of output load current. When the
+motor is unloaded, the output transistor base current happily drops to
+less than 1ma.
+
+<P>Aside from efficiency,&nbsp; the PSH-bridge circuit has another advantage
+of in that the choice of input resistor is no longer critical.&nbsp; This
+is convenient with respect using the same h-bridge components for a wide
+range of motor currents and power supply voltages since the PSH-bridge
+input current regulator adapts to the circuit conditions as required.
+
+<P>PS H-BRIDGEv1 has one disadvantage that the output transistors have
+a constant 0.6V voltage drop. That voltage drop&nbsp; affects efficiency
+as well and is caused by the difference between the 1.2V base-emitter drops
+and the 0.6V diode drop. An ideal diode drop would be 1V but there is no
+such reference voltage available.
+
+<P>However&nbsp; the improved PSH-BRIDGE v2 in Figure 3 addresses that
+by adding&nbsp; a 330 ohm resistor in series with the diodes. This resistor
+has a voltage drop of 500mV generated by the input current which is regulated
+through the diode when the h-bridge is lightly loaded . This additional
+voltage drop causes the output transistors to mildly&nbsp; saturate at
+about 200mV. At higher current the output voltage&nbsp; rises somewhat
+but remains less than 500mv per transistor at 500ma for a total drop of
+1V.
+<CENTER><IMG SRC="PShbridge2.gif" HEIGHT=422 WIDTH=481></CENTER>
+
+<CENTER>Figure 3</CENTER>
+Finaly Figure 4 shows a&nbsp; Power Smart&nbsp; Driver which is a single
+ended version&nbsp; of type of motor driver circuit which might be adapted
+to Solar Engine designs to make the most efficient use of store solar energy.
+Note the PS Driver also uses a&nbsp; resistor in series with the regulating
+diode to permit&nbsp; mild saturation of the PS Driver output with little
+increase in base current for overall high efficiency.
+<CENTER><IMG SRC="PSdriver.gif" HEIGHT=340 WIDTH=219></CENTER>
+
+<CENTER>Figure 4</CENTER>
+
+
+<P>I have tested several versions of the&nbsp; PS H-bridge and&nbsp; the
+PS Driver circuits for proof of principle and all work well.
+<BR>The best performance (so far) was obtained with 2K input resistors
+and with 330 ohm resistors in series with the diodes . Additional investigation
+will be necesary&nbsp; to put some hard numbers on the relative improvement
+in performance of the PS designs compared to the original unPS designs.
+<BR>&nbsp;
+<BR>enjoy
+
+<P>wilf
+<BR>&nbsp;
+<BR>&nbsp;
+<BR>&nbsp;
+
+<P>&nbsp;
+<BR>&nbsp;
+<BR>&nbsp;
+<BR>&nbsp;
+<BR>&nbsp;
+<BR>&nbsp;
+</BODY>
+</HTML>

@@ -1,0 +1,256 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02638 [alt-beam] AQUASENSOR</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02638</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Sun, 25 Apr 1999 12:33:33 -0700
+<BR><B>Subject:</B> [alt-beam] AQUASENSOR
+<BR>
+<BR>
+<BR>
+	<BR>
+--------------9EBE3380727091308F4CCB47<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+Hello everyone,<BR>
+<BR>
+Introduction<BR>
+<BR>
+Here is a simple but effective soil dehydration alarm circuit. Once the<BR>
+threshold is adjusted for the specific plant and soil conditions, the<BR>
+alarm will sound when it is "feeding" time.<BR>
+<BR>
+It was inspired by Steven Bolt's Green Thumb project. The basic function<BR>
+of detecting dry soil conditions is there but in a smaller more compact<BR>
+circuit. Used with a 1.5 AAA or button battery it draws a mere 5uA and<BR>
+15 ua when the beeper sounds. It works down to 0.8V with a lower but<BR>
+still acceptable sound frequency and sound level. At which 1.0V, the<BR>
+current consumption is only 0.5uA and 3 uA when the beeper sounds. With<BR>
+such low current consumption the battery should last for several years.<BR>
+The threshold is quite stable over the operating voltage and temperature<BR>
+range because of the closely matched characteristics of the "same chip"<BR>
+CMOS inputs which largely cancel out temperature and voltage effects.<BR>
+This is a small improvement on the orignial since Steven Bolt uses two<BR>
+chips with different input thresholds and this may make the threshold<BR>
+setting sensitive to voltage and temeperature variations. The two 10K<BR>
+probe resistors are optional but may help protect the circuit against<BR>
+static discharge etc. Without "field experience", I can not tell you<BR>
+that this device will promote plant growth however if anyone builds it<BR>
+and keeps careful records (as Steven Bolt has done for his plant<BR>
+experiment) this could be an interesting science project.<BR>
+<BR>
+While this project is not, strictly speaking, related to Beam robotics,<BR>
+the circuit uses a same "freeformable" single chip design which is the<BR>
+hallmark of so many Beam circuits. <BR>
+<BR>
+A micro power valve is next perhaps using some air pressure in the water<BR>
+bottle to propel the liquid uphill. Stay tuned!<BR>
+<BR>
+How it works<BR>
+<BR>
+The design uses soil resistance as the parameter for determining the <BR>
+threshold of insufficient soil moisture content.<BR>
+The resistance threshold detector circuit consists of a RC bridge phase<BR>
+discriminator. One RC leg of the bridge is used as an adjustable<BR>
+reference time constant (TC-ref) while the time constant of the other RC<BR>
+leg is determined the same value capacitor but an unknown resistance in<BR>
+the form of the soil moisture probe. <BR>
+<BR>
+Under wet soil conditions the "unknown" resistance is a low value<BR>
+(>20Kohm) and the TC is small compared to TC-ref. The threshold of soil<BR>
+resistance is detected by applying a square wave to the bridge network<BR>
+and by detecting which TC is the longest. The detector uses a two gates<BR>
+from the 74HC132 schmitt NAND gate as an RS flipflop with both outputs<BR>
+Set high when the applied voltage is 0V and on the rising edge of the<BR>
+applied squarewave, the flipflop input connected to the leg with the<BR>
+shorter TC is Reset (low output) while the leg with the longer TC<BR>
+remains set. The first input to go high (shorter TC) together with the<BR>
+cross-coupled high output from the other side causes the output of the<BR>
+first side to Reset and thereby inhibits resetting the other side<BR>
+because of the crosscoupled low output. <BR>
+<BR>
+The 1Hz square wave clock is a conventional one gate Schmitt trigger<BR>
+type and the 1KHz audio alarm clock drives a Piezo type speaker. The<BR>
+audio alarm is held off with a 1N4448 diode connected to the reference<BR>
+side of the flipflop as long as the soil resistance is lower than than<BR>
+the reference resistance. When the soil dries out out increasing the<BR>
+soil resistance and TC to a value greater than the reference TC, the<BR>
+reference output is reset and the alarm is enabled and generating a<BR>
+pulsing beeping sound. <BR>
+<BR>
+While this is a simple application for this circuit I have found that<BR>
+this design can also be used to detect changes in capacitance and then<BR>
+behaves like a proximity detector. Adding a bias resistor to the<BR>
+"unkown" reistance leg of the bridge can provide a micro power voltage<BR>
+threshold detector and the list goes on.<BR>
+<BR>
+This intriquing simple TC phase comparator has much potential for other<BR>
+applications (including microcontrolers such as the PIC Stamp which also<BR>
+use a similar single slope conversion TC/D and A/D interface) and I look<BR>
+forward to seeing this circuit pop up in other Beam designs.<BR>
+<BR>
+enjoy <BR>
+<BR>
+wilf<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR>
+<BR>
+--------------9EBE3380727091308F4CCB47<BR>
+<BR>Attachment: <A HREF="images/02638a.gif">AGUARD.gif</A>
+<BR>
+<BR>
+--------------9EBE3380727091308F4CCB47--<BR>
+<BR>
+ <BR>
+	<BR>
+	2639	Sun, 25 Apr 1999 12:34:29 -0700	[alt-beam] A cool program for BEAM newbies	"beam@&#8230;" <beam@&#8230;>	zeroheroz <zeroheroz@&#8230;>	<BR>
+--------------BEDDB39D7474889F771DA2E7<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+I found a free down load that determines resistor values. I<BR>
+think this would come in handy for those who are new to<BR>
+electronics.<BR>
+<A HREF="http://members.theglobe.com/n3ore/Downloads.htm">http://members.theglobe.com/n3ore/Downloads.htm</A>
+<BR>
+<BR>
+the name of the file is "colcode.exe". ........Darrell aka<BR>
+ZeRo<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR>
+<BR>
+--------------BEDDB39D7474889F771DA2E7<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/html; charset=us-ascii<BR>
+<BR>
+<HTML
+><BR>
+I found a free down load that determines resistor values.&nbsp; I think<BR>
+this would come in handy for those who are new to electronics.&nbsp; <A HREF="<A HREF="http://members.theglobe.com/n3ore/Downloads.htm">http://members.theglobe.com/n3ore/Downloads.htm</A><A">http://members.theglobe.com/n3ore/Downloads.htm">http://members.theglobe.com/n3ore/Downloads.htm</A><A</A>
+ HREF="<A HREF="http://members.theglobe.com/n3ore/Downloads.htm"></A>">http://members.theglobe.com/n3ore/Downloads.htm"></A></A>
+<BR>
+<BR>
+<P>the name of the file is "colcode.exe".&nbsp;&nbsp; ........Darrell aka<BR>
+ZeRo<BR>
+<BR>
+<BR>
+<hr><center></center><BR>
+<BR>
+eGroup home: <a href="<A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</a><br>">http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</a><br></A>
+<BR>
+Free Web-based e-mail groups by <a href="<A HREF="http://www.eGroups.com">www.eGroups.com</a><br>">http://www.eGroups.com">www.eGroups.com</a><br></A>
+<BR>
+</body></html><BR>
+--------------BEDDB39D7474889F771DA2E7--<BR>
+<BR>
+ <BR>
+	<BR>
+	2640	Sun, 25 Apr 1999 23:56:48 +0200	[alt-beam] BEAM environment.	<beam@&#8230;>	"Jakub Pietracha" <whraven@&#8230;>	<BR>
+content-transfer-encoding: quoted-printable<BR>
+content-type: text/plain;<BR>
+<BR>
+Last night I had a wision: a BEAM "plant" and BEAM bots feeding on it. The =<BR>
+BEAM "plant" - something resambling the Green Thumb equiped with big solar =<BR>
+cels and capacitors produces and stores power and diferent "species" of BEA=<BR>
+M robos feed on it. Finding the plant is quite easily solvable (perhaps an =<BR>
+IR LED on the "plant" and BEAM robots equiped with the instinct of IR-throp=<BR>
+hizm instead of photo-thropizm) but geting the power from the "plant" to th=<BR>
+e robot's is the problem. I thought of some kind of electrical contacts but=<BR>
+the "plant" must serve several types of bots. Does anyone have any sugesti=<BR>
+ons on solving the problem?<BR>
+=<BR>
+<BR>
+The construction of the robot must be also modified: =<BR>
+<BR>
+- it has to store more power (maby an acumulator instead of a capacitor, or=<BR>
+radical cut on the power consumption);<BR>
+- it can't just stay near the plant and just feed (maybe some kind of explo=<BR>
+re and hunger instincts). The hunger instinct could be a voltage detector -=<BR>
+when the voltage drops below some point the hunger instinct overrides the =<BR>
+explore instinct.<BR>
+<BR>
+This type of environment could be an interesting place to observe. Just ima=<BR>
+gine a turbot cravling twards the plant and "kiling" other bots just to get=<BR>
+"food".<BR>
+<BR>
+Jakub Pietracha<BR>
+whraven@&#8230;<BR>
+=<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR>
+<BR>
+content-transfer-encoding: quoted-printable<BR>
+content-type: text/html;<BR>
+<BR>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD W3 HTML//EN"><BR>
+<HTML
+><BR>
+<HEAD><BR>
+<BR>
+<META content=3Dtext/html;charset=3Diso-8859-2 http-equiv=3DContent-Type><!=<BR>
+DOCTYPE HTML PUBLIC "-//W3C//DTD W3 HTML//EN"><BR>
+<META content=3D'"MSHTML 4.72.3110.7"' tore more power (maby an acumulator instea=<BR>
+d of a =<BR>
+<BR>
+capacitor, or radical cut on the power consumption);</FONT></DIV><BR>
+<DIV><FONT size=3D2>- it can't just stay near the plant and just feed (mayb=<BR>
+e some =<BR>
+<BR>
+kind of explore and hunger instincts). The hunger instinct could be a volta=<BR>
+ge =<BR>
+<BR>
+detector - when the voltage drops below some point the hunger instinct over=<BR>
+rides =<BR>
+<BR>
+the explore instinct.</FONT></DIV><BR>
+<DIV><FONT size=3D2></FONT>&nbsp;</DIV><BR>
+<DIV><FONT size=3D2>This type of environment could be an interesting place =<BR>
+to =<BR>
+<BR>
+observe. Just imagine a turbot cravling twards the plant and &quot;kiling&q=<BR>
+uot; =<BR>
+<BR>
+other bots just to get &quot;food&quot;.</FONT></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV><FONT size=3D2>Jakub Pietracha</FONT></DIV><BR>
+<DIV><FONT size=3D2><A =<BR>
+<BR>
+href=3D"mailto:whraven@&#8230;">whraven@&#8230;</A></FONT></DIV><BR>
+<DIV><FONT size=3D2></FONT>&nbsp;</DIV><BR>
+<BR>
+<BR>
+<hr><center></center><BR>
+<BR>
+eGroup home: <a href=3D"<A HREF="http://www.eGroups.com/group/alt-beam">http://www.e=">http://www.eGroups.com/group/alt-beam">http://www.e=</A>
+<BR>
+Groups.com/group/alt-beam</a><br><BR>
+Free Web-based e-mail groups by <a href=3D"<A HREF="http://www.eGroups.com">www.eGro=">http://www.eGroups.com">www.eGro=</A>
+<BR>
+ups.com</a><br><BR>
+</body></html><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>01217 [alt-beam] Re: More Questions (SMT hunters guide)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #01217</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Justin jaf60@&#8230;
+<BR><B>Date:</B> Wed, 03 Mar 1999 19:47:38 +1300
+<BR><B>Subject:</B> [alt-beam] Re: More Questions (SMT hunters guide)
+<BR>
+<BR>
+<BR>
+	> 5) I know that this has already come up, but how can I identify SMT<BR>
+> componants. I have a board with a whole bungh of SMT componants on it.<BR>
+> Can I just heat the other side of the board to unsolder them?<BR>
+<BR>
+Yeah, I brought it up. Haven't done too much since then, but I'll share<BR>
+what (little) I've found so far :-)<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+Justin's Guide to SMT. (version 0.89 :-)<BR>
+========================================<BR>
+<BR>
+Gosh, that's an impressive and knowledgable-looking start. Now, let's<BR>
+see...<BR>
+<BR>
+Regarding removing them, I use a scalpel to cut the solder on things<BR>
+like resistors and caps. I've also done this on an IC, but you generally<BR>
+cut the leads instead, which shortens them by about half a mm. I don't<BR>
+mind, but if you needed the extra length, I guess you try the<BR>
+butane-torch-to-the-back-of-the-board approach :-)<BR>
+<BR>
+Regarding identifying them:<BR>
+<BR>
+Resistors are easy - they have a 3 digit number on them. The last digit<BR>
+is the multiplier (eg 473 = 47K) Note - this number is on the component<BR>
+itself (you may need a magnifying glass), it's _not_ the number on the<BR>
+board beside the component.<BR>
+<BR>
+Chips are easy - read the label. If the label is obscured by flux (or<BR>
+something - sometimes seems to happen on one side of double-sided<BR>
+boards), lightly sanding it off (with fine grain, say, 300-400?) seems<BR>
+to work. Don't sand too much off though, else you might lose the<BR>
+markings you're trying to read :-) You should, of course, narrow your<BR>
+search considerably by only looking at those IC's with 14 or 20 (or<BR>
+whatever you're after) pins.<BR>
+<BR>
+Diodes are difficult - they use the same case as transistors, helpfully<BR>
+having the distinctive 3 leads that have uniquely identified diodes as<BR>
+diodes since time began...<BR>
+I haven't messed with identifying unknown diodes since I can just buy<BR>
+them. The code on the cases read: A6s30 (where 30 is written at 90<BR>
+degrees to the rest) and looking down on them from above, with the two<BR>
+leads at the bottom and the one lead at the top, the one at the top is<BR>
+positive, the one at bottom left is negative, and the bottom right is<BR>
+unknown and probably unneeded as far as we're concerned.<BR>
+I think I've also found a diode in a larger case with a lead at each end<BR>
+(a diode with only two leads? how curious!) and a band indicating<BR>
+polarity. The label on it was "2". Useful... Who comes up with these?<BR>
+[Note - as I haven't used the transistor-cased diodes yet, I haven't<BR>
+ruled out the posibility that they may in fact be transistors - the guy<BR>
+at the shop selected them because of the drawer they were in, and seemed<BR>
+a little uncertain regarding the 3 leads... At first fiddle, they seem<BR>
+to work as diodes though]<BR>
+<BR>
+Transistors - haven't messed with these as I can just buy them. They use<BR>
+the same cases as diodes. Known values:<BR>
+1Fs64 (64 at 90 degrees) BC548 near-equivalent (might be 547)<BR>
+6Dp73 (73 at 90 degrees) BC327 or near-equivalent.<BR>
+Note, I have not yet used these, so their "equivalency" is not yet known<BR>
+:)<BR>
+<BR>
+Capacitors are Bastards.<BR>
+On the board, these have no markings, and come in a variety of cases and<BR>
+packages. Get a handle on which components are capacitors by looking at<BR>
+the component number next to them (if it's something like C162, it's a<BR>
+cap, R means resistor, Q means transistor (I think), IC means, well,<BR>
+guess :-)<BR>
+The larger caps will have their values and polarity written on them, but<BR>
+if you're like me, what you're after are those very useful .22uF caps.<BR>
+While I was stumped as to how to identify caps, Steven Bolt suggested <BR>
+<BR>
+>Improvise an RC-generator, calibrate using a known .22uF, then try<BR>
+>the SMT caps in the bitbox. Needs a scope or a frequency meter; you<BR>
+>could improvise the latter, if your DMM doesn't oblige.using a normal cap <BR>
+<BR>
+And I thought "Why didn't I think of that?!?" as you do when confronted<BR>
+by astoundingly good ideas :-)<BR>
+Unfortunately, I lacked most of the necessary equipment, so set up the<BR>
+following;<BR>
+<BR>
+Power supply - 2 AA batteries (3.V)<BR>
+Two momentary switches. The first connects the power supply to a known<BR>
+.22uF cap, charging it. The second connects the side of the cap just<BR>
+charged positive to an 8M2 resistor, which in turn is connected to the<BR>
+base of a BC548 transistor. <BR>
+The positive from the batteries is connected to the collector, while the<BR>
+emitter is connected to an LED, the negative lead of the LED is<BR>
+connected to the negative of the batteries. <BR>
+The multimeter, set to measure milliamps is connected to each lead of<BR>
+the LED.<BR>
+<BR>
+So I push the first button (charges the cap), release it, push the<BR>
+second button (discharges the cap through resistor into transistor) and<BR>
+watch the multimeter. With the .22uF cap, it takes about four seconds<BR>
+for the value to fall to X (about 0.02mA with my setup). Then I start<BR>
+timing SMT caps in place of the .22uF cap.<BR>
+I quickly found that .22uf SMT caps are in a slightly larger case than<BR>
+normal SMT caps, which narrows the search to almost exclusively .22uF<BR>
+caps.<BR>
+Of the caps I tested, they were either bang-on four seconds, or a long<BR>
+way off - only two seconds, or fully six seconds. Presumably an<BR>
+indication that 0.1uF and 0.33uF caps are the next step up or down.<BR>
+(Can't remember if I checked against a known 0.1uF cap to make sure, I<BR>
+think I did).<BR>
+<BR>
+Now, I havn't actually got so far as to freeform a circuit with my new<BR>
+caps (I'm still need one more, so need to find another circuit board to<BR>
+plunder first), but I'm pretty certain they're the correct value.<BR>
+<BR>
+<BR>
+I hope his helps. <BR>
+If anyone has _anything_ to add to this, please post it.<BR>
+<BR>
+<BR>
+Seeya<BR>
+Justin<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

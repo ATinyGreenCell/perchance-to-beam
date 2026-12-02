@@ -1,0 +1,347 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>The W0RIO Meadowlark Direct Conversion Receiver</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+
+<H1>The W0RIO Meadowlark Direct Conversion Receiver</H1>
+
+<p>
+(C) 2019, G. Forrest Cook W0RIO
+</p>
+
+<p>
+<img src="meadowlarkFront.jpg" alt="Meadowlark preamp and mixer">
+<br>
+The preselector, RF preamp and mixer sections of the Meadowlark receiver
+</p>
+
+<p>
+<img src="meadowlarkMixer.jpg" alt="Inside the Meadowlark 6JH8 mixer">
+<br>
+Inside the Meadowlark mixer section, note the isolated tuning capacitor
+</p>
+
+<p>
+<img src="6JH8DCrRcvr1.png" alt="Meadowlark DC receiver Schematic">
+<br>
+Schematic of the Meadowlark direct conversion receiver
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+This project is my second attempt at making a vacuum tube
+direct conversion receiver for ham radio uses.
+It is a direct descendent of my
+<a href="http://www.solorb.com/elect/hamcirc/6U8directconv1/index.html">
+House Finch Direct Conversion Tube Receiver</a> project and uses
+the RF amplifier (modified) as well as the audio amplifier from that project.
+Performance is greatly improved compared to the House Finch design.
+The Meadowlark name comes from the pleasant sounds that this receiver produces,
+much like its avian namesake.
+</p>
+
+<p>
+After doing some experiments with dual-plate sheet beam tubes and building a
+<a href="http://www.solorb.com/elect/hamcirc/6AR8modu1/index.html">
+6AR8 AM/SSB Modulator</a>, I decided to try building a product detector
+using a sheet beam tube, that circuit is the heart of this project.
+The 6JH8 is very similar to the 6AR8, however the 6JH8 uses a positive
+deflector bias and has a bit more gain.
+The 6AR8 can be used here if the bias supply is set to minus 6VDC.
+</p>
+
+<p>
+Direct conversion receivers are known for their high quality audio
+compared to superhet designs.
+This receiver can produce very good sounding reception of both
+SSB and CW signals.
+Direct conversion receivers are less useful for picking up AM signals
+such as shortwave broadcast stations since they produce pitch distortion
+if they are not tuned exactly to the transmitter's carrier frequency.
+Regenerative receivers, such as the
+<a href="http://www.solorb.com/elect/hamcirc/pigletregen/index.html">
+W0RIO Piglet</a> or superhet receiver designs tend to be better suited
+for listening to AM broadcast signals.
+</p>
+
+</p>
+Direct conversion receivers also come with a few challenges, including pickup
+of hum caused by local oscillator leakage and microphonics due to the
+high level of audio amplification required.
+This design performs quite well in in regards to hum pickup as long as it is
+built into a well-shielded enclosure with good isolation between the RF
+amplifier and mixer stages.
+The RF preamp and high-level VFO injection help to minimize the microphonics,
+which mainly come from the 6JH8 product detector tube.
+</p>
+
+<p>
+The other issue with direct conversion receivers is that they pick up
+both lower and upper sidebands, resulting in more potential interference
+from nearby stations.
+That has never stopped ham radio enthusiasts from using DC receivers for
+making many contacts.
+</p>
+
+
+<h3>Warning</h3>
+
+<p>
+This project involves the use of potentially lethal high voltages
+including 120 VAC and 220 VDC.
+The project should only be taken on by someone who has experience working with
+high voltage circuitry.
+The power cord should always be removed and the power supply capacitors
+should be discharged when working on the circuit.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+The 220V B1+ voltage and 6.3VAC filament voltage both come from an
+external power supply such as
+<a href="http://www.solorb.com/elect/hamcirc/tubesupply1/index.html">
+this circuit</a>, it can be built from commonly available modern parts.
+The receiver will work with a B1+ supply that is in the range of 175V to 250V.
+A 6VDC regulated supply is also required for powering the 6JH8 filament,
+the 6BA6 filament and the 6JH8 deflector bias circuitry.
+If the 6JH8 filament is run on 6.3VAC, a lot of 60 Hz hum will be injected
+into the audio.
+The 6BA6 filament will also add a small amount of hum if it is run on 6.3VAC.
+</p>
+
+<p>
+The B1+ voltage drives the audio power amp stage.
+B1+ is lowered and filtered with RC ladder components to produce the B2+
+and B3+ voltages for running the audio preamp, mixer and RF amp stages.
+</p>
+
+<p>
+Radio signals from an antenna enter the preselector tuned input transformer,
+which raises the impedance for driving grid G1 of the 6BA6 RF amplifier.
+The preselector tuning capacitor resonates the input of the RF amplifier
+with the desired receive frequency.
+The preselector tunes well below and above the 40 meter ham radio band.
+The 10 ohm resistor and coil on G1 lower the chance of VHF oscillations
+ocurring on the 6BA6.
+</p>
+
+</p>
+The 6BA6 screen grid is biased positive with a resistor to B3+ and RF is
+bypassed to ground with a 10nF capacitor.
+The light variable resistor/LED combination are used for a mute circuit,
+when the LED lights, the LVR resistance drops and the screen voltage
+goes down, causing the 6BA6 gain to drop.
+The 6BA6 cathode is biased with a 270 ohm resistor and bypassed to ground with
+a 10nF capacitor.
+The plate circuit of the 6BA6 runs through a short run of twisted pair
+wire to RFT2 in the mixer circuit.
+The B3+ line is lowered with a resistor and bypassed to ground with two
+capacitors.
+</p>
+
+<p>
+The local oscillator (LO) signal comes from an external VFO via a
+50 ohm coaxial cable and through impedance matching transformer RFT3.
+A DDS signal generator or even an older tube VFO can be used for the LO.
+The LO should be able to provide between 10 and 16dBm of power to the mixer.
+<p>
+
+<p>
+The cathode of the 6JH8 is biased a few volts above ground with a 750 ohm
+resistor and accompanying AC bypass capacitors.
+The cathode bias causes the G1 grid to be negative relative to the cathode.
+The accelerator element is biased to around 195V and bypass capacitors are
+used to remove RF and audio components. 
+</p>
+
+<p>
+The two 6JH8 deflector elements receive a balanced push-pull RF signal from
+tuned RF transformer RFT2.
+The mixer tuning capacitor is adjusted for resonance at the RF input frequency.
+The RFT2 output side acts like a center-tapped winding for RF due to the
+two 10nF capacitors to ground, but has two 5.6K resistors in the DC path to
+ground.
+This allow the balance potentiometer to put a bias in the range of +/- 3VDC
+across the two deflector plates.
+</p>
+
+<p>
+The two plates of the 6JH8 feed a push-pull signal to the primary side of a
+split-bobbin power transformer, which acts as an audio output transformer.
+A series-connected resistor and capacitor across the 6JH8 plates works as
+a diplexer to remove the 14Mhz product from the detector plates.
+A 470nF capacitor across the audio output transformer produces a broad
+audio resonance at 620Hz with an upper 3dB drop at 2.5Khz, this helps to
+narrow the audio bandwidth of the detector to a range that sounds good
+with SSB signals.
+The CW switch adds another 560nF across the transformer to lower the peak
+response to 300Hz, this helps to eliminate high frequency noise and nearby
+high-pitched CW signals.
+</p>
+
+<p>
+The filtered audio signal is fed to the
+<a href="../../musiccirc/6U8AmpV3/index.html">3 stage audio amplifier</a>
+circuit.
+The tube audio amplifier is optional, it can be replaced with
+an amplified speaker such as the type used for desktop computers.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The Meadowlark receiver was built into a number of separate electrical utility
+boxes which provide a strong platform and excellent shielding between stages.
+As seen in the above photo, the preselector circuit is in the left box, the RF
+amplifier is in the middle box and the product detector is in the right box.
+The majority of the wiring is built on 4"x4" box cover plates, the type with
+center knockout hole can easily be modified to fit 7 and 9 pin tube sockets.
+The audio amplifier (not shown) can be connected to the right side of the
+string of boxes or run standalone.
+Numerous holes were marked, punched and drilled to fit the various
+screw-mounted parts to the box covers.
+</p>
+
+<p>
+Note that the product detector's tuning capacitor has to be electrically
+isolated from the box, <i>it will not work correctly if it is grounded!</i>
+If you can't locate an isolated capacitor, just mount a grounded chassis
+capacitor on a piece of plastic and use an insulated shaft coupler between
+the capacitor and the front panel knob.
+</p>
+
+<p>
+All wiring should be kept as short as possible and power wires should be
+run through twisted pairs.
+The output of the RF amp was run through a repurposed twisted pair
+PC front panel cable.
+This cable should be kept as short as possible,  it uses the 2 pin header
+to connect to a pair of matching pins in the product detector box for
+easy disassembly.
+</p>
+
+<p>
+The B1+ line and 6.3VAC filament power are fed to the receiver with surplus
+4 pin PC power cables.
+The bias voltage is fed to the receiver with a separate twisted pair wire.
+The Audio output can be wired directly to the audio amp with a coaxial
+wire or routed to an external amplier with a small audio jack such as a 3.5MM
+type.  The audio jack should be isolated from the chassis with plastic washers
+to prevent ground loop hum.
+</p>
+
+
+<h3>Parts Sources</h3>
+
+<p>
+The 6JH8 was mass-produced in the early 1960s and new old stock (NOS)
+tubes are readily available on eBay and from vacuum tube dealers.
+It has little value to tube hi-fi enthusiasts and can be purchased for
+low prices, $5 for a NOS tube is typical.
+The other tubes used in this project are also common and inexpensive.
+The Tamura 3FD-356 detector output transformer is a common split-bobbin
+type that can be found at large electronic distributors such as Mouser.
+Tube sockets and high voltage capacitors can be purchased from various
+mail-order outlets such as Antique Electrical Supply.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+The receiver is simple to use, set the local oscillator to the desired
+reception frequency and adjust the preselector and mixer tuning capacitor
+for the loudest signal.
+The mixer balance control should be set by disconnecting the antenna
+and adjusting for the most amount of hiss in the speaker.
+The balance control only needs to be set once.
+The CW filter can be switched in and out depending on the type of signal
+that is being received.
+Tune the local oscillator up and down to receive different frequencies,
+if you tune more than about 50Khz, you will need re-peak the two tuning
+capacitors.
+</p>
+
+
+<h3>Modifications</h3>
+
+<p>
+It is possible to use this receiver for picking up other frequencies
+by simply changing the resonant frequencies of the input and mixer
+tuned circuits and changing the local oscillator injection frequency.
+It can pick up the 5Mhz WWV time signal by adding a 75pF capacitor across
+the mixer tuned circuit, the preselector can already tune down to 5Mhz.
+The receiver can be used on the 80 meter/3.5Mhz ham band achieved by adding
+more coil turns and more capacitance on the same two tuned circuits.
+Higher frequency coverage should also be possible by reducing the values
+in the tuned circuits.
+</p>
+
+<p>
+For serious morse code usage, it would be a good idea to add a resonant
+filter between the mixer and audio amplifier stages, this could be done
+with a simple pot-core inductor and an appropriate capacitor.
+The resonant filter should be tuned to a fairly low frequency, such as
+500hz, to take advantage of the lowpass filter that is already on the
+detector.
+</p>
+
+</p>
+It should be possible to use the 6JH8 cathode and G1 elements to make
+a self-contained VFO, see Fig. 7 of
+<a href="http://marc.retronik.fr/marc/Typical_6AR8_circuits.pdf">
+this article</a> for details.  More work is planned for this additional
+circuitry.
+</p>
+
+
+<h3>Resources</h3>
+
+<ul>
+ <li><a href="6JH8.pdf">RCA 6JH8 data sheet from 1961(pdf)</a>
+</ul>
+
+<p>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

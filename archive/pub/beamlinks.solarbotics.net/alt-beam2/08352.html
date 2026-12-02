@@ -1,0 +1,278 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>08352 [alt-beam] Re: BEAM Flocking (HPV)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #08352</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Fri, 17 Dec 1999 23:17:09 -0800
+<BR><B>Subject:</B> [alt-beam] Re: BEAM Flocking (HPV)
+<BR>
+<BR>
+<BR>
+	> Richard Caudle wrote:<BR>
+> ... There needs to be a number of systems to the Herd PhotoVore (HPV).<BR>
+> <BR>
+> 1. Battery Power with solar charging capabilities!<BR>
+> 2. Auditory sensors (for positive audiotropism)<BR>
+> 3. Vocalization<BR>
+> 4. Locomotion ('natch)<BR>
+> 5. Vision (for positive phototropism)<BR>
+> 6. Collision avoidance (feelers)<BR>
+> <BR>
+> What I'm proposing that we do is to work on a joint project. It's<BR>
+> working quite well on the Soccer Project and the PSH Project.<BR>
+<BR>
+Lots of overlap here with three of my (too many) ongoing projects.<BR>
+Here's a thought or two to consider.<BR>
+<BR>
+Use your joint project to estabish some standards. For example,<BR>
+frequency, volume, duration of your sound emissions (e.g. the chirp).<BR>
+Also, frequency range of your receivers -- you will want to filter out<BR>
+motor noise (audible and electromagnetic). Avoid any standards beyond<BR>
+this minimum.<BR>
+<BR>
+BEAMers could then mount the circuits to whatever mobile creature they<BR>
+can think up. Walkers, crawlers, rollers, whatever. Then, whenever<BR>
+BEAMers get together somewhere, they can bring along whatever HPV(s)<BR>
+they happen to have, stick 'em all together in a park, and see what<BR>
+emerges. Could be VERY interesting.<BR>
+<BR>
+Some ideas to fuel discussion ... tear them apart as much as you like.<BR>
+First, DON'T have a "master" robot that initiates or co-ordinates<BR>
+activity. Design them so they all function autonomously.<BR>
+<BR>
+Second, keep your chirps short enough that a typical robot can't lock<BR>
+onto the source on the first chirp. Get the robot turning and moving in<BR>
+the general direction, but no more.<BR>
+<BR>
+Third, make your design independent of the number of robots. Any number<BR>
+more than one should be able to interact.<BR>
+<BR>
+Finally, one possible master control scheme.<BR>
+<BR>
+- each robot, after it emits a chirp, counts "x" other chirps before<BR>
+it emits one again. I suggest "x" be a number around 8 or so.<BR>
+- the robot waits a short interval after the triggering count is<BR>
+reached, before it emits it's chirp.<BR>
+- if a chirp hasn't been heard for "y" seconds, advance the counter<BR>
+one position (a virtual chirp).<BR>
+- this is the easy part. Ought to be possible with Nu's and Nv's,<BR>
+probably half a dozen caps & resistors, a few diodes, and a 74HC14.<BR>
+<BR>
+Random variations between 'bots will likely tend to spread out the<BR>
+chirps until the robots are emitting them in sequence. Presumably the<BR>
+robots will turn and move toward the last chirp they heard. This could<BR>
+be pretty chaotic at first, but may converge on a particular area.<BR>
+<BR>
+Ought to be fun. Someone (Richard!) take charge. You don't need a boss<BR>
+to make it happen on the net, but you need a driving force or two.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	8353	Fri, 17 Dec 1999 23:18:25 -0800	[alt-beam] Re: Bi ped	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	Ian wrote:<BR>
+> <BR>
+> Hey, I was just browsing some web sites related to biped walkers and it<BR>
+> seems most are 10 motors designs ...<BR>
+<BR>
+> Ankles ----<BR>
+> <BR>
+> 1) Ankle pivot (forward/backward)<BR>
+> 2) Side to side is controlled by servo<BR>
+> 3) pivoting rod from the tip of the foot to<BR>
+> the higher section of the leg<BR>
+> 4) Thus when the knee bends the ankle will bend<BR>
+> to keep the body centered above the feet.<BR>
+<BR>
+Well, I didn't want to discourage you, but I couldn't see getting away<BR>
+from two motors per ankle. Still don't, to be honest.<BR>
+<BR>
+> How the robot will balance itself ----<BR>
+> <BR>
+> 1) 4 pressure sensors in each foot will let the robot know where the<BR>
+> pressure is and then adjust so the center of gravity is right over the<BR>
+> middle of the foot.<BR>
+<BR>
+Do-able, but keep this in mind. When both feet are on the ground, you<BR>
+won't be able to use pressure to get the center of gravity over the<BR>
+foot, because the leg will only be carrying part of the weight. As soon<BR>
+as you even begin to lift the other leg, the pressure will increase<BR>
+dramatically on the inside of the supporting foot, so your system will<BR>
+have to begin immediately to shift the center of gravity to balance the<BR>
+weight of the leg. You might want to consider a bit of springing action<BR>
+in the supporting legs, so the transfer of weight is gradual when a foot<BR>
+is lifted.<BR>
+<BR>
+> <BR>
+> How to achieve balance ----<BR>
+> <BR>
+> 1) Hip motors move to swing the body back and<BR>
+> forth changing the center of gravity.<BR>
+<BR>
+This sounds like static balance to me. In other words, the body is never<BR>
+allowed to fall. So one of the things I do (more successfully than<BR>
+building robots at the moment) is teach people how to move, in ways they<BR>
+aren't familiar with. All the movements start with the stance -- the<BR>
+position of the feet, legs, and hips. Based on this experience:<BR>
+<BR>
+1) It can be done. (A human CAN move across the room<BR>
+using only static balance).<BR>
+2) It looks really weird -- probably even stranger than<BR>
+your experiments.<BR>
+3) It ain't easy.<BR>
+<BR>
+Each time you shift the raised leg forward, you're threatening to upset<BR>
+the balance, so you have to shift the hips back slightly to compensate.<BR>
+You will almost need a master-slave control circuit. Shift the raised<BR>
+leg forward slowly on command. Use your 4 pressure sensors to shift the<BR>
+hips back (both knee and hip motors, I expect).<BR>
+<BR>
+When it comes to static balance, the point to remember is the centre of<BR>
+gravity must always be above a point that lies within the boundaries of<BR>
+the foot. Key principle -- use big feet.<BR>
+<BR>
+Dynamic balance is a whole other ballgame. Your robot is constantly<BR>
+falling, but always in control. I've heard that the biggest problem is<BR>
+stopping (shift from dynamic to static balance).<BR>
+<BR>
+Sounds like fun ... if you have a high frustration tolerance.<BR>
+<BR>
+Bruce<BR>
+<BR>
+<BR>
+<BR>
+> <BR>
+> Laterz<BR>
+> \^^^^^^^^/<BR>
+> (.)(.)<BR>
+> -------------------------.oooO-- (__) --Oooo.--------------------------<BR>
+> <BR>
+> There is only one true "SyNeT"<BR>
+> BEAM Online - <A HREF="http://www.beam-online.com">http://www.beam-online.com</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	8354	Fri, 17 Dec 1999 23:18:22 -0800	[alt-beam] Re: PCB iron on transfers	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	jester96@&#8230; wrote:<BR>
+> <BR>
+> ... The only way I can make PCBs now is with a pen, and that it's a pain in the arse, so I am looking for something better. How much do cheap UV boxes cost?<BR>
+<BR>
+Chris, you might want to consider photo-etching. A number of firms now<BR>
+make PCB's pre-coated with a photo-resist.<BR>
+<BR>
+Design your layout, print it onto transparency overlays, place it on a<BR>
+piece of pre-coated PCB material, weight it with a transparent plate,<BR>
+and expose it to UV according to instructions. Then develop the plate<BR>
+and etch.<BR>
+<BR>
+Two sites to check out, both with lots of information to you know what<BR>
+you're getting into:<BR>
+<BR>
+In the US: <A HREF="http://www.turnpike.net/~Kepro/index.htm">http://www.turnpike.net/~Kepro/index.htm</A>
+<BR>
+<BR>
+In Canada: <A HREF="http://www.mgchemicals.com/">http://www.mgchemicals.com/</A>
+<BR>
+<BR>
+Kepro uses a negative process, so you have to invert the colours in your<BR>
+layout (e.g. traces are transparent, material to be etched is black.)<BR>
+<BR>
+MG Chemicals uses a positive process.<BR>
+<BR>
+Both outfits are wholesalers, but their websites have lists of<BR>
+distributers. I chose MG chemicals, (thanks to Greg Powell for the<BR>
+recommendation) simply because they're Canadian-based; shipping<BR>
+chemicals across the border is sometimes a hassle. The Kepro<BR>
+distributers I checked out weren't able to ship the developer to Canada.<BR>
+<BR>
+So after all this hype ... I haven't tried it yet. Got all the<BR>
+materials, got the stuff for a UV box, got the circuit designed, now I<BR>
+just need some time.<BR>
+<BR>
+It's worth checking out the sites, in any case.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	8355	Sat, 18 Dec 1999 00:21:55 -0700	[alt-beam] Re: Bi ped	<beam@&#8230;>	Ian <Ian@&#8230;>	Hi<BR>
+<BR>
+> yeah, you are going to need *at least* 10 motors to<BR>
+> make a biped walker that can actually walk.<BR>
+I'm watching a movie of a 4 motor biped walker walking fine right now so it<BR>
+isn't "required" but if you want more maneuverability to turn and stuff your<BR>
+going to need more.<BR>
+<BR>
+> Say you want the bot to lift one leg while standing.<BR>
+> You are going to have to shift the center of gravity<BR>
+> 'COG' over the foot that is still planted on the<BR>
+> ground. This is where your original pic that you<BR>
+> posted fails. you have no DOF to accomplish this<BR>
+> shift.<BR>
+Um, no. Not from what I see. I have a side-to-side motor in each ankle. Just<BR>
+turn that and raise the opposite leg and it will rest one leg. Then you are<BR>
+able to lift the leg and move it around. Keeping the balance using the ankle<BR>
+motor and hip motors of course.<BR>
+<BR>
+> You are also going to need an impact cusioning motion at<BR>
+> the knees for the leg as it plants, or your bots steps<BR>
+> are going to be so sudden and jarring that it's going<BR>
+> to bounce itself right onto it's back.<BR>
+Maybe a couple springs in the heal?<BR>
+<BR>
+> Now in order to stop it has to be able to shift the<BR>
+> COG slightly back in order to slow down and counteract<BR>
+> the forward momentum.. all while still shifting side<BR>
+> to side and taking steps.<BR>
+Yikes, well I've got some work cut out on the programming sensor electronics<BR>
+side =)<BR>
+<BR>
+> Now all this has to be done while dynamically keeping<BR>
+> track of the balance of the bot, or it's going to fall<BR>
+> over all the time. And you plan on doing this with a<BR>
+> *Basic Stamp*???<BR>
+That was my first thought. I'm going to give it a try.<BR>
+<BR>
+> I dunno.. I don't want to rant about this too much..<BR>
+> Honda has done an amazing thing with thier humanoid<BR>
+> bot, in that it walks fairly closely to how a human<BR>
+> walks.. <BR>
+Anyone got a million dollars for me to spend? I'm working more in the $100<BR>
+range.<BR>
+<BR>
+> The MIT little dinosaur bot can't even walk yet as far<BR>
+> as I know.. all it can do is stand itself up from a<BR>
+> crouch and then go back to a crouch. And they seemed<BR>
+> pretty ecstatic about it....<BR>
+That things pretty complex. Their other biped bots and do flips and stuff on<BR>
+the other hand. Pretty cool!<BR>
+<BR>
+> IMHO, you'd be better off spending your energy<BR>
+> elsewhere.. There are plenty of exciting things to do<BR>
+> in hobbyist robotics research.. Let the big<BR>
+> orginazitions throw money at making bipedal walkers..<BR>
+Your probably right but I'd like to at least give it a try. If I can at<BR>
+least get it to stand up and balance I'll be happy.<BR>
+<BR>
+Thanks for the info. You gave me lots of ideas.<BR>
+<BR>
+Laterz<BR>
+<BR>
+--------<BR>
+There is only one true "SyNeT"<BR>
+BEAM Online - <A HREF="http://www.beam-online.com">http://www.beam-online.com</A>
+<BR>
+<BR>
+Where a calculator on the ENIAC is equipped with 18,000 vacuum tubes and<BR>
+weighs 30 tons, computers in the future may have only 1,000 vacuum tubes and<BR>
+weigh only 1.5 tons. - Popular Mechanics, 1949<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

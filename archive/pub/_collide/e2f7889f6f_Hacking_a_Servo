@@ -1,0 +1,364 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="generator" content="MediaWiki 1.13.2" />
+		<meta name="keywords" content="Hacking a Servo,Circuit,Control,Electronics,Feedback,Geartrain,Hacking,Head,IC,Mechanical,Motor" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="BEAM Robotics Wiki (en)" />
+		<link rel="copyright" href="/wiki/BEAM_Robotics_Wiki:Copyrights" />
+		<link rel="alternate" type="application/rss+xml" title="BEAM Robotics Wiki RSS Feed" href="http://www.beam-wiki.org/w/index.php?title=Special:RecentChanges&amp;feed=rss" />
+		<link rel="alternate" type="application/atom+xml" title="BEAM Robotics Wiki Atom Feed" href="http://www.beam-wiki.org/w/index.php?title=Special:RecentChanges&amp;feed=atom" />
+		<title>Hacking a Servo - BEAM Robotics Wiki</title>
+		<style type="text/css" media="screen, projection">/*<![CDATA[*/
+			@import "/w/skins/common/shared.css?164";
+			@import "/w/skins/monobook/main.css?164";
+		/*]]>*/</style>
+		<link rel="stylesheet" type="text/css" media="print" href="/w/skins/common/commonPrint.css?164" />
+		<!--[if lt IE 5.5000]><style type="text/css">@import "/w/skins/monobook/IE50Fixes.css?164";</style><![endif]-->
+		<!--[if IE 5.5000]><style type="text/css">@import "/w/skins/monobook/IE55Fixes.css?164";</style><![endif]-->
+		<!--[if IE 6]><style type="text/css">@import "/w/skins/monobook/IE60Fixes.css?164";</style><![endif]-->
+		<!--[if IE 7]><style type="text/css">@import "/w/skins/monobook/IE70Fixes.css?164";</style><![endif]-->
+		<!--[if lt IE 7]><script type="text/javascript" src="/w/skins/common/IEFixes.js?164"></script>
+		<meta http-equiv="imagetoolbar" content="no" /><![endif]-->
+		
+		<script type= "text/javascript">/*<![CDATA[*/
+var skin = "monobook";
+var stylepath = "/w/skins";
+var wgArticlePath = "/wiki/$1";
+var wgScriptPath = "/w";
+var wgScript = "/w/index.php";
+var wgVariantArticlePath = false;
+var wgActionPaths = [];
+var wgServer = "http://www.beam-wiki.org";
+var wgCanonicalNamespace = "";
+var wgCanonicalSpecialPageName = false;
+var wgNamespaceNumber = 0;
+var wgPageName = "Hacking_a_Servo";
+var wgTitle = "Hacking a Servo";
+var wgAction = "view";
+var wgArticleId = "1977";
+var wgIsArticle = true;
+var wgUserName = null;
+var wgUserGroups = null;
+var wgUserLanguage = "en";
+var wgContentLanguage = "en";
+var wgBreakFrames = false;
+var wgCurRevisionId = "20514";
+var wgVersion = "1.13.2";
+var wgEnableAPI = true;
+var wgEnableWriteAPI = false;
+var wgRestrictionEdit = [];
+var wgRestrictionMove = [];
+/*]]>*/</script>
+                
+		<script type="text/javascript" src="/w/skins/common/wikibits.js?164"><!-- wikibits js --></script>
+		<!-- Head Scripts -->
+		<script type="text/javascript" src="/w/skins/common/ajax.js?164"></script>
+		<script type="text/javascript" src="/w/index.php?title=-&amp;action=raw&amp;gen=js&amp;useskin=monobook"><!-- site js --></script>
+		<style type="text/css">/*<![CDATA[*/
+@import "/w/index.php?title=MediaWiki:Common.css&usemsgcache=yes&action=raw&ctype=text/css&smaxage=18000";
+@import "/w/index.php?title=MediaWiki:Monobook.css&usemsgcache=yes&action=raw&ctype=text/css&smaxage=18000";
+@import "/w/index.php?title=-&action=raw&gen=css&maxage=18000&useskin=monobook";
+/*]]>*/</style>
+	</head>
+<body class="mediawiki ns-0 ltr page-Hacking_a_Servo">
+	<div id="globalWrapper">
+		<div id="column-content">
+	<div id="content">
+		<a name="top" id="top"></a>
+				<h1 class="firstHeading">Hacking a Servo</h1>
+		<div id="bodyContent">
+			<h3 id="siteSub">From BEAM Robotics Wiki</h3>
+			<div id="contentSub"></div>
+									<div id="jump-to-nav">Jump to: <a href="#column-one">navigation</a>, <a href="#searchInput">search</a></div>			<!-- start content -->
+			<div class="hf-nsheader"><center><small><style type="text/css">   @import "/w/extensions/GoogleAdSense/GoogleAdSense.css";</style><div id="googleContentWrapper"><p class="googleContent"><script type="text/javascript">google_ad_client = "pub-5882722494906583";google_ad_slot = "7572642589";google_ad_width = 728;google_ad_height = 90;</script><script type="text/javascript" src="http://pagead2.googlesyndication.com/pagead/show_ads.js"></script></p></div>We apologize for the need to display ads on this wiki. But somehow we must pay for hosting.</small></center>
+</div><div class="hf-header"></div><p><br />
+</p>
+<hr />
+<table id="toc" class="toc" summary="Contents"><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
+<li class="toclevel-1"><a href="#Tools_Needed"><span class="tocnumber">2</span> <span class="toctext">Tools Needed</span></a></li>
+<li class="toclevel-1"><a href="#Hacking"><span class="tocnumber">3</span> <span class="toctext">Hacking</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Openning_the_Servo"><span class="tocnumber">3.1</span> <span class="toctext">Openning the Servo</span></a></li>
+<li class="toclevel-2"><a href="#Accessing_the_Gears"><span class="tocnumber">3.2</span> <span class="toctext">Accessing the Gears</span></a></li>
+<li class="toclevel-2"><a href="#Removing_Inner_The_Electronics"><span class="tocnumber">3.3</span> <span class="toctext">Removing Inner The Electronics</span></a></li>
+<li class="toclevel-2"><a href="#Stop_Tab"><span class="tocnumber">3.4</span> <span class="toctext">Stop Tab</span></a></li>
+<li class="toclevel-2"><a href="#Soldering"><span class="tocnumber">3.5</span> <span class="toctext">Soldering</span></a></li>
+<li class="toclevel-2"><a href="#Finishing_The_Job"><span class="tocnumber">3.6</span> <span class="toctext">Finishing The Job</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#External_References"><span class="tocnumber">4</span> <span class="toctext">External References</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Hacking_2"><span class="tocnumber">4.1</span> <span class="toctext">Hacking</span></a></li>
+<li class="toclevel-2"><a href="#Useful_Information"><span class="tocnumber">4.2</span> <span class="toctext">Useful Information</span></a></li>
+<li class="toclevel-2"><a href="#Manufactures"><span class="tocnumber">4.3</span> <span class="toctext">Manufactures</span></a></li>
+</ul>
+</li>
+</ul>
+</td></tr></table><script type="text/javascript"> if (window.showTocToggle) { var tocShowText = "show"; var tocHideText = "hide"; showTocToggle(); } </script>
+<a name="Introduction"></a><h2><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=1" title="Edit section: Introduction">edit</a>]</span> <span class="mw-headline">Introduction</span></h2>
+<div class="thumb tright"><div class="thumbinner" style="width:402px;"><a href="/wiki/Image:Hs1.jpg" class="image" title="Figure 1"><img alt="Figure 1" src="/w/images/a/ab/Hs1.jpg" width="400" height="271" border="0" class="thumbimage" /></a>  <div class="thumbcaption"><div class="magnify"><a href="/wiki/Image:Hs1.jpg" class="internal" title="Enlarge"><img src="/w/skins/common/images/magnify-clip.png" width="15" height="11" alt="" /></a></div><b>Figure 1</b></div></div></div>
+<p>Off the rack, <a href="/wiki/Servo_motor" class="mw-redirect" title="Servo motor">servo motors</a> have a 3 conductor cable coming out of one side. Two of the wires are for <a href="/wiki/Power_supply" title="Power supply"> supply</a> and one is for <a href="/wiki/Control" title="Control">control</a>. Internally, the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> contains a <a href="/wiki/Feedback" title="Feedback">feedback</a> <a href="/wiki/Pot" title="Pot">pot</a> whose <a href="/wiki/Resistance" title="Resistance">resistance</a> varies as the <a href="/wiki/Motor" title="Motor">motor</a> shaft turns. An unmodified <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> can make a maximum rotation of about 270 degrees. 
+</p><p><a href="/wiki/Hacking" title="Hacking">Hacking</a> the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> involves removing the internal <a href="/wiki/PCB" title="PCB">PCB</a> and, if you want continuous rotation, removing the <a href="/wiki/Pot" title="Pot">pot</a> and the stop tab.
+</p>
+<a name="Tools_Needed"></a><h2><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=2" title="Edit section: Tools Needed">edit</a>]</span> <span class="mw-headline">Tools Needed</span></h2>
+<p>You may need some tape to prevent the gears from falling off when the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> is opened. This is not needed if you intend to remove the <a href="/wiki/Pot" title="Pot">pot</a> and use the space for another <a href="/wiki/Circuit" title="Circuit">circuitry</a>. Also a Phillips screw driver and a blade.
+</p><p><br />
+</p>
+<a name="Hacking"></a><h2><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=3" title="Edit section: Hacking">edit</a>]</span> <span class="mw-headline"><b>Hacking</b></span></h2>
+<table>
+<a name="Openning_the_Servo"></a><h4><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=4" title="Edit section: Openning the Servo">edit</a>]</span> <span class="mw-headline">Openning the <a href="/wiki/Servo" class="mw-redirect" title="Servo">Servo</a></span></h4>
+<tr>
+<th width="800">
+</th></tr>
+<tr valign="top">
+<td><div class="thumb tleft"><div class="thumbinner" style="width:402px;"><a href="/wiki/Image:Hs2.jpg" class="image" title="Figure 2"><img alt="Figure 2" src="/w/images/9/9a/Hs2.jpg" width="400" height="378" border="0" class="thumbimage" /></a>  <div class="thumbcaption"><div class="magnify"><a href="/wiki/Image:Hs2.jpg" class="internal" title="Enlarge"><img src="/w/skins/common/images/magnify-clip.png" width="15" height="11" alt="" /></a></div><b>Figure 2</b></div></div></div>
+<p>Loosen the screws on the rear of the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> and remove the cover.
+</p><p><br />
+Once open, the inside of the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> will look something like what you see in <a href="/w/images/9/9a/Hs2.jpg" class="internal" title="Hs2.jpg"><b>Figure 2</b></a>.
+</p>
+</td></tr></table>
+<hr />
+<p><br />
+</p>
+<a name="Accessing_the_Gears"></a><h4><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=5" title="Edit section: Accessing the Gears">edit</a>]</span> <span class="mw-headline">Accessing the Gears</span></h4>
+<table>
+<tr>
+<th width="800">
+</th></tr>
+<div class="thumb tleft"><div class="thumbinner" style="width:402px;"><a href="/wiki/Image:Hs3.jpg" class="image" title="Figure 3"><img alt="Figure 3" src="/w/images/a/a8/Hs3.jpg" width="400" height="400" border="0" class="thumbimage" /></a>  <div class="thumbcaption"><div class="magnify"><a href="/wiki/Image:Hs3.jpg" class="internal" title="Enlarge"><img src="/w/skins/common/images/magnify-clip.png" width="15" height="11" alt="" /></a></div><b>Figure 3</b></div></div></div>
+<p>Next, remove the top cover to expose the <a href="/wiki/Geartrain" class="mw-redirect" title="Geartrain">geartrain</a>. 
+</p><p><br />
+If you intend to leave the <a href="/wiki/Pot" title="Pot">pot</a> in the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> you can put a piece of tape over the gears to hold them in place.
+</p><p><br />
+If however you intend to remove the <a href="/wiki/Pot" title="Pot">pot</a>, then the gears will need to be removed first. But remember, or better yet write down, the gear sequence so that you can reassemble them in the proper order. 
+</p><p><span class="plainlinks"><a href="http://www.hitecrcd.com/servos/list" class="external text" title="http://www.hitecrcd.com/servos/list" rel="nofollow">HITEC</a></span> <a href="/wiki/Servo" class="mw-redirect" title="Servo">servos</a> have a number on each gear, so reassembly was easier.
+</p><p><br />
+</p>
+<ul><li> <b>Note:</b> <tt>The red arrow seen in <a href="/w/images/a/a8/Hs3.jpg" class="internal" title="Hs3.jpg"><b>Figure 3</b></a> is pointing to a <a href="/wiki/Mechanical" title="Mechanical">mechanical</a> stop that will need to be removed to allow full rotation of the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a></tt>
+</li></ul>
+<p><br />
+</p>
+</table>
+<p><br />
+</p>
+<hr />
+<a name="Removing_Inner_The_Electronics"></a><h4><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=6" title="Edit section: Removing Inner The Electronics">edit</a>]</span> <span class="mw-headline">Removing Inner The <a href="/wiki/Electronics" title="Electronics">Electronics</a></span></h4>
+<table>
+<tr>
+<th width="800">
+</th></tr>
+<div class="thumb tleft"><div class="thumbinner" style="width:402px;"><a href="/wiki/Image:Hs4.jpg" class="image" title="Figure 4"><img alt="Figure 4" src="/w/images/1/12/Hs4.jpg" width="400" height="300" border="0" class="thumbimage" /></a>  <div class="thumbcaption"><div class="magnify"><a href="/wiki/Image:Hs4.jpg" class="internal" title="Enlarge"><img src="/w/skins/common/images/magnify-clip.png" width="15" height="11" alt="" /></a></div><b>Figure 4</b></div></div></div>
+<p>To allow for full <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> rotation, you might have to take out the <a href="/wiki/Pot" title="Pot">pot</a>. Some <a href="/wiki/Servo" class="mw-redirect" title="Servo">servos</a> allow the <a href="/wiki/Pot" title="Pot">pot</a> to be <a href="/wiki/Mechanical" title="Mechanical">mechanically</a>  disconnected from the <a href="/wiki/Geartrain" class="mw-redirect" title="Geartrain">geartrain</a>, but not all. To remove the <a href="/wiki/Pot" title="Pot">pot</a> you will need to loosen and remove the nut (indicated by the red arrow in <a href="/w/images/1/12/Hs4.jpg" class="internal" title="Hs4.jpg"><b>Figure 4</b></a>) holding it in place. If this is removed the <a href="/wiki/Pot" title="Pot">pot</a> can be removed from the other side of the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a>. 
+</p><p><br />
+Next, remove the <a href="/wiki/PC_board" title="PC board">PC board</a> (<a href="/wiki/PCB" title="PCB">PCB</a>), This will require <span class="plainlinks"><a href="http://www.aaroncake.net/electronics/desolder.htm" class="external text" title="http://www.aaroncake.net/electronics/desolder.htm" rel="nofollow">desoldering</a></span> or cutting (<span class="plainlinks"><a href="http://www.aaroncake.net/electronics/desolder.htm" class="external text" title="http://www.aaroncake.net/electronics/desolder.htm" rel="nofollow">desoldering</a></span> is the recommended method) the wires or terminals connecting the <a href="/wiki/Motor" title="Motor">motor</a> and <a href="/wiki/Pot" title="Pot">pot</a> (if it is to be left intact) to the <a href="/wiki/PC_Board" class="mw-redirect" title="PC Board"> board</a>.
+</p><p><br />
+Discard the <a href="/wiki/PCB" title="PCB">PCB</a>, or better yet, save it aside for future use. The <a href="/wiki/PCB" title="PCB">PCB</a>, or at least the <a href="/wiki/IC" title="IC">IC</a> on it, can be adapted for use as a <a href="/wiki/Motor_driver" class="mw-redirect" title="Motor driver">motor driver</a> with a different <a href="/wiki/Motor" title="Motor">motor</a>.
+</p>
+</table>
+<p><br />
+</p>
+<hr />
+<a name="Stop_Tab"></a><h4><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=7" title="Edit section: Stop Tab">edit</a>]</span> <span class="mw-headline">Stop Tab</span></h4>
+<table>
+<tr>
+<th width="800">
+</th></tr>
+<div class="thumb tleft"><div class="thumbinner" style="width:402px;"><a href="/wiki/Image:Hs5.jpg" class="image" title="Figure 5"><img alt="Figure 5" src="/w/images/1/11/Hs5.jpg" width="400" height="300" border="0" class="thumbimage" /></a>  <div class="thumbcaption"><div class="magnify"><a href="/wiki/Image:Hs5.jpg" class="internal" title="Enlarge"><img src="/w/skins/common/images/magnify-clip.png" width="15" height="11" alt="" /></a></div><b>Figure 5</b></div></div></div>
+<p>To complete the modification of the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> for full rotation, carefully use a knife to remove the stop tab (<tt>indicated by the red arrow in <a href="/w/images/a/a8/Hs3.jpg" class="internal" title="Hs3.jpg"><b>Figure 3</b></a> and <a href="/w/images/1/11/Hs5.jpg" class="internal" title="Hs5.jpg"><b> Figure 5</b></a></tt>) on the inner side of the gear to which the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> horn is normally attached. 
+</p>
+</table>
+<p><br />
+</p>
+<hr />
+<a name="Soldering"></a><h4><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=8" title="Edit section: Soldering">edit</a>]</span> <span class="mw-headline"><a href="/wiki/Soldering" title="Soldering">Soldering</a></span></h4>
+<table>
+<tr>
+<th width="800">
+</th></tr>
+<div class="thumb tleft"><div class="thumbinner" style="width:287px;"><a href="/wiki/Image:Hs6.jpg" class="image" title="Figure 6"><img alt="Figure 6" src="/w/images/e/e5/Hs6.jpg" width="285" height="463" border="0" class="thumbimage" /></a>  <div class="thumbcaption"><div class="magnify"><a href="/wiki/Image:Hs6.jpg" class="internal" title="Enlarge"><img src="/w/skins/common/images/magnify-clip.png" width="15" height="11" alt="" /></a></div><b>Figure 6</b></div></div></div>
+<p><a href="/wiki/Soldering" title="Soldering"> Solder</a> two wires to the <a href="/wiki/Motor" title="Motor">motor</a> leads and reassemble the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a>. 
+</p><p><br />
+If full rotation is not required, the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a><a href="/wiki/Pot" title="Pot">pot</a> can be left intact, and used to provide <a href="/wiki/Head" title="Head">head</a> position information to the <a href="/wiki/Circuit" title="Circuit">circuit</a> <a href="/wiki/Control" title="Control">controlling</a> the <a href="/wiki/Robot" title="Robot">robot</a>. If this option is desired, be sure to <a href="/wiki/Soldering" title="Soldering"> solder</a> wires to the <a href="/wiki/Pot" title="Pot">pot</a> terminals and brought out of the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> housing. In fact, do so even if you do not have a use for the <a href="/wiki/Pot" title="Pot">pot</a> at this time. That way it will be available for future use should the need or desire arise.
+</p><p><br />
+If possible, The <a href="/wiki/Pot" title="Pot">pot</a> wires, and the <a href="/wiki/Motor" title="Motor">motor</a> wires shound not overlap, and should exit the <a href="/wiki/Servo" class="mw-redirect" title="Servo">servo</a> from opposite sides of the housing. Although this will require the cutting of an additional hole in the servo housing to accommodate the extra wires, but it also reduces the likelihood that the <a href="/wiki/Pot" title="Pot">pot</a> wires will pick up <a href="/wiki/Noise" title="Noise">noise</a> from the <a href="/wiki/Motor" title="Motor">motor</a> wires. Thus it could eliminate potential problems before they occur.
+</p><p><br />
+</p>
+</table>
+<p><br />
+</p>
+<hr />
+<a name="Finishing_The_Job"></a><h4><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=9" title="Edit section: Finishing The Job">edit</a>]</span> <span class="mw-headline">Finishing The Job</span></h4>
+<table>
+<tr>
+<th width="800">
+</th></tr>
+<div class="thumb tleft"><div class="thumbinner" style="width:390px;"><a href="/wiki/Image:Hs7.jpg" class="image" title="Figure 7"><img alt="Figure 7" src="/w/images/2/21/Hs7.jpg" width="388" height="434" border="0" class="thumbimage" /></a>  <div class="thumbcaption"><div class="magnify"><a href="/wiki/Image:Hs7.jpg" class="internal" title="Enlarge"><img src="/w/skins/common/images/magnify-clip.png" width="15" height="11" alt="" /></a></div><b>Figure 7</b></div></div></div>
+<p>Now you can reassemble the <a href="/wiki/Servo" class="mw-redirect" title="Servo">Servo</a>. Start by putting the gears back in their orignal order. Next place the top cover back on. It can sometimes takes a bit of play to make everything under the top line up properly so that the cover fits right.
+</p><p><br />
+If you have <a href="/wiki/Soldered" class="mw-redirect" title="Soldered">soldered</a> wires to the <a href="/wiki/Pot" title="Pot">pot</a> it may be necessary to use a knife to slightly enlarge the wire hole to account for the extra wires. Do not make the hole to large. The wires should fit snuggly. Not so tight as to cut into the insulation, nor so loose that moving the wires will evetually cause one or more to break free from the <a href="/wiki/Motor" title="Motor">motor</a> or <a href="/wiki/Pot" title="Pot">pot</a>.
+</p><p><br />
+Lastly,  replace the rear cover, put the screws back in place and tighten them down. Do not over tighten the screws, the case is only plastic after all.
+</p><p><br />
+There you have it. Job done!!!
+</p>
+</table>
+<p><br />
+</p>
+<hr />
+<a name="External_References"></a><h2><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=10" title="Edit section: External References">edit</a>]</span> <span class="mw-headline"><b>External References</b></span></h2>
+<a name="Hacking_2"></a><h4><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=11" title="Edit section: Hacking">edit</a>]</span> <span class="mw-headline"><b>Hacking</b></span></h4>
+<ul><li> <a href="http://www.ranchbots.com/club/papers/Modifying%20Hobby%20Servo%20Motors%20for%20Continuous%20Rotation.pdf" class="external text" title="http://www.ranchbots.com/club/papers/Modifying%20Hobby%20Servo%20Motors%20for%20Continuous%20Rotation.pdf" rel="nofollow"><b>Modifying Hobby Servo Motors for Continuous Rotation</b></a> <small>(PDF)</small>
+</li></ul>
+<ul><li> <a href="http://www.kronosrobotics.com/an116/GAN116.shtml" class="external text" title="http://www.kronosrobotics.com/an116/GAN116.shtml" rel="nofollow"><b>Various Servo Conversions</b></a> at <a href="http://www.kronosrobotics.com/" class="external text" title="http://www.kronosrobotics.com/" rel="nofollow">Kronos Robotics</a>
+</li></ul>
+<ul><li> <a href="http://www.beam-online.com/Robots/Tutorials/Servo/servo.html" class="external text" title="http://www.beam-online.com/Robots/Tutorials/Servo/servo.html" rel="nofollow">BEAM ONLINE - Hacking A Servo</a>
+</li></ul>
+<p><br />
+</p>
+<ul><li> <a href="http://www.seattlerobotics.org/index.php" class="external text" title="http://www.seattlerobotics.org/index.php" rel="nofollow"><b>Seattle Robotics Society'</b>s</a> <b><a href="http://www.seattlerobotics.org/encoder/index.php" class="external text" title="http://www.seattlerobotics.org/encoder/index.php" rel="nofollow">Encoder</a> Articles</b>
+<ul><li> <b><a href="http://www.seattlerobotics.org/guide/servos.html" class="external text" title="http://www.seattlerobotics.org/guide/servos.html" rel="nofollow">What's a Servo?</a></b>
+</li><li> <b><a href="http://www.seattlerobotics.org/guide/servohack.html" class="external text" title="http://www.seattlerobotics.org/guide/servohack.html" rel="nofollow">Hacking a Servo</a></b>
+</li><li> <b><a href="http://www.seattlerobotics.org/Encoder/200009/S3003C.html" class="external text" title="http://www.seattlerobotics.org/Encoder/200009/S3003C.html" rel="nofollow">Variable Speed Control Modification to the Futaba S3003 RC Servo</a></b>
+</li><li> <b><a href="http://www.seattlerobotics.org/encoder/200010/servohac.htm" class="external text" title="http://www.seattlerobotics.org/encoder/200010/servohac.htm" rel="nofollow">Improving Servo Positioning Accuracy</a></b>
+</li><li> <b><a href="http://www.seattlerobotics.org/encoder/200304/Futaba%20S148%20Servo%20mod%20for%20PWM.htm" class="external text" title="http://www.seattlerobotics.org/encoder/200304/Futaba%20S148%20Servo%20mod%20for%20PWM.htm" rel="nofollow">Servo modification for PWM control</a></b>
+</li></ul>
+</li></ul>
+<a name="Useful_Information"></a><h4><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=12" title="Edit section: Useful Information">edit</a>]</span> <span class="mw-headline"><b>Useful Information</b></span></h4>
+<ul><li> <a href="http://www.princeton.edu/~mae412/TEXT/NTRAK2002/292-302.pdf" class="external text" title="http://www.princeton.edu/~mae412/TEXT/NTRAK2002/292-302.pdf" rel="nofollow"><b>Hobby Servo Fundamentals</b></a> <small>(PDF)</small>
+</li><li> <a href="http://fatlion.com/sailplanes/servos.html" class="external text" title="http://fatlion.com/sailplanes/servos.html" rel="nofollow"><b>Servo Wiring Information</b></a>
+</li><li> <a href="http://www.servodatabase.com/" class="external text" title="http://www.servodatabase.com/" rel="nofollow"><b>Servo Database.com</b></a>
+</li></ul>
+<p><br />
+</p>
+<a name="Manufactures"></a><h4><span class="editsection">[<a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit&amp;section=13" title="Edit section: Manufactures">edit</a>]</span> <span class="mw-headline"><b>Manufactures</b></span></h4>
+<ul><li> <a href="http://www.airtronics.net/index.php/servos.html" class="external text" title="http://www.airtronics.net/index.php/servos.html" rel="nofollow">AIRTRONICS' website</a>
+</li><li> <a href="http://www.futaba-rc.com/servos/index.html" class="external text" title="http://www.futaba-rc.com/servos/index.html" rel="nofollow">FUTABA's website</a>
+</li><li> <a href="http://www.hitecrcd.com/servos/list" class="external text" title="http://www.hitecrcd.com/servos/list" rel="nofollow">HITEC's website</a>
+</li><li> <a href="http://www.jrradios.com/Products/Servos-Air.aspx" class="external text" title="http://www.jrradios.com/Products/Servos-Air.aspx" rel="nofollow">JR RADIOS' website</a>
+<ul><li> <a href="http://www.jrradios.com/Content/PDF/ServoChart.pdf" class="external text" title="http://www.jrradios.com/Content/PDF/ServoChart.pdf" rel="nofollow">JR RADIOS Servo Spec sheet</a> <small>(PDF)</small>
+</li></ul>
+</li></ul>
+
+<!-- 
+NewPP limit report
+Preprocessor node count: 22/1000000
+Post-expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Expensive parser function count: 0/100
+-->
+
+<!-- Saved in parser cache with key beamwiki-beam_wiki_:pcache:idhash:1977-0!1!0!!en!2 and timestamp 20100731072458 -->
+<div class="hf-footer"></div><div class="hf-nsfooter"><hr />
+<center>This wiki is sponsored and hosted by <a href="http://interactive-matter.org" class="external text" title="http://interactive-matter.org" rel="nofollow">Interactive Matter</a></center>
+</div><div class="printfooter">
+Retrieved from "<a href="http://www.beam-wiki.org/wiki/Hacking_a_Servo">http://www.beam-wiki.org/wiki/Hacking_a_Servo</a>"</div>
+			<div id='catlinks' class='catlinks'><div id="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Categories</a>:&#32;<span dir='ltr'><a href="/wiki/Category:BEAM_Tutorials" title="Category:BEAM Tutorials">BEAM Tutorials</a></span> | <span dir='ltr'><a href="/wiki/Category:Hacking" title="Category:Hacking">Hacking</a></span> | <span dir='ltr'><a href="/wiki/Category:Using_Servos" title="Category:Using Servos">Using Servos</a></span></div></div>			<!-- end content -->
+			<div class="visualClear"></div>
+		</div>
+	</div>
+		</div>
+		<div id="column-one">
+	<div id="p-cactions" class="portlet">
+		<h5>Views</h5>
+		<div class="pBody">
+			<ul>
+	
+				 <li id="ca-nstab-main" class="selected"><a href="/wiki/Hacking_a_Servo" title="View the content page [c]" accesskey="c">Article</a></li>
+				 <li id="ca-talk" class="new"><a href="/w/index.php?title=Talk:Hacking_a_Servo&amp;action=edit" title="Discussion about the content page [t]" accesskey="t">Discussion</a></li>
+				 <li id="ca-edit"><a href="/w/index.php?title=Hacking_a_Servo&amp;action=edit" title="You can edit this page.&#10;Please use the preview button before saving. [e]" accesskey="e">Edit</a></li>
+				 <li id="ca-history"><a href="/w/index.php?title=Hacking_a_Servo&amp;action=history" title="Past versions of this page. [h]" accesskey="h">History</a></li>			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-personal">
+		<h5>Personal tools</h5>
+		<div class="pBody">
+			<ul>
+				<li id="pt-login"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Hacking_a_Servo" title="You are encouraged to log in, it is not mandatory however. [o]" accesskey="o">Log in / create account</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-logo">
+		<a style="background-image: url(/logo.png);" href="/wiki/Main_Page" title="Visit the Main Page [z]" accesskey="z"></a>
+	</div>
+	<script type="text/javascript"> if (window.isMSIE55) fixalpha(); </script>
+	<div class='generated-sidebar portlet' id='p-navigation'>
+		<h5>Navigation</h5>
+		<div class='pBody'>
+			<ul>
+				<li id="n-mainpage"><a href="/wiki/Main_Page" title="Visit the Main Page [z]" accesskey="z">Main Page</a></li>
+				<li id="n-portal"><a href="/wiki/BEAM_Robotics_Wiki:Community_Portal" title="About the project, what you can do, where to find things">Community portal</a></li>
+				<li id="n-currentevents"><a href="/wiki/Current_events" title="Find background information on current events">Current events</a></li>
+				<li id="n-recentchanges"><a href="/wiki/Special:RecentChanges" title="The list of recent changes in the wiki. [r]" accesskey="r">Recent changes</a></li>
+				<li id="n-randompage"><a href="/wiki/Special:Random" title="Load a random page [x]" accesskey="x">Random page</a></li>
+				<li id="n-help"><a href="/wiki/Help:Contents" title="The place to find out.">Help</a></li>
+				<li id="n-sitesupport"><a href="/wiki/BEAM_Robotics_Wiki:Site_support">Donations</a></li>
+			</ul>
+		</div>
+	</div>
+	<div id="p-search" class="portlet">
+		<h5><label for="searchInput">Search</label></h5>
+		<div id="searchBody" class="pBody">
+			<form action="/wiki/Special:Search" id="searchform"><div>
+				<input id="searchInput" name="search" type="text" title="Search BEAM Robotics Wiki [f]" accesskey="f" value="" />
+				<input type='submit' name="go" class="searchButton" id="searchGoButton"	value="Go" title="Go to a page with this exact name if exists" />&nbsp;
+				<input type='submit' name="fulltext" class="searchButton" id="mw-searchButton" value="Search" title="Search the pages for this text" />
+			</div></form>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Toolbox</h5>
+		<div class="pBody">
+			<ul>
+				<li id="t-whatlinkshere"><a href="/wiki/Special:WhatLinksHere/Hacking_a_Servo" title="List of all wiki pages that link here [j]" accesskey="j">What links here</a></li>
+				<li id="t-recentchangeslinked"><a href="/wiki/Special:RecentChangesLinked/Hacking_a_Servo" title="Recent changes in pages linked from this page [k]" accesskey="k">Related changes</a></li>
+<li id="t-upload"><a href="/wiki/Special:Upload" title="Upload files [u]" accesskey="u">Upload file</a></li>
+<li id="t-specialpages"><a href="/wiki/Special:SpecialPages" title="List of all special pages [q]" accesskey="q">Special pages</a></li>
+				<li id="t-print"><a href="/w/index.php?title=Hacking_a_Servo&amp;printable=yes" title="Printable version of this page [p]" accesskey="p">Printable version</a></li>				<li id="t-permalink"><a href="/w/index.php?title=Hacking_a_Servo&amp;oldid=20514" title="Permanent link to this version of the page">Permanent link</a></li>			</ul>
+		</div>
+	</div>
+	<div class="portlet" id="p-tb">
+		<h5>Ads to finance this wiki</h5>
+		<div class = "pBody">
+     	<script type="text/javascript"><!--
+			google_ad_client = "pub-5882722494906583";
+			/* wiki skyscrapper */
+			google_ad_slot = "1164614389";
+			google_ad_width = 120;
+			google_ad_height = 600;
+			//-->
+		</script>
+		<script type="text/javascript"
+			src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+		</script>
+		</div>
+		</div>
+		</div><!-- end of the left (by default at least) column -->
+			<div class="visualClear"></div>
+			<div id="footer">
+				<div id="f-poweredbyico"><a href="http://www.mediawiki.org/"><img src="/w/skins/common/images/poweredby_mediawiki_88x31.png" alt="Powered by MediaWiki" /></a></div>
+				<div id="f-copyrightico"><a href="http://creativecommons.org/licenses/by-nc/3.0/de/"><img src="http://creativecommons.org/images/public/somerights20.png" alt='Creative Commons Attribution 3.0 Germany License' /></a></div>
+			<ul id="f-list">
+				<li id="lastmod"> This page was last modified on 12 February 2010, at 23:49.</li>
+				<li id="viewcount">This page has been accessed 3,450 times.</li>
+				<li id="copyright">Content is available under <a href="/wiki/BEAM_Robotics_Wiki:Copyrights" title="BEAM Robotics Wiki:Copyrights">Creative Commons Attribution 3.0 Germany License</a>.</li>
+				<li id="privacy"><a href="/wiki/BEAM_Robotics_Wiki:Privacy_policy" title="BEAM Robotics Wiki:Privacy policy">Privacy policy</a></li>
+				<li id="about"><a href="/wiki/BEAM_Robotics_Wiki:About" title="BEAM Robotics Wiki:About">About BEAM Robotics Wiki</a></li>
+				<li id="disclaimer"><a href="/wiki/BEAM_Robotics_Wiki:General_disclaimer" title="BEAM Robotics Wiki:General disclaimer">Disclaimers</a></li>
+			</ul>
+		</div>
+</div>
+
+		<script type="text/javascript">if (window.runOnloadHook) runOnloadHook();</script>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-656022-1");
+pageTracker._initData();
+pageTracker._trackPageview();
+</script><!-- Served in 0.216 secs. --></body></html>

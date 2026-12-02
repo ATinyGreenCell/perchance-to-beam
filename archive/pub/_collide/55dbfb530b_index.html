@@ -1,0 +1,58 @@
+<HTML>
+<HEAD>
+<TITLE>PWM Motor/Light Controller</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<H1>PWM Motor/Light Controller</H1>
+These two schematics are variations on
+<a href="http://www.solorb.com/elect/solarcirc/pwm1/"><b>another</b></a> 
+PWM circuit that I designed.
+The diagrams are for 12V operation only and there are
+high side (common ground) and low side (common +12V) versions.
+The low side version is in fact, identical to the original circuit when
+wired for 12V operation.
+The low side version allows the use of higher power and more inexpensive
+N Channel FETs, whereas the high side version, which uses P Channel FETs
+is used where common ground load wiring is a requirement.
+<p>
+The inductor on the gate side of the power MOSFET transistor can be
+a ferrite bead or a few turns of wire wrapped around a 10 ohm, 1/4W
+resistor.  The purpose of this inductor is to supress RF oscillation from
+the MOSFET.
+<p>
+This circuit can, in theory, switch a lot of current, an IRFZ34N MOSFET
+can handle over 35 Amps if connected to a proper heat sink.
+Inductive loads may require special care since they can generate large
+voltage spikes that can damage the MOSFET.
+Replacing the 1N4002 with a fast recovery diode may help absorb the
+reverse voltage kick when driving an inductive load such as a motor.
+<p>
+Note that the pwm control has an opposite effect on these
+two circuits, the low side version is on with a high pin 7 output voltage
+and the high side version is on with a low output.
+<p>
+In general, NMOS transistors like the IRFZ34N are lower cost and higher
+current compared to PMOS transistors like the IRF9540.
+Almost any power MOSFET transistor will work in these circuits, the load
+current should be lower than the transistor's maximum rating.
+<br>
+<H2>12V low side PWM Motor/Light Controller</H2>
+<img src="pwm2.jpg">
+<H2>12V high side PWM Motor/Light Controller</H2>
+<img src="pwm3.jpg">
+<br>
+(C) G. Forrest Cook 1999
+
+<HR>
+<a href="http://www.solorb.com/elect/solarcirc/"><b>Back</b></a> 
+to Fc's Solar Circuits page.
+<p>
+<!--
+<a href="http://www.eklektix.com/"> 
+<img src="http://www.eklektix.com/gfc/gif/eklektixsm.gif"
+alt="Eklektix, inc" WIDTH=80 HEIGHT=21></a>
+-->
+</BODY>
+</HTML>

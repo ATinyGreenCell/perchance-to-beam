@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09946 [alt-beam] Re: The Problems In My Head?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09946</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Ben Hitchcock beh01@&#8230;
+<BR><B>Date:</B> Thu, 10 Feb 2000 07:39:19 +1100 (EST)
+<BR><B>Subject:</B> [alt-beam] Re: The Problems In My Head?
+<BR>
+<BR>
+<BR>
+	One more thing I thought of last night...<BR>
+<BR>
+Remove the 0.2 uF cap altogether, and try the whole circuit with just that<BR>
+component removed. It could be that this cap is causing the motor drivers<BR>
+to change state, by going through the schmitt-trigger feedback portion of<BR>
+the inverters. I don't know how the 240 is constructed internally, so I<BR>
+could be talking through my hat here, but it's a possibility.<BR>
+<BR>
+I would put that 0.2 uF cap across the power rails for the chip, rather<BR>
+than across the motor. <BR>
+<BR>
+Just a thought,<BR>
+<BR>
+Ben<BR>
+<BR>
+> I haven't built a power smart head yet, but I think I understand what the <BR>
+> circuit is doing...<BR>
+> <BR>
+> >From the graphs that you have given the list, I would suspect the motor<BR>
+> drivers. Notice how the output, although noisy, still is centered around<BR>
+> the right place? ie. +5 volts when grounded, and 0 volts when the input is<BR>
+> tied high? It seems to me that the chip is doing its best, but something is<BR>
+> making the power rails go screwy when you turn the motor on.<BR>
+> <BR>
+> Have you tried putting a capacitor (0.1 uF or so) ACROSS the power rails for<BR>
+> the chip?<BR>
+> <BR>
+> Here's what I'd do:<BR>
+> <BR>
+> Take the 0.2 uF capacitor and motor out of the circuit, and try again. If<BR>
+> the noise goes away, then you will need a better motor driver, or some of<BR>
+> the inverters are connected backwards. If the noise stays, then read on...<BR>
+> <BR>
+> Remove the link between the 10 Hz oscillator stage and the input to the<BR>
+> motor driver stage. See what the oscillator does now. If it still bursts<BR>
+> into static when the input is put high or grounded, then you have a problem<BR>
+> with the oscillator. I doubt that this will happen though, your oscillator<BR>
+> looks to be working fine.<BR>
+> <BR>
+> If the output is stable, then the problem is with the motor driver.<BR>
+> <BR>
+> Check the connections to the motor drivers that you have in parallel. I<BR>
+> would suspect that you mistakenly put an input where an output should be,<BR>
+> and an output where an input should be. This could result in high frequency<BR>
+> oscillation, exactly as you describe.<BR>
+> <BR>
+> I would rub out the circuit diagram on your whiteboard, grab yourself a copy<BR>
+> of the 74x240 pin out (Yes yes I know you know it off by heart, but just do<BR>
+> it anyway) and REDRAW the whole circuit out, component by component.<BR>
+> <BR>
+> See if the two schematics match.<BR>
+> <BR>
+> And try not to take short cuts when drawing out the schematic!<BR>
+> <BR>
+> Here's the pinout, as described by <A HREF="http://www.blee.net/chipdir/chipdir.htm.">http://www.blee.net/chipdir/chipdir.htm.</A>
+<BR>
+> <BR>
+> +----------+<BR>
+> /1OE |1 +--+ 20| VCC<BR>
+> 1A1 |2 19| /2OE<BR>
+> /2Y4 |3 18| /1Y1<BR>
+> 1A2 |4 17| 2A4<BR>
+> /2Y3 |5 74 16| /1Y2<BR>
+> 1A3 |6 240 15| 2A3<BR>
+> /2Y2 |7 14| /1Y3<BR>
+> 1A4 |8 13| 2A2<BR>
+> /2Y1 |9 12| /1Y4<BR>
+> GND |10 11| 2A1<BR>
+> +----------+<BR>
+> <BR>
+> Note half the inverters go left to right, while the other half go right to<BR>
+> left.<BR>
+> <BR>
+> Good luck!<BR>
+> <BR>
+> Ben<BR>
+> ----------<BR>
+> >From: Elmo <elmo@&#8230;><BR>
+> >To: Beam Mailing List <beam@&#8230;><BR>
+> >Subject: The Problems In My Head?<BR>
+> >Date: Wed, 9 Feb 2000 14:37<BR>
+> ><BR>
+> <BR>
+> > Greetings and salivations everyone.<BR>
+> ><BR>
+> > I have returned to my PSH project (Power Smart Head for those who have<BR>
+> > just tuned in), after much cursing and swearing at it last year.<BR>
+> ><BR>
+> > I am looking for some advice on whats going wrong. I have attached<BR>
+> > several images of my oscilloscopes output and the circuit i am using.<BR>
+> ><BR>
+> ><BR>
+> ><BR>
+> > The Problem In Brief:<BR>
+> > When the oscillator stage reaches a point at which it is DC enough to<BR>
+> > run the motor all i get is noise in the oscillator and no motor<BR>
+> > movement.<BR>
+> ><BR>
+> > The Details:<BR>
+> > Without any optical front end attached (which basically is pulling the<BR>
+> > input to the oscillator stage toward either Vcc or Ground), i can get a<BR>
+> > nice 10Hz symetrical square wave. If i then try to connect the input to<BR>
+> > either Vcc or ground to simulate a full rail swing in the front end, my<BR>
+> > oscillator stage goes into a noisy state and i get no motor movement<BR>
+> > becuase of it. I have a 10Hz oscillation stage with a 5Hz power smart<BR>
+> > filter stage behind that, plus i have used all the left over inverters<BR>
+> > in my 74HC240 chip in parellel as an extra current kick for the motor,<BR>
+> > which is a small pager motor at present. I got a 0.22uf Cap across the<BR>
+> > motor to get rid of extra noise and i have done Wilfs trick with the<BR>
+> > filter stage of putting the resistor between the two caps in the circuit<BR>
+> > to break any HF (high frequency) noise paths. I have tried a 74HCT240<BR>
+> > and a 74ACT240 as well but i get the same results.<BR>
+> ><BR>
+> > Any ideas or suggestions in the BEAM collective?<BR>
+> ><BR>
+> > Elmo<BR>
+> > <BR>
+> <BR>
+<BR>
+<BR>
+-- <BR>
+Nothing is foolproof to a sufficiently talented fool.<BR>
+<BR>
+ <BR>
+	<BR>
+	9947	Wed, 9 Feb 2000 16:04:43 EST	[alt-beam] RoachBot Photovore	beam@&#8230;	BUDSCOTT@&#8230;	<BR>
+content-transfer-encoding: 7bit<BR>
+<BR>
+Heres the file i tried to send, its a jpeg of my RoachBot photovore, could be <BR>
+helpful if you want to see how you can attach on tacticle sensors. Sorry for <BR>
+the inconvinience.<BR>
+<BR>
+-Spencer<BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/09946a.JPG">Roachbotsml1.JPG</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

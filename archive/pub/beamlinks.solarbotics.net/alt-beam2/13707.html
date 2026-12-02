@@ -1,0 +1,227 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13707 Servo Controler</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13707</CENTER></H2>
+<BR>
+<BR><B>To:</B> BEAM beam@&#8230;, Twin Cities Robotics Group tcrobots@&#8230;
+<BR><B>From:</B> Richard Piotter richfile@&#8230;
+<BR><B>Date:</B> Wed, 19 Apr 2000 22:39:20 -0500
+<BR><B>Subject:</B> Servo Controler
+<BR>
+<BR>
+<BR>
+	I was planning on using a BASIC Stamp IIsx To run Quadrapod temporarily<BR>
+to get it done before the end of the school year, however due to much<BR>
+fustration attempting (unsucessfuly) to comunicate with it with the PCs<BR>
+at my colege, I've decided to fall back on the original BEAM controler.<BR>
+With the wonderful world of school resources, I will be able to finish<BR>
+populating the PCBs by simply picking and choosing what I need from the<BR>
+shelves there.<BR>
+<BR>
+The one limitation, unfortunately, is I do NOT want to modify the servos.<BR>
+<BR>
+My question is how stable is the frequency that a bicore produces. I<BR>
+want it to generate the PWM to drive the servo. I want to use a variable<BR>
+bias with 2 inputs that would have 4 actions. Hold servo, CW, Center,<BR>
+CCW. The 3 positional actions would be adjustable by variable resistors,<BR>
+so the system could be fine tuned. The 4th pulse would need to stop the bicore.<BR>
+<BR>
+I have ideas on how to do it, but I'd realy like to hear the expiriences<BR>
+of anyone else who may have tried similar systems. If there were any<BR>
+problems, things that should be considered, or if it has been done so I<BR>
+don't need to redo it.<BR>
+<BR>
+The inputs and outputs required are as follows:<BR>
+<BR>
+Input Output<BR>
+A B X<BR>
+--------------------<BR>
+0 0 Position A<BR>
+1 0 Position B<BR>
+0 1 Position C<BR>
+1 1 Servo Hold<BR>
+<BR>
+Each position would be set by a variable resistor. The question here is<BR>
+how much the other variable resistors will effect each other, assuming<BR>
+that the other resistor positions with the high signal will look like a<BR>
+voltage divider, so adjusting one would likely effect the others, right?<BR>
+The hold servo position would need to interupt the bicore pulse. I'm<BR>
+thinking a simple pair of AND gates can carry out that task just fine.<BR>
+AND on the 2 inputs, AND on that output and the output of the bicore.<BR>
+<BR>
+Hope I can get some advice here. Thanks!<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13708	Wed, 19 Apr 2000 22:43:41 -0500	Servo Controler	Twin Cities Robotics Group <tcrobots@&#8230;>, BEAM <beam@&#8230;>	Richard Piotter <richfile@&#8230;>	Hey, it just occured to me, wouldn't diodes effectively isolate the<BR>
+variable resistors, so only the ones with a negative charge would have<BR>
+an effect on the bicore circuit?<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13709	Wed, 19 Apr 2000 23:57:59 EDT	Solarizing	beam@&#8230;	turtletek@&#8230;	Ok, here we go again.<BR>
+<BR>
+Does anyone know if the Ucoba* can be solarized using the Chloroplast SE**?<BR>
+<BR>
+I know of the PM1, the D1, and the 1381 DLSE for solarizing. Are these as <BR>
+effective as the Chloroplast? Which do you prefer/recommend?<BR>
+<BR>
+What can and can't the Chloroplast solarize? And if you don't mind, why? If <BR>
+these are too many questions, don't feel pressured to answer them all. Any <BR>
+answer whatsoever is appreciated.<BR>
+<BR>
+*(<A HREF="http://www.geocities.com/ResearchTriangle/Node/3904/pictures/ucoba.html)">http://www.geocities.com/ResearchTriangle/Node/3904/pictures/ucoba.html)</A>
+<BR>
+**(<A HREF="http://members.home.net/cybug/Chloro/chloro~1.htm)">http://members.home.net/cybug/Chloro/chloro~1.htm)</A>
+<BR>
+<BR>
+Many thanks (I hope),<BR>
+-Brien the TurtleTek <BR>
+www.extremesc.com/turtletek/beam<BR>
+<BR>
+ <BR>
+	<BR>
+	13710	Wed, 19 Apr 2000 23:20:24 -0500	Servo Controler	Twin Cities Robotics Group <tcrobots@&#8230;>, BEAM <beam@&#8230;>	Richard Piotter <richfile@&#8230;>	Does this circuit look decent?<BR>
+<BR>
+1x 74HC14 (6 inverter gates)<BR>
+1x 74xx00 (3 NAND gates)<BR>
+1x 74xx08 (2 AND gates)<BR>
+3x Silicon Switching Diodes<BR>
+3x Multiturn Potentiometer<BR>
+2x Small Value Resistors<BR>
+2x Capacitors<BR>
+___<BR>
+,----|>o--| \<BR>
+| | |o--|<--o--/\/\/---.<BR>
+| o--|>o--|___/ | ^ |<BR>
+| | |____| |<BR>
+| | ___ |<BR>
+o----|>o--| \ |<BR>
+| | | |o--|<--o--/\/\/---o<BR>
+| o-------|___/ | ^ |<BR>
+In | | |____| |<BR>
+A | | ___ |<BR>
+O--o---------| \ |<BR>
+| | | |o--|<--o--/\/\/---o<BR>
+O----o--|>o--|___/ | ^ |<BR>
+In | | |____| |<BR>
+B | | ___ |<BR>
+o---------| \ |<BR>
+| | |--. |<BR>
+'-------|___/ | ,--/\/\/--o--/\/\/--.<BR>
+| | |<BR>
+| o----|>o-----||-----o<BR>
+___ | | |<BR>
+/ |--' '-----||--o--o<|----'<BR>
+O------------| | |<BR>
+Servo \___|------------------'<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13711	Wed, 19 Apr 2000 23:23:02 -0500 (CDT)	Re: efficient launcher?	beam@&#8230;	"Jonathan B. Cage" <cage@&#8230;>	Interesting. Btw, I love potato guns. Although I'm a total BEAM newbie<BR>
+(saw it a couple weeks ago and am just ordering stuff for my first<BR>
+photovore), I was thinking about some sort of combustion mechanism like<BR>
+this. What I was thinking involves a couple<BR>
+small carbon rods (from old batteries) and water. If you connect a carbon<BR>
+rod to both the positive and negative terminal (so one rod per terminal) <BR>
+of a battery and submerge them in water, the currect will actually<BR>
+separate the hydrogen and oxygen in the water. Then you could<BR>
+ignite it with a spark from some piezo element. However this process is<BR>
+extremely slow. I know a 9V battery can separate enough hydrogen to<BR>
+create quite a little explosion in a 1 inch square container in about 20<BR>
+minutes. This probably isn't very practical for solar powered<BR>
+applications, but it maybe could be used as an emergency escape mechanism<BR>
+or weapon by a bot. Sort of along the same lines as insects employ<BR>
+chemical defense weapons. <BR>
+<BR>
+My 2cents<BR>
+-Jonathan<BR>
+<BR>
+On Wed, 19 Apr 2000 Meabadboy@&#8230; wrote:<BR>
+<BR>
+> In a message dated 4/19/2000 12:57:52 PM Eastern Daylight Time, <BR>
+> phillip@&#8230; writes:<BR>
+> <BR>
+> << But what about a launcher? I<BR>
+> really don't think there's an efficient way to do it with a solenoid or<BR>
+> motor... >><BR>
+> <BR>
+> <BR>
+> Have you thought of something along the lines of the old "Potato gun" idea ??<BR>
+> <BR>
+> you could use a combustion chamber that is fueled by a main tank and ignited <BR>
+> by a charge ~ something like a starter on a gas grill.<BR>
+> <BR>
+> (see attached sketch)<BR>
+> <BR>
+> You could fill a small chamber with a modest amount of fluid ~ like lighter <BR>
+> fluid ~ from a main tank ~ the grapple could be pulled into place by the <BR>
+> winch and mechanically slid into the chamber ~ then launched ~ and then <BR>
+> retrieved by the winch ~ to be launched again and again until the fuel supply <BR>
+> is gone ~ but that too could be refueled by the bot by when it indicates a <BR>
+> low level it could return to a fueling station.<BR>
+> <BR>
+> Just a thought<BR>
+> <BR>
+> Steve<BR>
+> <BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

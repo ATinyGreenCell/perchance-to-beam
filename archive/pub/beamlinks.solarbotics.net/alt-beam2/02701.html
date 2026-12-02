@@ -1,0 +1,233 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02701 [alt-beam] Re: walker sensors</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02701</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'Chiu-Yuan Fang'" chiumanfu@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Tue, 27 Apr 1999 17:46:05 -0700
+<BR><B>Subject:</B> [alt-beam] Re: walker sensors
+<BR>
+<BR>
+<BR>
+	Hey Chiu,<BR>
+<BR>
+The idea is to induce temporary photo-phobia (or better yet photo-amnesia)<BR>
+during collisions and that avoids conflict between the "turning away from an<BR>
+obstacle" neuron and the "seek the light" neuron. As in technology imitating<BR>
+life a beam bot cannot serve two masters/neural neurons (grin). <BR>
+<BR>
+Also, I noticed that in the attached reference email, the emitters of the<BR>
+2N3906s are connected to 0V (heheh!) .<BR>
+This means that the 2N3906 base-collector junctions are used as diodes. Just<BR>
+replace it with a 1N4448 for the same results. There are many other<BR>
+questions about this circuit but perhaps Sir Real is still with us and could<BR>
+comment. In all fairness, his lordship acknowledged the experimental<BR>
+(surrealistic?) nature of his design so it's ok but perhaps simply not the<BR>
+simplest solution. <BR>
+<BR>
+enjoy (cause I sure am)<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Chiu-Yuan Fang [SMTP:chiumanfu@&#8230;]<BR>
+> Sent: Tuesday, April 27, 1999 3:54 PM<BR>
+> To: NSX -<BR>
+> Cc: beam@&#8230;<BR>
+> Subject: Re: walker sensors<BR>
+> <BR>
+> Why don't you just try it?! I'm using them on my 5 motor walker and they<BR>
+> work<BR>
+> exceptionally well. Needs more tuning though. TRY IT and see for<BR>
+> yourself!<BR>
+> <BR>
+> Chiu<BR>
+> <BR>
+> NSX - wrote:<BR>
+> > <BR>
+> > hie i would like to know whats the eye multiplaxer in chiu fang<BR>
+> > website<BR>
+> > ><BR>
+> > > <A HREF="http://www.geocities.com/SouthBeach/6897/mail3.html">http://www.geocities.com/SouthBeach/6897/mail3.html</A>
+<BR>
+> > ><BR>
+> > > thats in the influential mail section number three...i would like to<BR>
+> > > know more bout it and how could i interface it into my<BR>
+> > > walkers.....thanks<BR>
+> > ><BR>
+> > <BR>
+> > ______________________________________________________<BR>
+> > Get Your Private, Free Email at <A HREF="http://www.hotmail.com">http://www.hotmail.com</A>
+<BR>
+> <BR>
+> -- <BR>
+> Chiu-Yuan Fang<BR>
+> chiumanfu@&#8230;<BR>
+> ICQ=5614919<BR>
+> <A HREF="http://www.geocities.com/SouthBeach/6897/beam2.html">http://www.geocities.com/SouthBeach/6897/beam2.html</A>
+<BR>
+[Wilf Rigter] <BR>
+<BR>
+<BR>
+Subject:uCore Biasing Network stuff.<BR>
+Date:Fri, 16 Oct 1998 23:07:11 -0400<BR>
+From:Sir_Real<SURREAL@&#8230; <BR>
+Organization:Cybermedia Productions<BR>
+To:BEAM<BEAM@&#8230; <BR>
+<BR>
+OK Im gonna try my hand at ascii again I hope it comes out alright.<BR>
+<BR>
+This is a circuit (or part of it) that uses the same latching circuitry<BR>
+in the microcore FAQ that is used to switch the multiplexer back and<BR>
+forth between outputs.<BR>
+this circuit will switch GROUND from being connected to R2; to GROUND<BR>
+being connected to<BR>
+R3 this is good for changing your turn angle. and if you have a<BR>
+phototransistor across R2 (can be done but not recommended) it switches<BR>
+from photodetect mode to object avoidance mode. basically it just<BR>
+bypasses the photodection when the object sensor hits an object until a<BR>
+few seconds after the sensor clears the object. So if the light is on<BR>
+the left and the robot is turning left and there's an OBJECT on the<BR>
+left, as soon as the object is detected the bot turns off photodetect<BR>
+mode and starts turning right. I am only drawing up ONE SIDE on the<BR>
+circuit, the other side is exactly the same and you should know that all<BR>
+the sensorws get crisscrossed mechanically on the bot. Left side sensors<BR>
+go on the right side of the bot etc...<BR>
+<BR>
+And if I am wrong about this please correct me. <BR>
+<BR>
+Here goes<BR>
+<BR>
+uCore bias network.<BR>
+NOTE: P<BR>
+T = Phototransistor <BR>
+(don't ask me how to bias it i just plugged it in and it worked. I was<BR>
+too lazy to check it's polarity. :) I didn't work good in the other<BR>
+direction so I put it back :)<BR>
+The emitters of the transistors go to ground.<BR>
+1M Nv from the<BR>
+microcore <BR>
+o---------o-----R1---------------o-----------------------|>o---<BR>
+| | |<BR>
+P \ \ R3<BR>
+T / R2 / 1M<BR>
+| \ 1M \ <BR>
+| | |<BR>
+o----o----o o-----o(In #1) o<BR>
+| | |<BR>
+| n \ R4<BR>
+o-------P p----Gnd / 1M o-----o(In #2) see circuit<BR>
+below!<BR>
+\ |<BR>
+Q1 | n<BR>
+3906 o----P p-----Gnd<BR>
+<BR>
+Q2<BR>
+3906 <BR>
+<BR>
+Theory (sort of)<BR>
+By default R1, R2 (with phototransistor in parallel) are tied to ground.<BR>
+When the latch below switches states The R1/R2 network gets shut off<BR>
+from ground and the R3 and R4 network are attached to ground.<BR>
+<BR>
+1. Object detection latch<BR>
+<BR>
+Vcc<BR>
+|<BR>
+|<BR>
+:| N.O. switch (this is the object detect switch)<BR>
+|<BR>
+| U1<BR>
+o-----o------|>o-----o (output) To input of next circuit<BR>
+| | this signal also goes to<BR>
+Q1 and <BR>
+/ | defaults to HIGH during<BR>
+normal <BR>
+\ R1 = C1 operation<BR>
+/2.2M | 1uF electrolytic<BR>
+\ |<BR>
+| |<BR>
+Gnd Gnd<BR>
+<BR>
+2. Inverter (while output of latch is high, output of this Inverter is low)<BR>
+So basically these 2 circuits combined make what I call a flip flop. :)<BR>
+maybe thats not REALLY what it is but thats what I call it. :)<BR>
+<BR>
+<BR>
+In from circuit above >------o<BR>
+|<BR>
+\<BR>
+/ 2.2M<BR>
+\<BR>
+|<BR>
+p<BR>
+(output)to Q2 o----N n------------Gnd<BR>
+defaults to LOW |<BR>
+\<BR>
+/ 20K<BR>
+\ <BR>
+|<BR>
++ve<BR>
+<BR>
+Ok I have to go find more ways to switch paths between resistances and such.<BR>
+I hope this helps someone out there I know I sure have gotten alot of<BR>
+help from people. So I'm just trying to do my part . :)<BR>
+Cyas.<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+Subject:Short out a resistor to bypass it.<BR>
+Date:Sat, 17 Oct 1998 00:00:01 -0400<BR>
+From:Sir_Real<SURREAL@&#8230; <BR>
+Organization:Cybermedia Productions<BR>
+To:BEAM<BEAM@&#8230; <BR>
+<BR>
+You can short out a resistor to bypass it using a PnP transistor as long<BR>
+as the emitter is tied to ground like so. (haven't tried any other<BR>
+configurations yet.)<BR>
+Nv<BR>
+o-----------------|>-----<BR>
+|<BR>
+\<BR>
+/ R1 o--------------o logic LOW and R2 is in the circuit <BR>
+\ | logic HIGH and R2 is shorted out!<BR>
+| n<BR>
+o-------P p-----o Gnd<BR>
+| <BR>
+\ <BR>
+/ R2 <BR>
+\<BR>
+|<BR>
+o<BR>
+Gnd<BR>
+<BR>
+I don't know how efficient this stuff is but it doesn't seem to be<BR>
+draining the battery overly fast. Actually I can't see where it'd take<BR>
+much current to switch a transistor on at all.<BR>
+<BR>
+Man ya learn something new everyday. I used to hate working with<BR>
+transistors because you had to figure out how to bias them and do all<BR>
+these calculations and stuff but this is cool. I haven't picked up my<BR>
+calculator all week. :) Not that I'd remember how to use it or anything.<BR>
+heh.<BR>
+<BR>
+Bill.<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

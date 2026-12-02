@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>06010 [alt-beam] Re: ground?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #06010</CENTER></H2>
+<BR>
+<BR><B>To:</B> alt-beam@egroups.com
+<BR><B>From:</B> Donald McCorvey dlm3@&#8230;
+<BR><B>Date:</B> Thu, 09 Sep 1999 22:46:44 -0400
+<BR><B>Subject:</B> [alt-beam] Re: ground?
+<BR>
+<BR>
+<BR>
+	Bumper314@&#8230; wrote:<BR>
+> <BR>
+> hello...i was wondering if anyone knows the difference between digital<BR>
+> ground, auido ground, and ground? thanks<BR>
+<BR>
+Not something they usually teach in electronics courses (though they<BR>
+should!), but it goes like this:<BR>
+<BR>
+Everything in an electronic circuit is referenced to a single point<BR>
+called "ground" or "common". For systems physically connected to the<BR>
+Earth, that ground is literally the Earth itself. For systems isolated<BR>
+from the Earth, it's usually the largest conductive mass in the system<BR>
+such as an aircraft fuselage or a car's body/chassis.<BR>
+<BR>
+The trouble is that ideally, everything is actually connected to that<BR>
+same point. If you have any distance between a current flow and your<BR>
+reference point, there will be a voltage across it (standard Ohm's law<BR>
+stuff) which can cause any number of unpleasant things to happen, not<BR>
+the least of which being ground currents - circulating currents in the<BR>
+ground wiring which show up in your analog system as noise.<BR>
+<BR>
+Analog circuits (especially audio) are considered 'low' speed - i.e.,<BR>
+their frequency content has finite bandwidth and is usually a continuous<BR>
+signal. Digital circuits, on the other hand, are generally considered<BR>
+"high" speed because they include frequent switching transients on the<BR>
+order of several (sometimes hundred) megahertz. Both are subject to<BR>
+ground noise, but in different ways.<BR>
+<BR>
+An analog circuit is subject to two major types of ground problems -<BR>
+noise, induced by improperly terminated transmission lines (wires)<BR>
+picking up ambient electromagnetic noise (most frequently 60Hz power<BR>
+line noise) or conducted from a noise source elsewhere in the system;<BR>
+and ground level drift - where the local ground reference to an analog<BR>
+circuit rises to a value near or greater than the power rail of the<BR>
+circuit. This can lead to saturation in amplifiers as the effective DC<BR>
+bias causes the signal to exceed the voltage of the power rails. <BR>
+<BR>
+Digital circuits are, of course, themselves analog circuits (albeit<BR>
+specialized for high-speed switching) and are subject to both of those<BR>
+problems. The effects, however, are usually seen in the form of glitches<BR>
+(aperiodic switching transients), jitter (false triggering on noise<BR>
+edges) or saturation (ground level above the transition level for the gate).<BR>
+<BR>
+Both types of circuits can interfere with the other. As a result, in<BR>
+complex mixed-signal circuits, grounds are separated into digital and<BR>
+analog ground. The noise from the digital circuits is localized to the<BR>
+digital part of the circuit. Likewise the noise from the analog circuits<BR>
+is localized. The two grounds are eventually connected together at a<BR>
+single point so that both have an identical value (otherwise, you can't<BR>
+communicate from one side of the system to the other). A common way to<BR>
+do this is to create a ground plane (a copper layer) for each ground in<BR>
+a printed circuit board, then tie the two grounds together (usually) at<BR>
+the power supply. <BR>
+<BR>
+The key here is that there is only ONE point where the grounds actually<BR>
+come together. It's not accidental, and there are NO other connections<BR>
+between the two ground types. The result is that you minimize the ground<BR>
+currents and significantly reduce any interference from one side to the<BR>
+other or pickup from outside EM radiation.<BR>
+<BR>
+Naturally, there's more to it. In general, we set everything to chassis<BR>
+or earth ground eventually. You can actually set the ground arbitrarily<BR>
+to wherever it is most useful (I once built a 5V digital circuit that<BR>
+was referenced to -135Vdc in an optically-isolated 270Vdc power<BR>
+amplifier). Proper grounding is usually a matter of bookkeeping and<BR>
+careful design, keeping the two (or more) grounds separated until they<BR>
+can be connected together at a specific point.<BR>
+<BR>
+Did that answer your question ?<BR>
+<BR>
+Don McCorvey<BR>
+Philadelphia, PA<BR>
+<BR>
+ <BR>
+	<BR>
+	6011	Thu, 9 Sep 1999 23:40:42 EDT	[alt-beam] non-beam but electronics related	beam@&#8230;	Bumper314@&#8230;	hello, i am wondering if anyone has worked with the mas3507d mp3 decoder or <BR>
+and dac3550a digital to analgue converter?<BR>
+<BR>
+steve<BR>
+<BR>
+ <BR>
+	<BR>
+	6012	Thu, 09 Sep 1999 23:29:33 -0400	[alt-beam] Re: motor driver: h-bridge or IC?	beam@&#8230;	SG <Sparkyg@&#8230;>	Thanks guys!<BR>
+I'll try the 4 mosfets<BR>
+but i'll have to do some research on the "pinout"<BR>
+not clear on which is base, collector, and emit.<BR>
+or equivilant.... never worked with them before<BR>
+and not sure of the specifics of the component in regard to<BR>
+the schematic....<BR>
+Thanks though!<BR>
+-Sparky<BR>
+<BR>
+<BR>
+<BR>
+At 05:48 PM 9/9/99 -0700, you wrote:<BR>
+>I don't like the big voltage drop (~2V) on the L293 and L298 chips. They run<BR>
+>hot and are really too inefficient to be used applications below 12V. On the<BR>
+>other hand a mosfet h-bridge is perfect for 5V applications. The mosfets<BR>
+>have high input resistance and low forward voltage drop depending on the<BR>
+>"on" resistance. Only 4 components are needed for a full h-bridge and these<BR>
+>are available for free if you are resourceful and willing to de-solder<BR>
+>components. A dead 80M Conner and similar IDE harddrive typically has<BR>
+>6-10 complementary IR mosfets often in 4 pin DIP packages. I have found some<BR>
+>with part numbers IRFD123 (N-channel) and IRFD9020 (P-channel). The specs<BR>
+>for those parts are approximately 0.2 ohm "on" resistance and max current of<BR>
+>1.2A @30V. They can comfortably drive hobby servos with minimal losses.<BR>
+>Attached is a schematic of the mosfet h-bridge ready to be attached to a<BR>
+>Bicore or microcore.<BR>
+><BR>
+>enjoy<BR>
+><BR>
+> <<FETBRIDGE.gif>> <BR>
+><BR>
+> Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+> tel: (604)590-7493 <BR>
+> fax: (604)590-3411<BR>
+><BR>
+>> -----Original Message-----<BR>
+>> From: Dan Larson [SMTP:dlarson@&#8230;]<BR>
+>> Sent: Thursday, September 09, 1999 2:54 PM<BR>
+>> To: beam@&#8230;<BR>
+>> Subject: Re: motor driver: h-bridge or IC?<BR>
+>> <BR>
+>> If you want a real h-bridge for battery powered<BR>
+>> applications, get an L293D (SGS Thompson).<BR>
+>> It is rated up to 600mA, *dual* hbridge,<BR>
+>> and has back emf diodes built in.<BR>
+>> <BR>
+>> There is also the L298N which is good up to 3A.<BR>
+>> <BR>
+>> You can get them at Mouser <A HREF="http://www.mouser.com">http://www.mouser.com</A>
+<BR>
+>> for US $2.12 each (The L293)<BR>
+>> <BR>
+>> 74HCT245s might be fine for smaller current<BR>
+>> motors, but anything bigger cries out for<BR>
+>> a real h-bridge chip. Making your own h-bridges<BR>
+>> from discrete transistors (I've done it) is<BR>
+>> too much trouble.<BR>
+>> <BR>
+>> <BR>
+>> Dan<BR>
+>> <BR>
+>> On Thu, 09 Sep 1999 14:47:39 -0400, SG wrote:<BR>
+>> <BR>
+>> >Hi all,<BR>
+>> >I think one of my 6 transistor h-bridges burned<BR>
+>> >out (i hope thats what the problem is anyway)<BR>
+>> >and rather than solder some more transitors together, i thought i might<BR>
+>> try <BR>
+>> >two 74HCT245's stacked.<BR>
+>> >Does anyone know if this will be enough to power standard servo's?<BR>
+>> >Thanks! <BR>
+>> >-Sparky<BR>
+>> ><BR>
+>> ><BR>
+>> <BR>
+>> <BR>
+>> <BR>
+><BR>
+>Attachment Converted: "c:\pipeplus\eudora\attach\FETBRIDGE.gif"<BR>
+><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

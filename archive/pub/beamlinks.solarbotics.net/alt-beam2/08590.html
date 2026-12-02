@@ -1,0 +1,194 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>08590 [alt-beam] Re: 4 motor walkers</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #08590</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> jester96beam@&#8230;
+<BR><B>Date:</B> Fri, 24 Dec 1999 12:14:34 -0500 (EST)
+<BR><B>Subject:</B> [alt-beam] Re: 4 motor walkers
+<BR>
+<BR>
+<BR>
+	It may have more functionality, but it is an 8 motor walker, where as Dave's is a 4 motor. Dave's kits are of VERY high quakity. I haven't ordered Lynxmotion kits before, but they don't look any better than Dave's, just different.<BR>
+<BR>
+Anyway nobody has really answered my original questions yet. How do you make a 4 motor walker turn or reverse? I just want to know if it's as simple as reversing one (or 2?) motors as in 2 and 3 motor walkers or what?. And to turn them do you do the same as 2 motor walkers, or adjust the gate of the front (or back) TWO motors or something else? <BR>
+<BR>
+Chris<BR>
+<BR>
+---- you wrote: <BR>
+> In a message dated 12/23/99 7:07:38 PM Eastern Standard Time, <BR>
+> jester96beam@&#8230; writes:<BR>
+> <BR>
+> > What about Scout Walker 2? I found a few sites with good info on it earlier <BR>
+> > today. They say it does a fairly good job of getting around. It's motors <BR>
+> are <BR>
+> > mounted differently, so what about it?<BR>
+> If you mean the Solarbotics kit, I'd have to say it doesn't compare to the <BR>
+> Quad walker at Lynxmotion. This is just my opinion based on the options and <BR>
+> expandability of the Lynxmotion product and is not a knock to Dave (although <BR>
+> it will be seen that way no matter what). Particularly if you compare <BR>
+> functionality to price. If this offends anyone's sensibilities, please, <BR>
+> imagine that I said Scoutwalkers are wonderful, beautiful, robotic platforms <BR>
+> destined to revolutionize robotics as we know it. And also, please everyone <BR>
+> go out and buy at least 6 of them. <BR>
+> <BR>
+> See ya,<BR>
+> Jim<BR>
+> <A HREF="http://www.geocities.com/SoHo/Exhibit/8281/beamart.html">http://www.geocities.com/SoHo/Exhibit/8281/beamart.html</A>
+<BR>
+> ICQ# 55657870<BR>
+> <BR>
+<BR>
+<BR>
+---------------------------------------------------<BR>
+Get free personalized email at <A HREF="http://www.iname.com">http://www.iname.com</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	8591	Fri, 24 Dec 1999 09:44:59 -0800	[alt-beam] Re: LEDs	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	Hi Mike,<BR>
+<BR>
+The forward voltage (Vf) of LEDs is all over the place depending on color,<BR>
+semiconductor material and structure, temperature and current. The standard<BR>
+GaAs IR and Red LEDs have the lowest and flattest voltage curves so are<BR>
+probably better suited for low current "zener reference" applications. Most<BR>
+IR and some standard GaAs red LEDs can be used in single battery (1.5V)<BR>
+circuits. High efficiency LED applications require a 2 cell supply. Green<BR>
+and Yellow LEDs are usually 10% higher Vf than equivalent Red LEDs. <BR>
+<BR>
+Here is my rule of thumb:<BR>
+<BR>
+At a 20mA forward current:<BR>
+<BR>
+GaAs IR LEDs used in TV remotes, slotted detectors typ Vf = 1.2V <BR>
+GaAs standard Red LED visible low efficiency) typ Vf = 1.5V<BR>
+GaAsP or AlGaAs visible high efficiency, any color LEDs typ Vf = 2.0-3.0V<BR>
+<BR>
+A few LEDs have 2 chips in series which doubles the Vf.<BR>
+<BR>
+At low forward currents (10uA-1mA) for voltage reference or zener<BR>
+applications, LEDs Vf is about 80% of Vf @ 20mA. At very low <1uA forward<BR>
+currents the photovoltaic voltage can dominate unless the LED is covered. <BR>
+<BR>
+An FLED is a LED with build-in flasher IC which has very low leakage current<BR>
+while OFF and which does not turn ON until the voltage across the FLED<BR>
+reaches the lowest operating voltage. The FLED is normally used for flashing<BR>
+indication with a constant supply voltage but for FLED SEs, the supply<BR>
+voltage slowly rises while the solar cell charges the supply capacitor,<BR>
+until it reaches the minimum operating voltage of the FLED which then turns<BR>
+on to trigger the SE latch and motor driver dumping the stored solar energy<BR>
+through the motor.<BR>
+<BR>
+hope this helps<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Mike Kulesza [SMTP:mikekulesza@&#8230;]<BR>
+> Sent: Thursday, December 23, 1999 6:01 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: LEDs<BR>
+> <BR>
+> What about the colours on normal LEDs? what are the voltages?<BR>
+> <BR>
+> <BR>
+> >From: Dave Hrynkiw <dave@&#8230;><BR>
+> >Reply-To: beam@&#8230;<BR>
+> >To: beam@&#8230;<BR>
+> >Subject: Re: LEDs<BR>
+> >Date: Thu, 23 Dec 1999 18:36:26 -0700<BR>
+> ><BR>
+> >At 06:00 PM 12/23/99 , Mike Kulesza wrote:<BR>
+> >>So how do all these different kinds of LEDs effect the SE anyway? Why<BR>
+> does<BR>
+> >>the FLEDSE use a FLED? not say some other type? What do the colours<BR>
+> mean?<BR>
+> >>--> trigger voltage? What does whether it flashes or not mean?<BR>
+> ><BR>
+> >FLED = FLASHING LED. Pretty much a necessity, although you can get away<BR>
+> >with regular LED's as triggers if you've got enough solarcell.<BR>
+> ><BR>
+> >FLED colour DOES affect trigger voltage. Green is the lowest (going from<BR>
+> >memory here...), triggering at about 2.8V. Yellow triggers at about 3,<BR>
+> and<BR>
+> >Red is highest at 3.4V, but these are dependant on the FLED manufacturer <BR>
+> >too.<BR>
+> ><BR>
+> >Regards,<BR>
+> >Dave<BR>
+> >---------------------------------------------------------------<BR>
+> >"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_. Yes,<BR>
+> >that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<BR>
+> > 2 vowels. Pronounciation? _SMITH_".<BR>
+> > <A HREF="http://www.solarbotics.com">http://www.solarbotics.com</A>
+<BR>
+> <BR>
+> ______________________________________________________<BR>
+> <BR>
+ <BR>
+	<BR>
+	8592	Fri, 24 Dec 1999 20:33:07 -0800	Re: Carbon fiber, very dangerous and construction overkill	<beam@&#8230;>	<rdraycott@&#8230;>	<BR>
+><BR>
+><BR>
+><BR>
+> re the recent chat on carbon fibre<BR>
+> as I pointed out before carbon fibre splinters dont tend to be visible to<BR>
+the<BR>
+> naked eye and once in your skin migrate around your body,<BR>
+> the recomendation is that when handling the raw cloth or strand rubber or<BR>
+latex<BR>
+> gloves are worn,<BR>
+> when cutting the stuff as some have described large coluds of the stuff<BR>
+become<BR>
+> airborne so when cutting rod lubricate with washing up liquid (soap) that<BR>
+way<BR>
+> you will keep down the stuff , NEVER NEVER NEVER sand the stuff without<BR>
+a<BR>
+> wetting medium.<BR>
+><BR>
+> The use of carbon in our context is downright stupid since its just<BR>
+overkill for<BR>
+> the task, I remember the chaps that made a walker in 1/8 th carbon sheet<BR>
+!!<BR>
+> they dont even use stuff that sort of sheet dimension often aircraft let<BR>
+alone a<BR>
+> mincing little bot. These fools apparently sanded the stuff to shape<BR>
+!!!!!!<BR>
+><BR>
+> This stuff is only of any value if you use it in the correct places for<BR>
+the<BR>
+> right reason rather than for the sake of using it !!!!!<BR>
+> Remember that Carbon Fibre is stiff but britle and in rod form the resin<BR>
+that<BR>
+> surrounds the inividual fibres will delaminate from the fibres long before<BR>
+the<BR>
+> actual fibre snaps.<BR>
+> I recomend that beamers stick to safer alternatives that are plenty<BR>
+strong<BR>
+> enough for our task unless you know the PROS and CONS of Carbon,<BR>
+> have a valid reason to use it ,<BR>
+> and intent to use it in sensible construction techniques.<BR>
+><BR>
+><BR>
+> Rob D<BR>
+> AKA " Powerbuilder"<BR>
+><BR>
+><BR>
+><BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

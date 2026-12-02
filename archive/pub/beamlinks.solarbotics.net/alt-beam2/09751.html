@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09751 [alt-beam] 25ma motors in OZ</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09751</CENTER></H2>
+<BR>
+<BR><B>To:</B> "beam mailing list" beam@&#8230;
+<BR><B>From:</B> "David Perry" davidperry@&#8230;
+<BR><B>Date:</B> Fri, 4 Feb 2000 13:45:01 +1100
+<BR><B>Subject:</B> [alt-beam] 25ma motors in OZ
+<BR>
+<BR>
+<BR>
+	<BR>
+content-transfer-encoding: quoted-printable<BR>
+<BR>
+As much as i hate dick smith electronics occasionally they do have good bar=<BR>
+gains and products.<BR>
+They now have a motor at $2.95 that uses 1.5v at 25ma - designed for solar =<BR>
+applications. It's a little big but it should work.<BR>
+<BR>
+David<BR>
+<BR>
+<BR>
+content-transfer-encoding: quoted-printable<BR>
+<BR>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD W3 HTML//EN"><BR>
+<HTML
+><BR>
+<HEAD><BR>
+<BR>
+<META content=3Dtext/html;charset=3Diso-8859-1 http-equiv=3DContent-Type><BR>
+<META content=3D'"MSHTML 4.72.3110.7"' f begining to build a bicore walker<BR>
+> with possibly an h-bridge motor driver, ...<BR>
+<BR>
+Sparky built a very nice one, using the circuit at Beam-online. Take a<BR>
+look at:<BR>
+<BR>
+<A HREF="http://www3.telus.net/rfws/beam/sparky/index.html">http://www3.telus.net/rfws/beam/sparky/index.html</A>
+<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	9754	Thu, 3 Feb 2000 21:50:25 -0800	[alt-beam] Re: The 240 microcore - was Bicore question	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	74HC240 is a octal buffer so you get more gates and more drive in one chip<BR>
+compared to a 74HC14.<BR>
+<BR>
+It is however quite possible to make a suspended bicore with a 74HC14 but<BR>
+you must use two unequal capacitors ie 0.22uf and 0.47uf to force the input<BR>
+with the smaller cap to have a sufficiently large voltage swing to cross the<BR>
+upper and lower Schmitt trigger thresholds.<BR>
+<BR>
+The question of microcore versus bicore is almost a philosophical one:<BR>
+<BR>
+A master slave bicore with a reverser circuit can be constructed with one<BR>
+chip. The bicore operates in the saturated mode anyway so there's no need<BR>
+for a PNC. It is barely possible to drive very small motors directly from<BR>
+the output of bicores in which case there is no need for a motor driver<BR>
+stage. <BR>
+<BR>
+On the other hand, the microcore behaves more like a simple model of a<BR>
+neural network with "processes" propagating from one neuron to the next,<BR>
+each influenced by local sensor conditions . <BR>
+<BR>
+Neurons, neurons everywhere and look at all those pulses!<BR>
+<BR>
+Here is a little thought experiment: in an open ended 6Nv (74HC14) chain<BR>
+with LED indicators, what is the maximum number of processes (output low<BR>
+pulses/LED on) that can be active at a time? I have not tried this but I<BR>
+predict that if you try to "stuff" more that 3 processes in a 6Nv chain some<BR>
+interesting things may happen. Since each process is independently<BR>
+controlled by a sensor, for example a photodiode, it is possible for the<BR>
+first few Nvs to generate short pulses and later Nvs generate long pulses.<BR>
+Now what happens when short processes collide with the longer processes? Is<BR>
+each process still independent or do they interact? Like a microcore ring,<BR>
+I'm sure the Nv chain can be "saturated" when the maximum duration of any Nv<BR>
+pulse in the chain is dictated by the shortest process. To inject processes<BR>
+into the chain, the first Nv can be "stimulated" with a beam flip-flop<BR>
+triggered with a pushbutton. That way you can manually control the input<BR>
+pulse widths to see the effect it has on process generation and propagation.<BR>
+Longer chains of n Nv should be capable of maximum n/2 processes but no more<BR>
+before saturating. A bottom up tree-like Nv structure would see a process<BR>
+propagate down the trunk before radiating along the branches. Kind of<BR>
+interesting stuff if you plan to control a complex sequence of motor motions<BR>
+for example in a multi-jointed beam worm. What about a top down tree with<BR>
+processes propagating down the branches toward the central neural chain<BR>
+(trunk). Add some logic such that two processes must be counted or be<BR>
+present at a junction where branches meet before processes can propagate any<BR>
+further. With only one Nv triggered ie by a sound or light "event", the<BR>
+process may die at the nearest junction but with many Nvs triggered,<BR>
+processes join up at junctions and can reach major branches or the central<BR>
+neural chain to activate some action ie fire a motor neuron.. How about some<BR>
+memory (Nu) at the junctions so that the junction remembers the last process<BR>
+and "sensitizes" the junction to lower the propagation threshold. How about<BR>
+bottom-up and top-down Nv trees connected at each end in a branched but<BR>
+closed loop structure like the circulatory system. <BR>
+<BR>
+Well that's the nature of a thought experiment, ideas happen, propagate off<BR>
+in different directions until one or more hit fertile ground and then you<BR>
+gotta built and test it. <BR>
+<BR>
+regards<BR>
+<BR>
+wilf <BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Senior [SMTP:kyled@&#8230;]<BR>
+> Sent: Wednesday, February 02, 2000 3:36 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: The 240 microcore - was RE: Bicore question<BR>
+> <BR>
+> Hey Wilf... ;)<BR>
+> I've got the opposite problem:<BR>
+> No '240's,<BR>
+> Excess of '14's.<BR>
+> How bout a 14 bicore? PSH? :)<BR>
+> <BR>
+> Laters,<BR>
+> kyle<BR>
+> <BR>
+> SG wrote:<BR>
+> > <BR>
+> > WOOWW !<BR>
+<BR>
+ <BR>
+	<BR>
+	9755	Fri, 4 Feb 2000 02:14:08 -0500	[alt-beam] Re: The 240 microcore - was Bicore question	<beam@&#8230;>	"Dennison Bertram" <dibst11+@&#8230;>	<BR>
+<BR>
+Here is a little thought experiment: in an open ended 6Nv (74HC14) chain<BR>
+with LED indicators, what is the maximum number of processes (output low<BR>
+pulses/LED on) that can be active at a time? I have not tried this but I<BR>
+predict that if you try to "stuff" more that 3 processes in a 6Nv chain some<BR>
+interesting things may happen. Since each process is independently<BR>
+controlled by a sensor, for example a photodiode, it is possible for the<BR>
+first few Nvs to generate short pulses and later Nvs generate long pulses.<BR>
+Now what happens when short processes collide with the longer processes?<BR>
+<BR>
+It's far to late for me to read all of this, :-) And I'm delerius from the<BR>
+rollercoaster that person-life-problems bring. But anyway, by coincidence,<BR>
+in the patent, or living machines, you can't really 'stuff' pulses. They<BR>
+would act much like the 'rollercoaster' point in a closed loop. The output<BR>
+of a neuron has less importance than the input, and regardless of the output<BR>
+state, the input state will change the output. So it will simply, eject the<BR>
+pulse. And if there is a whole string of uneven pulses around, they will<BR>
+each just eject each other till they all fall out. Not really stuffing, just<BR>
+sort of 'hyper-accelerating'. Anyway, that ends my experiment in thought.<BR>
+<BR>
+:-)<BR>
+dennison<BR>
+<BR>
+<BR>
+<BR>
+Is<BR>
+each process still independent or do they interact? Like a microcore ring,<BR>
+I'm sure the Nv chain can be "saturated" when the maximum duration of any Nv<BR>
+pulse in the chain is dictated by the shortest process. To inject processes<BR>
+into the chain, the first Nv can be "stimulated" with a beam flip-flop<BR>
+triggered with a pushbutton. That way you can manually control the input<BR>
+pulse widths to see the effect it has on process generation and propagation.<BR>
+Longer chains of n Nv should be capable of maximum n/2 processes but no more<BR>
+before saturating. A bottom up tree-like Nv structure would see a process<BR>
+propagate down the trunk before radiating along the branches. Kind of<BR>
+interesting stuff if you plan to control a complex sequence of motor motions<BR>
+for example in a multi-jointed beam worm. What about a top down tree with<BR>
+processes propagating down the branches toward the central neural chain<BR>
+(trunk). Add some logic such that two processes must be counted or be<BR>
+present at a junction where branches meet before processes can propagate any<BR>
+further. With only one Nv triggered ie by a sound or light "event", the<BR>
+process may die at the nearest junction but with many Nvs triggered,<BR>
+processes join up at junctions and can reach major branches or the central<BR>
+neural chain to activate some action ie fire a motor neuron.. How about some<BR>
+memory (Nu) at the junctions so that the junction remembers the last process<BR>
+and "sensitizes" the junction to lower the propagation threshold. How about<BR>
+bottom-up and top-down Nv trees connected at each end in a branched but<BR>
+closed loop structure like the circulatory system.<BR>
+<BR>
+Well that's the nature of a thought experiment, ideas happen, propagate off<BR>
+in different directions until one or more hit fertile ground and then you<BR>
+gotta built and test it.<BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Senior [SMTP:kyled@&#8230;]<BR>
+> Sent: Wednesday, February 02, 2000 3:36 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: The 240 microcore - was RE: Bicore question<BR>
+><BR>
+> Hey Wilf... ;)<BR>
+> I've got the opposite problem:<BR>
+> No '240's,<BR>
+> Excess of '14's.<BR>
+> How bout a 14 bicore? PSH? :)<BR>
+><BR>
+> Laters,<BR>
+> kyle<BR>
+><BR>
+> SG wrote:<BR>
+> ><BR>
+> > WOOWW !<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

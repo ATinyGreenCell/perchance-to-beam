@@ -1,0 +1,261 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00058 [alt-beam] BiCores (suspended, isolated, Schmitt)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00058</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Sun, 31 Jan 1999 12:54:08 -0800
+<BR><B>Subject:</B> [alt-beam] BiCores (suspended, isolated, Schmitt)
+<BR>
+<BR>
+<BR>
+	Hello everyone,<BR>
+<BR>
+Well, I was a tad confused in my earlier post but without that I wouldn't<BR>
+have had as much fun discovering just what goes on under the hood of Beam<BR>
+Core Circuits! <BR>
+<BR>
+The "pretty amazing, right?" bit, in my previous post should have alerted<BR>
+you that there is more between Vcc and Ground than meets the eye!<BR>
+<BR>
+However it make little sense to suggest a formula to calculate the time<BR>
+constant of NvCore and "suspended" BiCores : it must be done by experiment<BR>
+(like my first experience in electronics: probing the Galena cube in my<BR>
+crystal set with a "cat's wisker"- God, I must be old!)<BR>
+<BR>
+Perhaps a guide line for calculating the time constant of a NvCore is<BR>
+useful:<BR>
+<BR>
+The nominal lower threshold of a National and Philips 74HC14 Schmitt trigger<BR>
+is about 1.8V which makes the time constant of a NvCore stage T=R*C .<BR>
+(Rather easy to calculate) Because the voltage across the capacitor is<BR>
+referenced to V (via the output of the previous Nv), the cap charges<BR>
+exponentially through R towards 0V. At 63% of the applied voltage across the<BR>
+cap, it crosses the lower threshold (Vt-=1.8V @ Vcc=5V) at which point the<BR>
+output of the Schmitt trigger goes high. I checked this with several 74HC14s<BR>
+and it is correct to within 5%! In short, the process duration for these<BR>
+makes of 74HC14 NvCore is R*C seconds. ie 1M and 0.1ufd = 100ms pulse<BR>
+duration. I understand that TI parts have different Vt- threshold and will<BR>
+have a longer timeconstant for the same R/C component values as a result.<BR>
+Similarly the 74HCT14 would have a lower Vt- threshold and therefore a<BR>
+longer time constant. I will repeat the experiment when I get some samples<BR>
+and post some more guide lines. Also see<BR>
+<A HREF="http://www.serve.com/heretics/discus/messages/223/45.html?FridayJanuary29199">http://www.serve.com/heretics/discus/messages/223/45.html?FridayJanuary29199</A>
+<BR>
+<BR>
+The "suspended" BICORE however is a different engine: <BR>
+<BR>
+The "suspended" BiCore is a remarkable circuit that at first glance cannot<BR>
+possibly work. It has 2 processes which are active at the same time with the<BR>
+shorter process always in control. The "suspended" BiCore circuit operation<BR>
+bears little or no resemblance to the operation of a 74xx14 BiCore despite<BR>
+claims to the contrary! Since we use digital devices as linear amplifiers<BR>
+without a well defined voltage gain and since the trigger thresholds are<BR>
+dependent on the voltage gain, the pulse duration of a bicore is notoriously<BR>
+difficult to predict and ranges from 0.2RC for a 74HC00 to 5RC for a 74HC04<BR>
+depending very much on gain, the level of supply ripple and spurious<BR>
+oscillations. Even differences in manufacturers and families (I have tested<BR>
+this with 74HC04, HCT04 and AC04 devices) can result in a 4 to 1 variation<BR>
+in time constants.<BR>
+<BR>
+In digital electronics, we think of of an inverter as a device operating<BR>
+with input and output voltages at discrete logic levels, usually 0V and Vcc.<BR>
+In analog electronics, we think of an inverter as a linear amplifier with<BR>
+the ratio of input to output voltage directly proportional to the gain of<BR>
+the circuit and the linear input range = Vcc/gain. When we think<BR>
+"suspended" BiCore, we enter the world of mixed analog and digital<BR>
+electronics.<BR>
+<BR>
+In the "suspended" BiCore Oscillator circuit both upper and lower threshold<BR>
+voltages are used and for a "standard" HC inverter input these are the<BR>
+points at which the inverter output voltage starts to change (the linear<BR>
+region). The switching thresholds therefore are the upper and lower edges of<BR>
+the linear input region which depend on the gain of the linear inverter. For<BR>
+the high gain 74HC04 or 74HC240, it is a narrow region of ~100mV close to<BR>
+the center of Vcc. In the case of the low voltage gain 74HC00, the linear<BR>
+region is about 1V giving upper and lower thresholds of 3V and 2V compared<BR>
+to the 2.65V and 2.45V of the 74HC04. I won't give the whole description of<BR>
+operation of a BiCore (the suspended kind of course, more on this later) but<BR>
+suffice it to say that the timing network consists of 2 (nominally equal)<BR>
+capacitors in series with a series resistor and that the initial charge<BR>
+across both capacitors is (nominally) 0V and that the charge across both<BR>
+capacitors rises exponentially towards Vcc, while the voltage across the<BR>
+resistor decays exponentially towards 0V. In the case of the high gain<BR>
+inverters (74HC04) the linear region is near the center of Vcc, so the<BR>
+voltage across the resistor must be close to 0V, ergo the charge across the<BR>
+capacitors must be nearly Vcc. The important difference between the Schmitt<BR>
+NvCore and the "suspended" BiCore is the fact that NvCore processes are<BR>
+independed sequential edge trigger time constants while in the "suspended"<BR>
+BiCore both proceses are triggered simultaneously and only the shorter of<BR>
+the two time constants determines the combined "BiCore process"<BR>
+timeconstant. <BR>
+<BR>
+I think using the term BiCore for both circuits is a tad of a misnomer.<BR>
+<BR>
+Here is some good news! A 74HC14 BiCore is indeed possible! (Forget about<BR>
+"crosstalk" 8^) Just use two capacitors with a ratio of values greater than<BR>
+1/2 for Schmitt triggers that have thresholds at 33% and 66% ie National<BR>
+74HC14 . Since the smaller capacitor (the shorter process) sets the time<BR>
+constant of the BiCore you can make the ratio arbitralily large (make it 1<BR>
+to 4 to be on the safe side given the variety of thresholds out there) The<BR>
+larger cap has no effect on timing other that to provide positive feedback<BR>
+during switching. Interestingly enough the larger cap transfers a larger<BR>
+charge and this can be used in the next circuit to provide +/- 5V<BR>
+powersupply. Amazing what you can do with the BiCore or maybe this should<BR>
+be called the SCore!<BR>
+<BR>
+I tested an "isolated/suspended" BiCore which uses large resistors in series<BR>
+with the inverter inputs to avoid "diode clamping" of the input waveforms.<BR>
+As a result, the time constant is roughly doubled and some interesting<BR>
+characteristics were observed. The voltage across the resistor is now<BR>
+initially 10V for a Vcc of 5V and the optional addition of some diodes and<BR>
+capacitors turn the bicore into a symmetric voltage doubler circuit.<BR>
+Moreover the + and - timeconstants are dependent on the loading of these<BR>
++7.5V and -2.5V supplies. This opens up a whole new way to provide feedback<BR>
+for an "isolated " BiCore circuit or maybe this should be called the ICore!<BR>
+<BR>
+The description of operation of the "suspended" and the "isolated" BiCore is<BR>
+shown below: <BR>
+<BR>
+The 74HC14 "suspended" BiCore waveforms are a little bit complicated and not<BR>
+easy to do in ASCII so you will have to wait a bit for those details.<BR>
+However, I will have the detailed description of operation of all these<BR>
+circuits and GIFs up later today or tomorrow at my new website which I will<BR>
+open up despite the fact that it is just bare bones right now.<BR>
+<BR>
+In the mean time: <BR>
+<BR>
+enjoy<BR>
+<BR>
+wilf<BR>
+<BR>
+The "belt and suspenders" BiCore Circuits<BR>
+by wilf rigter (c) Jan 1999<BR>
+<BR>
+The suspended BiCore circuit consists of 2 inverters, typically from a HC240<BR>
+(or HC14 Schmitt triggers), 2 capacitors, and a resistor. In addition, there<BR>
+are 2 reverse biased input protection diodes between each inverter input and<BR>
+the chip supply pins. These diodes are not normally shown but they play a<BR>
+role in the operation of the circuit.<BR>
+<BR>
+Here is a brief description of a suspended BiCore oscillator operation:<BR>
+<BR>
+Given a +5V supply , a 74HC240 and equal capacitors C1 and C2, assume that<BR>
+the BiCore is oscillating with the input of A1 at +5V and the input of A2 at<BR>
+0V. Each inverter amplifies and inverts the input and therefore the output<BR>
+of A1 is 0V and the output of A2 is +5V.<BR>
+<BR>
+Since each capacitor is connected between the output of one and the input of<BR>
+the other inverter and since these are at the same potential, the voltage<BR>
+across each cap is 0V. However the 2 caps are also connected in series with<BR>
+the resistor across 0V and +5V (the two opposite outputs).<BR>
+<BR>
+This initial +5V across the resistor causes an exponentially decaying<BR>
+current which charges the caps so that the voltage approaches 0V across the<BR>
+resistor and 2.5V across each cap (and at each inverter input) As the A1<BR>
+input approaches 2.5V, the A1 output starts to switch state from 0V to 5V.<BR>
+This A1 output signal is coupled via C1 to the input of A2 which, already at<BR>
+2.5V, causes A2 output to switch rapidly from +5V to 0V. In turn, the A2<BR>
+output coupled via C2, now drives the input of A1 from 2.5V to 0V. The high<BR>
+gain of the two inverters and the positive feedback cause both outputs to<BR>
+flip to the opposite digital states.<BR>
+<BR>
+Theoretically , the voltage at each input should swing between 7.5V and<BR>
+-2.5V, the sum of the input voltage (2.5V) and the coupled output signal<BR>
+(+/-5V) at the moment of switching and this is the case in the "isolated"<BR>
+BiCore. However in the "suspended" BiCore each input is protected internally<BR>
+by the equivalent of 2 diodes connected in reverse bias from the input to<BR>
+each supply, so that the voltage at each input is clamped and swings between<BR>
++5.6V and -0.6V respectively as shown below. The real waveform has<BR>
+exponential slopes approximated here with diagonal lines. The A2 waveforms<BR>
+A2 are identical but phase reversed (upside / down). The third waveform<BR>
+shows sum of the 2 input voltage waveforms across the resistor which is also<BR>
+proportional to the capacitor charging currents.<BR>
+<BR>
+Note that in the case of the isolated BiCore, the over and under voltage<BR>
+generated by the capacitor charge pump can be put to good use: for example<BR>
+for a source side driver for MOSFETs or to overdrive the inputs of a<BR>
+saturated Emitter Follower bridge or as an +/- Opamp/Comparator powersupply,<BR>
+greatly easing the problem of sensing signals near ground and Vcc. <BR>
+<BR>
+5.6V _ _<BR>
+A1 _ |\ |\ |\ | _<BR>
+input 2.5V _ | \ | \ | \ | _ __<BR>
+_ / | / | / | / _ __|A1 \___<BR>
+-.6V _ |/ |/ |/ _ | |__ / |<BR>
+| |<BR>
+5.0V_ _ __ __ __ _ | ===<BR>
+A1 _ | | | | | | | _ | | 0.1<BR>
+output _ | | | | | | | _ |---[1M]---|<BR>
+_ | | | | | | | _ 0.1| |<BR>
+0V_ |__| |__| |__| | _ === |<BR>
+| __ |<BR>
+6.2V _ _ |___/ A2|__|<BR>
+voltage _ |\ |\ |\ |\ |\ |\ | _ \ __|<BR>
+across R _ | \| \| \| \| \| \| _<BR>
+_ | /| /| /| /| /| /| _ <BR>
+0V _ |/ |/ |/ |/ |/ |/ | _<BR>
+<BR>
+| | | | | | | | | <BR>
+<BR>
+Suspended BiCore switching waveforms Supended BiCore Circuit<BR>
+<BR>
+<BR>
+<BR>
+7.5V_ _<BR>
+_ |\ |\ |\ _ __<BR>
+_ | \ | \ | \ _ __|A1 \___<BR>
+TP(A1) 2.5V_ | \ | \ | \ _ | |__ / |<BR>
+_ / | / | / | _ | |<BR>
+_ | / | / | _ [10M] |0.1<BR>
+-2.5V_ |/ |/ |/ _ | ===<BR>
+TP(A1)--|---[1M]---|--TP(A2)<BR>
+| | | | | | === |<BR>
+5.0V_ _ ___ ___ _ _ 0.1| [10M]<BR>
+A1 _ | | | | | | _ | __ |<BR>
+output _ | | | | | | _ |___/ A2|__|<BR>
+_ | | | | | | _ \ __|<BR>
+0V_ |___| |___| |___| _<BR>
+<BR>
+Isolated BiCore waveforms Isolated BiCore<BR>
+<BR>
+<BR>
+<BR>
++7.5V +7.5V<BR>
+| |<BR>
+|----|<-----+ +----->|---+----|<-----+<BR>
+|+ | | |+ |<BR>
+=== 10uF | | === 10uF |<BR>
+| | | | |<BR>
+Vcc | | Vcc | <BR>
+|---TP(A2) TP(A1)--| |--TP(A2) <BR>
+0V | | 0V |<BR>
+|+ | | |+ |<BR>
+=== 10uF | | === 10uF |<BR>
+| | | | |<BR>
+|---->|-----+ +-----|<---+---->|-----+<BR>
+| |<BR>
+-2.5V -2.5V<BR>
+<BR>
+Isolated Bicore Doubler Isolated BiCore Bridge Doubler<BR>
+<BR>
+<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02836 [alt-beam] Re: 74xx139 (H-bridge)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02836</CENTER></H2>
+<BR>
+<BR><B>To:</B> NSX - evenflow88@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Fri, 30 Apr 1999 18:35:47 -0700
+<BR><B>Subject:</B> [alt-beam] Re: 74xx139 (H-bridge)
+<BR>
+<BR>
+<BR>
+	You asked for it: an explanation of the famous 74xx139 (Z bridge) chip<BR>
+which should answer your questions. This is not much different from<BR>
+other explanations out there but a bit more oriented to the current<BR>
+discussion. Anyway I found it a useful exercise to try to keep the<BR>
+explanation simple but complete.<BR>
+<BR>
+Here is how the 74xx139 (Zoelen bridge) is drawn in layout format:<BR>
+<BR>
++---------- Reverse<BR>
+Motor | +------- Forward<BR>
+GND | | | | +---- Engage (connected to GND = YES)<BR>
+| | | | | | | |<BR>
+.-+--+--+--+--+--+--+--+-. <BR>
+| 8 7 6 5 4 3 2 1 | <BR>
+| [| <BR>
+| 9 10 11 12 13 14 15 16 |<BR>
+`-+--+--+--+--+--+--+--+-'<BR>
+| | | | | | | |<BR>
+| | | | | Vcc<BR>
+Motor | | +------- Engage<BR>
+| +---------- Forward<BR>
++------------- Reverse<BR>
+<BR>
+74xx139 ASCII DRAWING (c) AA van Zoelen<BR>
+<A HREF="http://www.xs4all.nl/~vsim/z-bridge.html">http://www.xs4all.nl/~vsim/z-bridge.html</A>
+<BR>
+<BR>
+It consists of 2 identical independent sections called dual 1 of 4<BR>
+decoders. In this example, each section controls one motor. Let's look<BR>
+at section 1 (the top pins) in schematic format showing the pin numbers<BR>
+and a truth table for reference. <BR>
+<BR>
+Motor 74AC139 truth table <BR>
+| | <BR>
++--+--+--+--+--+ Combination A B E Y0 Y1 Y2 Y3 <BR>
+| 4 5 6 7 | ----------- ----- ----------- <BR>
+| Y0 Y1 Y2 Y3 | 0 0 0 0 0 1 1 1 <BR>
+| Section 1 | 1 1 0 0 1 0 1 1<BR>
+| A B E | 2 0 1 0 1 1 0 1<BR>
+| 2 3 1 | 3 1 1 0 1 1 1 0<BR>
++----+--+--+---+ 4 x x 1 1 1 1 1<BR>
+| | | <BR>
+| | | <BR>
+| | +------- Engage<BR>
+| +---------- Forward<BR>
++------------- Reverse<BR>
+<BR>
+<BR>
+The 3 lines marked E, A and B are inputs which can be connected to Vcc<BR>
+(1) or GND (0). These 3 inputs control the 4 outputs Y0,Y1,Y2 and Y3.<BR>
+The outputs are all normally 1. The A and B inputs can be connected to<BR>
+Vcc (1) and GND (0) in 4 combinations (00,10,01,11). These input<BR>
+combinations cause 4 combinations to happen on the Y outputs<BR>
+(0111,1011,1101,1110). The E input is normally called the ENABLE input<BR>
+and it must be connected to GND (0) for anything to happen to the 4<BR>
+outputs. When the ENABLE pin is connected to Vcc (1), the output<BR>
+combination is always 1111 regardless of the A and B input combination<BR>
+(xx).<BR>
+<BR>
+In some BEAM applications, the A, B, and E inputs are connected to<BR>
+MicroCore outputs (ie A=Nv1 and B=Nv3 and E=PNC output). The motor is<BR>
+connected to the Y1 and Y2 outputs and will turn only if either output<BR>
+Y1 or Y2 is GND (0) while the other is Vcc (1). From the TRUTH TABLE it<BR>
+is clear that when the PNC output is 1 (ie right after power is<BR>
+connected), the motor cannot turn since both Y1 and Y2 are 1.<BR>
+<BR>
+The MOTOR is STOPPED if the PNC is still Vcc (PNC=E=1) which is<BR>
+combination 4 in the table<BR>
+<BR>
+After the PNC output settles down (0) and the process is circulating<BR>
+through the MicroCore then two active input and output combinations will<BR>
+occur that cause the motor to turn. <BR>
+<BR>
+REVERSE if the process is active in Nv1 (Nv1=A=0) which is combination 1<BR>
+in the table. <BR>
+<BR>
+FORWARD if the process is active in Nv3 (Nv3=B=0) which is combination 2<BR>
+in the table.<BR>
+<BR>
+>From the table it is clear that no other combination of A and B can generate active (01 or 10) outputs on Y1 and Y2 and that outputs Y1 and Y2 can never both be 00. <BR>
+<BR>
+The 74AC139 may also be useful in other applications for example in<BR>
+controlling a HEAD (instead of the usual BiCore circuit). In that case<BR>
+the output of left and right photo sensor circuits are connected to the<BR>
+A and B inputs. Then think of turning FORWARD and REVERSE as turning<BR>
+LEFT and RIGHT or UP and DOWN. When a head photo sensor detects a light<BR>
+source input A or B will turn low (0) and the motor will start turning<BR>
+in that direction until it receives equal light on both sensors and both<BR>
+A and B are low (0). This is combination 1 from the table and therefore<BR>
+Y1 and Y2 are both 1 and the motor is turned off saving power! This is<BR>
+an improvement over a simple BiCore HEAD circuit which consumes power<BR>
+even if the head is pointed directly at the light source. It should be<BR>
+pointed out that the BiCore circuit outputs could also be turned off by<BR>
+decoding the balanced or "locked on" condition. <BR>
+<BR>
+The 74AC139 or equal can be used by itself to drive small motors. Two or<BR>
+more chips can be stacked vertically with corresponding pins soldered<BR>
+together. The Y1 and Y2 outputs can also be connected to a current<BR>
+amplifier such as an H-bridge. Since the illegal output combination 00<BR>
+cannot be generated by the 1 of 4 decoder, the Y1 and Y2 can be safely<BR>
+connected to an H(bomb)Bridge without a possibility of generating a<BR>
+mushroom cloud. <BR>
+<BR>
+This information holds equally for section 2 (pins 9 to 15) of the chip.<BR>
+<BR>
+These few BEAM examples are just the tip of the iceberg of many other<BR>
+applications for which the 74xx139 Dual 1 of 4 decoder can be used.<BR>
+<BR>
+BEAM, MicroCore and BiCore are (c) Mark Tilden<BR>
+Z bridge is (c) AA van Zoelen<BR>
+<BR>
+wilf<BR>
+<BR>
+NSX - wrote:<BR>
+> <BR>
+> Hie all....i am wondering out where should i connect the pin labeled forward<BR>
+> and reverse in the chip 74xx139 in beam tek's motor driver website.....more<BR>
+> over the are forward and reverse on each side of the chip on on the left and<BR>
+> the other on the right...any hints?and why does it have two engage/enable<BR>
+> pins....wilf i know u know this one...care to help...and about the<BR>
+> chat///mail me ASAP<BR>
+><BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.eGroups.com">http://www.eGroups.com</A>
+ - Simplifying group communications<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

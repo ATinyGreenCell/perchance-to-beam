@@ -1,0 +1,557 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09309 [alt-beam] Re: Interseting, additional idea..........................</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09309</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Richard Piotter richfile@&#8230;
+<BR><B>Date:</B> Mon, 17 Jan 2000 22:53:04 -0600
+<BR><B>Subject:</B> [alt-beam] Re: Interseting, additional idea..........................
+<BR>
+<BR>
+<BR>
+	Another addition. I looked at teh circuit and confused myself again.<BR>
+Rather than 4 reverse circuits for the 4 reversible motors, I have 2<BR>
+redundant reverse circuits. I want forward, reverser 1 remains normal<BR>
+and reverser 2 remains normal. If I want it to reverse, I reverse<BR>
+reverser 1. reverser 2 remains normal. It's inline with reverser 1 and<BR>
+when 1 switches, both pairs of motors switch. If I want to turn one way,<BR>
+I switch the second reverser. cause it branches after the first, one<BR>
+pair of motors remains normal and the other switches direction. if I<BR>
+want to turn the other way, I reverse both reversers, and it inverts<BR>
+which motor pair gets the switched outputs. Works great, and cuts chip<BR>
+count by at LEAST half (for the reversers).<BR>
+<BR>
+That may also have confused you a bit. I know it still confuses me!<BR>
+<BR>
+And to think, I designed the thing from scratch. I ought to know how it<BR>
+works! :)<BR>
+<BR>
+<BR>
+Richard Piotter wrote:<BR>
+> <BR>
+> Hey, don't feel bad! I stayerd up till 2 or 3 in the morning finishing<BR>
+> up that circuit and making sure no logic conflicts could occur. The next<BR>
+> morning, I looked at it and was completely lost!!! I designed the thing<BR>
+> and it took me 5 hours to "re figure" it out!!! HAHAHA!!!<BR>
+> <BR>
+> The circuit reached a point where I was no longer able to accurately<BR>
+> represent it with boolean algebra (too many loop latches and variations<BR>
+> that I simply couldn't figure it out by the numbers). I have a logic sim<BR>
+> program on my Macintosh that handled the first section perfectly. I<BR>
+> didn't have the memory or processing power for the rest of the circuit<BR>
+> at the time. I should try it on my G3. Can't believe I never thought of it!!!<BR>
+> <BR>
+> Anyway, to give you a clue, reversing certain motors affects the gait.<BR>
+> The circuit uses a sort of a logic H-Bridge to reverse the signals<BR>
+> leading to the motors. Some motors have to be stopped for the proper<BR>
+> gait effect to be done. I simply have AND gaits set up to block the signals.<BR>
+> <BR>
+> The first major portion of the input circuit is a latch. Stop kills the<BR>
+> forward and reverse latch. This circuit indirectly drives the logic<BR>
+> h-bridge that reverse the pulses for forward or reverse motion. It only<BR>
+> needs a pulse to start. There is a reason for this. If the robot is<BR>
+> stopped and you send a right or a left signal, it'll turn in that<BR>
+> direction on a dime. This reverses one side of the robots legs so it<BR>
+> rotates in the proper direction. If the bot is walking, the signal from<BR>
+> the FWD/REV latches goes to an inverter and prevents the side that must<BR>
+> reverse from reversing, rather, it blocks the signal, so one side walks<BR>
+> in place as the other walks forward or reverse, giving you two degrees<BR>
+> of turning, rotation around the center and rotation around it's side. If<BR>
+> both keft and right kick in it will block both the light and right<BR>
+> commands themselves from the controller and block the user direction<BR>
+> input and reverse itself. For example, if sensors were added to detect<BR>
+> obstacles and would turn it left or right, and one was dead ahead, it'd<BR>
+> force it to reverse. Due to chaos, it'd eventualy trigger only one first<BR>
+> and would turn, or slight time delays can be thrown in to bias it to one<BR>
+> direction too. Sensor circuitry is not in the schematic though. This is<BR>
+> just an example of use. Stop blocks all the inputs and releases all latches.<BR>
+> <BR>
+> The H-Bridges are just one of many potential motor driver circuits. I<BR>
+> may infact use a PWM circuit and some logic for the motor controls in<BR>
+> this robot. It all depends on what I figure out will work best. There is<BR>
+> also a possibility that instead of using the physical logic chips, I may<BR>
+> opt to use a microcontroler for energy savings and space savings. I also<BR>
+> need a DTMF decoder, and the BASIC Stamp has such an option. If I<BR>
+> planned on one anyway for that purpose, then why not use it to it's full poitential!<BR>
+> <BR>
+> I do like that the hard logic would be more stable in the event of a<BR>
+> storm of people rattling their keys over it's boards though, plus I<BR>
+> already built the circuits!!! :)<BR>
+> <BR>
+> Bruce Robinson wrote:<BR>
+> ><BR>
+> > I remember trying to analyze Richard's Quadrapod circuit when I first<BR>
+> > got into BEAM. Never did entirely figure it out, even though I was<BR>
+> > familiar with logic circuitry.<BR>
+> ><BR>
+> > Since then I've built a number of complex nervous nets and wrestled with<BR>
+> > the problem of making them extremely flexible. Here's an entirely<BR>
+> > different scheme.<BR>
+> ><BR>
+> > Build a separate nervous net for each gait or motion you want (that is,<BR>
+> > a separate circuit for each different arrangement of Nv's). For each<BR>
+> > circuit provide two inputs ... a "turn off" input (kills all processes,<BR>
+> > using diodes), and a "turn on" input (starts up precisely the processes<BR>
+> > you want, using diodes and a couple of inverters).<BR>
+> ><BR>
+> > To control the gait, you kill the circuits you don't want, and start the<BR>
+> > circuit you do want.<BR>
+> ><BR>
+> > To operate the motors/drivers, you need to combine the outputs from all<BR>
+> > the gait circuits. This is easily done with NAND gates, which happen to<BR>
+> > be available in a great many configurations: 2-input, 3-input, 4-input,<BR>
+> > 8-input.<BR>
+> ><BR>
+> > I've done this on the breadboard, and it works very nicely. The big<BR>
+> > advantage is you can tune each neural net circuit separately, so each<BR>
+> > one works exactly the way you want for a particular gait. If you build<BR>
+> > each neural net on a separate circuit board, you can add or replace<BR>
+> > them to experiment with new gaits.<BR>
+> ><BR>
+> > I can't give you a precise comparison to the method Richard used until I<BR>
+> > figure out all the possible combinations of his inputs. My rough<BR>
+> > estimate is that the chip count would be the same, assuming each of his<BR>
+> > input combinations needed its own neural net.<BR>
+> ><BR>
+> > Not necessarily a better idea, but certainly a different approach.<BR>
+> > Details on request.<BR>
+> ><BR>
+> > Regards,<BR>
+> > Bruce<BR>
+> <BR>
+> --<BR>
+> <BR>
+> Richard Piotter The Richfiles Robotics & TI web page:<BR>
+> richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+> <BR>
+> -- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+> -- Click below!!!<BR>
+> <BR>
+> <A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+> <A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<A HREF="http://www.utopiad.com/member/getPaid?refId=284400">http://www.utopiad.com/member/getPaid?refId=284400</A>
+<BR>
+<A HREF="http://www.itadsup.com/index.cgi?ref=richfiles">http://www.itadsup.com/index.cgi?ref=richfiles</A>
+<BR>
+<A HREF="http://www.desktophorizon.com/index.html?referrer=richfiles">http://www.desktophorizon.com/index.html?referrer=richfiles</A>
+<BR>
+<A HREF="http://www.gotoworld.com/getpaid/default.asp?rid=1040486426">http://www.gotoworld.com/getpaid/default.asp?rid=1040486426</A>
+<BR>
+<A HREF="http://www.dotad.com/Default.asp?ID=474867">http://www.dotad.com/Default.asp?ID=474867</A>
+<BR>
+<A HREF="http://www.moneyformail.com/home.asp?ref=richfiles">http://www.moneyformail.com/home.asp?ref=richfiles</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	9310	Mon, 17 Jan 2000 23:12:27 -0600	[alt-beam] Re: Interseting, additional idea..........................	beam@&#8230;	Richard Piotter <richfile@&#8230;>	Remember, the traces can lead to the external pins. Not necicary to<BR>
+realy require th jumpers there. The only jumpers you'd need would<BR>
+determine Nv or Nu, Neuron polarity, and LED polarity (it is possible to<BR>
+use a positively active Nv or Nu, where it fires positive and sits at<BR>
+ground, opposite of most in use. This would require the LED to be<BR>
+reversed and the power connection attached to the opposite polarity). It<BR>
+could be possible to have trace breaks where you can cut the traces to<BR>
+configure it, or even have it defaulted to negative Nv, but have it so<BR>
+you could cut one trace and solder another to switch configurations. I<BR>
+only worked on the inner portion, the part that does the work, and also<BR>
+doubles as a DIP device. I'll leave it to the hextile desgner to<BR>
+determine the best way to add the external configuration and traces and<BR>
+conenctor pads. I've had that DIP on paper for over a year. I just never<BR>
+thought to put it on a hextile. The DIP portion of the board would not<BR>
+need that configurtation stuff, as it can be done on the breadboard or<BR>
+PCB it's mounted to. That saves space. The hextile though would need<BR>
+those configuration points. Nothing more than a dab of solder and an<BR>
+x-acto knife to change from Nv to Nu, or from (-) polarity to (+)<BR>
+polarity and to switch the LED polarity. The LED polarity could be<BR>
+determined by a set of configuration pads above the LED and Resistor, so<BR>
+the LED would not require desoldering and it could be easily configured.<BR>
+There would only be one pad to cut on the DIP area. That's between the<BR>
+resistor and LED. Power can lead to each side of the LED through the<BR>
+configurable pads from above the DIP area. the resistor can lead around<BR>
+to the other side of the LED for anotehr configuration pad. This allows<BR>
+TOTAL control of the neuron's opperation. Nv or Nu, (+) or (-), or LED<BR>
+on or off with a process, with the ability to disable the LED.<BR>
+<BR>
+I'll draw up more detail if this description doesn't efficiently<BR>
+describe the jumperless configuration for the hextile. I'd prefer to<BR>
+leave the design of the hextile portion to the person who designs it,<BR>
+but I think the gif I sent describing the DIP portion and overall layout<BR>
+is about as good as it gets.<BR>
+<BR>
+Maybe I'll come up with a new pic later.<BR>
+<BR>
+<BR>
+David Perry wrote:<BR>
+> <BR>
+> I like it! But i still have a problem with the connectors, this requires<BR>
+> soldering and a lot of hook up wire to connect to a hextile, your inner<BR>
+> circuit is perfect though. Will the triangle hextile work with 2 sides being<BR>
+> output and one input? Would this allow flexibilty to create all th needed<BR>
+> shapes?<BR>
+> <BR>
+> David<BR>
+> <BR>
+> -----Original Message-----<BR>
+> From: Richard Piotter <richfile@&#8230;><BR>
+> To: beam@&#8230; <beam@&#8230;><BR>
+> Date: Monday, 17 January 2000 6:15<BR>
+> Subject: Re: Interseting, additional idea..........................<BR>
+> <BR>
+> >I'll answer two things here. I came up with a possible design for a<BR>
+> >combination Triangular Single Nv/Nu Configurable Hextile that can be<BR>
+> >trimmed and converted to a DIP type package. This DIP package is 8 pins<BR>
+> >with an SMT LED, or if you don't want a LED, you can trim it to a mere 6<BR>
+> >pins!!! I like the idea of having LEDs, but it's also nice to know they<BR>
+> >can be removed (ie. solar powerd bots and energy conservation).<BR>
+> ><BR>
+> >The file was drawn up my myself and is included as an attached GIF file.<BR>
+> >If you view it on a true scale screen, it SHOULD display it near 1x size<BR>
+> >I think. Easiest way is to take a ruler against your screen and measure<BR>
+> >against an on screen ruler. Worked for me!<BR>
+> ><BR>
+> ><BR>
+> ><BR>
+> >Next, someone mentioned using logic gates and BEAN technology together...<BR>
+> ><BR>
+> >If you look at my web page and look under Quadrapod, you'll find a link<BR>
+> >to a schematic. It uses an Nv loop to generate a drive sequence, but<BR>
+> >gates to translate 5 input signals (Stop, Forward, Reverse, Left, and<BR>
+> >Right) into changing pathways for the Nv processes, resulting in 9 types<BR>
+> >of gaits (Stoped, Forward, Reverse, Rotate Left, Rotate Right, Walk<BR>
+> >Forward & Left, Walk Forward & Right, Walk Reverse & Left, and Walk<BR>
+> >Reverse & Right).<BR>
+> ><BR>
+> >I intend to add more circuitry to accept manual commands or switch to<BR>
+> >autonomous command where it accepts commands from internal sensors. If I<BR>
+> >get lucky, I might get my hands on some cash and be able to actualy<BR>
+> >build it. Also, rather than use H-Bridge drivers, I'm using the output<BR>
+> >signals to drive a PWM generator to create 4 modes (Hold, Up Middle, and<BR>
+> >Down). This will give the robot the ability to keep an organized gait<BR>
+> >and even be able to level itself when stopped. Important since I have a<BR>
+> >tiny camera to go on it!<BR>
+> ><BR>
+> >And I sure wish I could play with some GAL or PLA. My college has a PLC<BR>
+> >class (sorta like GALs and PLAs with driver circuitry for driving thing<BR>
+> >like industrial motors and such, or it looks like that anyway).<BR>
+> ><BR>
+> ><BR>
+> ><BR>
+> ><BR>
+> >Meabadboy@&#8230; wrote:<BR>
+> >><BR>
+> >> In a message dated 1/16/2000 9:38:21 PM Eastern Standard Time,<BR>
+> >> richfile@&#8230; writes:<BR>
+> >><BR>
+> >> << It'd be nice to see the single Nv hextile actualy consist of the<BR>
+> pattern<BR>
+> >> for the DIP<BR>
+> >><BR>
+> >> You simply cut the PCB around it and solder a pair of male header pins<BR>
+> >> into through holes made into the board. Perfect solution to both the<BR>
+> >> people looknig for a DIP and those wanting the little triangle<BR>
+> hextile!!! >><BR>
+> >><BR>
+> >> Sounds like a viable solution to both types of intrests ~ but "SMALL" is<BR>
+> >> definatly the key here if I understand what the whole theme of this is.<BR>
+> >><BR>
+> >> When will you have any available for sale????<BR>
+> >><BR>
+> >> LoL<BR>
+> >><BR>
+> >> I am hooked on this idea.<BR>
+> >><BR>
+> >> I do like the idea of the single unit approach ~ I have played a bit with<BR>
+> >> this idea myself...<BR>
+> >><BR>
+> >> Off topic here......... and just a thought I had hit me while reading all<BR>
+> the<BR>
+> >> information on your individule websites and also after I saw the TV show<BR>
+> last<BR>
+> >> night on the learning channel on this whole idea/approach to robotic<BR>
+> control<BR>
+> >> ~ verry novel approach this is indeed ~ only one thought...............<BR>
+> >><BR>
+> >> In his interview, he discussed the idea that with a microprocessor (or<BR>
+> Robot<BR>
+> >> brain) ~ if a portion of the circuit (he diminstrated this with dropping<BR>
+> a<BR>
+> >> set of keys on the circuit bord) was damaged the whole works was "ka-put"<BR>
+> ~ I<BR>
+> >> agree with this example having myself played with microprocessors ~ one<BR>
+> >> glitch and its back to the @#$%# workbench ~ and his major point to this<BR>
+> BEAM<BR>
+> >> approach ~ however ~ in any living creature we are trying to mimic/copy ~<BR>
+> >> insect, reptile, etc...... that I have read about, there is a central<BR>
+> point<BR>
+> >> where all the information comes togeather and is "Processed" ~ or for a<BR>
+> lack<BR>
+> >> of better words a BRAIN ~ or in most robotics ~ a microprocessor ~<BR>
+> >><BR>
+> >> How if all we are dealing with here is the "nerves" of the creature are<BR>
+> we to<BR>
+> >> assemble a creature that can make judgement upon conditions other then<BR>
+> just<BR>
+> >> "Reflex"?<BR>
+> >><BR>
+> >> I mean "Reflex" in terms of how the BEAM circuit reacts to the change of<BR>
+> the<BR>
+> >> RC time constant via sensors or the output of the previous NV/NU.<BR>
+> >><BR>
+> >> As for the BRAIN or central processor of the creature ~ Has anyone looked<BR>
+> at<BR>
+> >> the possibility of useing AND/NAND gates as a make up for decision logic<BR>
+> >> along with the RC timeing network of the inverter?<BR>
+> >><BR>
+> >> Or replacing the inverter with a AND/NAND gate of the same type of<BR>
+> >> construction.<BR>
+> >><BR>
+> >> Maybe even X-OR/X-NOR circuits along this theme of RC timing?<BR>
+> >><BR>
+> >> I havent had the time to play with a AND, NAND, XOR gate yet to see if it<BR>
+> >> will exibit the same type of timing/reaction and operation/trigger on the<BR>
+> >> rise of the RC charge as does the inverter commonly used in the NU/NV<BR>
+> >><BR>
+> >> Just courious.<BR>
+> >><BR>
+> >> I also wonder if this will work along with a GAL or PLA for more complex<BR>
+> >> logic.<BR>
+> >><BR>
+> >> Steve<BR>
+> ><BR>
+> >--<BR>
+> ><BR>
+> ><BR>
+> >Richard Piotter The Richfiles Robotics & TI web page:<BR>
+> >richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+> ><BR>
+> >-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+> >-- Click below!!!<BR>
+> ><BR>
+> ><A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+> ><A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<A HREF="http://www.utopiad.com/member/getPaid?refId=284400">http://www.utopiad.com/member/getPaid?refId=284400</A>
+<BR>
+<A HREF="http://www.itadsup.com/index.cgi?ref=richfiles">http://www.itadsup.com/index.cgi?ref=richfiles</A>
+<BR>
+<A HREF="http://www.desktophorizon.com/index.html?referrer=richfiles">http://www.desktophorizon.com/index.html?referrer=richfiles</A>
+<BR>
+<A HREF="http://www.gotoworld.com/getpaid/default.asp?rid=1040486426">http://www.gotoworld.com/getpaid/default.asp?rid=1040486426</A>
+<BR>
+<A HREF="http://www.dotad.com/Default.asp?ID=474867">http://www.dotad.com/Default.asp?ID=474867</A>
+<BR>
+<A HREF="http://www.moneyformail.com/home.asp?ref=richfiles">http://www.moneyformail.com/home.asp?ref=richfiles</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	9311	Mon, 17 Jan 2000 23:27:26 -0600	[alt-beam] Re: Pertaining to the Hextile things. You should really make them	beam@&#8230;	Richard Piotter <richfile@&#8230;>	I could see them being mounted verticaly like that, but you'd need ALL<BR>
+the outputs on one side, and it's also harder to see the LEDs if you<BR>
+mount them inline on a PCB backplane, although that too is a good idea.<BR>
+DIP is a proven circuit package. and I suppose a SIP would be acceptable<BR>
+too. Still, vertical mounting makse seeing the LED more dificult when<BR>
+you want it visible.<BR>
+<BR>
+Dane Gardner wrote:<BR>
+> <BR>
+> If you have header pins on a tri-tile you could breadboard them as well. It<BR>
+> would actually be easier than a DIP. You could even have a SIP socket<BR>
+> onboard for inputs and biasing. that would cut back on the ammount of space<BR>
+> necisary to wire several dips.<BR>
+> <BR>
+> CYA,<BR>
+> <BR>
+> Dane<BR>
+> <BR>
+> Subject: Re: Pertaining to the Hextile things. You should really make them<BR>
+> hextiles and not DIP<BR>
+> <BR>
+> > If it's expirimenting we're talking about, then DIP is the BEST<BR>
+> > solution, as it would work on breadboards, and could be placed into<BR>
+> > sockets on PCBs! Building a hextile around it would be the perfect<BR>
+> > solution to both worlds. Both breadboard and PCB expirimenters and<BR>
+> > hextile expirimenters would get what they wanted. All you'd need to do<BR>
+> > to have the DIP version is trim the PCB and solder pins to it! You have<BR>
+> > to admit, it's a reasonable solution!<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<A HREF="http://www.utopiad.com/member/getPaid?refId=284400">http://www.utopiad.com/member/getPaid?refId=284400</A>
+<BR>
+<A HREF="http://www.itadsup.com/index.cgi?ref=richfiles">http://www.itadsup.com/index.cgi?ref=richfiles</A>
+<BR>
+<A HREF="http://www.desktophorizon.com/index.html?referrer=richfiles">http://www.desktophorizon.com/index.html?referrer=richfiles</A>
+<BR>
+<A HREF="http://www.gotoworld.com/getpaid/default.asp?rid=1040486426">http://www.gotoworld.com/getpaid/default.asp?rid=1040486426</A>
+<BR>
+<A HREF="http://www.dotad.com/Default.asp?ID=474867">http://www.dotad.com/Default.asp?ID=474867</A>
+<BR>
+<A HREF="http://www.moneyformail.com/home.asp?ref=richfiles">http://www.moneyformail.com/home.asp?ref=richfiles</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	9312	Mon, 17 Jan 2000 21:35:42 -0800	[alt-beam] Re: D1	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	<BR>
+<BR>
+You mean:<BR>
+<BR>
+<<SMARTCAP.gif>> <BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Bob Shannon [SMTP:bshannon@&#8230;]<BR>
+> Sent: Monday, January 17, 2000 4:30 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: D1<BR>
+> <BR>
+> Wilf Rigter wrote:<BR>
+> <BR>
+> > Hey Bob,<BR>
+> ><BR>
+> > What's a smart cap circuit?<BR>
+> ><BR>
+> > regards<BR>
+> ><BR>
+> > wilf<BR>
+> <BR>
+> The Smart Cap circuit is my solution to the D1 dilemma, I developed it for<BR>
+> <BR>
+> Chiu's first photovore contest to add long term behavior abilities to the<BR>
+> basic<BR>
+> photopopper design.<BR>
+> <BR>
+> I wish I had an electronic schematic, but...<BR>
+> <BR>
+> All this circuit uses is a NPN phototransistor, a PNP switch, and a single<BR>
+> <BR>
+> resistor.<BR>
+> <BR>
+> The NPN phototransistor is connected across the base and emitter of the<BR>
+> PNP switch transistor, with the phototransistors collector going to the<BR>
+> PNP's emitter. This connection is also the positive supply line.<BR>
+> <BR>
+> The emitter of the NPN phototransistor is connected to the base of the<BR>
+> PNP, and<BR>
+> also to a bias resistor to ground. For the common Radio Shack NPN<BR>
+> phototransistor (2 lead type, looks like an LED) a value of 5.1 K seems to<BR>
+> work<BR>
+> well. Adjusting this bias resistor sets turn-on point, and adding a cap<BR>
+> can control<BR>
+> any hysteresis if desired (you can also play with the base lead of 3<BR>
+> terminal phototransistors to get the same effect).<BR>
+> <BR>
+> The load connects between the PNP transistors collector and ground.<BR>
+> Any load will do, so long as its within the PNP transistors abilities.<BR>
+> <BR>
+> The only leakage current (very low) flows while light (and energy) is<BR>
+> available. I find this seems to work better than circuits with a dark<BR>
+> leakage<BR>
+> current (low-side NPN switch with cds photocell).<BR>
+> <BR>
+> In Vore-n-more, I used this circuit to dump a 1.5 F gold cap through 75<BR>
+> ohms<BR>
+> and into the capacitor bank of a photopopper. The 1.5 F cap was charged<BR>
+> through a schottkey diode from the photovores 3733 solar cell, through a<BR>
+> small set of 'floater' solar cells in series.<BR>
+> <BR>
+> The idea here is that the main solar cell will charge the 1.5 F cap to a<BR>
+> bit<BR>
+> below the photopopper's turn on point, but that does the bot no good when<BR>
+> the<BR>
+> lights go out. I used 1381-J triggers, so I needed the 1.5F cap to charge<BR>
+> to around<BR>
+> 3 volts or so to have a useful energy reserve. A pair of tiny AM-1437<BR>
+> cells do this trick nicely.<BR>
+> <BR>
+> Another feature of this setup is that an empty 1.5 F cap will put the<BR>
+> photovore to 'sleep' under a bright light, until its fed long enough to<BR>
+> have a good energy reserve.<BR>
+> As the supercap charges, the photovore slowly wakes and turns to the<BR>
+> light, then becomes as active as usual once its full.<BR>
+> <BR>
+> 'Till the local light pool goes dark....<BR>
+> <BR>
+> Then the smart cap circuit triggers, and the PNP switch is no longer<BR>
+> starved for base current. The supercap is dumped through 75 ohms into the<BR>
+> photovores main<BR>
+> drive caps, and the bugger takes off like a cockaroach directly towards<BR>
+> the next nearest light source (there's an on-line vid of this behavior).<BR>
+> <BR>
+> Just adding the 1.5 F cap, floater cells, a diode and resistor, the range<BR>
+> of behavior has really expanded a lot. This little photovore has long<BR>
+> term behaviors and 'memory'.<BR>
+> <BR>
+> Its really amazing to see how well the photopoppers 'vision' system can<BR>
+> operate over a huge range of illumination levels and still accurately<BR>
+> track a distant light source. I mostly build CPU based bots, and getting<BR>
+> the optical dynamic range that the simple popper has is not easy to do.<BR>
+> But put a little energy reserve in there, and see how well a photovore can<BR>
+> see in the dark!<BR>
+> <BR>
+> <BR>
+> <BR>
+> <BR>
+> <BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/09309a.gif">SMARTCAP.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

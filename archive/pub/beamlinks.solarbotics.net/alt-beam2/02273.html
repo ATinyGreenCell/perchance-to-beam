@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02273 [alt-beam] Re: Linked BiCores; How Does The Slave Cycle?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02273</CENTER></H2>
+<BR>
+<BR><B>To:</B> Sean Rigter rigter@&#8230;
+<BR><B>From:</B> Wouter Brok w.j.m.brok@&#8230;
+<BR><B>Date:</B> Tue, 13 Apr 1999 10:29:08 +0200
+<BR><B>Subject:</B> [alt-beam] Re: Linked BiCores; How Does The Slave Cycle?
+<BR>
+<BR>
+<BR>
+	Hello Wilf,<BR>
+<BR>
+>Actually I send those waveforms to you privately but as long as we are<BR>
+>discussing them here I have attached them to this reply.You will find one<BR>
+>additional circuit which exploits the overvoltage at the input of the<BR>
+>"isolated" suspended BiCore to generate some additional supply voltages<BR>
+>(+7.5V and -2.5V).<BR>
+<BR>
+Whoops, sorry, didn't see that; smart circuit !!!<BR>
+<BR>
+>The graphs are approximations I made with a CAD program. They don't have a<BR>
+>calibrated time axis. You are correct that the 74HC04 and 74HCU04 would have<BR>
+>the same exponential curve using the same RC parts but a different period<BR>
+>because of the difference in thresholds. The 74HC04 inverter has a voltage<BR>
+>gain of about 100 and a narrow (50mV) gap around 2.5V between the upper and<BR>
+<BR>
+That's were I start lacking knowledge (I still am surprised how little<BR>
+electronics is in the standard curriculum of physics (I'm a graduate<BR>
+student physics and everything I know about electronics comes from<BR>
+experiments and rational thinking):<BR>
+Voltage gain of about 100, is that the voltage-amplification factor from<BR>
+input to output, bounded by supply voltage levels, or am I totally wrong? <BR>
+<BR>
+The exponential part of a suspended bicore, with a symmetric inverter<BR>
+(threshold +V/2) I calculated to be:<BR>
+<BR>
+V1 + V2 = A<BR>
+<BR>
+V1 - V2 = B exp(-2t/RC)<BR>
+<BR>
+with V1 the input-voltage if one inverter and V2 the input-voltage of the<BR>
+other.<BR>
+<BR>
+This results in e.g. <BR>
+<BR>
+V1 = A' + B' exp(-2t/RC)<BR>
+<BR>
+With A' = A/2 and B' = B/2<BR>
+<BR>
+I figured that A should be +V and B the threshold-voltage +V/2. With these<BR>
+assumptions V1 would never reach the threshold-voltage, so I concluded that<BR>
+for a symmetric inverter noise would have a large influence.<BR>
+<BR>
+I was still thinking about inverters with an asymmetric set of threshold<BR>
+voltages (I mean different slope up and slope down threshold-voltages),<BR>
+since one will change state before the other does. All this is quite hard<BR>
+to put in a set of analytic equations, so I wanted to find a digitizing<BR>
+oscilloscope at uni to make some pictures. It's a great miss not to have<BR>
+that equipment if you want to study something in a deeper way<BR>
+<BR>
+>lower thresholds. The 74HCU04 inverter has a much smaller gain and widely<BR>
+>separated upper and lower thresholds. In this description, threshold means<BR>
+>the input voltage level at which the output voltage starts to change. The<BR>
+>graphs for the HC/AC240 are very similar to the 74HC/AC04 so the example<BR>
+>holds for both cases. However there are important effects related to output<BR>
+>load current and obviously the 74HC04 has much less current capability<BR>
+>(higher output impedance than the 74AC04 and 74HC/AC240. Power supply noise<BR>
+>and "ground bounce" can change the period of a master or slave BiCore by<BR>
+>50% which could be suppressed by good supply decoupling and supply bus<BR>
+>layout for more repeatable results. Of course, this all falls into the<BR>
+>category of "feedback" so you can explore ways to the modulate BiCore pulse<BR>
+>width in response to change in load by deliberately allowing a certain<BR>
+>amount of noise to influence the BiCore period. This is the way in which<BR>
+>BEAM design exploits electronic circuit behaviour on the edge of chaos<BR>
+>giving rise to such complex and surprising behaviour in BEAM bots.<BR>
+<BR>
+Exactly what intrigues me in BEAM; and more escpecially in the suspended<BR>
+bicore circuit.<BR>
+<BR>
+To which extend do you think this noise-feedback can be controlled or made<BR>
+usefull in more complex BEAM-robots?<BR>
+When I build my first two-motor walker I made it with a microcore and I<BR>
+thought it was a great bummer: it didn't do anything except for walking in<BR>
+a straight line or on a circle. Thinking about it I came up with a theory:<BR>
+a walking robot needs one degree of freedom (DOF) for lifting its body and<BR>
+the DOFs that are left can be used to span a space in which it walks. The<BR>
+two-motor-walker has two independent DOFs so it has one left to create a<BR>
+walking path, which will be one-dimensional and thus a straight line or a<BR>
+circle or so. My house-mates doubted that theory though, because if you<BR>
+make a two-motor robot with two wheels and replace every wheel by for<BR>
+example 5 spokes, it still could move on a two-dimensional area. (we than<BR>
+had a discussion about what exactly a walking robot was, since, obviously I<BR>
+didn't think the one they made up really walked). Then I replaced the<BR>
+microcore by a bicore and it actually seemed to be able to span the whole<BR>
+two-dimensional area (very large radius , so my house-mates were happy, and<BR>
+so was I since I was amazed by the complexity of the circuit.<BR>
+Now I am wondering actually about this: of you create a fractal, which<BR>
+consists of a line (I guess you will have seen those standard pictures in a<BR>
+beginners fractal and chaos book) you can cover quite a bit of a<BR>
+two-dimensional area with that one-dimensional line-fractal. That's where<BR>
+they usually introduce a non-integer fractal dimension, like 1.7 or so. 'Is<BR>
+the two-motor bicore walker walking on such a fractal?' my thought was.<BR>
+Just a thought; slightly off the original topic, but well ...<BR>
+<BR>
+>Hi Wouter, Here is something I posted to the list in Jan 1999 (when I<BR>
+>was still learning the basics) and I updated the attached article to<BR>
+>include results of more recent experiments.<BR>
+<BR>
+I read your article then, and I was at approximately the same level of<BR>
+understanding the circuit. (I remember your anti-lock bicore). But, as Chiu<BR>
+(I think it was) mentioned once: you think up things faster than I can try<BR>
+them out by experiments. I'm looking forward to read the attached article<BR>
+later today.<BR>
+<BR>
+>Your observation of "noise" as the trigger for high gain inverter (ie<BR>
+>240) bicores is spot on! The program is AutoSketch by AutoCad and the<BR>
+>cad drawing is captured on thr screen and converted to a GIF with Paint<BR>
+>Shop. The subject BiCore is surprisingly complex and it is easy to omit<BR>
+>some of the more detailed circuit behaviour. A good article makes a<BR>
+>subject understandable and exciting for beginners as well as interesting<BR>
+>and challenging to more advanced readers. <BR>
+<BR>
+In a couple of weeks I think I have something to send, unless everything I<BR>
+have in mind will be in what you wrote of course.<BR>
+<BR>
+Regards,<BR>
+<BR>
+<BR>
+Wouter Brok.<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

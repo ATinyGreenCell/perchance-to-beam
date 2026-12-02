@@ -1,0 +1,91 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>03496 [alt-beam] Re: Microcore problem</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #03496</CENTER></H2>
+<BR>
+<BR><B>To:</B> Ian Bernstein ian@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Fri, 21 May 1999 21:42:59 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Microcore problem
+<BR>
+<BR>
+<BR>
+	Ian Bernstein wrote:<BR>
+> <BR>
+> Hi, I just was messing around with the microcore (I've never really<BR>
+> used the microcore) ...<BR>
+><BR>
+> After going around in state 2 once it goes back to state 1. Sometimes<BR>
+> it will stay in state 2 for 5-10 seconds but then it just goes back to<BR>
+> state 1. I don't think there are any lose connections or anything so...<BR>
+> Whats up?<BR>
+<BR>
+Hey, Ian, I just had virtually the same problem ... and fixed it<BR>
+somehow. I breadboarded my first microcore last night (74HC14) using all<BR>
+six neurons. It worked just fine -- came up in the saturated state as<BR>
+advertised.<BR>
+<BR>
+I tried killing the processes by grounding the input to one of the<BR>
+inverters and that worked as expected, no processes after that. Then I<BR>
+tried killing the processes by holding one input high. Again, as<BR>
+expected, it held the first neuron "on" and "absorbed" the processes as<BR>
+they came around. Removing the jumper released the one process and it<BR>
+just kept going around as it should.<BR>
+<BR>
+So today's adventure was to cobble up a PNC. My circuit:<BR>
+- one 74HC14 inverter.<BR>
+- input connected to ground with a 2.2 uf cap.<BR>
+- input connected to Vcc with a 1 meg resistor.<BR>
+- output connected to one process via a 1N4248 diode.<BR>
+<BR>
+The THEORY is, the inverter input starts low and builds slowly as the<BR>
+cap charges. This keeps the output high, which is the same as shorting a<BR>
+neuron input to Vcc. When the cap is charged sufficiently, the inverter<BR>
+output goes low, which triggers the first process. After that, (thanks<BR>
+to the diode) the PNC is "invisible" to the microcore. So you basically<BR>
+just start the circuit up and it automatically sets one process going<BR>
+after a brief delay. So much for theory.<BR>
+<BR>
+I fired it up, and had three LED's on steady (ie, not moving around the<BR>
+microcore). When the PNC reached it's threshold, the three processes<BR>
+began to cycle around in a saturated state. I tried many variations,<BR>
+including reversing the diode (in case I screwed up). Nothing worked.<BR>
+Tested the PNC independantly -- it worked OK.<BR>
+<BR>
+Finally, in a fit of inspiration (blind luck), I put a second diode in<BR>
+parallel to the first. Something different happened just for a moment.<BR>
+Then back to the same problem as before.<BR>
+<BR>
+So I tried a third diode, and NOW I duplicated your problem -- except it<BR>
+was more visible with 6 neurons. Basically the neuron the PNC was<BR>
+connected to stayed high and "absorbed:" the processes, but then a<BR>
+second process appeared 2 neurons downstream. This was while the PNC was<BR>
+still active. When the PNC shut itself out of the picture, these two<BR>
+processes chased themselves around the loop.<BR>
+<BR>
+Since adding diodes was making things better, I put in a forth diode in<BR>
+parallel with the other three, and now the PNC circuit behaved as<BR>
+advertised.<BR>
+<BR>
+So if you're using a diode to connect your PNC to the circuit, try<BR>
+putting one or two more in parallel with it and see what happens.<BR>
+<BR>
+Regards,<BR>
+Bruce<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

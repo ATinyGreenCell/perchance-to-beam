@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<HTML>
+<HEAD>
+<TITLE>Morse Code Beacon Keyer</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Morse Code Beacon Keyer</H1>
+<img src="cwbeacon.jpg">
+<p>
+
+<i>Updated March 14, 2006</i>
+<p>
+
+<h3>Introduction</h3>
+This circuit stores a single morse code message as bits in an EPROM chip,
+the message is sent to a relay which can key a CW transmitter.
+The keyer can output either a one-shot message such as "CQ DX DE CALLSIGN",
+or a continuous message.
+The continuous mode is useful for making low power (QRP) beacons.
+A One-shot message is controlled by the start/stop buttons,
+a continuous message is sent by turning on the free run switch.
+EPROMs other than the 2732 can be used if suitable changes are made
+to the circuit.  For larger EPROMs, just ground the higher order
+address input lines on the EPROM chip, and wire the appropriate chip
+select pins for outputs enabled and chip selected.
+<p>
+It is also possible to store more than one message in different banks
+of a larger EPROM, for instance, if a 2764 part were used, the A12
+address line could be used to select the upper or lower message.
+<p>
+
+<h3>Theory</h3>
+
+CMOS Nor gates U1c and U1d form a gated astable clock oscillator, the
+frequency can be adjusted by potentiometer VR1.
+Gates U1a and U1b form the run/stop flip-flop.  In one-shot mode, this is
+activated by pressing the start switch, and deactivated either by
+pressing the stop switch, or by the end of message signal that comes from
+the EPROM d1 line.
+<p>
+The clock oscilator causes U2, a binary counter, to step through some of
+an 11 bit binary count.  This sequence is used to step through the
+addresses on EPROM U3.  Morse code data is stored in the EPROM d0
+bit, it is used to turn on and off Q1 and RL1, the keying relay.
+At the end of a one-shot message, a single 1 bit arrives on U3 pin d1,
+causing the run/stop flip-flop to turn off, and resetting the U2 counter
+to zero.  D1, C2 and R4 cause U2 to reset when the power is applied.
+R5 is used to prevent the U3 d1 line from being shorted to +5v when
+the stop switch is pressed.
+
+<h3>Programming the EPROM</h3>
+I have written a C language program called cw2hex that is used to
+convert a sequence of ASCII characters into a hex data image that can used
+for programming the EPROM chip that is used in this circuit.
+The program takes text input and produces an Intel Hex format file as
+output.  The hex file should be readable by most modern EPROM programmers.
+<p>
+
+The C source code and Unix Makefile are in the file cw2hex.tar.gz (tar.gzip).
+A DOS executable version of the code is available as cw2hex.exe.
+It should be possible to compile cw2hex.c on any machine with a
+C compiler.
+The C program source files are available if you
+want to look at the code from your web browser.
+<p>
+<a href="cw2hex.tar.gz">cw2hex.tar.gz </a> cw2hex source files for building under Unix/Linux
+<p>
+<a href="source">C program </a> cw2hex source files in text form for other platforms
+<p>
+<a href="cw2hex.exe">cw2hex.exe </a> DOS binary of cw2hex
+<p>
+
+<a href="http://www.solorb.com/gfc/email.html">Email Me</a>
+
+<HR>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a> 
+to FC's Ham Radio Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

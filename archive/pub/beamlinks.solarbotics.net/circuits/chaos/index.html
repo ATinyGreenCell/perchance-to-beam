@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>Chaos Pummer</TITLE></HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<BR><H2><CENTER>Chaos Pummer</CENTER></H2>
+<BR>This is a simpler verson based on <A HREF="http://www.solarbotics.com/images/BEAM/hi-rez/circuits/Solarbotics_Lightstorm.gif">Solarbotics LightStorm Pummer</A>.  Mine uses a single 74**14 instead of a pair of 74**240s.  Not only that, but it also uses only two different value resistors, versus Solarbotics seven.  A sigle LED is the only drawback.  
+<BR><BR>Both pummers work by similar means.  They run several oscillators at once. When the oscillators simultaneously output, a transistor based AND gate signals the LED driver.  This driving circuitry allows the LED to slowly fade instead of a sharply flash.  
+<BR><BR>On Solarbotics, four bicores with different timings make up the oscillator.  The AND gate is a series of NPN transistors.  This turns on the driver for a timed amount, and the driver "PUMmmmmmms"  the LED.
+<BR><BR>On mine, five monocores with the same timing are used.  Instead of picking odd resistor values, I took advantage of capacitor's normal varience.  Where as resistors typically vary 5%, most monolithic capacitors vary 20%.  This is just enough to make it random.  The AND gate is the same on both.  The LED driver should be adapted to the LED you're using.  I happened to be using a super-bright bluish green LED from BG-Micro, <A HREF="http://bgm.bgmicro.com/prodinfo.asp?sid=047903935185185267242128245&prodid=LED1052&page=1&cri=LED1052&stype=3">part #LED1052</A>.  The circuit draws about 6ma normally, and 20ish mA when it blinks, depending on the LED.  If you wanted to make it dark triggered, the LightStorm turn on circuit should work fine.
+<BR><BR>The behavior is interesting.  I've watched it for some time, and it doesn't seem to repeat.  When it pums, it blinks several times, followed by a long pause.  Both of these are random.  Sometimes is blinks once, or a few quick blinks followed short pause and more blinking.  The long pause also varies.  It can be short, or several minutes.  At times I thought is stopped working, only to be proved wrong seconds later.  
+<BR><BR>Here is the circuit: (Thanks to Wilf for pointing out a missing component!)
+<BR><BR><IMG SRC="chaos.gif"> 
+<BR><BR>While the circuit itself is rather compact, my breadboard thinks otherwise:
+<BR><BR><IMG SRC="chaos1.jpg"> 
+<BR><BR>Maybe I should clip component leads....
+
+<BR><BR><B>New:</B>
+<BR>Even though I tried to make this pummer as simple as possible, Wilf Rigter made it a little smaller.  14% smaller, to be exact, by reducing the pin count from 71 to 61.
+<BR>The improvement is in the AND gate.  The original was a duplicate of the LightStorm's gate, with an extra input added, for a total of five transistors and five resistors.  Wilf replaced this transistor logic with diode logic, instead using one transistor, one resistor, and six diodes.  The sixth, tied to ground, is used is raise the switching threshold of the transistors.  
+<BR><BR>And here is is:
+<BR><IMG SRC="chaos2.gif"> 
+
+
+<BR><BR><BR><A HREF="http://beamlinks.solarbotics.net/circuits/index.html">Back to Circuits</A>
+<BR><A HREF="http://beamlinks.solarbotics.net">Back to Home</A>
+
+<DIV ALIGN="RIGHT">
+<!-- Start of TheCounter.com Code -->
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript">
+s="na";c="na";j="na";f=""+escape(document.referrer)
+</SCRIPT>
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript1.2">
+s=screen.width;v=navigator.appName
+if (v != "Netscape") {c=screen.colorDepth}
+else {c=screen.pixelDepth}
+j=navigator.javaEnabled()
+</SCRIPT>
+<SCRIPT TYPE="text/javascript" LANGUAGE="javascript">
+function pr(n) {document.write(n,"\n");}
+NS2Ch=0
+if (navigator.appName == "Netscape" &&
+navigator.appVersion.charAt(0) == "2") {NS2Ch=1}
+if (NS2Ch == 0) {
+r="&size="+s+"&colors="+c+"&referer="+f+"&java="+j+""
+pr("<A HREF=\"http://www.TheCounter.com\" TARGET=\"_top\"><IMG"+
+" BORDER=0 SRC=\"http://c1.thecounter.com/id=793416"+r+"\" WIDTH=1><\/A>")}
+</SCRIPT>
+<NOSCRIPT><A HREF="http://www.TheCounter.com" TARGET="_top"><IMG
+SRC="http://c1.thecounter.com/id=793416" ALT="TC" BORDER=0 WIDTH=1></A>
+</NOSCRIPT>
+<!-- End of TheCounter.com Code -->
+</DIV>
+<BR>Created 6/7/02
+<BR>Updated 8/17/02
+</BODY>
+</HTML>

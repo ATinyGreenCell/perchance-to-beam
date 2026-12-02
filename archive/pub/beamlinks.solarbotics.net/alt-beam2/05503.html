@@ -1,0 +1,187 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05503 [alt-beam] Re: BEAM and CPU's</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05503</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Sat, 31 Jul 1999 13:44:09 -0700
+<BR><B>Subject:</B> [alt-beam] Re: BEAM and CPU's
+<BR>
+<BR>
+<BR>
+	Ian Bernstein wrote:<BR>
+> <BR>
+> ... It also seems that as soon as you want to add multiple sensors and<BR>
+> give the bot more gaits the circuit just grows dramatically and becomes<BR>
+> very complex.<BR>
+<BR>
+True ... but you might be able to simplify the complexity by looking at<BR>
+human motor skills.<BR>
+<BR>
+At the lowest level, we use the same motor neurons and feedback sensors<BR>
+(proprioceptors) to control all our physical skills. When we learn new<BR>
+skills, at first the brain tries to control all the muscles<BR>
+individually. That's why people are often awkward and clumsy when<BR>
+learning new tasks -- their brains get overloaded managing low-level<BR>
+actions. But when a task is performed often enough (approximately 50<BR>
+times or so), intermediate neurons are permanently programmed to<BR>
+co-ordinate muscle groups (Central Pattern Generators). Then the brain<BR>
+has only to send a few signals to the intermediate neurons, which in<BR>
+turn take care of co-ordinating very skilled tasks.<BR>
+<BR>
+Assuming we builders bypass the motor-learning process and just build<BR>
+the intermediate circuits, there's a couple of routes we could take.<BR>
+<BR>
+One BEAM equivalent would be to use a set of independent Nv networks to<BR>
+perform individual tasks; connect neurons from the different nets to<BR>
+individual motor inputs by using AND or NAND gates, and only operate one<BR>
+Nv net at a time. You could, for example, use one Nv net for a simple<BR>
+walking gait, a second for a running gait, and a third (on a complex<BR>
+'bot) to walk backwards. This would be a very good method when you<BR>
+wanted to change the sequence that various motors operated in.<BR>
+<BR>
+A second BEAM equivalent would be to use completely different resistor<BR>
+values on the Nv neurons. Each set would be connected to a common<BR>
+terminal point via diodes. Setting a terminal point to ground would<BR>
+activate the set of resistors attached to it. Setting the terminal point<BR>
+to Vcc would inactivate the resistors. This would be a good method when<BR>
+you wanted to use the same sequence to operate motors, but vary the<BR>
+timing.<BR>
+<BR>
+Both these methods add to the complexity and parts count. The big plus<BR>
+is that they allow different functions to be individually fine-tuned.<BR>
+<BR>
+This idea can be carried to a higher level. Say I have separate Nv nets<BR>
+to walk forward, back up, turn quickly left, and run forward. Now I can<BR>
+create a higher level Nv sequence that in turn triggers the "back up"<BR>
+net, the "turn left" net, and the "run forward" net. So if my<BR>
+hypothetical 'bot senses a dangerous situation, it can activate the<BR>
+higher level loop that will cause it to back away, turn, and run in the<BR>
+direction it came from.<BR>
+<BR>
+Sounds good in theory -- will it work? I dunno. I'm going to find out,<BR>
+but probably not before Christmas. Wouldn't it be easier to program a<BR>
+CPU? Probably. Would making a CPU 'bot be as much fun? Nope, not for me<BR>
+<g>.<BR>
+<BR>
+> I'm up to the challenge and just wanted to see what you guys thought<BR>
+> before I start. Also how many motors should I use, 4?<BR>
+<BR>
+Go for three -- two for the legs, one for the waist. Then we can compare<BR>
+results <g>.<BR>
+<BR>
+Regards,<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	5504	Sat, 31 Jul 1999 14:15:56 -0700 (PDT)	[alt-beam] Re: Fwd: Symets, Web page and BEAM vs. Computers	beam@&#8230;	"Travis D." <beam_bot@&#8230;>	but in the case of BEAM, the 'programming' is<BR>
+basically the layout of the electronics. change the<BR>
+layout, get different behaviors. Granted, you can't<BR>
+make the complex occurances of computers, but take<BR>
+into account the shere #'s of components in computers.<BR>
+Currently, BEAM robots are simplistic, but who knows<BR>
+what the future holds...some day, complex behaviors<BR>
+(life-like) may require computer-like layouts....<BR>
+<BR>
+just some food for thought<BR>
+<BR>
+--- Ian Bernstein <ian@&#8230;> wrote:<BR>
+> <BR>
+> ---------------- Begin Forwarded Message<BR>
+> ----------------<BR>
+> Date: 07/31 9:23 AM<BR>
+> Received: 07/31 9:59 AM<BR>
+> From: Noam Rudnick, rudnick1@&#8230;<BR>
+> To: synet@&#8230;<BR>
+> <BR>
+> Hi,<BR>
+> > BEAM vs. The computer----<BR>
+> > I was just giving this some thought and I just<BR>
+> wanted to see what you <BR>
+> > guys thought.... BEAM stuff is.... What? Any robot<BR>
+> that doesn't use a <BR>
+> > cpu? A robot that fits into the "BEAM"? It seems<BR>
+> only bots that use <BR>
+> > Tilden's circuits are 'BEAM' robots????? I mean if<BR>
+> I came up with a <BR>
+> > really cool circuit and bot nobody here would call<BR>
+> it a 'BEAM' robot? <BR>
+> > Why? Am I wrong here? And.... BEAM robots are made<BR>
+> of transistors. Cpu's <BR>
+> > are made up of transistors. Whats the difference?<BR>
+> Other than that a cpu <BR>
+> > could be called just a really complex 'BEAM'<BR>
+> circuit that has memory and <BR>
+> > you can 'program' it.<BR>
+> <BR>
+> I like to think that there is an important<BR>
+> difference between beam and<BR>
+> traditional cpu based robots. CPUs carry out a<BR>
+> predetermined program over<BR>
+> and over again, and operate in a very unnatural way.<BR>
+> They go through a<BR>
+> routine which can easily be mapped out in the form<BR>
+> of a flowchart. BEAM<BR>
+> robots on the other hand rely on idependant, yet<BR>
+> closely related <BR>
+> reflexes. <BR>
+> Although the end effect might turn out to be quite<BR>
+> similar, the scond<BR>
+> method will tend to be less complex, faster, yet<BR>
+> much more complicated to<BR>
+> reprogram. From my knowledge, the second method<BR>
+> also appears to mimic<BR>
+> biology much more closely. We also must ask<BR>
+> ourselves if we really care<BR>
+> *how* robots think as long as the output is the<BR>
+> same.<BR>
+> <BR>
+> Just my opinions,<BR>
+> Noam Rudnick<BR>
+> <BR>
+> P.S. Since for some reason I am unable to send mail<BR>
+> to the list, I would<BR>
+> appreciate it if you could forward it. Also please<BR>
+> make a note that all<BR>
+> responses should be CCed to my personal account as<BR>
+> well as the list.<BR>
+> <BR>
+> Thanks<BR>
+> <BR>
+> ----------------- End Forwarded Message<BR>
+> -----------------<BR>
+> <BR>
+> <BR>
+><BR>
+*-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-*<BR>
+> Ian Bernstein "aka - Synet" The<BR>
+> Master Builder<BR>
+> <BR>
+> E-Mail - Ian@&#8230;<BR>
+> BEAM Online - <A HREF="http://www.beam-online.com">http://www.beam-online.com</A>
+<BR>
+> Quote - "Programming today is a race between<BR>
+> software engineers <BR>
+> striving to build bigger and better idiot-proof<BR>
+> programs, and the <BR>
+> Universe trying to produce bigger and better idiots.<BR>
+> So far, the Universe <BR>
+> is winning."<BR>
+> - Rich Cook <BR>
+> <BR>
+> <BR>
+<BR>
+_____________________________________________________________<BR>
+Do You Yahoo!?<BR>
+Free instant messaging and more at <A HREF="http://messenger.yahoo.com">http://messenger.yahoo.com</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,172 @@
+<HTML>
+<HEAD>
+<TITLE>Solar Powered FM Bug</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Solar Powered FM Bug</H1>
+(C) G. Forrest Cook 2010
+<p>
+<img src="SolarFMbugphoto.jpg">
+<p>
+<img src="SolarFMbug1.jpg">
+
+<p>
+June 8, 2010
+<h3>Introduction</h3>
+
+There are many miniature FM transmitter (bug) circuits online,
+this one is unique in that it runs completely on solar power.
+No battery is required.
+As long as the sun is shining on the PV panel, the circuit will transmit.
+The bug is useful
+as a "remote ear", and can be used for anything from listening birds to
+surveillance work.  The mic preamp and oscillator circuits were borrowed
+from a common circuit found around the Internet, I added a regulated
+solar power supply and an RF amp that extends the range and improves
+frequency stability.
+
+<h3>Theory</h3>
+
+The solar power supply consists of a small 18V PV panel which charges
+a 1000uF electrolytic capacitor.  The capacitor keeps the circuit running
+during brief interruptions of light, such as a bird flying over the PV
+panel.
+The 18V is regulated down to 9V with the 78L09 regulator IC to provide
+a steady 9V supply for the rest of the circuitry.
+The PV panel used only allows the circuit to work when direct sunlight
+is shining on the panel.  A higher current panel such as a common 3W
+VW battery charger panel would allow the circuit to work in cloudy
+conditions.
+<p>
+
+The Electret microphone is biased with a 33K resistor, the resistor value
+can be changed to vary the amount of modulation.  The microphone signal
+is amplified by a 2N3904 audio amplifier.  This signal is sent to the
+2N2222A oscillator stage where it changes the oscillator's frequency (FM).
+The oscillator's operating frequency is set by L1, the 6pF capacitor and
+the 5-20pF variable capacitor.  With L1 wound as specified on the schematic,
+the circuit will operate near the low end (88Mhz) of the FM broadcast band.
+<p>
+
+The output of the oscillator circuit is taken from a tap on the oscillator
+coil L1 and fed to the RF amplifier 2N2222A transistor.  The output of the
+RF amp is run through a low pass PI filter to remove unwanted RF harmonics
+before the signal is sent to the antenna.
+
+<h3>Specifications</h3>
+<ul>
+ <li>Output Frequency: 88Mhz nominal, can cover 88-108Mhz with coil adjustments
+ <li>Input voltage: 11-18VDC
+ <li>Operating current: 22mA @18VDC
+ <li>DC input to RF amp: 81mW
+ <li>RF output power: 40mW (approx.)
+</ul>
+
+<h3>Construction</h3>
+
+The prototype circuit was built using the "dead bug" construction method,
+grounded parts were soldered to a blank copper circuit board and
+connections were soldered between the parts as required.  A perforated
+prototype circuit board could also be used.
+<p>
+
+It important to mount the
+oscillator components solidly so that they don't move around and cause
+unwanted frequency shift.  The component leads for all of the RF wiring
+should be kept short.
+The coils were wound on a #2 Philips screwdriver shaft and stretched
+out a bit.  To improve the circuit's frequency stability, wind the
+oscillator coil on a 1/4" plastic form, heat in an oven at low temperature
+for a while to anneal the metal, then apply "Q dope" to the coil.
+<p>
+
+The prototype circuit shown in the photo was
+laid out as the circuit was designed.
+It could be neater, but it functions correctly.
+
+<h3>Alignment</h3>
+
+The circuit can be aligned in the laboratory by putting 12V to 18V DC across
+the PV panel to power the regulator.  Tune your receiver to a blank spot
+on the lower end of the FM band and adjust the frequency calibration trimmer
+until you hear the microphone signal.  Turn the trimmer very slowly,
+alignment takes a light touch.
+Don't turn the receiver volume up too much or you will get audio feedback.
+A frequency counter may be useful for setting the output frequency.
+It may be necessary to retune the frequency a bit after the circuit
+has warmed up in the sun.
+
+<h3>Use</h3>
+
+Place the PV panel in the sun and tune your receiver to the bug's signal,
+listen to the world outdoors.  For long range operation, it is important to
+use good antennas for the receiver and the bug.
+A shorter transmitting antenna, such as a 2' piece of wire,
+can be used if range is not critical.
+A resonant diple transmitting antenna for 88Mhz can be made with two 5.3 foot
+pieces of wire fed in the middle.
+An analog receiver is best for picking up the signal since, unlike a
+digital receiver, it can be fine tuned to track the signal.  I use a 1970s
+vintage Pioneer receiver to good effect.  Once the bug's temperature has
+stabilized, it holds its frequency well.
+
+<h3>Parts</h3>
+<ul>
+ <li>1X GM 684 60 mA 18V PV panel (available from Electronix Express) or equivalent
+ <li>1X 78L09 voltage regulator IC
+ <li>1X 1N4001 diode
+ <li>1X 2N3904A transistor
+ <li>2X 2N2222A transistors
+ <li>1X 1000uF 25V electrolytic capacitor
+ <li>1X Electret microphone
+ <li>4X 100nF capacitors
+ <li>1X 22nF capacitor
+ <li>1X 1nF capacitor
+ <li>1X 6pF silver mica capacitor
+ <li>2X 10pF silver mica capacitors
+ <li>2X 20pF ceramic disk capacitors
+ <li>1X 5-20pF (or similar) miniature variable capacitor
+ <li>1X six hole ferrite choke or equivalent
+ <li>1X 100 ohm 1/4W resistor
+ <li>1X 470 ohm 1/4W resistor
+ <li>1X 10K 1/4W resistor
+ <li>1X 20K 1/4W resistor
+ <li>1X 33K 1/4W resistor
+ <li>1X 47K 1/4W resistor
+ <li>1X 1M 1/4W resistor
+ <li>1X 2"x3" copper plated blank printed circuit board
+ <li>1' length of #20 tinned copper hookup wire for making two coils
+ <li>1X weatherproof plastic box (recommended)
+</ul>
+
+<HR>
+<a href="http://www.solorb.com/elect/"><b>Back</b></a>
+to FC's Electronic Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

@@ -1,0 +1,252 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>WB0RIO Harvey Wells T-90 restoration</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+
+<H1>WB0RIO Harvey Wells T-90 restoration</H1>
+
+<p>
+(C) 2016, G. Forrest Cook
+</p>
+
+<p>
+<img src="HWlit.jpg" alt="Harvey Wells T-90 Operating">
+</p>
+<p>
+<img src="HWfront.jpg" alt="Harvey Wells T-90 Front">
+</p>
+<p>
+<img src="HWback.jpg" alt="Harvey Wells T-90 Back">
+</p>
+<p>
+<img src="HWbot.jpg" alt="Harvey Wells T-90 Bottom">
+</p>
+
+<table>
+<tr>
+<td>
+<img src="HWT90interface.png" alt="Harvey Wells T-90 Interface Schematic">
+</td>
+<td>
+<img src="HWinterface.jpg" alt="Harvey Wells T-90 Interface">
+</td>
+</tr>
+</table>
+
+
+<h3>Introduction</h3>
+
+<p>
+This project involves the restoration of a Harvey Wells T-90 Amateur
+Radio transmitter.
+The T-90 was made around 1960 and is capable of transmitting AM voice
+and Morse Code (CW).
+Output power from this rig is between 25W and 50W depending on the
+power supply used.
+</p>
+
+<p>
+The goal of the project was to first get the transmitter running in
+its original configuration, then to adapt it to my
+<a href="../modularQSK/">Modular CW Transmitter Prototyping System</a>.
+The Modular CW system allows a stable DDS VFO to be used as the frequency
+standard for the transmitter,
+it also adds fully automatic operation and QSK break-in capability to
+the T-90.
+</p>
+
+<p>
+The Harvey Wells T-90 transmitter requires an external AC power supply
+(type APS-90) or equivalent.
+I used my <a href="../tubesupply2/">Transmitter Power Supply V2</a>
+to supply the required voltages.
+These include 12.6VDC at 4A for the filaments, 300VDC for the tube high
+voltage supply and 600VDC for the final amplifier high voltage supply.
+</p>
+
+
+<h3>Restoration</h3>
+
+<p>
+Note that the above interior photos were taken <i>before</i> much restoration
+work was done.
+The first step of the restoration involved carefully cleaning the chassis
+and parts with a toothbrush to remove dust and dirt.
+Be careful not to disturb any of the tuning coils that are on the bottom
+of the chassis, the fine wires in the coils are easily damaged.
+</p>
+
+<p>
+All of the moving parts were cleaned and oiled with a lightweight lubricating
+oil.  The switches were all cleaned with de-oxit spray and all of the
+mechanical parts were operated back and forth to assure smooth operation.
+</p>
+
+<p>
+There were a few problems with this transmitter, the T/R relay was partially
+missing and the T/R switch on the front panel had been replaced with a part
+that was too large so that it displaced the display glass.
+Both of these parts were replaced.
+The wiring in the AM preamplifier section had been modified, it was brought
+back to the original design.
+One of the pilot light sockets had a broken lead that required reconnecting.
+One of the 6AV5 modulator tubes tested very weak and was replaced with
+a better tube.
+</p>
+
+<p>
+The two electrolytic capacitors in the T-90 audio preamp were replaced with
+new parts, old electrolytic capacitors are often out of spec or defective
+and should generally be replaced.
+Luckily, all of the power supply capacitors are external to this unit.
+The two 0.002uF DC blocking capacitors in the audio preamplifier circuit
+were replaced with 0.02uF parts, this optional change improves the bass
+response of the transmitter.
+</p>
+
+<p>
+The resistors were checked for the proper value, all of the out-of-tolerance
+resistors were replaced.  The old resistors were clipped off at the body
+and the remaining leads were formed into solder loops, this allowed the new
+resistors to be connected to the old lead loops without disturbing the
+original wiring and possibly breaking brittle tube socket pins.
+</p>
+
+<p>
+The VHF parasitic supression coil on the plate of the 6146 was modified to
+include a parallel 15 ohm, 1W resistor in the middle of the coil.
+This is a standard method of lowering the coil Q to reduce resonances.
+</p>
+
+<p>
+The T-90 was aligned according to the instructions in the manual,
+all of the coils were very close to the correct settings.
+The internal VFO was found to be unstable.  The problem was tracked
+down to loose pins on the front panel crystal socket jumper.
+The pins were cleaned and the socket was re-sprung.
+A foam piece was attached to the crystal socket cover to keep the jumper from
+moving around.
+That completed the initial restoration phase of the project.
+</p>
+
+
+<h3>Interface Theory</h3>
+
+<p>
+The interface circuit has to translate two TTL-level digital signals
+to the transmitter, the Active line and the Morse code Keying line.
+Both of the digital signals are active low (inverted).
+The interface uses two nearly identical optically isolated
+MOSFET transistor switches.
+Note that the IRLZ34N MOSFET transistors shown in the schematic have
+"logic level" gates, I used these parts because I had a lot of them in stock.
+Normal gate IRFZ34N MOSFETs, or other N-channel devices should work fine here.
+The TTL control lines drive 4N35 opto-isolators and use a series LED for
+indicators.
+The LEDs also insure that the 4N35 LEDs are fully turned off in the
+idle state since a TTL high output is around 4V.
+</p>
+
+<p>
+The 4N35 transistors switch a filtered 12VDC supply line to control the gates
+of the two MOSFET transistors.
+The Transmitter Keying MOSFET drives the T-90 cathode keying circuit through
+an R-C waveshaping network.
+This network reduces key clicks when transmitting.
+The Transmitter Active MOSFET drives the internal T/R relay in the T-90.
+Note that the T-90 is wired for 12VDC relay control using an internal series
+resistor and a 6V relay.
+A 1N4004 snubber diode is wired directly across the 6V relay coil inside of
+the 12 pin Jones power connector.
+</p>
+
+<p>
+The DDS VFO interface uses a small RF transformer to step the 50 ohm
+impedance from the DDS to the 5K ohm impedance of the T-90 oscillator
+grid circuit.  The DDS drive level is around 300mV P-P at 50 ohms.
+On the 80 meter setting, the DDS VFO should be set to output frequencies
+in the 3.5 to 4.0 Mhz range.
+On all of the other bands, the DDS VFO should be set to output frequencies
+at 7.0 Mhz and above.
+The DDS VFO frequency reading will need to be multiplied on bands which are
+multiples of 7 Mhz, this may be done automatically by the DDS VFO software.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The interface circuitry was built external to the transmitter
+so that the T-90 could be left unmodified.
+Most of the circuitry was housed in a standard 4"x4" electrical utility
+box, Romex cable clamps were used to secure the wiring to the box.
+A piece of perforated circuit board was attached to the box lid using
+metal stand-off hardware
+All of the circuitry was wired on the board using point-to-point wiring.
+A 4 pin screw terminal was mounted on the bottom of the box, it connects
+to the 12.6VDC filament line and the two control lines.
+</p>
+
+<img src="ExtVFO.jpg" alt="Harvey Wells T-90 External VFO plate">
+
+<p>
+The DDS VFO interface was installed in an aluminum plug-in housing that
+fits into the T-90 XTAL cover plate hole.
+The connection to the oscillator grid circuit is made with a molex pin that
+fits into the right side hole on the XTAL socket.
+The housing was made with two pieces of aluminum L stock that are held
+together by a BNC jack.
+</p>
+
+<h3>Use</h3>
+
+<p>
+The transmitter may be used in its original configuration, according to the
+instructions in the manual.
+When using the transmitter in AM phone mode, the original microphone PTT
+scheme is used, this mode can coexist with the CW QSK interface.
+Use with the automatic QSK system is much easier since everything is
+controlled by the keyer, there is no need to flip the T/R switch before
+and after every transmission and the switched DDS VFO allows reception
+between the Morse dots and dashes.
+</p>
+
+<p>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

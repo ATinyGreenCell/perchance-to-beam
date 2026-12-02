@@ -1,0 +1,353 @@
+<HTML>
+<HEAD>
+<TITLE>The 40-30 CW Transmitter</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>The 40-30 CW Transmitter</H1>
+(C) G. Forrest Cook 2013
+
+<p>
+<img src="4030front.jpg">
+</p>
+
+<p>
+<img src="4030bot.jpg">
+</p>
+
+<p>
+<img src="4030Xmit.jpg">
+</p>
+
+<h3>Introduction</h3>
+
+<p>
+This project involves the construction of a three-tube ham radio
+CW (morse code) transmitter for the 40 and 30 meter amateur radio bands.
+The tube set includes a 6AU6 preamp, a 5763 driver and a 6L6 output.
+Output power is around ten watts, that can be increased significantly
+by using a higher voltage power supply.
+The transmitter is driven by a keyed external VFO and can operate in
+full break-in (QSK) mode.
+Your author has used this transmitter to communicate from Colorado to
+stations on the East and West coast of the US using a simple dipole antenna.
+</p>
+
+<p>
+Harmonic output has been measured to be 35dB lower than the output
+signal or better.
+The output tube can be any of the following types: 6V6, 6L6,
+5881 (Military 6L6), 1619 (Metal Military 6L6).
+the tube in the photo is a 1950s vintage 5881.
+</p>
+
+<p>
+The transmitter was originally built from a circuit found in the library
+(book title unknown) in the 1970s.
+The original circuit was a simple MOPA (Master Oscillator, Power Amplifier)
+design that used type 5763 and 6V6 tubes, it was crystal controlled and
+worked on 80/40/15 meters.
+The original output tank used a tuned tank coil with a small link coil for
+coupling to the antenna.
+It was highly susceptible to generating harmonic radiation, that problem
+was cured by adding another variable capacitor and changing the configuration
+to a standard PI output network.
+</p>
+
+<p>
+The transmitter now works with an external DDS VFO.
+The DDS VFO has frequency agility, excellent frequency stability and produces
+a chirp-free signal.
+The transmitter's keying input is opto-isolated and it can be driven by a
+TTL-level keyer.
+The keying circuit is a solid-state design that features
+waveshaping, this produces a click-free signal.
+With QSK T/R switching and a DDS VFO, operation of this transmitter is
+very easy.
+</p>
+
+
+<h3>Warning</h3>
+
+<p>
+This project involves the use of potentially lethal high voltages
+including 120 VAC and 350 VDC.
+The project should only be taken on by someone who has experience working with
+high voltage circuitry.
+The power cord should always be removed and the power supply capacitors
+should be discharged when working on the transmitter.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+A low-power (around -10dbM) RF signal is sent to the RF input jack.
+This drives an RF step-up transformer made from a broadband toroid
+core, which in turn drives the grid of the 6AU6 pentode.
+The toroid coil was made with #24 gauge PVC insulated solid wire,
+wound on a 3/4" type 43 ferrite toroid form.
+The toroid could be replaced by a 1nF capacitor and a 1M grid-leak
+resistor to ground if you have a sufficiently powerful VFO signal.
+The 6AU6 is wired as a broadband class-A RF amp, it boosts the input
+signal enough to drive the 5763 tuned amp.
+</p>
+
+<p>
+The 5763 pentode is wired as a tuned class-A RF amp, the tuned circuit
+on the plate side can be switched between 7Mhz or 10Mhz.
+Coils L1 and L2 were from the original transmitter, they were commercial
+types (Miller, I think).
+I don't know what type of tuning slugs were used, but the 40 meter slug
+had red paint and the 30 meter slug (formerly 15 meter slug) had no paint.
+It might be more practical to wind both coils on hollow 3/8" forms with
+#24 gauge enamel coated wire, then put a combination of silver mica capacitors
+and ceramic compression trimmers across the coil to achieve the desired
+resonance.
+</p>
+
+<p>
+Note that the 5763 stage can act as a frequency doubler with no circuit
+changes.
+My DDS VFO only goes to 8Mhz, so I send a 5.05 Mhz signal into the 6AU6
+to produce a 10.100 Mhz output signal.
+A slightly higher VFO drive level will be required when operating in this mode.
+</p>
+
+<p>
+The cathode of the 5763 stage is keyed along with the 6L6 stage, this
+keeps the tubes cool during key-up periods.
+The B+ line to the 5763 is limited by the 12K, 5W series resistor.
+This allows the tube to run cool while
+providing plenty of drive power (around 1W) for the 6L6.
+</p>
+
+<p>
+The 5763 is somewhat of a rare tube these days, it is a medium power
+VHF pentode that was popular with ham radio builders in the early 1960s.
+Other small pentodes should work fine here.
+A 6CL6 would probably be a good substitute, it would probably work without
+any component value changes (not tried).
+The tube socket wiring would need to be changed to accomodate the different
+pinouts.
+</p>
+
+<p>
+The 6L6 amplifier stage boosts the signal up to around 10W, more power
+can be achieved if the B+ line is higher, it is probably wise not to
+exceed 450V.  The 6L6 plate circuit has a typical UHF snubber
+network consisting of a low-value resistor wrapped with a few turns of wire.
+This prevents any VHF oscillations from occuring.  The 250uH RF choke and
+1nF disk capacitor keep the plate RF out of the meter and B+ lines.
+</p>
+
+<p>
+The meter is used to monitor the plate current.  The best operating point
+involves tuning the output filter to near the dip in the plate current.
+The meter can be considered optional, the transmitter can also be adjusted
+for peak RF power on an SWR meter connected between the transmitter and
+antenna.
+</p>
+
+<p>
+The output network consists of a typical peaked pi lowpass filter.
+This matches the high-impedance of the 6L6 to a 50 ohm antenna line.
+The output tank coil, L3, was from the original transmitter.
+it is a B&W 40JEL plug-in coil with the 30 meter tap connected
+to the unused pin.
+The B&W coil had an output link coil that is no longer used.
+A 1-1/4" i.d. PVC pipe connector wrapped with 18 gauge tinned copper
+wire would make a good substitute.
+See my <a href="http://www.solorb.com/elect/hamcirc/6U8qrptrans1/">
+Little Chickadee</a> project for an example of a home-made tank coil.
+</p>
+
+<p>
+The cathode keying circuit uses an opto-isolated high voltage IRF830N
+MOSFET transistor to ground the cathodes of the 5763 and 6L6 stages.
+A 220 ohm resistor and 1uF capacitor are used to "soften" the rising
+and falling edges of the output waveform, this reduces clicking and
+produces a nice sounding signal.
+The Spot/Xmit switch interrupts the keying signal, it allows the
+VFO to power the 6AU6 stage.  This produces enough of a signal to hear
+the transmitter in the receiver, but not enough signal to interfere with
+other stations.
+</p>
+
+<p>
+The 6.3VAC filament supply is run through a voltage doubler circuit
+to provide gate drive voltage for the IRF830N.  The gate drive is
+switched on and off with a 4N35 opto-isolator.  The 39K resistor
+shuts the MOSFET off when the gate drive signal is off.
+</p>
+
+<p>
+The red LED in series with the 4N35 LED serves a double purpose.
+It provides a visual indication of keying and also allows a TTL-level
+signal to be used to drive the transmitter.  A TTL logic zero is still
+high enough to turn on the IR LED in the 4N35 and the red LED prevents
+this problem.
+</p>
+
+<p>
+The keying signal comes from my
+<a href="http://www.solorb.com/elect/hamcirc/QSK1/">
+All-Ears QSK Timing Generator</a> project, that circuit also provides
+signals for operating the T/R relay, muting the receiver and muting
+the VFO.  The keying + line goes to the All-Ears +5V bus and the - line
+goes to the All-Ears inverted TX output.
+If you do not require QSK (break-in) operation, any keyer that produces
+a TTL-compatible output will work with this transmitter.
+A straight key can also be used, just connect it to switch a source of
+5 to 6 VDC to the keying input.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The transmitter was built into a 3"x4"x10" aluminum utility box.
+Holes were punched for the tube sockets and drilled for the other
+components.  The meter hole was cut by drilling a series of small holes
+and fitting to size with a nibbling tool and a metal file.
+</p>
+
+<p>
+The components were installed and wired with a typical RF wiring style
+using short leads wherever possible.
+A small prototyping circuit board was used to hold the voltage doubler
+and keying circuits, it was mounted on the inside of one of the box sides.
+External connections include BNC jacks for RF input and output, an octal
+plug for the power connection and a 3.5MM stereo jack for the keying
+LED circuit.  Only the tip and ring connections on the 3.5MM jack were
+used so that the keying circuit remains isolated from the rest of the
+transmitter.
+</p>
+
+<p>
+In its original version, the circuit had a strong RF feedback path
+between the 5763 driver tube and the 6L6 output tube, causing
+an undesired self-oscillation at certain tuning positions.
+This problem was fixed by installing a piece of sheet metal on the top
+of the box between the tubes.
+A better way to construct the circuit would be to shield the 6L6 and the
+output tank coil in a perforated metal cage.
+</p>
+
+<p>
+The external antenna relay uses two reed relays for QSK operation.
+They are mounted in a deep electrical light switch box with a solid
+cover plate.  Three BNC connectors were mounted on the side of the box.
+The main relay is a mercury coated SPDT reed type.
+It switches the antenna between the receiver and the
+transmitter.  The other relay is a normal SPST type, it shorts out the
+receiver RF input during transmit to prevent front-end overloading.
+Both relays have 5V coils that are driven in parallel by a transistor.
+A 1N4001 diode is connected directly across the coils to prevent kickback
+spikes and a 2N3904 transistor is used to interface the TTL-level driving
+signal to the relays.
+</p>
+
+<p>
+The power supply was built into a separate metal box, the power line
+to the transmitter is run through a shielded cable that plugs into the
+back of the transmitter.
+</p>
+
+<h3>Parts Sources</h3>
+
+<p>
+A well-stocked junk box is the first place to start, your author
+scrounged most of the parts for this project from discarded electronics.
+Tubes, sockets and power transformers can be found at
+Antique Electronic Supply or on eBay. 
+Other parts can be purchased from Mouser, Newark, Jameco or Digi-Key.
+</p>
+
+
+<h3>Alignment</h3>
+
+<p>
+Before going on the air, the L1 and L2 circuits should be adjusted for
+a peak response in the middle of each CW band, typically 7.035 for
+40 meters and 10.125 Mhz for 30 meters.
+Connect the power supply, VFO and keying signals to the transmitter.
+The output line should be connected to a 50 ohm dummy load through an SWR
+meter.
+</p>
+
+<p>
+Set the two band switches to the 40 meter position and set the VFO to 7.035 Mhz.
+An oscilloscope that is lightly connected to pin 5 (grid)
+of the 6L6 will help here.
+Apply power and activate the keying line.
+Adjust the L1 tuned circuit for a peak waveform on the oscilloscope.
+Remove the oscilloscope.
+Open the Load capacitor to the least capacitance setting.
+Adjust the Plate capacitor for peak RF power on the SWR meter.
+Adjust the Load capacitor until the RF signal just starts to drop.
+Re-adjust L1 and the Plate capacitor for peak RF output power.
+</p>
+
+<p>
+Change the VFO to 10.125 Mhz and set the two band switches to the
+30 meter position.  Repeat the above procedure while adjusting L2.
+Once L1 and L2 have been peaked, they should not need any further
+adjustment.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+A ham radio license is required to transmit in the ham radio bands.
+Connect the transmitter to an antenna such as a 40 or 30 meter dipole, set the
+VFO to the desired frequency and adjust the pi filter for a good match
+(most RF, best SWR) to the antenna.
+For the lowest harmonic output, adjust the Plate capacitor to the peak RF
+power output, then trim in the direction of more capacitance until the power
+level just starts to drop.
+The Load capacitor should be adjusted from least to most capacitance,
+look for the point where the forward power just starts to drop off.
+The load capacitor may have a peaking response depending on the
+antenna used.
+</p>
+
+<p>
+Once the transmitter has been adjusted, find an unused frequency and
+start calling CQ until you get a response, or answer another ham who
+is calling CQ.
+The QSK capabilities of this transmitter make operation effortless
+and fun. 
+</p>
+
+<HR>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

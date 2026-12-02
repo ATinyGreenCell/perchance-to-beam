@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>03529 [alt-beam] Re: Tricore info question</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #03529</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'Jean auBois'" aubois@&#8230;, beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Sat, 22 May 1999 09:47:12 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Tricore info question
+<BR>
+<BR>
+<BR>
+	Hello Jean,<BR>
+<BR>
+Sorry for the chopped up thread, I have been to busy to follow up quickly on<BR>
+some earlier comments by Brock and Dennison.<BR>
+<BR>
+You are absolutely right about the effect of phase shift on negative<BR>
+feedback. That is the clue! <BR>
+<BR>
+There are two main causes of HF oscillation: <BR>
+<BR>
+1. HF oscillation through feedback from poor layout or supply filtering,<BR>
+which creates an inadvertent HF feedback paths<BR>
+2. HF oscillation through the normal feedback components that also sustain<BR>
+stable low frequency processes and is the deliberate feedback path.<BR>
+<BR>
+What ever the reason, HF oscillation is caused by feedback of signals phase<BR>
+shifted by 360 degrees within the gain bandwidth of the amplifiers. <BR>
+<BR>
+HF oscillation caused by poor layout etc can occur in all Nv cores but "main<BR>
+feedback path" HF oscillation is a stable and predictable process which<BR>
+always occur in odd numbered Nv cores and which Tilden has (apparently and<BR>
+aptly) named "supersaturation". It occurs because odd number Nv cores have<BR>
+180 degree shift from the sum of all inversions which when added to the<BR>
+phase shift caused by propagation delays provides the required 360 degree<BR>
+shift for "in-phase" positive feedback. <BR>
+<BR>
+Type 1 HF feedback occurs mostly in linear devices such as the HC240 will<BR>
+also oscillate from local feedback of individual inverters when the inputs<BR>
+are in the linear region.<BR>
+This is particularly the case with plug-in prototyping breadboards which<BR>
+have a fair amount of capacitance between sockets. For linear devices, this<BR>
+HF oscillation is a sinusoidal waveform which can be steady state or occur<BR>
+in bursts during transition through the linear region. <BR>
+<BR>
+Type 2 HF oscillation generally occurs only in odd numbered Nv cores and is<BR>
+strongly depended on the gain bandwidth and type of amplifier. The use of<BR>
+linear devices in odd number cores requires very careful control of<BR>
+gain/bandwidth and spurious feedback. I recommend that linear devices should<BR>
+be avoided for odd number Nv applications.<BR>
+<BR>
+I do recommend the use of 74HC14 Schmitt triggers which have hysteresis<BR>
+preventing linear feedback and which are therefore not prone to spurious HF<BR>
+oscillation making them the best choice for all microcores. One might say<BR>
+that Schmitt triggers have a limited "phase/space" potential for feedback<BR>
+oscillation. <BR>
+<BR>
+This "supersaturation" of HF processes can be quite useful. Take the simple<BR>
+case of a 3 stage Schmitt trigger ring oscillator with the output of one<BR>
+stage connected directly to the input of the next. Such a device oscillates<BR>
+at a characteristic frequency set by the gain bandwidth. In this case, the<BR>
+frequency is limited by the propagation delays of the 3 stages. For a 74HC<BR>
+device the HF frequency is around 15 Mhz at 5V and for a 74C14 the frequency<BR>
+is 3 MHz at 12V. The output is a "squarewave", with each output waveform<BR>
+shifted by 120 degrees. This is the basic 3 phase oscillator mentioned for<BR>
+driving the Mighty Mo brushless motors. Of course the natural propagation<BR>
+delay frequency of 15MHz would drive the motor at several mega RPM<BR>
+(depending on the number of poles) which is too fast even for the MightyMo<BR>
+=) . <BR>
+<BR>
+To control the frequency of a ring oscillator, we have to control the gain<BR>
+bandwidth of each stage and that can be done by varying the power supply<BR>
+voltage (Vdd). The TI HC data book gives an example of such a circuit. The<BR>
+result is a very simple HF VCO which can be used for numerous applications.<BR>
+<BR>
+Unlike the useful application of the HF VCO, HF oscillation in Nv cores is<BR>
+generally undesirable and must be suppressed.<BR>
+<BR>
+For 3Nv cores made from 74HC14 which have the 3 possible valid process<BR>
+states (0, 1 and HF supersaturation), the simple addition of a small cap (ie<BR>
+1000pf) from any one Nv bias point to ground is generally enough to control<BR>
+the HF loop gain for 74HC14 devices and is a simple supersaturation PNC for<BR>
+Tricore/3 phase generators. <BR>
+<BR>
+As a general solution dealing with odd number Nv core HV supersaturation as<BR>
+well as the more familiar LV saturation, the conventional NuPNC or the<BR>
+inline NvPNC ( as discussed in the Pentacore) are recommended establishing<BR>
+a single process in the core.<BR>
+<BR>
+As a foot note:<BR>
+<BR>
+the number of diodes used in the Pentacore NvPNC to suppress "excess"<BR>
+processes can be reduced to just one. <BR>
+<BR>
+enjoy<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Jean auBois [SMTP:aubois@&#8230;]<BR>
+> Sent: Friday, May 21, 1999 10:28 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: RE: Tricore info question<BR>
+> <BR>
+> At 7:10 AM -0000 5/21/99, Wilf Rigter wrote:<BR>
+> > and 3 processes at very high frequency.<BR>
+> <BR>
+> I believe that all of the Nv loop devices can exhibit this high-frequency<BR>
+> response, a condition that Tilden calls supersaturation or some such.<BR>
+> Comments have been made by beginners for quite some time about a condition<BR>
+> where their microcore or hexcore shows all LEDs lit, but dimly. If they<BR>
+> happened to have touched the chip (presumably a '14 of some sort) they'd<BR>
+> also find that it gets hot pretty quickly (at least for true TTL there is<BR>
+> a<BR>
+> point somewhere between turn-on and turn-off of the output where both<BR>
+> transistors are mostly conducting for a moment... at high frequency, this<BR>
+> results in a fair amount of power being used). Confirming what Wilf<BR>
+> states, the waveform is very high frequency.<BR>
+> <BR>
+> This isn't terrifically surprising, however -- an Nv neuron is a<BR>
+> high-frequency pass filter followed by a pretty fast inverter. The filter<BR>
+> & the inverter produce just the right amount of phase shift to support<BR>
+> high<BR>
+> frequency oscillation.<BR>
+> <BR>
+> Hooray for PNCs?<BR>
+> <BR>
+> <BR>
+> jab<BR>
+> <BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

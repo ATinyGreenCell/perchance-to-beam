@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>12873 [alt-beam] Re: FRED tutorial</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #12873</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Richard Weait crs0274@&#8230;
+<BR><B>Date:</B> Fri, 31 Mar 2000 18:26:46 -0500
+<BR><B>Subject:</B> [alt-beam] Re: FRED tutorial
+<BR>
+<BR>
+<BR>
+	At 11:47 AM 3/31/00 -0800, you wrote:<BR>
+>On the subject of the 1381 SE, I'm playing with it with a 3 vt battery <BR>
+>pack using the J version. I can get it to trigger OK, but it never <BR>
+>resets. The docs I could find state something about the resistance in the <BR>
+>motor eventually reseting the transisters.<BR>
+<BR>
+Hi Ken,<BR>
+<BR>
+The 1381 will reset when the input voltage drops below the<BR>
+acceptable voltage threshold. This happens all the time<BR>
+when you use a solar cell. :-) With a battery, the 1381 will<BR>
+stay triggered until the battery runs down. Then it won't<BR>
+trigger again.<BR>
+<BR>
+Simulate a solar cell like this:<BR>
+<BR>
+.---/\/\/\---> >---o--- . . .<BR>
+| 1K |<BR>
+| + |<BR>
+----- | C<BR>
+--- ---<BR>
+----- ---<BR>
+--- |<BR>
+| |<BR>
+| |<BR>
+`------------> >---o--- . . .<BR>
+<BR>
+Pretend | Main circuit . . . circuit continues<BR>
+Solar Cell | Storage Capacitor<BR>
+<BR>
+The resistor limits the amount of current coming from the<BR>
+battery pack to a few milliamps. That causes a slowly rising<BR>
+voltage on the main capacitor. When the voltage gets high<BR>
+enough, your 1381 (not shown) triggers. That makes the motor<BR>
+run, which lowers the voltage on the storage capacitor faster<BR>
+than the battery raises it. The voltage drops to below the<BR>
+threshold. The 1381 shuts the circuit off, and we start again.<BR>
+<BR>
+Cheers,<BR>
+<BR>
+Richard.<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

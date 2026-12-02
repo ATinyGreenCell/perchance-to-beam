@@ -1,0 +1,197 @@
+<HTML>
+<HEAD>
+<TITLE>VXO FM Bug</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>VXO FM Bug</H1>
+(C) G. Forrest Cook 2010
+<p>
+<img src="VXOFMbugpix3.jpg">
+<p>
+<img src="VXOFMbug1.jpg">
+
+<p>
+June 17, 2010
+<h3>Introduction</h3>
+
+After constructing my
+<a href="http://www.solorb.com/elect/misc/SolarFMbug1/">
+Solar Powered FM Bug</a> circuit, I decided to try building an FM
+bug with a more frequency-stable oscillator.  Numerous Variable Crystal
+Oscillator (VXO) circuits have been published for ham radio receivers
+and transmitters, these are normally used for fixed frequency CW applications.
+I decided to see if it would be possible to use a varactor diode
+(voltage variable capacitor) VXO circuit to modulate the frequency of
+a crystal oscillator with an audio signal.
+<p>
+
+The frequency deviation of a VXO is relatively small, and most inexpensive
+crystals resonate at frequencies below 30Mhz.
+By taking a 24 MHZ crystal and quadrupling
+the frequency with frequency doubler circuits, a quadrupled frequency deviation
+can also be achieved.  It might be worthwhile to try different varactor
+diodes, I used the MV1041 because it was I had some in my parts collection.
+<p>
+
+The cascaded frequency doubler sounded like a fairly straightforward circuit
+to design, but actually making it work took a number of attempts
+and many circuit modifications.
+The book <i>Solid State Design for the Radio Amateur</i> by
+Wes Hayward (W7ZOI) and Doug DeMaw (W1FB)
+provided some excellent background on transformer-based frequency doubler
+circuits that operate in the VHF range.
+<p>
+
+A common 24Mhz microprocessor crystal can be quadrupled to produce a
+96Mhz signal, this is right in the middle of the FM broadcast band.
+Other common crystals in the range of 22-27Mhz can be used to produce
+signals in other parts of the FM band, common crystal frequencies include
+24.0, 25.0, 26.0 and 27.0 Mhz.  Variations on this circuit could
+be used to produce signals on amateur radio bands such as 144Mhz.
+Note that modern digital-tuned FM receivers only cover 200Khz steps
+such as 95.9 and 96.1Mhz, if you want the transmitter to work on
+an official frequency, it may be necessary to purchase a custom crystal.
+An analog receiver has no such frequency limitation, just pick a frequency
+that is not too close to any local broadcast transmitters.
+
+
+<h3>Theory</h3>
+
+The Electret microphone is biased with a 15K resistor, the resistor value
+may need to be changed to optimize the gain and noise for your particular
+electret mic.  The microphone signal is amplified by a 2N3904 audio amplifier.  This audio signal is DC isolated with a 100nF capacitor
+and RF bypassed with a 1nF capacitor.  The two 100K resistors provide
+a 6V nominal bias for the MV1041 varactor diode, the audio signal
+shifts the bias voltage above and below 6V to change the varactor's
+capacitance.  The varactor capacitance shifts the 24MHZ crystal
+oscillator's frequency and produce frequency modulation.
+<p>
+
+The crystal oscillator circuit uses the Colpitts configuration and L1
+and the two capacitors connected to the capacitor form a circuit that
+resonates at 24Mhz.  A careful observer may note that the two capacitors
+are grounded, but L1 is connected to +12V, the 100nF capacitor on the upper
+side of L1 shorts RF on the +12V line to ground, so the the coil and
+capacitors are effectively a parallel resonant circuit.  Grounding the
+variable capacitor provides a better physical mounting.
+<p>
+
+The 24Mhz RF signal is coupled to T1 via a 300pF DC blocking capacitor.
+T1, a trifiliar wound Amidon T50-6 toroid core, and the two 2N2222A
+transistors form an active doubler circuit.
+The 33K resistor on the toroid provides base bias for the transistors and
+the 10nF capacitor provides an RF path to ground for the T2 secondary center
+tap.
+One transistor conducts on the positive half of the 24Mhz wave and the
+other conducts on the negative half of the wave.  The two signals are
+effectively ORed together to produce a 48Mhz signal.  The collector
+side of the two transistors has a tuned circuit that resonates at 48Mhz
+so that the stage produces a nice sine wave with minimal harmonics.
+The output of the first active doubler is tapped off of the output
+coil and fed to the next active doubler.
+<p>
+
+The second active doubler is essentially the same as the first, except
+that it converts 48Mhz to 96Mhz and its output is tuned to 96Mhz.
+An Amidon T30-10 powedered iron toroid core was used for transformer T2,
+it is important to use this type of core material
+for proper operation at this frequency.
+<p>
+
+The 96Mhz output from the second active doubler is fed to the final 96Mhz
+tuned amplifier stage.  This stage amplifies the signal and filters
+out more harmonic energy with the tuned circuit on the collector.
+The output of the 96Mhz tuned amp is
+DC bypassed through a 1nF capacitor and fed to the antenna via
+L5.  L5 is a loading coil for matching the amplifier's output to a short
+whip antenna.
+
+
+<h3>Specifications</h3>
+<ul>
+ <li>Output Frequency: 96 Mhz, set by crystal
+ <li>Input voltage: 12VDC nom.
+ <li>Operating current: 110mA @12VDC
+ <li>DC input to RF amp: 325mW
+ <li>RF output power: 150mW (approx.)
+</ul>
+
+<h3>Construction</h3>
+
+The prototype circuit was built using the "dead bug" construction method,
+grounded parts were soldered to a blank copper circuit board and
+connections were soldered between the parts as required.  A perforated
+prototype circuit board or custom-designed circuit board could also be used.
+Keep all leads as short as possible since this circuit operates in the
+VHF range.
+
+
+<h3>Alignment</h3>
+
+A 100Mhz or faster oscilloscope with a 10x probe is recommended for aligning
+this circuit.  A spectrum analyzer is even better if you have access to one.
+Keep in mind that at 48Mhz and 96Mhz the scope probe will have a significant
+effect on the displayed waveform.
+When properly adjusted, the nearest harmonics will be more than 40db below
+the 96Mhz signal.
+<p>
+
+Center the two balance trimmers on the doubler circuits.
+Connect the scope to the VXO collector and adjust the stage's
+peaking control for the largest sine wave.
+Connect the scope to the collector of the 48Mhz tuned amp and adjust the next
+peaking conntrol for the largest sine wave.  Connect the scope to the
+collectors of the active doubler and adjust the stage's peaking control 
+for the largest sine wave.
+<p>
+
+Connect a 50 ohm resistive load to the antenna terminals and
+connect the scope across the 50 ohm load.
+Adjust the 96Mhz tuned amp's peaking control for the largest sine
+wave.  Leave the scope on the antenna terminals and fine tune all of
+the previous adjustments for the highest signal.
+Adjust the two trimmers across L5 for the highest signal.
+Adjust the two balance trimmers for the most even waveform.
+
+<h3>Use</h3>
+
+Apply 12VDC to the circuit, tune the signal in with an analog dial FM
+receiver and listen to whatever the microphone picks up.
+Use resonant antennas for both the transmitter and receiver for the
+best results.  This circuit takes a fair amount of current to operate.
+If you want to power the bug from a battery, use a 3 to 7 amp-hour
+lead-acid gell cell for a reasonably long operating time.
+Be sure to include a fuse between the battery's + terminal and the
+transmitter.
+
+<HR>
+<a href="http://www.solorb.com/elect/"><b>Back</b></a>
+to FC's Electronic Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

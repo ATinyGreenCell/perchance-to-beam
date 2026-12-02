@@ -1,0 +1,258 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>07388 [alt-beam] Re: Cleaner Robots</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #07388</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Senior kyled@&#8230;
+<BR><B>Date:</B> Fri, 05 Nov 1999 08:58:17 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Cleaner Robots
+<BR>
+<BR>
+<BR>
+	What an awesome idea! I thought that would be the answer... WE'RE not<BR>
+programmed :)<BR>
+<BR>
+Kyle<BR>
+<BR>
+Victor Snesarev wrote:<BR>
+> <BR>
+> Senior wrote:<BR>
+> <BR>
+> > Jason Chang wrote:<BR>
+> ><BR>
+> > > Hi all :)<BR>
+> > ><BR>
+> > > I've been trying to build some robots to clean up my room, and for this,<BR>
+> > > I'm using recycled RC cars. the control circuits are fine, basically i'm<BR>
+> > > using 2 head circuits back to back,(one head for left control, another for<BR>
+> > > right control) and it follows a preset path of IR beacons. The whole bot<BR>
+> > > works fine on the whole, but i realised something. the power supply to the<BR>
+> > > bot may not be sufficient. :P Any Ideas on a suitable power source?<BR>
+> > ><BR>
+> > > I've thought of placing some recharging stations all around. But would that<BR>
+> > > mean that the robots would not seek out the IR Beacons but the power<BR>
+> > > source instead?<BR>
+> > > any ideas on how to overcome this?<BR>
+> ><BR>
+> > Hey Jason! :)<BR>
+> > Well, do they need to follow a preset path? Cuz I'm making a vacuum bot<BR>
+> > for my tile kitchen (A real vacuum mind you! :) and I decided that if I<BR>
+> > just had it kinda go randomly around than in the five hours it cleans it<BR>
+> > must get prety much everywhere.<BR>
+> <BR>
+> [snip]<BR>
+> <BR>
+> A professor that's in charge of a robotics class here at University of Florida<BR>
+> was telling his microprocessor apps. class how they've conducted an experiment<BR>
+> with a cleaner-type robot. They put an LED on top of it, and let it run overnight<BR>
+> in a room with some commonplace obstacles while having a camera with an open<BR>
+> shutter sitting on the ceiling all night. So, a robot with some kind of preset<BR>
+> pattern programmed into it did worst in covering the room than a robot that just<BR>
+> had random response to obstacle avoidance.<BR>
+> <BR>
+> Cheers<BR>
+> <BR>
+> Victor<BR>
+<BR>
+ <BR>
+	<BR>
+	7389	Fri, 05 Nov 1999 12:04:46 -0600	[alt-beam] Re: PS HEAD V2	beam@&#8230;	Brad Guillot <mach50@&#8230;>	for every one on the ps head project,<BR>
+i was digging and found this in the archives<BR>
+it doesn't have the circuitry for the fled,<BR>
+but it has a very indepht description of the operation of the circuit.<BR>
+it helped me understand the operation of the circuit alot better<BR>
+later<BR>
+brad<BR>
+<BR>
+Wilf Rigter wrote:<BR>
+> <BR>
+> Prodded by Justin, here is an updated and tested version of the Power_Smart<BR>
+> head circuit complete with a description of operation.<BR>
+> <BR>
+> The Power_Smart Head V2 - 9/99 - wilf rigter<BR>
+> <BR>
+> NOT A BICORE<BR>
+> <BR>
+> The basic BEAM head is a tried and proven design with a substantial number<BR>
+> of working units posted at various websites. However the conventional bicore<BR>
+> head circuit is difficult to adjust to operate over a wide range of light<BR>
+> conditions and is notorious for high power consumption. The switching losses<BR>
+> are significant, because the bicore is continually reversing the motor<BR>
+> current. In fact, current required for a motor in a bicore head is almost<BR>
+> double that needed with the motor connected straight to the power supply.<BR>
+> Moreover the circuit consumes power even when the head is locked on and not<BR>
+> moving.<BR>
+> <BR>
+> HIGH/LOW/OSCILLATE<BR>
+> <BR>
+> The Power_Smart (PS) head , as the name implies, was designed to address<BR>
+> these problems while maintaining the same simple "freeformable" circuit<BR>
+> layout and similar components. The PS circuit uses what could be called a<BR>
+> modified bicore oscillator but which I will call the High/Low/Oscillator<BR>
+> (HLO). This is in fact a textbook CMOS oscillator with a voltage<BR>
+> controlled Pulse Width Modulation input. This PWM control input is simply a<BR>
+> 1M resistor connected on one side to a voltage source (in this case the<BR>
+> midpoint of two photo sensors ) and connected on the other side to bias<BR>
+> point of the oscillator timing components (U1-pin2). Two photo sensors use<BR>
+> reasonably well matched photodiodes or light depended resistors to form a<BR>
+> voltage divider (or half bridge), with the voltage at the midpoint close to<BR>
+> 1/2 Vcc when the light on each sensor is balanced. This 1/2 Vcc voltage is<BR>
+> near the input switching threshold of standard 74HC240 (not HCT) logic. The<BR>
+> control range was designed so that when the photo sensors are balanced,<BR>
+> the oscillator produces a square wave with 50% duty cycle. When unbalanced,<BR>
+> the duty cycle changes between 0% or 100% (full reverse to full forward).<BR>
+> The two complementary outputs of the HLO are connected to the inputs of a<BR>
+> bipolar pulse generator.<BR>
+> <BR>
+> A CHANGE OF PHASE<BR>
+> <BR>
+> The HLO is followed by the Nv/Nu (2N1) bipolar pulse generator. The 2N1 uses<BR>
+> two capacitors and one resistor. The produces positive going AND negative<BR>
+> going pulses with a pulsewidth about half the period of the HLO output. For<BR>
+> the duration of the pulse width the output of the 2N1 is in phase with the<BR>
+> resistor signal. If that signal is longer than the pulse width, the 2N1<BR>
+> output changes to the inverse of the resistor signal. Since the resistor<BR>
+> input signal and the 2N1 output are connected through a driver stage to the<BR>
+> motor, it is the difference (out of phase) between these two signals which<BR>
+> cause the motor current and rotation. Therefore a steady state signal<BR>
+> applied to the 2N1 resistor input, when the sensor bridge is greatly<BR>
+> unbalanced, will cause continuous rotation. When the sensor bridge is<BR>
+> balanced and HLO oscillator produces a 50% duty cycle (squarewave), there<BR>
+> is no difference signal developed between the 2N1 input and output and the<BR>
+> motor does not rotate. When a HLO output is a pulse width modulated<BR>
+> oscillation, the 2N1 circuit produces a pulse train phaseshifted with<BR>
+> respect to the input signal with a pulse width difference which is<BR>
+> proportional to the sensor bridge imbalance. This difference signal is a PWM<BR>
+> signal the causes slow rotation of the motor when the sensor bridge is<BR>
+> slightly unbalanced.<BR>
+> <BR>
+> TWO NEURONS IN ONE<BR>
+> <BR>
+> The Nv/Nu (2N1) circuit in one sense combines the functions of both types<BR>
+> of neurons. Normally a Nu integrates a signal applied to the resistor with<BR>
+> the capacitor grounded. A Nv differentiates a signal applied to the<BR>
+> capacitor with the resistor grounded. The Nv/Nu stage applies signals to<BR>
+> both the capacitor and the resistor. A second capacitor and second inverter<BR>
+> is used to provide positive feedback to overcome the common problem of<BR>
+> linear inverter high frequency oscillation as a Nu input voltage passes<BR>
+> through the linear region. The driving outputs also act as virtual grounds<BR>
+> for the respective capacitor and resistor. (note that the earlier power<BR>
+> smart head used just one 240 stage for the Nv/Nu neuron resulting in bursts<BR>
+> of high frequency oscillations especially when using the preferred 74AC<BR>
+> logic) .<BR>
+> <BR>
+> HUNTING/SEEKING/TRACKING<BR>
+> <BR>
+> When there is a strong light source off-center from the photo sensor's line<BR>
+> of sight, the midpoint of the sensor bridge is strongly unbalanced. This<BR>
+> causes the PWM control input to saturate (full forward or reverse) and the<BR>
+> oscillator output no longer pulses but stays high or low depending if the<BR>
+> control voltage is higher or lower than the linear region. In this saturated<BR>
+> state, the motor is driven continuously left or right, turning the photo<BR>
+> sensors towards the light source . This provides a feedback servo loop<BR>
+> driving the motor to balance the light level on the sensors until the<BR>
+> control voltage is restored to 1/2Vcc. While the oscillator is saturated,<BR>
+> all power is continuously (efficiently) applied to the motor without the<BR>
+> switching losses common in Bicore designs.<BR>
+> <BR>
+> BUFFERIN/BUFFEROUT<BR>
+> <BR>
+> The output of the HLO and the Nv/Nu stages are buffered with 2 parallel<BR>
+> inverters each and these can directly drive a small gear motor of the BG<BR>
+> Micro type. If more power is needed then I recommend using a complementary<BR>
+> mosfet h-bridge to source and sink up to 1A with low losses. With a heavy<BR>
+> duty motor and the more powerful mosfet h-bridge, a PS head can be used to<BR>
+> position a camera or other device (ie an electromagnetic BB gun : you'll<BR>
+> shoot your eye out!).<BR>
+> <BR>
+> ONE MORE TIME<BR>
+> <BR>
+> To recap, the HLO generates a High or a Low output when the photo sensor<BR>
+> bridge is unbalanced and Oscillates when each photo sensor receives roughly<BR>
+> the same light. The complimentary outputs of the HLO connect to the inputs<BR>
+> of a Nv/Nu stage which generates pulses when the HLO oscillates. The motor<BR>
+> driver consists of a buffered bridge connected to one HLO output and the<BR>
+> Nv/Nu output. The bridge drives the motor in one direction or the other when<BR>
+> the photo sensors are unbalanced. When the photo sensors are slightly<BR>
+> unbalanced, the motor driver produces narrow pulses (reduced power) to nudge<BR>
+> the head position towards the balanced condition. When both photo sensors<BR>
+> are equally illuminated, the HLO oscillates width 50% dutycycle square wave<BR>
+> output. At this frequency and duty cycle, the Nv/Nu stage generates pulses<BR>
+> which are precisely in phase with the HLO output. Therefore the bridge<BR>
+> outputs are the same polarity, the motor is stopped and the brake is on.<BR>
+> This is a low power standby mode which requires just 1 ma of supply current.<BR>
+> <BR>
+> 240 or not 240<BR>
+> <BR>
+> Since only 6 inverters are needed for the PS head, it is also possible to<BR>
+> make a PS head using only one 74HC04 chip and MOSFET h-bridge or for small<BR>
+> motors, use just a single 74AC04 chip. For a 2DOF PS head just duplicate the<BR>
+> circuit and add another motor.<BR>
+> <BR>
+> AN EYE FOR AN EYE<BR>
+> <BR>
+> I recommend installing red and green LEDs connected in reverse parallel<BR>
+> across the motor to indicate direction of motor rotation providing visual<BR>
+> feedback.<BR>
+> <BR>
+> X MARKS THE SPOT<BR>
+> <BR>
+> Although not shown in the schematic, an auxiliary IR LED can be mounted on<BR>
+> the head to provide an active IR SPOTLIGHT. The LED current can be also be<BR>
+> synchronously Pulse Width Modulated to increase IR brightness while<BR>
+> reducing overall power consumption. When using the IR SPOT, make sure the<BR>
+> head is far from reflective walls, etc since the head will lock on any<BR>
+> nearby object reflecting the IR beam.<BR>
+> <BR>
+> That's it for now: but remember feedback is always welcome here.<BR>
+> <BR>
+> enjoy<BR>
+> <BR>
+> wilf<BR>
+> <BR>
+> <<SM_HEAD2.gif>><BR>
+> <BR>
+> Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+> tel: (604)590-7493<BR>
+> fax: (604)590-3411<BR>
+> <BR>
+> ------------------------------------------------------------------------<BR>
+> Name: SM_HEAD2.gif<BR>
+> SM_HEAD2.gif Type: GIF Image (image/gif)<BR>
+> Encoding: base64<BR>
+__________________________________________<BR>
+NetZero - Defenders of the Free World<BR>
+Get your FREE Internet Access and Email at<BR>
+<A HREF="http://www.netzero.net/download/index.html">http://www.netzero.net/download/index.html</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	7390	Fri, 5 Nov 1999 13:31:05 -0600	[alt-beam] (OT) can't surf my own pond	<beam@&#8230;>	"cbrenizer" <cbrenizer@&#8230;>	anybody have a sec to check my page. the isp guys say they can pull it up<BR>
+but i can't. i get http error 404, file not found. i can get their page,<BR>
+yahoo, etc... just not my own.<BR>
+<BR>
+www.trib.net/~cbrenizer<BR>
+<BR>
+should only be a single link and nothing else on the page, no graphics or<BR>
+text....(i know, kind of a sad homepage but i that's not the point.) so you<BR>
+don't have to go into the site. just let me know if you do or don't get the<BR>
+error, off list. thanks!<BR>
+<BR>
+i don't think my isp will believe me unless i get further proof that i'm not<BR>
+being stupid....of course that leaves me wide open if no one else has<BR>
+trouble doing it...<BR>
+<BR>
+&THORN;-:<BR>
+opcodejoe@&#8230;<BR>
+ICQ# 11118760<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

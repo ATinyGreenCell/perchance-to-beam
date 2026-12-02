@@ -1,0 +1,167 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09733 [alt-beam] Re: The 240 microcore - was Bicore question</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09733</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Wed, 2 Feb 2000 23:58:08 -0800
+<BR><B>Subject:</B> [alt-beam] Re: The 240 microcore - was Bicore question
+<BR>
+<BR>
+<BR>
+	Glad you like it.<BR>
+<BR>
+Live bug/legs down. The 240 microcore layout is shown viewed form the top<BR>
+with IC pin 1 marked for reference. <BR>
+<BR>
+The "arrow" symbol is a conventional ground symbol. All pins with that<BR>
+symbol should be connected to ground. The 1G and 2G pins are the tri-state<BR>
+enable inputs for the 2 groups of 4 buffers which are active when the<BR>
+corresponding enable pin is grounded.<BR>
+<BR>
+Make sure you use the revised schematics since the original drawings showed<BR>
+the diodes in backwards. The cathodes of the two diodes should be connected<BR>
+to the two buffer outputs so that an active low output will neutralize the<BR>
+secondary process and reset the saturated state of a microcore ie only one<BR>
+process can be active in the microcore.<BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: adam-m [SMTP:robotbreeder@&#8230;]<BR>
+> Sent: Wednesday, February 02, 2000 10:43 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: RE: The 240 microcore - was RE: Bicore question<BR>
+> <BR>
+> Incredible!<BR>
+> <BR>
+> Wilf, stupid newby questions: pins down or deadbug? Why the different<BR>
+> grounds? (arrow) 1G, 2G ??<BR>
+> <BR>
+> Will try this soon!<BR>
+> <BR>
+> <BR>
+> -----Original Message-----<BR>
+> From: owner-beam@&#8230; [mailto:owner-beam@&#8230;]On<BR>
+> Behalf Of Wilf Rigter<BR>
+> Sent: Tuesday, February 01, 2000 7:46 PM<BR>
+> To: 'beam@&#8230;'<BR>
+> Subject: The 240 microcore - was RE: Bicore question<BR>
+> <BR>
+> <BR>
+> And they said it couldn't be done!<BR>
+> <BR>
+> Here is a tested 74HC240 microcore (no not a bicore) circuit which behaves<BR>
+> just like a 74HC14 type microcore and motor driver combined. I have bench<BR>
+> tested the circuit with small lens motors and VCR ejector motors. Stalling<BR>
+> the motors by hand produces a slightly shorter pulse duration but<BR>
+> otherwise<BR>
+> the circuit just keeps on ticking. The motion of the motors is the<BR>
+> characteristic non-overlapping microcore sequence. The circuit is similar<BR>
+> to the "quasi microcore" design I reported some time ago.<BR>
+> <BR>
+> The new 240 uCore circuit is similar to a microcore but uses normal HC240<BR>
+> inverters instead of Schmitt triggers. Such a linear microcore circuit<BR>
+> normally would not work but this problem is overcome by adding positive<BR>
+> feedback from the non-inverted motor driver outputs using a capacitor.<BR>
+> This<BR>
+> positive feedback speeds up the transition through the linear region using<BR>
+> what I call AC hysteresis. Assuming a switching threshold of 1/2Vdd, the<BR>
+> ratio of C1/C2 must be greater than 2 and the time constant will be<BR>
+> proportional to R*(C1+C2) since the bias point input voltage will clamp at<BR>
+> Vdd on the positive edge of the input signal. Note the location of the C1<BR>
+> caps, some of which are mounted between pins on the solder side of the<BR>
+> chip.<BR>
+> The two diodes (which can be any type 1N914/1N4448 etc) provide an<BR>
+> automatic<BR>
+> PNC function, far simpler and easier to use than the old Nu type PNC<BR>
+> circuit. The layout of this circuit would appear to lend itself very well<BR>
+> to<BR>
+> freeforming. If possible, I will try to incorporate a reverser function<BR>
+> to<BR>
+> this circuit without adding (many) more parts unless someone beats me to<BR>
+> it<BR>
+> of course.<BR>
+> <BR>
+> enjoy<BR>
+> <BR>
+> wilf<BR>
+> <<240UCOR1.gif>> <<240UCORE.gif>><BR>
+> > -----Original Message-----<BR>
+> > From: Phillip A. Ryals [SMTP:phillip@&#8230;]<BR>
+> > Sent: Sunday, January 30, 2000 9:21 AM<BR>
+> > To: beam@&#8230;<BR>
+> > Subject: Re: Bicore question<BR>
+> ><BR>
+> > > Ok I'm feed up with trying to make a Microcore walker.<BR>
+> > > Ao I've turned to the bicore.<BR>
+> ><BR>
+> > Thanks what I'm screaming! I've made two m/s bicore walkers, and<BR>
+> decided<BR>
+> > to<BR>
+> > go to the microcore. I thought it would act more along the lines of<BR>
+> what<BR>
+> > I<BR>
+> > wanted it to do.<BR>
+> ><BR>
+> > I breadboard it, and it works fine. I solder it all together, and it<BR>
+> > refuses to work. I've checked all my solder joints, and made sure<BR>
+> > everything's touching where it should, but I still can't manage a<BR>
+> working<BR>
+> > model. All I'm left with now, is perhaps that I ruined the chip with<BR>
+> > heat.<BR>
+> > Are the 14's more sensitive than the 240's? I'm using one of those<BR>
+> > universal PCB's, and I soldered all the pins of the 14 at once. Is that<BR>
+> a<BR>
+> > problem? I haven't had a problem doing it that way with 240's and<BR>
+> 245's,<BR>
+> > so<BR>
+> > I figured I could get away with it.<BR>
+> ><BR>
+> > Any suggestions?<BR>
+> ><BR>
+> > -phillip<BR>
+<BR>
+ <BR>
+	<BR>
+	9734	Wednesday, 2 February 2000 11:24	Re: Nifty little bug program	beam@&#8230; <beam@&#8230;>	jester96beam@&#8230; <jester96beam@&#8230;>	<BR>
+>Ah yes. I downloaded this program a while ago. It's great, and very<BR>
+addictive. I do wish the guy would finish it though, I've already beaten the<BR>
+game several times.<BR>
+><BR>
+>Anyone who hasn't tried this should do so. It's great fun (and almost BEAM<BR>
+related, too :-)<BR>
+><BR>
+>Chris<BR>
+><BR>
+> ---- you wrote:<BR>
+>> Hello there all!<BR>
+>><BR>
+>> A lurking friend of mine sent me this link the other day. There you can<BR>
+find a "game" called BUGBRAIN. Very cool neural programming sharware! I<BR>
+love it and it helps with understanding how to make more complex Nv and Nu<BR>
+networks.<BR>
+>><BR>
+>> Check it out! Thanks to Sam (samn7)!<BR>
+>><BR>
+>> Richard Caudle<BR>
+>> www.geocities.com/frankendaddy<BR>
+>> Home ICQ - Frankendaddy<BR>
+>><BR>
+>> Guardians of the sacred words: Nee, Ptang, and NeeWhon!<BR>
+><BR>
+><BR>
+>---------------------------------------------------<BR>
+>Get free personalized email at <A HREF="http://www.iname.com">http://www.iname.com</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,153 @@
+<HTML>
+<HEAD>
+   <TITLE>PROHEADv1</TITLE>
+</HEAD>
+<BODY>
+<CENTER>PROHEAD - PROPORTIONAL HEAD CONTROLLERS
+
+<P>02/07/01 - wilf rigter</P></CENTER>
+
+<P>&nbsp;</P>
+
+<P>INTRODUCTION</P>
+
+<P>The ProHead - v1 circuit shown in Figure 1 is an unusual voltage
+controlled symmetry oscillator (VCSO) with a control range of 0V-Vcc.
+The frequency is relatively independent of the absolute light level.
+The pulses are equal&nbsp; duration when the control voltage is at
+Vcc/2. With this symmetrical square wave the average DC output
+voltage at Vcc/2. When driven by a symmetrical square wave,&nbsp; the
+difference of the average DC voltage between two complementary
+outputs is zero and with these outputs connected across a motor
+winding the average motor rotation is also zero and motor current is
+reduce to the minimum. This is the condition when the light on the
+two photo sensors is balanced&nbsp; and is represented by the
+"centered" waveform .<BR>
+&nbsp;</P>
+
+<P>&nbsp;</P>
+
+<CENTER><IMG SRC="ProHead1.gif" WIDTH=535 HEIGHT=468 ALIGN=bottom>
+
+<P>Figure 1</P>
+
+<P>&nbsp;</P></CENTER>
+
+<P>A simple LDR or PD photo sensor bridge connected between 0V and
+Vcc with equal light level on the two sensors has an output voltage
+at the midpoint equal to Vcc/2 . This is precisely the level required
+by the VCSO for zero motor rotation. When the light level on the two
+sensors is unequal, an error voltage is generated at the bridge
+output equal to the actual voltage at the midpoint&nbsp; minus Vcc/2.
+As a result the duty cycle changes and a waveform is generated across
+the motor windings with a DC component&nbsp; proportional to the
+light difference. This voltage across the motor is either
+predominantly positive or negative as shown in the turn left / turn
+right waveforms. The system uses this difference signal to correct
+photo sensor the error signal and therefore the system acts like a
+"light balancing" servo mechanism or HEAD with one degree of freedom
+(1DOF). Because the output signal is proportional&nbsp; to the light
+difference, the motor rotation slows when approaching the balance
+point,&nbsp; this reduces overshoot compared to some simpler ON/OFF
+head control circuits. This can be used to advantage in 2DOF system
+where the mass and inertia of the head assembly is significant and if
+not compensated for, can lead to endless servo hunting. which
+indicates that . As a point of interest, all beam heads respond by
+balancing the light&nbsp; in the field of view of the&nbsp; two
+sensors i.e. .the head is pointed either at a bright light contrasted
+by a dark background or may simply point at a uniform background and
+happily ignore a brighter light outside the field of view.</P>
+
+<P>NON INVERTING&nbsp; BICORE</P>
+
+<P>The ProHead design is based on the non inverting bicore (NBC -
+also know as the rigter oscillator) which, as shown in Figure
+2,&nbsp; is somewhat related to the grounded bicore. The two separate
+resistor/capacitor (R/C) networks and gain stages (Nvs) are used
+independently control the ON and OFF time of the oscillator outputs.
+The outputs of the two non inverting gain stages of the NBC are
+always in phase.<BR>
+&nbsp;</P>
+
+<CENTER><IMG SRC="NBC.gif" WIDTH=447 HEIGHT=176 ALIGN=bottom>
+
+<P>Figure 2 - Grounded and Non inverting Bicores</P></CENTER>
+
+<P>Normally a head motor is driven from two out of phase signals e.g.
+the complimentary outputs of a grounded bicore) .&nbsp; In Figure 3 ,
+a 74HC240&nbsp; ProHead - v1 is shown with 4 inverters used in
+parallel as motor drivers.<BR>
+&nbsp;</P>
+
+<CENTER><IMG SRC="ProHead2.gif" WIDTH=519 HEIGHT=291 ALIGN=bottom>
+
+<P>Figure 3 - 74HC/AC240 ProHead-v2</P></CENTER>
+
+<P>In order to develop a voltage difference voltage across&nbsp; a
+motor motor&nbsp; one of the NBC outputs has to be inverted. As with
+the 74HC04 version, each of the two non inverting stages uses two
+74HC/AC240 inverters in series to provide double inversion. The two
+remaining inverters are used as&nbsp; motor drivers with the inputs
+connected as shown to provide the necessary complementary outputs.
+The tri-state enables can then be used to implement a low power
+standby mode required for solarized application.</P>
+
+<P>VOLTAGE CONTROLLED DUTY CYCLE</P>
+
+<P>Each of the two Nv neurons of the NBC has a time constant
+determined by the R/C components and by the reference voltage each
+the resistor. Since one resistor is normally referenced to 0V and the
+other to Vcc, they behave opposite to a change in reference voltage.
+The GND referenced Nv (-Nv) time constant increases when the
+reference voltage goes positive&nbsp; towards Vcc/2 but the Vcc
+referenced&nbsp; Nv&nbsp; (+Nv) time constant increases when the
+reference voltage goes negative towards Vcc/2. At Vcc/2 (or rather
+the threshold voltage of the logic chip) the pulse width approaches
+infinity. When connected with two bias resistors which limit the
+control voltage at the gain stage inputs to Vcc/2, a single control
+voltage can simultaneously influence both Nvs. When the control
+voltage is at Vcc/2 the effect is equal on both Nvs and the NBC
+output is a symmetrical square wave.&nbsp; At extreme control
+voltages of 0V and Vcc, the respective&nbsp; +Nv or -Nv time
+constants approach infinity and&nbsp; the NBC output is continuously
+at 0V or Vcc for corresponding to 0% and 100% duty cycle with respect
+to 0V referenced loads and to +100% and -100% to complementary output
+loads such as the head motor.</P>
+
+<P>OTHER APPLICATIONS</P>
+
+<P>The outputs of the ProHead - v1 can also drive two separate motors
+of a wheeled photovore to provide a differential speed control
+proportional to the difference in light balance on the two photo
+sensors. As shown in the ProVore - v1 in&nbsp; Figure 3,&nbsp; a
+74HC245 non inverting buffer is used for the basic NBC and two
+complementary transistors provide the necessary inversion and current
+drive to control much larger motors. Don't let the similarity to a
+normal bicore fool you, with a good look at the schematic and some
+analysis of the signals,&nbsp; this design will reveal quite
+different circuit operation and behavior.<BR>
+&nbsp;</P>
+
+<CENTER>&nbsp;<IMG SRC="PROVORE1.gif" WIDTH=499 HEIGHT=206 ALIGN=bottom>
+
+<P>Figure 4 - ProVore - v1</P></CENTER>
+
+<P>&nbsp;<BR>
+&nbsp;<BR>
+The reversing photovore ProVore - v2 is shown in Figure 4 controlling
+two small motors with a single 74HC240 and with&nbsp; two buffers
+providing a so-called&nbsp; XOR reverser circuit.</P>
+
+<P>&nbsp;<IMG SRC="PROVORE2.gif" WIDTH=644 HEIGHT=239 ALIGN=bottom></P>
+
+<CENTER>&nbsp;
+
+<P>Figure 5 - Reversing ProVore - v2</P></CENTER>
+
+<P>&nbsp;</P>
+
+<P>enjoy</P>
+
+<P>wilf</P>
+</BODY>
+</HTML>

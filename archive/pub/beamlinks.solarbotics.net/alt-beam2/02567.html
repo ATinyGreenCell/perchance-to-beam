@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02567 [alt-beam] Re: PNC problems.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02567</CENTER></H2>
+<BR>
+<BR><B>To:</B> Jakub Pietracha whraven@&#8230;
+<BR><B>From:</B> Chiu-Yuan Fang chiumanfu@&#8230;
+<BR><B>Date:</B> Thu, 22 Apr 1999 15:32:20 -0700
+<BR><B>Subject:</B> [alt-beam] Re: PNC problems.
+<BR>
+<BR>
+<BR>
+	Here's how the PNC is supposed to work.<BR>
+<BR>
+Vcc<BR>
+|<BR>
+|| 2.2M ohm resistor<BR>
+|<BR>
+| signal diode<BR>
+--(1)----inverter--(2)--|>|---(3)--- PIN 1<BR>
+|<BR>
+= 2.2 uF electro capacitor<BR>
+|<BR>
+Gnd<BR>
+<BR>
+At power up, the cap is like a short to ground so the input to the inverter (1)<BR>
+is a low. That gets inverted (2) to a high and passes through the forward<BR>
+biased diode (3). The high is applied to one neuron in the microcore and it<BR>
+eats up all the processes going around the loop.<BR>
+When the cap charges above the inverters threshold, the inverter output (2)<BR>
+flips to a low. This is blocked by the diode which effectively cuts the PNC out<BR>
+of the microcore loop. The process that was held at the neuron is released and<BR>
+starts it's merry journey around the microcore.<BR>
+<BR>
+Chiu<BR>
+<BR>
+> Jakub Pietracha wrote:<BR>
+> <BR>
+> To all of you around the world. Help !!!<BR>
+> <BR>
+> I am a beginer in BEAM. I've just built my thirst BEAM bot - a two motor<BR>
+> walker driven by a microcore of four neurons. And as you might expected I have<BR>
+> a problem with it. The microcore worked for the thirst time and the walker<BR>
+> walked perfectly but when I conected the PNC my problems begun. I've built my<BR>
+> PNC this whay:<BR>
+> <BR>
+> gnd<BR>
+> |<BR>
+> ||<BR>
+> || 2,2M ohm resistor<BR>
+> | signal diode<BR>
+> ------inverter----|>|------ PIN 1<BR>
+> |<BR>
+> = 2,2 uF electro capacitor<BR>
+> |<BR>
+> vcc<BR>
+> <BR>
+> It did something like this: at power up when the output of the PNC was high<BR>
+> two pulses were runing around the net and when it turned low two neurons<BR>
+> stayed high. When I changed the polarisation of the diode at power up two<BR>
+> neurons stayed high until the output turned low and then two pulses started<BR>
+> runing around the microcore.<BR>
+> <BR>
+> I've tryted everything: duble checked all components, used new ones, I've<BR>
+> checked all the conections, replaced the IC (74HC14), played with polarisation<BR>
+> of the diode and capacitor, tyed conecting C to gnd and R to vcc (in this<BR>
+> configuration at power up the output was low and then turned high), removed<BR>
+> all of the flux from the PCB but nothing helped. I've also tryed all types of<BR>
+> diodes that I hapened to have in my part box but they all had the same efect.<BR>
+> The timing is also not the problem I've used capacitors up to 100uF and<BR>
+> resistors up to 5 M ohms. I just dont have any clue what could go wrong. I am<BR>
+> rother advanced in electonics but it is the thirst time I am whourking with a<BR>
+> microcore and I am realy confused.<BR>
+> <BR>
+> Afthur some time I've built completly new microcore and PNC from new<BR>
+> components and a new PCB and even that didnt helped. Can anyone tel me what's<BR>
+> wrong with it? <:o)<BR>
+> <BR>
+> Afthur some time I got fed up with that PNC design and decided to find my own<BR>
+> solution:<BR>
+> <BR>
+> vcc<BR>
+> |--------------------------------<BR>
+> = 2,2uF electro |<BR>
+> | |<---<BR>
+> -----inverter-----------| PNP transistor<BR>
+> | |----------------------------ex. pin 1<BR>
+> ||<BR>
+> || 2,2 M ohm<BR>
+> |<BR>
+> gnd<BR>
+> <BR>
+> It whourks but I steel dont know why I had the problems with the previous<BR>
+> circuit.<BR>
+> <BR>
+> Jakub Pietracha<BR>
+> whraven@&#8230;<BR>
+> <BR>
+> Ps.<BR>
+> Please excuse my english it is not my native lenguage and I dont use it as<BR>
+> often as I would like to. Sory for all the mistakes.<BR>
+> <BR>
+<BR>
+-- <BR>
+Chiu-Yuan Fang<BR>
+chiumanfu@&#8230;<BR>
+ICQ=5614919<BR>
+<A HREF="http://www.geocities.com/SouthBeach/6897/beam2.html">http://www.geocities.com/SouthBeach/6897/beam2.html</A>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

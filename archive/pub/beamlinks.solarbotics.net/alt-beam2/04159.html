@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04159 [alt-beam] Re: Fwd: Bicore, wasting energy</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04159</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Peter Low peterlow@&#8230;
+<BR><B>Date:</B> Wed, 02 Jun 1999 07:23:19 -0400
+<BR><B>Subject:</B> [alt-beam] Re: Fwd: Bicore, wasting energy
+<BR>
+<BR>
+<BR>
+	I thought about this a little more. How about using a tri-state solar<BR>
+engine? If the light is brightest to the right, turn the head right. If<BR>
+the light is brightest to the left, turn the head left. If the light is<BR>
+brightest straight ahead, do something else (turn on a solar-powered<BR>
+battery charger).<BR>
+<BR>
+>I think one question I haven't seen is "what do you want the head to do when <BR>
+>it zeros in on its target?"<BR>
+><BR>
+>If there is a task, or tasks, to be performed at that point, is it possible <BR>
+>to construct a circuit which will cycle through several states (for example, <BR>
+>perform the task at hand for nine cycles and then use a tenth cycle to make <BR>
+>sure that the head is still targeted)?<BR>
+><BR>
+>I know I may be treading into dangerous territory here (ucore vs <BR>
+>uprocessor), but it seemed to me that if a circuit could be constructed <BR>
+>which performs Task A then Task B then Task C then Task D then goes back to <BR>
+>Task A, you could limit the consumption of power spent in keeping the head <BR>
+>on target. Ideally, you would want to be able to vary the cycles spent on <BR>
+>various tasks depending on the situation at hand -- if the head is off <BR>
+>target, spend lots of cycles getting on-target; if the head is on-target, <BR>
+>spend few cycles keeping it there.<BR>
+><BR>
+>Is this a 3 (other solution)?<BR>
+><BR>
+>At 06:18 PM 6/1/99 +0200, you wrote:<BR>
+>>Hello List,<BR>
+>><BR>
+>>A week or so back I posted a question about the fact that a phototropic<BR>
+>>bicore with a small timeconstant, driving a motor, is wasting quite a bit<BR>
+>>of energy: only a small portion of the energy is used to actually turn the<BR>
+>>motor; in fact the system is most efficient when it is not pointing in the<BR>
+>>direction where it wants to point to; once it has arrived at that direction<BR>
+>>is stands still, converting electrical energy to warmth.<BR>
+>><BR>
+>>Since then I gave the matter some more thought; that didn't result in much,<BR>
+>>I think, but I want to post it to this list anyway since maybe I will get<BR>
+>>people to get some new ideas or they will start thinking about it:<BR>
+>><BR>
+>>Problem:<BR>
+>>The suspended bicore is a very, very nice little circuit, but using it in a<BR>
+>>typical light-seeking head application results in efficient light-seeking<BR>
+>>behaviour, which is paid for by a large, and in my opinion, redundant<BR>
+>>energy-consumption. This can be done better and I think this would make the<BR>
+>>bicore rise in its value for Beam.<BR>
+>><BR>
+>>Ways to tackle this Problem:<BR>
+>>1) find another circuit which can do the same thing in a more<BR>
+>>energy-efficient way. This is kind of a cruel thing to do, since I would<BR>
+>>like to keep the bicore.<BR>
+>>2) add some circuitry to somehow filter the information needed to create<BR>
+>>the turning motion of the motor. The original information is contained in a<BR>
+>>the duty-cycle of the oscillation. This information should be converted to<BR>
+>>a signal which, most important, contains directional information for the<BR>
+>>motor and to a signal which, less important, sets the speed of the motor.<BR>
+>>The second is maybe not necessary.<BR>
+>>3) ... (don't know ... maybe you do !!!)<BR>
+>><BR>
+>>Possible Solution:<BR>
+>>- Only a solutions of the kind of point (2) are considered for now (maybe<BR>
+>>you will find a much better solution in point (3)).<BR>
+>>- What came to mind is somehow averaging one output of the bicore. This<BR>
+>>results in a signal which is greater than Vcc/2 if the motor should turn<BR>
+>>one way and smaller if the motor should turn the other way. In principle,<BR>
+>>with a high-gain-inverter like the 74HC240, this distinction between higher<BR>
+>>or lower than Vcc/2 can be translated to a high or low logic level and this<BR>
+>>is enough to drive a H-bridge with a motor.<BR>
+>>Perhaps the original oscillation of the bicore can be used to switch the<BR>
+>>power of the h-bridge and thus have some sort of pulse-width modulation. To<BR>
+>>make things clearer I have a drawing of a circuit attached.<BR>
+>>- As a variation of the previous option it is possible to avarage both the<BR>
+>>outputs of the bicore connect the resulting signals to an<BR>
+>>(high-gain)-opamp. The output of the opamp serves the same function as the<BR>
+>>output of the inverter did in the previous point. Advantage of this: nicer<BR>
+>>symmetry (which doesn't serve much since all the information coming out of<BR>
+>>a bicore is contained in one output only, but it looks nice). Disadvantage:<BR>
+>>higher part-count. In the previous point an inverter of the same 240, as<BR>
+>>the bicore uses, can be used.<BR>
+>><BR>
+>>Problems with the proposed solutions:<BR>
+>>- the additional circuit will start oscillating again if the system is<BR>
+>>pointing to the direction it is supposed to point (where there is most<BR>
+>>light), which isn't good for the efficiency for the same reason as the<BR>
+>>whole thing started with (back to nothing).<BR>
+>><BR>
+>>NB: the circuits attached aren't tested, they just excisted in my head.<BR>
+>>Probably I overlooked something really badly, but the solution isn't ideal<BR>
+>>anyway ... I'm actually hoping somebody will come up with a very nice<BR>
+>>solution now.<BR>
+>><BR>
+>>Hope this inspired you a bit ...<BR>
+>><BR>
+>>Regards,<BR>
+>><BR>
+>>Wouter Brok.<BR>
+>><BR>
+>><BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

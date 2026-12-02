@@ -1,0 +1,233 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04347 [alt-beam] Re: Bicore wasting energy; Power-smart head</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04347</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Evaristo Westplate evaristo@&#8230;
+<BR><B>Date:</B> Tue, 08 Jun 1999 11:39:40 +0200
+<BR><B>Subject:</B> [alt-beam] Re: Bicore wasting energy; Power-smart head
+<BR>
+<BR>
+<BR>
+	<BR>
+--=====================_7410367==_<BR>
+content-type: text/plain; charset="us-ascii"<BR>
+<BR>
+Hi,<BR>
+<BR>
+I looked at your schematic and I'm wandering about the low-pass filter. In<BR>
+theory it will take R3*C3 to charge the capacitor up to 60% of its complete<BR>
+charge which is about the trigger level of the HC240 (@5V Vih=3.15 volts).<BR>
+If the duty-cycle time of 50% is equal to the RC time then you can detect<BR>
+the difference between more or less then 50%. This will only work if the<BR>
+50% duty-cycle time is equal to the RC time. But unfortunate the cycle time<BR>
+isn't constant but rather dynamic. I'm afraid that your schematic will only<BR>
+work under certain light conditions.<BR>
+<BR>
+Next. Suppose that the pulses coming from U1 are to short to charge C3. The<BR>
+output of U3 will remain high. As a result, U4 will be active all the time.<BR>
+The PWM output will show the inverted signal from U2. Now the pulses from<BR>
+U1 are becoming longer and C3 can be charged enough to trigger U3. U4 will<BR>
+be deactivated and PWM shows the signal from U2. When U1 is active, U2 is<BR>
+non-active (output low). PWM will be low. When U1 becomes inactive (low<BR>
+output) then the output of U3 will become high shortly after C3 has<BR>
+discharged itself enough. As a result U4 becomes active and PWM shows the<BR>
+inverted output of U2. Result: once the pulses coming from U1 pass through<BR>
+the low-pass filter, PWM will remain low permanent not effected by U2. <BR>
+<BR>
+Now this could be handy because no PWM can function as a turn/stop output.<BR>
+You won't need the op-amp anymore. Unfortunate we still have the first<BR>
+problem. Still more brainstorming needed.<BR>
+<BR>
+Alternative comparator (not tested yet):<BR>
+<BR>
+Look at the attached picture. This circuit can work as a voltage comparator<BR>
+using the trigger levels of the inverters. The "out" output will only be<BR>
+high when the input voltage floats around the trigger levels of the<BR>
+inverters. This schematics works due to the fact that no inverter input has<BR>
+the same threshold level. The output will probably oscillate a bit once the<BR>
+input voltage reaches the trigger point because the input voltage to the<BR>
+inverters are floating around the trigger points.<BR>
+<BR>
+>Have to have a better look at Wilf's 'power smart head' because I have the<BR>
+>feeling that his circuit makes use of some concepts which could be used to<BR>
+>improve my circuit.<BR>
+<BR>
+Wilf has the photo diodes in series making a voltage divider. Comparing a<BR>
+voltage is easier then comparing the duty cycle of a dynamic pulse<BR>
+generator. Yeah a bicore is a simple but yet tough circuit.<BR>
+<BR>
+That's all for now. See'ya<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+--=====================_7410367==_<BR>
+<BR>Attachment: <A HREF="images/04347a.gif">inverter voltage comp.gif</A>
+<BR>
+<BR>
+R0lGODdhBwIIAfcAAAAAAAAAQAAAgAAA/wAgAAAgQAAggAAg/wBAAABAQABAgABA/wBgAABgQABg<BR>
+gABg/wCAAACAQACAgACA/wCgAACgQACggACg/wDAAADAQADAgADA/wD/AAD/QAD/gAD//yAAACAA<BR>
+QCAAgCAA/yAgACAgQCAggCAg/yBAACBAQCBAgCBA/yBgACBgQCBggCBg/yCAACCAQCCAgCCA/yCg<BR>
+ACCgQCCggCCg/yDAACDAQCDAgCDA/yD/ACD/QCD/gCD//0AAAEAAQEAAgEAA/0AgAEAgQEAggEAg<BR>
+/0BAAEBAQEBAgEBA/0BgAEBgQEBggEBg/0CAAECAQECAgECA/0CgAECgQECggECg/0DAAEDAQEDA<BR>
+gEDA/0D/AED/QED/gED//2AAAGAAQGAAgGAA/2AgAGAgQGAggGAg/2BAAGBAQGBAgGBA/2BgAGBg<BR>
+QGBggGBg/2CAAGCAQGCAgGCA/2CgAGCgQGCggGCg/2DAAGDAQGDAgGDA/2D/AGD/QGD/gGD//4AA<BR>
+AIAAQIAAgIAA/4AgAIAgQIAggIAg/4BAAIBAQIBAgIBA/4BgAIBgQIBggIBg/4CAAICAQICAgICA<BR>
+/4CgAICgQICggICg/4DAAIDAQIDAgIDA/4D/AID/QID/gID//6AAAKAAQKAAgKAA/6AgAKAgQKAg<BR>
+gKAg/6BAAKBAQKBAgKBA/6BgAKBgQKBggKBg/6CAAKCAQKCAgKCA/6CgAKCgQKCggKCg/6DAAKDA<BR>
+QKDAgKDA/6D/AKD/QKD/gKD//8AAAMAAQMAAgMAA/8AgAMAgQMAggMAg/8BAAMBAQMBAgMBA/8Bg<BR>
+AMBgQMBggMBg/8CAAMCAQMCAgMCA/8CgAMCgQMCggMCg/8DAAMDAQMDAgMDA/8D/AMD/QMD/gMD/<BR>
+//8AAP8AQP8AgP8A//8gAP8gQP8ggP8g//9AAP9AQP9AgP9A//9gAP9gQP9ggP9g//+AAP+AQP+A<BR>
+gP+A//+gAP+gQP+ggP+g///AAP/AQP/AgP/A////AP//QP//gP///yH5BAAAAAAALAAAAAAHAggB<BR>
+AAj+AP8JHEiwoMGDCBMqXMiwocOHECNKnEixosWLGDNq3Mixo8ePIEOKHEmypMmTKFOqXMmypcuX<BR>
+MGPKnEmzps2bOHPq3Mmzp8+fQIMKHUq0qNGjSJMqXcq0qdOnUKNKnUq1qtWrWLNq3cq1q9evYMOK<BR>
+HUu2rNmv49L+SztOoNqzcOPK1drWLcG6c/Pq3ZsUL961BtnyHUy4sEy/dwsiNsy4sWOQi+0qFvy4<BR>
+suXLECMDTiwZs+fPcW2JHk26dOlxo1GnPr3atGvSoGPLhmqLIuW1bP/m/suw9uzfwI36tjk8uPHj<BR>
+O4vTVI68uXOYzGVGf069esnp0K1r3z4S+0vv3MP/i4foGwCA5ePTq49Y/p956XwFU769vr7I9gLf<BR>
+fx+8WLP9/xzhN5B+LIFXln+bufUWgAxOJCBBBKZkIFn+6TYQbw1muNCDBUVo0oRjaYZhbhqW2Ft+<BR>
+C3nYHX8XtqiYiybGaBCHCKkIEog9vabjjjuqZotqPgbZGo+iyWgfjQnZ2BGOPDFZ0W273UXiiUau<BR>
+h6RCSmrkpE5bolelelemeN5HXeJUJnxfphcmQ+aNudGZxAmXpnUDDFDQmg5lKdFwddrZU513yjln<BR>
+dX4OhOdDej7kW6GF7tToP3BmN2hIRJqG1aOHQpQolQM9qhOmBrkJYZukllpqfptWFOmkCjG5KlCg<BR>
+3brnUaoIFefpp4GGepCoEZ36Jqs3kndprrxuRGuu/9yKK0HTFSsrRqRi9CqwMwp7VazOGpttQosK<BR>
+Fauu4Gpr0bQZRtmQq1b1CahAmV6UZbSQCqSusjTNa2iSu856LLPUNoRhq6jqSW5G4BR8UrvQFivq<BR>
+eQPvV2O+IO0bb78L+dXWgoEuzO1MBXf8IYonEahwwy555+y2GaFcLcUK6VbXv7YoXKtMHdd8Hcgo<BR>
+vTfyUiZDHBKtJDNoYWfMKmzq0UjXrPTSTDft9NNQO4301CypOPXRUWettdRXd+21ytCe/8tyy5wl<BR>
+WHS4yL7E9M3PptRmqEEXmKLPIiUa939Dm22ozAfdLZHSH7dtksgQTpwUeCeHDPDYgZEoH8bsCr6t<BR>
+338bHDjY4nb4tuFIIU43SZMznlF5m89MEzgoIWwR0Dyz+flI2fK5rujWOkT536njHDHm9yplYOI5<BR>
+9y1vp7TXLvbpuQvekcScH/X766CvTBC9ZFaqY3DWw4b8wbpnvmfrc6OtOL+dUk+mqsVfhDr3yqc8<BR>
+Lvjhd7iSqMyZvyT66Ve0/uUcMZ+28w0Bnkrc1K3hsc9B+dNf8njHJgYu7nABhN7gIiev2QUuT28r<BR>
+Dn0SmJD9sc2BNQLhAzsXQfG5rXkqwf/RwoaDoLKlz4MkUV2oRLgh+GFJghO8XQ1LWLjOXOxlQNzg<BR>
+2GC4ovZh8Hy+42EPWwIAHY7whvLzoRSJVjwi3qd7AaSh7WyILxMO8GsA2FrUwIi0cPUHRv9inBUp<BR>
+hUUsaVFRXHyYF09YsjyZ0UWRSeMQF4gotkHQdXMMmRM3ZscBsRCPCkJjFfnYwAuSEJBRrBoKJaSp<BR>
+DErJZbi5EOT2yD6V+Q9/3rLghAQ4QAq2JHuv4eBE1hgsI6IqhUNhVO/it8RSTlKVUWElEk/2xosM<BR>
+8iONGiUOYTdLXFJFlx7h0Ce1VJRvQTGSwSumMaWCzPu1bZm/iqX0ugjN8UlzmlCpZoAMUITNcXpL<BR>
+eLQckC3J/wdOaibPlXILZZ++6cVeTsRZv2znSsSZzTglMZ1t/Jnp9BnOd9Ykn1d8Zi2jN1CCOoWf<BR>
+zLwJQtmoUHVOkJAOfWjqiLSb06CGLT9Ki2hyg8rRiESMYySjSkv3M5VNNKMkgahJRLSZM1IRJjKV<BR>
+VkUDurzjwZQpOUWJhV6GSJwE9X3cXKi+tvhToOJkaEF8ix5xatB6ttR4TUXKUUuSxylOVW1VVSo8<BR>
+3SXCl2b1I1slicUcV9SbpBWBcuxmyrRo1rN25K0hSSNRJdNCl+CVPXEVa0VY+j27avUm/9rND4No<BR>
+k79i1aJyvWc5TWnYojh2LpdlamTf6KuIVtaywcmsTyE7KpmVuoew5vwsUUQLF9buUKz2bKVqh+Ja<BR>
+s9QWo0Op62wtcluy9BadRNHtbinyW7EU939BEe5wcQec4zIrex0ljUhH6qOQVjekP0rNdLX7UZGC<BR>
+dLlBce5XxCsRmuaNikCcot6kCl6hkLcr77VNYhBzXr0laK9Suml7dxLfrfQ3IlBtUX1x47K10te+<BR>
++9XJf7Oy4Id01S4Dbit+iXqrsQT/pMFXwbC/NOm4KdU0MF5FZIUt3BMNV8XEZDvIhIvK3vuGOJMk<BR>
+5gmKpzJjhCQ2So+bD4wVVGAe7zjGOalxLoE8KSEXlMhzMvJTlIxkwjC5KU9u8l6ivBQqSxmzob1y<BR>
+laycFC5r+SxePkqYv+zbLJPZRGMG7ZlLlObVrpnNZn5zg9pMWzlniM7utfOc46xn++A5vH0G0J+B<BR>
+MuhAH5PPhk5PoX2y6EQf+TeN1na0RnWS40Rq0qiSVg+XaerC7WVaPJuG0Xp/HJNIf1opoSYab1pM<BR>
+s1ODmiecViTHXB2eVJtt1aKmKq23896SDqm61xVSSU+6a16H1SFQmpK5HssRUxfbzQc8KLGfXZ1e<BR>
+m2na1H6OtSWK7Ww3Z9v+BImzvX3hY8fEb+Mmd4kXGNvUolXd3+bjZD37bngfZ9tumrcvu21vSDNy<BR>
+QO0GZb373dx/jyqe4iY4oou4LX0zeyPpVnhjDb6rgGt24BKPDb6z6EiPRDzjs+4koiyOW4+DXDYb<BR>
+r2RCE37/ctCkvFckZyfGW36Zl0sEtfsOycdp7teQzLN3sXW4cuwHkZ3znCW3lSUFAz5vWxH9IUY/<BR>
+ukqOWygZiinnyco6xEvk69J89rei5Olg31jApzsk6k05k3IFTZKqi311NFyUurauIbV/HSRKn1jM<BR>
+NQfY6TWb6wI/a29/vnTQNXxzTjc7Q9DOFCZFizmV1u+lL8JYY4u8JFYr3N08liEVQig6fbUxRkIf<BR>
+78sPLt9wE7fNGgQivr2Ir5BTi+x/nGxSD3g+spfqgnJfGJufvn1NROvSWF9IsS771pZucR4T22mb<BR>
+ftiHX40LSqG20qoZDYzTz772t8/97nv/+wVbaWdJK2tVo0uYx7tX8etlXeGokl5Nb9/dzjw+fAa1<BR>
+3ouxdrH+mQ9izqwYMCPGf8Q3Vh9BOOoUN4AzgEoUfP2HfOzXVp1mX3t1RgGofp0Xf94DcPqxeZaj<BR>
+gFn0HpCXe4u1e5WGe7oHJZORbEN1Se5nfxiYMBfXTl2nPZRXgw5ldTD3cH0mRBaGg0fUd1L3Uz54<BR>
+dXAVhDA1hElVWEaYUUg4Q1i3hATVhAA3OlCwyIQv6Eb9VIUyeIUVZ01auIUEmCR7d0tfmEBW53Db<BR>
+VIa4pDpoCFxquIZXOIZp+IZmiIFtWHJ0mD94codPlIfpEyZ8+Fp+qIdtFIicMoh/2D2GOFqISDsC<BR>
+sogx2IiM0x6QCEeSWDzDIYcUsXaX+BuciFyd2C+fKHOhSDGjSE+lyCqVEl3aZV2uaF3XZT2pCE7m<BR>
+9WIINouqtYL7h4sWFmAExmq8CF4P5nzBuFwGNnt8VYz/wih6uyh5yvhTN9ZhlfeM1FiN1niN2JiN<BR>
+2riN3NiN3viN4BiO4jiO5FiO5jgTvEJKUQEvSkRH5MeF9sQ7mihY7hKG8zNMO1WAWJGO+TKPs9Ir<BR>
+gsWPkgRJ7dhH9jhYAElyY4I5/og2C1l8MNGQTPSO5AQUIKQxnyORgZWEAFVI83iRB+mRBUlMFiWP<BR>
+6LiOkLU556EfpQMvqNWSLKkzCwmTMxkwr3RaNemQOLOSC0OTGviTOHlaQCmUhcOSAbOSRFmSFSky<BR>
+RukhOpOUhIWUMWmU5ISRz6KSREmTM5lv6YiUQWmTWXl9N4mVS8mVEfKUTNmVQrmVbAmWZ+mTssKT<BR>
+Y6mR/xd1lerklUV5l6SFenwJMnjJjzLzkBVJN4IZl5H0l9eUmIKJmIWZlYZZlbqzmI7Jl42Zk4h5<BR>
+lw/Zl4OZkooJfJ05mBh5mXppl/24k4qZmXs5lomplI/Zmox5mJ3ZlH7JFKIplRrImOyoPJqJmn75<BR>
+NmbplZqpk5/JmacikI+ZmS4ZLra5mRpjm5Tpm6l5miz1mszpmYW5nDiJm2TZQ5cZLag3Q085nNQp<BR>
+OaY5fpIZnDwJnUv0mujpFLV5nKPZmt20m9VJn6AZn9B0nbqJn/t5n/JJfn3ZnnqJnXhpmqz5n/E5<BR>
+ngXqn4apn8G5ULzpmuS5nqQpoQI6m5sZRRE6noqYoKwWSo9FYZXL2Z7fWZ6juaGfaZ8IGpm92Z8f<BR>
+Wp+zqaKx6aEUKp6riaES6qG7uaAG2qAmCqMTqqCkKaIVCpxCeqCiOaQ2+qBLmqJc2BNdKZnZeZRg<BR>
+WVpAeZ5aeU1kuaXg2ZMVOqVVCpdSCpOw2ZYlaqDfuZ2AWZJOKZ1c+aWRSZVtCaZkyp1huqXX95dM<BR>
+maO5yaeZt5gqGaiNCaZf2Z03aRZ7R5dNoajuc495YZz5/+gYfaoRjHoUk8oTinqpY+GSOIeP5/ip<BR>
+oPpT6siRdZOc9RiRjRqpBImQN9eRJmlnAimRNGSVFFGpD6OJg0qqYdOqSZir+rhbsYp59wSiI3mP<BR>
+uPqCYzirFeWr/2hYgXpwclmlZYmmMRmWOUmYUOmUWzmXltmUZjmU1IqcdzqVGqqW0fqVUxienEqu<BR>
+SXmVVOmug/qs6Zqta/qu27qW91qtuMSklnmjcYmi9smk+YmiSFqkBiub1UmcA6orFwqfbJqwGCqk<BR>
+/NqkGTqxk5maCPuiDoqjCWSxz3mWq2mk6smWPFpLHxua3nmUIhue/zl+DuujVHqydqqhmDmdMaqj<BR>
+KVuUyf9JshPasuWZm4bKs4CqniHZLx7LnzQKnDTrotiaoTN7oBw7nDyltEv5oyvqrwcrRwDLn2sq<BR>
+P/FKocHqtEkLp1Ianap0tBCbozdKtQJrsjSKo1T7shL7jiU6ojqKsSxqo6w5t077nlYrtVnLonWr<BR>
+sIHLrLSznUnbpoN7pWxatm7bm8appvZqr+NKmHJKpXTapu2asC85pIKar+VKq4hbqAzbuF7LmYwL<BR>
+uTtpuKHaPzIBqa3rHJoaMp8bu7Z7u7grFy67qrxLkRAJkEMJl7krFQqpqmCTLaOqOYPbsMPrnq77<BR>
+TGeqq8mrnHf7pM1rkdRbqEbKrbC5um+Kr3Kqrzi3vG9Be72L2pIAape8eaaLS58bm5dYKzm1S6jm<BR>
+S5ulGbNw26NV+5v6maIjO6nqCLv1mxSJ875pqr8+Gr0Ru7AMCj2wa6teA1w3ceW+DOp6RLq+DCy3<BR>
+2fuiRRvBmAq0pcW2aWoj0Vun/xq+KGy53yqtHvwcENzC3PHCMDzDNFzDNnzDOJzDOrzDPNzDPvzD<BR>
+QBzEQjzERFzERnzESJzESrzETNzEThz8xFAcxVI8xVRcxVZ8xVicxVq8xVzcxV68EAEBADs=<BR>
+<BR>
+--=====================_7410367==_<BR>
+content-type: text/plain; charset="us-ascii"<BR>
+<BR>
+Evaristo<BR>
+<BR>
+Gizmo homepage: <A HREF="http://www.crosswinds.net/~evaristo">http://www.crosswinds.net/~evaristo</A>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+--=====================_7410367==_--<BR>
+<BR>
+ <BR>
+	<BR>
+	4348	Tue, 8 Jun 1999 03:41:09 -0700 (PDT)	[alt-beam] Re: BEAM Swap Shop???	beam@&#8230;	Evan Dudzik <evandude@&#8230;>	<BR>
+<BR>
+<BR>
+> Where? URL??<BR>
+<BR>
+<A HREF="http://members.xoom.com/Star_BEAM">http://members.xoom.com/Star_BEAM</A>
+<BR>
+<BR>
+sorry i forgot to add it in!<BR>
+<BR>
+> Buzz<BR>
+> <BR>
+> > i have a swap shop, but nobody has added anything<BR>
+> yet. be the first!<BR>
+> ><BR>
+> _________________________________________________________<BR>
+> > Do You Yahoo!?<BR>
+> > Get your free @&#8230; address at<BR>
+> <A HREF="http://mail.yahoo.com">http://mail.yahoo.com</A>
+<BR>
+> > <BR>
+> <BR>
+> <BR>
+<BR>
+_________________________________________________________<BR>
+Do You Yahoo!?<BR>
+Get your free @&#8230; address at <A HREF="http://mail.yahoo.com">http://mail.yahoo.com</A>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

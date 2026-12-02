@@ -1,0 +1,285 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>Taming the Wild RockMite 20 QRP Rig</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+
+<H1>Taming the Wild RockMite 20 QRP Rig</H1>
+
+<p>
+(C) 2018, G. Forrest Cook
+</p>
+
+<p>
+<img src="RM20outside.jpg" alt="modified RockMite 20 outside">
+</p>
+
+<p>
+<img src="RM20inside.jpg" alt="modified RockMite 20 inside">
+</p>
+
+<p>
+<img src="RockMite40.png" alt="RockMite 40 schematic">
+</p>
+
+<p>
+<img src="RockMiteMods.png" alt="RockMite 20 modifications">
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+I often visit a local recycled building materials supply outlet in
+search of miscellaneous parts and an interesting looking pair of small
+electronic boxes caught my eye.
+The pair of boxes were purchased for one dollar and taken home.
+After taking the boxes apart and studying the insides, I discovered
+that I had purchased a RockMite 20 QRP transceiver and a FreqMite
+frequency counter with Morse code output.
+Both of these devices were kits produced by Dave Benson (K1SWL)
+of Small Wonder Labs around 2002.
+The original builder of my kit had apparently scratched his callsign off of
+the boxes before recycling them.
+</p>
+
+<p>
+I searched the Internet for information about these kits and found the
+schematics as well as information on numerous modifications that others
+had made.
+There were also quite a few dead links due to the age of these kits.
+The information I found was sufficient to get the RockMite 20 up
+and running with a small amount of effort.
+This article will focus on the RockMite 20 and the modifications I
+performed to improve the operation of the kit.
+</p>
+
+<p>
+The RockMite 20 is an impressive design, it is a complete 20 meter
+Morse code transceiver with a built-in keyer, all on a circuit board
+that is smaller than a business card.
+The RockMite 20 works on one of two frequencies, 14.0593 or 14.06 Mhz.
+The direct conversion receiver is very sensitive and the kit puts out
+about 200mW of RF power.
+However, after playing with the RockMite for a while, I found that it
+was very hard to listen to with headphones due to loud T/R switching
+transients, a very loud keying sidetone signal and wide audio bandwidth.
+There was also some audible feedback happening in the circuit.
+Time to start some circuit hacking.
+</p>
+
+<p>
+The original schematic is shown above, note that this is for the
+40 meter version of the kit.  There are some different values for the
+crystals, inductors, varactor and some of the capacitors in the 20 meter
+version of the kit.
+</p>
+
+<h3>Audio Modifications</h3>
+
+<p>
+I noticed that the original op-amp chip was a dual unit (LM1458) with one
+half unused.
+I took the unused op-amp and built a 2nd order audio low-pass filter
+with just two resistors and two capacitors.
+This was inserted between the original audio amplifier and the
+mute/headphone output circuit.
+A board trace had to be cut and the extra parts were mounted on
+the bottom of the board.
+The LM1458 was in an IC socket, so I decided to swap in an NE5532
+audio-grade op-amp.
+This swap is optional, but it produces a slightly less distorted audio signal.
+The low pass filter removed lots of unwanted high frequency interference
+from the audio, allowing the operator to better hear the desired lower
+frequency tones.
+</p>
+
+<p>
+The Q1 mute transistor produced a transient pulse of many volts on
+the headphone output when the keyer was activated, causing a very
+painful listening experience.
+This spike was on top of an audio signal that was normally in the tens of
+millivolts range.
+A simple limiter circuit was built using a pair of back-to-back 1N5818
+Schottky diodes.
+The limiter reduced the T/R switching transient greatly.
+It also helps to limit atmospheric and power-line noise while letting
+the desired signals pass through un-distorted.
+</p>
+
+<p>
+The keyer's sidetone signal was also much louder than the received
+signals and was an unpleasant sounding square wave tone.
+A simple two stage low-pass filter was built with two resistors and
+two capacitors, this made the sidetone much quieter and more
+pleasant to listen to.
+Unfortunately, due to the switching of the Q1 muting transistor, the
+sidetone modification caused the keyer speed-change tones to attenuate
+much more than the sidetone signal.
+This problem was solved by changing the speed pushbutton to a DPDT
+pushbutton, and wiring the second half of the pushbutton across the
+resistors in the sidetone low-pass filter.
+The operator needs to keep the pushbutton pressed while changing the CW speed.
+</p>
+
+
+
+<h3>Internal Feedback Modifications</h3>
+
+<p>
+The RockMite exhibited a resonance in the audio signal that sounded like some
+kind of feedback was happening.
+By placing my finger on various parts of the circuit while it was
+operating, I was able to make the feedback stronger and locate some of the
+parts that were cauing the problem.
+Two resistors, R12 and R15 were connected to the oscillator circuit.
+The resistors were both mounted vertically and the RF "hot" side was on
+the longer leads.
+By unsoldering and reversing the resistors, the oscillator RF was made
+to radiate less.
+A piece of 1/4" metal braid was encased in heat-shrink tubing to make
+a metal shield.
+A small wire was soldered to one side of the shield and grounded near the
+center of the board.
+The shield was then wedged between U2/U3 and crystal Y2, this can be
+seen as the white line between the two 8 pin DIPs and the oscillator
+circuit in the above photo.
+The Feedback problem was eliminated.
+</p>
+
+
+<h3>RF Output Modifications</h3>
+
+<p>
+The original RockMite circuit used a tiny 2N2222A transistor for the
+final RF Amplifier, this produced around 200mW.
+200mW is sufficient for close-in contacts or distant contacts when
+band conditions are good, but more power would be useful.
+There are numerous power output modifications available on the web,
+my modification was loosely based on some of these ideas,
+and altered by the parts I had on hand.
+</p>
+
+<p>
+I removed the original Q6 output transistor, choke L1 and emitter resistor R18.
+I cut some machined IC socket pins from a socket and soldered them into
+the Q6 and R18 holes for experimentation purposes.
+Q6 was changed to a 2N4427 and a ferrite bead was placed on the Q6 base
+lead to supress unwanted VHF oscillations.
+R18 was changed to a 5.6 ohm part, be sure to use a carbon composition
+resistor here, a spiral-plated resistor will have too much self-inductance
+to work properly.
+Choke coil L1 was replaced with a heavier coil built with 16 turns of
+#30 wire-wrap wire on an FT37-43 toroid core.
+<p/>
+
+<p>
+The RF output lowpass filter was borrowed from the QRPme.com design,
+this company still sells the RockMite kits as of 2018.
+The filter was soldered onto a small scrap of blank PC board material that was
+wired between the RockMite board and the RF output jack.
+I changed the toroid cores to slightly larger T37-6 types because I
+had them on hand.
+The filter was connected to a signal generator, a 50 ohm load and
+an oscilloscope to verify that it worked as it should.
+With the modified output transistor, choke and output filter the
+RockMite now puts out a solid 750mW of RF power.
+When transmitting, the 2N4427 transistor runs slightly warm with no heat sink.
+</p>
+
+
+
+<h3>Power Supply Modifications</h3>
+
+<p>
+The original power supply design had a series schottky diode to protect
+against reverse voltage.
+This works, but reduces the operating voltage by about 5%, lowers the output
+power and wastes power.
+This is not desirable when running the rig from a battery.
+I changed the DC input circuit by adding a series fuse and a heavy-duty
+6A05 crowbar diode.
+This provides the same protection without decreasing the supply voltage.
+</p>
+
+<p>
+A pair of filter capacitors were added across the DC line to reduce
+noise feed-through from the power supply.
+An optional red LED with a 2K current limiting resistor was added as
+a power-on indicator.
+The 2K resistor limits the current to below 5mA, which keeps the power
+consumption low.
+</p>
+
+
+<h3>Enclosure Modifications</h3>
+
+<p>
+A small keyer paddle was mounted on the side of the aluminum box using
+three pin-jacks, this paddle was borrowed from another homebrew rig
+that I had already built.
+The paddle was wired in parallel with the external paddle jack so other
+paddles can still be used.
+</p>
+
+<p>
+The box had an unused hole for a volume control, that still needs to
+be plugged and the case could use a new coat of paint.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+The modified RockMite has been used for a number of successful over-the-air
+conversitions (QSOs) and from my Colorado location using a simple dipole
+antenna.
+The rig has been picked up by the reverse beacon network from Virginia to
+British Columbia.
+</p>
+
+<p>
+In conclusion, these modifications can change the RockMite from a novelty
+QRP rig that is too painful to use regularly into a much more functional
+radio that can provide hours of fun operation.
+</p>
+
+
+<p>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04392 [alt-beam] Re: bypassing a nv</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04392</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;, davidperry@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Sat, 12 Jun 1999 22:04:21 -0700
+<BR><B>Subject:</B> [alt-beam] Re: bypassing a nv
+<BR>
+<BR>
+<BR>
+	davidperry@&#8230; wrote:<BR>
+> <BR>
+>> Assuming you have a typical Nv with a resistor going to ground at the<BR>
+>> input, all you have to do is use your switch to short the resistor.<BR>
+> <BR>
+> won't this act as a PNC?<BR>
+> <BR>
+<BR>
+I see what you're concerned about. The short answer is, sort of. It will<BR>
+act as a PNC for just the one neuron, for a short period of time. But it<BR>
+won't prevent the next neuron from firing.<BR>
+<BR>
+In a typical 4 Nv microcore, what causes a neuron to fire is when the<BR>
+input to the previous neuron switches from high to low. Normally the<BR>
+drop in voltage is gradual as the capacitor discharges through the<BR>
+resistor. All that happens when you short the resistor is the voltage<BR>
+drops suddenly.<BR>
+<BR>
+A PNC works by keeping the neuron input clamped to ground. This means<BR>
+the input voltage never gets to go high, so it cannot subsequently<BR>
+switch to low again. Thus the next neuron never fires.<BR>
+<BR>
+The only time the shorted resistor could act as a true PNC is if your<BR>
+walker's leg got stuck against the limit switch, and stayed that way<BR>
+until the pulse circled all the way around the loop again. That would be<BR>
+a pretty extreme condition, because part way around the loop, the pulse<BR>
+would be attempting to reverse your motor.<BR>
+<BR>
+By the way, Richard Piotter's suggestion to use a smaller resistor in<BR>
+series with the switch is a little more complicated, but is a "gentler"<BR>
+solution. His method is kind of like closing a door quickly -- mine is<BR>
+more like slamming it (with resulting shock waves). If your Nv resistor<BR>
+is 1 Meg, then a 10 k resistor in series with the switch will drain the<BR>
+capacitor so fast you won't notice the delay. I use both methods,<BR>
+depending on how much charge is likely to be in the cap, and also on<BR>
+whether or not I have the proper resistor.<BR>
+<BR>
+Anyway, shorting the Nv resistor should work fine. I've got the<BR>
+arrangement breadboarded right now, as I wait for a replacement motor<BR>
+for the one I stupidly trashed. Pressing the shorting switch does<BR>
+exactly what it's supposed to -- stop the motor (LED for now) and fire<BR>
+the next neuron.<BR>
+<BR>
+Regards,<BR>
+Bruce<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

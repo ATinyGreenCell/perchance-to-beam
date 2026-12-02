@@ -1,0 +1,301 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>12393 [alt-beam] Allmost complete walker.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #12393</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "sebastiaan van Vliet" sebastiaan_van_v@&#8230;
+<BR><B>Date:</B> Thu, 23 Mar 2000 13:44:48 PST
+<BR><B>Subject:</B> [alt-beam] Allmost complete walker.
+<BR>
+<BR>
+<BR>
+	<BR>
+I've built the "allmost complete walker" design from Ian's page. How can i <BR>
+turn the frequency down? I allready doubled all the cap's.<BR>
+<BR>
+The schematic is great, good beginners stuff (like me). On Ians page there <BR>
+is another schematic with two tactile sensors. How is that connected? what <BR>
+are the "In's" for?<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	12394	Fri, 24 Mar 2000 10:03:53 +1200	[alt-beam] Logic puzzle - I need to built a new gate... :-)	beam@&#8230;	Justin <JAF60@&#8230;>	<BR>
+--Boundary_(ID_y6LWIRccUEK9G41Dod2aLQ)<BR>
+content-transfer-encoding: quoted-printable<BR>
+x-mime-autoconverted: from 8bit to quoted-printable by deliverator.sgi.com id OAA13704<BR>
+<BR>
+Hiya,<BR>
+For the turning system of a walker I=92m designing, I ran into an engaging<BR>
+logic problem that I thought I=92d share will you (mainly in the hope that<BR>
+someone could solve it in a more elegant manner than I have :-).<BR>
+<BR>
+The problem: (As illustrated below) I have a 4-state truth table and<BR>
+want to build a circuit to give these outputs at the appropriate input.<BR>
+It=92s easy if I use an XOR gate, but that would mean adding an entire<BR>
+extra IC and I=92ll be trying to build small. My current solution when<BR>
+freeformed would be slightly smaller than a chip, trouble is, it needs<BR>
+adjusting when the voltage changes, and the voltage will change a lot<BR>
+(solar walker) thus ruling out my design. I have no idea what the<BR>
+circuit for an XOR gate is, and I think that could give someone who does<BR>
+a big advantage.<BR>
+The outputs are connected to the enable pins of a HC240, so that=92s the<BR>
+kind of HIGH/LOW requirements the outputs have to meet.<BR>
+<BR>
+If someone could see a way to fix the sensitivity of my circuit, that<BR>
+would also be great :-)<BR>
+<BR>
+Here is the guff:<BR>
+<BR>
+<BR>
+--Boundary_(ID_y6LWIRccUEK9G41Dod2aLQ)<BR>
+<BR>Attachment: <A HREF="images/12393a.gif">puzzle1.gif</A>
+<BR>
+<BR>
+--Boundary_(ID_y6LWIRccUEK9G41Dod2aLQ)--<BR>
+<BR>
+ <BR>
+	<BR>
+	12395	Fri, 24 Mar 2000 10:03:48 +1200	[alt-beam] A more efficient Solar PowerSmart Head	beam@&#8230;	Justin <JAF60@&#8230;>	<BR>
+--Boundary_(ID_2moiFRsedXWUR7GQYpmkAg)<BR>
+content-transfer-encoding: quoted-printable<BR>
+x-mime-autoconverted: from 8bit to quoted-printable by deliverator.sgi.com id OAA13692<BR>
+<BR>
+Part of a solar walker I=92m designing involves the PS Head. I was looking<BR>
+at two spare inverters on an HC240 that nothing would fit on (due to<BR>
+needing to be on when the SE-driven enable would be off), and realised I<BR>
+could use them on the PS Head. I think=85<BR>
+<BR>
+Attached is the circuit showing what I thought off. I don=92t know enough<BR>
+to know if it will work, but the idea is that when the SE switches off,<BR>
+the inverters switch off, thus no matter how low the LDR resistance<BR>
+falls, you=92re not losing any power across them.<BR>
+<BR>
+So - whaddiya think? Would it work? Would it be better than not doing<BR>
+this, given that I=92ll have the inverters just sitting there doing<BR>
+nothing otherwise?<BR>
+<BR>
+<BR>
+--Boundary_(ID_2moiFRsedXWUR7GQYpmkAg)<BR>
+<BR>Attachment: <A HREF="images/12393b.gif">PSH-question.gif</A>
+<BR>
+<BR>
+--Boundary_(ID_2moiFRsedXWUR7GQYpmkAg)--<BR>
+<BR>
+ <BR>
+	<BR>
+	12396	Thu, 23 Mar 2000 16:33:38 -0600	[alt-beam] Dumb newbie Q.	beam@&#8230;	CORBIT GIBERSON <aethelwulf@&#8230;>	Before I really get goin I think I should get myself a multimeter. But<BR>
+my experiance with electronics is nill ( in fact I think I'm pretty<BR>
+dense) and I don't know what to look for in a multi, any help would be<BR>
+greatly appreciated. I'd like something basic enough that I can jump<BR>
+right in, but not so basic that as I improve I don't have to replace<BR>
+it. Thanks all! <BR>
+Corbit<BR>
+<BR>
+ <BR>
+	<BR>
+	12397	Thu, 23 Mar 2000 16:39:11 -0600	[alt-beam] Cricket	beam@&#8230;	CORBIT GIBERSON <aethelwulf@&#8230;>	<BR>
+I've got a schem. for a criket cricuit that uses a thermistor to<BR>
+regulate the interval between chirps, the warmer it is, the more active<BR>
+it is. If any ones interested let me know. (I'm not to sure how BEAMable<BR>
+it is--it's made to run of a 9v supply)<BR>
+Corbit<BR>
+<BR>
+ <BR>
+	<BR>
+	12398	Fri, 24 Mar 2000 10:00:50 +1100 (EST)	[alt-beam] Re: Logic puzzle - I need to built a new gate... :-)	beam@&#8230;	Ben Hitchcock <beh01@&#8230;>	Hi,<BR>
+<BR>
+Here a little bit of trickery I learnt at uni helps to solve the puzzle :)<BR>
+<BR>
+Let's draw a map of inputs vs outputs for output 2. <BR>
+<BR>
+S1 S2 out2<BR>
+<BR>
+0 0 X<BR>
+0 1 0<BR>
+1 1 X<BR>
+1 0 0<BR>
+<BR>
+Since X menas irrelevant/not important, then we can just tie output 2<BR>
+straight to ground! You can't get much simpler than that!<BR>
+<BR>
+Now let's do the same for output 1:<BR>
+<BR>
+S1 S2 out1<BR>
+<BR>
+0 0 1<BR>
+0 1 1<BR>
+1 1 1<BR>
+1 0 0 <BR>
+<BR>
+In other words, output 1 is S2 OR(NOT S1)<BR>
+<BR>
+So here's the circuit: If S2 is high, output is high. Draw a diode from<BR>
+S2 to the output.<BR>
+<BR>
+If S1 is low, then output is high. Put a PNP transistor between Vcc and<BR>
+output 1, with a base resistor that you think is about right going to S1.<BR>
+<BR>
+Otherwise, it's a low.<BR>
+Put a 100 k or so resistor between ouput 2 and ground.<BR>
+<BR>
+Can anyone beat four components?<BR>
+<BR>
+Ben<BR>
+<BR>
+[Charset iso-8859-1 unsupported, filtering to ASCII...]<BR>
+> Hiya,<BR>
+> For the turning system of a walker I_m designing, I ran into an engaging<BR>
+> logic problem that I thought I_d share will you (mainly in the hope that<BR>
+> someone could solve it in a more elegant manner than I have :-).<BR>
+> <BR>
+> The problem: (As illustrated below) I have a 4-state truth table and<BR>
+> want to build a circuit to give these outputs at the appropriate input.<BR>
+> It_s easy if I use an XOR gate, but that would mean adding an entire<BR>
+> extra IC and I_ll be trying to build small. My current solution when<BR>
+> freeformed would be slightly smaller than a chip, trouble is, it needs<BR>
+> adjusting when the voltage changes, and the voltage will change a lot<BR>
+> (solar walker) thus ruling out my design. I have no idea what the<BR>
+> circuit for an XOR gate is, and I think that could give someone who does<BR>
+> a big advantage.<BR>
+> The outputs are connected to the enable pins of a HC240, so that_s the<BR>
+> kind of HIGH/LOW requirements the outputs have to meet.<BR>
+> <BR>
+> If someone could see a way to fix the sensitivity of my circuit, that<BR>
+> would also be great :-)<BR>
+> <BR>
+> Here is the guff:<BR>
+<BR>
+[image/gif is not supported, skipping...]<BR>
+<BR>
+<BR>
+-- <BR>
+Nothing is foolproof to a sufficiently talented fool.<BR>
+<BR>
+ <BR>
+	<BR>
+	12399	Thu, 23 Mar 2000 18:00:33 EST	[alt-beam] Re: Cricket	beam@&#8230;	Toby503@&#8230;	That sounds pretty cool. Could you send me the schematic?<BR>
+<BR>
+Rusty Jones<BR>
+<BR>
+email- toby503@&#8230;<BR>
+<BR>
+ <BR>
+	<BR>
+	12400	Thu, 23 Mar 2000 15:24:23 -0800	[alt-beam] Re: Cricket	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	CORBIT GIBERSON wrote:<BR>
+> <BR>
+> I've got a schem. for a criket cricuit that uses a thermistor to<BR>
+> regulate the interval between chirps, the warmer it is, the more active<BR>
+> it is.<BR>
+<BR>
+Cool! Did you know that you can accurately tell the outdoor temperature<BR>
+by timing cricket chirps? Unfortunately, I can't give you the formula,<BR>
+because I was driving when I hear an entomolgist explaining it on the<BR>
+radio.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	12401	Thu, 23 Mar 2000 18:25:15 EST	[alt-beam] Re: Botic.com operational !	beam@&#8230;	BUDSCOTT@&#8230;	Cool, i'll finally have a place to post a page!<BR>
+<BR>
+-Spencer<BR>
+<BR>
+ <BR>
+	<BR>
+	12402	Thu, 23 Mar 2000 18:26:33 EST	[alt-beam] Re: Allmost complete walker.	beam@&#8230;	BUDSCOTT@&#8230;	There are two resistors, both of which are 1.5M i believe, those hook up on <BR>
+the side, they are red i believe, heighten the value to about 2.5 or 3, i had <BR>
+the same problem with that circut!<BR>
+<BR>
+-Spencer<BR>
+<BR>
+ <BR>
+	<BR>
+	12403	Thu, 23 Mar 100 23:23:01 GMT	[alt-beam] re: Beam Motors	beam@&#8230;	cactus@&#8230;	Curiously, Timothy, I saw a tutorial on the web somewhere for building a walker <BR>
+using a system like what you're describing. Cotton thread was used as a drive <BR>
+belt and little pulley wheels were placed on the motor shafts. Sorry, I didn't <BR>
+keep the URL. Frankly (no offence to whoever made the thing) it just didn't <BR>
+look like something I was likely to ever want to try doing myself. I couldn't <BR>
+imagine it working even half as well as the most rudimentary gearbox.<BR>
+<BR>
+Dennison, Timothy is right about the availability of gear motors I'm afraid. <BR>
+We aren't REALLY an industrialised society here (we just pretend). We export <BR>
+primary products like wheat, wool, coal etc. and import manufactured goods from <BR>
+Asia. Robot Oz doesn't seem to carry gearmotors and neither does anybody else, <BR>
+although I'm sure you could get them by breaking open camcorders etc. There <BR>
+probably is somewhere here that imports/makes gearmotors but they don't make <BR>
+them available to the general public. With a population of 18 million there <BR>
+just aren't that many people that want to buy half a dozen gear motors, so <BR>
+nobody that has them sells them in small quantities.<BR>
+<BR>
+Timothy, you have a couple of options. You could use servos. The cheapest <BR>
+I've seen run at about A$25. Any model shop should have them, especially if <BR>
+they sell remote control cars or planes. You can also order them from RobotOZ <BR>
+or Oatley electronics. I think beam online has a tutorial on how to modify <BR>
+them (you can't use them unmodified). There are many walkers made with servos <BR>
+and they seem to work well.<BR>
+<BR>
+Failing that, you could build your own gearbox or hack one from something <BR>
+else. I just bought a kitchen timer from woolworths that has a very promising <BR>
+gearbox inside it. The brand is "Propert" (an Australian tradition - you can <BR>
+tell because it says so on the packet, just near where it says "made in China") <BR>
+and its a 60 minute timer - looks like a white box with a dial on the front <BR>
+that goes from zero to 60. You find them in the kitchen section and they cost <BR>
+about A$5.50. A screwdriver is all you need to take the gearbox out and modify <BR>
+it by removing some of the unneeded parts. The only thing I have to figure out <BR>
+now is how to get the motor to mesh with the first gear. That shouldn't be too <BR>
+hard, I have a few ideas.<BR>
+<BR>
+Any clockwork object will have some kind of compliant gear box inside it (that <BR>
+includes clockwork toys, though the gear boxes most likely won't be very <BR>
+strong). You just need to find the one that works for you.<BR>
+<BR>
+If you're really keen you can buy a set of plastic gears from Dick Smith and <BR>
+build a gearbox from scratch.<BR>
+<BR>
+Alternatively you can hunt around for things that might have good gearmotors in <BR>
+them. Possibilities are: electric lens assemblies from camcorders or <BR>
+autofocus cameras, ejector motors from Macintosh disc drives etc. You may be <BR>
+able to get some of these things free from electronics repair places etc. <BR>
+<BR>
+Happy hunting,<BR>
+Cactus.<BR>
+<BR>
+Dennison wrote:<BR>
+<BR>
+Noo, you need gear motors. While I live very, very far away from Australia,<BR>
+I do know for a fact there are gearmotors in autralia. To be perfectly<BR>
+blunt, (and somewhat curiously) You couldn't be an industrialized society<BR>
+without gearmotors. There are quite a few of them in Australia, as much as<BR>
+anywhere else. You just aren't looking in the rigth places. Try robotoz or<BR>
+other Australian robotics distributers.<BR>
+<BR>
+dennison<BR>
+<BR>
+Good Day,<BR>
+I'm just enquiring about a method of operating legs on a beam walker.<BR>
+Geared motors are not available here in Australia, and geararray's are way<BR>
+expensive, I have hobby motors which are known to not have themselves, maybe<BR>
+a rubber band joined to the shaft and to the legs, that work?? or another<BR>
+suggestion?? Thanks to any correspondance.<BR>
+Timothy<BR>
+---<BR>
+lee0-@&#8230;<BR>
+<A HREF="http://www.eastloddp12.vic.edu.au/">http://www.eastloddp12.vic.edu.au/</A>
+<BR>
+<BR>
+<BR>
+----------------------------------------------------------------<BR>
+This message was sent using Dynamite Internet's Web Mail System.<BR>
+<A HREF="http://home.dynamite.com.au/">http://home.dynamite.com.au/</A>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

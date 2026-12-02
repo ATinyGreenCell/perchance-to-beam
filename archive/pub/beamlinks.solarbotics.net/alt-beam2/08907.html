@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>08907 [alt-beam] Re: Alf & Dragonfly</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #08907</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Ben Hitchcock" beh01@&#8230;
+<BR><B>Date:</B> Sat, 08 Jan 2000 12:41:21 +1100
+<BR><B>Subject:</B> [alt-beam] Re: Alf & Dragonfly
+<BR>
+<BR>
+<BR>
+	Hi,<BR>
+<BR>
+>From: "Mike Kulesza" <mikekulesza@&#8230;><BR>
+<BR>
+<BR>
+> So I was looking at Ben's bots on his page just a moment ago...<BR>
+><BR>
+> What are the specs on those solar cells you use Ben?<BR>
+<BR>
+Hmmm - I'm not really sure. They cost $4 from my local department store,<BR>
+and you get a free calculator with every one ;-)<BR>
+<BR>
+> How is it that you only need 440 uF for the Dragonfly to flap its wings? Is<BR>
+> it becaue the coils are so efficient?<BR>
+<BR>
+Well, 440 uF gives a very nice solid flap for the coil that I used, so I<BR>
+don't see the point of using a bigger storage cap. A bigger cap means more<BR>
+off time - and I like to see my dragonfly flap as often as possible.<BR>
+<BR>
+>You see, I use a 2433 cell on my<BR>
+> magbot, and a 1000 uF cap. Under a 500 W halogen lamo it flaps like crazy -<BR>
+> the clicking sound can keep up with a beat of most rock music. I know thats<BR>
+> a weird thing to do with a magbot. Oh wel...<BR>
+<BR>
+With mine, I had to eventually put a resistor in parallel with the coil. in<BR>
+direct sunlight, the poor little thing couldn't dissipate the energy fast<BR>
+enough. The wings were permanently held down by the coil!<BR>
+<BR>
+It's funny, I gave this dragonfly to a friend, and he was quite happy to not<BR>
+let the dragonfly out into the harsh sunlight because it couldn't cope. I<BR>
+wanted to fix it so that it could cope, but he quite liked the idea that it<BR>
+might be so fragile that it couldn't be out in the full sunlight!<BR>
+<BR>
+The way it is set up the dragonfly will flap every ten seconds or so about<BR>
+20 cm from a 60 Watt reading lamp. It belongs on a windowsill or desk near<BR>
+a reading lamp. That's all the energy it needs.<BR>
+<BR>
+><BR>
+> Are those normal yellow LEDs on Alf? Not photodiodes?<BR>
+<BR>
+Ohhh yeah! Normal, run of the mill, rectangular LED's, the kind that light<BR>
+up when you run 20 mA through them. I chopped them off a bit to improve the<BR>
+photovoltaic effect, but they still work even unmodified.<BR>
+<BR>
+The only reason I used LED's instead of phototransistors was size. I<BR>
+couldn't find any rectangular PT's, but there were heaps of yellow LEDs in<BR>
+my local Dick Smith.<BR>
+<BR>
+If you are planning to copy the circuit, try clear LEDs as well. The kind<BR>
+with a clear lens, not the kind give off white light. The red LEDs work<BR>
+quite well, so long as they have a clear lens.<BR>
+<BR>
+Cheers,<BR>
+<BR>
+Ben Hitchcock <BR>
+<BR>
+ <BR>
+	<BR>
+	8908	Fri, 7 Jan 2000 17:53:02 -0800	[alt-beam] Re: SIMPLIFIED D1 CIRCUIT	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	Hi Jim, <BR>
+<BR>
+Just one solar cell is used both for charging and sensing in the SIMD1. It<BR>
+is connected between 0V (neg) and the Schmitt trigger input (pos) and<BR>
+through a diode to V+. When the solar cell output voltage drops 1/3 of the<BR>
+voltage on the storage caps or battery. The Schmitt triggers and the SIMD1<BR>
+output goes active high and can be used to control any other circuit. The<BR>
+SIMD1 PNC example provides some positive feedback to clamp the solar cell by<BR>
+loading it down. The diode in series with the 100 ohm resistor can be<BR>
+replaced with a LED for a higher reset voltage.<BR>
+<BR>
+Yes you can power boost 74HC14s the same way as HC240 by stacking them.<BR>
+Connecting any number of HC gates in parallel, will multiply the available<BR>
+output current by that number. <BR>
+<BR>
+BTW I have tested an alternative SIMD1 circuit using an HC240 can be used to<BR>
+control the remaining 6 inverters used for 3 bicores circuits which I will<BR>
+post in a few hours. There are loads of other SE circuits which can be<BR>
+adapted to the same D1 type single solar cell charging and "dark" sensing<BR>
+configuration. <BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: JVernonM@&#8230; [SMTP:JVernonM@&#8230;]<BR>
+> Sent: Friday, January 07, 2000 4:36 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: SIMPLIFIED D1 CIRCUIT<BR>
+> <BR>
+> In a message dated 1/7/00 3:56:24 PM Eastern Standard Time, <BR>
+> Wilf.Rigter@&#8230; writes:<BR>
+> <BR>
+> > When the SIMD1 triggers at night, it snaps on<BR>
+> > and the output signal can be used to control the 5 remaining 74HC14<BR>
+> > inverters connected in parallel with the outputs used as a "power"<BR>
+> switch.<BR>
+> > Or the signal can be used as the tristate control of a HC240 or HC245<BR>
+> or be<BR>
+> > used as a PNC input for a microcore etc. to apply the stored energy to<BR>
+> the<BR>
+> > load.<BR>
+> OK, I have a couple of questions Wilf. Does this circuit use two solar<BR>
+> cells? <BR>
+> One hooked to the +V and 0V connections and another for the switching <BR>
+> function? Also, in your "power switch" configuration, would hooking all of<BR>
+> <BR>
+> the inverters in parallel add a power boost as it does with a single<BR>
+> Bicore <BR>
+> freeformed onto a single HC240? <BR>
+> <BR>
+> See ya,<BR>
+> Jim<BR>
+> <A HREF="http://www.geocities.com/SoHo/Exhibit/8281/beamart.html">http://www.geocities.com/SoHo/Exhibit/8281/beamart.html</A>
+<BR>
+> ICQ# 55657870<BR>
+<BR>
+ <BR>
+	<BR>
+	8909	Fri, 7 Jan 2000 19:14:46 -0800	Re: Pressure Sensors	beam@&#8230;	Sathe Dilip	Hi Wilf,<BR>
+<BR>
+What you say is true & such a conductive rubber band will be ideal for<BR>
+many applications. However I haven't come across any easy/cheap source<BR>
+of such material. Once I was thinking about the antistatic mats. But<BR>
+their conductivity is very low & sometimes the rubber material is bonded<BR>
+to another cloth like layer. Do you know of something that will fit the<BR>
+bill?<BR>
+<BR>
+Meanwhile, the sandwich of a zebra strip (oriented properly) should work<BR>
+better than the foam.<BR>
+<BR>
+Dilip<BR>
+-----------------------------------------------------------<BR>
+<BR>
+Wilf Rigter wrote:<BR>
+> <BR>
+> Hi Sathe,<BR>
+> <BR>
+> The zebra strips do not conduct longitudinally (end to end) but only<BR>
+conduct<BR>
+> laterally (side to side) of the strip. But an all conductive elastomer<BR>
+> "rubber band" would provide both spring action and a changing longitudinal<BR>
+> resistance when stretched. This may make it suitable for use as tendons<BR>
+> providing direct feedback of the longitudinal force and displacement.<BR>
+<BR>
+SNIP<BR>
+-- <BR>
+Pl. remove *s from the e-mail address to reply<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

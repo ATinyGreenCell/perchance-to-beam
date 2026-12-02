@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05419 Re: h-bridge problems</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05419</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230; beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Monday, 26 July 1999 6:32
+<BR><B>Subject:</B> Re: h-bridge problems
+<BR>
+<BR>
+<BR>
+	<BR>
+>The bottom line is: LED series current limiting resistors of 500 ohm to<BR>
+>1K are fine for visual indication of the output state of 74HC logic at<BR>
+>Vcc=5V. At lower Vcc, you can reduce the resistor values over a range<BR>
+>from 500 ohms at down to 0 ohms at about 2.0V (the latter strongly<BR>
+>dependend on the type of LED).<BR>
+><BR>
+>Want to know why? Read on!<BR>
+><BR>
+>For reasons of meeting requirements of logic levels the voltage drop on<BR>
+>the outputs of 74HC logic caused by output current must not exceed<BR>
+>certain limits. Based on Ohm's law, the maximum allowable output current<BR>
+>is therefore determined by the HC logic output resistance . An 74HC240<BR>
+>can sink 3 times as much current as a 74HC14 and so can have three times<BR>
+>smaller LED resistor and brighter LEDs. The lowest practical super<BR>
+>efficient LED current is about 2 ma. With a 74HC14 and a Vcc of 5V,<BR>
+>there is a typical 1.9V drop across the LED which leaves 3.1V across the<BR>
+>resistor and HC driver output resistance requiring about 1.5K to limit<BR>
+>the LED current to 2 ma. So at 5V use 1.5K max and 390 ohm minimum for<BR>
+>LED currents from 2 ma to 8ma. With a 74HC240 a minimum LED resistor<BR>
+>value can be reduced to 200 ohm which results in about 20ma of LED<BR>
+>current which may be required for very low efficiency LEDs. Without a<BR>
+>resistor at Vcc=5V, the LED current can be 70-150ma which is enough to<BR>
+>damage the LED and the HC logic in a very short time if not instantly.<BR>
+><BR>
+>Minimum resistor values at the other end of the Vcc spectrum are<BR>
+>(approximately): Vcc=4V - Rled = 330 and Vcc =3V - Rled = 150 ohm. At<BR>
+>Vcc voltages between 1.8 and 2.2V the value is a little uncertain since<BR>
+>it strongle depends on the forward voltage of the LED. Iit may even be<BR>
+>necesary to remove the LED resistor to get enough LED current since the<BR>
+>HC driver output resistance limits the current. Owing to the relatively<BR>
+>high LED Vf compared to Vcc= 1.8-2.2V, the effect of output loading on<BR>
+>logic voltage levels is minimized.<BR>
+><BR>
+>I found that the absolute minimum supply voltage that can be used with a<BR>
+>2ma LED is about 1.65V for some types of red LEDs. . More typical red and<BR>
+>green LED minimum voltages at 2 ma is around 1.9-2.0V.<BR>
+><BR>
+>I recently posted a 100ma Low Drop-Out voltage regulator design that<BR>
+>exploits this low Vcc concept to the max by using an actual LED as the<BR>
+>regulator voltage reference. That way the LDO regulator holds the 74HC<BR>
+>Vcc supply voltage at the optimum level for HC outputs to drive LEDs<BR>
+>directly. In addition, the LED Vf referenced regulator tracks Vcc with<BR>
+>temperature for constant LED brightness over a wide input voltage range<BR>
+>of 2.1V to 9V.<BR>
+><BR>
+>As Steven Bolt has pointed out many times, for low power applications<BR>
+>there is a big advantage to operating HCMOS at low voltage ie Vcc<2.5V<BR>
+>compared to Vcc=5.0V. For example, at Vcc=5.0V active oscillators (Nv)<BR>
+>and voltage detectors (Nu) can produce peak supply currents bumps (Ipeak)<BR>
+>of 20 ma per stage and average currents of many ma. But at Vcc<2.5V<BR>
+>these are typically reduced to Ipeak<1ma and I average <100ua. This<BR>
+>means that using a low power LDO voltage regulator can significantly<BR>
+>reduce overall power and give consistent performance for many BEAM<BR>
+>applications over a wide range of supply voltages.<BR>
+><BR>
+>enjoy<BR>
+><BR>
+>wilf<BR>
+><BR>
+>SG wrote:<BR>
+><BR>
+>> 10K ? wow! i was told just 1K at the highest, 500ohm at the lowest.<BR>
+>> -Sparky<BR>
+>><BR>
+>> At 10:26 PM 7/23/99 +1000, you wrote:<BR>
+>> >done that, 10k, nothings caught on fire yet.<BR>
+>> ><BR>
+>> ><BR>
+>> >-----Original Message-----<BR>
+>> >From: SG <sparkyg@&#8230;><BR>
+>> >To: beam@&#8230; <beam@&#8230;><BR>
+>> >Date: Saturday, 24 July 1999 12:48<BR>
+>> >Subject: Re: h-bridge problems<BR>
+>> ><BR>
+>> ><BR>
+>> >>>Please help, you wouldn't want all the<BR>
+>> >>>prizes to go to Darrel :-) David Perry<BR>
+>> >><BR>
+>> >>be sure to put resistors on yur LEDs!!!<BR>
+>> >>heh heh<BR>
+>> >>-Sparky<BR>
+>> >><BR>
+>> ><BR>
+>> ><BR>
+><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

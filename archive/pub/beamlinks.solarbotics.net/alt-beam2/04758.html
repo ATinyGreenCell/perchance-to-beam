@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04758 [alt-beam] Re: Feedback explained?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04758</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Mon, 21 Jun 1999 19:24:41 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Feedback explained?
+<BR>
+<BR>
+<BR>
+	<BR>
+<BR>
+It depends on the type of core: An HC bicore with inverter thresholds "near"<BR>
++V/2 is extremely sensitive to powersupply noise near the end of each<BR>
+"process" cycle. The duty cycle can change 30-50% depending on the<BR>
+powersupply "noise" level. A motor under heavy load (or hitting a<BR>
+mechanical stop will introduce noise on the supply and depending on the<BR>
+local filtering this will more or less shorten the pulse. This feedback is<BR>
+most pronounced in "balanced" Bicores where caps are identical and the<BR>
+thresholds are near +V/2. Using a HCT or different timing caps or an RC<BR>
+supply filter for the core will reduce sensitivity to noise and feedback.<BR>
+<BR>
+For a more conventional feedback method one could use a motor current<BR>
+sensing method with a threshold above which the pulse is cut off. This can<BR>
+be used with a microcore or other control circuit and has a predictable<BR>
+response.<BR>
+<BR>
+regards <BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Bruce Robinson [SMTP:Bruce_Robinson@&#8230;]<BR>
+> Sent: Monday, June 21, 1999 3:18 PM<BR>
+> To: beam@&#8230;; Ian Bernstein<BR>
+> Subject: Re: Feedback explained?<BR>
+> <BR>
+> Ian Bernstein wrote:<BR>
+> > <BR>
+> > I know this is probably old news for some of you but I was just writing<BR>
+> > an e-mail to someone and suddenly started to understand motor feedback<BR>
+> > and how the walker can adapt....<BR>
+> > <BR>
+> > What happens if the motor encounters resistance is the voltage drops (?)<BR>
+> > and the .22 caps charge differently.<BR>
+> <BR>
+> I've come across the feedback concept a number of times while wandering<BR>
+> the BEAM landscape, Ian. I've seen a similar suggestion to yours in a<BR>
+> few places -- motor slows down, current increases, supply voltage drops,<BR>
+> and the cap charges more quickly.<BR>
+> <BR>
+> After a lot of reflection, I think this kind of feeback is bogus. (Boy,<BR>
+> am I asking to get dumped on for that remark!) The thing is, for a<BR>
+> 74HC14 (and for most basic CMOS chips), the trigger threshold is<BR>
+> approximately proportional to the supply voltage. And in one of the<BR>
+> Stills/Tilden papers, I came across the formula for the time delay - <BR>
+> <BR>
+> T = R x C x ln(Vmax / Vth)<BR>
+> <BR>
+> R = resistance (ohms)<BR>
+> C = capacitance (farads)<BR>
+> Vmax = maximum voltage (e.g. supply voltage)<BR>
+> Vth = threshold voltage<BR>
+> T = time (seconds)<BR>
+> and finally, ln is the symbol for natural logarithm<BR>
+> <BR>
+> So if Vth is approximately proportional to Vmax, then ln(Vmax / Vth) is<BR>
+> a constant, and the only thing that will affect the delay is R and C.<BR>
+> <BR>
+> Personally, I think the apparent feedback effect is electro-mechanical.<BR>
+> From the mechanical side:<BR>
+> <BR>
+> Power = Speed x Torque<BR>
+> <BR>
+> Well, torque is the rotational equivalent of force. So when a walker<BR>
+> runs into some kind of resistance it tries to deliver more torque. Given<BR>
+> a more-or-less constant source of power, the only way to get more torque<BR>
+> is for the motor to slow down. Slower speed means less distance<BR>
+> travelled before the Nv times out.<BR>
+> <BR>
+> There's a great subject to discuss with Mark this summer! It'll probably<BR>
+> get discussed on this list very shortly, too. Fire away, folks.<BR>
+> <BR>
+> > Well I wonder if there's a was to 'amplify' the motor feedback so if a<BR>
+> > leg gets stuck it will drastically change the circuit?<BR>
+> <BR>
+> Ahh, now this is the really intersting topic. Rather than relying on<BR>
+> some kind of questionable inherent feeback, let's find a way to CREATE<BR>
+> feedback that we can direct (and play with). I've not done mcuh in this<BR>
+> regard (heck, I haven't even got a functioning walker yet), but I have<BR>
+> mentally kicked around some crude ideas, such as:<BR>
+> <BR>
+> For your walking motion, have a delay that is too long, then use<BR>
+> limiting contacts on the legs to kill the leg-moving process after a<BR>
+> full step. If your walker gets partly stuck, the leg will still try to<BR>
+> go through its full motion. But if it's REALLY stuck, the Nv delay will<BR>
+> eventually time out (giving up, in effect).<BR>
+> <BR>
+> Or, run two Nv's in parallel: One has the delay you would expect if<BR>
+> the leg were moving normally, but doesn't control a leg motor; The other<BR>
+> has a long delay as above, and drives the leg. If the "normal" delay<BR>
+> times out before the leg has finished moving, have it alter the leg<BR>
+> driving circuit in some way. A 74HC139, for example, would tell you if<BR>
+> the leg was taking longer than expected to move, or had finished sooner<BR>
+> than expected. You get a different output signal for each condition, so<BR>
+> you could do completely different things depending on the circumstances:<BR>
+> play with an H-bridge bias, perhaps, or fool with the Nv delay, or even<BR>
+> alter the delay of a different Nv.<BR>
+> <BR>
+> Or how about switching into a "kicking mode". If a leg seems to be<BR>
+> stuck, run a bicore (say) for a short interval that moves the leg<BR>
+> quickly back and forth over a small distance. Kind of like shaking your<BR>
+> foot when it gets caught in the underbrush.<BR>
+> <BR>
+> This is the kind of direction I'm heading in -- try out different<BR>
+> feedback ideas, possibly at the expense of circuit complexity; if an<BR>
+> idea shows promise after it's been built, wave the circuit in front of<BR>
+> Wilf or Steve (or Mark T) and watch them pounce on it -- no doubt<BR>
+> reducing the component count by 50% or so.<BR>
+> <BR>
+> Have fun with this, Ian (and anyone else).<BR>
+> <BR>
+> Take care,<BR>
+> Bruce<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

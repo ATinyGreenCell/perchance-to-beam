@@ -1,0 +1,381 @@
+<HTML>
+<HEAD>
+<TITLE>Kenwood TS-430s Interface to PC Sound Card</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Kenwood TS-430s Interface to PC Sound Card</H1>
+(C) G. Forrest Cook 2013
+
+<p>
+<img src="TS430sIntBoxSm.jpg">
+<p>
+<img src="TS430sIntBrd1Sm.jpg">
+<p>
+<img src="TS430sDigiInt.png">
+<p>
+
+Dec. 10, 2013
+
+<h3>Introduction</h3>
+
+<p>
+This project involves building an isolated PTT and audio interface between
+a Kenwood TS-430s ham radio transceiver and a PC sound card.
+It allows the TS-430s to be used for transmitting and receiving PSK31,
+RTTY, Olivia, JT65, SSTV and more.
+The open-source program <a href="http://w1hkj.com/Fldigi.html">Fldigi</a>
+has been used for working with PSK31, RTTY and Olivia.
+This interface is an expansion of the example circuits
+shown in the Fldigi documentation.
+</p>
+
+<p>
+The Kenwood TS-430s requires a simple modification involving the routing
+of the line-level audio output (known as av3) to an unused pin on the
+microphone connector.  This mod provides two advantages.  First, only one
+connector is required between the radio and the interface box.  Second, the
+line out signal is tapped before the volume control so the radio's audio
+output can be varied or shut completely off without changing the levels going
+into the computer.
+</p>
+
+<p>
+This interface should work with many other ham radio transceivers, it
+is advisable to work with a unit that has a stable VFO such as a PLL
+or DDS design.
+</p>
+
+<h3>Theory</h3>
+
+<p>
+The transmit signal comes from the sound card output's left channel
+(tip to sleeve) and is fed to a 600:600 ohm isolation transformer.
+The level is reduced via a 2.7K resistor and the 1K tx level trimmer,
+then fed to the TS-430s microphone input via the Select switch.  
+The TX signal monitor jack can be used for monitoring the sound card
+output, either with an oscilloscope or an audio amplifier and speaker. 
+<p>
+
+<p>
+The push-to-talk signal comes from the sound card output's right channel
+(ring to sleeve).
+Fldigi sends a sine wave to this channel when it wants to transmit.
+The signal is fed to a 600ct:600ct ohm isolation transformer that is wired as
+a step-up device.
+The output of the transformer drives a voltage doubler/rectifier circuit
+to produce the gate drive for the IRF521 MOSFET transistor.
+</p>
+
+<p>
+The PTT hang time switch is a SPDT center off switch, it adds
+either zero, 500nF or 1uF across the 10nF gate delay capacitor for three
+values of PTT hang-on delay.
+The gate signal is limited to 12V by the 1N5242 diode and the 750K
+resistor drains the gate delay capacitor when the push-to-talk wave shuts off.
+The PTT signal is routed to the TS-430s via the Select switch.
+</p>
+
+<p>
+The receive signal comes from the high side of the TS-430s volume control,
+see the TS-430s modification below.  The signal is amplified by the
+2N3904 transistor, which is configured as a class A amplifier.
+This stage also acts as a buffer so that the TS-430s audio line is
+not loaded down by the interface.
+The 2K gain trimmer and associated parts
+on the emitter of the 2N3904 provides a gain adjustment control.
+The resistors on the rx gain control circuit were chosen so that the
+midpoint setting gives a useful level.
+</p>
+
+<p>
+The output of the receive signal amp drives a 600:600 ohm isolation
+transformer which has a 33nF capacitor across the primary.
+The transformer/capacitor acts like a low-Q bandpass filter with
+a peak response at 1Khz and -3dB rolloff at 10Khz.
+This filtering action helps to filter out unwanted high frequency noise.
+The output of the receive signal transformer is attenuated by the rx
+level control before it is sent to the right and left inputs
+of the sound card.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The circuit was built into a 2"x4"x6" aluminum project box.
+One shielded multi-pin wire was used for connecting to the Kenwood
+TS-430s microphone connector and two stereo shelded wires were used for the
+PC sound card input and output wires.  The three wires were rounted into the
+project box through strain relief grommets and were soldered directly
+into the circuit.  Direct soldering eliminates several connectors in the
+signal path for better reliability.
+</p>
+
+<p>
+All of the interface circuitry was soldered onto scrap pieces of blank circuit
+board material in the typical "dead bug" style.  Perforated circuit board
+material could also be used.  Most of the parts used in this project
+were scrounged from the author's junk box.
+</p>
+
+<p>
+The shield connections should be done carefully to avoid pickup of stray
+RF energy from the transmitter.  First, all of the external wiring was done
+with foil-shielded wire.  Beldfoil is a common wire type made by Belden.
+A video cable from an old CRT computer monitor can be a good source of
+multi-conductor shielded wire.
+The shield on the microphone cable is connected to the shield pin on the
+connector that plugs into the TS-430s mic input.
+The other end of the shield connects to the interface box and the
+interface circuit board ground.
+</p>
+
+<p>
+The shields on the two sound card connectors are completely isolated from
+the transceiver shield, they only connect to one side of the three isolation
+transformers.  This isolation prevents ground loop problems which can
+introduce hum and RF noise into the signals.
+</p>
+
+<p>
+The push-to-talk circuit ground is also completely isolated from the microphone
+circuit ground, it was built onto a separate piece of circuit board material.
+This is probably unnecessary since the mic ground and PTT ground are connected
+together in the transceiver, but keeping the two circuits separate could
+be useful if the circuit is used with a different transceiver.
+Essentially, the PTT circuit acts like a completely isolated switch.
+</p>
+
+<h3>TS-430s Modifications</h3>
+
+<table>
+ <tr>
+ <td>
+ <img src="TS430sAfRfgain.jpg">
+ </td>
+ <td>
+ <img src="TS430sMicIn.jpg">
+ </td>
+ </tr>
+ <tr>
+ <td>
+ Coax added to TS-430s Rf Gain/Volume board (gnd/av3)
+ </td>
+ <td>
+ Coax and ferrite bead to TS-430s Mic input board unused pin
+ </td>
+ </tr>
+</table>
+
+<p>
+A simple modification was performed on the Kenwood TS-430s to
+bring the line-level audio output to the microphone jack.
+The high side of the volume control signal (av3 on the schematic)
+was routed to the unused pin on the microphone connector via a
+short piece of miniature coaxial cable.  The coax shield is only
+connected on the volume control side and a ferrite bead was placed
+on the line at the microphone connector for RF isolation.
+The modification will not affect normal microphone operation since
+the pin is otherwise unused.
+</p>
+
+<p>
+If your transceiver has an SSB narrow filter installed, it should
+be activated when using BPSK31 and other digital modes.
+If your transceiver has a CW narrow filter, there is a fairly simple
+mod for swapping the CW and SSB filter control lines so that the
+CW filter can be used in SSB mode.
+With the CW filter, it is much easier to decode very weak signals
+or isolate a single signal in a crowded band.
+</p>
+
+<p>
+To perform the filter swap mod, locate connector #27 on the IF Unit board, it
+is next to the optional crystal filters (large silver rectangles) which
+you will need.
+Wire the contacts of a miniature 12V DPDT relay to form a polarity reverser.
+Cut the SSN and CWN control lines
+(white-red and white-blue) in the wire bundle leading to connector #27 and
+install the relay in the middle of the two lines.
+Route the relay coil wires out of the back of the rig to a remote 
+12VDC source in series with a control switch.
+</p>
+
+<p>
+If the relay is wired correctly, the TS-430s will behave normally when the
+relay is off.  When the relay is energized, the narrow filter switch will
+select the CW filter when in SSB mode.
+It may be possible to eliminate the relay entirely and extend the SSN and
+CWN lines to a DPDT switch wired as a polarity reverser.
+The four wires should be run through a shielded cable with the shield
+grounded only on the board side.
+</p>
+
+<p>
+The fan on the TS-430s RF output transistors has a known bug where it does
+not turn on until the finals become very hot.
+The heating problem is especially critical in the high duty cycle digital
+modes such as PSK31.
+This issue is well documented on the Internet,
+the recommended fix involves changing R36 on the filter board from 3.3K to
+4.7K to lower the turn-on temperature.
+</p>
+
+<p>
+Some articles suggest removing the entire RF output section and filter
+board to change the resistor.
+I was able to unscrew the RF output unit and do the mod on the mounted filter
+board without performing so much disassembly.
+One lead of the original R36 was clipped and a 1.5K resistor was carefully
+soldered in series between the remaining resistor and the resistor's old
+lead to form a 4.8K resistor.
+This is a tricky job that should only be attempted by someone with a lot of
+soldering experience.
+</p>
+
+
+<h3>Alignment</h3>
+
+<p>
+Fldigi, or whatever software you use on the computer should be
+configured to output a push-to-talk sine wave on the sound card's
+right audio channel during transmit.
+</p>
+
+<p>
+The PC's sound card mixer adjustments need to be set up.
+The sound card output level (typically the master and PCM controls)
+should be set once and left alone.
+Connect the transmitter's RF output to a dummy load during this process.
+An oscilloscope should be connected to the TX Signal Monitor jack and a
+psk31 waveform should be transmitted.
+The sound card levels should be set so that the signal on the oscilloscope
+is about 10% below the point of clipping (flat-topping).
+This level may vary between different programs, so be sure to monitor
+the sound card output with all of the software that you intend to use.
+Set the TS-430s mic input level to 50% and adjust the tx level trimmer
+so that the ALC meter is at the bottom of the ALC range.
+</p>
+
+<p>
+Note that the sound card's output level also controls the amount of
+gate drive on the PTT circuit.  If you send too low of a level out,
+the IRF521 gate drive voltage may drop below the activation level and
+the transmitter will shut off.
+A logic-level gate MOSFET such as an IRLZ44N can be substituted for the
+IRF521 if a wider range of signal levels is desired.
+</p>
+
+<p>
+The rx gain can be set to about 80% full and left alone.
+The rx level control is mounted on the front of the box.
+The rx level and sound card aux input level should be adjusted
+for a good decoding level while watching the waterfall display on Fldigi.
+Keep in mind that the signal and noise levels can vary widely depending
+on which band you are using, the band conditions and the transceiver
+filter settings.
+see the Fldigi documentation for more details on setting the levels correctly.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+Connect the interface between the computer's sound card and the TS-430s
+microphone input.  Tune into some signals and do some test monitoring
+to verify that the signals are being decoded correctly.
+I wrote a command-line Python script called
+<a href="MixerSet.py">MixerSet.py</a> that can be run to set the initial mixer
+values and enable capture on the aux input.
+This will only be useful if you are running Linux (Ubuntu 10.10 in my case)
+and it will need to be modified to work with your particular sound card.
+MixerSet.py requires installation of the amixer command line mixer package.
+</p>
+
+<p>
+The sound card's output level should be set to the sweet spot explained
+above, then left alone.
+The TS-430s mic input control can be used to fine-tune the transmit
+level.
+The rule of thumb is to adjust the transmit output power to below
+70-80% of full power.
+</p>
+
+<p>
+The mic input level should be set so that the modulation level is
+below the point where the transmitter's ALC circuit activates.
+Too much modulation will produce distortion and make your signal hard
+to decode, it will also cause excess heating of the RF power transistors.
+If you watch the transmitted signal level on an SWR meter, the meter
+will reach a steady level when the ALC circuit activates.
+When running PSK31, I back off on the mic level until the ALC meter
+is somewhat below the ALC bar and the SWR meter wiggles more.
+</p>
+
+<p>
+The PTT Hang time can be adjusted for different operating modes.
+A fast hang time allows quick T/R switching for PSK31 and a slow
+hang time is useful for keeping the PTT line active during tailing
+CW identification tones such as those generated by qsstv.
+The medium hang time setting was included for experimental purposes,
+it can be eliminated if you like.
+</p>
+
+<p>
+Your author has made many successful PSK31, PSK63 and Olivia contacts with
+this circuit.
+It is a good idea to request signal to noise and modulation
+data from the remote station to make sure everything is aligned correctly.
+The interface has been used for monitoring JT65 signals with success.
+</p>
+
+<p>
+The interface has also been used to send and receive SSTV signals using
+<a href="http://users.telenet.be/on4qz/qsstv/">QSSTV</a>.
+Unlike PSK31, SSTV operation usually requires the operator to switch the
+input select switch between PC and Mic in order to use both voice and SSTV.
+</p>
+
+
+<h3>Circuit Extensions</h3>
+
+<p>
+Some users may want to generate a CW keying signal for operating
+the transceiver's key line.  This can be done with another
+voltage doubler/MOSFET circuit or with a level shifter circuit
+between the PC's serial or parallel port and the keying line.
+The Fldigi documentation explains why CW keying that is driven by an audio
+tone may produce better timing results than serial port handshake line keying.
+</p>
+
+<HR>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

@@ -1,0 +1,157 @@
+<HTML>
+<HEAD>
+<TITLE>Solar Powered Night Light</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Solar Powered Night Light</H1>
+<p>
+
+<img src="snl1board.jpg">
+<p>
+<img src="snl1.jpg">
+<p>
+<HR>
+
+
+<H2>Solar Powered Night Light</H2>
+
+(C) G. Forrest Cook April 6, 2007
+
+
+<h3>Introduction</h3>
+This circuit is for a solar powered white LED with automatic activation
+in the dark.  It can be used for both indoor and outdoor night light
+applications.  For indoor uses, if the circuit is operated near another
+lamp, it can be set to automatically turn on when the other lamp is turned
+off.  Circuit features include selectable off/on/auto settings, a built-in
+low voltage disconnect circuit for longer battery life and a light
+activation circuit with hysteresis.
+
+<h3>Specifications</h3>
+
+<pre>
+Nominal system voltage: 12V DC
+LED on current draw: 95mA
+LED off current draw: 2.5mA
+Battery drain below low voltage disconnect: 0.5mA
+Solar panel current rating: 150mA to 1A ISC
+Solar panel voltage rating: 17-20 VOC (36 to 40 cell)
+Battery rating: 12V nominal, 1 to 10 Amp hours
+Battery type: rechargeable lead acid gell cell, NiMH, NiCD
+</pre>
+
+<h3>Theory</h3>
+
+An LM2941CT low dropout voltage regulator is used as the solar charge
+regulator.  The IC passes solar power to the rechargeable battery until
+the charge voltage setting is reached, after that point, the regulator
+limits the charge current to maintain the charge voltage setting
+(float voltage). The 1N5817 Schottky diode between the LM2941CT and the
+battery + terminal prevents battery from discharging through the charge
+controller at night.
+<p>
+
+The on/off/On At Dark switch selects the mode of operation.  When On,
+battery power is routed to the lamp circuit, but not to the CDS photo
+sensor, simulating a dark room.  The LED lamp turns on.  When in the
+On At Dark position, battery power goes to the lamp circuit and the CDS
+photo sensor, the LED lamp turns on when the CDS sensor is dark.
+<p>
+
+The CDS photo sensor is in series with a 2M potentiometer and a 100K resistor.
+The signal at TLC27L4 pins 2 and 12 changes voltage with varying light levels
+on the CDS photo sensor.  The left two TLC27L4 op-amp sections form a
+window comparator circuit with hysteresis.  The outputs of the
+two comparators are fed to the right two TLC27L4 op-amp sections through
+two 1N4148 diodes.
+<p>
+
+The right two TLC27L4 op-amp sections form a set/reset flip-flop circuit.
+The flip-flop turns on at a particular darkness, then turns off
+at a brighter level due to the circuit's hysteresis.  This operation lessens
+the tendency for the circuit to flicker on and off at the trigger point.
+The TLC27L4 op-amp is a rail-to-rail device, if you substitute another op-amp,
+make sure it is capable of rail-to-rail operation.
+<p>
+
+The on/off signal from the flip-flop is sent to the upper 2N3904 transistor,
+which switches power for the LED lamp circuit.  The lower 2N3904 transistor
+is wired with a Zener diode on its base to form a low voltage disconnect
+circuit.  This causes lamp power to drop off as the battery reaches its
+fully discharged point and prevents the battery from being totally
+discharged, giving it longer life.
+<p>
+
+The LM317L voltage regulator is wired as a series current regulator for
+the LED lamp, the 13 ohm resistor sets the current to 100mA.
+Each of the four LED strings receive about 25mA of current from the current
+regulator.
+
+<h3>Construction</h3>
+
+The circuit can be built on a perforated circuit board with hand-wiring
+techniques, or on a home-made circuit board.
+If the circuit is operated outdoors, care should be taken to prevent water
+from reaching any of the electrical connections.
+The CDS cell should be placed in a dark open-ended tube to shield it from
+stray light coming from the LED lamps.  If too much LED light is reflected
+back to the CDS cell, the circuit will blink in dim light conditions.
+
+<h3>Alignment</h3>
+
+Connect a solar panel and battery to the circuit, put the solar panel in the
+sun and allow the battery to charge.  Adjust the 5K potentiometer on the
+LM2941CT circuit until the battery voltage is at the desired float voltage.
+A lead acid gell cell battery can typically be floated at around 13.8V.
+It may be necessary to let the battery charge for a while before it will
+reach the upper float voltage setting.
+<p>
+
+Set the circuit in a dark location and adjust the 2M potentiometer until the
+LED light array turns on.  You may want to fine tune this adjustment so
+that the LEDs turn on at a particular darkness level.
+
+<h3>Use</h3>
+
+Install the circuit in the desired location, be sure that the CDS cell does
+not see a lot of reflected light from the LED lamp.  The solar panel should
+be mounted in a location where it receives full sunlight for some or all
+of the day.
+<p>
+
+To use the light manually,
+put the switch into the ON position.   To run the light in automatic mode,
+put the switch into the On At Dark position.  To turn off the light, put the
+switch into the OFF position.
+
+<HR>
+<a href="http://www.solorb.com/elect/solarcirc/"><b>Back</b></a> 
+to FC's Solar Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

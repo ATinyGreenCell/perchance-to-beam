@@ -1,0 +1,778 @@
+<HTML>
+<!--This file created 7/27/02 2:34 PM by Claris Home Page version 3.0-->
+<HEAD>
+   <TITLE>&quot;Hacking&quot; a floppy disk eject motor</TITLE>
+   <META NAME=GENERATOR CONTENT="Claris Home Page 3.0">
+   <X-CLARIS-WINDOW TOP=260 BOTTOM=854 LEFT=40 RIGHT=570>
+   <X-CLARIS-TAGVIEW MODE=minimal>
+<script language="JavaScript" src="scripts/js_error.js"></script><meta name="keywords" content="BEAM robotics parts description">
+</HEAD>
+<BODY BGCOLOR="#AA80FF" LINK="#000099" BACKGROUND="pix/background.gif">
+<P><TABLE BORDER=0 WIDTH="100%">
+   <TR>
+      <TD VALIGN=top WIDTH=180>
+         <P><TABLE BORDER=1 BGCOLOR="#330066" WIDTH="100%">
+            <TR>
+               <TD ALIGN=center NOWRAP HEIGHT=35 BGCOLOR="#BB99FF">
+                  <P><A HREF="default.htm"><IMG SRC="pix/small_logo.gif" ALT="BFTGU Logo" WIDTH=170 HEIGHT=60 BORDER=0 ALIGN=middle></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>&nbsp;</FONT><A HREF="default.htm"><FONT SIZE="-1">Home</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="beam.html"><FONT SIZE="-1">BEAM
+                  background</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>&nbsp;</FONT><A HREF="starting.html"><FONT SIZE="-1">Getting
+                  started</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_down.gif" ALT="V" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials.html"><FONT SIZE="-1">Tutorials</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_miller.html"><FONT SIZE="-1">The
+                  "Miller" walker tutorial</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_mech.html"><FONT SIZE="-1">Mechanics
+                  tutorials</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_schmitt.html"><FONT SIZE="-1">Schmitt
+                  triggers, logic, and feedback</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  "Hacking" a Mac floppy eject motor</FONT></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_nosensrevers.html"><FONT SIZE="-1">Reversing
+                  a motor without sensors</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_rjp.html"><FONT SIZE="-1">Build
+                  an RJP</FONT></A></P>
+               </TD>
+            </TR>
+         </TABLE>
+          &nbsp;</P>
+         
+         <P><FONT SIZE="-1">BEAM From the Ground Up is a
+         </FONT><A HREF="http://www.solarbotics.net/library.html" TARGET="_blank"><FONT SIZE="-1">BEAM
+         Reference Library</FONT></A><FONT SIZE="-1">
+         site.</FONT></P>
+      </TD>
+      <TD WIDTH=20>
+         <P></P>
+      </TD>
+      <TD VALIGN=top WIDTH="100%">
+         <P><FONT SIZE="+2"><B>"Hacking" a Mac floppy disk eject
+         motor<BR>
+         </B></FONT><FONT SIZE="-1">From start to finish</FONT><BR>
+         
+         <HR>
+         
+         <TABLE BORDER=0 CELLSPACING=1 WIDTH="100%">
+            <TR>
+               <TD VALIGN=top>
+                  <P>A fair number of BEAMbots use a surplus
+                  Macintosh computer floppy eject motor (in
+                  particular, the eject motor from Sony-manufactured
+                  Mac floppy drives) as a gear motor.</P>
+                  
+                  <P>These motors have a lot going for them -- they
+                  are strong, <A HREF="http://library.solarbotics.net/pieces/parts_mech_grmotors_c_omro.html" TARGET="_blank">efficient</A>,
+                  and (at least for the time being) easily available
+                  at swap meets and on auction sites for just a few
+                  dollars. The purpose of this tutorial is to show
+                  you how, starting with a surplus floppy drive, to
+                  yield a motor ready for installation in your
+                  robot.</P>
+               </TD>
+               <TD WIDTH=30>
+                  <P></P>
+               </TD>
+               <TD>
+                  <CENTER><IMG SRC="pix/floppy_eject_draw.gif" ALT="motor diagram" WIDTH=227 HEIGHT=197 ALIGN=bottom></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+         
+         <P>&nbsp;</P>
+         
+         <P><TABLE BORDER=1 CELLSPACING=1 CELLPADDING=3 WIDTH="100%">
+            <TR>
+               <TD>
+                  <P><FONT SIZE="+1">Step 1: Get a floppy drive, and
+                  "uncase" it</FONT></P>
+                  
+                  <P><TABLE BORDER=0 CELLSPACING=1 WIDTH="100%">
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>First off, you need to find a floppy
+                           drive for an <A HREF="http://www.apple.com">Apple</A>
+                           Macintosh computer (you can still find
+                           these, although they'll be getting scarce
+                           soon since floppy drives are no longer
+                           being made).</P>
+                           
+                           <P>Mac floppy drives start out in a
+                           4-sided case. You'll need to unscrew 4
+                           Phillips-head screws (2 on each "edge" of
+                           the case), then pry the drive guts out of
+                           the sheet-metal case. I have yet to find a
+                           use for the casing, so I just throw it
+                           away.</P>
+                           
+                           <P>This picture shows the "interesting"
+                           face of a cased floppy drive; the eject
+                           motor is on the back face of the circuit
+                           board.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD ALIGN=center VALIGN=top WIDTH=320>
+                           <P><IMG SRC="pix/tut_floppy_hack1_sm.gif" ALT="floppy drive bottom" WIDTH=300 HEIGHT=200 ALIGN=bottom></P>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="+1">Step 2: Remove the motor from
+                  the drive</FONT></P>
+                  
+                  <P><TABLE BORDER=0 CELLSPACING=1 WIDTH="100%">
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>Flip the internals over, and you should
+                           see something like this image.</P>
+                           
+                           <P>I've attempted to highlight the motor;
+                           I've also shown the two Phillips-head
+                           screws that hold the eject motor in place.
+                           Remove these screws and wiggle the motor
+                           free.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD VALIGN=top WIDTH=320>
+                           <CENTER><A HREF="pix/tut_floppy_hack2a.jpg" TARGET="_blank"><IMG SRC="pix/tut_floppy_hack2a_sm.gif" ALT="floppy drive guts" WIDTH=300 HEIGHT=200 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD HEIGHT=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=35 HEIGHT=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320 HEIGHT=35>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>Now take a small flat-blade
+                           screwdriver, and pry the motor's plug free
+                           from the jack. If you do this carefully,
+                           you can reuse this jack on your 'bot.</P>
+                           
+                           <P>Your motor is now ready for your
+                           attentions. Don't throw the rest of the
+                           drive away -- there's plenty more you can
+                           use (tho' of course, it's not the subject
+                           of this tutorial).</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD VALIGN=top WIDTH=320>
+                           <CENTER><IMG SRC="pix/tut_floppy_hack3_sm.gif" ALT="floppy drive with motor out" WIDTH=300 HEIGHT=200 ALIGN=bottom></CENTER>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>You'll find one of two types of motors
+                           in these drives -- note that the
+                           differences are subtle, both types have
+                           the same Omron model number (R2DG-38), and
+                           they're about 95% identical.</P>
+                           
+                           <P>The biggest difference between the two
+                           is that one type has a metal plate on the
+                           face of the output gear, while another
+                           does not. Let's call these two motor types
+                           the "<B>metal</B>" and "<B>plastic</B>"
+                           versions, for short (we'll be referring to
+                           these types, and some other subtle
+                           differences that go along with them,
+                           later).</P>
+                           
+                           <P>When you work on one of these motors,
+                           it'll most likely be a <B>plastic</B>
+                           version; they seem to be more common, and
+                           I suspect they're a more-recent
+                           version.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD VALIGN=top WIDTH=320>
+                           <CENTER><IMG SRC="pix/tut_floppy_2types_sm.gif" ALT="a tale of two eject motors" WIDTH=300 HEIGHT=199 ALIGN=bottom></CENTER>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="+1">Step 3: Motor electrical
+                  rework</FONT></P>
+                  
+                  <P><TABLE BORDER=0 CELLSPACING=1 WIDTH="100%">
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>Here's your freed motor. Carefully
+                           wriggle the little 3-wire harness out of
+                           the clips that hold it next to the
+                           motor.</P>
+                           
+                           <P>You'll need to undo the latch and
+                           (patiently) pry up the little circuit
+                           board. This requires a bit of care as
+                           things are pretty stiff to start, but once
+                           you get past a certain point, the board
+                           suddenly just comes free.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD VALIGN=top WIDTH=320>
+                           <CENTER><IMG SRC="pix/tut_floppy_hack4_sm.gif" ALT="How to open up a floppy eject motor" WIDTH=300 HEIGHT=199 ALIGN=bottom></CENTER>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>Here's what the underside of the
+                           circuit board looks like. You need to
+                           remove the limit switch and resistor(s).
+                           Here's where <B>metal</B> vs. <B>plastic
+                           </B>bit comes in again -- the <B>metal</B>
+                           variants have two resistors here, the
+                           <B>plastic</B> ones have just one.</P>
+                           
+                           <P>The resistor(s) is there for the
+                           motor's original use -- it allows the
+                           motor to stop precisely and reliably when
+                           power is removed from the motor. We don't
+                           need this, and besides, the resistor(s)
+                           waste a lot of power while the motor's
+                           running.</P>
+                           
+                           <P>I desolder the resistor(s), then clip
+                           the limit switch off with cutters.</P>
+                           
+                           <P>It's good practice (i.e., cheap
+                           insurance) to install a filter capacitor
+                           across the motor's power leads. You can
+                           put this right where the resistor was (so
+                           it's a good idea to desolder this
+                           component).</P>
+                           
+                           <P>These motors put very little ripple on
+                           their power lines; accordingly, you don't
+                           need much of a capacitor to filter it -- I
+                           generally use 0.22 uF -- but it must be a
+                           non-polarized cap.<BR>
+                           </P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD VALIGN=top WIDTH=320>
+                           <CENTER><IMG SRC="pix/tut_floppy_hack5_sm.gif" ALT="Floppy motor -- opened" WIDTH=300 HEIGHT=199 ALIGN=bottom></CENTER>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>I sometimes also remove the "stock"
+                           wires, and solder on my own leads directly
+                           to the two motor terminals (this gives me
+                           longer leads, and allows me to use the
+                           original motor leads &amp; plug elsewhere
+                           in my projects). If you choose not to do
+                           this last step, you can use two of the
+                           three wires the motor comes with. Clip off
+                           the yellow wire (or just don't connect
+                           anything to it), and use the brown and red
+                           leads as follows:</P>
+                           
+                           <BLOCKQUOTE>For CCW rotation (facing the
+                              white output gear, with the metal "nub"
+                              pointing at you), connect the red wire
+                              to positive voltage, and brown to
+                              negative (or ground).
+                              
+                              <P>For CW rotation, just reverse this
+                              polarity.</P></BLOCKQUOTE>
+                           
+                           <P>At any rate, gently push the circuit
+                           board back into place (it'll snap in), and
+                           give the exposed solder joints a thick
+                           coating of "Plasti-Dip" (a piece of
+                           electrical tape will also work) so the
+                           joints can't short anything out when you
+                           put it on your 'bot.</P>
+                           
+                           <P>Note that here's another difference
+                           between the <B>plastic</B> and
+                           <B>metal</B> models -- in a <B>metal</B>
+                           one, the motor is connected to its circuit
+                           card via black and red wires; in a
+                           <B>plastic</B> one, the motor is connected
+                           via thin copper strips</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD VALIGN=top WIDTH=320>
+                           <CENTER><IMG SRC="pix/tut_floppy_dipped_sm.gif" ALT="side-by-side eject motors" WIDTH=300 HEIGHT=199 ALIGN=bottom><BR>
+                           <FONT SIZE="-1">Two connection methods; on
+                           the left, with new wires; on the right,
+                           with the original brown and red
+                           wires.</FONT></CENTER>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="+1">Step 4: Motor case
+                  trimming</FONT></P>
+                  
+                  <P><TABLE BORDER=0 CELLSPACING=1 WIDTH="100%">
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>I always cut off the crosshatched
+                           pieces in this drawing -- it makes the
+                           motor a bit smaller, and less cumbersome
+                           (so it's easier to mount on a 'bot). I do
+                           this with a band saw (I also tinker in
+                           woodworking, so I already have one); if
+                           you don't have a band saw, a hacksaw and
+                           file will do.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD VALIGN=top WIDTH=320>
+                           <CENTER><IMG SRC="pix/floppy_eject_draw.gif" ALT="motor diagram" WIDTH=227 HEIGHT=197 ALIGN=bottom></CENTER>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="+1">Step 5: Providing for
+                  attachments and (maybe) a centering
+                  spring</FONT></P>
+                  
+                  <P>If you're building a 2-motor walker, one motor
+                  will definitely need a centering spring; the other
+                  probably won't (so long as its rotational axis
+                  provides "lift" for the 'bot). Just to be safe,
+                  I'll cover both. Meanwhile, you may be using this
+                  motor on a head, so I'll cover that as well.</P>
+                  
+                  <P><TABLE BORDER=0 CELLSPACING=1 WIDTH="100%">
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>If you're using this motor in a walker,
+                           you'll need some way to attach legs to it.
+                           I use the cores from "<A HREF="http://library.solarbotics.net/pieces/parts_misc.html#euro_junction" TARGET="_blank">European-Style
+                           Junction Strips</A>."</P>
+                           
+                           <P>These allow you to attach two separate
+                           legs to one motor, which gives you lots of
+                           flexibility in leg design. They also
+                           attach to motors easily with epoxy.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD VALIGN=top WIDTH=320>
+                           <CENTER><A HREF="pix/europ_strip_detail.jpg" TARGET="_blank"><IMG SRC="pix/europ_strip_detail_thumb.gif" ALT="junction strip thumbnail" WIDTH=100 HEIGHT=100 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>On a 2-motor walker, at least one of
+                           your motors will need centering springs.
+                           To give these attachment points, I use
+                           "split ring" washers (modified, of
+                           course). I put them in a vise (stout
+                           pliers would work too), then bend the ends
+                           of the split in opposite directions to
+                           give the surviving part of the washer
+                           "feet." I've got unmodified and modified
+                           washers in the image at right.</P>
+                           
+                           <P>You'll need 2 of these modified washers
+                           for each motor that'll get a centering
+                           spring.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD ALIGN=center VALIGN=top WIDTH=320>
+                           <P><IMG SRC="pix/spring_mounts_sm.gif" ALT="Spring mounts" WIDTH=300 HEIGHT=199 BORDER=0 ALIGN=bottom></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>I use different mounting hardware if
+                           the motor is destined for a <A HREF="http://bestiary.solarbotics.net/1230_head.html" TARGET="_blank">head</A>
+                           -- a flathead machine screw, washer, and
+                           nut (the washer's there primarily to give
+                           you more metal surface to epoxy to).</P>
+                           
+                           <P>This allows you to attach the motor
+                           shaft to a base by just using washers and
+                           two nuts on the screw's shaft. For this
+                           particular use, a <B>plastic</B>-face
+                           drive motor is easier to work with, since
+                           you'll have to remove the "nub" from the
+                           gear face in order to epoxy the screw to
+                           it.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD VALIGN=top WIDTH=320>
+                           <CENTER><IMG SRC="pix/tut_floppy_head_sm.gif" ALT="Floppy motor &quot;hacked&quot; for a head" WIDTH=300 HEIGHT=200 BORDER=0 ALIGN=bottom></CENTER>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD>
+                           <P>Now prep your parts for gluing -- the
+                           surfaces you want the epoxy to "grab" need
+                           to be roughened a bit (via sandpaper),
+                           cleaned, and degreased. For degreasing, I
+                           use rubbing alcohol on a clean rag.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>Now just glue your parts together. For
+                           what it's worth, I use a type of epoxy
+                           made primarily for metal bonding for this
+                           work. It seems to work a bit better,
+                           doesn't cost much more, and is as easily
+                           available as the regular stuff.</P>
+                           
+                           <P>When you're done, your final result
+                           (for a walker motor with centering spring)
+                           will look something like this.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD ALIGN=center VALIGN=top WIDTH=320>
+                           <P><IMG SRC="pix/omron_rear_motor.gif" ALT="Rear motor example" WIDTH=300 HEIGHT=205 BORDER=0 ALIGN=bottom></P>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><FONT SIZE="+1">Step 6: Mounting the
+                  motor</FONT></P>
+                  
+                  <P>These motors have a lot of odd, lumpy
+                  protrusions on all sides, so they can be
+                  challenging to mount to a 'bot. I've found a
+                  method, though, that works for me -- using a
+                  rubber, self-adhesive "bumper" (the thin, flat,
+                  disk-shaped ones, not the round "bumps") and cable
+                  ties.</P>
+                  
+                  <P><TABLE BORDER=0 CELLSPACING=1 WIDTH="100%">
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>This step is easy; just put one of your
+                           self-adhesive bumpers on the motor's
+                           circuit card.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD ALIGN=center VALIGN=top WIDTH=320>
+                           <P><IMG SRC="pix/tut_floppy_bumper_sm.gif" ALT="Bumper installation" WIDTH=300 HEIGHT=199 BORDER=0 ALIGN=bottom></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD WIDTH=320>
+                           <P></P>
+                        </TD>
+                     </TR>
+                     <TR>
+                        <TD VALIGN=top>
+                           <P>You now have a relatively flat surface
+                           on the back of the motor (plus you've got
+                           a resilient mounting point in the form of
+                           your rubber "bumper"). Just use a small
+                           cable tie to hold the motor in place.</P>
+                           
+                           <P>As you tighten the cable tie, the
+                           rubber "bumper" will compress, and the
+                           motor will twist a bit until it is in a
+                           flat position.</P>
+                        </TD>
+                        <TD WIDTH=35>
+                           <P></P>
+                        </TD>
+                        <TD ALIGN=center VALIGN=top WIDTH=320>
+                           <P><TABLE BORDER=0 CELLSPACING=1 WIDTH="100%">
+                              <TR>
+                                 <TD>
+                                    <CENTER><A HREF="pix/leg_mount.jpg" TARGET="_blank"><IMG SRC="pix/leg_mount_thumb.gif" ALT="front motor mount thumbnail" WIDTH=100 HEIGHT=100 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+                                 </TD>
+                                 <TD WIDTH=30>
+                                    <P></P>
+                                 </TD>
+                                 <TD>
+                                    <CENTER><A HREF="pix/omron_rear_leg_mount.jpg" TARGET="_blank"><IMG SRC="pix/omron_rear_leg_mount_thumb.gif" ALT="rear motor mount" WIDTH=100 HEIGHT=100 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+                                 </TD>
+                              </TR>
+                           </TABLE>
+                           <BR>
+                           <FONT SIZE="-1">Here are two examples of
+                           motors mounted using this
+                           method.</FONT></P>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+         
+         <PRE><FONT FACE="Times"><TABLE BORDER=1 BGCOLOR="#660099" CELLSPACING=1 WIDTH="100%">
+            <TR>
+               <TD BGCOLOR="#9933FF">
+                  <CENTER><FONT FACE="Times">For more
+                  information...</FONT></CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT FACE="Times"><BR>
+                  Details on the performance specs of this motor are
+                  available </FONT><A HREF="http://library.solarbotics.net/pieces/parts_mech_grmotors_c_omro.html" TARGET="_blank"><FONT FACE="Times">here</FONT></A><FONT FACE="Times">.<BR>
+                  </FONT></P>
+               </TD>
+            </TR>
+         </TABLE>
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         <BR></FONT></PRE>
+      </TD>
+   </TR>
+   <TR>
+      <TD COLSPAN=3>
+         <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif"><TABLE BORDER=0 WIDTH="100%">
+            <TR>
+               <TD COLSPAN=3>
+                  <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">
+                  
+                  <HR>
+                  
+                  This site is offered to the public under the
+                  </FONT><A HREF="http://www.opencontent.org" TARGET="_blank"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Open
+                  Content License</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">.
+                  It may be redistributed or republished only under
+                  the terms of that license.<BR>
+                  </FONT></CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <CENTER><A HREF="sitemap.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Sitemap</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=bottom>&nbsp;</FONT><A HREF="search.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Search</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=bottom>&nbsp;</FONT><A HREF="legal.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Legalities</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=bottom>&nbsp;<SCRIPT LANGUAGE=JavaScript src="scripts/hidden_mailto.js"></SCRIPT></FONT></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Page
+                  author: Eric Seale<BR>
+                  This page was last updated on
+                  <SCRIPT LANGUAGE=JavaScript src="scripts/rev_date.js"></SCRIPT></FONT></CENTER>
+               </TD>
+               <TD>
+                  <P ALIGN=right><SCRIPT LANGUAGE=javascript src="scripts/webtrends.js" type="text/javascript"></SCRIPT>
+<NOSCRIPT> <A HREF="http://www.webtrendslive.com/redirect.asp?siteID=105219" TARGET="_blank">
+                  <IMG SRC="http://p.wtlive.com/S005-01-9-23-221589-105219/button4.asp?tagver=4&amp;si=105219&amp;fw=0&amp;bn=13&amp;js=No&amp;" ALT="This Site Tracked by WebTrendsLive." WIDTH=100 HEIGHT=30 BORDER=0 ALIGN=bottom></A>
+</NOSCRIPT><BR>
+                  <A HREF="http://www.webtrendslive.com/report/summary.asp?siteid=105219&public=on" TARGET="_blank"><FONT SIZE="-2" FACE="helvetica,arial,sans-serif">Read
+                  the stats</FONT></A></P>
+               </TD>
+            </TR>
+         </TABLE>
+          </FONT></CENTER>
+      </TD>
+   </TR>
+</TABLE>
+</P>
+</BODY>
+</HTML>

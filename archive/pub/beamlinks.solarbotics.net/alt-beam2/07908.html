@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>07908 [alt-beam] Re: Cholroplast thingy</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #07908</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Mon, 22 Nov 1999 13:09:43 -0800
+<BR><B>Subject:</B> [alt-beam] Re: Cholroplast thingy
+<BR>
+<BR>
+<BR>
+	<BR>
+<BR>
+Hi Craig,<BR>
+<BR>
+The "small" caps in my schematic also have a long time constant because I<BR>
+use very low current green LEDs for photovoltaic cells. The small caps are a<BR>
+lot cheaper than 1uf monolithic caps and much lower leakage current than<BR>
+1uf electrolytics. In your simple "feeler/tank" turning arrangement, the<BR>
+turning time constant depends on the light level which may actually be<BR>
+desirable since it tracks the solar cell charging rate. This only works if<BR>
+you use small solar main storage cap ie 4700uf, where each SE trigger<BR>
+results in a relatively small forward motion but which is repeated<BR>
+frequently. If you use large super caps, the bot could turn a few circles<BR>
+before the LED cap charges up again. (g)<BR>
+<BR>
+It is interesting to observe how placing the caps in parallel or in the<BR>
+positive feedback path creates different behaviour. Putting the caps in the<BR>
+feedback path is somewhat desirable since it forces clean switching of the<BR>
+motor driver. I noticed that with the large parallel caps there can be a lag<BR>
+in response and when light is equal on both PDs, both drivers come on. With<BR>
+the smaller feedback caps, the bot is always waggling, and the motors are<BR>
+pulsewidth modulated when the light is nearly equal. Attached is yet<BR>
+another version of the PhotoChlorSE circuit which works very well, using the<BR>
+venerable 2N3904s, good for 100ma motors. The total voltage drop on the<BR>
+2N3904 transistor is 120mV instead of the 2V drop of two series connected<BR>
+MPSA12 darlington transistors which should give the motors a little more<BR>
+Zap. Note the 0.6V clamped voltage feedback from the base of the transistors<BR>
+was needed to avoid feedback from the sagging voltage on the opamp output as<BR>
+the main cap discharges. I have, in the meantime, added a simple<BR>
+feeler/turning circuit with a time out independent of light level which I<BR>
+will show you next time.<BR>
+<BR>
+<<pcse1.gif>> <BR>
+<BR>
+regards<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Maynard [SMTP:cybug@&#8230;]<BR>
+> Sent: Saturday, November 20, 1999 5:15 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: Cholroplast thingy<BR>
+> <BR>
+> Wilf:<BR>
+> <BR>
+> Actually, another cool idea that the schematic _doesn't_ show on my page<BR>
+> is<BR>
+> that I place a capacitor in parallel with each LED to slow responses to<BR>
+> transients ( about 1uF ) and the feelers on the front of the robot<BR>
+> actually<BR>
+> short out the cap/led tank.<BR>
+> <BR>
+> This means that when the feeler grounds out the left led, the right led is<BR>
+> by default ) larger, and the robot bears right. When the feeler leaves<BR>
+> it's detected object and releases it's hold on the cap/led , the capacitor<BR>
+> makes that led voltage charge up VERY slowly, giving the robot a 10 second<BR>
+> memory of that sides object.<BR>
+> <BR>
+> This makes the robot do a wide swing around the object, making excellent<BR>
+> avoidance.<BR>
+> <BR>
+> Simple, and very effective!<BR>
+> <BR>
+> Craig<BR>
+> <BR>
+> > <A HREF="http://members.home.net/cybug/solarfly.htm">http://members.home.net/cybug/solarfly.htm</A>
+<BR>
+> <BR>
+> ----- Original Message -----<BR>
+> From: Wilf Rigter <Wilf.Rigter@&#8230;><BR>
+> To: <beam@&#8230;><BR>
+> Sent: Saturday, November 20, 1999 1:53 PM<BR>
+> Subject: RE: Cholroplast thingy<BR>
+> <BR>
+> <BR>
+> > Hey Craig,<BR>
+> ><BR>
+> > Yep, you have to use low leakage fet input opamps, especially if you use<BR>
+> > LEDs for photocells together with small low leakage caps. I would change<BR>
+> the<BR>
+> > circuit slightly as shown in the attached to improve efficiency (kind of<BR>
+> > important with solar engines). With 5V(min) you can easily drive the<BR>
+> mosfet<BR>
+> > gates. Not yet tested but uses fewer components, lower forward voltage.<BR>
+> Note<BR>
+> > the 0.001 caps are used with the clear LED type (low sensitivity)<BR>
+> > photodiodes for filtering and snappy positive feedback. Exact cap values<BR>
+> to<BR>
+> > be determined empirically.<BR>
+> ><BR>
+> > regards<BR>
+> ><BR>
+> <BR>
+> <BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/07908a.gif">pcse1.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

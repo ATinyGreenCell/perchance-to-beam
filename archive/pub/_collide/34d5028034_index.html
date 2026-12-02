@@ -1,0 +1,180 @@
+<HTML>
+<HEAD>
+<TITLE>BVM1 - 12 Volt Battery Voltage Monitor</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>BVM1 - 12 Volt Battery Voltage Monitor</H1>
+
+A <a href="http://www.cirkits.com/bvm1/"><b>kit</b></a>
+with the circuit board and parts for this circuit is available from
+<a href="http://www.cirkits.com/"><b>CirKits</b></a>.
+<p>
+
+<img src="bvm1a1.jpg" alt="BVM1 Schematic">
+
+
+<H2>BVM1 - 12 Volt Battery Voltage Monitor</H2>
+<br>
+(C) 2011, G. Forrest Cook
+
+
+<h3>Introduction</h3>
+
+<p>
+The BVM1 is an ultra low power ten LED battery voltmeter
+circuit that is optimized for monitoring solar-charged 12V battery systems.
+The circuit features an expanded meter scale that displays ten color-coded
+voltage steps from 10.5V to 15.0V.
+Power is conserved by only turning on the appropriate LED for a short but
+bright flash once every 1.25 seconds.
+The LED display can be turned on continuously (no blinking) by turning the
+Calibrate switch on, more battery power is consumed in this mode.
+</p>
+
+<p>
+The BVM1 also includes a battery low voltage beeper that warns when
+the battery voltage drops below a preset voltage.  The beeper can
+be turned on and off with the L.V. Beep Activate switch.
+</p>
+
+<p>
+The BVM1 is protected against reverse voltage connection and is fused
+for safety.
+</p>
+
+<p>
+The design goals of this circuit were efficiency, simplicity, reliability
+and the use of field replaceable parts.
+The BVM1 circuit is designed to work in conjunction with both the
+<a href="http://www.solorb.com/elect/solarcirc/scc3/index.html">
+SCC3 Solar Charge Controller</a> and the
+<a href="http://www.solorb.com/elect/solarcirc/scc3/index.html">
+SPC3 Solar Power Center</a>.
+Both devices are also available as kits from
+<a href="http://www.cirkits.com/">CirKits.com</a>.
+<p>
+
+
+<h3>Specifications</h3>
+
+<pre>
+Supply voltage: 12VDC (nominal)
+Display voltage range: 10.5V-15V in .5V steps
+Absolute maximum input voltage: 17VDC
+Supply Current @ 12.5V (beep off): 6.25 mA average, 30mA peak.
+Supply Current @ 12.5V (beep on): 7 mA average, 34mA peak.
+Blink/Beep rate: 1.25 seconds per flash.
+Blink/Beep duty cycle: 80% off, 20% on.
+Beep frequency: 2.6 Khz.
+L.V. Beep threshold adjustment range: 7.5V-13.5V.
+</pre>
+
+<p>
+See the full BVM1 kit <a href="http://www.cirkits.com/bvm1/bvm1specs.html">
+specifications</a> for more details.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+12VDC power is supplied to the BVM1 circuit via a two pin screw
+connector, it is routed to the rest of the circuit through fuse F1.
+Diode D1 protects the circuit from the application of reverse battery
+polarity on the input.  Capacitor C1 filters out high frequency noise
+from the power input.
+</p>
+
+<p>
+With the Calibrate switch off, timer IC1 produces a low duty cycle pulse on 
+it's output, pin 3.  If the Calibrate switch is turned on, the IC1 output
+stays on.  The output signal is sent to MOSFET Q1, which turns the
+negative-side power bus of the IC2 voltmeter and the beep circuit on and
+off.
+</p>
+
+<p>
+The LM3914N voltmeter, IC2, is wired as an expanded scale voltmeter
+with a nominal voltage display from 10.5 to 15.0V in .5V steps.
+All of the LEDs will turn off below 10.5V and the 15.0V LED
+will stay on at 15.0V and above.  Potentiometer VR1 adjusts
+the voltage span covered by IC2 and potentiometer VR2 adjusts
+the voltage point where each LED turns on.
+Resistor R5 sets the LED current to around 20mA.
+</p>
+
+<p>
+The low voltage beeper circuit is activated by turning on
+S2, the L.V. Beep Activate switch.  IC4 provides a steady
+5V reference.  IC3a is wired as a comparator circuit
+with hysteresis.  IC3a compares the 5V reference to the battery
+voltage, which is scaled to a value near 5V by R7, VR3 and
+R8.  When the scaled battery voltage falls below the reference
+voltage, the output of IC3a goes low and turns on IC3b, a
+3Khz square wave oscillator.  IC3b drives the piezo speaker,
+PZ1.  On low battery voltages, the beep sounds when the LED
+blinks, or constantly if the Calibrate switch is on.
+Turning the L.V. Beep Activate switch always shuts off the
+beeper.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+Connect the BVM1 input connections to the battery terminals.
+Turn the Calibrate switch off and turn the L.V. Beep
+Activate switch on.  Observe the battery voltage on the
+differently colored LEDs.  If the battery voltage falls
+below the warning threshold, the beeper will sound in
+conjunction with the LED flashes.  The L.V. Beep
+Activate switch can be turned off to silence the beeping.
+</p>
+
+<p>
+For a constantly on LED display, turn the Calibrate switch on.
+</p>
+
+
+<h3>Battery Voltage Monitor Kits For Sale</h3>
+
+<p>
+A kit version of the battery voltage monitor circuit is available from</i>
+<a href="http://www.cirkits.com/"><b>CirKits.com</b></a>,
+buying the kit will save you time locating parts and wiring the circuit.<p>
+</p>
+
+<img src="BVM1front2.jpg" alt="BVM1 Circuit Board Kit" WIDTH=517 HEIGHT=393>
+
+<p>
+<a href="http://www.solorb.com/elect/solarcirc/"><b>Back</b></a> 
+to FC's Solar Circuits page.
+</p>
+
+<hr>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13694 Re: Best solar panel supplier?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13694</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> SkavenArmy@&#8230;
+<BR><B>Date:</B> Wed, 19 Apr 2000 20:31:19 EDT
+<BR><B>Subject:</B> Re: Best solar panel supplier?
+<BR>
+<BR>
+<BR>
+	i found the homemade solar panels that even though they are bulky , that once <BR>
+refined , they work great(better than my store bought.) they are the ones <BR>
+from the electrochemistry page in one of the links someone sent out a lot <BR>
+erllier on in the list<BR>
+<BR>
+<BR>
+<BR>
+jason zink<BR>
+<BR>
+ <BR>
+	<BR>
+	13695	Wed, 19 Apr 2000 20:36:45 EDT	Re: efficient launcher?	beam@&#8230;	SkavenArmy@&#8230;	DUCK!~<BR>
+<BR>
+ <BR>
+	<BR>
+	13696	Wed, 19 Apr 2000 17:44:13 -0700	RE: Dummy Walker	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	Ooops! Obviously you were way ahead of me on the reverser, since you<BR>
+described one method that actually works in detail. <BR>
+But I'll contribute something yet.<BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Ben Hitchcock [SMTP:ben@&#8230;]<BR>
+> Sent: Wednesday, April 19, 2000 6:51 AM<BR>
+> To: beam<BR>
+> Subject: Dummy Walker<BR>
+> <BR>
+[Wilf Rigter] ----8<---- <BR>
+<BR>
+To reverse the gait you<BR>
+have to move the inverter from the top (that is pointing left), and put it<BR>
+in between the other two inverters, pointing right. This means that you<BR>
+have to do away with the pairing of the two servo motors being fed from the<BR>
+one set of drivers. In other words, you use eight driver gates instead of<BR>
+six.<BR>
+<BR>
+<BR>
+> Ben <BR>
+<BR>
+ <BR>
+	<BR>
+	13697	Wed, 19 Apr 2000 17:49:07 -0700	RE: Dummy Walker	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	Let me describe the logic of this mechanical feedback with hysteresis system<BR>
+which is a kind of mechanical Nv neuron bicore.<BR>
+<BR>
+First take the case of one motor. The reciprocating left - right logic<BR>
+depends on negative feedback from the motor pot. With negative feedback, the<BR>
+motor driver reverses when the output voltage from the pot crosses the<BR>
+Schmidt trigger threshold effectively limiting travel in that direction.<BR>
+Reversing the phasing of the motor of the pot changes the feedback from<BR>
+negative to positive! Now the opposite effect takes place as you find out<BR>
+with that 50% chance of wiring the motor or the pot the wrong way. With<BR>
+positive feedback the motor is driven hard against the left or right<BR>
+mechanical stops with the logic encouraging the attempt to strip the gear<BR>
+box. What to do? Well you have a choice, reverse the motor or the pot<BR>
+connections and you restore negative feedback.<BR>
+<BR>
+The Dummy Walker has 2 motors and these interact in an interesting<BR>
+non-intuitive way <BR>
+<BR>
+Let me describe the combinational logic for the dummy walker pattern<BR>
+generator.<BR>
+<BR>
+If the output logic state of the servo pot position sensing Schmidt Triggers<BR>
+(ST1 and ST2) is either +1 (high) or -1 (low)<BR>
+<BR>
+then motor M1 direction is the sum of the ST1 and ST2 outputs<BR>
+<BR>
+if ST1 plus ST2 = +2 then M1 LEFT (L)<BR>
+if ST1 plus ST2 = 0 then M1 STOP (S)<BR>
+if ST1 plus ST2 = -2 then M1 RIGHT (R)<BR>
+<BR>
+and M2 motor direction is the difference of ST1 and ST2 outputs<BR>
+<BR>
+if ST1 minus ST2 = +2 then M2 LEFT<BR>
+if ST1 minus ST2 = 0 then M2 STOP<BR>
+if ST1 minus ST2 = -2 then M2 RIGHT <BR>
+<BR>
+ST1 and ST2 change to state at the end of left or right travel and cannot<BR>
+change state when the servo is stopped.<BR>
+<BR>
+The following sequence table should hold:<BR>
+<BR>
+ST1 +1 +1 -1 -1 <BR>
+ST2 -1 +1 +1 -1<BR>
+M1 S L S R <BR>
+M2 L S R S <BR>
+<BR>
+The sequence points out that M2 leads M1 by 90 degrees which is the forward<BR>
+mode.<BR>
+<BR>
+Next M1 leads M2 = reversing !<BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Ben Hitchcock [SMTP:ben@&#8230;]<BR>
+> Sent: Wednesday, April 19, 2000 6:51 AM<BR>
+> To: beam<BR>
+> Subject: Dummy Walker<BR>
+> <BR>
+> Well,<BR>
+> Questions, comments?<BR>
+> <BR>
+> Ben <BR>
+<BR>
+ <BR>
+	<BR>
+	13698	Wed, 19 Apr 2000 22:02:48 EDT	Re: efficient launcher?	beam@&#8230;	Meabadboy@&#8230;	In a message dated 4/19/2000 5:14:24 PM Eastern Daylight Time, <BR>
+phillip@&#8230; writes:<BR>
+<BR>
+> Actually, you're right, this would rock. The only problem is I'd like it to<BR>
+> be able to reuse the hook. So that it would launch, retrieve, load, <BR>
+launch.<BR>
+> That, and potato guns scare me. :) Actually, they're fun as can be, I've<BR>
+> just heard too many stories.<BR>
+<BR>
+<BR>
+well as with anything ~ SAFETY and good engineering is a must ~ the STORIES <BR>
+you hear are from those whom were foolish ~<BR>
+<BR>
+I thought further on my flight today about that idea ~ i hate Delta ~ anyway <BR>
+~ i believe that a good source of fuel would be a lighter fluid ~ a little <BR>
+goes a long way ~ it is light weight and vaporizes quickly ~ with the potato <BR>
+gun ~ you want to allow the fluid to completely turn to a vapor to ignite and <BR>
+achieve a proper amount of force ~ the attache sketch was only a quick <BR>
+diagram ~ it would need some experimentation ~ not to mention finding the <BR>
+right fuel/air mix as not to produce too much kick and turn over the bot ~ <BR>
+but enough to launch the grapple a sufficient distance.<BR>
+<BR>
+one could meeter the amount of fluid for different distances baised on some <BR>
+sort of sonar sensor reading ~ i know a little out of the BEAM relm because <BR>
+it usually requires a microprocessor to make a sonar sensor work efficiently <BR>
+~ however who said a sensor couldnt be a seperate package as a sonor sensor ~ <BR>
+microprocessor ~ and then provide an output to the beam circuit?<BR>
+<BR>
+steve<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

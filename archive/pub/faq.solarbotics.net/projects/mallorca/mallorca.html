@@ -1,0 +1,270 @@
+<html>
+<head>
+   <title>Mallorca - a solar nervous network based walker</title>
+   <meta NAME="Author" CONTENT="Brian O. Bush">
+   <meta NAME="Description" CONTENT="A solar microcore walker">
+   <meta NAME="KeyWords" CONTENT="BEAM Robotics, robotics, robot, solar energy, survival machines">
+
+</head>
+<body TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#AA1111" VLINK="#111133">
+
+<blockquote>
+
+<center>
+<font COLOR="#ee1100"><font SIZE="+2">B E A M - R o b o t i c s</font></font><br>
+<font size="2">Biology - Electronics - Aesthetics - Mechanics</font>
+</center>
+
+<br>
+<img src="sideview-small-c.jpg" WIDTH="450" HEIGHT="380"><br>
+<font COLOR="#ee1100"><font size="6">Mallorca</font></font><br> 
+<font size="2">named for the song by Loft<br>
+a machine in the garden by Brian O. Bush, <a href="mailto:bushbo@&#8230;">bushbo@&#8230;</a>
+</font>
+
+<p>
+<h3>Introduction</h3>
+A solar powered walker based upon Tilden's <a href="../../FAQ.html#q3">nervous network technology</a> - 
+a microcore with 
+motor drivers (a line driver, specifically the 74HC245). The walker itself is quite
+slow with a ON duty cycle of 5 seconds (resistor = 470k Ohm), and 2 minutes of OFF 
+(resistor = 10 Mega Ohm) (charge time) - thus being idle. 
+The cycle time is re-configurable by switching a header with two 
+resistors located forward-top on the body under the solar panel. Using this header
+to control the oscillation time was very critical in creating an agile walker that can
+walk in moderate light to bright (of course, at a slow cycle). For close-up detailed
+pictures please see the <a href="details.html">following page</a> 
+which contains several large color images - so be warned.
+<p>
+<h3>Specifications</h3> 
+a 0.22 Farad capacitor-5 Volt, 4 Nv nervous network based on the HC 
+version of the 7414 (0.1µF caps and 2 Mega Ohm resistors are used in the network), 
+line driver as the motor driver-also HC, oscillating PNC that 
+oscillates between the charge and walk state, MPJA gearheads, pager motors mounted with
+fuse clips, paperclips make up the legs, ball-link collars attach the paperclips to the 
+gearheads, frame is a tinned heatsink from an old $9,000 dollar junk circuit board, heat 
+shrink tubbing for traction on legs, spring to help limit leg motion and provide 
+feedback to the Nv net is from a 
+printer, solar panels are from <a href="http://www.solarbotics.com">Solarbotics</a>, 
+wire composing the free-formed MicroCore is
+from excess length wire from resistors and such (which to my supprise is quite structurally 
+sound). 
+<p>
+<hr size="1">
+<h3>Nervous Neuron Structure</h3> 
+
+<pre>
+In&gt;------||------*----|&gt;o---------o Out
+         <b>C1</b>      |    <b>U1</b>
+                 |
+                 \
+                 / <b>R1</b>
+                 \
+                 /
+                 |
+                Gnd
+
+where:
+  <b>C1</b>      0.1µF monolithic capacitors 
+  <b>R1</b>      2 Mega Ohm resistors 
+  <b>U1</b>      a Schmitt Inverter (of the 74HC14)
+</pre>
+
+
+<hr size="1">
+<h3>Pulse Neutralizing Circuit Structure</h3> 
+
+<pre>
+         <b>R1</b>     <b>D1</b>
+    ----/\/\/--|&lt;|-|
+    |              |
+    |    <b>R2</b>     <b>D2</b> |
+    *---/\/\/--|&gt;|-*
+    |              |
+    |    <b>U1</b>        |          <b>D3</b>
+    *---|&gt;o--------*---------|&gt;|---o <i>out 1</i> (to neuron 3)
+    |              |
+    |              |
+    = <b>C1</b>           ----------------o <i>out 2</i> (to pin 19 of 74HC245)
+    |
+   Gnd
+
+where:
+  <b>U1</b>      a spare schmitt inverter from the 74HC14
+  <b>D1-D3</b>   are small signal diodes, namely the 1N914
+  <b>R1</b>      10 Mega Ohm, determines the discharge time of C1-off or &quot;rest&quot; time
+  <b>R2</b>      470k Ohm, determines the charge time of C1-on time
+  <b>C1</b>      an electrolytic capacitor with a value 10 µF
+</pre>
+
+Note: I have used a photodiode or photoresistor in some of my tests to control the value
+of R1, the &quot;rest&quot; time, which allows this circuit to gauge how long it should 
+rest and charge based on the amount of light.
+
+<p>
+
+<hr size="1">
+<h3>Central Pattern Generator Circuit Structure</h3> 
+<pre>
+      .------------o              o--------.
+      |    .------ <b>2</b> <----------- <b>1</b> <-. | o="motor" drivers (74HC245) |+ | | +| <b>Rear</b>   | .------------------------'  <b>Front</b>
+    <b>Motor</b>  `-|------------------------.  <b>Motor</b>  
+      |-     |                        |   -|
+      |      `---- <b>4</b> <----------- <b>3</b> <-' | `------------o o--------' </pre>
+
+The Pulse Neutralization Circuit (PNC) is tied to node 3. Upon nervous network activation the pulse travels from node 3
+- 4 - 1 - 2 and then returns to node 3 where the sequence repeats. As a pulse travels 
+around the loop (illustrated above) it makes each the motor outs go low one at a time, 
+producing out-of-phase motions in the motors:
+
+<pre>
+     motor          1      2      3      4      1      2      3      4
+     ------------------------------------------------------------------
+     front motor   CCW    off    CW     off    CCW    off    CW     off
+     rear motor    off    CW     off    CCW    off    CW     off    CCW   repeats...
+     active neuron  3      4      1      2      3      4      1      2     
+</pre>
+
+Note: only one motor moves at a time, since there is only one pulse moving about
+in the microcore.
+<p>
+
+<hr size="1">
+<h3>Walking Behavior</h3>
+
+Walking is controlled falling. Period. 
+The act of walking (for one limb) can be defined as follows:
+
+<blockquote>
+      &quot;The cyclic movement of a walking leg consists of two parts, 
+	  the power stroke (also stance phase or support phase) and
+      the return stroke (also swing phase or recovery phase). 
+	  During the power stroke, the leg is on the ground where it can
+      support and propel the body. In a forward-walking animal, 
+	  this corresponds to a retraction movement of the leg. During
+      the return stroke, the leg is lifted off the ground and swung 
+	  to the starting position for the next power stroke.&quot; (Cruse 1990)
+</blockquote>
+
+The leg movement behavior is obviously cyclic, and thus can be attributed and controlled
+by a central pattern generator. In this machine this cyclic behavior was accomplished by
+the MicroCore and assisted by the rachetting mechanism of the four-legged body. 
+The rachetting mechanism is mainly attributed to the front legs, while the back 
+legs drag along serving to balance (and unbalance-instigating the controlled falling) the
+body.
+<p>
+
+
+<hr size="1">
+<h3>Images</h3> 
+
+<p>
+<br>
+<img src="side-unfinished.jpg" WIDTH="214" HEIGHT="189"><br>
+<font COLOR="#ee1100"><font size="4">mechanical structure only</font></font><br> 
+This is how Mallorca 
+looked before the brains and power source were added. The inspiration for this design
+was the MPJA gearhead/motors were very power hungry. So following Dave Hrynkiw's lead,
+I tore off the motor and replaced it with a pager motor. Then the frame came along and 
+was quite light and strong, as well as being quite solderable (metal was tinned). So with
+a frame, motors and gearheads, all i needed was some legs. Lacking the right material being
+the right size and composition, I used paperclips soldered to wheel collars from Dubro (see
+any hobby shop).<p>
+<br>
+<img src="side.jpg" WIDTH="263" HEIGHT="228"><br>
+<font size="4"><font COLOR="#ee1100">Side view</font> (in 
+<a href="side-c.jpg">color</a>)</font><br> 
+
+This is a side view showing the physical layout of the free-formed microcore. 
+the 7414 is stacked on top of the 74245 which is right over the capacitor ridding on the
+frame. The free-formed microcore is started and stopped by a PNC that was first shown to
+me by Richard Weait, that is basically an <a href="../../nvnet.html#oscillator">slow oscillator</a>.
+Also, note the size of the penny in the foreground. <p> 
+<br>
+<img src="side2.jpg" WIDTH="208" HEIGHT="199"><br>
+<font COLOR="#ee1100"><font size="4">Side view</font></font><br> 
+
+The spring, shown above between the wheel-collars connected to the gearheads, provides the 
+necessary feedback to the microcore - as to not move its legs to far forward or backwards.
+This mechanism is also found in natural organisms with simple muscles being used as sensors
+for relying on the basic &quot;overstrain damage limiting sense&quot; for feedback. Also aside from
+the spring, the legs act as a spring to provide feedback too.
+
+<p>
+<br>
+<img src="side-angle.jpg" WIDTH="205" HEIGHT="205"><br>
+<font COLOR="#ee1100"><font size="4">Side view at angle</font></font><br> 
+Note the construction of the legs. After getting the gate tuned (which was also done by a
+four resistor header - Plug and Play), the next step was to get the legs configured
+so as to rachet over desk obstacles. Mallorca cannot handle more than a sheet or two of paper
+obstacles due to the clearance of the legs, but more importantly that nervous network
+technology is quite powerful in making a solar walking machine. Future developments in both
+circuit, storage (capacitors) and solar cell technology will provide much greater power to allow faster walkers
+with more strength and agility.
+<p>
+<br>
+<img src="top-down-view-c.jpg" WIDTH="325" HEIGHT="286"><br>
+<font COLOR="#ee1100"><font size="4">Top-down view</font></font><br> 
+You will note in this image as in the top, there are different front legs than in the
+other photos. This is possible using an idea i got from Richard Weait to use Dubro wheel
+collars so that I can swap legs. A very handy feature when experimenting with different leg
+types.
+
+<p>
+<br>
+
+<hr size="1">
+<h3>Future</h3> <br>
+Well, as Tilden has said, once you have finished one move on to the next. So 
+in that spirit I am not going to enhance or change Mallorca, but instead take my ideas to
+the next walker. One being a photovore based on a two-motor microcore walker. The idea being
+the walker would have two light sensors, one in the front and one in the rear. These sensors 
+will detect the brightest source of light and using a 74244 as a multiplexer move forwards
+or backwards. Since a walker rarely walks perfectly straight, over time, you will have a random
+walk eventually moving towards the brightest light source.
+<p>
+<br>
+
+<hr size="1">
+<h3>References</h3>
+<ul>
+	<li> The BEAM <a href="../../FAQ.html">FAQ</a></li>
+	<li> The BEAM <a href="../../main.html">Tek</a> site </li>
+	<li> <a HREF="http://www.golden.net/~amiller/">Andrew Miller's</a> site,
+	a great explaination of the microcore and creating a microcore walker
+	(including debugging and stabalization of the final walking machine)</li>
+	<li> Cruse, H. (1990) What mechanisms coordinate leg movement in walking arthropods? 
+	Trends in Neuroscience, 13:15-21.
+
+</ul>
+
+
+</blockquote>
+
+
+
+
+<!--------------------------- legal stuff ------------------------------->
+<center>
+<font size="2">
+<a href="legal.html">Copyright</a> © 1996, 1997, 
+<a href="http://www2.xtdl.com/~bushbo/">Brian O. Bush</a>. All rights reserved.
+</font>
+<br>
+</center>
+<!-------------------------- end legal stuff ---------------------------->
+
+
+
+<hr size="1">
+<font size="2">
+<a HREF="http://www2.xtdl.com/~bushbo/">Brian O. Bush</a> / 
+<a HREF="mailto:bushbo@&#8230;">bushbo@&#8230;</a> <br>
+<b>Updated: Jan. 13th, 1998</b></font> <br>
+
+</blockquote>
+
+</body>
+</html>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

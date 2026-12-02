@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04649 [alt-beam] Re: MECI IV M (Was: Suitable for Framing)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04649</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;, Richard Piotter richfile@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Fri, 18 Jun 1999 20:43:15 -0700
+<BR><B>Subject:</B> [alt-beam] Re: MECI IV M (Was: Suitable for Framing)
+<BR>
+<BR>
+<BR>
+	Richard Piotter wrote:<BR>
+> <BR>
+> MECI IV M Functional diagram<BR>
+> <BR>
+> Microcore _______<BR>
+> o-->o | |<BR>
+> ^ | ------->|Nv 1,3 |<BR>
+> | v ------->|Nv 2,4 |<BR>
+> o<--o | | ________<BR>
+> | MUX | | |<BR>
+> Nv chain to | | | |<BR>
+> lift the robot |OUT 1,3|----->|IN 1,3 |<BR>
+> |OUT 2,4|----->|IN 2,4 |<BR>
+> .-----+---------->|Nv 1,3 | | |<BR>
+> | | | | | OUT 1,3|---->LEG MOTORS 1,3<BR>
+> o->o->o->o--+---->|Nv 2,4 | | OUT 2,4|---->LEG MOTORS 2,4<BR>
+> ^ |________| | | | |<BR>
+> | ,->|CTRL | |REVERSER|<BR>
+> | / |_______| | MUX |<BR>
+> | / | |<BR>
+> | / .------------>|REV 1,3 |<BR>
+> | P-INIT | | | |<BR>
+> '-----------+ +-->|--+----->|REV 2,4 |<BR>
+> | | | |________|<BR>
+> LEFT LEFT |<BR>
+> OR FALL |<BR>
+> RIGHT ONLY |<BR>
+> |<BR>
+> Fall triggers |<BR>
+> |<BR>
+> Reverse trigger<BR>
+> <BR>
+> Left fall trigger will trigger both reverses, while the reverse trigger<BR>
+> only triggers one reverese<BR>
+> <BR>
+> Both left and right fall triggers will trigger the Nv chain as well as<BR>
+> the first MUX.<BR>
+> <BR>
+> A right trigger must disable the walk reverse trigger???<BR>
+> <BR>
+> Obviously, I have work to do yet, but it's a start.<BR>
+<BR>
+OK, between the diagram and your MECI IV page, I see (more or less) what<BR>
+you're up to. I looks like you're after a forward gait, a backward gait,<BR>
+and a "get up off the floor, dummy" sequence. Perhaps more. Those are<BR>
+exactly the sequences I'll be using, except with a 3 motor testbed. So<BR>
+my little idea may or may not be of any use.<BR>
+<BR>
+This comes from human biology, specifically the "motor control" part of<BR>
+our nervous system. Basically we control our muscles in a hierarchy of<BR>
+nerve signals. At the bottom are neurons connected to individual muscle<BR>
+fibres. At the top are individual signals that can set off a whole<BR>
+sequence of highly co-ordinated motions. For an example, an experienced<BR>
+driver has a single thought -- Stop!. No further conscious thought than<BR>
+that, but an amazing sequence of motions take place to get our foot off<BR>
+the throttle and onto the brake (and both hands on the wheel, and<BR>
+possibly the other foot on the clutch). We have hundreds of such<BR>
+sequences, built up by repetition and practice, all controlling the same<BR>
+muscle fibers, all triggered with a single thought.<BR>
+<BR>
+What happens between the single thought and the muscle fibers is a whole<BR>
+set of complex interconnections that include several pattern generators<BR>
+and feedback systems -- one for each complex motion we've learned well.<BR>
+<BR>
+This is exactly analogous to having several different micorcore loops<BR>
+(or possibly "polycore" loops), one for each motion we want our robot to<BR>
+undertake. So instead of using MUX's to rearrange the signals to the<BR>
+motors, or between Nv's, we have separate loops, only one of which is<BR>
+switched on at one time.<BR>
+<BR>
+The downside:<BR>
+A whole bunch of extra Nv's, most of them idle at any one time.<BR>
+Extra circuitboard space (or freeform volume) for the above.<BR>
+Extra circuitry to activate one loop, and kill the other loops, and<BR>
+combine the signals from the different loops.<BR>
+<BR>
+The upside:<BR>
+Easy to debug, and "train". You tune each loop to an optimum for its<BR>
+particular function.<BR>
+Easy to add new motions or patterns.<BR>
+<BR>
+Such a scheme would not use a separate Nv loop for minor timing<BR>
+adjustments (such as lifting the legs a little higher) -- just for<BR>
+radically different motions, such as getting up off the floor.<BR>
+<BR>
+I don't know if this will help at all (or even if it is practical --<BR>
+that's this weekend's project). Hopefully it will stimulate a few<BR>
+creative juices.<BR>
+<BR>
+Have fun,<BR>
+Bruce<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

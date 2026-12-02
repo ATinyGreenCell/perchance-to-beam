@@ -1,0 +1,1 @@
+You are not allowed to perform this action!<p><a href="http://www.solarbotics.net/gallery/albums.php">Back to Gallery</a></p>

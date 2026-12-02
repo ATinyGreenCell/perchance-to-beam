@@ -1,0 +1,796 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>07429 [alt-beam] Re: Virtual BiCORE redeux...</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #07429</CENTER></H2>
+<BR>
+<BR><B>To:</B> alt-beam@egroups.com
+<BR><B>From:</B> michael.hirtle@&#8230; (Michael Hirtle)
+<BR><B>Date:</B> Sun, 07 Nov 1999 18:09:37 -0400
+<BR><B>Subject:</B> [alt-beam] Re: Virtual BiCORE redeux...
+<BR>
+<BR>
+<BR>
+	Ummmmmmmm..... wilf my computer is not reading any of the attached<BR>
+pictures in the file u sent with the message.<BR>
+<BR>
+BEAM HEADS 101 - a beam circuit tutorial<BR>
+<BR>
+Rev 1.0 11/99 - wilf rigter<BR>
+<BR>
+WHAT'S A BEAM HEAD<BR>
+<BR>
+A BEAM HEAD is a mechanical and electronic assembly (Fig 1) that has the<BR>
+simple function of detecting and tracking a light source. It does this<BR>
+by rotating a set of photo sensors so that both receive an equal amount<BR>
+of light. The head is usually a circuit board containing the electronics<BR>
+mounted on the body of a small gear motor with the shaft of the motor,<BR>
+as the neck, attached to fixed support or mobile robot body. While<BR>
+seeking or tracking a light, a head continuously rotates around its<BR>
+neck. Since an umbilical power cord could lead to strangulation, the<BR>
+power source (battery or solar) is usually carried along with the<BR>
+electronics on the head.<BR>
+<BR>
+[Image]<BR>
+<BR>
+By adding a second motor and a duplicate set of electronics, the head<BR>
+may also look up or down. A head rotating in a 2D plane is referred to<BR>
+as a 2 Degrees of Freedom (2DOF) head and a head with the additional up<BR>
+down motion scanning a 3D volume is called a 3DOF head.<BR>
+<BR>
+ELEMENTARY DESIGN DEAR WATSON<BR>
+<BR>
+In any design project, we chose and combine elements from various older<BR>
+designs blended with new ideas to meet specific requirements. The choice<BR>
+of one element may influence the choice of the other elements. For<BR>
+example, a large motor may require the addition of a separate motor<BR>
+driver. The PowerSmart head circuit is a simple solution to meet the<BR>
+design requirements for a small efficient 2DOF head controller. It has<BR>
+some unique design ingredients but it owes its concept and general form<BR>
+to Mark Tilden and others and ultimately to nature itself.<BR>
+<BR>
+THE BASE<BR>
+<BR>
+Of all the head elements, the base or support structure is the least<BR>
+sensitive to influencing the other head elements. It can be almost any<BR>
+shape that does not obscure "vision" and can made of any material<BR>
+sufficiently strong to hold up the head. Needless to say, for humans as<BR>
+well as robots, the overall aesthetics of the head are an important part<BR>
+of the design and while the simple tripod in this example will suffice,<BR>
+don't limit your imagination in your own design choices. It is also<BR>
+possible to wall or ceiling mount a head with the appropriate support.<BR>
+The details of a mobile base are beyond this introductory tutorial, but<BR>
+I hope to explore the design of a head mounted on a robot in a future<BR>
+article.<BR>
+<BR>
+THE MOTOR<BR>
+<BR>
+In the PowerSmart head design, an efficient 30 rpm gear motor was chosen<BR>
+but unmodified and modified hobby servos have also been used albeit with<BR>
+a different electronics design. Your choice of motors will have an<BR>
+influence on the design of the electronics and for now we will<BR>
+concentrate on small gear motors, typically found in video camera lens<BR>
+assemblies (ie Nihon - BGMicro), which can be driven directly from<BR>
+74HC/AC logic. The motor I used was mounted with the shaft pointed<BR>
+vertically down. A small brass collar with a setscrew was attached to<BR>
+the end of the shaft and soldered to the copper wire tripod base.<BR>
+<BR>
+THE BRAIN<BR>
+<BR>
+The head has a brain made with various electronic components including<BR>
+resistors, capacitors, diodes, LEDs, solar cells, photo sensors, a<BR>
+voltage trigger and a single IC chip. The brain controls the motion of<BR>
+the head, in response to the location of a light spot within the field<BR>
+of vision. There are many ways to construct a head circuit: I used a<BR>
+Radio Shack 2"x2" square perfboard mounted with two stiff 1/4" wires<BR>
+connected to the solder terminals on the top of the motor body. The two<BR>
+photo diodes (PD) or light dependent resistors (LDR) inside small black<BR>
+tubes are mounted on one side of the board facing out, like a pair of<BR>
+eyes, in the same direction. To help you understand the basics before<BR>
+tackling what goes on in the brain of a HEAD, I have also included a<BR>
+short appendix with a simple description of electronic principles and<BR>
+useful mechanical models of electronic components used in this tutorial.<BR>
+<BR>
+WHAT IS A POWER SMART HEAD<BR>
+<BR>
+The POWERSMART (PS) head circuit was designed as an improved version of<BR>
+the bicore head. The operation of the PS head circuit will be described<BR>
+in more detail as an example of BEAM heads in general. The basic PS head<BR>
+schematic in Fig 2 contains everything except for the SE part. The PS<BR>
+head uses a 74HC240 Octal inverting buffer organized as 4 inverters in 2<BR>
+groups each with a separate group output enable. If the second group of<BR>
+inverters is not yet used, they should have pins 1, 2, 4, 6 and 8<BR>
+temporarily connected to 0V. Because of its power saving features the PS<BR>
+head is easily solarized but for some applications, the basic circuit<BR>
+plus batteries is all you need and of course there is another set of<BR>
+inverters in case you want to try building a 3DOF head. If want to<BR>
+solarize the head, one of the two the solar engines can be assembled and<BR>
+tested. The PS head is controlled with pin 19 connected to the SE enable<BR>
+output instead of 0V. The operation of the circuits is described in the<BR>
+next few sections following the order in which the PS head can be build<BR>
+and tested.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 2<BR>
+<BR>
+<BR>
+<BR>
+THE SOLAR ENGINE<BR>
+<BR>
+The power supply for the SE head can be 3-6V Alkaline batteries but for<BR>
+long term autonomous operation power can be generated by a solar cell<BR>
+and stored in a large capacitor or nicad batteries as shown in Fig 3.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 3<BR>
+<BR>
+Both the bicore heads and PowerSmart heads can be solarized this way.<BR>
+The solar cell should be chosen to be compatible with the capacitor or<BR>
+rechargeable battery voltage rating. With sufficient light the solar<BR>
+cell will slowly charge the nicad battery or capacitor. A Ge diode is<BR>
+recommended placed in series with the solar cell to prevent the<BR>
+discharge of stored energy when the light level fluctuates. When the<BR>
+voltage of the stored charge is sufficient to operate the circuit the SE<BR>
+triggers. The output of the SE enables the head circuit and head will<BR>
+attempt to find and lock on to a bright light. For the PS design we look<BR>
+at two SE options: one using a MC34164 voltage supervisor in a<BR>
+simplified Chloroplast SE circuit and the other is a 1381 SE adaptation<BR>
+by Darrell Johnson shown also in Fig 10. Of course only one of the two<BR>
+SE circuits should be used.<BR>
+<BR>
+1381 SE<BR>
+<BR>
+The 1381L voltage supervisor in Fig 4 is used to sense if the voltage on<BR>
+the power supply capacitor has sufficiently charged up (about 3V) and<BR>
+its output goes active high when the 1381 triggers. The 1381 has very<BR>
+small hysteresis and will quickly reset so its output is used to SET a<BR>
+latch made with two inverters of the second group. The inverted output<BR>
+of the latch provides and an ENABLE signal to hold the 74HC240 tri-state<BR>
+control pin19 active low. The latch is held SET by 2 diode in a positive<BR>
+feedback loop. When the supply voltage drops below the forward voltage<BR>
+of the 2 feedback diodes, the latch resets disabling pin 19. Because the<BR>
+PS head uses very little power when locked on, the charge on the solar<BR>
+cap can last a long time. When the motor runs, the voltage on the<BR>
+storage capacitor drops until it is less than the forward voltage of the<BR>
+2 SE latch diodes at which point the latch resets. The voltage on Pin 19<BR>
+will rise to V+, disabling the PS motion generator circuit and the power<BR>
+supply capacitor starts to charge up again from the solar cells.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 4<BR>
+<BR>
+THE CHLOROPLAST SE<BR>
+<BR>
+The Chloroplast SE (CSE) design in Fig 5 is much simpler and uses a<BR>
+MC34164 voltage trigger instead of a1381. No latch is required for the<BR>
+CSE since it cleverly uses a series input resistor to increase<BR>
+hysteresis between the set and reset voltages of the trigger. The 1M<BR>
+resistor is adjusted to set the trigger point and the reset occurs near<BR>
+5V. Instead of the usual MPS12A darlington motor driver transistor in<BR>
+the original design by Craig Maniard, we use a 2N3904 for logic<BR>
+inversion to drive the 240 tri-state enable pin 19 active low. If you<BR>
+intend to build a 3DOF PS head, then both pin 1 and pin 19 would be<BR>
+enabled.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 5<BR>
+<BR>
+PS CIRCUIT DETAILS<BR>
+<BR>
+In the next paragraphs, we describe each section of the PS head design<BR>
+as you build it. I recommend that you initially use a 3V to 6V battery<BR>
+or bench power supply to test and debug each step before proceeding to<BR>
+the next step. Even if you intend to build the solar version, you should<BR>
+build and debug the PS head circuit separately. Once the PS head circuit<BR>
+is set up, add the SE to solarize the circuit.<BR>
+<BR>
+PS SENSORS<BR>
+<BR>
+In Fig 6, we see a "photo bridge" with two light dependent resistors<BR>
+(LDR) or Photo Diodes (PD) used as the PS head "eyes". Either type of<BR>
+sensor is ok. Even green LEDs can be used instead of photo diodes but<BR>
+are inferior in terms of sensitivity and can only be used in bright<BR>
+conditions.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 6<BR>
+<BR>
+The photo bridge serves the same function as photo diodes used in bicore<BR>
+head circuits but unlike the bicore circuit, the photo bridge acts as a<BR>
+voltage divider with a midpoint "ratio-metric" output voltage which is<BR>
+largely independent of the absolute light level. When the top (turn<BR>
+right) LDR/PD is exposed to more light the midpoint voltage rises and<BR>
+when the bottom (turn left) LDR/PD is brighter then the voltage at the<BR>
+midpoint drops. So if both are exposed to the same light level the<BR>
+midpoint voltage is about 1/2V+. The LDR or PD pair should be carefully<BR>
+matched so that their resistance is approximately the same value when<BR>
+each is exposed to the same light level. Radio Shack currently sells a<BR>
+package of 5 LDRs for a few dollars but you may need to buy two packs to<BR>
+get good matched pairs. You can use a digital voltmeter connected<BR>
+between the midpoint of the photo-bridge and 0V to measure sensitivity.<BR>
+With both sensors pointing at a diffuse light source, the midpoint<BR>
+should at about 1/2V+. Don't worry if they are not perfectly matched,<BR>
+since this will only cause a error in the angle of the head when locked<BR>
+on to a light. One other supplier of LDRs and PDs is Solarbotics who<BR>
+sell premium matched pairs ready to use. Optional 1K resistors can be<BR>
+added to each leg of the photo bridge to provide a minimum resistance<BR>
+between +V and 0V to avoid excessive current flow if the LDR resistances<BR>
+decrease to very low values from exposure to very bright light. The<BR>
+important point to remember is that this part of the photo bridge<BR>
+produces an output voltage at the midpoint, which is proportional to the<BR>
+difference in light level on each sensor. That makes the circuit work<BR>
+over a large range of light levels with little change in sensitivity.<BR>
+The output voltage is used to control the duty cycle (on/off ratio) of<BR>
+the following oscillator stage in a very interesting and useful way.<BR>
+<BR>
+PS HEAD HI/LO OSCILLATOR<BR>
+<BR>
+The brain of the PS head is a classic CMOS astable oscillator with a<BR>
+difference: it has an additional input resistor, which provides control<BR>
+of the symmetry of the oscillator waveform proportional to the input<BR>
+voltage. This is a form of pulse width modulation over a range, which<BR>
+includes 0-100% on/off ratios. This is sometimes called a saturating<BR>
+oscillator since the output will be continuously high or low when the<BR>
+control voltage is higher or lower than the linear control voltage input<BR>
+range. The resulting circuit in Fig 7 is therefore called a High/Low<BR>
+Oscillator (HLO).<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 7<BR>
+<BR>
+First let's examine how the HLO without using the IN signal, behaves<BR>
+like a classic CMOS astable oscillator. The oscillator consists of 2<BR>
+inverters with the input of the first inverter serving as a summing node<BR>
+for several signals. As can be seen, a 5M potentiometer (R1) is<BR>
+connected from the output of inverter A back to it's own input. Because<BR>
+of the signal inversion, this is DC negative feedback, which tends to<BR>
+drive the input voltage of inverter A towards its 1/2V+ threshold. The<BR>
+output of inverter A is also directly connected to the input of inverter<BR>
+B. The output of inverter B is connected with a capacitor back to the<BR>
+input of inverter A. Because of the even (2) number of inverter in that<BR>
+feedback path, this is positive AC feedback, which drives the input to<BR>
+0V or +V. This feedback capacitor (C1) has a similar function to the two<BR>
+capacitors in the bicore circuit described later. The inverter A<BR>
+initially has a voltage equal to V+ across the feedback resistor which<BR>
+discharges the voltage on the capacitor and the input of inverter A and<BR>
+eventually causes it's own output voltage to change from high or low<BR>
+towards the center linear region. When the output of inverter A enters<BR>
+the linear region of the inverter B input the signal passes inverted<BR>
+through inverter B and its output starts to change. The output signal of<BR>
+inverter B, capacitively coupled back to the input of inverter A, will<BR>
+rapidly drive the changing input and output voltages to their saturated,<BR>
+supply voltage limited, high or low states. Once stable, these levels<BR>
+are again subject to dc negative feedback and the process repeats but in<BR>
+the reverse direction.<BR>
+<BR>
+To recap, the voltage at inverter A output connected to the feedback<BR>
+resistor is opposite to the voltage on the capacitor at the summing<BR>
+input of inverter A, so the capacitor discharges through the resistor<BR>
+with the input voltage of A eventually reaching the threshold. This<BR>
+causes the output of inverters A and B to change and the capacitor sends<BR>
+the change back in phase to the summing input of A thereby rapidly<BR>
+accelerating the change. When the outputs have changed state, the whole<BR>
+process repeats. The result is two square wave signals at the output<BR>
+pins of the inverters with one signal inverted with respect to the<BR>
+other. The frequency of the squarewave signal is inversely proportional<BR>
+to the product of the capacitor and resistor values. If you adjust the<BR>
+pot value to a smaller value the frequency increases. Before the final<BR>
+adjustments leave the pot in the center position<BR>
+<BR>
+PULSE WIDTH MODULATION<BR>
+<BR>
+As described in the photo bridge section, that circuit generates a<BR>
+voltage proportional to the difference in the left and right LDR light<BR>
+levels. Now we convert this voltage to a useful waveform to control the<BR>
+motor by connecting the photo bridge output to the IN terminal of the<BR>
+HLO as shown in Fig 8. While separate fixed resistors can be used, the<BR>
+adjustable potentiometers R1 and R2 are recommended for reduced parts<BR>
+count, to explore various head behaviors and to compensate for<BR>
+variations in voltage/logic thresholds. The 0.022 cap shown in the<BR>
+schematic can be two 0.01 caps connected in parallel.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 8<BR>
+<BR>
+The potentiometer R1 is connected to pins 15 and 17 and the IN terminal<BR>
+to the midpoint of the photo-bridge to adjust the sensitivity,<BR>
+oscillator frequency and degree of pulse width modulation. Since the<BR>
+adjustment inherently affects all three functions, it requires tuning to<BR>
+give the right response. The output voltage of the photo-bridge is<BR>
+proportional to the difference of light on the photocells. That voltage<BR>
+is connected via part of R1 to the input of inverter where it is<BR>
+"summed" with the positive and negative feedback of the capacitor and<BR>
+the feedback resistor, which is the other part of the potentiometer. The<BR>
+photo-bridge difference voltage (Vp) results in an offset current which<BR>
+generates equal left and right pulse widths at the oscillator outputs<BR>
+when the Vp is balanced at 1/2V+ (or near the switching threshold) but<BR>
+changes the left right pulse width if Vp is unbalanced. It is useful at<BR>
+this point to also connect R2, C2, inverters C and D and the motor as<BR>
+shown in Fig 2 to observe the effects of the photo bridge and adjustment<BR>
+of R1 on the motor. For this part of the circuit testing, potentiometer<BR>
+R2 must be adjusted to zero ohms so that inverters C and D simply act as<BR>
+motor drivers. With R1 adjusted to the maximum value, and exactly equal<BR>
+light falling on the photo sensors, the motor receives equal duration<BR>
+left/right pulses, it vibrates rapidly but does not move. But when the<BR>
+photo-bridge is even slightly unbalanced, the effect of the offset<BR>
+current causes the pulse width to change asymmetrically producing a net<BR>
+rotation in the direction of the longer motor on time. By adjusting R1,<BR>
+the photo bridge sensitivity is changed and the motor will respond more<BR>
+slowly to light imbalance. As a rule, the value of R1 between inverter A<BR>
+input and output is adjusted between 90 - 50% of its full value before<BR>
+the sensitivity of the photo bridge becomes zero. Adjusting R1 to a<BR>
+smaller value yet is not recommended as it will only increase the<BR>
+frequency of the square wave, which will become audible but motion will<BR>
+drop to zero and the supply current will increase. As a small<BR>
+improvement, a 5M resistor can be added between the output of inverter A<BR>
+and R1. With R1 adjusted between 90 and 80%, the optimum (medium)<BR>
+sensitivity is achieved. At that point, the motor is stopped when the<BR>
+light is nearly balanced and the motor moves slowly left or right when<BR>
+the light is slightly unbalanced. When the photo-bridge is more<BR>
+unbalanced, the oscillator outputs are forced to a continuous high and<BR>
+low state and the motor rotates at full speed in the desired direction<BR>
+to balance the photo-bridge.<BR>
+<BR>
+THE Nv/Nu OUTPUT STAGE<BR>
+<BR>
+Let's have a look now at Fig 9, the Nv/Nu output stage. With the value<BR>
+of R2 reduced to 0 ohms during the adjustment procedure of R1, the two<BR>
+output inverters C and D have no effect on the complementary square<BR>
+waves at inputs IN and /IN other than inverting and isolating them from<BR>
+the motor load. If potentiometer R2 is 0 ohms and the photo-bridge<BR>
+output is balanced, the left right pulse width is symmetrical, and the<BR>
+head stops rotating but the power continues to flow through the motor<BR>
+while stopped and this is wasted energy. A solution to this problem is a<BR>
+circuit, which detects that condition and shuts off the power to the<BR>
+motor. . Increasing the R2 pot resistance value to mid point, it forms,<BR>
+in combination with C2 and inverter C, a "Nv/Nu" circuit. When R2 is<BR>
+precisely adjusted, the Nv/Nu time constant will match the frequency of<BR>
+the HLO and when symmetrical or balanced as would be the case when the<BR>
+head is "locked on", the motor driver output voltages will be in phase,<BR>
+completely turning off the motor current and reducing supply current to<BR>
+about 2 ma.<BR>
+<BR>
+When the photo bridge is slightly unbalanced, the HLO output waveforms<BR>
+are asymmetrical and the duration of either the left or right pulse<BR>
+widths will be longer than the Nv/Nu time constant and the motor will<BR>
+turn at a speed proportional to the difference. When the HLO output is<BR>
+high or low, those signals will of course quickly pass through the Nv/Nu<BR>
+circuit to drive the motor left or right at full speed.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 9<BR>
+<BR>
+To recap: when the photo-bridge is greatly unbalanced, the HLO outputs<BR>
+are forced high or low. This results in a steady state condition in<BR>
+which the dc voltage from the two HLO outputs are can pass through the<BR>
+resistor but not the capacitor (in the fashion of a Nu). This results in<BR>
+the Nv/Nu stage having one driver on and one off and the motor<BR>
+continuously rotating towards the light source. Now assume that the<BR>
+light source is near the center of the field of vision and that the<BR>
+astable is oscillating but with a left pulse on time which is longer<BR>
+than the right pulse. Now the Nv/Nu stage acts like a Nv monostable but<BR>
+again with a small twist: unlike its cousin, the classic Nv, this one<BR>
+can produce positive and negative output pulses. The result is that for<BR>
+the "right" direction pulses, the two outputs of the Nv/Nu stage are the<BR>
+same polarity and NO current flows through the motor. But for the "left"<BR>
+direction pulses, the Nv times out and for a short duration the two<BR>
+motor drivers have different output polarity. This provides a<BR>
+proportional output, which turns the head SLOWLY to the left. So when<BR>
+approaching the balanced condition the PS head slows down accordingly<BR>
+and the current also starts to drop off saving power. When the light on<BR>
+both photocells is fully balanced, the lowest power condition exists<BR>
+where the left and right pulses are the same duration and the Nv<BR>
+monostable never times out. Therefore the motor driver outputs always<BR>
+have the same polarity, no motor current flows and the motor is stopped.<BR>
+This is the low power (2ma) standby mode that gives the PS head its<BR>
+name. The circuit is now ready to hook up to the SE stage.<BR>
+<BR>
+A SOLAR POWERSMART HEAD EXAMPLE<BR>
+<BR>
+Fig 9 shows the solarized PS head layout drawing by Darrell Johnson<BR>
+using a 1381L solar engine.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 10<BR>
+<BR>
+Note the unused input pins 6 and 8, which have been terminated to reduce<BR>
+power.<BR>
+<BR>
+WHAT'S A BICORE HEAD<BR>
+<BR>
+Most BEAM heads use the ubiquitous bicore circuit with photodiodes (Fig<BR>
+10), designed by Mark Tilden, also used in walkers and photovores. The<BR>
+design is elegantly simple but has some shortcomings. One problem is the<BR>
+effect of the photo diodes on changing the bicore frequency as well as<BR>
+on/off time. Additional resistors can limit the influence of the PD's<BR>
+but this effectively limits operation to a narrow range of lighting<BR>
+conditions. The circuit also consumes a significant amount of power in<BR>
+proportion to the work of rotating the head and that's an important<BR>
+factor for battery or solar operation. There are reports of an updated<BR>
+bicore head design but at this time it has not been published.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Fig 11<BR>
+<BR>
+The bicore operation is as follows:<BR>
+<BR>
+Assume that the voltage on bicore 240 inverter A input pin is V+ and<BR>
+that inverter B input pin is 0V. Therefore the difference voltage (V+)<BR>
+appears across the resistor and the reverse biased PD2. The output pin<BR>
+of inverter A will be opposite to its input voltage ie 0V and inverter B<BR>
+output pin will be V+. The current through the resistor and PDs starts<BR>
+to rapidly discharge the two capacitors with the voltage on both ends of<BR>
+the resistor changing towards 1/2V+. The rate of discharge is influenced<BR>
+by increased light level on PD2, which will effectively lower the total<BR>
+resistance. As the voltage across the resistor and PD2 drops the current<BR>
+decreases and the rate of discharge slows down. This is the<BR>
+characteristic exponential discharge curve for a RC network.<BR>
+Theoretically, if the switching threshold of the inverters (where the<BR>
+output start to change) was precisely 1/2V+ then it would take a long<BR>
+time for the caps to completely discharge. But unequal capacitor values,<BR>
+small threshold offsets, superimposed voltage ripple, thermal noise etc<BR>
+all contribute to cause the threshold to be crossed before the<BR>
+theoretical "end" of the discharge curve. When either inverter (ie<BR>
+inverter A) output voltage starts to change, that change is coupled<BR>
+through the capacitor to the input of inverter B. This voltage is added<BR>
+to the input voltage of inverter B pushing it across the threshold which<BR>
+in turn switches inverter B output voltage. Inverter B changing output<BR>
+voltage is coupled back through the capacitor to the input of inverter A<BR>
+and that pushes both inverter A and B input voltages rapidly to their<BR>
+respective 0V(-0.6V) and V+(+0.6V). The additional 0.6V is caused by the<BR>
+clamping action of the inverter input protection diodes. The inverter A<BR>
+and B output voltages will then be V+ and 0V respectively. Now the<BR>
+process repeats but with the capacitors discharging in the opposite<BR>
+direction and PD1 influencing the discharge rate in proportion to the<BR>
+light level. Photodiodes PD1 and PD2 therefore influence the on/off<BR>
+times of the bicore outputs causing it to rotate the head for a longer<BR>
+time in one direction compared to the other direction. When the PD light<BR>
+levels are balanced the head rapidly shakes back and forth equal<BR>
+distance effectively keeping it pointed in the same direction. For some<BR>
+sample bicore waveforms check the section on analogical waves in the<BR>
+appendix.<BR>
+<BR>
+APPENDIX A<BR>
+<BR>
+SOME SIMPLE ELECTRONIC CIRCUIT MODELS<BR>
+<BR>
+I find that I can imagine the signals of a circuit in my mind as I run a<BR>
+simulation on my mental circuit model. A good model of a circuit and of<BR>
+its components are the best way to understand the behaviour of a BEAM<BR>
+design. Since BEAM circuits are so simple you can follow the action<BR>
+right down to the electron level where physics rules. Imaging you could<BR>
+do something like that with a PIC? Forget it! The mechanical models I<BR>
+have chosen are not perfect but they do shed light on what to expect<BR>
+from electronics components if you consider how the equivalent<BR>
+mechanical model would behave. Understand the similarity between the<BR>
+model and reality and pretty soon you will have a good 'feel" for the<BR>
+behaviour of the real thing.<BR>
+<BR>
+SOME SIMPLE ELECTRONIC COMPONENT MODELS<BR>
+<BR>
+I find that I can imagine the signals of a circuit in my mind as I run a<BR>
+simulation on my mental circuit model. A good model of a circuit and of<BR>
+it's components are the best way to understand the behaviour of a BEAM<BR>
+design. Since BEAM circuits are so simple you can follow the action<BR>
+right down to the electron level where physics rules. Imaging you could<BR>
+do something like that with a PIC? Forget it! The mechanical models I<BR>
+have chosen are not perfect but they do shed light on what to expect<BR>
+from electronics components if you consider how the equivalent<BR>
+mechanical model would behave. Understand the similarity between the<BR>
+model and reality and pretty soon you will have a good 'feel" for the<BR>
+behaviour of the real thing.<BR>
+<BR>
+RESISTANCE<BR>
+<BR>
+The most elementary electronic component is the resistor, a device<BR>
+usually consisting of small tubular body with 2 leads. The body contains<BR>
+a "resistive" conducting material like Carbon which slows the rate at<BR>
+which electrons flow (amps) in direct proportion to the electron force<BR>
+(volts) and inversely proportional to the resistance (ohms). A useful<BR>
+model is that of current as the flow of water and resistance as a<BR>
+constriction opposing the flow. eg a faucet would be equivalent to a<BR>
+variable resistor.<BR>
+<BR>
+[Image]<BR>
+<BR>
+There are a number of "active" resistors used for sensors such as light<BR>
+dependent resistors (LDRs) which change value when exposed to light or<BR>
+thermistors, which change value when exposed to varying temperatures.<BR>
+There are also humidity sensors and pressure sensors which change their<BR>
+resistance value according to changing conditions. Even two electrodes<BR>
+inserted into plant soil can be used as a resistive moisture sensor.<BR>
+<BR>
+CAPACITANCE<BR>
+<BR>
+Capacitors are also simple two leaded devices but they are quite<BR>
+different in the effect they have on electrons. A capacitor consists of<BR>
+two thin conducting layers separated by an insulating layer. A typical<BR>
+capacitor is made with two strips of plastic separating two strips of<BR>
+metal foil rolled into a multi-layer tube with a wire terminal connected<BR>
+to each metal foil. The total surface area of the metal foil, the<BR>
+thickness of the insulation and the quality of the insulation determine<BR>
+the capacitance (in farads) of a capacitor.<BR>
+<BR>
+[Image]<BR>
+<BR>
+A useful model of a capacitor is a water filled cylinder with a flexible<BR>
+membrane separating the cylinder into two sides and two pipes at the<BR>
+ends of the cylinder (like the wire terminals). These pipes connect each<BR>
+side of the cylinder to other parts of the "circuit" allowing the water<BR>
+to flow back and forth into each side. The equivalent capacitance then<BR>
+is proportional to the membrane area, thickness and elasticity. When the<BR>
+pressure on one side of the membrane in increased, the pressure on the<BR>
+second side increases an equal amount. If water is permitted to flow<BR>
+from the second side, the pressure of the second side decreases as the<BR>
+membrane is deflected displacing a volume of water. A voltage applied to<BR>
+one terminal of a capacitor is transferred to and remains on the other<BR>
+terminal if that terminal is not connected to the rest of the circuit.<BR>
+With the other side terminal connected through a resistance to the rest<BR>
+of the circuit, a voltage (pressure) applied rapidly to one side will<BR>
+appear on the other side. But the voltage (pressure) will start to drop<BR>
+as the charge (volume) bleeds off through the resistance back to the<BR>
+rest of the circuit. You can try this experiment yourself by measuring<BR>
+the voltage on one terminal of a capacitor with a digital voltmeter<BR>
+while applying a small voltage on the other side. Keep in mind that the<BR>
+voltmeter is itself a 10M resistor so it will bleed off the charge of a<BR>
+capacitor in the same way. There are some sensors that use capacitance<BR>
+usually in the form of a metal plate ie the capaciflector or E-field<BR>
+sensor.<BR>
+<BR>
+DIODES - OF ALL KINDS<BR>
+<BR>
+The diode is the simplest "active" semiconductor component. It is a<BR>
+non-linear device, which behaves quite differently depending on the<BR>
+polarity of the applied voltage.<BR>
+<BR>
+[Image]<BR>
+<BR>
+When the cathode (stripe) is negative and the anode is positive, most<BR>
+common Silicon diodes (1N4148 or 1N4003 etc) have a forward voltage (Vf)<BR>
+drop of 0.5-0.6V with the current limited at 10-100ma. At higher<BR>
+currents the voltage can rise to 1V and at much lower currents the<BR>
+voltage can be as low as 200mV. Germanium diodes are still used for low<BR>
+frequency signal detector applications since they offer a much lower<BR>
+forward voltage of about 100mV at 10-100ma and correspondingly even<BR>
+lower Vf at lower currents. The Schottky diode has similarly low forward<BR>
+voltage drop but can be designed for much higher currents. These are<BR>
+frequently used in high frequency switching power supplies because of<BR>
+the low losses when switching. Although not often used for<BR>
+"rectification" or signal diode applications, the light emitting diode<BR>
+(LED) behave quite similar to ordinary diode but with higher forward<BR>
+voltages of 1.6V-2.0V depending on the color and semiconductor material<BR>
+and current. LEDs of course also emit light when passing forwards<BR>
+current. Photo Diodes are designed to generate a voltage or current<BR>
+proportional to the light falling on the large geometry junction of a Si<BR>
+diode chip encased in transparent (but sometimes filtered) lens. When<BR>
+the voltage is applied in the reverse direction, in theory, no current<BR>
+will flow but, in practice, there is "leakage" current which varies from<BR>
+0.1ua or less for a Si diode to 100ua for a Ge or Schottky diode<BR>
+depending on the applied reverse voltage. Green LEDs, like photodiodes,<BR>
+have a reverse leakage current proportional to the external light level<BR>
+and be used for some applications instead of Photo diodes. The simple<BR>
+mechanical model is a pressure operated one way valve that permits the<BR>
+flow of water in one direction but not in the other. When applying lots<BR>
+of reverse pressure on the closed valve, it may leak a little.<BR>
+<BR>
+TRANSISTORS - BASES AND GATES<BR>
+<BR>
+The transistor is a semiconductor device that amplifies. It has a<BR>
+control terminal used to control the flow of electrons from input and<BR>
+output terminals.<BR>
+<BR>
+There are two types and two polarities of transistors. The two types are<BR>
+the bipolar transistors like the 2N3904/2N3906 and the other type are<BR>
+the field effect transistors like the 2N7000. The two polarities are the<BR>
+bipolar NPN (2N3904) and PNP (2N3906) and the N channel (2N7000) and P<BR>
+channel mosfets.<BR>
+<BR>
+[Image]<BR>
+<BR>
+Bipolar transistors use a current controlled BASE terminal to control<BR>
+electron flow from the EMITTER input terminal to the COLLECTOR output<BR>
+terminal. Mosfets use a voltage controlled GATE terminal to control the<BR>
+electron flow from the SOURCE input terminal to the DRAIN output<BR>
+terminal. Because transistors are made with diode-like internal<BR>
+connections they can control the direction of electron flow only one<BR>
+way. Hence the need for polarities: NPN or N-channel devices to control<BR>
+the current flow from negative to positive and PNP or P-channel devices<BR>
+for current flow in the other direction.<BR>
+<BR>
+OTHER SENSORS<BR>
+<BR>
+The passive infrared (PIR) motion detector uses a body heat sensitive<BR>
+device that effectively behaves as a changing capacitance. To be sure,<BR>
+it actually a semiconductor device with piezo electric behaviour from<BR>
+differential thermal stress and which results in a momentary charge<BR>
+transfer at the output. The PIR module used inside motion detectors has<BR>
+the body heat focuses on the sensor with multiple "freznel" lenses (like<BR>
+bug eyes), which increase the effect and sensitivity of the sensor.<BR>
+There are many other sensors that have potential BEAM applications<BR>
+ranging from ALPHA brain wave sensors to microphones, all subject for<BR>
+future beam designs and discussion.<BR>
+<BR>
+MAGNETICS<BR>
+<BR>
+There are other passive components especially electromagnetic devices<BR>
+like inductors and motors, which are used in BEAM tech. However they are<BR>
+more complex in behaviour and will be "modeled" in a future tutorial.<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+SOME ELECTRONIC TERMS AND PRINCIPLES<BR>
+<BR>
+AC/DC<BR>
+<BR>
+The terms "AC" and "DC" will be used in the description. While these<BR>
+terms stand for "alternating current" and "direct current", in this<BR>
+discussion, we will say that AC stands for voltage signals connected via<BR>
+capacitors and DC stands for voltage signals connected directly or<BR>
+through a resistor to a voltage source. Capacitively coupled AC signals<BR>
+(like the connections between Nv stages) have a characteristic that fast<BR>
+changing waveforms can easily pass through capacitors but slow changing<BR>
+or static voltages cannot. Resistors are used for connecting dc signals<BR>
+(in combination with capacitors to ground (ie Nu neurons) to delay and<BR>
+resist rapid change and instead permit slow or unchanging voltage<BR>
+signals to pass through.<BR>
+<BR>
+NO GAIN - NO BRAIN<BR>
+<BR>
+The bicore and PS circuits use a HC240 octal inverting buffer, which as<BR>
+you will recall has 8 inverters, organized in two separately enabled<BR>
+groups of 4 inverters. Each inverter is an amplifier with one input pin<BR>
+and one output pin. The logic function of the inverter is to make the<BR>
+output pin +V when the input pin is 0V and make the output 0V when the<BR>
+input is +V. In other words the state of the output pin is opposite to<BR>
+the state of the input pin. Each group of 4 inverters is controlled by a<BR>
+tri-state enable pin which when held high (+V) will disable (float) the<BR>
+corresponding group of 4 inverter outputs by isolating the output pins.<BR>
+The output pin of each HC240 is the midpoint of a pair of series<BR>
+connected N channel and P channel mosfets. When the n channel device is<BR>
+on the output is low and with the P channel device on the output is<BR>
+high. When both devices are turned off the output floats. Aside from the<BR>
+inverting logic function, the inverting amplifiers also have "gain"<BR>
+which causes a small voltage change around the switching threshold of<BR>
+the input pin to result in a large voltage change on the output pin.<BR>
+This is very important since many of the "passive" components reduce,<BR>
+attenuate or slow down voltage waveforms and it is the job of the<BR>
+amplifiers to compensate for the losses and speed up the waveforms.<BR>
+<BR>
+TRUE OR FALSE<BR>
+<BR>
+We mentioned earlier that the voltage on input and output pins can be +V<BR>
+and 0V logic levels. These levels are often referred to by other names<BR>
+such as "high and low" or "1 and 0" or "on and off" or "true and false".<BR>
+These terms are used interchangeably and have the same meaning of<BR>
+identifying one of two binary states.<BR>
+<BR>
+MAKING LOGICAL WAVES<BR>
+<BR>
+The term square wave, rectangular wave or pulse will be frequently used<BR>
+in the description of these circuits. They graphically describe the two<BR>
+logic levels with horizontal and vertical lines. A squarewave uses a<BR>
+lower horizontal line representing 0V which rapidly changes to and<BR>
+continues along an upper horizontal line representing +5V then drops<BR>
+down again to continue the lower horizontal line etc. The vertical<BR>
+position of these lines corresponds to the high or low logic levels and<BR>
+the length of the horizontal lines represent the duration of each logic<BR>
+level.<BR>
+<BR>
+<BR>
+<BR>
+Square waves have upper and lower line segments which are the same<BR>
+length, meaning the on and off times are the same duration. Rectangular<BR>
+and pulse waveforms have unequal on/off times.<BR>
+<BR>
+MAKING ANALOGICAL WAVES<BR>
+<BR>
+In contrast to binary waveforms, which change rapidly from high to low<BR>
+etc, other waveforms change relatively slowly. Such waveforms are<BR>
+described by graphical terms like triangular or exponential waves. One<BR>
+feature of analog waveforms is that they are records of analog voltage<BR>
+levels, which can be any voltage between 0V and +V.<BR>
+<BR>
+[Image]<BR>
+<BR>
+The figure shows several cases of bicore circuits and the waveforms at<BR>
+the inverter inputs. Analog waveforms generally only occur at the input<BR>
+pins of this class of astable oscillators. With voltage gain or<BR>
+amplification through the inverter gain stages, the input voltages are<BR>
+amplified and the output voltage waveforms switch rail to rail (0V or<BR>
++V) depending on whether the input voltage is above or below the input<BR>
+trigger or threshold voltage. When a slowly changing input waveform<BR>
+voltage crosses the trigger it causes the output to change much more<BR>
+rapidly. This effect of voltage gain is called clipping or limiting<BR>
+amplification: changing analog waveforms back to digital waveforms.<BR>
+<BR>
+HASTE MAKES NO WASTE<BR>
+<BR>
+Moderately slow waveforms are restored by the gain of the amplifiers<BR>
+back to binary waveforms and for digital circuits, such as the 74HC240,<BR>
+these speedy binary waveforms waste little or no power quite unlike<BR>
+their slower moving cousins, the "linear" waveforms. Extremely slow<BR>
+waveforms, ie the rising voltage on a capacitor being charged by a solar<BR>
+cell, cross the trigger level so slowly that the output voltage, while<BR>
+changing more rapidly than the input, will still spend a significant<BR>
+time in a state between the +V and 0V levels. With the input voltage in<BR>
+a narrow range around the threshold voltage (about 1/2V+ for a (HC240),<BR>
+the resulting "in between" output state is said to be in the "linear<BR>
+region". An output voltage in the linear region is an undesirable state<BR>
+of affair, which causes high power loss and electrical noise upsetting<BR>
+other waveforms in the circuit. There are several solutions to<BR>
+eliminating those linear region output states and they will be discussed<BR>
+next.<BR>
+<BR>
+FEED ME!<BR>
+<BR>
+Now that we have the inverter basics covered let's look at a more<BR>
+advanced concept: FEEDBACK.<BR>
+<BR>
+Feedback is a simple idea with a surprisingly complex range of<BR>
+behaviour. The general concept is that if a fraction of the voltage of<BR>
+an output pin of an amplifier is connected back to it's own input pin<BR>
+then, since the input pin determines the state of the output, the output<BR>
+pin will literally influence itself! Feedback is possibly the most<BR>
+important concept in electronics, neural networks and general control<BR>
+theory. There are two kinds of feedback: negative and positive. Negative<BR>
+feedback is an (inverted) output signal of an amplifier which, when fed<BR>
+back to it's input, opposes the present state of the output. An<BR>
+amplifier with negative feedback will be stable only when the output is<BR>
+equal to the input, which occurs at the switching threshold (1/2V+)<BR>
+Positive feedback is an (non inverted) output signal which, when fed<BR>
+back to it's input, promotes or reinforces the present state of the<BR>
+output. Since the output and input levels are the same (not inverted),<BR>
+an amplifier with positive feedback is stable only when the output and<BR>
+input levels are at 0V or +V (high or low).<BR>
+<BR>
+There are numerous examples in nature of positive and negative feedback<BR>
+but for simplicity I will use the lowly balance to illustrate DC<BR>
+feedback. The figures below graphically shows the three different cases<BR>
+of applying a force (a steel ball) on a balance beam which is suspended<BR>
+(at its fulcrum of rotation) at the center of gravity (no feedback) or<BR>
+above the center of gravity (negative feedback) and below the center of<BR>
+gravity (positive feedback). The arrows show the direction in which the<BR>
+ball is pushed and the effect of gravity when it crosses the<BR>
+"threshold". Below that, the equivalent circuits are shown with sample<BR>
+input and output voltages showing the effect of the input voltage on the<BR>
+output state.<BR>
+<BR>
+[Image]<BR>
+<BR>
+It is quite likely that a circuit will contain several stages of<BR>
+inverters or amplifiers connected in series, with the output of one<BR>
+connected to the input of the next stage. Feedback occurs when a sample<BR>
+of the output of the last stage is fed back to the input of the first or<BR>
+intermediate stages. In that case, an even number of inversions in the<BR>
+feedback path results in non-inverting positive feedback while an odd<BR>
+number of inversions causes overall inverting or negative feedback.<BR>
+<BR>
+While we have just scratched the surface layer of a very deep subject,<BR>
+the circuit descriptions should make a little more sense when referring<BR>
+to the various technical terms in the tutorial.<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

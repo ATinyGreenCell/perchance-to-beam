@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04757 [alt-beam] Re: Feedback explained?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04757</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Mon, 21 Jun 1999 19:09:11 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Feedback explained?
+<BR>
+<BR>
+<BR>
+	Ben Hitchcock wrote:<BR>
+> <BR>
+> True, for CONSTANT battery voltages. But what happens if the walker is<BR>
+> happily walking away, and in the middle of a step. Say the motor voltage<BR>
+> is 5 volts. Also say that the normal unloaded time constant is, say, 2<BR>
+> seconds. Also, to make things a bit simpler, let's say that the trigger<BR>
+> voltage is 2.5 volts, and that the cap charges from zero.<BR>
+> <BR>
+> Now let's freezeframe at the point where it started a step one second<BR>
+> ago: the cap voltage is a bit above (because the charge curve is<BR>
+> exponential) 1.25 volts. Let's say about 1.4 for the sake of argument.<BR>
+> So you still have 1 second to go before the inverter will trigger.<BR>
+<BR>
+No argument so far, 1.4 is close enough.<BR>
+<BR>
+> Now grab the leg so it can't move. The battery voltage will decrease due<BR>
+> to the increased load, right? Let's say it decreases to 2.8 volts.<BR>
+> (That's a bit exaggerated, but it serves to illustrate a point.)<BR>
+<BR>
+I'll accept the exaggeration, for now.<BR>
+<BR>
+> Now, what's half the supply voltage? 2.8 / 2 = 1.4 V.<BR>
+<BR>
+Yep - the threshold is half the supply voltage, so it drops to 1.4 V.<BR>
+<BR>
+> What does this mean for our little walker? It means that the inverter<BR>
+> will switch STRAIGHT AWAY instead of waiting for another second.<BR>
+<BR>
+Whoops, let's go back and clear something up. Why's the cap charging?<BR>
+Because when we switched on this Nv, we applied the equivalent of supply<BR>
+voltage -- 5 volts -- to the input of the Nv, which is the cap. The cap<BR>
+had zero charge, so the inverter "sees" 5 - 0 = 5 volts. Now, 1 second<BR>
+later, we've charged the cap up to 1.4 volts, so the inverter "sees" 5 -<BR>
+1.4 = 3.6 volts. As you'll see in a minute, this doesn't change your<BR>
+argument. I make just wanted to make it clear that we're looking at the<BR>
+LOW-going threshold.<BR>
+<BR>
+So now, you dropped the voltage to 2.8, the threshold falls to 1.4, the<BR>
+cap INPUT also falls to 2.8 (we assume that whatever triggered this Nv<BR>
+is also proportional to the supply voltage). And the voltage the<BR>
+inverter "sees" is 2.8 - 1.4 = 1.4 volts, which as you say, causes the<BR>
+inverter to switch.<BR>
+<BR>
+> So the time constant is decreased.<BR>
+<BR>
+So you've proven me wrong. Why? Because I assumed (not very wisely) that<BR>
+the leg would get caught at the start of the cycle, thereby dragging<BR>
+down all the related voltages before the cap got any charge.<BR>
+<BR>
+But there is still something to be learned from this, and while I'll<BR>
+concede there may be SOME feedback affect, I suspect it has been greatly<BR>
+exaggerated.<BR>
+<BR>
+> As far as I understand it, the time constant changes when the battery<BR>
+> voltage changes, but not when the battery voltage is constant. So if you<BR>
+> hit an obstacle at the end of a step, you won't be able to see any change <BR>
+> at all. But if you hit one halfway through, then you will.<BR>
+<BR>
+The effect of the feedback varies with the time into the cycle and the<BR>
+amount of voltage drop. You picked the combination that puts the worst<BR>
+light on things.<BR>
+<BR>
+The earlier in it's cycle the leg gets caught, the less effect it has on<BR>
+the Nv cycle time. The later it gets caught, the less significant the<BR>
+feedback effect (because it's nearly finished it's cycle. So there is<BR>
+some particular time when the affect on cycle time is greatest.<BR>
+<BR>
+It turns out (using real numbers) that the less the voltage drops, the<BR>
+later in the cycle this "greatest effect" occurs, AND the less<BR>
+significant effect it has.<BR>
+<BR>
+> That's my understanding, at least, and there are probably flaws in it -<BR>
+> feel free to point them out.<BR>
+<BR>
+Nope, I'll go along with you.<BR>
+<BR>
+But the thing for us all to remember is that this feedback effect is not<BR>
+particularly consistant. It depends on:<BR>
+<BR>
+- where in the cycle the leg gets caught.<BR>
+- how much the voltage in the Nv net gets pulled down (and this<BR>
+depends<BR>
+on how you construct your walker).<BR>
+- how fully charged the battery is (low charge means greater voltage<BR>
+pulldown).<BR>
+- how "stuck" the leg is -- some movment vs. no movement.<BR>
+<BR>
+If the feedback effect gave our walker a particular advantage by<BR>
+occuring in the middle of a walking cycle, or when the battery charge<BR>
+was low, I'd say, "Great, lets use it." Personally, I'd like to develop<BR>
+some other, more reliable methods of modifying leg motion.<BR>
+<BR>
+Thanks for putting me straight, Ben.<BR>
+<BR>
+Bruce<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

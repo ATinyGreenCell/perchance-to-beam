@@ -1,0 +1,490 @@
+<HTML>
+<!--This file created 7/27/02 2:34 PM by Claris Home Page version 3.0-->
+<HEAD>
+   <TITLE>Reversing a motor without use of sensors</TITLE>
+   <META NAME=GENERATOR CONTENT="Claris Home Page 3.0">
+   <X-CLARIS-WINDOW TOP=284 BOTTOM=854 LEFT=44 RIGHT=574>
+   <X-CLARIS-TAGVIEW MODE=minimal>
+<script language="JavaScript" src="scripts/js_error.js"></script><meta name="keywords" content="BEAM robotics parts description">
+</HEAD>
+<BODY BGCOLOR="#AA80FF" LINK="#000099" BACKGROUND="pix/background.gif">
+<P><TABLE BORDER=0 WIDTH="100%">
+   <TR>
+      <TD VALIGN=top WIDTH=180>
+         <P><TABLE BORDER=1 BGCOLOR="#330066" WIDTH="100%">
+            <TR>
+               <TD ALIGN=center NOWRAP HEIGHT=35 BGCOLOR="#BB99FF">
+                  <P><A HREF="default.htm"><IMG SRC="pix/small_logo.gif" ALT="BFTGU Logo" WIDTH=170 HEIGHT=60 BORDER=0 ALIGN=middle></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>&nbsp;</FONT><A HREF="default.htm"><FONT SIZE="-1">Home</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="beam.html"><FONT SIZE="-1">BEAM
+                  background</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>&nbsp;</FONT><A HREF="starting.html"><FONT SIZE="-1">Getting
+                  started</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_down.gif" ALT="V" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials.html"><FONT SIZE="-1">Tutorials</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_miller.html"><FONT SIZE="-1">The
+                  "Miller" walker tutorial</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_mech.html"><FONT SIZE="-1">Mechanics
+                  tutorials</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_schmitt.html"><FONT SIZE="-1">Schmitt
+                  triggers, logic, and feedback</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_omron_hack.html"><FONT SIZE="-1">"Hacking"
+                  a Mac floppy eject motor</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  Reversing a motor without sensors</FONT></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  </FONT><A HREF="tutorials_rjp.html"><FONT SIZE="-1">Build
+                  an RJP</FONT></A></P>
+               </TD>
+            </TR>
+         </TABLE>
+          &nbsp;</P>
+         
+         <P><FONT SIZE="-1">BEAM From the Ground Up is a
+         </FONT><A HREF="http://www.solarbotics.net/library.html" TARGET="_blank"><FONT SIZE="-1">BEAM
+         Reference Library</FONT></A><FONT SIZE="-1">
+         site.</FONT></P>
+      </TD>
+      <TD WIDTH=20>
+         <P></P>
+      </TD>
+      <TD VALIGN=top>
+         <P><FONT SIZE="+2"><B>Reverse without sensors<BR>
+         </B></FONT><FONT SIZE="-1">How to build a sensorless
+         reversing wheeled robot -- Eric Dyer tells all</FONT><BR>
+         
+         <HR>
+         
+         <BR>
+         <TABLE WIDTH="100%">
+            <TR>
+               <TD VALIGN=top>
+                  <P><IMG SRC="pix/reverser/images/swr_schem.gif" ALT="schematic" WIDTH=235 HEIGHT=234 ALIGN=bottom></P>
+               </TD>
+               <TD VALIGN=top WIDTH=20>
+                  <P></P>
+               </TD>
+               <TD VALIGN=top>
+                  <P>The sensorless reversing circuit is used for
+                  driving one motor of a wheeled robot. The motor is
+                  driven in either the forward or reverse direction,
+                  but will swap polarity if the motor encounters too
+                  sudden or great of a load.</P>
+                  
+                  <P>The direction of the motor can be set through a
+                  higher level system by driving either diode high. A
+                  simple example of a higher order system would be
+                  tactile sensors.</P>
+                  
+                  <P>Note that this is an experimental circuit --
+                  it's a bit tempermental and still needs work before
+                  it could be considered "reliable." The bias
+                  resistors need to be balanced well, which could
+                  best be done with a trim pot.</P>
+                  
+                  <P>Analysis of the circuit is described below.</P>
+               </TD>
+            </TR>
+         </TABLE>
+         <BR>
+         The circuit works on the fact that the motor draws more
+         current when loaded, and the power travels through a small
+         but finite output resistance in the inverters. The inverter
+         U1 can be referred to as the trigger, and sets the direction
+         of the motor, but is sensitive to the voltage drop at the
+         output of the inverters. Since U1 sets the state of U2 (U2
+         will be opposite), and since the outputs of both inverters
+         are connected across the motor, the motor will be driven in
+         one direction or the other.</P>
+         
+         <P>&nbsp;</P>
+         
+         <H3>Motor Noise</H3>
+         
+         <P>Understanding what happens in the circuit when the motor
+         is running is crucial to understanding how the circuit
+         works. Observing the voltage levels with an oscilloscope
+         taught me a lot about how BEAM circuits operate.</P>
+         
+         <P>When the motor is free running, it will generate periodic
+         noise as the brushes inside the motor rotate and break
+         connections to the commutator:</P>
+         
+         <CENTER><TABLE WIDTH="100%">
+            <TR>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/motor/no_load_freq.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/motor/no_load_freq_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/motor/no_load_zoomed_out.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/motor/no_load_zoomed_out_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </CENTER>
+         
+         <P>The two scope traces show the voltage levels on either
+         side of the motor. There's about three volts across the
+         motor in these examples (the vertical grid represents one
+         volt for each channel). In the left trace, you can see the
+         periodic ripple generated by the brushes at a frequency of
+         658 Hz (cycles per second). The frequency of the ripple
+         gives a rough estimate of the speed of the motor - but it
+         depends on the construction of the motor. For example, if
+         there were three brushes in this motor, the shaft would be
+         rotating about 220 times per second (658 / 3). The scope
+         trace on the right shows the same picture, but zoomed out to
+         a horizontal resolution of 100 ms per grid. I used the
+         Mabuchi motor from Solarbotics for all these snapshots.<BR>
+         &nbsp;</P>
+         
+         <P>&nbsp;</P>
+         
+         <H3>Loading the Motor</H3>
+         
+         <CENTER><A HREF="pix/reverser/scope/motor/load_freq_2.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/motor/load_freq_2_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+         
+         <P>The motor draws more current from its source as it
+         becomes loaded (as the motor's back-EMF is directly
+         proportional to the speed of the motor - less speed, less
+         back-EMF, less 'resistance' put up by the motor. Conversely,
+         the faster the motor, the more apparent resistance.) This is
+         one of the driving principals behind BEAM. As the motor
+         draws more current, the output resistance of the inverters
+         causes the voltage at each node of the motor to move away
+         from ideal (+5 volts or Ground) towards 1/2 Vdd. This can be
+         seen in the scope trace above. (Compare it to the first
+         scope trace). In addition, the frequency of the periodic
+         noise slows down (459 Hz in this shot), corresponding to a
+         slower motor shaft speed.<BR>
+         &nbsp;</P>
+         
+         <P>&nbsp;</P>
+         
+         <H3>Stalling the Motor</H3>
+         
+         <CENTER><A HREF="pix/reverser/scope/motor/stalled_1.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/motor/stalled_1_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+         
+         <P>When the motor is loaded to the point of stalling,
+         maximum current is drawn (about 80 mA, compared to 40 mA
+         when not loaded at all), and the output resistance of the
+         driving inverters causes the voltage drop across the motor
+         to approach zero volts. There is no periodic brush noise, as
+         the motor shaft is not turning.<BR>
+         &nbsp;</P>
+         
+         <P>&nbsp;</P>
+         
+         <H3>Loading the Motor Quickly</H3>
+         
+         <P>So what happens when the motor is stopped suddenly?
+         Everything described above:</P>
+         
+         <CENTER><A HREF="pix/reverser/scope/motor/sudden_load_3.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/motor/sudden_load_3_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A>
+         
+         <P>&nbsp;</P></CENTER>
+         
+         <P>The motor goes from quietly humming along, and drawing
+         about 40 mA, to a sudden stop, drawing about 80 mA. The
+         current ramps up in response to the applied load, and the
+         corresponding voltage drop across the motor goes close to
+         zero, <I>in a relatively short period of time.</I> This
+         response is what causes the reverser circuit to flip
+         states.</P>
+         
+         <P>&nbsp;</P>
+         
+         <H2>The Reverser Circuit</H2>
+         
+         <CENTER><IMG SRC="pix/reverser/images/swr_schem.gif" ALT="schematic" WIDTH=235 HEIGHT=234 ALIGN=bottom></CENTER>
+         
+         <P>The inverter U1 can be called the trigger inverter, as it
+         is the key element in the circuit that detects motor
+         loading. The input of U1 is biased close to its switching
+         threshold by the voltage divider, comprised of resistors R2
+         and R3. Depending on the state of the circuit, the input
+         voltage to the trigger inverter will be either 3 volts, or 2
+         volts. If the output of U1 is 5 volts, the output of U2 will
+         be 0 volts - and the input to U1 will be 2 volts. Two volts
+         is below the switching threshold of a 74240 inverter (the
+         switching threshold is 1/2 Vdd -&gt; 2.5 volts), so the
+         inverter sees the 2 volts as a logic 'zero', outputting a
+         logic 'one' of 5 volts.</P>
+         
+         <P>However, the state of the circuit may be the opposite
+         case - U1 may be zero volts, and U2 be five volts. In this
+         case the bias voltage of U1 would be 3 volts - U1 would see
+         this input as a logic 'one', so it will continue to drive
+         its output at zero volts.</P>
+         
+         <P>Long story short, the circuit acts as a memory element by
+         remaining in a stable state, provided that the input voltage
+         to U1 does not cross over 1/2 Vdd...</P>
+         
+         <P>&nbsp;</P>
+         
+         <H2>Positive AC Feedback</H2>
+         
+         <P>This is where the capacitor C1 comes into play. C1
+         provides positive feedback of the motor noise to the input
+         of U1. A capacitor only passes non-DC signals through it -
+         in other words, it passes only the <I>transitions</I> of the
+         motor noise into the input of U1, <I>not</I> the average DC
+         voltage at the motor input. This is important because it
+         <I>DC isolates</I> U1's input from the DC motor voltage,
+         allowing the input of U1 to be biased at either two or three
+         volts (so its close to the trigger level of 1/2 Vdd).</P>
+         
+         <CENTER><TABLE WIDTH="100%">
+            <TR>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/bias_positive_fdbck_1.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/bias_positive_fdbck_1_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/bias_positive_fdbck_2.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/bias_positive_fdbck_2_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <P><A HREF="pix/reverser/scope/reverser/bias_positive_fdbck_3.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/bias_positive_fdbck_3_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></P>
+               </TD>
+               <TD>
+                  <P><A HREF="pix/reverser/scope/reverser/bias_positive_fdbck_4.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/bias_positive_fdbck_4_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></P>
+               </TD>
+            </TR>
+         </TABLE>
+         </CENTER>
+         
+         <P>In the above scope shots, green shows the voltage at the
+         motor input driven by U2. Black shows the voltage at the
+         input of U1, the trigger voltage. Notice how the positive
+         feedback 'plucks' at U1's bias voltage - the rising voltage
+         pulls up the bias, which then settles back down to the bias
+         voltage determined by the voltage divider (at a time
+         constant of appx. 2 Mohms X 0.1 uF = 0.2 seconds). (quick
+         note - the trigger voltage should be at about 2 volts , but
+         the oscilloscope probe I had was only 50 ohms, so it acted
+         like a 50 ohm resistor to ground, pulling down the bias
+         voltage to about 0.7 volts).</P>
+         
+         <P>The scope probe on the other side of the motor shows what
+         you'd expect:</P>
+         
+         <P><TABLE WIDTH="100%">
+            <TR>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/bias_negative_fdbck_1.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/bias_negative_fdbck_1_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/bias_negative_fdbck_2.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/bias_negative_fdbck_2_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/bias_negative_fdbck_3.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/bias_negative_fdbck_3_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+         
+         <H2>State Flip</H2>
+         
+         <P>When the motor encounters enough loading, the trigger
+         inverter's input bias voltage crosses over 1/2 Vdd, changing
+         the driving output to be opposite of what it was before. U1
+         then causes U2 to flip, and it again becomes stable in the
+         opposite state (reverse). You can see this in the scope
+         shots below, showing the voltage on either side of the
+         motor:</P>
+         
+         <CENTER><TABLE WIDTH="100%">
+            <TR>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/state_flip_1.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/state_flip_1_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/state_flip_2.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/state_flip_2_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </CENTER>
+         
+         <P>The traces show the motor changing direction, and how the
+         current (and inverters' output drop) ramps up after the
+         motor accelerates in the other direction. These shots also
+         show some interesting behavior - the first shows a 'glitch'
+         in the amount of current drawn by the motor. The second
+         shows how the DC offsets can shift after the circuit changes
+         states.</P>
+         
+         <P>&nbsp;</P>
+         
+         <H2>Strange Behavior</H2>
+         
+         <P>There was plenty of this. The circuit would toggle on its
+         own, while free running, and when completely stopped. It
+         would go into a burst of oscillation, and then settle down
+         for a while, sometimes oscillating in the 10 kHz range,
+         sometimes in the MHz range, but never in a noticeably
+         repeatable fashion.</P>
+         
+         <P>While free running:</P>
+         
+         <CENTER><TABLE WIDTH="100%">
+            <TR>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/funny_osc_no_load_1.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/funny_osc_no_load_1_thmb.gif" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/funny_osc_no_load_2.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/funny_osc_no_load_2_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/funny_osc_no_load_3.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/funny_osc_no_load_3_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </CENTER>
+         
+         <P>While under some loading:</P>
+         
+         <CENTER><TABLE WIDTH="100%">
+            <TR>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/load_osc_1.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/load_osc_1_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/load_osc_3.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/load_osc_3_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/load_osc_4.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/load_osc_4_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </CENTER>
+         
+         <P>And when stopped:</P>
+         
+         <P><TABLE WIDTH="100%">
+            <TR>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/stopped_osc_1.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/stopped_osc_1_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><A HREF="pix/reverser/scope/reverser/stopped_osc_2.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/stopped_osc_2_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+         
+         <P>&nbsp;</P>
+         
+         <H2>Power supply</H2>
+         
+         <P>The power supply was unaffected by the motor noise. This
+         was with a high quality zero impedance power supply, who
+         knows what it'd be like with a battery.</P>
+         
+         <CENTER><A HREF="pix/reverser/scope/reverser/power_supply_1.gif" TARGET="_blank"><IMG SRC="pix/reverser/scope/reverser/power_supply_1_thmb.gif" ALT="scope plot" WIDTH=150 HEIGHT=113 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+         
+         <P><TABLE BORDER=1 BGCOLOR="#660099" CELLSPACING=1 WIDTH="100%">
+            <TR>
+               <TD BGCOLOR="#9933FF">
+                  <CENTER>For more information...</CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><BR>
+                  The material in this page will soon appear in a
+                  slightly edited form on Eric Dyer's own site.<BR>
+                  </P>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+      </TD>
+   </TR>
+   <TR>
+      <TD COLSPAN=3>
+         <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif"><TABLE BORDER=0 WIDTH="100%">
+            <TR>
+               <TD COLSPAN=3>
+                  <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">
+                  
+                  <HR>
+                  
+                  This site is offered to the public under the
+                  </FONT><A HREF="http://www.opencontent.org" TARGET="_blank"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Open
+                  Content License</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">.
+                  It may be redistributed or republished only under
+                  the terms of that license.<BR>
+                  </FONT></CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <CENTER><A HREF="sitemap.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Sitemap</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=bottom>&nbsp;</FONT><A HREF="search.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Search</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=bottom>&nbsp;</FONT><A HREF="legal.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Legalities</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=bottom>&nbsp;<SCRIPT LANGUAGE=JavaScript src="scripts/hidden_mailto.js"></SCRIPT></FONT></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Page
+                  authors: Eric Dyer, Wilf Rigter<BR>
+                  This page was last updated on
+                  <SCRIPT LANGUAGE=JavaScript src="scripts/rev_date.js"></SCRIPT></FONT></CENTER>
+               </TD>
+               <TD>
+                  <P ALIGN=right><SCRIPT LANGUAGE=javascript src="scripts/webtrends.js" type="text/javascript"></SCRIPT>
+<NOSCRIPT> <A HREF="http://www.webtrendslive.com/redirect.asp?siteID=105219" TARGET="_blank">
+                  <IMG SRC="http://p.wtlive.com/S005-01-9-23-221589-105219/button4.asp?tagver=4&amp;si=105219&amp;fw=0&amp;bn=13&amp;js=No&amp;" ALT="This Site Tracked by WebTrendsLive." WIDTH=100 HEIGHT=30 BORDER=0 ALIGN=bottom></A>
+</NOSCRIPT><BR>
+                  <A HREF="http://www.webtrendslive.com/report/summary.asp?siteid=105219&public=on" TARGET="_blank"><FONT SIZE="-2" FACE="helvetica,arial,sans-serif">Read
+                  the stats</FONT></A></P>
+               </TD>
+            </TR>
+         </TABLE>
+          </FONT></CENTER>
+      </TD>
+   </TR>
+</TABLE>
+</P>
+</BODY>
+</HTML>

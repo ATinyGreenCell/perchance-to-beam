@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05027 [alt-beam] Re: UPDATED Power Smart Head page</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05027</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Sun, 04 Jul 1999 20:40:05 -0700
+<BR><B>Subject:</B> [alt-beam] Re: UPDATED Power Smart Head page
+<BR>
+<BR>
+<BR>
+	<BR>
+--------------D3ECAEB13B580F9C7B661E98<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+Hi Chiu,<BR>
+<BR>
+you wrote:<BR>
+<BR>
+> BTW. Don't know if you realize but the caps shown in the pictures are .001uF<BR>
+> whereas the schematic calls for .01uF. Just something to make note of.<BR>
+<BR>
+In this circuit, as long as the caps are the same value, the absolute<BR>
+value does not matter much since it only affects the dead band and/or<BR>
+overshoot between forward and reverse. Since this is a function of the<BR>
+total RC of the circuit, it is also dependent on the effective R of the<BR>
+PDs or LDRs. Smaller cap values are usually good for smooth operation<BR>
+but try experiments with larger values which give a kind of lifelike<BR>
+"double take" effect and in dark conditions may change the low power<BR>
+"slow scanning" speed. <BR>
+<BR>
+>A great description of the HLO circuit (pronounced "hello") can be found at:<BR>
+><A HREF="http://www.geocities.com/SouthBeach/6897/rigter/wr_3.html#mar1">http://www.geocities.com/SouthBeach/6897/rigter/wr_3.html#mar1</A>
+<BR>
+<BR>
+Like most BEAM circuits adding just a few component changes can<BR>
+radically change the circuit behaviour. The HLO (the High Low<BR>
+Oscillator) circuit, like the slave Bicore, depends entirely on the<BR>
+external input voltage to oscillate. The PowerSmart input circuit, like<BR>
+the embedded Bicore, is an inherent oscillator which can be gated High<BR>
+or Low but unlike the HLO oscillates if the external input voltage<BR>
+source is removed. In addition the "Nv/Nu" output driver circuit<BR>
+produces a full differential voltage across the motor when the input<BR>
+stage is not oscillating and a PWM voltage across the motor when the<BR>
+input stage is oscillating with a larger time constant than the Nv/Nu<BR>
+output stage (low light = low power scanning). When locked on to a<BR>
+"brighter" light or reflecting object, the input stage oscillates with a<BR>
+time constant smaller than the Nv/Nu output stage and the differential<BR>
+voltage across the motor drops to 0V. In the latter case, each motor<BR>
+terminal has a square wave applied to it, but they while they are in<BR>
+phase, no current flows through the motor.<BR>
+<BR>
+The "Nv/Nu" circuit used in PowerSmart Head output is itself simply<BR>
+fascinating! It consists of a single RC section but instead of the<BR>
+conventional grounded R (Nv) or grounded C (Nu) this circuit has both<BR>
+legs driven in anti phase (with an inverter) to combine both functions.<BR>
+The two output buffers can be inverting or non inverting. The circuit<BR>
+provides an output voltage duty cycle across the motor terminals which<BR>
+is proportional to the ratio of the time constants of the driving<BR>
+frequency (TC1) and the time constant (TC2) of the Nv/Nu circuit. At<BR>
+logic 1 or 0 (TC1>>>>TC2) the output is simply forward or reverse. At<BR>
+low input frequency (TC1>>TC2), the motor reciprocates forward and<BR>
+reverse but with a dead band in between changing directions. At medium<BR>
+input frequencies (TC1>TC2) the average motor terminal voltage is pulse<BR>
+width modulated with an average voltage proportional to the duty cycle<BR>
+(reduced power) and at still higher frequencies (TC1<=TC2), the output<BR>
+duty cycle approaches zero and no motor current flows (minimum power). I<BR>
+have attached a schematic of this Nu/Nv circuit with (hand<BR>
+drawn/approximate) waveforms. Although not apparent from the waveforms,<BR>
+the horizontal time base is relative and waveforms are expanded relative<BR>
+to each other to a fixed length for clarity. <BR>
+<BR>
+Like Mark T's famous XOR motor driver, it needs a sound byte name to<BR>
+describe its function so I have tentatively called this Nu/Nv circuit<BR>
+the PID neuron. A good name has the potential to evoke creative new<BR>
+ideas and applications for a circuit. Conversely typecasting the<BR>
+behaviour of a Nv or Nu neuron can seriously limit the ability to<BR>
+understand the behaviour and discover new applications for these<BR>
+simplest of circuits. So I think the PID tag will soon be dropped! Any<BR>
+suggestions for a good name for this neuron will be greatly appreciated.<BR>
+<BR>
+enjoy<BR>
+<BR>
+wilf<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+--------------D3ECAEB13B580F9C7B661E98<BR>
+<BR>Attachment: <A HREF="images/05027a.gif">PID.gif</A>
+<BR>
+<BR>
+--------------D3ECAEB13B580F9C7B661E98--<BR>
+<BR>
+ <BR>
+	<BR>
+	5028	Mon, 5 Jul 1999 00:13:46 EDT	[alt-beam] Re: Something funny with the 1382 voltage triggers?	beam@&#8230;	JVernonM@&#8230;	In a message dated 7/4/99 5:34:38 PM Eastern Daylight Time, bshannon@&#8230; <BR>
+writes:<BR>
+<BR>
+> The problem is lock-up under full sun. The problem does not happen with <BR>
+> indoor<BR>
+> lighting<BR>
+> unless the photovore is held abut 5 cm from a full spectrum desklamp.<BR>
+> <BR>
+Hey Bob,<BR>
+I think I had a similar problem with Spinner. It uses a CD drive motor as <BR>
+well. It is the long, flat on two sides motor. When hooked up to a large <BR>
+cell, it would lock up if put in the sun or close to a halogen light source. <BR>
+It seemed to be something inside the motor itself. I built Spinner with it, <BR>
+which uses The smallest Trigger (I don't remember the letter) and two <BR>
+calculator cells. The lower voltage works every time. I don't know if you are <BR>
+experiencing the same problem, but it sounds similar.<BR>
+Jim<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

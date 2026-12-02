@@ -1,0 +1,173 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04402 [alt-beam] Re: bypassing a nv (Correction)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04402</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Sun, 13 Jun 1999 12:11:55 -0700
+<BR><B>Subject:</B> [alt-beam] Re: bypassing a nv (Correction)
+<BR>
+<BR>
+<BR>
+	I have had "bad neuron" days like that Bruce so don't bother crawling under<BR>
+a rock.<BR>
+<BR>
+first a small clarification:<BR>
+<BR>
+And furthermore:<BR>
+<BR>
+> A PNC works by keeping the neuron input clamped to ground ...<BR>
+<BR>
+should have been, "A PNC works by keeping the neuron INVERTER<BR>
+clamped to<BR>
+ground."<BR>
+<BR>
+<BR>
+I prefer one of the following:<BR>
+<BR>
+A PNC works by forcing one neuron inverter input high OR a PNC works by<BR>
+forcing one neuron process ON for a time longer than the propagation time of<BR>
+all processes circulating around the microcore loop OR a PNC works by<BR>
+keeping one neuron process active until it is the only process left. <BR>
+<BR>
+At the risk of confusing the heck out of everyone it is worthwhile to take a<BR>
+closer look at the microcore engine. <BR>
+<BR>
+Like all BEAM ideas Nv and Nu neurons seem like the simplest possible<BR>
+circuits but what goes on "under the hood" is actually far more complex that<BR>
+an equivalent linear circuit and deserves the term "process" to describe it.<BR>
+<BR>
+<BR>
+The term Nv is often used in the context of a microcore but there are many<BR>
+other applications for an Nv. For the case of a microcore consider an Nv we<BR>
+can call Nv1. It consists of an inverter with a resistor connected from the<BR>
+input to ground and a capacitor connected from the input of the inverter to<BR>
+the output of another Nv stage (Nv0). The capacitor is the coupling element<BR>
+between Nv stages. Since capacitors block DC voltages and can only transmit<BR>
+a changing voltage the Nv is called a "nervous neuron". A falling voltage<BR>
+(high to low) on the output of Nv0 causes the Nv1 capacitor to be reset and<BR>
+a rising voltage of the output of Nv0 will trigger a process in Nv1.<BR>
+<BR>
+The low to high edge of a process output voltage of Nv0 signals the end of<BR>
+the Nv0 process coupled to the input of Nv1 and the Nv1 output will fall<BR>
+signaling the beginning of the Nv1 process coupling a reset signal into the<BR>
+capacitor of the next Nv stage (Nv2). At the start of the process the<BR>
+voltage at the input of Nv1 inverter (bias point) is initially high but the<BR>
+capacitor starts to charge up through the resistor and the voltage at the<BR>
+Nv1 bias point falls until it drops below the switching threshold of the<BR>
+input and the output of the Nv1 inverter goes high. This positive going<BR>
+lagging edge of the Nv1 "process" output waveform signals the end of the Nv1<BR>
+process and the beginning of the Nv2 process. This continues from one Nv<BR>
+stage to the next around the microcore loop.<BR>
+<BR>
+Note that if only one process is present in a microcore, the reset signal at<BR>
+the start of each process has no effect on the next Nv stage process since<BR>
+that stage has no process active. The reset signal does perform it's<BR>
+secondary function to discharge the "process" charge on the coupling<BR>
+capacitor through the input diode of the next Nv stage which is buried<BR>
+inside the inverter input. If the microcore is "saturated" with 2 processes<BR>
+active at a time then the high to low signal at the output of an Nv stage<BR>
+at the beginning of the process of that Nv does indeed reset any process<BR>
+still active in the next Nv stage. <BR>
+<BR>
+Note that only the EDGES of the voltage waveforms on the Nv outputs affect<BR>
+the next stage. It is the LEVEL and DURATION of the Nv output that affects<BR>
+the motor rotation and on time. <BR>
+<BR>
+Note the HIGH to LOW edge on a Nv output is the START of the process for<BR>
+that Nv but is a RESET signal for the next Nv stage and the LOW to HIGH edge<BR>
+at the Nv output is the END of the process of that Nv but the TRIGGER for<BR>
+the next Nv stage.<BR>
+<BR>
+The general case for a Nv neuron is a gain stage (inverting or<BR>
+non-inverting) with an RC network at the input with the signal applied to<BR>
+the capacitor and the resistor connected to 0V,+V or a low impedance voltage<BR>
+reference above or below the linear input range of the gain stage (ie an<BR>
+output). <BR>
+<BR>
+The general case for a Nu neuron is a gain stage (inverting or<BR>
+non-inverting) with an RC network at the input with the signal applied to<BR>
+the resistor and the capacitor referenced to 0V,+V or any other low<BR>
+impedance point.<BR>
+<BR>
+Finally it can be shown that concepts of Nv and Nu neurons are really quite<BR>
+ambiguous and that they are really one and the same neuron but stimulated at<BR>
+different points. For example, the PNC is activated by the edge of the<BR>
+powersupply voltage changing. This starts a process in the PNC neuron which<BR>
+ends when the voltage a the bias point of the neuron crosses the trigger<BR>
+threshold. If the powersupply voltage increases slowly, for example in the<BR>
+case of a solar powered microcore, the PNC process would never be triggered.<BR>
+Another example of the fuzzy distinction of a Nv and Nu neuron function is<BR>
+the slave Bicore which clearly is a phase delay Nu with the series coupling<BR>
+resistors and capacitors referenced in this case not to ground but to the<BR>
+slave Bicore outputs.<BR>
+<BR>
+Take it from me, the key to solving BEAM circuit problems or designing new<BR>
+BEAM circuits with Nu and Nv neurons is learning to understand what goes on<BR>
+under the hood.<BR>
+<BR>
+enjoy<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Bruce Robinson [SMTP:Bruce_Robinson@&#8230;]<BR>
+> Sent: Sunday, June 13, 1999 9:59 AM<BR>
+> To: beam@&#8230;; davidperry@&#8230;; Bob Shannon<BR>
+> Subject: Re: bypassing a nv (Correction)<BR>
+> <BR>
+> Bob Shannon wrote:<BR>
+> <BR>
+> > I thought a standard Nv has a capacitor at the input, (with the<BR>
+> resistor<BR>
+> > to ground) while Nu's have the resistor at the input (with cap to<BR>
+> > ground)?<BR>
+> <BR>
+> You're right, Bob. I was extremely sloppy in my terminology. Apologies<BR>
+> to all. I MEANT to say:<BR>
+> <BR>
+> "Assuming you have a typical Nv with a resistor going to ground at the<BR>
+> input TO THE INVERTER,"<BR>
+> <BR>
+> To compound the error, I carried on in the same vein in a subsequent<BR>
+> note:<BR>
+> <BR>
+> > In a typical 4 Nv microcore, what causes a neuron to fire is when the<BR>
+> > input to the previous neuron switches from high to low ...<BR>
+> <BR>
+> should have been, "In a typical 4 Nv microcore, what causes a neuron to<BR>
+> fire is when the input to the previous INVERTER switches from high to<BR>
+> low."<BR>
+> <BR>
+> And furthermore:<BR>
+> <BR>
+> > A PNC works by keeping the neuron input clamped to ground ...<BR>
+> <BR>
+> should have been, "A PNC works by keeping the neuron INVERTER clamped to<BR>
+> ground."<BR>
+> <BR>
+> Again, sorry to everyone I confused. I think I'll crawl into a hole<BR>
+> somewhere for the next couple of days.<BR>
+> <BR>
+> Regards,<BR>
+> Bruce<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

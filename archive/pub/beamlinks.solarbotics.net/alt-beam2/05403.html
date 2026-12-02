@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05403 Re: h-bridge problems</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05403</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230; beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Saturday, 24 July 1999 2:27
+<BR><B>Subject:</B> Re: h-bridge problems
+<BR>
+<BR>
+<BR>
+	<BR>
+>I think I know what's wrong but just like solving any other problem, try<BR>
+>to break it down in steps. For example,<BR>
+><BR>
+>1. connect the motor to a 4.5V power supply: does it work?<BR>
+>2. connect the h-bridge through a series 100 ohm 1/2W resistor to the<BR>
+>supply: Bridge V+= 4.5V or else bad bridge.<BR>
+>3. connect 2 parallel LEDs cathode to anode across bridge outputs.<BR>
+>Bridge V+= 4.5V or else bad bridge.<BR>
+>4. For h-bridges that use 2N3904 pre-driver transistors by connect one<BR>
+>(and only one) input to +V. LED1 = on<BR>
+>5. For h-bridges that use 2N3904 pre-driver transistors by connect the<BR>
+>other (and only one) input to +V. LED2 = on<BR>
+>6. For h-bridge that use 2N3906 pre-driver transistors follow step 4<BR>
+>and 5 but connect one input to GND instead.<BR>
+>7. Replace LEDs with motor and repeat step 4-6. Motor should turn slowly<BR>
+>forward and reverse.<BR>
+>8. Connect h-bridge inputs to microcore outputs. Motor should turn<BR>
+>slowly forward and reverse<BR>
+><BR>
+>Oops. Asuming that your ucore outputs are active low and that you are<BR>
+>presently connecting these straight to the bridge inputs, then you need<BR>
+>an active low input bridge (2N3906 input transistors) From your<BR>
+>description it appears that you are using the active high input version<BR>
+>(2N3904 input transistors) which must be be driven only from active<BR>
+>high inverted HC240 outputs of your reverser (or from a Bicore) but if<BR>
+>connected straight to the ucore outputs (and without the 47 ohm test<BR>
+>resistor form step 2) can result in smoke.<BR>
+><BR>
+>9. If oops, then first connect reverser to micro core and connect<BR>
+>h-bridge inputs to reverser outputs.Motor should turn slowly.<BR>
+><BR>
+>Consider connecting LEDs to the reverser outputs instead of the ucore<BR>
+>outputs to provide more interesting information.<BR>
+><BR>
+>10. If step 8 or 9 works ok, remove the 47 ohm resistor and connect<BR>
+>direct to the power supply. Motor should turn normally.<BR>
+><BR>
+>Hope this helps<BR>
+><BR>
+>regards<BR>
+><BR>
+>wilf<BR>
+><BR>
+>David Perry wrote:<BR>
+><BR>
+>> hi,just when everything was working something like this comes<BR>
+>> along...okay, my bots ready to go, i've made the h-bridges, and the<BR>
+>> nervous network and reversers which means i can test. But when i<BR>
+>> hooked up one high power (pn2907, 2n3904, pn2222) 6 transistor<BR>
+>> h-bridge, double checked all connections and with one foul sweep,<BR>
+>> connected the power. But the rear motor, the one i hooked a h-bridge<BR>
+>> to didn't move. I think i can here it pulse in the motor. The<BR>
+>> microcore is doing fine, going around and around. But those darn<BR>
+>> motors won't move. The signal voltage is 2.5 volts going to the<BR>
+>> h-bridge but the h-bridge is only outputing 0.5 volts, and only for<BR>
+>> less than a second as the pulse is on. Please help, you wouldn't want<BR>
+>> all the prizes to go to Darrel :-) David Perry<BR>
+><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

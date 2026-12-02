@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02078 [alt-beam] Re: Microcore memory for 100Farad caps.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02078</CENTER></H2>
+<BR>
+<BR><B>To:</B> Bob Shannon bshannon@&#8230;
+<BR><B>From:</B> Steven Bolt sbolt@&#8230;
+<BR><B>Date:</B> Wed, 7 Apr 1999 10:51:08 +0200 (CEST)
+<BR><B>Subject:</B> [alt-beam] Re: Microcore memory for 100Farad caps.
+<BR>
+<BR>
+<BR>
+	On Wed, 7 Apr 1999, Bob Shannon wrote:<BR>
+<BR>
+---8<---<BR>
+> If you want to drive a SE, expecially a cmos logic SE, the small VL2320<BR>
+> or similar cells (with a series resistor) are a good choice. If you<BR>
+> want current for a walker, its hard to go wrong with small packs of<BR>
+> Varta Ni-MHD cells and a solar constant current charger. You can build<BR>
+> a small charger and battery pack is less space than a 1.5 farad gold<BR>
+> series capacitor.<BR>
+<BR>
+But capacitors do have some advantages. They don't care about slow<BR>
+or fast charge, as long as the voltage stays below max. A solar<BR>
+constant current charger would have to be limited to about 0.05C,<BR>
+so a full charge would take days where a cap might recharge in<BR>
+minutes. Moreover, you get an almost unlimited number of charge<BR>
+cycles from a cap; chemical rechargeables lose significant capacity<BR>
+after just a few hundred cycles.<BR>
+<BR>
+The slowly dropping voltage of a cap during discharge doesn't have<BR>
+to be much of a problem. For 74HC and similar logic, you might<BR>
+start at 2.5V and drop to less than 1V, using more than 80% of<BR>
+available energy and most of it at very reasonable Icc.<BR>
+<BR>
+Parallax has a nice Stamp application note demonstrating outdoor<BR>
+temperature measurement and an infrared link to relay the data to<BR>
+an indoor PC every 12 seconds. The Stamp, a TLC555 and the infrared<BR>
+emitter are powered by a small solar panel with a 1F 5.5V cap as<BR>
+backup. The panel provides 9mA @ 10V in direct sunlight, the<BR>
+Stamp's voltage regulator nicely avoids overcharging the cap.<BR>
+The result:<BR>
+<BR>
+We ran the project `round the clock for several days, periodically<BR>
+reviewing the time-tagged data files for breaks or erratic data<BR>
+that would indicate power failure. None occurred. The lowest<BR>
+voltage across the super cap, which occurred after about 10 hours<BR>
+of darkness, was 3.65 volts, just enough to keep the Stamp going.<BR>
+Less than an hour after sunrise the cap would charge back up to 5V.<BR>
+<BR>
+One could do better with an AT90S1200 (which happily runs at 1.8V)<BR>
+or with certain PICs, and this particular application could also be<BR>
+implemented in 74HC hardwired logic.<BR>
+<BR>
+I don't think a walker should use a cap for energy storage. Typical<BR>
+machine walking is too inefficient, making weight a primary<BR>
+concern, and you wan't a fairly stable voltage for that application. <BR>
+But a `bot on wheels on a smooth surface is something else, and for<BR>
+many cmos logic projects, a cap and solar panel do very well indeed.<BR>
+<BR>
+Best,<BR>
+<BR>
+Steve<BR>
+<BR>
+----------------------------------------------------------------------<BR>
+# sbolt@&#8230; # Steven Bolt # popular science monthly KIJK #<BR>
+----------------------------------------------------------------------<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

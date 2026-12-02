@@ -1,0 +1,621 @@
+<HTML>
+<!--This file created 8/7/03 6:09 PM by Claris Home Page version 3.0-->
+<HEAD>
+   <TITLE>Wilf Rigter on Schmitt triggers</TITLE>
+   <META NAME=GENERATOR CONTENT="Claris Home Page 3.0">
+   <X-CLARIS-WINDOW TOP=45 BOTTOM=844 LEFT=92 RIGHT=622>
+   <X-CLARIS-TAGVIEW MODE=minimal>
+<SCRIPT language="JavaScript" src="scripts/js_error.js"></SCRIPT><meta name="keywords" content="BEAM robotics parts description">
+</HEAD>
+<BODY BGCOLOR="#AA80FF" LINK="#000099" BACKGROUND="pix/background.gif">
+<P><TABLE BORDER=0 WIDTH="100%">
+   <TR>
+      <TD VALIGN=top WIDTH=180>
+         <P><TABLE BORDER=1 BGCOLOR="#330066" WIDTH="100%">
+            <TR>
+               <TD ALIGN=center NOWRAP HEIGHT=35 BGCOLOR="#BB99FF">
+                  <P><A HREF="default.htm"><IMG SRC="pix/small_logo.gif" ALT="BFTGU Logo" WIDTH=170 HEIGHT=60 BORDER=0 ALIGN=middle></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>&nbsp;</FONT>
+                  <A HREF="default.htm"><FONT SIZE="-1">Home</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT>
+                  <A HREF="beam.html"><FONT SIZE="-1">BEAM
+                  background</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>&nbsp;</FONT>
+                  <A HREF="starting.html"><FONT SIZE="-1">Getting
+                  started</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD ALIGN=center BGCOLOR="#BB99FF">
+                  <P ALIGN=left><FONT SIZE="-1"><IMG SRC="pix/bullet_down.gif" ALT="V" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT>
+                  <A HREF="tutorials.html"><FONT SIZE="-1">Tutorials</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT>
+                  <A HREF="tutorials_miller.html"><FONT SIZE="-1">The
+                  "Miller" walker tutorial</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT>
+                  <A HREF="tutorials_mech.html"><FONT SIZE="-1">Mechanics
+                  tutorials</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom>
+                  Schmitt triggers, logic, and feedback</FONT></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT>
+                  <A HREF="tutorials_omron_hack.html"><FONT SIZE="-1">"Hacking"
+                  a Mac floppy eject motor</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT>
+                  <A HREF="tutorials_nosensrevers.html"><FONT SIZE="-1">Reversing
+                  a motor without sensors</FONT></A></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><FONT SIZE="-1"><IMG SRC="pix/bullet_blank.gif" ALT="&nbsp;" WIDTH=8 HEIGHT=9 ALIGN=bottom><IMG SRC="pix/bullet_right.gif" ALT="&gt;" WIDTH=5 HEIGHT=9 ALIGN=bottom></FONT>
+                  <A HREF="tutorials_rjp.html"><FONT SIZE="-1">Build
+                  an RJP</FONT></A></P>
+               </TD>
+            </TR>
+         </TABLE>
+          &nbsp;</P>
+         
+         <P><FONT SIZE="-1">BEAM From the Ground Up is a </FONT>
+         <A HREF="http://www.solarbotics.net/library.html" TARGET="_blank"><FONT SIZE="-1">BEAM
+         Reference Library</FONT></A> <FONT SIZE="-1">
+         site.</FONT></P>
+      </TD>
+      <TD WIDTH=20>
+         <P></P>
+      </TD>
+      <TD VALIGN=top WIDTH="100%">
+         <P><FONT SIZE="+2"><B>Schmitt triggers, logic, and
+         feedback<BR>
+         </B></FONT><FONT SIZE="-1">Wilf Rigter tells
+         all...</FONT><BR>
+         
+         <HR>
+         
+         <BR>
+         This tutorial started out with a look at <A HREF="http://richfiles.solarbotics.net/Circuits.html" TARGET="_blank">Richard
+         Piotter's Schmitt.gif schematic</A>.</P>
+         
+         <CENTER><IMG SRC="pix/schmitt_rich_p_diag.gif" ALT="schematic" WIDTH=283 HEIGHT=319 ALIGN=bottom></CENTER>
+         
+         <P>This circuit is simple but non-inverting, has no input
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/diode.html" TARGET="_blank">diode</A>s,
+         and has relatively low input impedance so it can't be easily
+         used as a substitute for a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74C14
+         / 74HC14</A> <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger inverter</A> for <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>
+         type applications.</P>
+         
+         <P>So I modified it as shown in the following diagram which
+         more closely simulates a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74C/HC14</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> including inversion, reasonably high input
+         resistance (4M) and the all important input protection
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/diode.html" TARGET="_blank">diode</A>s.</P>
+         
+         <CENTER><IMG SRC="pix/schmitt_wilf_diag.gif" ALT="schematic" WIDTH=400 HEIGHT=320 ALIGN=bottom></CENTER>
+         
+         <P>Then I decided to write a little description of operation
+         and before you know it turned into a tutorial. The <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> is a nice example of positive feedback so trying
+         to describe that concept took another few paragraphs.</P>
+         
+         <P>"Why?" you may ask. Fourteen components may seem like a
+         lot to simulate 1/6 of one <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>,
+         but this discrete circuit shows you what is really going on
+         inside that little black IC we so often take for
+         granted.</P>
+         
+         <P>The <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> is used in <A HREF="beam.html">BEAM</A> for
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/nv_neuron.html" TARGET="_blank">Nv</A>
+         and <A HREF="http://encyclobeamia.solarbotics.net/articles/nu_neuron.html" TARGET="_blank">Nu</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/neuron.html" TARGET="_blank">neurons</A>
+         but is more generally used to clean up analog voltages and
+         convert them into nice sanitary binary logic levels. If you
+         are in a hurry you can skip straight ahead to the section on
+         the <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> but if you like some background read the bit
+         about digital and analog signals and feedback first.</P>
+         
+         <P>&nbsp;</P>
+         
+         <P><B>DIGITAL SIGNALS<BR>
+         </B>Digital signals are generally considered to be one of
+         two logic states called by various names: On / Off, High /
+         Low, One / Zero, 1 / 0 and Vcc / Gnd. These are called logic
+         signals because they are unambiguous "either / or"
+         values.</P>
+         
+         <P>In the real world, the voltage levels that represent
+         logic states are not precisely Vcc and Gnd. When these fuzzy
+         real voltage levels are applied to digital inverter inputs,
+         they are compared to an internal voltage threshold and the
+         difference between the applied input voltage and the
+         threshold is amplified (multiplied) by a factor of about
+         100. These real voltage levels representing 1 and 0 must be
+         in a range of values, sufficiently above and below the
+         actual switching threshold so that despite their fuzzyness
+         (noise) they always generate logic 1 or 0 levels at the
+         output of the circuit.</P>
+         
+         <P>In 74HCxx logic logic "1" signal levels are defined as
+         greater than 2/3 Vcc and a logic "0" signal must be less
+         than 1/3 Vcc. The range of voltage levels between 1/3 Vcc
+         and 2/3 Vcc is considered to be in the "forbidden" zone
+         since signals in that range cannot be guaranteed to be 1 or
+         0. When a voltage near the switching threshold in the middle
+         of the "forbidden" zone is applied to a digital input, the
+         digital output can and does generate a burst of pulses which
+         can play havoc in the precise digital world of counters and
+         registers.</P>
+         
+         <P>In the real world, we also have to consider that when a 1
+         changes to a 0 and vice versa, the change is not
+         instantaneous and while the logic voltage level slews from 1
+         to 0, it traverses through the "forbidden" zone. But since
+         digital logic cannot react instantaneously to change either,
+         there is a specification given for the minimum rate of
+         change (switching time) which is guaranteed not to generate
+         more than a single transition in response to the logic level
+         change.</P>
+         
+         <P>So our unambiguous digital logic ignores glitches as long
+         as the time of change is sufficiently short duration (&lt;
+         500 ns). In short, a digital circuit responds to and
+         generates one of two digital voltage levels, nominally
+         labeled "1" and "0". These levels must be above and below
+         the "forbidden" zone and any changes in logic levels must be
+         sufficiently rapid to meet the minimum specified switching
+         times. Perhaps now is a good time to mention that in the
+         world of <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>
+         circuits, these rules are generally ignored. Also note that
+         On / One / 1 / High is generally, but not always, equivalent
+         to Vcc; meanwhile, Off / Zero / 0 / Low is generally, but
+         not always, equivalent to Gnd. Sometimes this common-sense
+         correlation is reversed (so that "On" is denoted by Gnd, and
+         "Off" by Vcc) -- this is called "<A HREF="http://encyclobeamia.solarbotics.net/articles/neg_logic.html" TARGET="_blank">negative
+         logic</A>," and happens to be used in <A HREF="http://encyclobeamia.solarbotics.net/articles/microcore.html" TARGET="_blank">microcores</A>.</P>
+         
+         <P>But I digress.</P>
+         
+         <P>&nbsp;</P>
+         
+         <P><B>ANALOG SIGNALS<BR>
+         </B>Digital signals are to analog signals what black and
+         white is to the full spectrum of colors. Analog signal
+         levels can be any value and each value is significant. In
+         the real world there is a limit to the minimum and maximum
+         values that can be distinguished by the input of an analog
+         circuit and the values that can be generated at the output
+         of an analog circuit. Usually these signals fall in the
+         range between the circuit power supply voltages. The main
+         thing to remember is that sensors such as such as <A HREF="http://encyclobeamia.solarbotics.net/articles/ldr.html" TARGET="_blank">LDR</A>s,
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/photodiode.html" TARGET="_blank">PD</A>s,
+         thermistors and time sensitive circuits, such as RC networks
+         (<A HREF="http://encyclobeamia.solarbotics.net/articles/nv_neuron.html" TARGET="_blank">Nv</A>
+         / <A HREF="http://encyclobeamia.solarbotics.net/articles/nu_neuron.html" TARGET="_blank">Nu</A>),
+         all generate analog voltages including those that are in the
+         digital "forbidden" zone.</P>
+         
+         <P>In order to interface the analog and digital worlds we
+         must use special circuit designs to avoid generating
+         unpredictable chaotic results. This is done by using
+         <B>positive feedback</B>.</P>
+         
+         <P>&nbsp;</P>
+         
+         <P><B>FEEDBACK<BR>
+         </B>One of the most important concepts in electronics is
+         <B>feedback</B>. Once you understand this basic principle
+         which applies to all dynamical systems, you will experience
+         a quantum jump in knowledge. If I may be so bold to suggest
+         this idea: Chaos, Order and Feedback rule in a delicate
+         balance that gives rise to all phenomena in this
+         universe.</P>
+         
+         <P>Feedback, as the name implies, occurs when a process or
+         interaction is recursively modified by the output or result
+         that it generates. In electronic circuits this occurs when
+         all or a part of the output signal(s) is added or subtracted
+         from the input signal(s). Feedback therefore has two
+         distinct forms: Positive and Negative. To keep things simple
+         and on familiar ground, we will just discuss in general how
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>
+         circuits use feedback and in detail how positive feedback is
+         used in <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> circuits.</P>
+         
+         <P>&nbsp;</P>
+         
+         <P><B>ELECTROMECHANICAL FEEDBACK<BR>
+         </B>The essence of BEAM is the "autonomous" interaction
+         between the electronic and mechanical assembly called the
+         robot and it's environment as seen through it's sensors. The
+         sensors provide input signals which modify the action of the
+         robot and, in turn, that action modifies the signals
+         received by the sensors. Well that is a fine example of
+         electromechanical feedback!</P>
+         
+         <P>In a phototropic robot like a photopopper, the circuit
+         that controls the motors sends more current pulses to the
+         side that receives less light. This causes that side to turn
+         towards the light source until both light sensors are
+         balanced. Then both sides receive equal current pulses as
+         the robot "waggles" towards the light.</P>
+         
+         <P>In the Herbie line follower, the motion is continuous
+         rather than pulsed and the robot follows a broad white line
+         against a dark background. Each motor receives current in
+         proportion to the imbalance (also called error or difference
+         signal) of light on the two photo sensors that point to the
+         left and right edges of the white line. For example, as the
+         'bot drifts left, off the center of the line, the left
+         sensor receives less light as it moves over to the dark
+         background while the right sensor receives more from the
+         center of the reflective white line therefore creating an
+         imbalance signal that increases the current to the right
+         motor and moves Herbie back on track.</P>
+         
+         <P>Phototropism is an example of <B>negative feedback</B>
+         because the system as a whole moves towards the "balanced
+         sensors signals" condition. This is a very important
+         distinction from the "maximum sensors signals" condition.
+         Photophobic behavior is and example of <B>positive
+         feedback</B> that steers the system as a whole towards
+         "unbalanced sensor signals" rather than the "minimum sensor
+         signals" condition. However don't let these subtle
+         distinctions get in the way of the main idea that the action
+         of the system influences the sensors which influences action
+         of the system and so on - that is the feedback loop we so
+         often mention in the discussion of <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>
+         circuits.</P>
+         
+         <P>&nbsp;</P>
+         
+         <P><B>ELECTRONIC FEEDBACK</B><BR>
+         If you got the idea of mechanical feedback, then electronic
+         feedback should be easy. In <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>
+         type applications which use digital inverters for quasi
+         analog applications , the feedback balance point is the
+         input voltage level (threshold) at which the output switches
+         over. For 74HCxx inverters like the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240">74HC240</A>
+         that level is 1/2 Vcc, right smack in the middle of the
+         "forbidden" zone. We mentioned earlier that negative
+         feedback subtracts from the input signal and steers the
+         circuit output towards the balance point. Positive feedback
+         adds to the input signal and steers the circuit output away
+         from the balance point.</P>
+         
+         <P>&nbsp;</P>
+         
+         <P><B>NEGATIVE FEEDBACK</B><BR>
+         Negative feedback subtracts from the input signal because it
+         is inverted before it appears at the output and any inverted
+         output signal will subtract from the input signal.</P>
+         
+         <P>A good example of negative feedback would be a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240">74HC240</A>
+         inverter with a resistor connected from input to output. If
+         you measure the output of that circuit with a voltmeter you
+         will know precisely what the threshold voltage of the
+         inverter is. For a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240">74HC240</A>
+         at Vcc = 5 V the output will be very close to 2.5 V. As
+         mentioned before digital logic is not designed to operate
+         with input voltages from the forbidden zone and if you
+         measure the Vcc current you will know why it draws 50 mA or
+         more current. In addition, if you turn on a radio near the
+         circuit, the high frequency oscillation radiated from the
+         circuit should be quite overpowering compared to local radio
+         stations.</P>
+         
+         <P>In general, negative feedback is undesirable in digital
+         circuits but it can be harnessed and put to good use as will
+         be discussed later.</P>
+         
+         <P>&nbsp;</P>
+         
+         <P><B>POSITIVE FEEDBACK<BR>
+         </B>Positive feedback adds to the input signal and steers
+         the output away from the balance point, out of the forbidden
+         zone and towards the Vcc or Gnd levels of ideal logic
+         signals. This is why positive feedback is generally useful
+         in <A HREF="beam.html">BEAM</A> circuits and can in fact be
+         used to counteract the effects of negative feedback.</P>
+         
+         <P>There are many examples of external positive feedback in
+         <A HREF="beam.html">BEAM</A> bicores, monocores, SE triggers
+         and latches. But the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74*14">74HC14</A>
+         of <A HREF="http://encyclobeamia.solarbotics.net/articles/microcore.html" TARGET="_blank">Microcore</A>
+         fame, is an example of internal positive feedback because
+         the feedback occurs inside the chip. As a black box, all we
+         know about the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>
+         is that it has two thresholds and that regardless of the
+         input signal, the output signals always have nice clean
+         single transitions, are always at Vcc or Gnd and never at
+         some in between value (unless we forget to add a resistor in
+         series with the <A HREF="http://encyclobeamia.solarbotics.net/articles/led.html" TARGET="_blank">LED</A>
+         indicators). This internal positive feedback is what makes
+         the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/microcore.html" TARGET="_blank">Microcore</A>
+         work and why, without positive feedback, a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240">74HC240</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/microcore.html" TARGET="_blank">Microcore</A>
+         always degenerates into <A HREF="http://encyclobeamia.solarbotics.net/articles/saturation.html" TARGET="_blank">saturation</A>.</P>
+         
+         <P>&nbsp;</P>
+         
+         <P><B>SCHMITT TRIGGERS<BR>
+         </B>The <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> is a special circuit which acts like a switch
+         that changes state at two different thresholds. These are
+         called the upper and lower threshold or the positive and
+         negative going threshold. The difference in these two
+         threshold levels is called the <A HREF="http://encyclobeamia.solarbotics.net/articles/hysteresis.html" TARGET="_blank">hysteresis</A>
+         voltage.The <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> does not react to any input voltage level in the
+         range between the two thresholds, which for a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74C/HC14</A>
+         corresponds precisely to the "forbidden zone".</P>
+         
+         <P>A <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> can also be likened to two comparators
+         controlling an RS flip-flop at the output. In fact, the
+         schematic of the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74C14</A>
+         shows it to be designed that way. The upper threshold
+         comparator sets the output latch and the lower threshold
+         comparator resets the output latch.</P>
+         
+         <P>These two thresholds (balance points) makes the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> different from an ordinary <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240">74HC240</A>
+         inverter with a single threshold at 1/2 Vcc.</P>
+         
+         <P>Each of the six inverters in a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74C14</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> uses 12 <A HREF="http://encyclobeamia.solarbotics.net/articles/mosfet.html" TARGET="_blank">MOSFET</A>s,
+         so by comparison the discrete version of the <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> using 3 transistors and 11 other components is
+         about as complex.</P>
+         
+         <P>Normally the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>
+         threshold parameters are a fixed ratio of Vcc. This keeps
+         the device functionally simple and as a result the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> is one of the most popular devices for
+         interfacing real world signals to digital electronics. It
+         just doesn't get any simpler compared to the other versions
+         we will discuss.</P>
+         
+         <P>However it is a little known fact that it is possible to
+         alter the thresholds of a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>
+         by using negative feedback from output to input. For
+         example, by adding a 5.1M resistor from output to input and
+         a 1M input resistor this will provide about 15% negative
+         feedback. That is subtracted from the internal 30% positive
+         feedback and with Vcc=5V, it effectively changes the
+         thresholds at the input of the 1M resistor to approximately
+         2.1V and 2.9V. Very useful if the signal of interest has
+         smaller transistions than the normal <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>
+         hysteresis voltage.</P>
+         
+         <P>Beside the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>,
+         there are a number of ways to impliment a <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> in CMOS logic. The simplest is to use a
+         non-inverting buffer like the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x245">74HC245</A>
+         and connect a 3M resistor from output to input to provide
+         positive feedback which is summed with the input signal
+         through the 1M series resistor. These values will give the
+         same thresholds as a <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>
+         but keep in mind the input resistance is 4M to GND or Vccc
+         depending on the current output state.</P>
+         
+         <CENTER><IMG SRC="pix/schmitt_cmos.gif" ALT="CMOS logic Schmitt trigger schematic" WIDTH=299 HEIGHT=254 ALIGN=bottom></CENTER>
+         
+         <P>The same circuit can be achived with two inverters like
+         the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x240">74HC240</A>
+         version shown. The two inversions of the signal generate the
+         required positive feedback. Both the true and inverted
+         output signals are available. One variation on the last
+         circuit is to add some negative feedback with a 4.7M
+         resistor from the inverted output to the input. This cancels
+         out part of the positve feedback and reduces the hysteresis
+         voltage while permitting a larger input resistor.</P>
+         
+         <P>Ideal amplifiers called opamps (a.k.a., operational
+         amplifiers) can be used to make a simple (compared with the
+         discrete version) <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> but don't let it lure you away from the object
+         of the exercise showing just what goes on "under the hood"
+         of a transistor <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A>:</P>
+         
+         <CENTER><IMG SRC="pix/schmitt_opamp.gif" ALT="Operational Amplifiers Schmitt trigger" WIDTH=508 HEIGHT=209 ALIGN=bottom></CENTER>
+         
+         <P>I have included the inverting and non-inverting examples
+         of opamp <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> which have adjustable threshold and hysteresis
+         voltage. Note that in both cases the potentiometers settings
+         interact so that the threshold and hysteresis must be
+         adjusted by trial and error.</P>
+         
+         <P>&nbsp;</P>
+         
+         <CENTER><IMG SRC="pix/schmitt_rich_p_diag.gif" ALT="schematic" WIDTH=283 HEIGHT=319 ALIGN=bottom></CENTER>
+         
+         <P>The above diagram reproduces the basic <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> circuit of Richard Piotter. It consist of two
+         inverters (<A HREF="http://encyclobeamia.solarbotics.net/articles/NPN.html" TARGET="_blank">NPN</A>
+         and <A HREF="http://encyclobeamia.solarbotics.net/articles/pnp.html" TARGET="_blank">PNP</A>)
+         which give a double inversion to the input signal. The
+         output of the second stage is fed back and summed with the
+         input signal and a <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>
+         to <A HREF="http://encyclobeamia.solarbotics.net/articles/ground.html" TARGET="_blank">ground</A>.
+         Think of those <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>s
+         as forming a voltage divider which determines the input
+         voltage required to cross the 0.6 V threshold of the
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/NPN.html" TARGET="_blank">NPN</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/base.html" TARGET="_blank">base</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/emitter.html" TARGET="_blank">emitter</A>
+         junction to turn the <A HREF="http://encyclobeamia.solarbotics.net/articles/transistor.html" TARGET="_blank">transistor</A>
+         on of off. With the values given the positive going
+         threshold is 1.95 V and the negative going threshold is 1.34
+         V assuming a Vcc of 5V. The output signal at the <A HREF="http://encyclobeamia.solarbotics.net/articles/pnp.html" TARGET="_blank">PNP</A>
+         collector is non-inverting with respect to the input
+         signal.</P>
+         
+         <CENTER><IMG SRC="pix/schmitt_wilf_diag.gif" ALT="schematic" WIDTH=400 HEIGHT=320 ALIGN=bottom></CENTER>
+         
+         <P>This diagram shows how the basic circuit is modified to
+         give the symmetrical 1/3 - 2/3 Vcc thresholds equal to the
+         <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74C/HC14</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A>. This is done by setting <A HREF="http://encyclobeamia.solarbotics.net/articles/NPN.html" TARGET="_blank">NPN</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/emitter.html" TARGET="_blank">emitter</A>
+         voltage to 1/2 Vcc - 0.6 V which makes the on / off
+         switching threshold at the input <A HREF="http://encyclobeamia.solarbotics.net/articles/NPN.html" TARGET="_blank">NPN</A>
+         base exactly 1/2 Vcc. The 1M input and 3M feedback resistors
+         form a voltage divider that sets the values of the positive
+         going input threshold to 2/3 Vcc and the negative going
+         input threshold is 1/3 Vcc.</P>
+         
+         <P>The positive feedback signal at one end of the 3M
+         feedback <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>
+         is alternately Vcc or Gnd depending on the state of the
+         non-inverted output signal at the collector of the <A HREF="http://encyclobeamia.solarbotics.net/articles/pnp.html" TARGET="_blank">PNP</A>
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/transistor.html" TARGET="_blank">transistor</A>.
+         The other end of the 3M feedback <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>
+         is at the base of the input <A HREF="http://encyclobeamia.solarbotics.net/articles/NPN.html" TARGET="_blank">NPN</A>
+         which is at 1/2 Vcc during switching. The voltage at the
+         input of the 1M <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>
+         is therefore 1/3 * 1/2 Vcc = 1/6 Vcc above and below 1/2 Vcc
+         which at Vcc = 5V is 3.33 V and 1.66 V respectively. This
+         ignores the effect of the &lt;0.1 uA that sinks into the
+         base of the <A HREF="http://encyclobeamia.solarbotics.net/articles/NPN.html" TARGET="_blank">NPN</A>
+         at switching.</P>
+         
+         <P>The inverting <A HREF="http://encyclobeamia.solarbotics.net/articles/NPN.html" TARGET="_blank">NPN</A>
+         output stage provides isolation, and input protection diodes
+         were added to simulate the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74C/HC14</A>
+         inverting <A HREF="http://encyclobeamia.solarbotics.net/articles/schmitt.html" TARGET="_blank">Schmitt
+         trigger</A> so that this circuit can now be used in the same
+         kind of applications as that device but at Vcc up to 24 V or
+         higher depending on the transistors. The <A HREF="http://encyclobeamia.solarbotics.net/articles/NPN.html" TARGET="_blank">NPN</A>
+         output drive to positive is limited by the 4.7K <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>
+         but it could be replaced with a smaller <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>
+         or even a pager motor. The <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>
+         in the <A HREF="http://encyclobeamia.solarbotics.net/articles/pnp.html" TARGET="_blank">PNP</A>
+         collector was chosen for low power but can be replaced with
+         4.7K to increase base drive for the <A HREF="http://encyclobeamia.solarbotics.net/articles/NPN.html" TARGET="_blank">NPN</A>
+         output transistor.</P>
+         
+         <P>The input diodes are not needed for protection since the
+         1M <A HREF="http://encyclobeamia.solarbotics.net/articles/resistor.html" TARGET="_blank">resistor</A>
+         takes care of that but may be needed to clamp an input
+         coupling <A HREF="http://encyclobeamia.solarbotics.net/articles/capacitor.html" TARGET="_blank">capacitor</A>
+         (i.e., <A HREF="http://encyclobeamia.solarbotics.net/articles/nv_neuron.html" TARGET="_blank">Nv</A>)
+         to the negative and positive rails. This is called DC
+         restoration since it removes the residual charge from the
+         <A HREF="http://encyclobeamia.solarbotics.net/articles/capacitor.html" TARGET="_blank">capacitor</A>
+         so it has no memory of any previous switching operation
+         which might otherwise affect the timing of a subsequent
+         switching operation.</P>
+         
+         <P>While this circuit is not an economical substitute for
+         the <A HREF="http://library.solarbotics.net/pieces/parts_elect_ic.html#74x14">74HC14</A>,
+         it gives a good insight into the design of trigger circuits
+         in general.</P>
+         
+         <P>Enjoy</P>
+         
+         <P>wilf</P>
+         
+         <P><TABLE BORDER=1 BGCOLOR="#660099" CELLSPACING=1 WIDTH="100%">
+            <TR>
+               <TD BGCOLOR="#9933FF">
+                  <CENTER>For more information...</CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD BGCOLOR="#BB99FF">
+                  <P><BR>
+                  The material in this page is an edited and updated
+                  (based on email conversations) version of a
+                  <A HREF="http://groups.yahoo.com/group/beam/message/11924" TARGET="_blank">BEAM-list
+                  posting</A> by Wilf Rigter.<BR>
+                  </P>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+      </TD>
+   </TR>
+   <TR>
+      <TD COLSPAN=3>
+         <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif"><TABLE BORDER=0 WIDTH="100%">
+            <TR>
+               <TD COLSPAN=3>
+                  <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">
+                  
+                  <HR>
+                  
+                  </FONT></CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <CENTER><A HREF="sitemap.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Sitemap</FONT></A>
+                  <FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" ALT="Image" WIDTH=33 HEIGHT=15 ALIGN=bottom>&nbsp;</FONT>
+                  <A HREF="search.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Search</FONT></A>
+                  <FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" ALT="Image" WIDTH=33 HEIGHT=15 ALIGN=bottom>&nbsp;</FONT>
+                  <A HREF="legal.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Legalities</FONT></A>
+                  <FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" ALT="Image" WIDTH=33 HEIGHT=15 ALIGN=bottom>&nbsp;<SCRIPT LANGUAGE=JavaScript src="scripts/hidden_mailto.js"></SCRIPT></FONT></CENTER>
+               </TD>
+               <TD>
+                  <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Page
+                  author: Wilf Rigter<BR>
+                  This page was last updated on
+                  <SCRIPT LANGUAGE=JavaScript src="scripts/rev_date.js"></SCRIPT></FONT></CENTER>
+               </TD>
+               <TD>
+                  <P ALIGN=right><A HREF="http://creativecommons.org/licenses/by-nc-sa/1.0/" TARGET="_blank"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif"><IMG SRC="pix/somerights.gif" ALT="Creative Commons License" WIDTH=88 HEIGHT=31 X-CLARIS-USEIMAGEWIDTH X-CLARIS-USEIMAGEHEIGHT BORDER=0 ALIGN=bottom></FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif"><BR>
+                  This work is licensed under a </FONT><A HREF="http://creativecommons.org/licenses/by-nc-sa/1.0/" TARGET="_blank"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Creative
+                  Commons License</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">.</FONT></P>
+               </TD>
+            </TR>
+         </TABLE>
+          </FONT></CENTER>
+      </TD>
+   </TR>
+</TABLE>
+</P>
+</BODY>
+</HTML>

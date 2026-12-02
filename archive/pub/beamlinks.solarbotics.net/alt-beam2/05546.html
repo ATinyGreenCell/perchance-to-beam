@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05546 [alt-beam] Re: LDO regulator was h-bridge problems</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05546</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'Scott Burns'" s-burns@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Fri, 6 Aug 1999 12:29:14 -0700
+<BR><B>Subject:</B> [alt-beam] Re: LDO regulator was h-bridge problems
+<BR>
+<BR>
+<BR>
+	<BR>
+content-type: text/plain;<BR>
+<BR>
+Hello Scott,<BR>
+<BR>
+Thanks for your question! After browsing through my email directory, I<BR>
+discovered that so far I have published a few articles that use the LDO<BR>
+voltage regulator as part of a more complex circuit ie embedded applications<BR>
+of the LDO regulator. Since this is such a versatile, low cost and<BR>
+accessible design which can be used for a number of other applications,<BR>
+attached is a general purpose LDO regulator circuit. The adjustable LDO<BR>
+regulator output voltage ranges from 2.4V to Vin-400mV and Vdropout is<BR>
+generally about 400mV. The Vreg will also vary about 200mV over the full Vin<BR>
+and Iout current range but quiescent supply current is (approximately) only<BR>
+200uA + Iout/50. <BR>
+<BR>
+By comparison, a 7805/317 regulator has a Vdropout of about 3V and draws<BR>
+about minimum 10mA quiescent current. Some single chip LDO regulators I<BR>
+have used are from National (100mA/LM2931 or 1A/LM2940) but a host of other<BR>
+more exotic LDO regulators are available from Maxim and others.<BR>
+<BR>
+Unlike the 7805 or LM317 and similar (more or less indestructible)<BR>
+regulators, you do have to think about the application of this LDO<BR>
+regulator. For example, the maximum power dissipation for a 2N2222 is<BR>
+should be limited to about 500mW without heat sink. For example, if a 9V<BR>
+battery is used for Vin with Vreg set to 5V, then the voltage drop (Vdrop)<BR>
+across the 2N2222 is 9V-5V=4V and the maximum allowable continuous output<BR>
+current (Iout) is 500mW/4V=125ma. The maximum available short circuit<BR>
+current of the adjustable LDO regulator is about 250mA with Vdrop=Vin,<BR>
+meaning that the circuit will self destruct in less than 10 seconds. So a<BR>
+little finger trouble shorting the output is OK but use precautions when<BR>
+connecting the LDO to a new circuit since there may be a permanent short or<BR>
+solderbridge which will result in melt down.<BR>
+<BR>
+The LDO regulator in the D2 circuit is more forgiving since it has inherent<BR>
+foldback current limiting which drops the Iout current to a few mA under<BR>
+full short circuit conditions. In the D2 application there is also a<BR>
+shutdown mode available which turns off the LDO and reduces quiescent<BR>
+current to about 10 uA when Vin falls below a preset value and turns the LDO<BR>
+regulator back on when the Vin is above a preset value. With a low current<BR>
+source (ie solar cell) used for Vin (and with LDR removed), these same D2<BR>
+features cause the characteristic SE behaviour of charging a battery or<BR>
+supercap up to a voltage trigger level, turning on and latching the SE<BR>
+output, and discharge stored energy into a load down to a lower preset<BR>
+voltage level where the SE turns off and the cycle repeats. With the<BR>
+addition of a LDR the D2, like the D1 SE, holds off the discharge cycle<BR>
+until after dark and then discharges only once for maybe an hour, making<BR>
+pretty lights for the garden etc, until recharging the next morning. <BR>
+<BR>
+While embedded regulators have to be simple affairs, a full featured (but<BR>
+simple to build) adjustable LDO regulator used as a rugged rechargeable<BR>
+portable bench supply with a meaningful bargraph LED display to indicate<BR>
+voltage and error conditions could be specifically designed for BEAM landers<BR>
+(ie with features to fast charge smaller bot NiCad batteries) if there is<BR>
+any interest. <BR>
+<BR>
+regards<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+<BR>
+<<LDOREG.gif>> <<D2.GIF>> <BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Scott Burns [SMTP:s-burns@&#8230;]<BR>
+> Sent: Wednesday, August 04, 1999 8:13 AM<BR>
+> To: Wilf.Rigter@&#8230;<BR>
+> Subject: Re: h-bridge problems<BR>
+> <BR>
+> At 01:33 PM 7/25/99 -0700, you wrote:<BR>
+> <BR>
+> >I recently posted a 100ma Low Drop-Out voltage regulator design that<BR>
+> >exploits this low Vcc concept to the max by using an actual LED as the<BR>
+> >regulator voltage reference. That way the LDO regulator holds the 74HC<BR>
+> >Vcc supply voltage at the optimum level for HC outputs to drive LEDs<BR>
+> >directly. In addition, the LED Vf referenced regulator tracks Vcc with<BR>
+> >temperature for constant LED brightness over a wide input voltage range<BR>
+> >of 2.1V to 9V.<BR>
+> <BR>
+> Dear Wilf:<BR>
+> <BR>
+> I've been searching for the description of the LDO regulator in my<BR>
+> archived <BR>
+> emails, but can't find it. Can you direct me to it on the web or<BR>
+> elsewhere? <BR>
+> BTW, I've really enjoyed reading your BEAM postings! My son and I are in <BR>
+> the process of building a power smart head.<BR>
+> <BR>
+> Regards, Scott<BR>
+> ------------------------------------------<BR>
+> Prof. Scott A. Burns <s-burns@&#8230;><BR>
+> Dept of General Engineering and Civil Engineering<BR>
+> University of Illinois at Urbana-Champaign<BR>
+> 104 S. Mathews, Urbana, IL 61801<BR>
+> Phone 217/333-1618, FAX 217/244-5705<BR>
+<BR>
+<BR>
+"<BR>
+content-disposition: attachment;<BR>
+file<BR>Attachment: <A HREF="images/05546a.gif">LDOREG.gif</A>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/05546b.GIF">D2.GIF</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

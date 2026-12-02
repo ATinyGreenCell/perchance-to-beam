@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>01428 [alt-beam] Re: Surface mount H-bridge chip</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #01428</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Ben Hitchcock" beh01@&#8230;
+<BR><B>Date:</B> Wed, 10 Mar 1999 23:46:38 +0000
+<BR><B>Subject:</B> [alt-beam] Re: Surface mount H-bridge chip
+<BR>
+<BR>
+<BR>
+	<SNIP!><BR>
+<BR>
+>><BR>
+>>Actually, a non-smoking version doesn't need extra parts. You can<BR>
+>>do it like this:<BR>
+>><BR>
+>> <A HREF="http://www.xs4all.nl/~sbolt/Other/Hsmt-bridge.gif">http://www.xs4all.nl/~sbolt/Other/Hsmt-bridge.gif</A>
+ (7961 bytes)<BR>
+><BR>
+>That'll work but at a cost - it always draws current, even standing<BR>
+>still and if powered up without a driver then poof... for walkers or<BR>
+>something with a switched power supply where the constant drain isn't<BR>
+>a problem, it looks like an easy way to go.<BR>
+><BR>
+<BR>
+What I do for a solar powered reversing circuit is to have an enable<BR>
+transistor that switches the power on to the H-bridge when the motor needs<BR>
+to be run. I use the same H-bridge circuit as Steve.<BR>
+<BR>
+Here is the H-bridge in ASCII:<BR>
++ volts rail -----------------------o---------------o---------<BR>
+| | <BR>
+R3 P P R2<BR>
+.--/\/\/---n n----/\/\/\--.<BR>
+| p p |<BR>
+| | | |<BR>
+| o------Motor----o |<BR>
+| | | |<BR>
+| | | |<BR>
+| R4 n n R1 |<BR>
+input 1 ----o--/\/\/---p p----/\/\/\--o-- input2<BR>
+N N <BR>
+| | <BR>
+0 volts rail -----------------------o---------------o---------<BR>
+<BR>
+<BR>
+The one extra transistor only consumes a few extra mA when the motor is<BR>
+running, and stops the current drain when you don't want the motor to run.<BR>
+<BR>
+For this to work, however, you need to make sure that the outputs from the<BR>
+74HCXX chip are doing the right thing:<BR>
+<BR>
+eg. If we switch the +Vcc line to the H-bridge, then when the motor isn't<BR>
+running then we need to make sure the outputs from the 74HCXX chip are both<BR>
+low. Having both high will drain current.<BR>
+<BR>
+Or, if we switch the 0V line to the H-bridge, then the outputs must both be<BR>
+high.<BR>
+<BR>
+It's up to you which configuration you use (0 extra transisors, 1 extra, or<BR>
+2 extra, depending on your design specs and how tight space is.)<BR>
+<BR>
+Ben<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

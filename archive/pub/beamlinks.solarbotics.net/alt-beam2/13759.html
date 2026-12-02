@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13759 RE: Servo Controler</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13759</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter wilf.rigter@&#8230;
+<BR><B>Date:</B> Thu, 20 Apr 2000 15:20:47 -0700
+<BR><B>Subject:</B> RE: Servo Controler
+<BR>
+<BR>
+<BR>
+	<BR>
+Sure a 74HC14 is fine, after all it's basically a 2Nv grounded bicore<BR>
+circuit. It may require slightly different caps if you run out of timing<BR>
+adjustment. A 4069 hex inverter (metal gate CMOS) would probably work fine<BR>
+too. Here is an even simpler solution with the 139 output pin functions<BR>
+changed so that the A and B inputs can be hooked straight to a microcore.<BR>
+Note the use of the 139 output 3 for the "hold" position function.<BR>
+<BR>
+regards<BR>
+<BR>
+wilf <BR>
+<BR>
+> <<uSERVOV1.gif>> <BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Richard Piotter [SMTP:richfile@&#8230;]<BR>
+> Sent: Thursday, April 20, 2000 2:01 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: Servo Controler<BR>
+> <BR>
+> So it has to be HC/HCT? NUTS!!!<BR>
+> <BR>
+> Will the 74HC14 work in place of the 74HC04? The school doesn't have the<BR>
+> HC version in the parts shelves.<BR>
+> <BR>
+> <BR>
+> <BR>
+> Wilf Rigter wrote:<BR>
+> > <BR>
+> > Yup, a 74HC04 works like a HC240 but doesn't have tristate or (much)<BR>
+> motor<BR>
+> > drive capability. Use it for oscillators, bicores, etc.<BR>
+> > Of course don't use 74LS/ALS/F/S04 etc which all suck too much power and<BR>
+> are<BR>
+> > not compatible with large input resistors..<BR>
+> > <BR>
+> > wilf<BR>
+> > <BR>
+> > > -----Original Message-----<BR>
+> > > From: Richard Piotter [SMTP:richfile@&#8230;]<BR>
+> > > Sent: Thursday, April 20, 2000 10:10 AM<BR>
+> > > To: beam@&#8230;<BR>
+> > > Subject: Re: Servo Controler<BR>
+> > ><BR>
+> > > Just one question? You can use the 7404 like that? Didn't realize<BR>
+> that!<BR>
+> > > I'll have to grab a couple & expiriment.<BR>
+> > ><BR>
+> > > Wilf Rigter wrote:<BR>
+> > > ><BR>
+> > > > Try this for less parts<BR>
+> > > ><BR>
+> > > > <<SERVOLOGIC.gif>><BR>
+> > > ><BR>
+> > > > The binary inputs IN1 and IN2 control the PWM as follows.<BR>
+> > > ><BR>
+> > > > 0 0 = CW<BR>
+> > > > 1 0 = CENTER<BR>
+> > > > 0 1 = CCW<BR>
+> > > > 1 1 = HOLD<BR>
+> > > ><BR>
+> > > > The HOLD function forces the PWM output low and the servo will<BR>
+> remain in<BR>
+> > > > it's present position for a short while.<BR>
+> > > > Raising the ENABLE line high forces the PWM output high and is<BR>
+> probably<BR>
+> > > not<BR>
+> > > > very useful.<BR>
+> > > ><BR>
+> > > > wilf<BR>
+> > > ><BR>
+> > > > > -----Original Message-----<BR>
+> > > > > From: Richard Piotter [SMTP:richfile@&#8230;]<BR>
+> > > > > Sent: Wednesday, April 19, 2000 9:20 PM<BR>
+> > > > > To: Twin Cities Robotics Group; BEAM<BR>
+> > > > > Subject: Servo Controler<BR>
+> > > > ><BR>
+> > > > > Does this circuit look decent?<BR>
+> > > > ><BR>
+> > > > > 1x 74HC14 (6 inverter gates)<BR>
+> > > > > 1x 74xx00 (3 NAND gates)<BR>
+> > > > > 1x 74xx08 (2 AND gates)<BR>
+> > > > > 3x Silicon Switching Diodes<BR>
+> > > > > 3x Multiturn Potentiometer<BR>
+> > > > > 2x Small Value Resistors<BR>
+> > > > > 2x Capacitors<BR>
+> > > > ><BR>
+> > > > > ___<BR>
+> > > > > ,----|>o--| \<BR>
+> > > > > | | |o--|<--o--/\/\/---.<BR>
+> > > > > | o--|>o--|___/ | ^ |<BR>
+> > > > > | | |____| |<BR>
+> > > > > | | ___ |<BR>
+> > > > > o----|>o--| \ |<BR>
+> > > > > | | | |o--|<--o--/\/\/---o<BR>
+> > > > > | o-------|___/ | ^ |<BR>
+> > > > > In | | |____| |<BR>
+> > > > > A | | ___ |<BR>
+> > > > > O--o---------| \ |<BR>
+> > > > > | | | |o--|<--o--/\/\/---o<BR>
+> > > > > O----o--|>o--|___/ | ^ |<BR>
+> > > > > In | | |____| |<BR>
+> > > > > B | | ___ |<BR>
+> > > > > o---------| \ |<BR>
+> > > > > | | |--. |<BR>
+> > > > > '-------|___/ | ,--/\/\/--o--/\/\/--.<BR>
+> > > > > | | |<BR>
+> > > > > | o----|>o-----||-----o<BR>
+> > > > > ___ | | |<BR>
+> > > > > / |--' '-----||--o--o<|----'<BR>
+> > > > > O------------| | |<BR>
+> > > > > Servo \___|------------------'<BR>
+> > > > ><BR>
+> > > > ><BR>
+> > > > ><BR>
+> > > > ><BR>
+> > > > ><BR>
+> > > > ><BR>
+> > > > ><BR>
+> > > > ><BR>
+> > > > ><BR>
+> > > > > --<BR>
+> > > > ><BR>
+> > > > ><BR>
+> > > > > Richard Piotter The Richfiles Robotics & TI web page:<BR>
+> > > > > richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+> > > > ><BR>
+> > > > > -- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+> > > > > -- Click below!!!<BR>
+> > > > ><BR>
+> > > > > <A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+> > > > ><BR>
+> <A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+> > > ><BR>
+> > > ><BR>
+> > ><BR>
+> ------------------------------------------------------------------------<BR>
+> > > > Name: SERVOLOGIC.gif<BR>
+> > > > SERVOLOGIC.gif Type: GIF Image (image/gif)<BR>
+> > > > Encoding: base64<BR>
+> > ><BR>
+> > > --<BR>
+> > ><BR>
+> > ><BR>
+> > > Richard Piotter The Richfiles Robotics & TI web page:<BR>
+> > > richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+> > ><BR>
+> > > -- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+> > > -- Click below!!!<BR>
+> > ><BR>
+> > > <A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+> > > <A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+> <BR>
+> -- <BR>
+> <BR>
+> <BR>
+> Richard Piotter The Richfiles Robotics & TI web page:<BR>
+> richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+> <BR>
+> -- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+> -- Click below!!!<BR>
+> <BR>
+> <A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+> <A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+	<BR>
+	13760	Thu, 20 Apr 2000 19:00:12 -0400	Re: Best wheels?	<beam@&#8230;>	<SkavenArmy@&#8230;>	<BR>
+> ive got some lego wheels that werk greaton low or high torque motors. ill<BR>
+> sell them for 10c a peice.<BR>
+><BR>
+><BR>
+><BR>
+> jay z<BR>
+><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

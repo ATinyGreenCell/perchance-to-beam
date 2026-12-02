@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>12560 [alt-beam] Re: Allmost complete walker.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #12560</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> BUDSCOTT@&#8230;
+<BR><B>Date:</B> Sun, 26 Mar 2000 14:04:06 EST
+<BR><B>Subject:</B> [alt-beam] Re: Allmost complete walker.
+<BR>
+<BR>
+<BR>
+	In a message dated 3/25/00 8:12:12 AM Central Standard Time, <BR>
+sebastiaan_van_v@&#8230; writes:<BR>
+<BR>
+<< I did, bu it started to act like a schizofreniac!<BR>
+>><BR>
+<BR>
+Hmm...well, how did it go schizo? if it occilated at too low of a frequency <BR>
+lower the value, if it just went all hibbity jibbity (screwed up) then i <BR>
+dunno what to tell ya, it seemed to work on mine, however i did put in a <BR>
+total of 3.33 uF of caps in parrelel (looks kinda ugly, but it works). Good <BR>
+Luck!<BR>
+<BR>
+-Spencer<BR>
+<BR>
+ <BR>
+	<BR>
+	12561	Sun, 26 Mar 2000 12:34:59 -0800	[alt-beam] TO MUX OR XOR ,THAT IS THE QUESTION was : Reverser circuit drawn	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	<BR>
+<BR>
+The "reversed" reverser is one of many little conundrums people run into<BR>
+when learning about these circuits. <BR>
+<BR>
+The reverser layout drawing on Ian's site, is of a 240 chip laying on its<BR>
+back with pins mirror image compared to the data sheet. The layout drawing<BR>
+contains TWO reverser circuits on one 240 chip. This is useful for "three or<BR>
+more" motor walkers and other applications. In case of 2 motor walkers you<BR>
+will only need one of those reversers and the remaining 4 inverters can be<BR>
+used for other things like the master/slave bicore or motor drivers. So when<BR>
+experimenting with this reverser on a breadboard, use just one half of the<BR>
+240 chip wired up as one reverser. As always GROUND UNUSED INPUT PINS to<BR>
+avoid unexplained problems.<BR>
+<BR>
+The reverser circuit works by letting the control pin determine if input<BR>
+signals are to be inverted or not at the ouputs and this function makes this<BR>
+design a XOR reverser as distinct from a MUX reverser.<BR>
+<BR>
+<<IANSREVERSER.gif>> <BR>
+<BR>
+The first figure shows a small part of Ian's XOR reverser with the<BR>
+resistor connected across an 240 inverter between pin 2 (input) and pin 18<BR>
+(output). This is one of four inverters controlled by tristate enable pin 1.<BR>
+When pin 1 is 0V, the inverter "inverts" signals from input to output ie a<BR>
+0V signal at the input pin produces a +V signal at the output pin and<BR>
+conversely a 0V signal produces a +V output.<BR>
+<BR>
+When pin 1 is positive (+V) , then the inverter output is an open circuit or<BR>
+floating pin. A signal connected to the input pin 2 passes through the 47K<BR>
+resistor unchanged to the output pin 18 when the inverter output is open<BR>
+circuit ie V input = V output. Unlike the inverter output, in the<BR>
+noninvering mode, the 47K resistor can only drive very small loads. This<BR>
+restricts the use of this reverser to driving output loads like a slave<BR>
+bicore or a HC139 type h-bridge but NOT a 4 or 6 transistor h-bridge input!<BR>
+Ian's almost complete walker is an example of this XOR reverser used between<BR>
+the master bicore outputs and the slave bicore inputs. <BR>
+<BR>
+The reverser works by inverting or not inverting 2 inputs connected to<BR>
+bicore or microcore outputs. For a bicore whose output signals are always<BR>
+complementary polarities, this inverting or non-inverting of signals is<BR>
+equal to swapping outputs. When used with a microcore the result is the same<BR>
+although not strictly speaking by swapping microcore outputs but rather by<BR>
+changing the polarity of the rest state at motor driver inputs (motor not<BR>
+running) and using an inverted polarity for the active state motor state.<BR>
+<BR>
+In fact, this type of XOR reverser can be much more easily made with a<BR>
+74AC86 XOR gate, in which small motors can be driven directly from the<BR>
+output pins without additional buffers or h-bridges and which I posted many<BR>
+moons ago.<BR>
+<BR>
+The other type of reverser is a MUX or multiplexer which consists of a set<BR>
+of switches that are controlled to connect outputs to different inputs. The<BR>
+4016/4066 and HC4066 are the simplest of this type. There are many beam<BR>
+designs by Mark and others that used the 4016 or 4066 quad bilateral<BR>
+(analog) switch which the equivalent to four switch or relay contacts that<BR>
+can be individually switched on or off. <BR>
+<BR>
+These older designs used a whole 4016 chip and an extra inverter for one MUX<BR>
+reverser which made this design less popular than the XOR reverser. But a<BR>
+new 4066 MUX WALKER design is much more efficient and in addition provides<BR>
+left/right turning circuit as well as small motor drivers in this simple 2<BR>
+chip circuit. <BR>
+<BR>
+<<MUXWALKER.gif>> <BR>
+Each of the 4016/4066 sections is not actually a mux with only 1 input to 1<BR>
+output selection (1 to 1) but several sections can be wired in different<BR>
+configurations to make up a N input to 1 output mux . The 4051, 4052 and<BR>
+4053 chips are other versions offering single 8 to 1, quad 2 to 1 and<BR>
+triple 3 to 1 mux decoding respectively. Just to show you how versatile<BR>
+these chips are check out Steven Bolt's designs or my own 4053 voltage<BR>
+doubler design. <BR>
+<BR>
+A relay with Double Pole Double Throw (DPDT) contacts is a good example of<BR>
+an electromechanical MUX reverser is capable of switching amps of motor<BR>
+current and is very popular with other robotics groups. The same relay is<BR>
+also used as an H-bridge. However there is a penalty for using relays: power<BR>
+and size. Relays are bigger than equivalent semiconductor h-bridges and the<BR>
+coil of a relay may require 50 ma of wasted power to turn on. Lastly rated<BR>
+minimum coil voltage is 5V and many beam project run at 2-3V On the plus<BR>
+side, the motor is efficiently connected, with very low losses through<BR>
+metallic contacts, to the power source and you are less likely to smoke a<BR>
+relay compared to an h-bridge.<BR>
+<BR>
+<BR>
+enjoy<BR>
+<BR>
+wilf <BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Ken Hill [SMTP:hardlock@&#8230;]<BR>
+> Sent: Saturday, March 25, 2000 11:43 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: 2nd post - Anyone please? - Reverser circuit drawn wrong??<BR>
+> <BR>
+> Regarding the 240 reverser circuit from the beam online site, If appears <BR>
+> that from the data sheet of the chip that the number 2 inputs and outputs <BR>
+> should actually be reversed on the drawing? Those two bottom buffers run<BR>
+> <BR>
+> the other direction across the chip don't they? Or does it matter? Or <BR>
+> should they just be moved up one pin on the chip?<BR>
+> <BR>
+> I assume that the IN's are enable + and - from the core or whatever brain <BR>
+> circuit, and the OUT's go to + and - motor bridge IN's. When it reverses,<BR>
+> <BR>
+> these switch polarities at the reversers output? Using 2 opposite facing <BR>
+> LEDs across each of the outputs, I can't get it to work that way on the <BR>
+> breadboard. (either as drawn, or reversed). I can verify that the buffers<BR>
+> <BR>
+> are turning on with a low to the enables, but no reverse. (And they said <BR>
+> this was a "very easy" circuit..... :)<BR>
+> <BR>
+> Also, I found the circuit for the 245 H bridge and the 139 reverser / H <BR>
+> bridge circuit. If I use the 139 I can eliminate both the 240 reverser<BR>
+> and <BR>
+> the 245 H bridge, correct? (I understand the current limits and the need<BR>
+> to <BR>
+> stack them).<BR>
+> <BR>
+> Thanks, Ken<BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/12560a.gif">IANSREVERSER.gif</A>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/12560b.gif">MUXWALKER.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

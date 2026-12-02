@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05210 [alt-beam] Re: Something funny with the 1382 voltage triggers?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05210</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bob Shannon bshannon@&#8230;
+<BR><B>Date:</B> Fri, 09 Jul 1999 18:11:51 -0400
+<BR><B>Subject:</B> [alt-beam] Re: Something funny with the 1382 voltage triggers?
+<BR>
+<BR>
+<BR>
+	Bumper314@&#8230; wrote:<BR>
+<BR>
+> I dont know if we are still talking about the 1382 here, but i just made one<BR>
+> that is working fine, i dont konw why. My other two are haveing that save<BR>
+> problem of not charging, i first brought this up a while ago and it was<BR>
+> cleared up in a few messages but this one is going on and on...ill<BR>
+> investigate my board a little to see if anything is different and measure the<BR>
+> current coming out of the cell..i just thought this was worth saying =)<BR>
+<BR>
+Well, I for one am still looking into the problem.<BR>
+<BR>
+Here's what I've found so far:<BR>
+<BR>
+The reccomendation of raising the resistor values above 2.2K may work, but<BR>
+I think there is a much better solution.<BR>
+<BR>
+Try this, place a diode (I'm using a shottkey, 1N5817) between the base of the<BR>
+2N3904 and the connection between the output of the 1382 and the collector of<BR>
+the 2N3906. If you have no schottkey's on hand, try a 1N4148 style diode.<BR>
+<BR>
+This will raise the cut-off voltage by about 0.4 volts. Please let me know if<BR>
+this<BR>
+solves your problem. (non-Schottkey diodes may raise this a bit more than .4V)<BR>
+<BR>
+Another approach I'm toying with is to place a current limiting diode between the<BR>
+<BR>
+solar cell and main cap. A 1N5314 will limit the charge current to 4.7 ma.<BR>
+<BR>
+Now this will slow down charging under bright light, and some will cry that this<BR>
+wastes energy, but we can turn this into a real feature...<BR>
+<BR>
+Add as many solar cells as you wish, not only to drive your photovore, but also<BR>
+to<BR>
+power any payload it may carry. Add a supercap on the solar cell side of the<BR>
+current<BR>
+limiter diode. Call this the 'fat' cap.<BR>
+<BR>
+What happens now is that the photovore is powered by the fat 'energy reserve',<BR>
+and the<BR>
+photovore will run at a nearly constant speed under a wide range of lighting.<BR>
+When light<BR>
+is lost, or drops below usable levels, the photovore will still run from the<BR>
+reserve energy<BR>
+source until it drops to a level just above the trigger point of the SE's.<BR>
+<BR>
+When light returns, the photovore will 'sleep' a while, until it has an energy<BR>
+reserve again, then<BR>
+it will move at its nearly constant speed under changing light conditions.<BR>
+Energy waste is very small in this case, and we added functionality at the same<BR>
+time.<BR>
+<BR>
+If you cannot locate a current limit diode, short the gate and drain of a MPF102<BR>
+JFET, this<BR>
+will limit maximum current from source to gate and drain to the Idss of that<BR>
+particualr FET.<BR>
+This parameter varies between 2 and 20 ma for MPF102's, so you might want to<BR>
+select for<BR>
+the fastest charge rate that still prevents lockup.<BR>
+<BR>
+Either of these approaches can resolve the problem without resorting to other SE<BR>
+circuits.<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

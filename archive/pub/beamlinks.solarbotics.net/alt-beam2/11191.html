@@ -1,0 +1,317 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>11191 [alt-beam] Re: mini walker</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #11191</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Ben Hitchcock" beh01@&#8230;
+<BR><B>Date:</B> Wed, 01 Mar 2000 22:11:06 +1100
+<BR><B>Subject:</B> [alt-beam] Re: mini walker
+<BR>
+<BR>
+<BR>
+	<BR>
+<BR>
+>From: Bruce Robinson <Bruce_Robinson@&#8230;><BR>
+<BR>
+<SNIP!><BR>
+<BR>
+>> ... supply the +V pin on the 1381 from the last neuron in the chain.<BR>
+>> That way if the sun is REALLY bright the process keeps going around<BR>
+>> and around the loop while there's voltage available, rather than going<BR>
+>> through once and stopping.<BR>
+><BR>
+> Very nice, Ben. Elegent.<BR>
+><BR>
+> Also, you would probably want to eliminate startup impulses in the rest<BR>
+> of the chain (possibly a varation on Wilf's single process startup<BR>
+> circuit.<BR>
+<BR>
+I wouldn't bother. Unless you're the sort of person who hooks up a big<BR>
+momma solar cell (that can drive the motors directly, negating the need for<BR>
+an SE) and a fully charged cap to the circuit all at once and then hops<BR>
+onboard a jet and follows the sun around the world for a couple of weeks, in<BR>
+which case you might have a problem.<BR>
+<BR>
+What I'm getting at is that the circuit will charge slowly, and when you<BR>
+apply power the cap will be below switch-on voltage so all processes will<BR>
+fall off the end of the loop.<BR>
+<BR>
+><BR>
+>> ... No need to enable or disable the 240. And have the process fall<BR>
+>> off the end of the core - four neurons in a chain. This means that you<BR>
+>> get to gang two gates together per coil lead - two gates ganged up would<BR>
+> ? give you enough juice to drive the walker, methinks.<BR>
+><BR>
+> Ben, do I have this right? Are you suggesting a '240 for the microcore<BR>
+> chain? Because I'm not sure a non-Schmitt inverter will work in an Nv<BR>
+> net (at least not without some extra external components.<BR>
+<BR>
+Yep you got me there. I meant the schmitt trigger one (Is it the 245?).<BR>
+<BR>
+Well spotted,<BR>
+<BR>
+Ben<BR>
+<BR>
+ <BR>
+	<BR>
+	11192	Wed, 01 Mar 2000 22:18:08 +1100	[alt-beam] Re: mini walker	beam@&#8230;	"Ben Hitchcock" <beh01@&#8230;>	Wilf,<BR>
+<BR>
+As usual, you manage to beat me to the punch.<BR>
+<BR>
+One question though, on the schematic you posted I couldn't figure out how<BR>
+the second and fourth pair of motor drivers from the left worked.<BR>
+<BR>
+On the first and third pair, the inputs for each pair are connected<BR>
+together. The second and fourth pair seem to share their inputs. Is this a<BR>
+typo? Or are you doing something very funky? Is this part of the reverser<BR>
+circuit? If it's not a typo then what prevents the drivers from driving<BR>
+against each other?<BR>
+<BR>
+Ben<BR>
+<BR>
+----------<BR>
+>From: Wilf Rigter <Wilf.Rigter@&#8230;><BR>
+>To: "'beam@&#8230;'" <beam@&#8230;><BR>
+>Subject: RE: mini walker<BR>
+>Date: Wed, 1 Mar 2000 16:26<BR>
+><BR>
+<BR>
+> Hi Ben,<BR>
+><BR>
+> Here is a blast from the past (June 99) : the LIGHT WALKER 1.0 design as<BR>
+> shown in the attached schematic. In this design the SE function has been put<BR>
+> inside the microcore loop. From another perspective this is a pentacore<BR>
+> design. The 1381 acts like a combination Nu, PNC and SE trigger. Note that<BR>
+> the 74HC14 and AC240 are powered up all the time. Normally the 4Nv outputs<BR>
+> will all be high, the motors will be stopped and no current will flow. The<BR>
+> solar panel will charge up the main cap and also the memory cap of the 1381.<BR>
+> The memory cap ensures that the 1381 input voltage will not drop during the<BR>
+> first process interval when the motor current starts to pull down the main<BR>
+> capacitor voltage. When the 1381 fires it "injects" a process into the first<BR>
+> Nv with a rising edge. This process ripples through the other Nvs and when<BR>
+> the process reaches the last Nv it resets the memory cap of the 1381. This<BR>
+> sequence is a 4Nv process cycle which causes the bot to advance by one step<BR>
+> on each leg. Next the solar panel charges the main capacitor and the 1381<BR>
+> memory cap back up and when fully charged the 1381 triggers the next process<BR>
+> cycle. If there is enough charge on the main cap the SE fires almost<BR>
+> immediately and the walker continues uninterrupted. This embedded SE design<BR>
+> can be extended to 6Nv or 8Nv designs as well.<BR>
+><BR>
+> The reverser circuit is quite a nice solution to the problem of early<BR>
+> reverser time out when the LIGHT WALKER only walks intermittently. To avoid<BR>
+> this problem, the reverser memory capacitor is discharged in steps, one<BR>
+> process cycle at time, with about 7 or 8 cycles required to return to<BR>
+> forward motion regardless of the time between steps. In addition the<BR>
+> reverser circuit switching is synchronized with the start of each cycle to<BR>
+> avoid the typical gait recovery time associated with asynchronous reverser<BR>
+> circuit switching. This synchronous reverser idea can be applied to many<BR>
+> walker designs and imho is a nice contribution to the state of the art of<BR>
+> BEAM tech.<BR>
+><BR>
+> The LIGHT WALKER still needs tactile inputs. Perhaps it can be left as an<BR>
+> exercise for the reader to complete the full LIGHT WALKER design.<BR>
+><BR>
+> enjoy<BR>
+><BR>
+> Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+> tel: (604)590-7493<BR>
+> fax: (604)590-3411<BR>
+><BR>
+><BR>
+> <<lightwalker.gif>><BR>
+><BR>
+><BR>
+><BR>
+>> -----Original Message-----<BR>
+>> From: Ben Hitchcock [SMTP:beh01@&#8230;]<BR>
+>> Sent: Tuesday, February 29, 2000 7:38 PM<BR>
+>> To: beam@&#8230;<BR>
+>> Subject: Re: mini walker<BR>
+>><BR>
+>> Here's an idea:<BR>
+>><BR>
+>> You don't need a SE!<BR>
+>> Just attach the 1381 to power and ground, andconnect the output of the<BR>
+>> 1381 to the input of the microcore via a normal microcore cap. The 1381<BR>
+>> gets to its switch-on voltage, introduces a process, and bang off it goes.<BR>
+>> No need to enable or disable the 240. And have the process fall of f the<BR>
+>> end of the core - four neurons in a chain. This means that you get to<BR>
+>> gang two gates together per coil lead - two gates ganged up would give you<BR>
+>> enough juice to drive the walker, methinks. And the nice thing about this<BR>
+>> is that you only need one chip, one 1381, four caps and resistors, plus<BR>
+>> your coils and solar panel and storage cap and that's it!<BR>
+>><BR>
+>> Too easy.<BR>
+>><BR>
+>> Ben<BR>
+>><BR>
+>> > I was thinking about using a microcore instead of a master slave bicore.<BR>
+>> > Either way, can pulses be stopped and resumed from their last position?<BR>
+>> > I'm wondering if an Nv chain that is initiated by the SE firing would<BR>
+>> > work. Switch the source to a different coil and polarity on each of 4<BR>
+>> > steps, and then fall off the end. Allow the SE to charge to full. It'd<BR>
+>> > store enough power for a complete step cycle. If there were enough<BR>
+>> > power, I assume the SE could continuously fire the start of the Nv<BR>
+>> > chain, till light levels drop and it would then rely on firing<BR>
+>> > intermittently, till it looses it's charge again.<BR>
+>> ><BR>
+>> > Has anyone made such a circuit before???<BR>
+>> ><BR>
+>> > Would the Chloroplast be suitable for this purpose, and how can I get a<BR>
+>> > single pulse out of it, with a second sustained pulse going to the<BR>
+>> > driver (I suppose 2 chips would be acceptable, if necessary). If the<BR>
+>> > driver powers the coils, then would it be possible to attach it to the<BR>
+>> > steady voltage output of the Chloroplast SE and the pulse to the<BR>
+>> > trigger, and have a very high dropout level, so it shuts down right<BR>
+>> > away, waiting for the next charge before refiring???<BR>
+>> ><BR>
+>> ><BR>
+>> > Ben Hitchcock wrote:<BR>
+>> > ><BR>
+>> > > Hi,<BR>
+>> > ><BR>
+>> > > > What<BR>
+>> > > > would be best? I thought of an SE type system with a timed trigger.<BR>
+>> Is<BR>
+>> > > > there a way to create an SE that triggers different pulse outputs in<BR>
+>> > > > chain? I'll play with circuits. That's what we're here for anyway.<BR>
+>> New designs!<BR>
+>> > ><BR>
+>> > > How about using a shift register? Attach the SE to an enable pin on<BR>
+>> your<BR>
+>> > > motor driver (74xx240) and also to the clock pin on the shift<BR>
+>> register.<BR>
+>> > > You'll also need to attach the fourth (or is it fifth?) pin of the<BR>
+>> shift<BR>
+>> > > register to the data in<BR>
+>> > > pin, and somehow start a pulse when there aren't any in the stream...<BR>
+>> > > you'd need four diodes (one from each gate on the shift register) a<BR>
+>> > > resistor and an inverter to create a pulse if none existed in the<BR>
+>> chain.<BR>
+>> > ><BR>
+>> > > Maybe a shift register isn't such a good idea after all... 2 IC's<BR>
+>> instead<BR>
+>> > > of one... Perhaps ye olde microcore could be adapted to do it.<BR>
+>> > ><BR>
+>> > > Good luck!<BR>
+>> > ><BR>
+>> > > Hmm maybe the bot won't be able to steer using this setup. no matter,<BR>
+>> it<BR>
+>> > > will look pretty cool.<BR>
+>> > ><BR>
+>> > > Ben<BR>
+>> ><BR>
+>> > --<BR>
+>> ><BR>
+>> ><BR>
+>> > Richard Piotter The Richfiles Robotics & TI web page:<BR>
+>> > richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+>> ><BR>
+>> > -- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+>> > -- Click below!!!<BR>
+>> ><BR>
+>> > <A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+>> > <A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+>> ><BR>
+>><BR>
+>><BR>
+>> --<BR>
+>> Nothing is foolproof to a sufficiently talented fool.<BR>
+> <BR>
+<BR>
+ <BR>
+	<BR>
+	11193	Wed, 1 Mar 2000 12:53:40 +0100	[alt-beam] Re: BEAMAnt circuit	<beam@&#8230;>	"Thomas Pilgaard" <ascii@&#8230;>	> --- Thomas Pilgaard <ascii@&#8230;> wrote:<BR>
+> > I am on the BEAM-ant cirquit as we are speaking and<BR>
+> > have a breadboarded<BR>
+> > version running also. Your ant should run both<BR>
+> > motors at the same time<BR>
+> > although if you are exposing only one side to light<BR>
+> > it should spin madly,<BR>
+> > sometimes leaving the other not moving.<BR>
+> <BR>
+> This is totally dependant on the resistor values that<BR>
+> you are using.. My beamant has a left-right waggle<BR>
+> with about the same timing as a standard bicore with<BR>
+> .22uF caps and a 1.5 M resistor, and it is<BR>
+> aggressively phototropic in a wide variety of light<BR>
+> conditions. <BR>
+> if you'd lke, I can post the resistor values on my bot<BR>
+> when I get home tonight..<BR>
+<BR>
+I'd love that. Thanks a lot :)<BR>
+<BR>
+- Thomas<BR>
+<BR>
+<BR>
+> Otherwise, experiment with<BR>
+> lots of different values and use the combination that<BR>
+> is best for the conditions that your bot will be<BR>
+> operating in.<BR>
+> <BR>
+> <BR>
+> darrell<BR>
+> <BR>
+> =====<BR>
+> ____________________________________<BR>
+> BICOREEOS... They're BEAMtastic!!<BR>
+> <A HREF="http://www.geocities.com/beamtastic/">http://www.geocities.com/beamtastic/</A>
+<BR>
+> __________________________________________________<BR>
+> Do You Yahoo!?<BR>
+> Talk to your friends online with Yahoo! Messenger.<BR>
+> <A HREF="http://im.yahoo.com">http://im.yahoo.com</A>
+<BR>
+> <BR>
+<BR>
+ <BR>
+	<BR>
+	11194	Wed, 1 Mar 2000 12:53:47 +0100	[alt-beam] Re: BEAMAnt circuit	<beam@&#8230;>	"Thomas Pilgaard" <ascii@&#8230;>	Justin also has a 'Bicore Microcore' that much resembles a Beamant. However,<BR>
+this has 4 photodiodes (and optional tactiles) which enables it to back up<BR>
+and even pivot.<BR>
+<BR>
+The cirquit uses both a 240 as well as 245 motor drivers. I'm not sure if<BR>
+anyone has had a go at this cirquit.<BR>
+<BR>
+<A HREF="http://www.geocities.com/soho/lofts/1121/">http://www.geocities.com/soho/lofts/1121/</A>
+<BR>
+<BR>
+Thomas<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: owner-beam@&#8230; [mailto:owner-beam@&#8230;]On<BR>
+> Behalf Of Phillip A. Ryals<BR>
+> Sent: Tuesday, February 29, 2000 10:02 PM<BR>
+> To: BEAM List<BR>
+> Subject: BEAMAnt circuit<BR>
+><BR>
+><BR>
+> ok, I followed the suggestions of some people on the list to go with the<BR>
+> BEAMAnt circuit. It's confusing me though...<BR>
+><BR>
+> Remember the thread about a photovore that can turn on both<BR>
+> motors at once?<BR>
+> I got the impression from some of the posts that the BEAMAnt cicuit does<BR>
+> that. I've put it together though, and it runs one motor at a time. Is<BR>
+> this right?<BR>
+><BR>
+> I'd like to find a fairly simple photovore circuit that uses the 240 or 14<BR>
+> instead of individual transistors, mainly to make building it easier.<BR>
+><BR>
+> I would appreciate any help.<BR>
+><BR>
+> -phillip<BR>
+><BR>
+><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

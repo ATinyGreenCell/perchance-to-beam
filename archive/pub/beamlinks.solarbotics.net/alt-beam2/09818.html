@@ -1,0 +1,186 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09818 [alt-beam] Re: Hextile board Question</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09818</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Dave Hrynkiw dave@&#8230;
+<BR><B>Date:</B> Sat, 05 Feb 2000 17:19:57 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Hextile board Question
+<BR>
+<BR>
+<BR>
+	At 12:40 AM 2/5/00 , Geoff Waters wrote:<BR>
+>Hi- Everyone's always talking about "Hextiles". I think i've seen these <BR>
+>things before, they're hexxagon shaped PCB's, but what exactly are they? <BR>
+>Mark Tilden uses them, right?<BR>
+<BR>
+Yes, Mark designed a series of 6-sided construction PCB's to assist him in <BR>
+the construction of his robots. Although similar in size/shape, there were <BR>
+many variations, each designed for a different task. One would be a <BR>
+microcore "brain", another would be a bicore "brain", another would be a <BR>
+74xx245 motor driver, another a H-bridge driver, another a sensor input <BR>
+conditioner board, etc, etc.<BR>
+<BR>
+The hex pattern gave him an easy way to nest combinations of boards <BR>
+together into an array that would do the duties he needed for a particular <BR>
+design. He's recently gone towards more square shapes, as they give a <BR>
+better density ratio.<BR>
+<BR>
+Regards,<BR>
+Dave<BR>
+<BR>
+<BR>
+---------------------------------------------------------------<BR>
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_. Yes,<BR>
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<BR>
+2 vowels. Pronounciation? _SMITH_".<BR>
+<A HREF="http://www.solarbotics.com">http://www.solarbotics.com</A>
+ <BR>
+<BR>
+ <BR>
+	<BR>
+	9819	Sat, 5 Feb 2000 17:12:09 -0800	[alt-beam] Re: VSPANS (was: The 240 microcore - was: Bicore question)	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	Hello Jean,<BR>
+<BR>
+Sorry for the long delay but six grueling 14 hr days in row has made a<BR>
+serious dent into my BEAM up time. But finally a break, at least enough for<BR>
+a short tantalizing reply.<BR>
+<BR>
+Isn't it remarkable that the understanding of the operation of such a simple<BR>
+circuit can have so many perspectives. It's clearly a case where different<BR>
+experience and background focuses attention on different details. (an<BR>
+elephant by any other name, know what I mean). <BR>
+<BR>
+My view of Nv logic:<BR>
+<BR>
+Nv neurons are 2 input Wavefront processors which could be formally modeled<BR>
+as Petri nets. More on this later.<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Jean auBois [SMTP:aubois@&#8230;]<BR>
+> Sent: Thursday, February 03, 2000 11:56 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: VSPANS (was: The 240 microcore - was: Bicore question)<BR>
+> <BR>
+> At 09:50 PM 2/3/00 -0800, Wilf wrote:<BR>
+> <BR>
+> >Here is a little thought experiment: in an open ended 6Nv (74HC14) chain<BR>
+> >with LED indicators, what is the maximum number of processes (output low<BR>
+> >pulses/LED on) that can be active at a time? I have not tried this but I<BR>
+> >predict that if you try to "stuff" more that 3 processes in a 6Nv chain<BR>
+> some<BR>
+> >interesting things may happen.<BR>
+> <BR>
+> <BR>
+> Well, I've always used the following really disgusting "solution" to this <BR>
+> problem.<BR>
+> <BR>
+> Let's pretend two different (and actually quite conflicting) conditions <BR>
+> exist at the same time. The first condition is that whatever signal you <BR>
+> are stuffing into the chain is of a sufficiently high frequency that it is<BR>
+> <BR>
+> above the "knee" of the capacitor-resistor high-pass filter. At that <BR>
+> point, there would be very little attenuation -- in other words, the <BR>
+> capacitor-resistor portion of each Nv neuron would "disappear".<BR>
+> <BR>
+> The second condition takes the first for granted -- in other words, you <BR>
+> still have a chain of six inverters but they are directly connected. In <BR>
+> other words, they'd look like:<BR>
+> <BR>
+> in ----->o---a-->o---b-->o---c-->o---d-->o---e-->o----- out<BR>
+> <BR>
+> Pretending that we are using a D.C. level input, if in=high, then a=low, <BR>
+> b=high, c=low, d=high and e=low. In other words, you'd see three <BR>
+> low-active "processes" at a, c, and e. Likewise, if in=low you'd get the <BR>
+> contrary state with three low-active "processes" at b, d, and out. So... <BR>
+> the maximum number of processes is going to be three in a six Nv neuron<BR>
+> chain.<BR>
+> <BR>
+> <BR>
+> For what it is worth, I've tried this portion Wilf's experiment once upon<BR>
+> a <BR>
+> time. I applied a square wave to just such a six Nv chain (made out of a <BR>
+> '14) and looked at the result on a dual-channel oscilloscope using the <BR>
+> driving signal as the trigger. At a sufficiently low frequency, you'd <BR>
+> stuff in a process and it would travel down the chain until it "fell off" <BR>
+> the end. At a somewhat higher frequency, you'd see two processes<BR>
+> somewhere <BR>
+> in the chain. I then skipped a step, frequency/signal-wise 'cuz all I had<BR>
+> <BR>
+> was a simple signal generator -- two processes in such a chain can be <BR>
+> separated by two or four inverters. Once I got above the "knee" however, <BR>
+> every other inverter showed exactly the patter described in the previous <BR>
+> paragraph until I got up to 1 Mhz which was the limit of the signal <BR>
+> generator. This was well within the maximum switching frequency of the<BR>
+> '14 <BR>
+> I was using, so I don't have a clue what happens if you go fast enough<BR>
+> that <BR>
+> it would make a difference.<BR>
+> <BR>
+> Interestingly, if it were a loop instead of a chain you'll notice that in <BR>
+> both cases the output matches the input so such a loop ought to be stable,<BR>
+> <BR>
+> i.e. static. However, we really can't ignore the capacitor-resistor <BR>
+> portions of the circuit so it can end up being -- under Really Bad <BR>
+> Circumstances -- a very high-frequency oscillator which is only limited by<BR>
+> <BR>
+> the minimum switching time of the IC. I -think- that this explains the <BR>
+> so-called super-saturated state that people report where all of the <BR>
+> attached LEDs glow, but dimly & the IC gets very warm. Anyhow, the signal<BR>
+> <BR>
+> looks pretty high-frequency when you look at it on a scope and chips use <BR>
+> more power / get warmer as the frequency gets higher.<BR>
+> <BR>
+> <BR>
+> So... that's one possible clue into that part of the thought experiment <BR>
+> even if my underpinnings are shaky. Nv-only chains only really show <BR>
+> "interesting" behavior at relatively low frequencies. It reminds you of <BR>
+> Tilden's earlier name "VSPANS" which (hoping I'm close here) stood for<BR>
+> Very <BR>
+> Slow Propagation Artificial Neuron (or nervous-net) Systems.<BR>
+> <BR>
+> <BR>
+> <BR>
+> jab<BR>
+<BR>
+ <BR>
+	<BR>
+	9820	Sat, 5 Feb 2000 19:06:03 -0500	Re: hc, hct, ac, act	<beam@&#8230;>	Dane Gardner <dane@&#8230;>	<BR>
+Check in the archive...I wrote a lengthy letter detailing the differences.<BR>
+:)<BR>
+<BR>
+Most Sincerely,<BR>
+<BR>
+Dane<BR>
+<BR>
+<BR>
+<BR>
+"It is my belief that nearly any invented quotation, played with<BR>
+confidence, stands a good chance to deceive." -- Samuel Clemens (Mark Twain)<BR>
+<BR>
+Insomniac's Dream<BR>
+Robotics -- Electrical Engineering -- Home Brewing -- And More<BR>
+<BR>
+<BR>
+<BR>
+I have visited many beam web sites, and each one suggests using different<BR>
+chips. i'm wondering if anyone could clarify the differences between<BR>
+74hc,<BR>
+74hct, 74ac, and 74act. And i'm also wondering about the different<BR>
+abilities<BR>
+of the 74***14, 74***240, 74***244, and the 74***245.<BR>
+<BR>
+az-anuxm<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

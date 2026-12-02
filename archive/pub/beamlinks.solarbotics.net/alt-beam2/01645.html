@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>01645 [alt-beam] Re: Solar charger for NI-CAD walker...</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #01645</CENTER></H2>
+<BR>
+<BR><B>To:</B> "Feser, Jason" jfeser@&#8230;
+<BR><B>From:</B> Steven Bolt sbolt@&#8230;
+<BR><B>Date:</B> Sat, 20 Mar 1999 09:52:37 +0100 (CET)
+<BR><B>Subject:</B> [alt-beam] Re: Solar charger for NI-CAD walker...
+<BR>
+<BR>
+<BR>
+	On Fri, 19 Mar 1999, Feser, Jason wrote:<BR>
+<BR>
+> I was going through my 1000 Circuits book from none other than Forrest<BR>
+> Mims and found a circuit for a solar charger. I was thinking that I could<BR>
+> implement a solarize my walker by trickle charging a NICAD with a solar<BR>
+> cell.<BR>
+> My question is this - can you be charging a nicad and drawing from it<BR>
+> at the same time - I think that NICADS have memory, so would this damage the<BR>
+> battery's ability to store its maximum power level?<BR>
+<BR>
+Trickle charging nicads is bad because it promotes the growth of<BR>
+large cadmium crystals, which leads to higher internal resistance<BR>
+and lower capacity. A moderately fast charge/discharge cycle gives<BR>
+you the best performance. Electromotors and `bot construction being<BR>
+what they are, the discharge is likely to be fast enough. Good<BR>
+chargers use a current of about C (500mA for 500mAh nicad) or a<BR>
+little less and switch off when the cell voltage stops rising/<BR>
+starts dropping, or when the temperature starts to rise.<BR>
+Sealed lead/acid batteries are stil the best if you want to<BR>
+trickle charge, but they won't stand high current discharges.<BR>
+<BR>
+That said, it is possible to trickle charge a nicad, and partially<BR>
+use its capacity as you suggest, if you properly discharge and<BR>
+charge it once in a while. `Proper' means a discharge to 1V per<BR>
+cell under a light load (about 0.1C), and a fairly fast charge<BR>
+using the above voltage drop or temperature rise trigger to stop.<BR>
+These days there are good chargers on a chip to achieve that, and a<BR>
+proper discharger isn't difficult to make either.<BR>
+So what does "once in a while" mean? That depends on the career of<BR>
+the `bot. Perhaps once every couple of weeks of continuous use.<BR>
+<BR>
+> Also, the circuit I have doesn't seem to have any protection<BR>
+> against overcharging - anyone know how to implement this? <BR>
+<BR>
+For sealed lead acid it is a simple matter of limiting the voltage.<BR>
+There is no solution for nicads, unless you have a constant current<BR>
+available so you can implement a voltage drop or temperature rise<BR>
+trigger to stop the charging. Solar panels won't allow that, So you<BR>
+have to limit the charge current to something the nicad can stand<BR>
+almost indefinitely without suffering permanent damage. That limits<BR>
+you to 0.05C, which means that a solar charge will be very slow,<BR>
+taking a couple of days to achieve a full charge.<BR>
+<BR>
+> I was also thinking that when the power level of the NICAD got below a<BR>
+> certain threshold, say about 3.5v, it might at that point use a IR recieve<BR>
+> to get a signal from a IR transmit mounted to a wall wart and then head the<BR>
+> walker in that direction. Then when you saw your bot scrabbling against the<BR>
+> wall near the trasmitter, you would know that it was time to juice up. Is<BR>
+> this a do-able thing? Would it require the use of a microprocessor?<BR>
+<BR>
+One of my old `bots (<A HREF="http://www.xs4all.nl/~sbolt/e-andere_robots.html#willie)">http://www.xs4all.nl/~sbolt/e-andere_robots.html#willie)</A>
+<BR>
+hunted all light sources, in the hope of finding the 15W lamp which<BR>
+marked its `feeding tray'. Everything about it, including its<BR>
+procedure to work itself around obstacles, was aimed at maintaining<BR>
+`lock' on a light source. To avoid fatal hang-ups, it measured<BR>
+its collision frequency. If its feelers touched more than seven<BR>
+times within 40 seconds, it closed its eyes for a while, in order to<BR>
+blindly wander away from the false light. There was no uC in its<BR>
+brain - the right kind wasn'tavailable in 1986 - but using a uC would<BR>
+reduce the parts count.<BR>
+<BR>
+Using IR doesn't mean much, as a lamp is in fact mostly IR. You'd<BR>
+have to modulate the light to make it special. And then there might<BR>
+still be reflections to distract the `bot, or glass doors between<BR>
+it and its target. The collision frequency count and random walk<BR>
+method proved quite successful. My Spider will use sound to find<BR>
+its feeder, because that makes it possible work without a direct<BR>
+line of sight (and because I find it more interesting :)<BR>
+<BR>
+> I've never played around with an IR setup before so I'm not too<BR>
+> sure if this is something that is easily done. <BR>
+<BR>
+Light source tracking and IR are easy, and there is plenty info<BR>
+about it on the Web. Perhaps the IR `radar' of my Spider will give<BR>
+you some ideas (<A HREF="http://www.xs4all.nl/~sbolt/e-spider_IRbumper.html).">http://www.xs4all.nl/~sbolt/e-spider_IRbumper.html).</A>
+<BR>
+<BR>
+Best,<BR>
+<BR>
+Steve<BR>
+<BR>
+----------------------------------------------------------------------<BR>
+# sbolt@&#8230; # Steven Bolt # popular science monthly KIJK #<BR>
+----------------------------------------------------------------------<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

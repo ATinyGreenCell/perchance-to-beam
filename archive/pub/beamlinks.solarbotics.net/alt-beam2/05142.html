@@ -1,0 +1,245 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05142 [alt-beam] Re: Something funny with the 1382 voltage triggers?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05142</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bob Shannon bshannon@&#8230;
+<BR><B>Date:</B> Thu, 08 Jul 1999 18:55:16 -0400
+<BR><B>Subject:</B> [alt-beam] Re: Something funny with the 1382 voltage triggers?
+<BR>
+<BR>
+<BR>
+	<BR>
+<BR>
+Steven Bolt wrote:<BR>
+<BR>
+<snip><BR>
+<BR>
+> > The idea that the 1381 SE is not good 'in this application' is highly<BR>
+> > dependant on the specifics of the application.<BR>
+> ---8<---<BR>
+><BR>
+> As you are finding out, and is causing you considerable<BR>
+> frustration, judging by your postings. The 1381 is difficult to<BR>
+> obtain but otherwise great.<BR>
+<BR>
+Wrong again Steven. My fusteration comes from people who assume<BR>
+they know whats going on, and dont. They would rather find the circuit<BR>
+design to be at fault (ignoring the many working versions) and address<BR>
+anything<BR>
+but the subject of the thread.<BR>
+<BR>
+This circuit is proven to operate reliably with (measured) identical<BR>
+component<BR>
+values. Something different starts to happen when SMT parts are used<BR>
+however.<BR>
+<BR>
+And thats the point of the thread.<BR>
+<BR>
+We can assume that this is only due to tolerance issues, but the imperical<BR>
+facts<BR>
+point in a different direction.<BR>
+<BR>
+I heard today that SOT23 transistors are not made from the same dies used<BR>
+for the<BR>
+TO92 packages, due to bonding wire attachement issues. It seems that they<BR>
+are not quite the same<BR>
+parts. I'll be hooking up sets of TO92 and SOT23 transistors to a Fairchild<BR>
+dual curve<BR>
+tracer this weekend and seeing exactly what these differences may actually<BR>
+be.<BR>
+<BR>
+Please remember that this thread is intended to be about the differences<BR>
+between SMT<BR>
+and conventional parts rather than the flaws in the circuit.<BR>
+<BR>
+BTW, the full sun lockup problem is effected by the total capacitance.<BR>
+Replace the 6,600<BR>
+uf cap bank with 4,700 uf, and there seems to be no problem.<BR>
+<BR>
+Raising the resistor values from 1.8K to 2.7K made the full sun lockup (with<BR>
+the full 6,600 uf)<BR>
+less frequent, but it still happens. I'm working up to higher values<BR>
+carefully while noting any<BR>
+effects on the emitter to collector voltage drop on the NPN transistor. (I<BR>
+had though it was<BR>
+fixed at 2.7K because the failure rate dropped quite a bit)<BR>
+<BR>
+> The 2-transistor latch/driver is not,<BR>
+> except when delivered in a package with the right motor and solar<BR>
+> panel. The motor must suck lots of current at half a volt, the<BR>
+> panel must supply very little current even in full sunlight. So<BR>
+> using a better motor or a larger panel gets you in trouble.<BR>
+<BR>
+No, not at all. I have built several photovores with the very same<BR>
+component values<BR>
+without having the full sun lockup problem until I intoduced SMT parts into<BR>
+the equation.<BR>
+<BR>
+Other builders have reported this same effect. The closest problem I've<BR>
+read of is the<BR>
+problem with the magbot kit from Solarbotics you posted recently. But not<BR>
+knowing the<BR>
+circuit parameters in that case, I'm not going to assume anything just yet.<BR>
+<BR>
+> Even just about `correct' motors tend to help the latch/driver<BR>
+> oscillate, which it is all too happy doing (and obviously shouldn't).<BR>
+<BR>
+I've only ever seen the oscillations with one type of motor, and they were<BR>
+easily eliminated.<BR>
+<BR>
+> The very large difference between the switch-on and switch-off<BR>
+> voltages - typically a factor four - just can't fit many<BR>
+> applications, as motors like their supply a bit more constant or<BR>
+> they won't be efficient. Even the rapid start/stop needs of most<BR>
+> photovores aren't served well by more than a factor two.<BR>
+<BR>
+Perhaps the BEAM community should rethink the 'rapid start/stop needs' of a<BR>
+photovore.<BR>
+Rapid starts and stops waste energy, and have no place in an efficient<BR>
+design.<BR>
+<BR>
+> Of course there are exceptions, like a SolaRoller which should run<BR>
+> its entire race on one charge, and certainly shouldn't use its<BR>
+> motor as a brake. Even there you might want to do something<BR>
+> different, as 0.7V may be too *high* as switch-off level...<BR>
+<BR>
+If your motor stops about 0.7 volts, then you sure dont want to leave the<BR>
+latch on in<BR>
+a solar roller application, or you will be using the motor as a break!<BR>
+<BR>
+The motor will free wheel when its open circuited, it will have resistance<BR>
+proportional to<BR>
+the cap voltage while the latch is on, and the capacitor voltage is below<BR>
+the operating point<BR>
+for the motor.<BR>
+<BR>
+> > Its not good engineering practice to make that choice without<BR>
+> > knowing all the design parameters.<BR>
+><BR>
+> So your design is working perfectly? Must have misread your postings.<BR>
+<BR>
+Well now, that depends on the package types I use. With thru-hole parts,<BR>
+yes, its<BR>
+working perfectly. How much clearer can I make this?<BR>
+<BR>
+<snip><BR>
+<BR>
+<BR>
+> But anything you do with<BR>
+> that 2-transistor latch/driver can be done better with other<BR>
+> circuitry, as you seem to be finding out, judging by your previous<BR>
+> postings.<BR>
+<BR>
+Hmmm. Well, why does it work perfectly with thru-hole parts then?<BR>
+<BR>
+I looked at lots of SE circuits, and lots of ways to shuttle energy between<BR>
+suspension<BR>
+system components. If you say I can do better with something different,<BR>
+please point<BR>
+the way, and I'll test it.<BR>
+<BR>
+I've tried to introduce this full sun lockup problem by lowing the resistor<BR>
+value on my<BR>
+thru-hole version of the circuit. So far, I have not suceeded in doing so<BR>
+without using<BR>
+parts values very far removed from those in the problematic SMT SE's.<BR>
+<BR>
+> Earlier, you had much to say about advancing BEAM, if<BR>
+> memory serves; so why are you now so wedded to the first and worst<BR>
+> part of the BEAM circuit book? Very odd, methinks.<BR>
+<BR>
+Well, simply because I took the time to look for the best combination of<BR>
+circuits, components<BR>
+and mechanical design for my application.<BR>
+<BR>
+Also I've had more luck advancing BEAM by extending the photopopper design<BR>
+than I have<BR>
+had trying to measure implex in a microcore.<BR>
+<BR>
+> > The details of the application can become very important when you<BR>
+> > design for maximum practical efficiency rather than theorectical<BR>
+> > efficiency.<BR>
+><BR>
+> If there is a serious discrepancy, then your theory can't be much<BR>
+> good, can it? Storing energy in suspension springs is clever, but<BR>
+> surely not beyond theory.<BR>
+<BR>
+Of your theory is based on incorrect/incomplete assumptions.<BR>
+<BR>
+> > This we should leave as a matter of opinion. I think more people<BR>
+> > learn from the more popular SE's than they do from the 'better'<BR>
+> > ones.<BR>
+><BR>
+> I bow to your superior knowledge, and hope you enjoy that<BR>
+> `superior' circuitry...<BR>
+<BR>
+Did you notice I never claimed it was superior? I claimed that its a better<BR>
+match<BR>
+for my application than other published SE's. Lets keep this reasonable<BR>
+please.<BR>
+<BR>
+> > > Can you do better? Sure. Separate latch and driver. Then make sure<BR>
+> > > that your latch switches off properly (at well above 0.7V), or use a<BR>
+> > > monostable instead of a latch; that's more appropriate for most SE<BR>
+> > > applications.<BR>
+> ><BR>
+> > Ok, prove it. Show me the numbers.<BR>
+><BR>
+> It's a matter of reliably working with diverse motors and solar<BR>
+> panels, as your are finding out.<BR>
+<BR>
+Wrong again!<BR>
+<BR>
+We are dealing with the same solar cell, same capacitors, and same motors.<BR>
+Please re-read the thread and subject line.<BR>
+<BR>
+> > How many centimeters per minute, under what lighting, and over what<BR>
+> > obstacles?<BR>
+><BR>
+> A SolaRoller race, or anything like that, will be decided by the<BR>
+> quality of the motor, the mechanical parts and the solar panel,<BR>
+> with the electronics coming in as a distant fifth.<BR>
+<BR>
+Se lets set them as constants, or set competition criteria like sollar<BR>
+roller matches.<BR>
+<BR>
+> > Or maybe my photovore can simply drag yours backwards faster than<BR>
+> > yours can go forwards?<BR>
+><BR>
+> Yeah, right. Photovore Sumo. Could be a good contest idea!<BR>
+> But the outcome is still decided mostly by the parts you didn't<BR>
+> design or make - motor and solar panel.<BR>
+<BR>
+See above.<BR>
+<BR>
+> > Lets test this directly. I have little interest in arguing the<BR>
+> > point, but I am very keen to test it emperically, maybe we can<BR>
+> > all learn something new here.<BR>
+><BR>
+> Like what? I'm arguing in favour of properly designed, described<BR>
+> and explained circuitry, to make BEAM a better learning experience.<BR>
+> You're turning it into a "who can find or buy the best motors"<BR>
+> contest. Can be fun, but it's a different topic.<BR>
+<BR>
+No, I'm trying to learn what the difference in circuit operation is!<BR>
+You seem to be trying anything and everything else but this.<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>07485 [alt-beam] Re: solar head questions..</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #07485</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Jason -" evenflow88@&#8230;
+<BR><B>Date:</B> Wed, 10 Nov 1999 06:05:20 GMT
+<BR><B>Subject:</B> [alt-beam] Re: solar head questions..
+<BR>
+<BR>
+<BR>
+	<BR>
+<BR>
+<BR>
+>From: Wilf Rigter <Wilf.Rigter@&#8230;><BR>
+>Reply-To: beam@&#8230;<BR>
+>To: "'beam@&#8230;'" <beam@&#8230;><BR>
+>Subject: RE: solar head questions..<BR>
+>Date: Tue, 9 Nov 1999 16:15:18 -0800<BR>
+><BR>
+>Well I would say, "read the manual" but seriously,<BR>
+><BR>
+>1.what motor driver?<BR>
+><BR>
+>2.Without the solar circuit ie battery power the light stays on. Darrell<BR>
+>added the FLED to "attract attention" to the solar PShead when it is ready<BR>
+>for action.<BR>
+><BR>
+>3.That certain component wouldn't be pin 6 and 8 of the HC240? Those should<BR>
+>be connected to 0V (instead of floating as shown on Darrell's layout<BR>
+>drawing. Also make sure you add a small (eg 10uf /10V) electrolytic<BR>
+>capacitor from pin 20 to pin 10. The actual cap value does not matter much<BR>
+>but it should have relatively direct connections with short leads. This<BR>
+>stops high frequency oscillations which upset normal circuit operation.<BR>
+><BR>
+>Keep em coming guys and do read the manual.<BR>
+><BR>
+>regards<BR>
+><BR>
+> Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+> tel: (604)590-7493<BR>
+> fax: (604)590-3411<BR>
+><BR>
+<BR>
+<BR>
+Wilf,<BR>
+<BR>
+I would like to know if i could make a solar head out of these stuff i had<BR>
+<BR>
+1.)servo<BR>
+2.)a few 74AC240<BR>
+3.)enough caps and resistor for the PSH V.1<BR>
+4.)1381J<BR>
+5.)six small calculator solarcells which rates 3.5V each...<BR>
+<BR>
+do u think i need a motor driver or something...thanks a lot<BR>
+<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	7486	Tue, 9 Nov 1999 22:05:49 -0800	[alt-beam] Re: solar head questions..	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	the big cap has high resistance to high frequencies.<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: SG [SMTP:Sparkyg@&#8230;]<BR>
+> Sent: Tuesday, November 09, 1993 9:16 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: RE: solar head questions..<BR>
+> <BR>
+> At 04:15 PM 11/9/99 -0800, you wrote:<BR>
+> >make sure you add a small (eg 10uf /10V) electrolytic<BR>
+> >capacitor from pin 20 to pin 10. <BR>
+> <BR>
+> hey wait a sec....<BR>
+> since + and - from the storage cap go directly to 20 and 10,<BR>
+> i don't see how another 10uf's would change anything.<BR>
+> <BR>
+> or am i missin sumpthin here?<BR>
+> -Sparky<BR>
+<BR>
+ <BR>
+	<BR>
+	7487	Wed, 10 Nov 1999 01:15:43 -0500	[alt-beam] Re: solar head questions..	beam@&#8230;	Victor Snesarev <snesarev@&#8230;>	<BR>
+<BR>
+SG wrote:<BR>
+<BR>
+> At 04:15 PM 11/9/99 -0800, you wrote:<BR>
+> >make sure you add a small (eg 10uf /10V) electrolytic<BR>
+> >capacitor from pin 20 to pin 10.<BR>
+><BR>
+> hey wait a sec....<BR>
+> since + and - from the storage cap go directly to 20 and 10,<BR>
+> i don't see how another 10uf's would change anything.<BR>
+><BR>
+> or am i missin sumpthin here?<BR>
+> -Sparky<BR>
+<BR>
+From Wilf's earlier post:<BR>
+<BR>
+"Also make sure you add a small (eg 10uf /10V) electrolytic<BR>
+capacitor from pin 20 to pin 10. The actual cap value does not matter<BR>
+much<BR>
+but it should have relatively direct connections with short leads. This<BR>
+stops high frequency oscillations which upset normal circuit operation."<BR>
+<BR>
+I will try to add more detail, but as I am not an expert by any measure,<BR>
+feel free to jump in and set me right, anyone. It'll only help me<BR>
+understand this stuff better.<BR>
+<BR>
+The cap doesn't add much at all (can consider it's contribution to be 0)<BR>
+to the storage of the storage cap. It is there to compensate for noise<BR>
+on the power and ground. It has to be a fast switching capacitor to be<BR>
+able to compensate for high frequency (tiny duration) spikes and dips in<BR>
+power. Those spikes and dips occur when lot's of transistors inside the<BR>
+chip switch at the same time, and in general if there's lots of noise in<BR>
+the system from whatever source. When a dip in +V (power), for example,<BR>
+occurs, the cap discharges and smoothes out the dip making it less deep.<BR>
+Same thing goes for the spikes.<BR>
+<BR>
+The leads of the cap have to be as short as possible because at high<BR>
+frequencies (noise for example) a wire no longer has negligible<BR>
+inductance. (Inductance adds more fluctuation to the signal.) So the<BR>
+shorter your capacitor leads are, the less inductance they have, the<BR>
+greater the effect of the capacitor on smoothing the power and ground<BR>
+signals.<BR>
+<BR>
+HTH<BR>
+<BR>
+Victor<BR>
+<BR>
+P.S. You know, it is true: you have to teach someone a concept to be<BR>
+sure you understand it.<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

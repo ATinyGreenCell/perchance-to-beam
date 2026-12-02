@@ -1,0 +1,167 @@
+<HTML>
+<HEAD>
+<TITLE>Buck Mode Switching Regulator for Solar Applications</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Buck Mode Switching Regulator for Solar Applications</H1>
+Power this project from sunlight with a
+<a href="http://www.cirkits.com/">CirKits</a>
+solar power circuit board kit.
+<p>
+
+<img src="12vbuck1pcb.jpg">
+<p>
+<img src="12Vbuckreg1.png">
+<p>
+<HR>
+
+
+<H2>Buck Mode Switching Regulator for Solar Applications</H2>
+
+(C) G. Forrest Cook June 23, 2006
+
+
+<h3>Introduction</h3>
+The purpose of a voltage regulator circuit is to take a variable input
+voltage and produce a steady output voltage.  Two common regulator types
+are linear and switch-mode.  Linear regulators are simple, but waste a
+lot of power in the process of regulating the voltage.  Linear regulators can
+be thought of as self adjusting series resistors.  Switch-mode
+regulators such as this one are much more efficient.  Switch-mode regulators
+convert DC input voltages to pulses of high voltage DC.  The DC pulses
+are used to charge a storage capacitor to the desired output voltage.
+The voltage is regulated by varying the width of the DC pulse.
+<p>
+
+This circuit is suitable for a variety of uses.  If you have a
+solar powered 12 Volt lead-acid battery power source, the circuit
+can be used to efficiently power lower voltage devices.  It can be used
+to provide power to devices that normally use a set of small batteries for
+power.  Common voltages such as 1.5V, 3V, 4.5V, 6V, 7.5V, and 9V can be
+produced by this circuit.  The circuit has been used to power small fans,
+portable radios, a miniature TV, and more.
+<p>
+
+Another application for this circuit is as a "linear current booster" (LCB).
+Common LCB uses include running motors and other devices directly from a
+solar panel with no battery.
+In the LCB mode of operation, it is possible to use the circuit to
+change a low current solar panel input to a higher current
+(but lower voltage) output.
+<p>
+
+When the circuit is used as an LCB, the current rating of the solar panel
+should be sufficient to power the load through the regulator.  A 12V
+1 amp rated solar panel (about 10 watts) would be a good match for this
+circuit, panels with lower current ratings can also be used, depending on the
+output current requirements.  As an example, and ignoring inefficiency
+issues, if you want to power a 6V device that consumes 1 amp, then
+a 12V panel that puts out 500ma should produce enough power to run
+the 6V device when the sun is shining. 
+<p>
+
+The LCB mode of operation is not recommended for equipment with computers,
+such as an iPod or a PDA.  A brief shading of the solar panel will cause
+the output power to drop and the computer will crash.  If you want
+to power such a system from solar power, use a rechargeable battery,
+a solar panel and suitable solar
+<a href="http://www.solorb.com/elect/solarcirc/scc3/index.html">
+charge controller</a>.
+
+
+<h3>Specifications</h3>
+
+<pre>
+Power Requirements:
+Input Voltage: 7-20V DC (7-40V with slight modifications)
+Output Voltage: 1.2-11V DC (for 12V input)
+Output Current: 1A max
+Switching frequency: 52Khz
+</pre>
+
+
+<h3>Theory</h3>
+The 12V DC power is sent to the input of the circuit.  The 1N4001 diode
+is used as a crowbar device, if reverse power is applied to the circuit,
+the diode causes a short circuit and the 1 amp fuse blows.
+The input voltage is stabilized with the 100uF capacitor, this is also
+used as a local power reservoir for the switching regulator.  The 27V
+transzorb device prevents high voltage transient voltages on the input
+circuit from damaging the LM2575T-ADJ voltage regulator.  The optional 1K
+red LED in series with the 1K resistor provide an indication that the
+circuit is powered.
+
+<p>
+The LM2575T-ADJ voltage regulator provides variable width DC pulses to
+the 330uH toroidal inductor.  When the output pulse is on, the inductor
+stores energy, when the pulse turns off, the inductor discharges energy
+into the 330uF capacitor through the current loop with the 1N5819
+schottky diode.  The 1K resister and 10K trimmer potentiometer form
+a voltage divider circuit, this is used as feedback by the LM2575T-ADJ IC
+for setting the output voltage.  The 10uF tantalum capacitor is used to
+reduce the DC switching noise from the output circuit.
+
+<h3>Use</h3>
+Connect the input of the circuit to a 12V power source, such as a
+solar-charged lead acid battery.  Adjust the 10K trimmer potentiometer
+for the desired output voltage.  Connect the load device to the output
+connections, and power up the load.  For the best power efficiency,
+be sure to switch off the input power to the regulator circuit when
+the load circuit is not in use.
+<p>
+
+For use as a linear current booster, connect the circuit input to a
+36 cell (18V, 12V nominal) solar panel.  Put the solar panel in the sun
+and adjust the 10K trimmer potentiometer for the desired output voltage.
+Connect the lower voltage load device to the output connections and power
+up the load.  In this mode of operation, there is no storage battery,
+so the load only works when the sun is shining on the solar panel.
+The regulator IC will accept input voltages up to 40V DC, this allows
+the circuit to be used with 36V (24V nominal) solar panels.  If you use
+this circuit with input voltages above 22V, change the 100uF capacitor to
+a 50V part and replace the transzorb with a 47V part.
+
+<h3>Parts</h3>
+There are a few unusal parts in this circuit.
+The 330uH inductor is available from digikey.com as part number
+TE2017-ND.  Other inductors can be used, but they should be designed
+for use in switching power supplies.
+The output filter capacitor section uses a 330uF electrolytic capacitor in
+parallel with a 10uF tantalum capacitor.  It is possible to use other
+capacitor combinations, such as a 330uF "Low ESR" type electrolytic capacitor
+and a 100nF ceramic disk capacitor or a standard 330uF electrolytic capacitor 
+in parallel with a 1nF disk capacitor and a 100nF mylar capacitor.
+The small value capacitors improve the high frequency rejection of the
+electrolytic device.
+
+<HR>
+<a href="http://www.solorb.com/elect/solarcirc/"><b>Back</b></a> 
+to FC's Solar Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13518 Re: A reply to Zoz ... and a challenge for advanced/bored BEAMers.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13518</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Ben Hitchcock beh01@&#8230;
+<BR><B>Date:</B> Mon, 17 Apr 2000 10:15:11 +1000 (EST)
+<BR><B>Subject:</B> Re: A reply to Zoz ... and a challenge for advanced/bored BEAMers.
+<BR>
+<BR>
+<BR>
+	> Hi, all.<BR>
+> <BR>
+> The following discussion is relevant to the challenge ... but if you<BR>
+> find the talk boring, skip to the end of this note, where I've spelled<BR>
+> out the challenge.<BR>
+<BR>
+[BIG Snip!]<BR>
+<BR>
+> --------------------------- The Challenge ---------------------------<BR>
+> <BR>
+> Here is a challenge for BEAMers that are getting bored with solar<BR>
+> engines and microcores. Try building a robot that tries to avoid getting<BR>
+> stepped on. Zoz's diagram is an excellent model ... do it in<BR>
+> BEAM/digital as he suggests, or try it with 99% BEAM as I advocate.<BR>
+> <BR>
+> The avoidance part is easy: Move out of the way, hide, or attract<BR>
+> attention (flash a light, make a noise, wave a flag, dance a jig). These<BR>
+> have all been done by various people.<BR>
+> <BR>
+> The sensors are the tricky bit. You probably need to use several sensors<BR>
+> to be "sure" that a human/animal/predator is approaching. Sound,<BR>
+> proximity, vibration, heat detection ... these all come to mind.<BR>
+<BR>
+Female chickens will stoop down whenever a shadow falls over them, because<BR>
+they think that a rooster is about to mate with them. A shadow cast by a<BR>
+human works just as well as a rooster. I wonder just how 'sure' a robot<BR>
+needs to be? If it has a full capacitor or battery, then what harm can it<BR>
+do by activating its alarm even if it's only a bit 'sure'? My point is<BR>
+that I don't think you need THAT many sensors to figure it out. Someone<BR>
+will jump if you tap them on the shoulder, whether they hear you or not.<BR>
+> <BR>
+> To add to the challenge, avoidance activities should be appropriate to<BR>
+> the conditions. Dancing a jig in the dark isn't likely to attract<BR>
+> attention :)<BR>
+> <BR>
+> You can also extend the idea to anti-predator activities. Squirm or make<BR>
+> a loud noise when picked up (OK, no scalpels or lethal voltages please<BR>
+<BR>
+My Vibra-popper already does this... sort of. I figure that it's going to<BR>
+get<BR>
+stepped on no matter what it does, so at least be crunch-resistant. It is<BR>
+as flat and wide as possible, and I'm going to encase the whole lot in<BR>
+silicone rubber to enable it to flex a bit. When<BR>
+a sensor has a shadow fall on it (from a human foot, or if the light turns<BR>
+off) then it vibrates like crazy. After sitting in the sun and doing a<BR>
+convincing replica of an epileptic seizure every few seconds, putting it<BR>
+in a pocket will cause it to vibrate like crazy for a good 10 seconds.<BR>
+<BR>
+It sure is different to the normal poppers that just don't fire if a<BR>
+shadow falls on them. This one certainly lets you know if a shadow falls<BR>
+on it whether from a foot or something else. Granted, all it is is a<BR>
+glorified popper with a 1F capacitor, but as a first start at human<BR>
+avoidance it's not too bad.<BR>
+<BR>
+I've left it on my desk and invited a visitor to pick it up. Sitting on<BR>
+my desk, it won't vibrate often at all, so when she picked it up and it<BR>
+started vibrating like crazy she was so frightened that she dropped it! <BR>
+<BR>
+*Quite amusing!*<BR>
+<BR>
+> I'd love to hear about your successes (and failures as well), and I'll <BR>
+> be happy to help if you decide to go the all-BEAM route.<BR>
+<BR>
+Well.. I haven't had time to try the bristles idea to actually get it to<BR>
+go where it is supposed to, but that will come. Uni holidays next week!<BR>
+<BR>
+Ben<BR>
+<BR>
+ <BR>
+	<BR>
+	13519	Sun, 16 Apr 2000 17:24:01 -0700	RE: reverser	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	Yes and No.<BR>
+<BR>
+No, the REVERSER will definitely not work with the simple 4 (bipolar)<BR>
+transistor type h-bridge.<BR>
+<BR>
+Yes, it works fine with a 4 mosfet h-bridge and it will probably work with<BR>
+Mark's 6 transistor h-bridge for most applications but ...... <BR>
+<BR>
+the maximum current the h-bridge can deliver to a motor is sensitive to the<BR>
+value of the input resistor. Mark's design calls for 50K and up resistors.<BR>
+With a 5V supply and 50K resistors, the max current is about 100ma before<BR>
+the transistors come out of saturation and you start losing power. With the<BR>
+100K input resistor shown in the h-bridge schematic the max current is about<BR>
+50ma. So, depending on the motor load, the extra 47K in the REVERSER in<BR>
+series with the h-bridge input resistor can reduce max saturated current to<BR>
+30ma. Depending on the logic and the motor (especially with hobby servos),<BR>
+if the resistor is inserted during backup when the efficiency of the walker<BR>
+is poor (not optimized), it could make a noticeable difference. <BR>
+<BR>
+There is a simple solution for use with the 6 transistor h-bridge: use a<BR>
+10K resistor in the REVERSER to minimize the effect or add a buffer in<BR>
+series with the REVERSER output to restore full drive capability, compatible<BR>
+with all kinds of h-bridges.<BR>
+<BR>
+regards<BR>
+<BR>
+wilf <BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Ian [SMTP:Ian@&#8230;]<BR>
+> Sent: Sunday, April 16, 2000 4:26 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: reverser<BR>
+> <BR>
+> Hi Wilf<BR>
+> <BR>
+> > The Beam Online reverser circuit cannot directly drive an h-bridge<BR>
+> input,<BR>
+> > let alone a motor. Just use it to drive HC/AC inputs (ie HC/AC245 or<BR>
+> > HC/AC240 motor drivers) and all will be well.<BR>
+> ? I've used it with the h-bridge many times with no problems. ?<BR>
+> <BR>
+> Laterz<BR>
+> \^^^^^^^^/<BR>
+> (.)(.)<BR>
+> -------------------------.oooO-- (__) --Oooo.--------------------------<BR>
+> <BR>
+> There is only one true "SyNeT"<BR>
+> BEAM Online - <A HREF="http://www.beam-online.com">http://www.beam-online.com</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13520	Sun, 16 Apr 2000 17:53:48 -0700	RE: A reply to Zoz ... and a challenge for advanced/bored BEAMers .	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	Hi Ben,<BR>
+<BR>
+Your vibra popper crack-a-joke chicken buzzer sounds great but how about a<BR>
+solar powered whoopi bot defending itself to STOP PEOPLE FROM SITTING IN MY<BR>
+FAVORITE CHAIR! <BR>
+<BR>
+grin<BR>
+<BR>
+wilf <BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Ben Hitchcock [SMTP:beh01@&#8230;]<BR>
+> Sent: Sunday, April 16, 2000 5:15 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: A reply to Zoz ... and a challenge for advanced/bored<BR>
+> BEAMers.<BR>
+> <BR>
+---8<---<BR>
+> Female chickens will stoop down whenever a shadow falls over them, because<BR>
+> they think that a rooster is about to mate with them. <BR>
+---8<---<BR>
+> My Vibra-popper already does this... sort of. <BR>
+---8<--- <BR>
+> when she picked it up and it<BR>
+> started vibrating like crazy she was so frightened that she dropped it! <BR>
+> <BR>
+> *Quite amusing!*<BR>
+> <BR>
+> Well.. I haven't had time to try the bristles idea to actually get it to<BR>
+> go where it is supposed to, but that will come. <BR>
+> <BR>
+> Ben<BR>
+<BR>
+ <BR>
+	<BR>
+	13521	Sun, 16 Apr 2000 19:54:03 -0500	Quadrapod Update... KINDA up!	BEAM <beam@&#8230;>	Richard Piotter <richfile@&#8230;>	Well I'm including a list of file names for the images. I had some power<BR>
+problems here. Lost power about 20 times last night and this morning.<BR>
+Realy hampered my work on the update, but I DID get the information uploaded.<BR>
+<BR>
+The Misc section has been updated. Look under school projects.<BR>
+<BR>
+Monitor link isn't complete though. For the Quadrapod, Battery Charger<BR>
+system, and the monitor images, you can go to the address below, and<BR>
+look for the following filenames of the new files.<BR>
+<BR>
+I'll have HTML up later.<BR>
+<BR>
+<A HREF="http://richfiles.calc.org/robots">http://richfiles.calc.org/robots</A>
+<BR>
+<BR>
+<BR>
+Charger Related Pictures<BR>
+BatterysKeys.jpg<BR>
+ChargerModification.jpg<BR>
+ChargerSchem.gif<BR>
+ChargerTransformers.jpg<BR>
+<BR>
+Monitor Related Pictures<BR>
+BassReflex.jpg<BR>
+BassReflexDetail.jpg<BR>
+LCDPCB.jpg<BR>
+PortableMonitor.jpg<BR>
+PortableMonitorCamera.jpg<BR>
+PortableMonitorInside.jpg<BR>
+VideoTransmitter.jpg<BR>
+<BR>
+Quadrapod Related Pictures<BR>
+QuadrapodBattKeyIn.jpg<BR>
+QuadrapodBattKeyOut.jpg<BR>
+QuadrapodLegBack.jpg<BR>
+QuadrapodLegBottom.jpg<BR>
+QuadrapodLegFront.jpg<BR>
+QuadrapodLegSide.jpg<BR>
+<BR>
+Quadrapod Blueprint Related Pictures<BR>
+QuadrapodPanelsBlueprint.gif<BR>
+QuadrapodFrameBlueprint.gif<BR>
+QuadrapodLegBlueprint.gif<BR>
+<BR>
+Walkman Jr. Related Pictures<BR>
+WalkmanJr3766.jpg<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13522	Sun, 16 Apr 2000 18:19:30 +1000	Re: A reply to Zoz ... and a challenge for advanced/bored BEAMers.	<beam@&#8230;>	"David Perry" <davidperry@&#8230;>	you can buy them (the PIR detectors) at www.oatleyelectronics.com - just the<BR>
+circuit board though - might be worth looking into.<BR>
+<BR>
+> Now I need to hack a motion detector and figure out the rest of the<BR>
+> circuitry :)<BR>
+><BR>
+> Bruce<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

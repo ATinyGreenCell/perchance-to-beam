@@ -1,0 +1,296 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>Solar Powered FM Bug</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+
+<H1>Solar Powered FM Bug</H1>
+
+<p>
+(C) 2010, G. Forrest Cook
+</p>
+<p>
+<img src="SolarFMbugphoto.jpg" alt="Solar Powered FM Bug Prototype 1">
+</p>
+<i>Initial hand-wired prototype version of the bug</i>
+
+<p>
+<img src="solarfmbugPCB.jpg" alt="Solar Powered FM Bug Prototype 2">
+</p>
+<i>Second generation circuit board version of the bug</i>
+
+<p>
+<img src="SolarFMbug1.jpg" alt="Solar Powered FM Bug Schematic">
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+There are many miniature FM transmitter (bug) circuits online,
+this one is unique in that it runs completely on solar power.
+No battery is required and the circuit will work for many years.
+As long as the sun is shining on the PV panel, the bug will transmit.
+The transmitter is useful as a "remote ear", and can be used for
+a variety of purposes such as listening to birds or surveillance.
+The mic preamp and oscillator circuits were borrowed from a common circuit
+that can be found on the Internet.
+An RF amp was added to extend the bug's range, it also improves the
+frequency stability by isolating the oscillator stage from the antenna.
+The solar power supply provides regulated voltage as long as the
+PV panel is exposed to sunlight.
+</p>
+
+<p>
+This transmitter can also be powered by a regular 9V battery, just
+replace the PV panel and 78L09 regulator circuitry with a battery
+and a power switch.
+A standard 9V battery will not last long, a better choice would be to use
+a set of 8 AA size NiMH rechargeable cells in series or possibly a pair
+of 3.7V LiFePo cells in series.
+Note that there will be more frequency drift when running the bug from
+batteries since the supply voltage will change as the batteries discharge.
+Three LiFePo batteries feeding the 78L09 regulator circuit would improve
+the drift. 
+Be sure to include a series fuse (1/2A) when running the bug on battery power.
+</p>
+
+<h3>Theory</h3>
+
+<p>
+The solar power supply consists of a small 18V PV panel which charges
+a 1000uF electrolytic capacitor.  The capacitor keeps the circuit running
+during brief interruptions of light, such as when a bird flies over the PV
+panel.
+The PV panel's 18V open circuit voltage is regulated down to 9V with the
+78L09 regulator IC which provides a steady 9V supply for the rest of the
+circuitry.
+With the PV panel shown above, the circuit will only work when direct sunlight
+is shining on the panel.
+A larger panel that can provide 22mA at 12V during cloudy conditions would
+extend the circuit's operating conditions.
+</p>
+
+<p>
+The Electret microphone is biased with a 33K resistor, the resistor value
+can be changed to vary the amount of modulation and optimize the performance
+of specific microphones.
+The microphone signal is amplified by a 2N3904 class A audio amplifier.
+This signal is sent to the
+2N2222A oscillator stage where it changes the oscillator's frequency (FM).
+The oscillator's center frequency is set by L1, the 6pF capacitor and
+the 5-20pF variable capacitor.  With L1 wound as specified on the schematic,
+the circuit will operate near the low end (88Mhz) of the FM broadcast band.
+</p>
+
+<p>
+The output of the oscillator circuit is taken from a tap on the oscillator
+coil L1 and is fed to the 2N2222A RF amplifier transistor.  The output of the
+RF amp is run through a low-pass PI filter to remove unwanted RF harmonics
+before the signal is sent to the antenna.
+The low-pass filter also helps match the impedance of the RF amp to the
+antenna.
+</p>
+
+
+<h3>Specifications</h3>
+
+<ul>
+ <li>Output Frequency: 88Mhz nominal, can cover 88-108Mhz with coil adjustments
+ <li>Input voltage: 11-18VDC
+ <li>Operating current: 22mA @18VDC
+ <li>DC input to RF amp: 81mW
+ <li>RF output power: 40mW (approx.)
+</ul>
+
+
+<h3>Construction</h3>
+
+<p>
+The prototype circuit shown in the top photo was built using the "dead bug"
+construction method, it was laid out as the circuit was designed.
+A second-generation version of the circuit was built using
+a home-made printed circuit board, this is shown in the second photo.
+The frequency stability of the transmitter was greatly improved when it
+was built with the circuit board.
+The PCB fits nicely in an Altoids mint tin box.
+Artwork for the PCB is available at the end of this page.
+</p>
+
+<p>
+It important to mount the
+oscillator components solidly so that they don't move around and cause
+unwanted frequency shift.  The component leads for all of the RF wiring
+should be kept short.
+The coils were tight-wound on a #2 Philips screwdriver shaft then stretched
+out.  To improve the circuit's frequency stability, wind the
+oscillator coil on a 1/4" form, then heat the coil in an oven
+at to anneal the metal.
+A layer of polystyrene "Q dope" or hot glue can be used to cover the 
+coil to further improve the stability.
+</p>
+
+<p>
+Another trick that will improve the transmitter's frequency stability
+is to build it into a metal box and surround the box with an insulating
+material such as styrofoam or bubble-wrap.
+If the transmitter box is mounted in the shade, it will be less likely to
+change frequency due to solar heating and cloud shading.
+</p>
+
+
+<h3>Antennas</h3>
+
+<p>
+This circuit will work with a variety of antennas.
+An adequate short-range antenna can be as simple as a 1' to 2' wire
+connected directly to the circuit.
+A resonant antenna such as a tuned dipole or a vertical antenna will greatly
+extend the range of the transmitter.
+</p>
+
+<p>
+A resonant half-wave diple antenna for 90Mhz can be made with two 2.6 foot
+pieces of wire fed in the middle with a short length of 50 ohm coax.
+The lengths of the two halves of the dipole can be calculated using the
+classic dipole formula: quarter wave length (feet) = 234 / frequency (Mhz).
+The antenna should be kept away from nearby objects including the PV panel
+and its wiring.
+</p>
+
+<p>
+Another antenna setup that would work would be to use a short quarter
+wave vertical wire for the top of the antenna and the PV panel and its
+wiring cut to a quarter wave hanging down to form the bottom part
+of the antenna.
+The circuit board should be mounted in the middle with the entire assembly
+suspended from the top with plastic rope.
+</p>
+
+
+<h3>Alignment</h3>
+
+<p>
+The circuit can be aligned on the work bench by putting 12V to 18V DC across
+the PV panel to power the regulator.  Tune your receiver to a blank spot
+on the lower end of the FM band and adjust the frequency calibration trimmer
+until you hear the microphone signal.  Turn the trimmer very slowly,
+alignment takes a light touch.
+Don't turn the receiver volume up too much or you will get audio feedback.
+A frequency counter may be useful for setting the output frequency.
+It may be necessary to retune the frequency a bit after the circuit
+has warmed up in the sun.
+</p>
+
+<p>
+The output capacitor should be tuned for the maximum transmitted signal,
+this setting varies with different antennas.
+The best way to do this is to connect the antenna to the transmitter
+and monitor the signal with an oscilloscope (100 Mhz bandwidth) connected
+to a nearby antenna.  Adjust the control for the highest signal.
+If you have a receiver with a signal strength indicator,
+that can also be used for monitoring the transmitter's output level.
+Adjustment of the output capacitor will pull the oscillator frequency
+a bit, it will be necessary to alternate between oscillator and output
+adjustments to fully align the circuit.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+Place the PV panel in the sun and tune your receiver to the bug's signal,
+listen to the world outdoors.
+An analog receiver is best for picking up the signal since, unlike a
+digital receiver, it can be fine tuned to track the signal.  I use a 1970s
+vintage Pioneer receiver to good effect.  Once the bug's temperature has
+stabilized, its frequency should not drift very much.
+It may be useful to tune the bug slightly below 88 Mhz if your receiver
+can tune there, doing so will reduce interference from broadcast stations.
+</p>
+
+<p>
+For the best signal strength and range, the receiver's antenna should
+be mounted in the same vertical or horizontal orientation as the bug's
+antenna and the two antennas should be parallel to one another.
+</p>
+
+<p>
+The microphone enclosure and placement can be tuned to optimize sound
+reception in a particular direction.  A good directional microphone
+can be made by putting the mic element into one end of a short piece of PVC
+pipe.  Inserting a thin tube of porous foam into the pipe can lower
+the resonant nature of the cylinder.
+</p>
+
+
+<h3>Parts</h3>
+
+<ul>
+ <li>1X GM 684 60 mA 18V PV panel (available from Electronix Express) or equivalent
+ <li>1X 78L09 voltage regulator IC
+ <li>1X 1N4001 diode
+ <li>1X 2N3904A transistor
+ <li>2X 2N2222A transistors
+ <li>1X 1000uF 25V electrolytic capacitor
+ <li>1X Electret microphone
+ <li>4X 100nF capacitors
+ <li>2X 22nF capacitor
+ <li>1X 1nF capacitor
+ <li>1X 3pF silver mica capacitor
+ <li>1X 6pF silver mica capacitor
+ <li>1X 10pF silver mica capacitor
+ <li>1X 20pF ceramic disk capacitor
+ <li>1X 27pF ceramic disk capacitor
+ <li>2X 5-20pF (or similar) miniature variable capacitor
+ <li>1X six hole ferrite choke or equivalent
+ <li>1X 100 ohm 1/4W resistor
+ <li>1X 470 ohm 1/4W resistor
+ <li>1X 10K 1/4W resistor
+ <li>1X 20K 1/4W resistor
+ <li>1X 33K 1/4W resistor
+ <li>1X 47K 1/4W resistor
+ <li>1X 1M 1/4W resistor
+ <li>1X 1-3/4"x3" copper plated blank printed circuit board
+ <li>1 foot of #20 tinned copper hookup wire for making two coils
+ <li>1X weatherproof plastic box (recommended)
+</ul>
+
+
+<h3>Resources</h3>
+
+<ul>
+ <li><a href="pvfmbug1copper.ps">PCB artwork</a> (PostScript, copper side)
+ <li><a href="pvfmbug1silk.ps">PCB artwork</a> (PostScript, silkscreen side)
+</ul>
+
+<p>
+<a href="http://www.solorb.com/elect/microfm/"><b>Back</b></a>
+to FC's Micro Power FM Broadcasting page
+</p>
+
+<hr>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6319869764928220"
+     crossorigin="anonymous"></script>
+<!-- FC's Electronic Circuits Display Unit -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6319869764928220"
+     data-ad-slot="3997840749"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+</BODY>
+</HTML>

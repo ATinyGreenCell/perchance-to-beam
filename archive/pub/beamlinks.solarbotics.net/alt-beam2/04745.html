@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04745 [alt-beam] Re: Feedback explained?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04745</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Ben Hitchcock" beh01@&#8230;
+<BR><B>Date:</B> Tue, 22 Jun 1999 09:33:18 +0000
+<BR><B>Subject:</B> [alt-beam] Re: Feedback explained?
+<BR>
+<BR>
+<BR>
+	<BR>
+----------<BR>
+>From: Bruce Robinson <Bruce_Robinson@&#8230;><BR>
+><BR>
+>I've come across the feedback concept a number of times while wandering<BR>
+>the BEAM landscape, Ian. I've seen a similar suggestion to yours in a<BR>
+>few places -- motor slows down, current increases, supply voltage drops,<BR>
+>and the cap charges more quickly.<BR>
+><BR>
+>After a lot of reflection, I think this kind of feeback is bogus. (Boy,<BR>
+>am I asking to get dumped on for that remark!) The thing is, for a<BR>
+>74HC14 (and for most basic CMOS chips), the trigger threshold is<BR>
+>approximately proportional to the supply voltage. And in one of the<BR>
+>Stills/Tilden papers, I came across the formula for the time delay - <BR>
+><BR>
+> T = R x C x ln(Vmax / Vth)<BR>
+><BR>
+> R = resistance (ohms)<BR>
+> C = capacitance (farads)<BR>
+> Vmax = maximum voltage (e.g. supply voltage)<BR>
+> Vth = threshold voltage<BR>
+> T = time (seconds)<BR>
+> and finally, ln is the symbol for natural logarithm<BR>
+><BR>
+>So if Vth is approximately proportional to Vmax, then ln(Vmax / Vth) is<BR>
+>a constant, and the only thing that will affect the delay is R and C.<BR>
+<BR>
+True, for CONSTANT battery voltages. But what happens if the walker is<BR>
+happily walking away, and in the middle of a step. Say the motor voltage is<BR>
+5 volts. Also say that the normal unloaded time constant is, say, 2<BR>
+seconds. Also, to make things a bit simpler, let's say that the trigger<BR>
+voltage is 2.5 volts, and that the cap charges from zero.<BR>
+<BR>
+Now let's freezeframe at the point where it started a step one second ago: <BR>
+the cap voltage is a bit above (because the charge curve is exponential)<BR>
+1.25 volts. Let's say about 1.4 for the sake of argument. So you still<BR>
+have 1 second to go before the inverter will trigger.<BR>
+<BR>
+Now grab the leg so it can't move. The battery voltage will decrease due to<BR>
+the increased load, right?<BR>
+Let's say it decreases to 2.8 volts. (That's a bit exaggerated, but it<BR>
+serves to illustrate a point.)<BR>
+Now, what's half the supply voltage? 2.8 / 2 = 1.4 V. What does this mean<BR>
+for our little walker? It means that the inverter will switch STRAIGHT AWAY<BR>
+instead of waiting for another second.<BR>
+<BR>
+So the time constant is decreased.<BR>
+<BR>
+As far as I understand it, the time constant changes when the battery<BR>
+voltage changes, but not when the battery voltage is constant. So if you<BR>
+hit an obstacle at the end of a step, you won't be able to see any change at<BR>
+all. But if you hit one halfway through, then you will. <BR>
+<BR>
+That's my understanding, at least, and there are probably flaws in it - feel<BR>
+free to point them out.<BR>
+<BR>
+Ben<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

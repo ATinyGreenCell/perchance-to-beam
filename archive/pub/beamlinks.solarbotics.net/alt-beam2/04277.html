@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04277 [alt-beam] Power Smart Head (Re:Head)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04277</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Fri, 04 Jun 1999 23:29:23 -0700
+<BR><B>Subject:</B> [alt-beam] Power Smart Head (Re:Head)
+<BR>
+<BR>
+<BR>
+	<BR>
+--------------E43933AA0397989304CC2D05<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+<BR>
+Hi Steve,<BR>
+<BR>
+You reminded me of the MonoHead circuit I designed a short while ago<BR>
+which, like a normal Bicore Head, required motor power even when locked<BR>
+on to a target. Since I am all charged up with new ideas after a dose of<BR>
+the BEAMant circuit (I feel I wasted a couple of months not having seen<BR>
+it before) I redesigned the MonoHead circuit which now conserves motor<BR>
+power in several ways including turning off the motor current when<BR>
+"locked" on. <BR>
+<BR>
+The Power Smart Head<BR>
+<BR>
+This head circuit uses a High/Low/Oscillator (HLO) which is a<BR>
+comparator with capacitive feedback that generates a High or a Low<BR>
+output when the photocells are unbalanced and Oscillates when each<BR>
+photocell receives roughly the same light. The motor driver consists of<BR>
+a bridge with a direct coupled buffer and a differential Nv buffer. The<BR>
+bridge drives the motor in one direction or the other when the<BR>
+photocells are unbalanced and the HLO is either high or low. When the<BR>
+photocells are slightly unbalanced, the motor driver pulses conserving<BR>
+power to make small changes But when both photocells are equally<BR>
+illuminated, the HLO oscillates at about 10Hz. At this frequency the<BR>
+differential Nv buffer and the direct buffer of the bridge are the same<BR>
+polarity, the motor is stopped and the brake is on. This is a low power<BR>
+standby mode which requires just a few ma of supply current. When the<BR>
+light conditions are rapidly changing the motor may reverse back and<BR>
+forth but while reversing polarity, the bridge has a momentary dead spot<BR>
+which also reduces wasted power. <BR>
+<BR>
+I have only done a few bench tests and have not yet build a Head with<BR>
+this circuit but the design seems work ok. Since only 4 inverters (as<BR>
+few<BR>
+as 3 actually) are needed, it is possible to make a 2DOF head using only<BR>
+one HC240 or AC240 chip. If you require higher current, an HC139<BR>
+Z-bridge may be connected to the motor driver outputs with the unused<BR>
+HC139 outputs connected to a LED to indicate the locked condition. <BR>
+Finally the unused inverters can be used for other functions such as a<BR>
+low pulse rate seek oscillator to scan for light sources<BR>
+<BR>
+enjoy<BR>
+<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Bumper314@&#8230; [SMTP:Bumper314@&#8230;]<BR>
+> Sent: Friday, June 04, 1999 3:04 PM<BR>
+> To: Wilf.Rigter@&#8230;<BR>
+> Subject: HEAD<BR>
+> <BR>
+> Hello, I am stumped. I am trying to think how mark tilden make his solar <BR>
+> heads so that once they locked onto the light source they just shine an<BR>
+> LED <BR>
+> rather then waste the energy to move the motor to the same place...I am <BR>
+> trying to experiment with the photopopper circuit and the 74HC139, but <BR>
+> without any success. Would you have any ideas? Thanks for your time<BR>
+> <BR>
+> Steve<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+--------------E43933AA0397989304CC2D05<BR>
+<BR>Attachment: <A HREF="images/04277a.gif">PowerSmartHead.gif</A>
+<BR>
+<BR>
+--------------E43933AA0397989304CC2D05--<BR>
+<BR>
+ <BR>
+	<BR>
+	4278	Fri, 4 Jun 1999 23:30:35 -0700 (PDT)	[alt-beam] The End of Unicore BEAMAnt Schematic Confusion	beam@&#8230;	BotDoc <botdoc@&#8230;>	<BR>
+<BR>
+--- Jason - <evenflow88@&#8230;> wrote:<BR>
+Here is a direct link to the "corrected" BEAMAnt<BR>
+schematic. The astute observer will notice that Tilden<BR>
+himself scratched out "the mystery part" and replaced<BR>
+it with a little error annotation. Look here<BR>
+<A HREF="http://www.serve.com/heretics/handdrawn.jpg">http://www.serve.com/heretics/handdrawn.jpg</A>
+ <BR>
+> <BR>
+> <BR>
+> <BR>
+> >From: Jean auBois <aubois@&#8230;><BR>
+> >Reply-To: beam@&#8230;<BR>
+> >To: alt-beam@egroups.com<BR>
+> >CC: beam@&#8230;, rix.g@&#8230;<BR>
+> >Subject: Re: [alt-beam] Better Unicore BEAMant<BR>
+> schematic<BR>
+> >Date: Fri, 04 Jun 1999 13:03:23 -0600<BR>
+> ><BR>
+> >At 10:24 AM 6/4/99 , Jesse Meers wrote:<BR>
+> ><BR>
+> > >Well, everyone I drew this up a couple of days<BR>
+> ago, its in jpg format. I<BR>
+> > >would have put more info on the circuit, but that<BR>
+> can be figured out from<BR>
+> > >Ian's site, and the actual values havnt been<BR>
+> verified yet. Anyone want to<BR>
+> > >verify the values??<BR>
+> ><BR>
+> >I hate to tell you, but the thing that looks like a<BR>
+> double-diode thingy<BR>
+> >connecting ground in the lower right hand corner to<BR>
+> another pin and the<BR>
+> >motor on your drawing is the result of a<BR>
+> misunderstanding. Originally,<BR>
+> >there was a line drawn there but it wasn't erased<BR>
+> -- merely scribbled over.<BR>
+> > In other words, the right-hand motor straddles<BR>
+> pins 12 & 14 and isn't<BR>
+> >connected to anything else.<BR>
+> ><BR>
+> >Please make this correction or people will forever<BR>
+> after be confused!<BR>
+> <BR>
+> <BR>
+> we are getting quite confused here...in your<BR>
+> website...mark posted his <BR>
+> beamant article in the teluride meeting...that<BR>
+> article has a picture of a <BR>
+> topology of mark's beamant...on the left motor there<BR>
+> is a two diode put back <BR>
+> to back....how can u explain this though the hand<BR>
+> drawn schematics is an <BR>
+> error on it.....care to explain this<BR>
+> jeean...thanks(i am just <BR>
+> suggesting...no offence)<BR>
+> <BR>
+> <BR>
+><BR>
+______________________________________________________<BR>
+> <BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

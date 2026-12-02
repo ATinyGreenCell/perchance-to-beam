@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00537 [alt-beam] Re: 240-based 'reverser' query</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00537</CENTER></H2>
+<BR>
+<BR><B>To:</B> Justin jaf60@&#8230;, beam beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Wed, 17 Feb 1999 09:57:30 -0800
+<BR><B>Subject:</B> [alt-beam] Re: 240-based 'reverser' query
+<BR>
+<BR>
+<BR>
+	Hi Justin,<BR>
+<BR>
+74AC240 is the same low power CMOS technology as the 74HC240 but has<BR>
+roughly double current ( 4x source current) capability and every 74AC<BR>
+part has the same type high current buffered outputs (ie 74AC240,<BR>
+74AC04,740AC86 etc)!!! (at least National, Zytrex). Try Digikey etc. The<BR>
+241 is the same as the 240 but one enable input is active low and the<BR>
+other active high logic. The 240 enables are both active low. Yes, 240s<BR>
+can be stacked but stacking the reversing circuit is redundant (not used<BR>
+as a driver). With two 240s the extra buffers can be used as drivers but<BR>
+must be connected differently (partial stacking plus some freeform<BR>
+jumpers) <BR>
+<BR>
+Did you test your diagram? It won't work as a reversing motor driver but<BR>
+does provide "feedback" unless I'm missing something (which happens to<BR>
+me all the time). <BR>
+Shown below is my interpretation of the missing reverser circuit<BR>
+connections, note the changed resistor connections for R1-4.<BR>
+<BR>
+This configuration reverses (actually inverts like a bridge) the outputs<BR>
+with respect to the inputs when sensor 2 is open. but there is still a<BR>
+problem with sensor 1 which disables the circuit until closed. For the<BR>
+circuit to be practical, the sensor 1 circuit (stop) should be flipped<BR>
+(0V/+V) over or just replaced with the PNC output. The stop function is<BR>
+useful in case of tipping over. I understand you will use this in a<BR>
+PHOTOVORE of some kind? Wheeled or legged? Perhaps you could provide<BR>
+more details on your application. I still wonder about the person and<BR>
+the original intent behind this design. <BR>
+<BR>
+<BR>
+240<BR>
+PIN <BR>
+1 sensor 1<BR>
+2 in 1 - R1a<BR>
+3 out 1<BR>
+4 in 2 - R2a<BR>
+5 out 2 <BR>
+6 in 3 - R3a<BR>
+7 out 3<BR>
+8 in 4 - R4a<BR>
+9 out 4<BR>
+10 gnd<BR>
+11 pin 12 - R4b<BR>
+13 pin 14 - R3b <BR>
+15 pin 16 - R2b<BR>
+17 pin 18 - R1b<BR>
+19 sensor 2<BR>
+20 V+<BR>
+<BR>
+wilf<BR>
+<BR>
+Justin wrote: <BR>
+<BR>
+> I decided to do that myself (gotta learn somehow :) and the resulting<BR>
+> diagram is open for criticism, but I believe it's correct:<BR>
+> <A HREF="http://www.geocities.com:80/SoHo/Lofts/1121/beam/240reverser.gif">http://www.geocities.com:80/SoHo/Lofts/1121/beam/240reverser.gif</A>
+<BR>
+> <BR>
+> For my purposes (reverser in a photovore) I'm thinking that a 74HC240<BR>
+> would seem the best choice as a) It draws (considerably?) less power to<BR>
+> run, b) it will use small, low-power motors anyway and c) I er... don't<BR>
+> think I can get the 74AC's here... :-)<BR>
+> <BR>
+> Question - Can the 240's be stacked for higher current? (My assumption<BR>
+> is yes, but I thought I'd ask)<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,270 @@
+<HTML>
+<HEAD>
+<TITLE>The Little Chickadee 6U8A QRP Transmitter</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>The Little Chickadee 6U8A QRP Transmitter</H1>
+(C) G. Forrest Cook 2012
+
+<p>
+<img src="6U8QRP.jpg">
+<p>
+
+<img src="6U8QRP1.jpg">
+<p>
+
+<h3>Introduction</h3>
+
+<p>
+This project involves the construction of a one-tube ham radio QRP
+(low power) transmitter.  A single 6U8A tube is used in the signal path,
+it contains a triode and a pentode in a 9 pin envelope.
+Output power is around one watt, this value has not yet been accurately
+measured.
+One watt not sound like much power but with a good antenna, the signal
+can propagate for hundreds of miles.
+</p>
+
+<p>
+The transmitter uses
+a standard 3.58 Mhz colorburst crystal as its frequency reference,
+this puts it in the 80 meter novice band.
+See the Wikipedia article on ham radio
+<a href="http://wikipedia.org/wiki/Amateur_radio_frequency_allocations">
+frequency allocations</a> for details.
+This circuit should be able to work on other ham radio frequencies
+by changing the crystal frequency and tuned circuits.
+</p>
+
+<p>
+A lot of attention was put into the keying waveshape part of the
+circuit, the produced CW tone is free of clicks and chirps and sounds
+very good on the air.
+</p>
+
+<p>
+Practically speaking, this transmitter is somewhat of an anachronistic design.
+Similar functionality and much better power efficiency can be achieved with
+just a few transistors.
+However, tube projects are fun, educational and they glow nicely.
+Tube transmitters are also nearly indestructible. 
+Lastly, you will likely provide great entertainment for your fellow
+hams when you tell them you are using a home-brewed vacuum tube transmitter.
+The <a href="http://www.solorb.com/elect/hamcirc/6U8directconv1/">
+House Finch</a> Direct Conversion Tube Receiver project is the companion
+for this transmitter, both projects can share the same power supply.
+</p>
+
+
+<h3>Warning</h3>
+
+<p>
+This project involves the use of potentially lethal high voltages
+including 120 VAC and 250 VDC.
+The project should only be taken on by someone who has experience working with
+high voltage circuitry.
+The power cord should always be removed and the power supply capacitors
+should be discharged when working on the transmitter.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+The triode section of the 6U8A is used as a tuned crystal oscillator stage.
+A surplus tuneable coil from an old TV receiver was used for
+the oscillator coil L1.
+L1 is on a 1/4" diameter coil form with about 40 turns of fine wire and
+an adjustable ferrite slug.
+The 51pF capacitor across L1 was chosen so that the circuit resonates
+at 3.58 Mhz.
+A fixed coil and variable capacitor would also work here, the important thing
+is to resonate the tuned circuit at the crystal frequency.
+Resonance can be observed on an oscilloscope when the signal at the plate
+of the tube is at the maximum amplitude and has a good sine wave shape.
+The scope probe should be "lightly coupled" to the oscillator, connect
+it to the plate through a small capacitor such as 5pF.
+</p>
+
+<p>
+The transmitter is "rock bound" to 3.58 Mhz, this is generally not a problem
+these days since the 80 meter band is fairly lightly used.
+If you want to be able to shift the frequency by around 1-2 Khz,
+the optional crystal oscillator (VXO) variable capacitor can be included.
+Other frequencies can be used by switching
+different crystals into the circuit or using a crystal socket.
+The oscillator's tank circuit should be re-peaked for different crystals if
+they are more than a few tens of kiloherz apart in frequency.
+</p>
+
+<p>
+The output of the oscillator tube is lightly coupled to the control grid of
+the 6U8A pentode through a 20pF DC blocking capacitor.
+The pentode is wired as a basic RF amplifier, the DC bias current
+of the pentode is set by the 470 ohm cathode resistor.
+The output of the RF amp goes through a VHF parasitic snubber consisting
+of ten turns of wire around a 10 ohm resistor.
+Plate voltage is supplied to the pentode through a three section RF choke
+coil, this isolates the RF from the power supply.
+The output signal is then fed through a classic
+low-pass pi filter that matches to the antenna impedance.
+</p>
+
+<p>
+The oscillator's B+ line is switched on and off with an opto-isolated
+high voltage MPSA92 PNP transistor.
+This disables the oscillator when receiviing so that it does not
+interfere with the receiver.
+It also prevents a small amount of "back wave" energy from being sent to
+the antenna when the transmitter is idle.
+For manual operation, the oscillator enable function can be performed
+by a toggle switch in place of the MPSA92 emitter and collector pins.
+</p>
+
+<p>
+The output amplifier is keyed with the morse code signal by
+turning the pentode's B+ supply line (plate an screen grid) off and on
+with a wave that switches between 0V and 250V.
+The MPSA42 and MPSA92 high voltage transistors are alternately turned
+on through complementary signals, the 4N35 opto-isolators isolate the
+high voltages from the TTL level driving waveform and the 2N3906 transistor
+inverts the opto-isolator's signal to drive the MPSA92.
+</p>
+
+<p>
+The keying waveform is rounded on the rising and falling edges by the RC
+filter formed by the two 470 ohm resistors and the 100nF capacitor.
+The rounded waveform prevents the signal from sounding "clicky" on reception.
+A SPDT keying relay could be used in place of the solid-state level
+shifting circuit, be sure to use a small, fast type.
+</p>
+
+<p>
+The power supply is not shown, it must supply 250 Volts DC and 6.3 Volts AC.
+The power supply that is used in my
+<a href="http://www.solorb.com/elect/musiccirc/howlermonkey1/">
+Howler Monkey</a> amplifier project would be perfect for this transmitter, it
+uses parts that can all be purchased new.
+</p>
+
+<p>
+The <a href="http://www.solorb.com/elect/hamcirc/QSK1/">
+All-Ears QSK Timing Generator</a> project was used for generating
+the TTL level keying signals used in this transmitter.
+The QSK timing generator also provides the "Active" signal that controls
+the oscillator enable, T/R relay and receiver mute.
+If you don't mind flipping a switch when you change between receive and
+transmit mode, the Active signal can be manually controlled.
+Note that this transmitter does not operate in full QSK break-in mode
+because switching the oscillator on and off with the keying signal would
+likely result in "chirp".
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The transmitter was constructed on the cover plate of a standard 4"x4"
+electrical utility box, the plate had a knockout in the center that was
+perfect for mounting the nine pin tube socket.  A few extra holes were
+drilled into the plate for the tube socket screws, the terminal strips
+and the output connector.  A standard romex cable clamp was used to
+secure the power and keying wires to the box.
+Keep all wiring as short as possible to lessen the possibility of
+creating spurious oscillations and other problems.
+</p>
+
+<p>
+The antenna tuner / pi filter was built onto a 5"x5" electrical utility
+box cover plate, all of the parts were mounted on the top.
+The two double-section variable capacitors in the pi filter were scrounged
+from old radios.
+A mini-switch was placed between the capacitor sections for extended range,
+only the smaller section is connected when the switch is off.
+The output from the pi filter was sent through a SPDT reed relay T/R switch.
+A pair of BNC jacks are used to connect to the receiver and the antenna
+feedline.
+</p>
+
+<p>
+The RF signal connection between the transmitter and low pass filter boxes
+was passed through a pair of "banana plug" binding posts and a short wire.
+Your author originally tried to use a BNC jumper cable here, but the high
+impedance signal would not pass through the 50 ohm coax cable without
+severe attenuation.  Lesson learned.
+</p>
+
+<p>
+The tank coil in the ouput pi filter (L2) has 40 turns of #28 enamel-coated
+wire hand wound on a 1" PVC schedule 40 pipe coupler with an outside diameter
+of 1-5/8".
+This large coil is necessary to achieve good "Q", this is important for
+preserving the output power.
+A strip of double-sided tape was used to keep the wire in place while winding
+the coil.
+Credit goes to Max Robinson for his excellent article on
+<a href="http://www.angelfire.com/electronic/funwithtubes/Coils-1.html">
+winding coils</a>.
+The output coil was mounted on 5/8" 6-32 threaded spacers to keep it
+away from the nearby metal parts.
+</p>
+
+
+<h3>Parts Sources</h3>
+
+<p>
+A well-stocked junk box is the first place to start, your author
+scrounged most of the parts for this project from discarded electronics.
+Tubes, sockets and power transformers can be found at
+Antique Electronic Supply or on eBay. 
+Other parts can be purchased from Mouser, Newark, Jameco or Digi-Key.
+Home Depot, or any well-stocked hardware store will carry the electrical
+boxes and plumbing parts.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+A ham radio license is required to transmit in the ham radio bands.
+Connect the power supply and keying signals to the transmitter and
+apply power.
+Connect the transmitter to an antenna such as a 80 meter dipole
+and adjust the pi filter for a good match to the antenna.
+The capacitor on the tube side of the pi filter should be adjusted
+for peak forward power and the capacitor on the antenna side should
+be adjusted to the point where forward power just starts to drop off.
+Once the transmitter has been adjusted, start calling CQ.
+</p>
+
+<HR>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

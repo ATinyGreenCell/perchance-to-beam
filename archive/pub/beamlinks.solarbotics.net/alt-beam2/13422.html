@@ -1,0 +1,285 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13422 RE: Core-less walker</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13422</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter wilf.rigter@&#8230;
+<BR><B>Date:</B> Fri, 14 Apr 2000 18:01:07 -0700
+<BR><B>Subject:</B> RE: Core-less walker
+<BR>
+<BR>
+<BR>
+	The SPU design by David Winchell is a true servo controller which will work<BR>
+with unmodified servos. It produces a PWM signal and is quite different<BR>
+compared to Ben's design which is a "motor driven pot in a servo feedback<BR>
+loop with hysteresis".<BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Scott Burns [SMTP:s-burns@&#8230;]<BR>
+> Sent: Thursday, April 13, 2000 4:21 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: RE: Core-less walker<BR>
+> <BR>
+> At 12:18 PM 4/13/00 -0400, you wrote:<BR>
+> >Hey I just breifly checked the list today, and I saw this. I don't know<BR>
+> >how many people remeber, but there was a servo/pot feedback circuit<BR>
+> posted<BR>
+> >a LONG LONG time ago. I remeber it well because it was 'big fanfair'<BR>
+> >because it was touted as a microcore type circuit that would never<BR>
+> >saturate and worked on PWM. This circuit looks significantly simpler<BR>
+> >however. Very nice!<BR>
+> <BR>
+> Is this what you are thinking of?<BR>
+> =========================================================<BR>
+> Date: Fri, 22 May 1998 14:31:41 -0700<BR>
+> From: "David@&#8230;" <David@&#8230;><BR>
+> To: "beam@&#8230;" <beam@&#8230;><BR>
+> Subject: It's alive !! STOP HACKING THOSE SERVOS!! Throw away your<BR>
+> springs.<BR>
+> Reply-To: "David@&#8230;" <David@&#8230;><BR>
+> <BR>
+> Hello World, Tomorrow we WALK. It's time for the next step!!<BR>
+> It's alive !!<BR>
+> STOP HACKING THOSE SERVOS!!<BR>
+> Throw away your springs.<BR>
+> Stop falling over in mid stride.<BR>
+> Stop trying to build pager motor gear boxes<BR>
+> and start building killer walkers.<BR>
+> A given from M. Tilden:<BR>
+> Watch as machine evolution occurs.<BR>
+> In other words, robogenetics through robobiologics.<BR>
+> <BR>
+> NOTE: THE FOLLOWING CIRCUIT DESCRIPTION IS COPYRIGHTED BY<BR>
+> DAVID WINCHELL AS OF 22 MAY 1989 AND MAY ONLY BE USED BY<BR>
+> BEAM MEMBERS FOR ENTERTAINMENT. NO COMMERCIAL APPLICATIONS<BR>
+> ARE AUTHORIZED WITHOUT WRITTEN PERMISSION. WHAT BELONGS TO<BR>
+> MARK TILDEN IS HIS AND MINE IS MINE. OH JUST HAVE FUN<BR>
+> BEAMer'S<BR>
+> My new walker NON-MODIFIED SERVO brain has run for 24 hours<BR>
+> without going in to saturation.* I used 2 * 74HC14's and one<BR>
+> 74HC125. One 74HC14 acts as a dual channel SERVO POSITION<BR>
+> UNIT "SPU" Two of the inverters are wired to form a BI-core.<BR>
+> two more inverters are wired to form half monostable one<BR>
+> shots. R1*C1 AND R2*C1 are set to generate a 45 HZ rate<BR>
+> triggers to the R3*C3 and R4*C4 half mono's. The R3*C3<BR>
+> half mono is set to generate a 1.25 ms positive going pulse<BR>
+> or 45 degree CCW position. The R4*C4 half mono is set to<BR>
+> generate a 1.75 ms positive going pulse or 45 degree CW<BR>
+> position. By using an SPU you can build and test your frame,<BR>
+> legs and test it with one chip on a tether.<BR>
+> --------------------------------<BR>
+> | 1 2 3 4 |<BR>
+> ----|>--+--C1--+--|>--+--C2--+--<BR>
+> | | | |<BR>
+> | R1 | R2<BR>
+> | | | |<BR>
+> | G | G<BR>
+> | |<BR>
+> | | 5 6 9 8<BR>
+> | ----C3--+--|>----|>---- CCW POSITION<BR>
+> | |<BR>
+> | R3<BR>
+> | |<BR>
+> | G<BR>
+> | 11 10 13 12<BR>
+> ------------------C4--+--|>----|>---- CW POSITION<BR>
+> |<BR>
+> --|>-- 74HC14 R4<BR>
+> |<BR>
+> G<BR>
+> If you use two push buttons you can test run your servo.<BR>
+> ___________<BR>
+> +6VDC | |<BR>
+> ----------- | Servo red wire ---------<BR>
+> | | -------------------+ |<BR>
+> | | CW___ | |<BR>
+> | +------o o----- Servo white wire | |<BR>
+> | SPU | CCW___ +--------------------+ Servo |<BR>
+> | +------o o----- | |<BR>
+> | | | |<BR>
+> | | -------------------+ |<BR>
+> ----------- | Servo white wire ---------<BR>
+> G<BR>
+> Now that the SPU is working add the 74HC125 SERVO CONTROL<BR>
+> UNIT or SCU.<BR>
+> 1 ___<BR>
+> ---RS-CW--o o--G<BR>
+> 2 | 3<BR>
+> ----------- --------|>----------------------+<BR>
+> | | | 4 ___ |<BR>
+> | | | ------- FS-CW--o o--G |<BR>
+> | | CW | 5 | 6 |<BR>
+> | +------+--|>---+ |<BR>
+> | | | |<BR>
+> | SPU | +--Front Servo White +--Rear Servo White<BR>
+> | | CCW | |<BR>
+> | +------+---|>--+ |<BR>
+> | | | 9 | 8 ___ |<BR>
+> | | | -------FS-CCW--o o--G |<BR>
+> | | | 10 |<BR>
+> ----------- ---------|>---------------------+<BR>
+> 12 | 11 ___<BR>
+> --RS-CCW--o o--G<BR>
+> 13<BR>
+> 74HC125<BR>
+> ---- Tri-State Control, Ground to enable.<BR>
+> |<BR>
+> In --|>-- Out<BR>
+> Note: I put 10K pull ups in 74HC125-PINs 1,4,10 & 13<BR>
+> 74HC125-PIN 1 = G Then Rear Servo = CW RS-CW<BR>
+> 74HC125-PIN 10 = G Then Rear Servo = CCW RS-CCW<BR>
+> 74HC125-PIN 4 = G Then Front Servo = CW FS-CW<BR>
+> 74HC125-PIN 13 = G Then Front Servo = CCW FS-CCW<BR>
+> Now for the final step add the a Stabilized BEAM Quad Core. This<BR>
+> design may be expanded to drive a 12, 16 and so on servo walker.<BR>
+> Lookout MIT this may be the new wave. But the TIMING may Vary<BR>
+> with user and cause variant and deviant behavior.<BR>
+> --------------------------------<BR>
+> | 1 2 3 4 | Core Stabilizer<BR>
+> ----|>--+--C5--+--|>--+--C6--+--<BR>
+> | | |<BR>
+> --------- R5 R6<BR>
+> | | |<BR>
+> | G<BR>
+> |<BR>
+> |<BR>
+> | Open loop Quad Core.<BR>
+> | G1 G2 G3 G4<BR>
+> --C7-+-|>-+-C8-+-|>-+-C9-|>-+-C10-+-|>---<BR>
+> | | | | | | |<BR>
+> R7 | R8 | R9 R10 |<BR>
+> | | | | 1N914 Diodes<BR>
+> | | | --+--|>|-- TO 74HC125-PIN 4 - FS-CW<BR>
+> | | | |<BR>
+> | | | ---|>|-- TO 74HC125-PIN 10 - RS-CCW<BR>
+> | | |<BR>
+> | | |<BR>
+> | | --------+--|>|-- TO 74HC125-PIN 4 - FS-CW<BR>
+> | | |<BR>
+> | | ---|>|-- TO 74HC125-PIN 1 - RS-CW<BR>
+> | |<BR>
+> | |<BR>
+> | ----------------------+--|>|-- TO 74HC125-PIN 13 - FS-CCW<BR>
+> | |<BR>
+> | ---|>|-- TO 74HC125-PIN 1 - RS-CW<BR>
+> |<BR>
+> |<BR>
+> --------------------------------+--|>|-- TO 74HC125-PIN 13 - FS-CCW<BR>
+> |<BR>
+> ---|>|-- TO 74HC125-PIN 10 - RS-CCW<BR>
+> Bi-Core State:<BR>
+> Quad-Core Front Servo Rear Servo<BR>
+> ===================================<BR>
+> G1 = LOW CCW CCW<BR>
+> G2 = LOW CCW CW<BR>
+> G3 = LOW CW CW<BR>
+> G4 = LOW CW CCW<BR>
+> * Use .01 ceramic caps on all power leads.<BR>
+> Use 10uf electrolytic on servo power leads.<BR>
+<BR>
+ <BR>
+	<BR>
+	13423	Fri, 14 Apr 2000 21:01:25 EDT	Re: free form bots	beam@&#8230;	BUDSCOTT@&#8230;	If it's pointing up, its positive, i don't like that symbol myself. It gets <BR>
+kinda confusing so i alway try to put (V+) instead, hope that helps!<BR>
+<BR>
+-Spencer<BR>
+<BR>
+<<A HREF="http://www.botic.com/users/beamstop>">http://www.botic.com/users/beamstop></A>
+<BR>
+<BR>
+not a robot scientist<BR>
+not a college major<BR>
+not a grad student<BR>
+not a professor<BR>
+not a very organized person<BR>
+just Spencer (isn't that impressive enough?)<BR>
+<BR>
+ <BR>
+	<BR>
+	13424	Fri, 14 Apr 2000 21:07:03 EDT	Nother walker!	beam@&#8230;	BUDSCOTT@&#8230;	!!!!!!!!!!HIP HIP HOORAY!!!!!!!!!!!!! I finally finished that little bugger <BR>
+of a walker i've been working on for the past three some weeks! I used those <BR>
+RM-1's with a KTU (kitchen timer unit) gear box, so if you want a good motor <BR>
+for those darn KTU's, get yerself a couple of RM-1's, preferably from <BR>
+solarbotics, because those still have the gear attached. I'll have pictures <BR>
+up sometime this weekend after i've gotten to a point that it would look nice <BR>
+enough for a picture! In the process of making this, i've kinda come up with <BR>
+a new motor configuration for all of those bots with hyperactive legs. The <BR>
+front motor is at a 45 degree angle, and the back motor angles in at a ten <BR>
+degree angle, so they make a valley. Thanks for any indirect help you guys <BR>
+might have thrown my way! C'ya<BR>
+<BR>
+-Spencer<BR>
+<BR>
+<<A HREF="http://www.botic.com/users/beamstop>">http://www.botic.com/users/beamstop></A>
+<BR>
+<BR>
+not a robot scientist<BR>
+not a college major<BR>
+not a grad student<BR>
+not a professor<BR>
+not a very organized person<BR>
+just Spencer (isn't that impressive enough?)<BR>
+<BR>
+ <BR>
+	<BR>
+	13425	Fri, 14 Apr 2000 21:16:48 -0400 (EDT)	Solar powered pendulumn project	beam@&#8230;	Jeffrey D Spears <jspears@&#8230;>	Greetings;<BR>
+<BR>
+A few weeks ago I stumbled onto BEAM and have become interested in<BR>
+the whole thing. Seeing how I am taking the second-term circuit<BR>
+analysis course (FOCs, SOCs, diodes, mosfets--all both time and freq<BR>
+domain)--Beam technology provides excellent test-bed to hammer it<BR>
+all home. Fooling around at home, siren RC circuits are boring. <BR>
+Beam circuits/applications look cool!<BR>
+<BR>
+So I have in mind to build a Beam style solar powered pendulumn to<BR>
+hang in my window. What I imagine is some sort of simple linear<BR>
+motor--a magnet and big coil--delivering a little kick at the right<BR>
+time. Once the appratus is built I can experiment with different<BR>
+triggering methods, be it detecting the position of the pendulumn or<BR>
+a resonate circuit tuned to the period of the pendulumn.<BR>
+<BR>
+The motor itself may consist of a magnet attached to the pendulumn<BR>
+via an arc of stiff metal rod. This arrangement would pass through<BR>
+the coil, mounted to the base, as the pendulumn swings. <BR>
+<BR>
+Intuition tells me that the push wants to be applied during the<BR>
+time when the pendulum starts to move down from either side. <BR>
+Playing with my pencil and a paper, I cannot see any easy way to<BR>
+configure it this way. Therefore my idea is to have the coil in<BR>
+the center of pendulumn travel. It will be pulsed with one <BR>
+polarity when the pendulumn is traveling one way, and the other<BR>
+polarity when the pendulumn is moving the other way. The pendulumn<BR>
+itself will be traveling by this point at varying velocites which<BR>
+will probably need compensating for.<BR>
+<BR>
+If all this works out, then a seperate circuit could be added to<BR>
+maintain operation overnight. <BR>
+<BR>
+The PM-1 from Mike Tilden--a super-cap and timing network <BR>
+contraption--looks like a fun little circuit and may be suited for <BR>
+this application. <BR>
+<BR>
+Any thoughts from the group? What would N. Tesla do? <BR>
+What say you?<BR>
+<BR>
+ok..jef<BR>
+<BR>
+<BR>
+Jeffrey D. Spears<BR>
+University of Michigan<BR>
+College of Engineering<BR>
+<BR>
+``Double-E, can't spell gEEk without it!''<BR>
+-Captain Gerald M. Bloomfield II, USMC<BR>
+(my brother)<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

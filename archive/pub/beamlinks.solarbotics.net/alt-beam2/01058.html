@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>01058 [alt-beam] Re: FW: Question about CMOS identifiers...</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #01058</CENTER></H2>
+<BR>
+<BR><B>To:</B> "Feser, Jason" jfeser@&#8230;
+<BR><B>From:</B> Steven Bolt sbolt@&#8230;
+<BR><B>Date:</B> Sat, 27 Feb 1999 12:18:54 +0100 (CET)
+<BR><B>Subject:</B> [alt-beam] Re: FW: Question about CMOS identifiers...
+<BR>
+<BR>
+<BR>
+	On Fri, 26 Feb 1999, Feser, Jason wrote:<BR>
+<BR>
+> Probably basic stuff, but can someone define what the values HC, HCT, LS,<BR>
+> ALS, AC and C are? I know that some are low speed / high speed, but I'm<BR>
+> just not too clear on whats what....<BR>
+<BR>
+This is something of a FAQ, and you should look up the family<BR>
+specifications if you really want to know. But briefly:<BR>
+<BR>
+You can forget about LS and ALS; those families are not cmos and<BR>
+use too much power. Here is a bit of hopefully relevant info about<BR>
+some other letter combinations:<BR>
+<BR>
+74HC: cmos input switching levels 30% of Vcc and 70% of Vcc;<BR>
+typical treshold 50% of Vcc. Supply: 2 to 6V<BR>
+<BR>
+74HCT: TTL input switching levels 0.8V and 2V. Supply: 4.5 to 5.5V<BR>
+<BR>
+74HCU: cmos switching levels 20% of Vcc and 80% of Vcc;<BR>
+typical treshold 50% of Vcc. Supply: 2 to 6V. Unbuffered to allow<BR>
+operation in linear mode.<BR>
+<BR>
+That last HCU characteristic may sound attractive to some, but note<BR>
+that these chips are more than usually sensitive to static charges.<BR>
+<BR>
+74AC: Basically similar to 74HC, but much higher sink and source<BR>
+output currents possible. Also a bit trickier in terms of pcb<BR>
+layout and decoupling, as well as more expensive.<BR>
+<BR>
+The best family for BEAM-type designs in general is probably 74HC.<BR>
+At low frequencies, this family can be made to work at Vcc below 1V,<BR>
+and will retain state (memory, if you will) at something like 0.5V<BR>
+or even less. The outputs will sink and source enough to handle the<BR>
+base current needed by driver transistors capable of dealing with<BR>
+any motor you want to use for a small, mobile `bot. Even 74AC<BR>
+outputs tend to get overloaded if you drive a motor directly.<BR>
+<BR>
+Best,<BR>
+<BR>
+Steve<BR>
+<BR>
+----------------------------------------------------------------------<BR>
+# sbolt@&#8230; # Steven Bolt # popular science monthly KIJK #<BR>
+----------------------------------------------------------------------<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05211 [alt-beam] Re: Something funny with the 1382 voltage triggers?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05211</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;, beam@&#8230;
+<BR><B>From:</B> Terry Newton wtnewton@&#8230;
+<BR><B>Date:</B> Fri, 09 Jul 1999 18:29:56
+<BR><B>Subject:</B> [alt-beam] Re: Something funny with the 1382 voltage triggers?
+<BR>
+<BR>
+<BR>
+	At 06:55 PM 7/8/99 -0400, Bob Shannon wrote:<BR>
+>This circuit is proven to operate reliably with (measured) identical<BR>
+>component<BR>
+>values. Something different starts to happen when SMT parts are used<BR>
+>however.<BR>
+>...<BR>
+>I heard today that SOT23 transistors are not made from the same dies used<BR>
+>for the<BR>
+>TO92 packages, due to bonding wire attachement issues. It seems that they<BR>
+>are not quite the same<BR>
+>parts.<BR>
+<BR>
+Ok... looking for that circuit...<BR>
+<BR>
+Could be SM 1381's don't like having their low output being<BR>
+pulled high by something else, that's not exactly something<BR>
+you want to do with output stages. If you try that with any<BR>
+kind of power you'll likely get smoke or other flakiness.<BR>
+If that's the problem then maybe just a single resistor,<BR>
+say 330-470 in series with the 1381 would do the trick, letting<BR>
+the base resistor of the PNP limit the drive current after<BR>
+triggering. PNP HFE still matters, size base resistor to<BR>
+compensate, with a resistor in series with the 1381 it could<BR>
+probably be 10K and it would work fine. Another solution that<BR>
+makes transistor HFE not matter much at all is to use two<BR>
+resistors, one in series with the 1381 out and one in series<BR>
+with the NPN base (say both 220-330), leaving the PNP base<BR>
+resistor around 2.2K. But if the 1381 and transistor sat.<BR>
+characteristics fighting is the problem then the single<BR>
+resistor solution should work. Make the PNP base R as high<BR>
+as you can get it to avoid excess loss into the NPN base,<BR>
+since it no longer has to waste current fighting the 1381.<BR>
+A 1N914 in series with the 1381 output (anode to 1381, cathode<BR>
+to PNP col and NPN base (or its series resistor if into correct<BR>
+design:) should also work and accomplishes about the same thing,<BR>
+perhaps even more efficiently.<BR>
+<BR>
+Otherwise.... I have no idea...<BR>
+<BR>
+Terry Newton<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>03256 [alt-beam] Servo Bots / Inspiration</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #03256</CENTER></H2>
+<BR>
+<BR><B>To:</B> Chiu-Yuan Fang chiumanfu@&#8230;,
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Thu, 13 May 1999 22:41:25 -0700
+<BR><B>Subject:</B> [alt-beam] Servo Bots / Inspiration
+<BR>
+<BR>
+<BR>
+	<BR>
+--------------32D19E96FB61ACA3AF4EC498<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+Hello all,<BR>
+<BR>
+I had no idea of the volume of stuff I have written since I joined the<BR>
+list 6 months ago. I definitely take up the bandwidth but it seems to be<BR>
+appreciated. Chiu, thank you for organizing Rigter's Nupages. It would<BR>
+have bogged me down a lot to do this myself and just while i'm on a<BR>
+"creative roll". <BR>
+<BR>
+So when the subject on the list touched on my current research project I<BR>
+thought I better go on record.<BR>
+<BR>
+So as a little taste of things to come here are three schematics for a<BR>
+new class of Beam Tech : Beam Servo Bots. I have been working on the<BR>
+idea of using hobby servos, without ripping their guts out, for a long<BR>
+time but only recently had the time to try it out. These three servo<BR>
+controller circuits use hobby servos the way they were designed to be<BR>
+used but controlled in true Beam fashion with Microcore, Bicore and many<BR>
+other Beam like circuits. No proprietary circuits or microcontrollers<BR>
+just plain old Beam tech. This could blow the pants of low end RC market<BR>
+as well: the implications are truly amazing. Imagine 6 "voltage to<BR>
+servo" controllers using a single 74HC14. No more springs or limit<BR>
+switches! Proportional controlled steering! <BR>
+<BR>
+Hobby servos use pulses to adjust the angular position of the output<BR>
+shaft. According to the standard these servos are designed to rotate<BR>
+approximately 180 degrees. They require a pulse train of positive<BR>
+pulses with a width of 300us to 2.5ms for maximum clockwise and counter<BR>
+clockwise rotation. The motor hits the mechanical limits beyond these<BR>
+values and this can damage the gear box as well as damage the<BR>
+electronics. (so warning to all: there is no guarantee that these<BR>
+circuits will work for you and the experimenter uses these circuits at<BR>
+his own risk). <BR>
+<BR>
+Servo Heads - proportional control<BR>
+<BR>
+Hobby servos operate in two modes, digital mode and proportional<BR>
+(analogue) mode. The Beam servo controller servohead1 schematic shows<BR>
+full-blown linear voltage to pulse width converter using a 74HC14<BR>
+Schmitt trigger oscillator which take the output of a pair LDRs, reverse<BR>
+(green) LEDs, or PDs and proportionally positions the servo output shaft<BR>
+controlled by the voltage at the midpoint of the "optical half bridge"<BR>
+(OHB). This OHB approach is nice in that the output voltage is<BR>
+proportional to the difference in light level falling on the sensor pair<BR>
+and is virtually independent of the ambient light level. Servohead2 uses<BR>
+the same idea but with a using a 74HC04 or 74HC240 cmos oscillator. <BR>
+This oscillator is a close cousin to the Bicore but uses less<BR>
+components. Both of these circuit use the same principle to control of<BR>
+the pulse width with a control voltage by converting the control voltage<BR>
+to a current with the transistor current source! When a transistor has a<BR>
+resistor in the emitter, the current sourced from the collector is<BR>
+proportional to the base voltage. Only the time constant of the positive<BR>
+pulse is controlled with the control voltage. The time between pulses is<BR>
+roughly 2.5ms but can vary a lot. This is not important in this<BR>
+application as the servo is not sensitive to small variations in the<BR>
+pulse frequency. For these oscillators the current source linearizes the<BR>
+relationship between control voltage and pulse width and this is<BR>
+important to be able to predict the final position of the servo rotor<BR>
+for a given input voltage.<BR>
+The action of the Servo Heads is a little different from the<BR>
+conventional Beam heads in that they are more like the head of living<BR>
+creatures turning 180 degrees and not like the spinning top (bring in<BR>
+the exorcist) Beam heads rotating 360 degrees or more. This is nice<BR>
+because the head is less likely to strangle itself on it's umbilical<BR>
+cord (not a problem for autonomous or solar Beam heads also) To<BR>
+stabilize the rotation avoid the shakes and generally reduce power I add<BR>
+a cap to the midpoint of the OHB usually 1000pf for LEDs 0.1 for PDs and<BR>
+up to 500uf for LDRs. Also watch the current consumption of the PDs and<BR>
+LDRs, if very sensitive they can draw a lot of current and should be<BR>
+protected with a 1K resistor in series with the OHB +V connection. Green<BR>
+LEDs never have this problem and since the input current for the<BR>
+Proportional Beam Servo Controller is extremely low it is perfectly<BR>
+compatible with the small (ua) reverse LED currents. <BR>
+Another application for this Proportional Beam Servo Controller circuit<BR>
+would be as the proverbial hothouse controller using two thermistors in<BR>
+the half bridge to control a vent based on the difference in<BR>
+temperature. Or use a single thermistor and a resistor or a LM34 or<BR>
+similar to control vents and valves for the VAC of your hothouse or home<BR>
+or ?? <BR>
+<BR>
+<BR>
+Servo Core - Digital Servo Controller<BR>
+<BR>
+Beam circuits require a complimentary power output stage like a BiCore<BR>
+with a bridge or 2 microcore stages with 245 buffers for each motor.<BR>
+Beam Servo Bots take advantage of the hobby servo build in electronics<BR>
+power output circuit. In the Servo Core example a conventional ucore has<BR>
+been adapted by greatly reducing the time constant of each stage to<BR>
+generate 4 servo pulses which are send to 4 servos with the pulse width<BR>
+of the pulses controlled via 4 control voltages. These control voltages<BR>
+are generated by a second conventional 4Nv microcore as used in 2 motor<BR>
+walkers. Notice that only one microcore stage is used for each motor<BR>
+and that the digital output of each Nv supplies the fully left and fully<BR>
+right signals.<BR>
+As a result when the Nv output is high (75% of the time) the servo is<BR>
+turned full clockwise and when the pulse goes low (25% of the time) the<BR>
+servo slews to the counter clock position and return to it clockwise<BR>
+resting position after the low pulse terminates.<BR>
+The effect of this is a wave like (millipede) motion of the servos as<BR>
+the process goes around the microcore loop. Of course this can be<BR>
+extended to a larger number of Nvs and servos. I haven't used this on a<BR>
+platform but it seems like a useful type motion. The 4 servo core is<BR>
+just a starting point which can be connected to master slave Bicore and<BR>
+even a microcontroller outputs to provide a convenient digital to servo<BR>
+interface <BR>
+Well I will stop here although there is much more but I am sure there<BR>
+will be many other contributions to this fascinating application of Beam<BR>
+tech to Servo Control. <BR>
+<BR>
+Thanks to all the great ideas on this list : they truly are an<BR>
+inspiration for me (and I am sure for Mark Tilden as well).<BR>
+<BR>
+A special thanks to Steven Bolt for the idea of the current source to<BR>
+control pulse width , the optical bridge and his many other unique<BR>
+contributions. And of course a many thanks to Mark Tilden for starting<BR>
+so much of this, staying at the center and somehow keeping the magic<BR>
+going.<BR>
+<BR>
+enjoy<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+<BR>
+<BR>
+Chiu-Yuan Fang wrote:<BR>
+> <BR>
+> <A HREF="http://www.geocities.com/SouthBeach/6897/rigter/wr_1.html#jan18">http://www.geocities.com/SouthBeach/6897/rigter/wr_1.html#jan18</A>
+<BR>
+> Wilf posted this message about driving steppers.<BR>
+<BR>
+Dennison <dennlill@&#8230;><BR>
+<BR>
+> I have/had a bicore controlled RC car. It's kinda neat. I used a bicore > to control the forward/backward motiong, and another suspended bicore to<BR>
+> controll the rack and pinion. So it steers twards the light.<BR>
+<BR>
+James Taylor wrote:<BR>
+<BR>
+> attach the steering servo to a light seeking bicore,<BR>
+> you could easily make a phototropic car. <BR>
+> I was thinking about this the other day. if you<BR>
+> attach the steering servo to a light seeking bicore,<BR>
+> you could easily make a phototropic car. <BR>
+<BR>
+Josh <LiquidFord@&#8230;><BR>
+<BR>
+> I just got some great inspiration to turn my Radio Controled Porsche <BR>
+> into a PhotoTroph.<BR>
+> No I haven't learned all that but I will eventually turn it into <BR>
+> a Phototroph i am studying its circuts and figuring out how to add <BR>
+> photodiodes and such. Also Nv's for aestetics I was going to put the<BR>
+> Photo Diode on the Tail and Head Light Holes :) Mail me with any<BR>
+> suggestions, Idea,or tips. Thanx !<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.eGroups.com">http://www.eGroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+--------------32D19E96FB61ACA3AF4EC498<BR>
+<BR>Attachment: <A HREF="images/03256a.gif">SERVOHEAD1.gif</A>
+<BR>
+<BR>
+--------------32D19E96FB61ACA3AF4EC498<BR>
+<BR>Attachment: <A HREF="images/03256b.gif">SERVOHEAD2.gif</A>
+<BR>
+<BR>
+--------------32D19E96FB61ACA3AF4EC498<BR>
+<BR>Attachment: <A HREF="images/03256c.gif">SERVOCORE1.gif</A>
+<BR>
+<BR>
+--------------32D19E96FB61ACA3AF4EC498--<BR>
+<BR>
+ <BR>
+	<BR>
+	3257	Thu, 13 May 1999 23:36:20 -0600	[alt-beam] Re: Inspiration	LiquidFord@&#8230;, aubois@&#8230;	Dave Hrynkiw <dave@&#8230;>	At 09:14 PM 5/13/1999 , LiquidFord@&#8230; wrote:<BR>
+>Uhh... Hmm... Sorry I hope it will seek the Visual and Near Infrared<BR>
+>spectrums of Light. This means turns towards and going forwards towards any<BR>
+>the stated above spectrum of light.<BR>
+<BR>
+Don't let minor semantics get in the way of what you're trying to describe. <BR>
+We perfectly understand what you meant. Good luck with the project.<BR>
+<BR>
+...I think I'll just get back to working on my Aquavore....<BR>
+<BR>
+-Dave<BR>
+---------------------------------------------------------------<BR>
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_. Yes,<BR>
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<BR>
+2 vowels. Pronounciation? _SMITH_".<BR>
+<A HREF="http://www.solarbotics.com">http://www.solarbotics.com</A>
+ <BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.eGroups.com">http://www.eGroups.com</A>
+ - Simplifying group communications<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

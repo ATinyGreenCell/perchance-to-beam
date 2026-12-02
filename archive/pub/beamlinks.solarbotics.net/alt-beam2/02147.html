@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02147 [alt-beam] Re: Linked BiCores; How Does The Slave Cycle?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02147</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Wouter Brok w.j.m.brok@&#8230;
+<BR><B>Date:</B> Fri, 09 Apr 1999 10:15:05 +0200
+<BR><B>Subject:</B> [alt-beam] Re: Linked BiCores; How Does The Slave Cycle?
+<BR>
+<BR>
+<BR>
+	Hello Charlie,<BR>
+<BR>
+Very interesting question; It took me a while to figure it out (I tried to<BR>
+calculate it, which worked out partially); only now I hope I can make it<BR>
+clear:<BR>
+<BR>
+>This is my understanding (all caps being equal)...<BR>
+By the way: have you read the article by Susanne Still and Mark Tilden,<BR>
+Coupled oscillators and walking control .... I believe?<BR>
+<BR>
+>1. The masters floating resistor governs the period of both bicores.<BR>
+To a certain extend, yes. I assumed the master bicore doesn't feel the<BR>
+slave (zero output inpedance of the invertors), so that master oscillated<BR>
+nicely in its own way with a duty-cycle of 50%<BR>
+If the slave has approximately has the same time constant it will have the<BR>
+same period as the master (with a phase-difference in between it), if the<BR>
+slave-time-constants are much smaller (i.e. shorter) than it is possible<BR>
+that it oscillates with a higher frequency than the master.<BR>
+But lets assume they have the same period.<BR>
+<BR>
+>2. The linking resistors from the master to the slave governs how fast the<BR>
+>slave 'follows' the master (creates a phase shift).<BR>
+True<BR>
+<BR>
+>Q: I know the phase shift in step two is based on the RC of the slave bicore<BR>
+>and the linking resistors to the master.<BR>
+Well, the R's of your slave-RC's are the linking resistors. If you assume<BR>
+caps are equal (for both master and slave) the phase-shift in step two is<BR>
+based on the linking resistors only (those are the only variables now).<BR>
+<BR>
+>But I can't figure out how the<BR>
+>slave RC's charge/discharge in this circuit? It seems to me that both ends<BR>
+>of the RC's are at the same potential at the same time (ie +V, or Gnd)? Ex.<BR>
+>One output of master is high and fed into the slave bicore input, it's<BR>
+>inverted to low (the same as the other master output)<BR>
+That's not correct: to oscillate, the capacitor of the slave needs to be<BR>
+charged and discharged. This happens via the linking-resistors. while a<BR>
+slave-capacitor is (dis)charging there is a current flowing through the<BR>
+linking-resistors, so there is a potential-difference over these resistors.<BR>
+This means that the input of the slave-invertor does not feel +V or Gnd,<BR>
+but something in between. How fast that voltage rises is dependent on (the<BR>
+capacitor of course, but we said we would have a look at the resistors, so<BR>
+on) the resistors. This 'how-fast' also determines how long it takes before<BR>
+the slave-invertor-input passes its threshold-voltage.<BR>
+<BR>
+>now both ends of the<BR>
+>RC are low, and both ends of the other slave RC are at high. What am I<BR>
+>missing? Does the RC charge/discharge of the slave occur at the time the<BR>
+>masters output changes state? <BR>
+mmmm, I find it very hard to explain this; I hope you get it a bit;<BR>
+For the slave-capacitor to charge there needs to flow a current through the<BR>
+linking-transistors, right? Well, if that current can flow depends on the<BR>
+voltage on the master-side of the linking-resistors. <BR>
+Maybe you should do this: draw one nv-neuron (in a microcore for example;<BR>
+but just have a look at that one neuron). Normally you will draw an input,<BR>
+an output and the resistor to ground at one side. I guess you understand<BR>
+how this work. Assume the resistor isn't connected to ground but to<BR>
+something that's either Gnd or +V. Try to imagine what happens if the whole<BR>
+thing is oscillating, but when the pulse (or process, or whatever you want<BR>
+to call it) is 'in' the neuron you are looking at that one side of your<BR>
+resistor goes from gnd to +V and back to gnd. Imagine what happens then.<BR>
+Maybe that gives you some understanding.<BR>
+<BR>
+>Any clarification of the slaves RC charge/discharge behavior would be<BR>
+>appreciated.<BR>
+Well, I tried ... If you still don't get it, mail again.<BR>
+For the other ones on the list (who took care to read this): maybe any of<BR>
+you can explain it in a better way.<BR>
+<BR>
+<BR>
+Wouter Brok<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>07723 [alt-beam] 74xx240 problems and solutions</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #07723</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Mon, 15 Nov 1999 18:41:31 -0800
+<BR><B>Subject:</B> [alt-beam] 74xx240 problems and solutions
+<BR>
+<BR>
+<BR>
+	<BR>
+<BR>
+I discovered these problems while playing around with some new 74ACT240<BR>
+chips that were not behaving the way they should. It is possible that<BR>
+problems reported by others having difficulty in getting the PS head circuit<BR>
+to work may be related. These problems are common to all beam circuits, so<BR>
+the solutions can provide insight in how to deal with such problems.<BR>
+<BR>
+Problem with high frequency oscillation in 74AC/ACT240 chips.<BR>
+<BR>
+74AC/ACT logic has high output current characteristics and is recommended<BR>
+for motor driver applications. But AC/ACT is also much faster logic and<BR>
+there is a possibility that a circuit using AC and ACT240 (but not HC or<BR>
+HCT) chips will oscillate uncontrollably at high frequency (HF) because of<BR>
+the way that BEAM designs use these digital chips for quasi linear<BR>
+applications. HF oscillation causes high dynamic current consumption. This<BR>
+instability is a feedback problem caused by a combination of circuit layout,<BR>
+stray capacitances and slow waveforms. It creates a feedback path for phase<BR>
+shifted HF signals in the linear region. The HF problem has also been seen<BR>
+odd number Nv cores like the tricore and in Nu circuits that do not use<BR>
+Schmidt triggers such as the reversing circuits of HC240 walkers that use a<BR>
+Nu connected directly to the tristate enable pins. For the PS head in<BR>
+particular, the problem is more likely to occur when C1 and C2 are connected<BR>
+series and when the Nv/Nu output oscillates the output to input stray<BR>
+capacitance couples back through the series caps to the HLO input. Luckily,<BR>
+for the Nv/Nu circuit the location of R2/C2 is interchangeable and swapping<BR>
+positions of these two components breaks the feedback path. During my<BR>
+investigation of HF oscillation I also discovered that a 74ACT240 chip made<BR>
+by National Semiconductor sometimes had one output=input instead of<BR>
+inverting it!!!! probably caused by an internal latchup initiated by HF<BR>
+oscillation. <BR>
+<BR>
+Solution<BR>
+<BR>
+The solution to both problems was to swap R2/C2 and adding a 1K damping<BR>
+resistor R3. So if you have a problems with 74xx240 high frequency<BR>
+oscillation or "non-inverted" inverting logic try adding damping resistors<BR>
+between stages to reduce or eliminate the problem. <BR>
+<BR>
+Problem with input threshold of HCT/ACT chips.<BR>
+<BR>
+When using HCT or ACT logic family, the assumption of an input switching<BR>
+threshold value of nearly +V/2 does not hold. Instead this logic uses a<BR>
+threshold measured at 1.2V with Vcc=5V. Since the symmetry of the HLO<BR>
+outputs depends on the threshold being near 1/2V+, this can result in a head<BR>
+that continues turn in one direction unless the bridge is greatly unbalance.<BR>
+<BR>
+<BR>
+Solution<BR>
+<BR>
+This problem can be largely compensated for as long as the photo bridge uses<BR>
+a +V reference of 2 times the threshold. Adding R4 and the 2 LEDs connected<BR>
+to the HLO outputs is a unique way to form a 2V shunt regulator which is<BR>
+sufficiently close to the required photo bridge reference voltage to make<BR>
+the HLO symmetrical and has a big bonus besides.<BR>
+<BR>
+Bonus<BR>
+<BR>
+Connecting the 2 leds to the HLO outputs cause them to blink back and forth<BR>
+like the FLED to attract attention when the SE has triggered and to show the<BR>
+direction of head rotation when hunting a light. The penalty is a slight<BR>
+increase in standby current rising from 2ma to about 5ma. <BR>
+<BR>
+A winky head for all seasons<BR>
+<BR>
+This neat SE ready/HEAD direction LED indicator circuit can be adapted to<BR>
+the AC/HC logic version without connecting LDRs to the LED common point as<BR>
+shown but connect the LDR straight to the +V/0V lines as was shown in the<BR>
+original circuit . <BR>
+<BR>
+Attached is a schematic for the PowerSmart head V2.0 , designed specifically<BR>
+to address problems that may occur associated with using chips other than<BR>
+the 74HC240. It also shows an example of using more commonly available 1M<BR>
+trim pots and larger caps with no bad effect on performance. <BR>
+<BR>
+The bottom line is that there is not one PShead design but a family of<BR>
+flexible designs providing similar results while utilizing various available<BR>
+resources. I will add these new mutations of the PS head circuit to the<BR>
+tutorial together with some ideas on Siamese heads, soon.<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+<BR>
+<BR>
+<<PSHEADV2.gif>> <BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Wilf Rigter [SMTP:Wilf.Rigter@&#8230;]<BR>
+> Sent: Saturday, November 13, 1999 6:17 PM<BR>
+> To: 'beam@&#8230;'<BR>
+> Subject: RE: SUCCESS (Sort-Of) Solar Head Project<BR>
+> <BR>
+> I'll look at this and reply tomorrow if no one else has answered by then.<BR>
+> <BR>
+> regards.<BR>
+> <BR>
+> Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+> tel: (604)590-7493 <BR>
+> fax: (604)590-3411<BR>
+> <BR>
+> > -----Original Message-----<BR>
+> > From: SG [SMTP:sparkyg@&#8230;]<BR>
+> > Sent: Thursday, November 11, 1999 2:00 PM<BR>
+> > To: beam@&#8230;<BR>
+> > Subject: SUCCESS (Sort-Of) Solar Head Project<BR>
+> > <BR>
+> > well, i have foolishly NOT dismantled my breadboarded<BR>
+> > SolarPShead circuit. I thought i might tinker with it some more before<BR>
+> I<BR>
+> > took the solar engine off and went to batteries, assebmbling it step by<BR>
+> > step LIKE WE ALL SHOULD DO!<BR>
+> > (forgive me wilf, i will prob do it after today)<BR>
+> > <BR>
+> > i did replace the .01 cap on pins 13 and 15 with a .022uf and ALSO<BR>
+> > replaced<BR>
+> > the 74HC with a 74AC.<BR>
+> > <BR>
+> > old results where: not enuff power from motor outputs<BR>
+> > new results: pager motor spins for about 2 seconds (yup! jus two!).<BR>
+> > <BR>
+> > this IS progress! (heh heh) also this is with a .047F gold Cap<BR>
+> > for power storage.<BR>
+> > <BR>
+> > Now the questions i gotta answer is -- i wunder what is eating all my<BR>
+> > power? what is draining that cap so quickly? <BR>
+> > <BR>
+> > I think it has sumpthin to do with the resistor values and until the 5M<BR>
+> > pots come in i can't do much.<BR>
+> > so far its exactly like darrell's circuit, except for the .022uf cap and<BR>
+> > the AC chip, except pins 6 & 8 are grnded.<BR>
+> > <BR>
+> > but, hey! progress!<BR>
+> > -Sparky<BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/07723a.gif">PSHEADV2.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

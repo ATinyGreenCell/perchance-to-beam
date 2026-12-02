@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>03276 [alt-beam] Re: My Pagerbot</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #03276</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'Steven Bolt'" sbolt@&#8230;,
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Fri, 14 May 1999 20:23:48 -0700
+<BR><B>Subject:</B> [alt-beam] Re: My Pagerbot
+<BR>
+<BR>
+<BR>
+	Hello Steven,<BR>
+<BR>
+SEs are not my specialty but I have an affinity to all simple circuits which<BR>
+I can "deeply" understand. Those are circuits for which I have a reasonable<BR>
+complete model in my head on which I can make reasonably accurate<BR>
+predictions about the behaviour of the circuit based on the model and first<BR>
+principles. There are always counter intuitive surprises ( Now that's<BR>
+strange!) which I treasure. So I would be quite interested if you can shed<BR>
+some light on the difference in experimental results and what your comments<BR>
+are with regard to isolating the feedback paths for base resistor. <BR>
+<BR>
+As I mentioned in my email, I tested the solution I posted, with a diode and<BR>
+a real motor and using an oscilloscope, I observed the switchoff voltage of<BR>
+1.5V which I define simply as the voltage that remains on the capacitor at<BR>
+the end of the discharge and the starting voltage for the next charge cycle.<BR>
+I don't understand the need for a 1381 voltage detector to make this<BR>
+measurement, a voltmeter should probably be sufficient.<BR>
+<BR>
+I indicated in my email and schematic that my circuit uses a 1K base<BR>
+resistor instead of the conventional 2.2K in part to compensate for the<BR>
+lower voltage drop across that resistor and to improve Vsat. If you look<BR>
+more closely at my schematic you will notice that I separated the FLED load<BR>
+resistor and feedback resistor functions. That was the improvement I<BR>
+referred to. At the 2N3906 base, a 10K (or larger resistor) base emitter<BR>
+resistor shunts less current away from the base than the original 2.2K and<BR>
+should make the circuit more sensitive and less likely to "hang". Moreover,<BR>
+simply adding the 1N4148 in series with the base of the 2N3906 as you<BR>
+suggested would appear sub-optimal since it requires an even higher turn-on<BR>
+current ie the voltage drop across the 2.2K resistor (and shunt current) at<BR>
+turn-on must be greater (Vbe+Vf).<BR>
+<BR>
+In the original FLED SE design simply changing the 2.2K resistor to 10K<BR>
+would reduce turn-on current but also reduce available base currents and for<BR>
+larger motors this would cause the 2N3904 to come out of saturation.<BR>
+<BR>
+Adding the diode at the NPN collector and isolating feedback paths by using<BR>
+a separate FLED larger load resistor for low turn-on current and a separate<BR>
+smaller feedback resistor for low Vsat during would appear to give the best<BR>
+of both possible worlds. <BR>
+<BR>
+regards<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Steven Bolt [SMTP:sbolt@&#8230;]<BR>
+> Sent: Friday, May 14, 1999 7:48 AM<BR>
+> To: Wilf Rigter<BR>
+> Cc: beam@&#8230;<BR>
+> Subject: RE: My Pagerbot<BR>
+> <BR>
+> On Thu, 13 May 1999, Wilf Rigter wrote:<BR>
+> <BR>
+> > I have tested the XFLED idea and the theoretical dropout voltages are<BR>
+> (note<BR>
+> > Steve Bolt) spot on.<BR>
+> <BR>
+> It takes about 1mA before you see a Vf of 0.6V across a 1N4148, and<BR>
+> 5mA before Vf rises to 0.7V. Since we are talking about the current<BR>
+> at the point of switch-*off*, I submit that your 3906 (which is not<BR>
+> the driver) is getting excessive base current. It seems safe to<BR>
+> predict that a LED in that position will actually flash :)<BR>
+> <BR>
+> I tested the solution I posted:<BR>
+> <BR>
+> If you want to stay with a switch-off level (instead of a<BR>
+> switch-off time), increasing that level is probably the most<BR>
+> efficient solution. You might try a 1N4148 diode in series with<BR>
+> the 2K2 resistor (anode towards the 3906 base). That will make<BR>
+> the SE switch off at about 1V instead of less than 0.8V. <BR>
+> <BR>
+> And with a 1381C as voltage detector, I measured switch-on at 2.15V,<BR>
+> switch-off at 0.78V. Adding the diode increased the switch-off<BR>
+> level to 1.06V, indicating an appropriate base current.<BR>
+> <BR>
+> Best,<BR>
+> <BR>
+> Steve<BR>
+> <BR>
+> ----------------------------------------------------------------------<BR>
+> # sbolt@&#8230; # Steven Bolt # popular science monthly KIJK #<BR>
+> ----------------------------------------------------------------------<BR>
+> <BR>
+> <BR>
+> <BR>
+> <BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.eGroups.com">http://www.eGroups.com</A>
+ - Simplifying group communications<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

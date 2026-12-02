@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00041 [alt-beam] Re: a question and a comment</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00041</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Sat, 30 Jan 1999 15:47:18 -0800
+<BR><B>Subject:</B> [alt-beam] Re: a question and a comment
+<BR>
+<BR>
+<BR>
+	This is an example of how easy it is to set up a high pass/variable<BR>
+threshold detector using a spare HC04 (or HC240) gate:<BR>
+<BR>
+<BR>
+_______________ <BR>
+| |<BR>
+[10M] ___ |<BR>
+C | ___|04 \__|_____ output signal<BR>
+input signal ----||--+---' |___ / <BR>
+| <BR>
+[1M] <BR>
+|<BR>
+V <BR>
+0V----[10K]-----Vcc <BR>
+<BR>
+A HC04 gives the equivalent of an inverting AC coupled comparator/amplifier<BR>
+with the 10K pot adjusting the threshold. The output can be biased normally<BR>
+high or low and if adjusted near the center will turn the HC04 into a linear<BR>
+amplifier. The capacitor C determines the cutoff frequency, with practical<BR>
+values of 100pf to 0.1uf. When used as a comparator, the threshold is<BR>
+sensitive to both frequency and amplitude. When used as a linear amp it can<BR>
+provide one or more stages of gain for a microphone or other low output<BR>
+transducer. <BR>
+<BR>
+If you use a HC245 or other noninverting gate (or two HC04 inverters in<BR>
+series) you get hysteresis and/or memory of the direction of the last fast<BR>
+transition depending on the setting of the pot.<BR>
+<BR>
+An HC14 probably won't work very well unless you remove the 10M resistor<BR>
+(oscillates!) and then provides typically about 30% hysteresis. <BR>
+<BR>
+If you want to stretch the output signal (pulses) from the above circuit<BR>
+just use a series diode and capacitor with another gate (ie HC14) to drive a<BR>
+LED or other load like so: <BR>
+<BR>
+Vcc<BR>
+| <BR>
+_V_ LED <BR>
+|<BR>
+__ [1K]<BR>
+diode ____|14 \_____|_____ output pulse <BR>
+--->|--+-[10K]----+ |__ / >1sec<BR>
+| |<BR>
+[10M] === 0.1uf <BR>
+| |<BR>
+GND GND<BR>
+<BR>
+The 10K resistor can be used (and changed) to delay the output so that only<BR>
+a burst of pulses will trigger the output and the 10M resistor sets the<BR>
+output pulse width.<BR>
+<BR>
+These circuits tie in nicely with the other BEAM components and the<BR>
+discussion on signal conditioning so I thought you might be interested.<BR>
+<BR>
+<BR>
+<BR>
+| <BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: RoboDR@&#8230; [SMTP:RoboDR@&#8230;]<BR>
+> Sent: Saturday, January 30, 1999 1:34 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: a question and a comment<BR>
+> <BR>
+> << Yep! Remember, though, that this circuit will only work if the signal<BR>
+> swing<BR>
+> is larger than half of the supply voltage for a chip. ie for a 5 volt<BR>
+> chip,<BR>
+> a swing of 2 volts won't trigger it, but a swing of 4 volts will. >><BR>
+> <BR>
+> So if you used a 5V chip, it would ignor a quick change from 4V to 6V, but<BR>
+> it<BR>
+> would triger at a cuick change from 2V to 5V? And it would ignor all<BR>
+> changes<BR>
+> that take several seconds?<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

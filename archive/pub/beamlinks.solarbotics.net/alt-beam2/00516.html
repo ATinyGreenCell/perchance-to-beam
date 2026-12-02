@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00516 [alt-beam] Re: 240-based 'reverser' query</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00516</CENTER></H2>
+<BR>
+<BR><B>To:</B> Chiu-Yuan Fang chiumanfu@&#8230;, beam beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Tue, 16 Feb 1999 21:19:57 -0800
+<BR><B>Subject:</B> [alt-beam] Re: 240-based 'reverser' query
+<BR>
+<BR>
+<BR>
+	<BR>
+--------------EBFD2ED773CFBE01B7B81B3D<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+Nah Justin <BR>
+<BR>
+Chiu-Yuan Fang wrote:<BR>
+<BR>
+> Here's a qeustion for Ian. Are the 47Kohm resistors for implex or some other<BR>
+> reason?<BR>
+<BR>
+Hi Chiu<BR>
+<BR>
+You didn't recognize this circuit? Not exactly textbook but I've used it<BR>
+for years in my designs. This design reverses 4 stages at once and is<BR>
+only useful for some applications. Check out my attached 241 reverser<BR>
+solution which includes the NuPNC (continuously looks for and corrects<BR>
+core "saturation").<BR>
+<BR>
+Anyway no, the resistors are each in parallel with an inverter stage.<BR>
+Inversion is controlled as follows: 1. tristate the inverter and the<BR>
+signal bypasses the inverting buffer (through the resistor) non-inverted<BR>
+2. Un-tristate and the signal at the "output" is inverted by the active<BR>
+buffer.<BR>
+<BR>
+I believe the diagram is incomplete : it should show the "outputs"<BR>
+connected to the adjacent "unlabled inputs" and the associated <BR>
+"unlabled buffered outputs" are capable of driving a small motor load.<BR>
+The sensor on the left is the reverse Nu and the sensor on the right the<BR>
+"OFF/STOP" switch (used also during PNC)<BR>
+<BR>
+enjoy <BR>
+<BR>
+wilf<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR>
+<BR>
+--------------EBFD2ED773CFBE01B7B81B3D<BR>
+<BR>Attachment: <A HREF="images/00516a.gif">Nupnc.gif</A>
+<BR>
+<BR>
+--------------EBFD2ED773CFBE01B7B81B3D--<BR>
+<BR>
+ <BR>
+	<BR>
+	517	Tue, 16 Feb 1999 21:51:51 -0800	[alt-beam] Re: 240-based 'reverser' query	Justin <jaf60@&#8230;>, beam <beam@&#8230;>	Sean Rigter <rigter@&#8230;>	You are absolutely right Justin: this is not a good diagram<BR>
+<BR>
+1. No doubling = less current is the price you pay for this reverser<BR>
+2. Always use 74ACxxx for higher current (typ ~50mA per output)<BR>
+3. The diagram is wrong: the bottom output/input labels are swapped<BR>
+4. Missing connections everywhere!<BR>
+5. Where did this diagram come from?<BR>
+<BR>
+Want me to correct it?<BR>
+<BR>
+enjoy<BR>
+<BR>
+wilf<BR>
+<BR>
+Justin wrote:<BR>
+> <BR>
+> I was going to send this to Ian Bernstein, but thought the list might be<BR>
+> a better place.<BR>
+> <BR>
+> <A HREF="http://www.beam-online.com/Robots/Circuits/reverser.gif">http://www.beam-online.com/Robots/Circuits/reverser.gif</A>
+<BR>
+> <BR>
+> This reverser circuit on Beam-Online is the dream circuit I'd been<BR>
+> looking for for a long time. Comparing it to the bicore design there,<BR>
+> the reverser lacks the doubling-up-for-higher-current (forgive my [lack<BR>
+> of] technical terminology :) which led me to assume it was designed for<BR>
+> use with motor drivers. However the mantis circuit;<BR>
+> <BR>
+> <A HREF="http://www.beam-online.com/India_'98/November5th/MantisSchem.gif">http://www.beam-online.com/India_'98/November5th/MantisSchem.gif</A>
+<BR>
+> <BR>
+> does not double the inputs/outputs, yet drives a motor directly, so I<BR>
+> assume my assumption was mistaken :)<BR>
+> My current assumption is that the reverser does not need drivers for a<BR>
+> small efficient motor, but you would want to either double it up a bit<BR>
+> or add drivers for larger or less efficient motors.<BR>
+> My question is, can someone put me in the ballpark as to what is<BR>
+> (resonably) "safe" here - I'm guessing that the reverser cicuit "as-is"<BR>
+> will drive a Namiki pager motor (or better) without problems, but for<BR>
+> something larger I might want to use those extra inverters.<BR>
+> Have I got this right? What kind of current seems OK before changes need<BR>
+> to be made?<BR>
+> <BR>
+> Second question - a troubleshooter.<BR>
+> I've breadboarded the reverser circuit, and have the outputs connected<BR>
+> to two LED's of opposed polarity (ie a low-current indicator of the<BR>
+> polarity of the output). I have the circuit powered by 3 AA's in series,<BR>
+> and the battery pack is also connected to the inputs.<BR>
+> <BR>
+> When I turn the circuit on, the first LED lights up so dimly that it<BR>
+> took me a long time to establish that it lit up at all. When I reverse<BR>
+> the circuit, the LED goes out, and the second LED turns on, bright and<BR>
+> true.<BR>
+> When the cap runs out and it reverses back, the second LED goes out, the<BR>
+> first starts again, but is still barely running.<BR>
+> My understanding is that the first LED should light up properly when the<BR>
+> circuit is not reversed (like the second one does). Instead, it might be<BR>
+> getting no signal at all and just running via the dregs of the input<BR>
+> that makes it through the 47K resistors.<BR>
+> I've tried shifting the inputs/outputs to different inverters, doubling<BR>
+> them up, and so on, but the results are the same. I think I might be<BR>
+> missing something obvious. Can someone point out my blind spot?<BR>
+> <BR>
+> (I'm trying to integrate the reverser into a photovore, and the easiest<BR>
+> way to do this would be for the cap discharge to power the reverser as<BR>
+> well as the appropriate inputs, hence the battery arrangement on my<BR>
+> breadboard)<BR>
+> <BR>
+> One last question, the reverser circuit shows both sets of inputs on the<BR>
+> left side of the 74hc240 and the outputs on the right, yet AFAICS, the<BR>
+> output of the inverters is on the left side for the second set of<BR>
+> inputs/outputs. Does it not make a difference which end you use, or is<BR>
+> the circuit wrong, or have I missed something obvious?<BR>
+<BR>
+-- <BR>
+Hey, come visit my homepage at <BR>
+<A HREF="http://www.geocities.com/Area51/Nebula/1710/">http://www.geocities.com/Area51/Nebula/1710/</A>
+<BR>
+Southpark, Mechwarrior2, V&V, Al-Qadim, and Milla Jovovich!<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,86 @@
+<HTML>
+<HEAD>
+<TITLE>PWM Motor/Light Controller</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>PWM Motor/Light Controller</H1>
+Power this project from sunlight with a
+<a href="http://www.cirkits.com/">CirKits</a>
+solar power circuit board kit.
+<p>
+
+These two schematics are variations on
+<a href="../pwm1/"><b>another</b></a> 
+PWM circuit that I designed.
+The diagrams are for 12V operation only and there are
+high side (common ground) and low side (common +12V) versions.
+The low side version of the circuit uses an N Channel FET, the
+high side version of the circuit uses a P Channel FET.
+N Channel devices tend to handle more current than P Channel devices,
+they are also less expensive.
+The high side version of the circuit is useful when one side of the
+load has to be grounded.
+<p>
+This circuit can switch a fairly high amount of current, an IRFZ34N MOSFET
+can handle over 35 Amps if connected to a proper heat sink.
+Higher power FETs, such as the IRFZ48N or IRF1010Z can be substituted if
+even larger currents are required.
+It is also possible to connect multiple FETs in parallel for
+even more current capacity.  Always use thermally conductive
+grease between the FET and the heat sink, and remember that the
+heat sink is electrically live.
+<p>
+Inductive loads (motors) may require special care since they can generate
+large voltage spikes that can damage the MOSFET.
+Replacing the 1N4002 with a fast recovery diode may help absorb the
+reverse voltage kick when driving an inductive load such as a motor.
+If you use these circuits for experiments with electric vehicles,
+be sure to install a circuit breaker in series with the battery,
+the circuit breaker should be easy to reach by the driver.
+This is especially important due to the fact that when MOSFETs fail,
+they often short out, leaving the motor on at full speed. 
+<p>
+Note that the pwm control has an opposite effect on these
+two circuits, the low side version is on with a high pin 7 output voltage
+and the high side version is on with a low output.
+<p>
+The inductor on the gate side of the power MOSFET transistor can be
+a ferrite bead or a few turns of wire wrapped around a 10 ohm, 1/4W
+resistor.  The purpose of this part is to prevent RF oscillations
+from occurring in the MOSFET circuitry.
+<p>
+Note: if the circuit does not completely turn off and on when the 10K
+potentiometer is fully left and right, replace both of the 3.9K resistors with
+3.3K resistors.
+<br>
+<H2>12V low side PWM Motor/Light Controller</H2>
+<img src="pwm2.jpg">
+<H2>12V high side PWM Motor/Light Controller</H2>
+<img src="pwm3.jpg">
+<br>
+(C) G. Forrest Cook 1999
+
+<HR>
+<a href="http://www.solorb.com/elect/pwm/"><b>Back</b></a> 
+to FC's PWM Circuits page.
+<p>
+<!--
+<a href="http://www.eklektix.com/"> 
+<img src="http://www.eklektix.com/gfc/gif/eklektixsm.gif"
+alt="Eklektix, inc" WIDTH=80 HEIGHT=21></a>
+-->
+</BODY>
+</HTML>

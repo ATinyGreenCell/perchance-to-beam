@@ -1,0 +1,234 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>06086 [alt-beam] efficient gearmotors</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #06086</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Jason -" evenflow88@&#8230;
+<BR><B>Date:</B> Wed, 15 Sep 1999 10:11:09 GMT
+<BR><B>Subject:</B> [alt-beam] efficient gearmotors
+<BR>
+<BR>
+<BR>
+	I would really like to know why in a walker that uses servo need to have a <BR>
+mechanical stop while a walker that uses a bgmicro gearmotors dont need <BR>
+it...thanks....<BR>
+<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	6087	Wed, 15 Sep 1999 21:56:33 +0800	[alt-beam] 74XXX245	<beam@&#8230;>	"Zulu" <zulu35@&#8230;>	<BR>
+<BR>
+Hello,<BR>
+<BR>
+This is Zulu here,...sorry for bothering, but i have a question for you, <BR>
+<BR>
+I just made and tested a Motor Driver using a 74hc245 chip and the results<BR>
+are as follows..<BR>
+<BR>
+(for one of the motors)<BR>
+out of the 2 inputs, when one inputs is tied to 3 volts, the motor spins in<BR>
+one direction. when the 3 volts are removed, the motor continues to spin<BR>
+for a while. if the 3 volts is applied to the other input, the motor<BR>
+stalls.<BR>
+<BR>
+curious, i connected a 2 colour LED (red/Green) to both the motor outputs.<BR>
+(the LED works this way : its has 3 leads, a ,b , and c. when a voltage is<BR>
+applied to a and b, one colour (red) will appear. when the voltage is<BR>
+applied to B and C, the other colour appears. thus, i connected A and C to<BR>
+the outputs, while B went to gnd) when i repeated the test, i obtained this<BR>
+result. the LED turns red when the output connected to A is enabled. then,<BR>
+heres the funny part. when i enable the output to C and disabled the output<BR>
+to A, the LED turned orange (both the red and Green portions of the LED<BR>
+were turned on) for a period of time before changing to green.<BR>
+<BR>
+both the drivers on the 245 acted the same way. is this normal, or is there<BR>
+something that i'm missing here?<BR>
+<BR>
+<BR>
+also, thanks for the help on the monocore head , Z bridge and on how to<BR>
+convert images to *.gif formats... i owe you one.. :P<BR>
+<BR>
+hope you can help .. :)<BR>
+<BR>
+rdgs<BR>
+Zulu<BR>
+<BR>
+ <BR>
+	<BR>
+	6088	Wed, 15 Sep 1999 07:31:42 -0700	[alt-beam] Re: 74XXX245	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	Probably a case of the floating input syndrome. Just attach 3.3M resistors<BR>
+(or any other large value) between the inputs and ground. When you apply 3V,<BR>
+the input will be at logic one and when you remove 3V the input will be at<BR>
+logic zero instead of floating around in never never land. <BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Zulu [SMTP:zulu35@&#8230;]<BR>
+> Sent: Wednesday, September 15, 1999 6:57 AM<BR>
+> To: beam@&#8230;<BR>
+> Subject: 74XXX245<BR>
+> <BR>
+> <BR>
+> Hello,<BR>
+> <BR>
+> This is Zulu here,...sorry for bothering, but i have a question for you, <BR>
+> <BR>
+> I just made and tested a Motor Driver using a 74hc245 chip and the results<BR>
+> are as follows..<BR>
+> <BR>
+> (for one of the motors)<BR>
+> out of the 2 inputs, when one inputs is tied to 3 volts, the motor spins<BR>
+> in<BR>
+> one direction. when the 3 volts are removed, the motor continues to spin<BR>
+> for a while. if the 3 volts is applied to the other input, the motor<BR>
+> stalls.<BR>
+> <BR>
+> curious, i connected a 2 colour LED (red/Green) to both the motor outputs.<BR>
+> (the LED works this way : its has 3 leads, a ,b , and c. when a voltage is<BR>
+> applied to a and b, one colour (red) will appear. when the voltage is<BR>
+> applied to B and C, the other colour appears. thus, i connected A and C to<BR>
+> the outputs, while B went to gnd) when i repeated the test, i obtained<BR>
+> this<BR>
+> result. the LED turns red when the output connected to A is enabled. then,<BR>
+> heres the funny part. when i enable the output to C and disabled the<BR>
+> output<BR>
+> to A, the LED turned orange (both the red and Green portions of the LED<BR>
+> were turned on) for a period of time before changing to green.<BR>
+> <BR>
+> both the drivers on the 245 acted the same way. is this normal, or is<BR>
+> there<BR>
+> something that i'm missing here?<BR>
+> <BR>
+> <BR>
+> also, thanks for the help on the monocore head , Z bridge and on how to<BR>
+> convert images to *.gif formats... i owe you one.. :P<BR>
+> <BR>
+> hope you can help .. :)<BR>
+> <BR>
+> rdgs<BR>
+> Zulu<BR>
+<BR>
+ <BR>
+	<BR>
+	6089	Wed, 15 Sep 1999 10:01:49 -0600	[alt-beam] Re: 74XXX245	beam@&#8230;	Dave Hrynkiw <dave@&#8230;>	At 07:56 AM 9/15/99 , Zulu wrote:<BR>
+>out of the 2 inputs, when one inputs is tied to 3 volts, the motor spins in<BR>
+>one direction. when the 3 volts are removed, the motor continues to spin<BR>
+>for a while. if the 3 volts is applied to the other input, the motor<BR>
+>stalls.<BR>
+<BR>
+.<BR>
+.<BR>
+.<BR>
+<BR>
+<BR>
+>then,<BR>
+>heres the funny part. when i enable the output to C and disabled the output<BR>
+>to A, the LED turned orange (both the red and Green portions of the LED<BR>
+>were turned on) for a period of time before changing to green.<BR>
+><BR>
+>both the drivers on the 245 acted the same way. is this normal, or is there<BR>
+>something that i'm missing here?<BR>
+<BR>
+<BR>
+It stems from the fact that you're only putting a logic signal to one of <BR>
+the gates and leaving the other one "floating". Floating refers to not <BR>
+having a definite "high" or "low" signal, allowing it to "float" between <BR>
+the two without any definite state. WHen you power the 245 from <BR>
+complimentary neurons on a microcore, one is DEFINITELY LOW or DEFINITELY <BR>
+HIGH (ie: low=gnd, high=+3v) - no floating about it!<BR>
+<BR>
+One way to fix this is with "pull up" or "pull down" resistors. Use around <BR>
+1Meg connected to +3 or Gnd. Connected to +3V, it's a "Pull up" (pulling <BR>
+the input up to +3), alternately, connected to gnd, it's a "pull down". <BR>
+This puts a default logic condition to the gate.<BR>
+<BR>
+Now, if you want to over-ride this condition, just use a resistance <BR>
+substantially lower going to the other polarity. Ie: if the gate has a <BR>
+pull-up resistor, and you want it now be low, use a 47k resistor connected <BR>
+to ground to "pull it low". Or don't use a resistor at all. Since this will <BR>
+make the gate "see" much more of a ground signal than the +3V it had with <BR>
+the pull-up resistor, it'll change states, no questions about it!<BR>
+<BR>
+There - hope that helped!<BR>
+<BR>
+Regards,<BR>
+Dave<BR>
+<BR>
+---------------------------------------------------------------<BR>
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_. Yes,<BR>
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<BR>
+2 vowels. Pronounciation? _SMITH_".<BR>
+<A HREF="http://www.solarbotics.com">http://www.solarbotics.com</A>
+ <BR>
+<BR>
+ <BR>
+	<BR>
+	6090	Wed, 15 Sep 1999 09:51:17 -0600	[alt-beam] Re: efficient gearmotors	beam@&#8230;	Dave Hrynkiw <dave@&#8230;>	At 04:11 AM 9/15/99 , Jason - wrote:<BR>
+>I would really like to know why in a walker that uses servo need to have a <BR>
+>mechanical stop while a walker that uses a bgmicro gearmotors dont need <BR>
+>it...thanks....<BR>
+<BR>
+<BR>
+It all depends on the physical layout of the motors on the walker. You will <BR>
+notice that many of Mark's walkers have stops arranged to hit the legs (ie: <BR>
+Stryder), and many others don't (ie: Walkman).<BR>
+<BR>
+In general, if you can expect gravity to help pull the motor leg into the <BR>
+appropriate position, you don't need the stops. With Walkman, it's the <BR>
+angle of the motor in respect to the horizontal surface that does this. <BR>
+Same with many of his later "Unibug" walkers. With some, the front leg <BR>
+motor is all lift (which gravity pulls the body back down - natural <BR>
+assist), and the rear is all thrust, and requires stops and/or springs to <BR>
+assist going back into neutral position).<BR>
+<BR>
+Take a close look of the pics of Mark's bots - you'll see it.<BR>
+<BR>
+BTW - sorry to all about the lack of web update. Be assured that I'm <BR>
+working on it on a daily basis, and the totally new site will be up in a <BR>
+week or two.<BR>
+<BR>
+Regards,<BR>
+Dave<BR>
+<BR>
+---------------------------------------------------------------<BR>
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_. Yes,<BR>
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<BR>
+2 vowels. Pronounciation? _SMITH_".<BR>
+<A HREF="http://www.solarbotics.com">http://www.solarbotics.com</A>
+ <BR>
+<BR>
+ <BR>
+	<BR>
+	6091	Wed, 15 Sep 1999 16:24:23 -0300	[alt-beam] Re: efficient gearmotors	alt-beam@egroups.com	michael.hirtle@&#8230; (Michael Hirtle)	Walker that use hacked servos don't need it but since the servos have a<BR>
+mecanical stop they are stuck with it<BR>
+<BR>
+Jason - wrote:<BR>
+<BR>
+> I would really like to know why in a walker that uses servo need to have a<BR>
+> mechanical stop while a walker that uses a bgmicro gearmotors dont need<BR>
+> it...thanks....<BR>
+><BR>
+> ______________________________________________________<BR>
+><BR>
+> ------------------------------------------------------------------------<BR>
+> MyPoints-Free Rewards When You're Online.<BR>
+> Start with up to 150 Points for joining!<BR>
+> <A HREF="http://clickhere.egroups.com/click/805">http://clickhere.egroups.com/click/805</A>
+<BR>
+><BR>
+> eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+> <A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

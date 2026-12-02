@@ -1,0 +1,226 @@
+High Fidelity FM Stereo Modulator Circuit
+Radio Free-Association
+(C) G. Forrest Cook Jul 6, 1998
+http://www.solorb.com/elect
+email: cook @...
+
+Oct 31, 1998 (boo) revision C-1
+This document was revised Apr 14, 1999
+Jun 21, 1999, comments added to the end of this file.
+
+Overview
+This circuit is used to generate an FM stereo modulation signal for
+use with FM broadcast transmitters.  First, a little history, FM stereo
+was created after FM mono had already been established and is a modulation
+method that remains backwards compatible with the FM mono signal.
+As with B&W and color TV, the backwards compatibility came at the cost of
+complexibility and lower signal quality, that is sometimes the price you
+have to pay for compatibility.  Credit for some of ideas with this modulator
+circuit should go to M. Weiss who published schematics for his home built
+FM stereo station on the world wide web.  Credit should also go to the author
+of Xcircuit, a real nice schematic drawing package that runs under Linux.
+Howard Berlin's book, "Design of Active Filters" came in handy for the audio
+LP filter design.
+
+This is a fairly advanced construction project, an audio frequency
+oscilloscope and voltmeter are essential for proper alignment and a
+calibrated variable frequency sine wave oscillator or an oscillator
+and a frequency counter is also necessary.
+
+FM Modulation Theory
+To broadcast a stereo signal as mono on an FM mono transmitter, it is
+necessary to sum the left and right channels to make mono then use the
+signal to modulate the FM signal at audio frequencies.  This will be called
+the L+R baseband signal.  The stereo modulation technique takes the L+R
+signal and adds an inaudible 38Khz subcarrier which is modulated by an
+L-R signal.  Another signal, an inaudible steady 19Khz "pilot tone" is added
+to the mix, this is used to activate the receiver's stereo decoder
+circuit.  The 38Khz signal is a supressed carrier 38Khz wave that is AM
+modulated by the L-R signal.  The receiver decodes the 38Khz L-R signal
+and the baseband L+R signal and sends them into a stereo matrix decoder
+that splits them back into their composite L and R signals, plus noise
+and minus a lot of high frequencies.  A pre-emphasis filter is used to
+boost the higher audio frequencies before going into the transmitter.
+The idea is to boost the highs before transmission and then reduce them
+back to normal in the receiver, that improves the signal to noise ratio
+since most of the noise is concentrated in the higher frequencies.
+There are different pre-emphasis curves used in the US and Europe,
+
+FM Stereo Generator Audio Front End Theory
+This front end circuit replaces the earlier limiter circuit, the limiter
+was too limiting and caused unnecessary distortion.  The newer circuit
+does not clip but has indicators that can be set to blink when the input
+level approaches a level where the modulator will distort.
+The signal enters the modulator and passes through an RLC filter that removes
+any stray RF from the audio inputs.  The 10K potentiometers adjust the
+audio input level for each channel.  The potentiometers should be
+mounted on the front of the circuit enclosure, they will need adjustment
+during normal operation.  The switch selects an input from the audio
+source or the test tone oscillators.  U10A provides a high input impedance
+and buffers the input signal to provide a constant impedance for the following
+pre-emphasis circuit.  The 10K resistor in parallel with the 0.01uF capacitor
+provide pre-emphasis.  The 0.01uF capacitor may be adjusted to change the
+treble content in the signal, this value was chosen by ear.  IC U10B amplifies
+the signal to provide enough drive for the following low-pass circuit.  The
+signal from U10B is also sent to U11A which amplifies it to a level suitable
+for driving the LED pair.  A dual color 2 pin LED may be used for the two LEDs
+and makes a nice looking clipping display.
+
+FM Stereo Generator Audio Low Pass / Notch Filter Schematic Theory
+There are two identical stages in the audio filter section, one for each
+channel, only the first channel will be discussed.  Op-amp U8A is a 2 pole
+low pass filter that is set to roll the signal off at around 15Khz.  The
+10mh/0.005uF parallel resonant circuit is used to notch out any 19khz
+signals that may come in from the audio input.  This is necessary to eliminate
+beat frequencies that would be caused by combining 19khz with the stereo
+pilot signal.  U8B is a second 2 pole low pass filter that is also set to
+roll off at 15Khz.  To adjust the filter, connect a variable frequency
+oscillator to the input 10K resistor on U8A and observe the output of U8B
+(pin 7) on a scope, the filter should roll off gradually around 15Khz and
+have a deep dip at 19khz, trim The 0.005 uF capacitor on the notch filter
+for an exact dip at 19khz on the output of U8B.  Adjust the other channel
+the same way.  The power supply isolation circuitry is very straightforward,
+the R/C circuits are used to isolate power supply noise from the various
+stages in the circuit nad the 10uh/0.001uf input filter keeps RF out of the
+circuit.
+
+FM Stereo Generator Stereo Matrix Schematic Theory
+This is the heart of the FM stereo modulator.  U5B is a mixer circuit
+that sums Left, Right, the 19Khz tone, and the 38Khz modulated signal.
+The output of U5B is sent through an RF filter that keeps RF from
+nearby transmitters from getting back into the circuit and generally
+messing things up.  U5A is a differential circuit that takes Left and
+Right and produces the L-R difference signal.  The L-R signal is fed
+into one of the two signal inputs of the LM1496N balanced modulator IC,
+U7.  The 38Khz sine wave signal is fed into the other input of U7.
+The amplitude modulated 38Khz signal shows up on pin 12 of U7 where it is
+fed into a dual pi section low pass filter, this removes the unneeded
+harmonics of 38Khz from the signal and keeps your transmitter from
+splattering across the band.  The additional 76Khz trap filter lowers
+the level of the 76Khz harmonic that can cause high pitch tones to
+appear on the received signal.  U6A is used as a signal buffer for
+the filter stage and the 100K pot is used to set the 38Khz mix level.
+The 50K pot on u7 is used to null out the 38Khz carrier on the balanced
+mixer.  The 8V zener diode is used as a voltage regulator to turn
+the -12v supply into -8V for U7.  U6B is unused.
+
+FM Stereo Generator Oscillator Schematic Theory
+Op-amps U1A and U1B are configured as test-tone triangle wave oscillators,
+they both feed into RC low pass networks to remove extra harmonics and
+smooth the waveforms into a near sine wave shape.  The two test tones
+should be different frequencies in the 1 to 5 Khz range and are used
+for verification and alignment purposes.
+The test tone oscillators may be left out of the circuit completely but
+they are very handy for alignment and checking transmitter functionality.
+IC U3 is used to generate a 38Khz signal.  The 25pf and 56pf capacitors
+on the 38Khz crystal may need tweaking to get the circuit to oscillate,
+depending on the crystal manufacturer.  The 38Khz square wave signal is
+buffered by U3C and then sent across a parallel resonant circuit to remove the
+harmonics and produce a pure sine wave, that is buffered  by U2A.  A scope
+should be connected to U2A pin 1 and the value of the 0.0015uF capacitor
+should be adjusted for a peak reading.  A parallel combination of capacitors
+may be used for the 0.0015uF part, one of them can be a 30-300pf trimmer.
+U3D is used to buffer the 38Khz square wave, the 1k resistor and 220
+pF capacitor are used to remove spikes that screw up the operation of
+the flip-flop, U4A.  U4A is wired to divide the 38Khz signal by 2 to produce
+a 19Khz square wave signal.  The 19Khz square wave signal is sent through
+a parallel resonant circuit to produce a 19Khz sine wave on the output of
+buffer U2B, the 0.005uf capacitor should also be trimmed in value like the
+0.0015uF capacitor above.  The NE5532 op amps are important here, other
+op-amps may limit the bandwidth and distort the sine wave, that would
+add harmonics to the output signal and cause transmitter splatter.
+I tried a few standard op-amps here and the output changed from a sine wave
+to a triangle wave with extra harmonics, not good.  The alignment of the
+two tuned circuits is critical, to determine the resonant points of the
+circuits, remove the crystal and put an audio signal from a test generator
+into U3A pins 1 and 2, adjust the oscillator around the 38khz frequency
+and observe the peak on the outputs of U2A and U2B, adjust the tuned circuits
+until the peaks are at the right frequencies.
+
+Alignment
+Connect the modulator's output to your mono transmitter's input, send the
+transmitter's output to a dummy load.  Start with the transmitter input
+level (external to this circuit) at midpoint, adjust the 38Khz and 19khz mix
+levels to off.  Adjust the oscillator tuned circuit capacitors for a peak
+output level, verify an approximately +/- 2V peak wave on the 38Khz sine wave
+output (U2A-1) and a +/- 1V peak wave on the 19Khz sine wave output (U2B-7).
+Switch the input to the test tone oscillators and adjust both oscillators
+so that the level of the tone on the output is 500mv p-p.  The output of
+the low pass filters should be approximately 1.2V p-p.  Turn off the test
+tone oscillators and turn the input levels all the way down.  Turn the 38Khz
+mix level to 50%.  Connect the scope to U6 pin 6 and adjust the carrier null
+50K pot on U7 for a minimum waveform.  Turn the 38Khz mix level back to
+zero.  Play full frequency music into the inputs, adjust the outputs of U10B
+& U12B for +/- 300mv output peaks.  Adjust the LED level pots so the LEDs just
+blink on.  Listen to the signal on a good receiver, use headphones if possible.
+Adjust the transmitter input 10-20% below where any audible distortion
+is heard in the receiver.  Adjust the 19Khz level up until the receiver stereo
+light comes on, turn the level up another 10% or so.  Adjust the 38Khz level
+up until the sound becomes clear stereo.  Change the input to the 2 audio
+tones, adjust the 38Khz level for best channel seperation.  There should
+be a "sweet spot" where the two tones are widely seperated and the distortion
+is at a minimum.  Switch the input back to loud, busy music.  Fine tune the
+levels by doing all of the adjustments again.  The output should sound very
+clean and should not make distortion on music with large peaks.  Compare the
+received signal level from your transmitter to the level of a commercial
+station, two should be similar in volume.  The modulator should be adjusted
+so that it can be driven quite hard before distortion is audible on the
+receiver.  The 76Khz null filter shoud be adjusted by turning the audio
+inputs off and listening to the empty signal on a receiver while using
+headphones.  Listen for the high pitched tone and dip the level by
+adjusting the variable capacitor.  With the excepton of the oscillator
+peaking, all of the alignment steps should be repeated to fine tune the
+circuit, there should be a "sweet spot" on all of the settings where the
+distortion is minimal, the levels are right, and no high pitched tones are
+audible.  The peak levels shown on the schematics are maximum values not
+to be exceeded.  It is a good idea to verify proper operation on a number
+of different receivers, if possible.  The Sony digital tuned sports stereo
+walkman radios make excellent diagnostic receivers and sound great if used
+with decent headphones.
+
+Construction notes:
+That is about it for the modulator theory, be sure to build the circuit in a
+seperate metal box and use a well regulated linear power supply.  Use high
+quality shielded cable for all signal paths outside of the box and avoid
+poorly shielded audio cables such as those sold by some chain electronics
+stores.
+
+Some notes on parts:
+The NE5532 chips are high gain-bandwidth parts that are specifically
+designed for audio use, conventional op-amps will not work right in
+this circuit.  The 5532 will pass the 38Khz signals and has low noise.
+National Semiconductor makes a pin compatible op-amp, the LM833N which
+claims to be a suitable replacement for the harder to find 5532, I have
+not yet tried the LM833N in this circuit but it is likely to work.
+There are reports back from one guy that the LM833N works in this circuit
+but it is necessary to have a small (approx 27pf) capacitor between
+the outputs and - inputs to prevent oscillations.  If you use this part,
+be sure to scope out the circuit with a fast scope, harmonics are a no-no.
+There may be newer op-amps available from such chip companies as
+Linear Technology and Burr Brown, if you have success with other
+parts, please email me and I will include the part numbers in this
+document.  The NE5532 is available in the US from Jameco, www.jameco.com,
+1-800-831-4242, I have no affiliation with Jameco but have had good
+luck ordering parts.  The 10mh coils are available from Digi-key,
+www.digikey.com, 1-800-digi-key, part number TK4324-ND, manufacturer: Toko.
+The 38Khz crystal is a miniature cylindrical part, similar to the crystals
+used on the common "Ramsey" FM stereo transmitters.  An outfit called
+"DC Electronics" in the US sells the crystals, or you can canibalize one from
+a Ramsey kit if you are upgrading anyway.  Another method of generating
+38Khz and 19Khz is to use a higher frequency crystal and a 4060 CMOS
+oscillator/divider circuit.  It is a good idea to verify the values
+of resistors across channels to assure that they are close in value,
+this keeps the signal balance even.
+
+Battery operation is possible using a pair of 12V gell cells.  A 12V to 12V
+DC to DC converter rated at about 300ma output can be used to convert +12V
+to -12V so the circuit can be run from a single 12V source.
+
+Phasing and Stereo Seperation?
+The stereo seperation may be imporved by adding a phase adjust circuit
+to the 19Khz sine wave, I have not tried this yet, but it makes sense
+that it would help because the 19khz pilot is used to decode the stereo
+signal on the receiver end.
+It has also been suggested that the low pass filter coming out of the
+1496 can cause phase changes that affect stereo seperation.  It may be
+possible to modify this filter to help out with this problem.

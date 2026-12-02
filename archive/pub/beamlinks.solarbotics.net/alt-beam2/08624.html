@@ -1,0 +1,356 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>08624 [alt-beam] Motors</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #08624</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Ben Kirk" beambotbuilder@&#8230;
+<BR><B>Date:</B> Tue, 28 Dec 1999 22:57:09 GMT
+<BR><B>Subject:</B> [alt-beam] Motors
+<BR>
+<BR>
+<BR>
+	I am thinking of purchasing a few 3v motors from Jameco. I would like to <BR>
+know if anyone else has purchased these before. I want to use them for a <BR>
+walking BEAM bot. Will they work?<BR>
+<BR>
+Thanks,<BR>
+Ben<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	8625	Tue, 28 Dec 1999 15:16:38 -0800	[alt-beam] BEAM SONICS	beam <beam@&#8230;>, Bruce Robinson <Bruce_Robinson@&#8230;>	Wilf Rigter <rigter@&#8230;>	<BR>
+--------------277A511D309C5B0FB29EBE5C<BR>
+content-transfer-encoding: 7bit<BR>
+<BR>
+Hello everyone,<BR>
+<BR>
+I have been corresponding with Bruce Robinson on the subject of analog<BR>
+counters and this has developed into the attached article and circuit.<BR>
+<BR>
+So with my best wishes for the new year to all<BR>
+<BR>
+enjoy!<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+BEAM SONICS 101<BR>
+wilf rigter 12/99<BR>
+<BR>
+Hello everyone,<BR>
+<BR>
+Goodbye to BEAM silence in 20th and say hello to BEAM sonics in the 21th<BR>
+century!<BR>
+<BR>
+The SONIC circuit is a sound processor which generates a chirp if it<BR>
+receives several chirps (or other sound packets) from external sources<BR>
+like other chirpers or human whistles.<BR>
+<BR>
+It's function is based on a concept by Bruce Robinson and it is one of<BR>
+those projects that is looking for a "killer application".<BR>
+<BR>
+In the mean time this article is presented here for your enjoyment, for<BR>
+discussion and a test platform of related ideas eg adding sound sensing<BR>
+and sound processing to a beam bot.<BR>
+<BR>
+The project combines several typical BEAM subsystems and components<BR>
+which have been used for many other applications. The circuit uses a<BR>
+single 74HC14 available from Solarbotics, etc. and a handful of other<BR>
+parts readily available from Radio Shack making it easy to get started.<BR>
+Unlike the SMART HEAD which required careful fine tuning to get results,<BR>
+the SONIC circuit component values are not particularly critical and you<BR>
+may substitute or adjust values to suit. This will change some circuit<BR>
+parameters but nothing's going to "hang up" and cause frustration.<BR>
+<BR>
+As shown in the attached schematic, a electret microphone signal is<BR>
+increased by a factor of about 2000 with two AC coupled transistor<BR>
+amplifiers (Q1-2). The small coupling capacitors provide a high pass<BR>
+filter function which strips off any low frequency "rumble" sound and<BR>
+vibration which could cause problems for example on a moving robot.<BR>
+<BR>
+MICROPHONE AMPLIFIER<BR>
+<BR>
+The microphone amplifier is a sound receiver, sensitive enough to pick<BR>
+up a low level sound, ie chirper/beeper, 5 or 6 ft away. Clapping your<BR>
+hands or whistling can be easily be detected 15 or 20ft away. When the<BR>
+microphone detects a chirp or a whistle, the pre-amp output is a complex<BR>
+sound waveform with a mix of analog and clipped signals. This output<BR>
+signal is large enough to drive the following level detector stage.<BR>
+<BR>
+SOUND LEVEL DETECTOR<BR>
+<BR>
+The next section of the SONIC circuit uses a AC coupled Schmitt trigger<BR>
+(Nv neuron) as a threshold detector which processes the amplitude<BR>
+information of the incoming sound. Triggered by any sound pulse with an<BR>
+envelop above a minimum level, the Nv output is a clipped digital<BR>
+waveform with a duration and frequency of the incoming sound pulse.<BR>
+<BR>
+SOUND DURATION DETECTOR<BR>
+<BR>
+The following Nu neuron stage is a dual time constant integrator which<BR>
+sets a threshold for the minimum duration of and the minimum delay<BR>
+between sound pulses. The Nu filters clicks and noise pulses shorter<BR>
+than 10ms from the incoming sound. The Nu stage produces a single<BR>
+positive output pulse which is at least 10ms and as long as the duration<BR>
+of the incoming sound pulse.<BR>
+<BR>
+Resistor RA, in series with diode D1 and in parallel with resistor RD,<BR>
+sets the Nu "attack" time ie the minimum required input pulse duration.<BR>
+The parallel resistor RD sets the Nu "decay" time which determines the<BR>
+minimum Nu output pulse duration and therefore the minimum delay between<BR>
+incoming sound pulses. Values of RA and RD are nominally 100K. In<BR>
+general, RA is equal or smaller than RD but values can be adjusted to<BR>
+suit.<BR>
+<BR>
+CHARGE PUMP<BR>
+<BR>
+The following charge pump (diode dump) circuit uses the positive edge of<BR>
+the Nu output pulse to transfer a single charge on the charge capacitor<BR>
+(CC) through D3. The charge on CC is reset on the negative edge of the<BR>
+Nu output pulse through D2. This way discrete pulses are transferred on<BR>
+the rising Nu output which can be counted by the following charge<BR>
+counter.<BR>
+<BR>
+ANALOG COUNTER<BR>
+<BR>
+The analog charge counter ciruit is closely related to the classic CMOS<BR>
+oscillator. It is used to accumulate discrete charges from the charge<BR>
+pump on capacitor CA until the voltage on CA crosses the input trigger<BR>
+level of the Schmitt trigger. When that happens the counter circuit<BR>
+output rapidly changes to the active state, and just like a standard<BR>
+CMOS oscillator, uses positive feedback from the non-inverting output to<BR>
+dump the charge on CA through the 74HC14 input protection diodes. Next<BR>
+CA start to rapidly charge in the reverse direction through D4 and the<BR>
+1M resistor with negative feedback from the invering output. When the<BR>
+voltage on CA crosses the lower trigger level, the active outputs are<BR>
+terminated and the charge on CA is again dumped through the 74HC14 input<BR>
+diodes and the counter is "reset" (CA charge is zero).<BR>
+<BR>
+The number of charges required to trigger the charge counter is set by<BR>
+the ratio of the charge cap CC (0.1uF) and the accumulator cap (CA<BR>
+(1.0uF) as well as the Schmitt input threshold. In this SONIC circuit,<BR>
+that number is arbitrarily set to 6 which makes the circuit act as a<BR>
+divide by 6 counter, generating one output pulse for every six input<BR>
+pulses.<BR>
+<BR>
+The counter divider ratio can be adjusted by changing the ratio of the<BR>
+two capacitor values. The charge counter active output pulse duration is<BR>
+set by the 1M resistor which can be changed to other values if required.<BR>
+<BR>
+COUNTER MODULATING<BR>
+<BR>
+The optional PD is a green LED or photodiode which provides a reverse<BR>
+bias leakage current to charge capacitor CA causing the counter to<BR>
+dynamically change divider ratio (modulus) with time and light level<BR>
+requiring fewer pulses to trigger in brighter light. This tends to make<BR>
+SONIC circuits more active in brighter light. If used on bots this may<BR>
+be also used to influence group behaviour since the frequency of chirps<BR>
+in a group will increase exponentially with group size and light level.<BR>
+<BR>
+SOUND TRANSMITTER<BR>
+<BR>
+The beeper circuit is a conventional gated Schmitt trigger oscillator<BR>
+plus inverting buffer with a piezo element driven by the push-pull<BR>
+outputs at an equivalent 10Vpp signal level. The RC components may be<BR>
+adjusted to set the oscillator frequency to the piezo resonant frequency<BR>
+to maximize the sound volume.<BR>
+<BR>
+APPLICATIONS<BR>
+<BR>
+The charge counter generates complementary outputs used here to echo a<BR>
+sound chirp after hearing six incoming chirps but which can be used for<BR>
+many other things like halting or reversing a bot . With the PD<BR>
+installed, at low light level and with no input sound pulses, the charge<BR>
+counter self-generates a chirp after a relatively long time. (Who says<BR>
+you can't divide by zero!) In bright light the SONIC circuit<BR>
+self-generates chirps more frequently and triggers after fewer input<BR>
+sound pulses making the circuit more active and contributing more to<BR>
+communal chirping.<BR>
+Bots may be halted when the level of communal chirping increases beyond<BR>
+a certain level in bright light, happy to bask in the light and chirp<BR>
+away.<BR>
+<BR>
+In a colony of chirpers, SONIC transmitters could be tuned to notes of<BR>
+the musical scale. I would expect some unusual emergent sounds to occur<BR>
+including the sponaneous generation of BEAM MUSIC (which perhaps only a<BR>
+Beamer could enjoy).<BR>
+<BR>
+As I write this, the SONIC project is breadboarded on a workbench 20 ft<BR>
+away and with a couple of short whistles I get a nice "I'm alright,<BR>
+you're alright" chirp in response, so I know it's safe for me to<BR>
+recommend you build this circuit yourself and end the silence of the<BR>
+bots .....<BR>
+<BR>
+enjoy!<BR>
+<BR>
+wilf<BR>
+<BR>
+[Image]<BR>
+<BR>
+<BR>
+--------------277A511D309C5B0FB29EBE5C<BR>
+boundary="------------B933799ADA1773DCE3CC9E1B"<BR>
+<BR>
+<BR>
+--------------B933799ADA1773DCE3CC9E1B<BR>
+content-transfer-encoding: 7bit<BR>
+<BR>
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en"><BR>
+<html><BR>
+Hello everyone,<BR>
+<p>I have been corresponding with Bruce Robinson on the subject of analog<BR>
+counters and this has developed into the attached article and circuit.<BR>
+<p>So with my best wishes for the new year to all<BR>
+<p>enjoy!<BR>
+<p>wilf<BR>
+<br>&nbsp;<BR>
+<p>BEAM SONICS 101<BR>
+<br>wilf rigter 12/99<BR>
+<p>Hello everyone,<BR>
+<p>Goodbye to BEAM silence in 20th and say hello to BEAM sonics in the<BR>
+21th century!<BR>
+<p>The SONIC circuit is a sound processor&nbsp; which generates a chirp<BR>
+if it receives several chirps (or other sound packets) from external sources<BR>
+like other chirpers or human whistles.<BR>
+<p>It's function is based on a concept by Bruce Robinson and it is one<BR>
+of those projects that is looking for a "killer application".<BR>
+<p>In the mean time this article is presented here for your enjoyment,<BR>
+for discussion and a test platform of related ideas eg adding sound sensing<BR>
+and sound processing to a beam bot.<BR>
+<p>The project combines several typical BEAM subsystems and components<BR>
+which have been used for many other applications. The circuit uses a single<BR>
+74HC14 available from Solarbotics, etc. and a handful of other parts readily<BR>
+available from Radio Shack making it easy to get started. Unlike the SMART<BR>
+HEAD which required careful fine tuning to get results, the SONIC circuit<BR>
+component values are not particularly critical and you may substitute or<BR>
+adjust values to suit. This will change some circuit parameters but nothing's<BR>
+going to "hang up" and cause frustration.<BR>
+<p>As shown in the attached schematic, a electret microphone signal is<BR>
+increased by a factor of about 2000 with two AC coupled transistor amplifiers<BR>
+(Q1-2). The small coupling capacitors provide a high pass filter function&nbsp;<BR>
+which strips off any low frequency "rumble" sound and vibration which could<BR>
+cause problems for example on a moving robot.<BR>
+<p>MICROPHONE AMPLIFIER<BR>
+<p>The microphone amplifier is a sound receiver, sensitive enough to pick<BR>
+up a low level sound, ie&nbsp; chirper/beeper, 5 or 6 ft away. Clapping<BR>
+your hands or whistling can be easily be detected 15 or 20ft away. When<BR>
+the microphone detects a chirp or a whistle, the pre-amp output is a complex<BR>
+sound waveform with a mix of analog and clipped signals. This output signal<BR>
+is large enough to drive the following level detector stage.<BR>
+<p>SOUND LEVEL DETECTOR<BR>
+<p>The next section of the SONIC circuit uses a AC coupled Schmitt trigger<BR>
+(Nv neuron) as a threshold detector which processes the amplitude information<BR>
+of the incoming sound. Triggered by any sound pulse with an envelop above<BR>
+a minimum level, the Nv output is a clipped digital waveform with a duration<BR>
+and frequency of the incoming sound pulse.<BR>
+<p>SOUND DURATION DETECTOR<BR>
+<p>The following Nu neuron stage is a dual time constant integrator which<BR>
+sets a threshold for the minimum duration of and the minimum delay between<BR>
+sound pulses. The Nu filters clicks and noise pulses shorter than 10ms<BR>
+from the incoming sound. The Nu stage produces a single positive output<BR>
+pulse which is at least 10ms and as long as the duration of the incoming<BR>
+sound pulse.<BR>
+<p>Resistor RA, in series with diode D1 and in parallel with resistor RD,<BR>
+sets the Nu "attack" time ie the minimum required input pulse duration.<BR>
+The parallel resistor RD sets the Nu "decay" time which determines the<BR>
+minimum Nu output pulse duration and therefore the minimum delay between<BR>
+incoming sound pulses. Values of RA and RD are nominally 100K. In general,<BR>
+RA is equal or smaller than RD but values can be adjusted to suit.<BR>
+<p>CHARGE PUMP<BR>
+<p>The following charge pump (diode dump) circuit uses the positive edge<BR>
+of the Nu output pulse to transfer a single charge on the charge capacitor<BR>
+(CC) through D3. The charge on CC is reset on the negative edge of the<BR>
+Nu output pulse through D2. This way discrete pulses are transferred on<BR>
+the rising Nu output which can be counted by the following charge counter.<BR>
+<p>ANALOG&nbsp; COUNTER<BR>
+<p>The analog charge counter ciruit is closely related to the classic CMOS<BR>
+oscillator.&nbsp; It is used to accumulate discrete charges from the charge<BR>
+pump on capacitor CA until the voltage on CA crosses the input trigger<BR>
+level of the Schmitt trigger. When that happens the counter circuit output<BR>
+rapidly changes to the active state, and just like a standard CMOS oscillator,<BR>
+uses positive feedback from the non-inverting output to dump the charge<BR>
+on CA through the 74HC14 input protection diodes.&nbsp; Next CA start to<BR>
+rapidly charge in the reverse direction through D4 and the 1M resistor<BR>
+with negative feedback from the invering output. When the voltage on CA<BR>
+crosses the lower trigger level, the active outputs are terminated and<BR>
+the charge on CA is again dumped through the 74HC14 input diodes and the<BR>
+counter is "reset" (CA charge is zero).<BR>
+<p>The number of charges required to trigger the charge counter is set<BR>
+by the ratio of the charge cap CC (0.1uF) and the accumulator cap (CA (1.0uF)<BR>
+as well as the Schmitt input threshold. In this SONIC circuit, that number<BR>
+is arbitrarily set to 6 which makes the circuit act as a divide by 6 counter,<BR>
+generating one output pulse for every six input pulses.<BR>
+<p>The counter divider ratio can be adjusted by changing the ratio of the<BR>
+two capacitor values. The charge counter active output pulse duration is<BR>
+set by the 1M resistor which can be changed to other values if required.<BR>
+<p>COUNTER MODULATING<BR>
+<p>The optional PD is a green LED or photodiode which provides a reverse<BR>
+bias leakage current to charge capacitor CA&nbsp; causing&nbsp; the counter<BR>
+to dynamically change divider ratio (modulus) with time and light level<BR>
+requiring fewer pulses to trigger in brighter light. This tends to make<BR>
+SONIC circuits&nbsp; more active in brighter light. If used on bots this<BR>
+may be also used to influence group behaviour since the frequency of chirps<BR>
+in a group will increase exponentially with group size and light level.<BR>
+<p>SOUND TRANSMITTER<BR>
+<p>The beeper circuit is a conventional gated Schmitt trigger oscillator<BR>
+plus inverting buffer with a piezo element driven by the push-pull outputs<BR>
+at an equivalent 10Vpp signal level. The RC components may be adjusted<BR>
+to set the oscillator frequency to the piezo resonant frequency to maximize<BR>
+the sound volume.<BR>
+<p>APPLICATIONS<BR>
+<p>The charge counter generates complementary outputs used here to echo<BR>
+a sound chirp after hearing six incoming chirps but which can be used for<BR>
+many other things like halting or reversing a bot . With the PD installed,<BR>
+at low light level and with no input sound pulses, the charge counter self-generates<BR>
+a chirp after a relatively long time. (Who says you can't divide by zero!)<BR>
+In bright light the SONIC circuit self-generates chirps more frequently<BR>
+and triggers after fewer input sound pulses making the circuit&nbsp; more<BR>
+active and contributing more to communal chirping.<BR>
+<br>Bots may be&nbsp; halted when the level of communal chirping increases<BR>
+beyond a certain level in bright light, happy to bask in the light and<BR>
+chirp away.<BR>
+<p>In a colony of chirpers,&nbsp; SONIC transmitters could be tuned to<BR>
+notes of the musical scale. I would expect some unusual emergent sounds<BR>
+to occur including the sponaneous generation of BEAM MUSIC (which perhaps<BR>
+only a Beamer could enjoy).<BR>
+<p>As I write this, the SONIC project is breadboarded on a workbench 20<BR>
+ft away and with a couple of short whistles I get a nice "I'm alright,<BR>
+you're alright" chirp in response, so I know it's safe for me to recommend<BR>
+you build this circuit&nbsp; yourself and end the silence of the bots .....<BR>
+<p>enjoy!<BR>
+<p>wilf<BR>
+<p><img SRC="cid:part1.386944D6.AEEFF7A3@&#8230;" height=465 width=366><BR>
+<BR>
+</body></html><BR>
+--------------B933799ADA1773DCE3CC9E1B<BR>
+content-disposition: inline; file<BR>Attachment: <A HREF="images/08624a.gif">C:\TEMP\nsmail2D.gif</A>
+<BR>
+<BR>
+--------------B933799ADA1773DCE3CC9E1B--<BR>
+<BR>
+--------------277A511D309C5B0FB29EBE5C--<BR>
+<BR>
+ <BR>
+	<BR>
+	8626	Tue, 28 Dec 1999 15:46:24 -0800	[alt-beam] Re: BEAM SONICS	"'beam '" <beam@&#8230;>, "'Bruce Robinson '" <Bruce_Robinson@&#8230;>, "'Wilf Rigter '" <rigter@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	<BR>
+<BR>
+<<BEAMSONIC.gif>> <BR>
+Oops! sorry about that, so here the BEAM SONIC circuit<BR>
+<BR>
+enjoy<BR>
+<BR>
+wilf <BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/08624b.gif">BEAMSONIC.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,241 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>03273 [alt-beam] BEAM servo driver</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #03273</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Ian Bernstein ian@&#8230;
+<BR><B>Date:</B> Fri, 14 May 99 16:26:12 -0600
+<BR><B>Subject:</B> [alt-beam] BEAM servo driver
+<BR>
+<BR>
+<BR>
+	<BR>
+--Emailer_-1284367346<BR>
+content-type: text/plain; charset="US-ASCII"<BR>
+<BR>
+After seeing Wilf's version of a servo motor driver I decided to come up <BR>
+with my own version (see attachment). It uses a bicore (not suspended) to <BR>
+create the 2ms or so pulse required to move the servo. I bread boarded it <BR>
+and tested it using a model FP-S148 hobby servo.<BR>
+<BR>
+Circuit notes----<BR>
+The cool thing that I found is that you can change the position of the <BR>
+servo just by turning the 50K pot. The range of movement is 0K (servo is <BR>
+all the way to the left) and 12K (servo is all the way to the right). The <BR>
+chip is a standard 74HCT240 with the enables tied to ground.<BR>
+<BR>
+<BR>
+Things you can do with the circuit----<BR>
+You can make an effective motor driver by building two of them circuits. <BR>
+Hooking the outputs of each circuit the the white wire of the servo. <now <BR>
+the hard part to explain - see bottom of message> Build each circuit <BR>
+using it's own enable on the 240. Now what you have is two inputs (the <BR>
+enables of the 240) which can then be hooked up to a bicore, <BR>
+microcore.... (in effect it's just a motor driver just like the H-bridge, <BR>
+245 driver....) but it can be tuned using the 50K pots to whatever <BR>
+positions you want the motor to be in. Cool huh!<BR>
+<BR>
+<BR>
+<BR>
+Bad explanation of a 74xxx240 and it's enables----<BR>
+If someone else wants to elaborate on this please do! For a better <BR>
+understanding of what I'm talking about goto my site and download the <BR>
+data sheet for the 74HCT240 (do a search if you can't find it). OK, <BR>
+inside a 240 there are 8 inverters and 2 enables. Each of the enables is <BR>
+connected to 4 of the inverters (see data sheet to see which ones). Now, <BR>
+think of the inverters as an inverting switch. When the enable in <BR>
+connected to ground all the inverters that that enable is connected to <BR>
+are open and are acting just like an inverter. But when the enable is <BR>
+connected to positive it closes all the inverters that it's connected to <BR>
+(so basically the switch is off). You can use the 240 as an effective <BR>
+electronic switch.<BR>
+So what I mean is that when you build the circuit that I've enclosed you <BR>
+want to have both the inverters connected to the same enable.<BR>
+<BR>
+I'm sure I'm going to get lots of questions about this one =)<BR>
+<BR>
+<BR>
+I'll draw up a complete schematic and upload it to web site on my next <BR>
+update.<BR>
+<BR>
+<BR>
+<BR>
+*-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-*<BR>
+Ian Bernstein "aka - Synet" The Master Builder<BR>
+<BR>
+E-Mail - Ian@&#8230;<BR>
+BEAM Online - <A HREF="http://www.beam-online.com">http://www.beam-online.com</A>
+<BR>
+Quote - I feel that if a person can't communicate, the very least <BR>
+he can do is to shut up.<BR>
+- Tom Lehrer<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.eGroups.com">http://www.eGroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+--Emailer_-1284367346<BR>
+<BR>Attachment: <A HREF="images/03273a.jpg">Servo1.jpg</A>
+<BR>
+<BR>
+begin 666 -<BR>
+M_]C_X 02D9)1@ ! 0$ 2 !( #__@ ,07!P;&5-87)K"O_; $, (1<9'1D5<BR>
+M(1T;'24C(2<Q434Q+2TQ8T=+.U%U9WMY<V=Q;X*2NIZ"BK",;W&BW*2PP,;0<BR>
+MTM!]G.3TXLKRNLS0R/_$ -( $% 0$! 0$! ! @,$!08'" D*<BR>
+M"Q @$# P($ P4%! 0 %] 0(# 01!1(A,4$&$U%A!R)Q%#*!D:$((T*Q<BR>
+MP152T? D,V)R@@D*%A<8&1HE)B<H*2HT-38W.#DZ0T1%1D=(24I35%565UA9<BR>
+M6F-D969G:&EJ<W1U=G=X>7J#A(6&AXB)BI*3E)66EYB9FJ*CI*6FIZBIJK*S<BR>
+MM+6VM[BYNL+#Q,7&Q\C)RM+3U-76U]C9VN'BX^3EYN?HZ>KQ\O/T]?;W^/GZ<BR>
+M_\ "P@ OP%P 0$1 /_: @! 0 /P#?HHHHHHHHHHHHHHHJ);B)I?+#'=DC<BR>
+M.TX)'4 ]">O'L?2D-U" Q#[MC["%!8[L9P .OX>_I4D;K(@=#D&G44444444<BR>
+M4444444444444444444444457%VC0K(B.Q=RBIC#$C.>O3H3S33?1A2P1R%!<BR>
+M:3&/W8!(.>>>5/3/3Z5)'<I(P5 Q.6!_V<$C)^I''_UCB:BBBBBBBJC13RS/<BR>
+MYH01X*HR2'<@(QD#'WO?/'YYC2REA8LCA]LH=%;"C&S;V''Y=A[U:MXS%%M8<BR>
+MC<69CCH"23C]:EHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJM]E(C4)( Z2M(I<BR>
+M*Y&6+<$9]&/>HC9_>C$R@S(1("O)&225YXY<^O;\9;> 1.QCD!)=C( .I))'<BR>
+MT(R.>X_#%A6#*&4@J1D$'@BEHHHHHHJO?_\ (/N?^N3?R-&R:#_5'S8_[CL=<BR>
+MP^C'K]#Z]0*DBF67( 967[RL,$?Y]1QQ4E%%%%%%%%%%%%%%%%%%%%%%-=UC<BR>
+M4,YP"0OXDX'ZFFR3QQ,JNV"W3CKR!_-A2R2I$K,Y(55+$X) ZT^BJ]T7W0(<BR>
+MDC1[Y-I*@$XVL>X/H*/L\O\ S^3_ ))_\35>^L)[FW,:7<C'(.V0* ?R J*7<BR>
+M2[A].2W%TQ9<95ON_3IG_P#5^5BULYH;>.-KR7*C&%"X'L,@FG/:LB-(CO+.<BR>
+MK!U+XR<#&W@ $$CVW$TQK)@J(K9$@V3G'WADL3[9)8<?W_:GBWF$SJDSQ0Y<BR>
+M+C:%))8\CD'H<G_@7M5;4=-N+J- ETS[3DK+@#Z_**FFL9Y+-H1>2EBN,L!@<BR>
+M_7C/Z_G46EVDL=C'FZD4.-X50I !^H-7/(D_Y^YOR3_XFCR)/^?N;\D_^)H\<BR>
+MB3_G[F_)/_B::]M*T;*+R8$@@'"<?D*S8].GM-.N_,N" 48[(\%3P>N1_+%;<BR>
+M=4Y6CN\"%/,(^[,.%3Z,""?^ _0XJ/[%,7RTBNY*G[00 Z8QD*,8P<'O_$>O<BR>
+M>*72[A]12X%VQ48^8_?'L !C_P#7W[WO(D_Y^YOR3_XFCR)/^?N;\D_^)H\B<BR>
+M3_G[F_)/_B:/(D_Y^YOR3_XFJ&K6,TT,>+EG <#;)@#D@ \#WJZEM*L:J;R8<BR>
+MD G"<_F*=Y$G_/W-^2?_$T>1)_S]S?DG_Q-'D2?\_<WY)_\31Y$G_/W-^2?<BR>
+M_$T>1)_S]S?DG_Q-%L7W3(\C2;), L!G&U3V ]:GHHHHHHHHILB++&T;C*L"<BR>
+MI'J#5%+!S RR['=WC+>A (9A^+%S^/Y*]@9(_+<ILV2H.,[0S K@>P'Z4Z*S<BR>
+M=;P3$A5"C"H1A>,;>F2O?J.>U3,UUN.V&$KG@F4@X_[YJ*1;N1XF\F >6^[_<BR>
+M %QY^4C^[[U)ON_^>$'_ '^/_P 34T9<H#(JJW<*V1^>!3J******@L?^/&W<BR>
+M_P"N2_R%3T445%=1F:UFB4@,Z,HSTR13/(:;FZ977_GD!\GXYZ_R]LU8HHHH<BR>
+MHHJ"\_U*_P#76/\ ]#%3T44445 ;<^8[I/+'O.2%"XS@#N#Z4>1)_P _<WY)<BR>
+M_P#$T>1)_P _<WY)_P#$T>1)_P _<WY)_P#$T>1)_P _<WY)_P#$T>1)_P _<BR>
+M<WY)_P#$T>1)_P _<WY)_P#$T>1)_P _<WY)_P#$T>1)_P _<WY)_P#$T>1)<BR>
+M_P _<WY)_P#$U3U+39[J- ERS;3DK)@#Z\"IFLIBD2_;)24()8A>,=QQGVZ]<BR>
+M^<]"^.VD5 !</$/[D84JOL,@G_/0=*L1J40*SLY'\38R?R HDC25"DB*ZGJK<BR>
+M#(-5);.,-^ZL+1EQU;"G/_?)JQ%;00MNBACC8C&50 XJ6BBBBBBF"6,RF(2(<BR>
+M9%&2@89 ^E0Z=(CV,&QU;:BJ<'.#@<5+Y\/G>3YJ>;_<W#=Z]*DHHHHHHHHH<BR>
+MHHJI<SPO:^8DJ,BRQY8,"!\Z]ZM*P90RD%2,@@\$4R*>&;/DRI)CKL8'%244<BR>
+M4444444444444444444444444C$A20I8@=!U-4GR96\VU801[BO*;6X.6//?<BR>
+M)'XY/M!8B4VT$R)(Q4*&PRC>H5@ .>Q.3G'\@+&GP3Q!FG9]S!<J2""=B@G/<BR>
+M7.0>]7:**********9+]P@QF0$$%1CD8]_R_&LRZ=E@,\\!28R1X+E"%P<@#<BR>
+MYNW//&<]ATF$<Z;1&DH5RA.77*D.2Y.#CD'M^E6+&)X+.*.1F+! "#CY>!QQ<BR>
+M5BBBBBBBBBH+P;K9AYIBY!+C/ R/0@X]>:JQ3O# 6CQ.@?;N#DAR0-I!)/&?<BR>
+ME[\\\8-:"YVC<06QR0,#-+1111111111111114-W;BZMG@9BH8=1V[U7T>W$<BR>
+M&GQX8DR@2'/;('%7J************SM8LQ=11-O*E7"CC(^8@5>BC$421KDA<BR>
+M%"C/7BGT444444444R6011EV!/( ZDDX _,TS[2GD>;AL9V[>^[.W'IUX]*<BR>
+M+65YH=T@56WLI"G(X8C^E345'/*(8]Y5FY"@+C))( Z_6FI<QL/G/E-OV%7(<BR>
+M!W8R!UP>".E+]HC-S]G# R;2Q (^4#'7\ZEHHHHHHHHHJ.=5:%@T/G#^Y@'/<BR>
+MY\53\F#_ *!'_CD7_P 538TMI8UD32<JP# [(N0?QJY;*B1D);_9QG[N%&??<BR>
+MY2:FHHHHHHHHHHJO=(C[=]I]HQG'"G;_ -]$55=+:-0SZ3@$A?N1=2<#OZFG<BR>
+M>3!_T"/_ !R+_P"*J]& (U 38 !A>/E]N*=111111115>_\ ^0?<_P#7)OY&<BR>
+MI6_=1?NXRP4 !$P./;.!4%D9%5DD@>/YW;+%2.6) X)]:G,L8D$9D42$9"D\<BR>
+MG\*?5>]6)X-L\B(A=2=^,'!!QSZXJ!]/BVQ1;PJ*614Y&5/)7@C)X_Q!ZU+!<BR>
+M;[9A,LJM%AR@ _OD,3G//3CBK5%%%%%%%%%%07K3):2-;+NE ^48S_GBH-&:<BR>
+M9M/C\Y<8X3C&5QQ5ZBBBBBBBBBBBBLS6WN4AB^SJ2I<%B!D@@@K^O]*T(BYB<BR>
+M0R@+(5&X#H#WI]%%%%%%%%%-D198VC<95@5(]0:A^QQ?WI_^_P"_^-'V.+^]<BR>
+M/_W_ '_QJI)HT;WJS^=(%!!*EB22/]K.?2KGV2/^]-_W_?\ QJK>Z2ETJ;99<BR>
+M$*GJS%Q^IJ4Z;%Y<<8DF"H5S^];G'3O@<@=OICL];-,9=Y"Q))V2,@R?0 X'<BR>
+M^>M3QH(T"J6(']YBQ_,TZBBBBBBBBBBH+'_CQM_^N2_R%3T445'+*8\!8GD)<BR>
+M[)C^9(%,%W$6A526,PRN!VP2"?3H?\YHANEF8 (ZAUWH6QAUXY&#[CKCK4]%<BR>
+M%%%%07G^I7_KK'_Z&*GHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJ"Q_P"/&W_Z<BR>
+MY+_(5/1114%U#),JJDB*N?F5D+!AZ=1Q_.F-9*TT<Q9A(KAWVLP#';CIGCM^<BR>
+M6*6WM3"R;I RQ)Y<8"X(7CKSR?E'IWJS111114%Y_J5_ZZQ_^ABIZ*******<BR>
+M***********************@L?\ CQM_^N2_R%3T44444V21(D+R.J*.K,< <BR>
+M5#YDLW$2-&AZR.,'\%/]<?C19%C;G>[.1)(-S=3AR*L4445!>?ZE?^NL?_H8<BR>
+MJ>BBBBBBBBBBBBBBBHYY1#'O*LW(4!<9)) '7ZTQ;I6*J4=7+^65.,J=N[G!<BR>
+MQT]/6GB>$HKB5"KG:K;AACZ"B*9)>AP<L,'J=IP3^?\ .I***********JQ0<BR>
+MW,421K/$0BA1F(YX_P"!4_9=?\]H?^_)_P#BJ-EU_P ]H?\ OR?_ (JC9=?\<BR>
+M]H?^_)_^*HV77_/:'_OR?_BJHRP:H=11TF7RN.1PH'?*YY_SR.TS17?FGYB9<BR>
+M-P*2*<1JO&04W<GKZ]1R.SHB$E4WC$3YPI)_=Y/9>@SUZ_-UZBKM9,L5])9R<BR>
+M"UE4?OG^51M;&]OXL_X?XVK6.^6VC$LT6\#G<A8_B=PS4NRZ_P">T/\ WY/_<BR>
+M ,51LNO^>T/_ 'Y/_P 51LNO^>T/_?D__%50U:*_:&/9*K#>,B,;#G(QU)[_<BR>
+M .?33B#B)!*0T@4;B.A/>GT444444444444R.6.5=T4BN <94Y%/JM?K&]L4<BR>
+MEDCC!9>9.5."#@C(STIBV@C6)?-5")"RA%"C.PC"@YQZ]^<U'#8G:7%PK^9G<BR>
+M+;2P*L%!QDG^Z.3D>U6+>V\AW8/G>6+ CU8D8_,\?CQSFQ11111111111111<BR>
+M1112,H92K %2,$$<$5!Y,D/_ ![%=O\ SS<G'X'^'Z8(XXQ2V:NL'SH48N[;<BR>
+M21D L2.GUJ>BBBH+S_4K_P!=8_\ T,5/11111111114%ZQ6QN&4D,(F((/(.<BR>
+M#2?8XO[T_P#W_?\ QIKV,3HR%Y\,"/\ 7N?YFH++24M5?=+(Y8]58H/T-6OL<BR>
+MD?\ >F_[_O\ XU5O=)2Z5-LLB%3U9BX_4U*=-B\N.,23!4*Y_>MSCIWP.0.W<BR>
+MTQV>MFF,N\A8DD[)&09/H <#_/6IXT$:!5+$#^\Q8_F:=111111111111111<BR>
+M1111111114%Y_J5_ZZQ_^ABIZ*********BE6<M^ZDC5<=&C+'/_ 'T*HS3B<BR>
+M:%XFU*R"NI4X7G!'^_4BW19@JZA9%B< !.2?^^ZMQ"89\YT?TV(5Q^IJ2BBB<BR>
+MBBBBBBBBBBBBBBBBBBBBBBBBBBBH+S_4K_UUC_\ 0Q4]%%%%%%%%%%,E$A7]<BR>
+MTZ*V>K*6&/S%+&'" 2,K-W*K@?EDTZBBBBBBBBBBBBBBBBBBBBBBBBBBBBBH<BR>
+MI;B.%E5]Y9@2 J,QP,9Z#W%)]JBWA<L"<=4( )Z G'!Z<'GD4RX=9;6.1#E6<BR>
+M>)@?4%UJS1111111111111111111111111111111111111111115>ZA\W:?(<BR>
+M@FVYXE'3Z'!_E_*H4M)E'EEU=2Z.TC$[LJ%[=\[>N>_MS X73[2-+B1-Q:(!<BR>
+MN23M(R/H,<?7UY.HK!E#*001D$=#2T444444444444444444444444444444<BR>
+M44444C,%4LQ 4#))/ %1BXB*HV\!70R G@;1CGVZBI%(90PS@C/(P?RI:***<BR>
+M*H:K:QW,,9?(*R*H(/9F -7418XU1!A5 'H*=1111111111111111111111<BR>
+M111111111111115$63[+4%E#01;<]1N^7''<?*?T[\BZN=HW !L<@'(!I:**<BR>
+M**I:G<16\">:Q4&5"#M)'# G] :N*0RAAG!&>1@_E2T44444444444444444<BR>
+M444444444444445!<R2*84B*!I'VY920!M)Z9'I2;+O_ )[P?]^3_P#%57OH<BR>
+MM1>W(AFC+9'$:E"1]2QJM<6^JM9P*LN7'W@C;6]LMGG_ #UZU?1+T(H>> M@<BR>
+M9_<D\_\ ?0_E3'BGA F1A+,25;@A2#]WCT!Q^&X]32?9G1Q;@LT#X9F;D\=0<BR>
+M>WS'!]\O3HA=\QAT58_E#2(6+^^<CMC\<U6OH-4>>(PS*5']SY #GN"3G]?I<BR>
+MZDL&J'44=)E\KCD<*!WRN>?\\CM<:.\*D"XA4D=1"<C_ ,>J%;5B?LN76WC!<BR>
+M9&!.>?NC)_NG)]L)1MG*FZD!\V,X"*#@J.&P/?DCUPE3[;L\^; N>WE$X_'<<BR>
+M,_D*?$LX;][)&RXZ+&5.?^^C4M%%%%%%%%%%%%%%%%%%%%%%%%%%%%%0-/(&<BR>
+M(%I,P!Z@I@_^/5#+),\D#"SFQ&Y8Y9.FUA_>]ZE^T2_\^<_YI_\ %5-&Q= S<BR>
+M(R$_PMC(_(FG444444444444444444444444444444444444444444V1!(A5<BR>
+MBP!_NL5/YBJDL"HV%BNY!CJMP<?JXJQ%;I$VY6D)QCYI68?D34M%%%%%%%%%<BR>
+2%%%%%%%%%%%%%%%%%%%%?__9<BR>
+<BR>
+end<BR>
+<BR>
+--Emailer_-1284367346--<BR>
+<BR>
+ <BR>
+	<BR>
+	3274	Fri, 14 May 99 16:55:39 -0600	[alt-beam] Re-tinning Solor cells	"James Anderson" <anderson@&#8230;>, "beam" <beam@&#8230;>	Ian Bernstein <ian@&#8230;>	>The blob of solar on one of my solarbotics cells has broke off a while ago; I<BR>
+>got too greedy, and tried to trim the lead I'd connected to it to short and<BR>
+>"POP!". It's likely a lost cause, as I can't even find any voltage with my<BR>
+>multimeter, but if any of you know an ingenious way to savage the solar cell,<BR>
+>I'd be very glad to hear about it.<BR>
+<BR>
+The way I do it is to go to an auto supply store and get a "window <BR>
+defroster repair kit". It includes a small bottle of a brown liquid, a <BR>
+brush and a paper thing. The brown stuff is like a conductive glue so all <BR>
+you need to do is apply a small amount of the stuff to the wire and pad <BR>
+and glue it on. It takes awhile to dry so you'll need to let it sit over <BR>
+night. In the morning check to see if your getting a voltage and if you <BR>
+are cover the whole pad with hotglue or epoxy so it won't pull off (the <BR>
+brown stuff isn't a very good glue). <BR>
+<BR>
+<BR>
+BTW: Always cover the pads on your solar cell after you've soldered the <BR>
+wire onto it with epoxy so they won't pull off.<BR>
+<BR>
+<BR>
+*-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-*<BR>
+Ian Bernstein "aka - Synet" The Master Builder<BR>
+<BR>
+E-Mail - Ian@&#8230;<BR>
+BEAM Online - <A HREF="http://www.beam-online.com">http://www.beam-online.com</A>
+<BR>
+Quote - A synonym is a word you use when you can't spell <BR>
+the word you thought of first <BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.eGroups.com">http://www.eGroups.com</A>
+ - Simplifying group communications<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

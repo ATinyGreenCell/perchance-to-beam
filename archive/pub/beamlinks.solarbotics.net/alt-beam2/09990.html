@@ -1,0 +1,207 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09990 [alt-beam] Re: bicore photovores</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09990</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Erik Stone kestone@&#8230;
+<BR><B>Date:</B> Wed, 09 Feb 2000 22:54:17 -0600
+<BR><B>Subject:</B> [alt-beam] Re: bicore photovores
+<BR>
+<BR>
+<BR>
+	Hi<BR>
+<BR>
+Just use the light seeking part of the PSH circuit to get a photovore<BR>
+that turns both motors at the same time when locked on.<BR>
+<BR>
+iphotope@&#8230; wrote:<BR>
+> <BR>
+> Hi it's me again!<BR>
+> I have had this site in my files for a long time and it should<BR>
+> have a bicore photovore which (supposedly) spins both<BR>
+> motors at the same time.<BR>
+> <BR>
+> <A HREF="http://www.geocities.com/soho/lofts/1121/beam/">http://www.geocities.com/soho/lofts/1121/beam/</A>
+<BR>
+> <BR>
+> Iphotope<BR>
+> <BR>
+> __________________________________________________________<BR>
+> Get your FREE personalized e-mail at <A HREF="http://www.canada.com">http://www.canada.com</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	9991	Wed, 09 Feb 2000 21:54:03 -0800	[alt-beam] Re: Wilf's thought experiment (part 2)	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	This is pretty advanced stuff for many BEAMers. But keep in mind that I<BR>
+built my first microcore circuit only seven months ago. Private e-mail<BR>
+suggests that there is certainly some interest in these ideas. So here<BR>
+goes with the second installment.<BR>
+<BR>
+In part 1, I suggested using a pulse generator to feed pulses to a<BR>
+number of Nv neurons; use the Nv neurons to change the width of the "on"<BR>
+portion of the pulses in response to various stimulae; and accumulate<BR>
+the pulses in a Nu neuron. I suggested having a slight drain of charge<BR>
+on the Nu neuron sso that they would only fire if signals were arriving<BR>
+above a minimum rate. And I brought up the idea of using "inverted" Nv's<BR>
+to inhibit the signals to a Nu neuron. A pair of circuits like this<BR>
+could be used to influence the drive of a BEAM robot, although I did not<BR>
+suggest how this might be done (and deliberately so).<BR>
+<BR>
+The circuits I suggested would allow a number of different sensors to<BR>
+influence directly the movement of a robot. Let's introduce a second<BR>
+level of "intellegence" here. A robot with a goal has two different<BR>
+types of conditions to consider: those related to achieving its goal<BR>
+(e.g., go to the brightest, noisiest place south of here), and those<BR>
+related to survival (e.g., don't walk off any steep cliffs, keep away<BR>
+from fire, don't run into walls, and stay out of the water). The first<BR>
+set of conditions should INFLUENCE the robot. They can be a little fuzzy<BR>
+-- there is room for deviation. The second set of conditions are<BR>
+IMPERATIVE. The robot shouldn't have much leeway. However, even the<BR>
+imperatives are not absolute. Walking off a cliff or into a lake may be<BR>
+preferable to getting caught in a fire.<BR>
+<BR>
+So let's modify our hypothetical design a little. We have a pair of Nu<BR>
+neurons directly affecting our robot's motion. Let's feed signals to<BR>
+those Nu's only from sensors related to survival, and have ONE<BR>
+additional signal to each Nu that is related to a prefered direction.<BR>
+Our survival neurons will be mainly inhibitors. A tactile sensor detects<BR>
+a wall: inhibit the Nu on that side so the robot won't turn toward the<BR>
+wall. A heat sensor detects high temperatures on one side: inhibit the<BR>
+Nu on that side so the robot won't turn toward the heat.<BR>
+<BR>
+Now we have the challenge of combining all the PREFERED direction<BR>
+signals into one. Well, we've already done that. We just need to feed<BR>
+these signals into a new pair of higher level Nu's. The outputs from<BR>
+those Nu's will feed into our low level direction Nu's.<BR>
+<BR>
+From this point on, when I talk about the Nu pair, I'm referring to the<BR>
+SECOND LEVEL Nu's -- the ones that will tell the lower level ones which<BR>
+direction is preferred.<BR>
+<BR>
+We can have a pair of Nv's to signal noise level on each side of the<BR>
+robot; another pair to signal light intensity; yet another pair<BR>
+connected to a solid state compass (yes, they are available). All these<BR>
+signals feed into our higher level Nu's, which effectively sum them.<BR>
+<BR>
+Remember, too, in part 1 I suggested that whichever Nu of a pair fires<BR>
+first can be used to inhibit the other Nu. This means that whichever one<BR>
+fires sooner gets to take charge.<BR>
+<BR>
+So imagine that in addition to various sensors that influence direction,<BR>
+we have yet another sensor that detects tilt. If the robot starts to<BR>
+tilt upward too much, indicating a steep hill, we might want our robot<BR>
+to turn. Which way? Does it matter?<BR>
+<BR>
+We can have our tilt sensor influence a single Nv, which in turn feeds<BR>
+to BOTH the high level Nu's. This will tend to push whichever one is<BR>
+higher over its threshold. So the robot will turn away from the tilt,<BR>
+but to whichever side was already gaining the upper hand. This kind of<BR>
+action increases the SENSITIVITY of an Nu (something that Wilf aluded<BR>
+to).<BR>
+<BR>
+There is one problem with all this. To make our high level Nu, we simply<BR>
+copied the design of the original low level Nu. Since the low level Nu<BR>
+drives a motor (or activates a circuit to influence a motor), it has a<BR>
+steady output: on or off. Or perhaps it has a steady but variable output<BR>
+using op-amps. The problem is, up to now all our sensory inputs are from<BR>
+Nv's which pass on pulses. So how do we get our high level Nu to act the<BR>
+same as a sensor, and send pulses?<BR>
+<BR>
+As it turns out, that isn't such a big deal. We can connect a resistor<BR>
+between the input and output of the inverter in our high level Nu. This<BR>
+will, in effect, cause our Nu to turn itself off after a brief delay. So<BR>
+as long as that high level Nu continues to receive sensory input about a<BR>
+preferred direction, it will keep getting turned on, and then turning<BR>
+itself off again. Pulses. Not variable width pulses such as our Nv's<BR>
+produce, but variable frequency pulses.<BR>
+<BR>
+Warning: not very good ASCII follows. This is an abbreviated look at the<BR>
+two-level network, showing a pair of high level Nu's accumulating sensor<BR>
+signals, and using those signals to influence a pair of low level Nu's,<BR>
+which are also affected by inhibitor signals. I also show the low level<BR>
+Nu's inhibiting each other. I DO NOT show the resistors used to make the<BR>
+high level Nu's pulse.<BR>
+<BR>
++----+ +- - +<BR>
+| PG |-----> Nv ----|<---+ +--->|---- Nv <-----: pg :<BR>
++----+ | | + - -+<BR>
+| |<BR>
++- - + | | +- - +<BR>
+: pg :-----> Nv ----|<---+ +--->|---- Nv <-----: pg :<BR>
++ - -+ | | + - -+<BR>
+| |<BR>
++- - + __ | | __ +- - +<BR>
+: pg :-----> Nv ---->|---+ +---|<---- Nv <-----: pg :<BR>
++ - -+ | | + - -+<BR>
+Nu Nu HIGH LEVEL<BR>
+| |<BR>
++---------+ +--------+<BR>
+| |<BR>
+| |<BR>
++----|<---+ +--->|----<BR>
+| |<BR>
++- - + __ | | __ +- - +<BR>
+: pg :-----> Nv ---->|---+ +---|<---- Nv <-----: pg :<BR>
++ - -+ | | + - -+<BR>
+| |<BR>
++- - + __ | | __ +- - +<BR>
+: pg :-----> Nv ---->|---+ +---|<---- Nv <-----: pg :<BR>
++ - -+ | | + - -+<BR>
+| |<BR>
+| |<BR>
++---->|---+ +---|<---+<BR>
+| | | |<BR>
+| | | |<BR>
+| Nu Nu | LOW LEVEL<BR>
+| | | |<BR>
+| +-- | -------+<BR>
+| | |<BR>
++-------- | --+<BR>
+| |<BR>
+| |<BR>
+V V<BR>
+turn Left turn Right<BR>
+<BR>
+In the above diagram:<BR>
+<BR>
+PG = the pulse generator.<BR>
+pg = additional pulse generators, OR signals from the original.<BR>
+Nv = nervous Neuron.<BR>
+__<BR>
+Nv = inverted nervous Neuron (an inhibitor).<BR>
+Nu = neural Neruon.<BR>
+->|- indicates a diode.<BR>
+<BR>
+CAUTION: Although I have tested the Nv / Nu arrangements, and although I<BR>
+have created a pulsing Nu output, I have NOT hooked the two sets of<BR>
+circuits up together as shown. Play at your own risk. Use a breadboard<BR>
+and lots of LED's. Start with really slow pulses (e.g. one per second)<BR>
+so you can see what is going on. Be sure you have the output signal<BR>
+polarities correct: be prepared to throw in some extra inverters, just<BR>
+to invert the signals.<BR>
+<BR>
+And above all, tell us what you learn :)<BR>
+<BR>
+Regards,<BR>
+Bruce<BR>
+<BR>
+PS: be sure not to burn out any neurons, including your own.<BR>
+<BR>
+BR<BR>
+<BR>
+ <BR>
+	<BR>
+	9992	Thu, 10 Feb 2000 17:04:24 +1100	[alt-beam] NiCad Overcharging	Beam Mailing List <beam@&#8230;>	Elmo <elmo@&#8230;>	I am thinking of using a cell to charge a NiCad battery to run a bot,<BR>
+but isn't is possible to overcharge a NiCad?<BR>
+<BR>
+Elmo<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,253 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04298 [alt-beam] BEAMant - description of circuit operation</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04298</CENTER></H2>
+<BR>
+<BR><B>To:</B> "Mark W. Tilden" mwtilden@&#8230;,
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Sat, 05 Jun 1999 17:25:31 -0700
+<BR><B>Subject:</B> [alt-beam] BEAMant - description of circuit operation
+<BR>
+<BR>
+<BR>
+	BEAMant - Description of circuit operation<BR>
+wilf rigter 05/06/99 BEAMant (c) M.Tilden <BR>
+<BR>
+Overview of circuit operation and probable behaviours<BR>
+-----------------------------------------------------<BR>
+<BR>
+The core of the BEAMant consists of 2 coupled master Bicore oscillators.<BR>
+The photo Bicore will oscillate over a wide range of frequency and duty<BR>
+cycle and the motor Bicore has a relatively fixed frequency with a duty<BR>
+cycle influenced to a lesser or greater extent by the state of the photo<BR>
+Bicore. Under some conditions the photo Bicore will have NO influence on<BR>
+the motor Bicore. which is the reason for describing the BEAMant core as<BR>
+coupled master Bicores rather then master slave Bicores. (I am not sure<BR>
+if the term "embedded Bicores" applies here). <BR>
+<BR>
+The output of the photo Bicore is acting on the bias points of the motor<BR>
+Bicore and changes the duty cycle of the motor Bicore oscillator but not<BR>
+it's frequency. This coupled Bicore circuit (Unicore?) overcomes a<BR>
+serious limitation of the conventional photo Bicore in which both duty<BR>
+cycle and frequency are affected by light. There are three categories<BR>
+of circuit behaviour which depend on the light level, and component<BR>
+selection.<BR>
+<BR>
+1. In the dark the photo Bicore oscillates many times slower than the<BR>
+motor Bicore.<BR>
+2. In medium light the two bicores oscillate with a small ratio between<BR>
+the two frequencies (ie 2:1 to 1:2)<BR>
+3. In bright light the photo Bicore frequency is much higher than the<BR>
+motor Bicore frequency. <BR>
+<BR>
+In the dark, with the photo Bicore at the lowest frequency, the ant will<BR>
+turn in clockwise and counter clockwise circles as the motor duty cycle<BR>
+is alternately changes. then as the light brightens it will alternately<BR>
+steer left and right.<BR>
+<BR>
+As the light increases to medium some complex and even chaotic behaviour<BR>
+can occur as the coupled oscillators do a little dance at low harmonic<BR>
+ratios. This includes jittery phase locking behaviour with a chaotic<BR>
+quality . So in the medium light the ant may behave in complex, strange<BR>
+and unpredictable ways.<BR>
+<BR>
+In brighter light the photo Bicore frequency rises and with higher<BR>
+frequency ratios, we see the ant moving in a straight line with moderate<BR>
+photo tropic behaviour. The high frequency photo Bicore output will be<BR>
+integrated (smoothed) by the motor Bicore inputs and the duty cycle<BR>
+information of photo Bicore will be extracted in the form of<BR>
+differential dc voltages which influence the bias points of the motor<BR>
+Bicore. This in turn changes the duty cycle but not the frequency of the<BR>
+motor Bicore.<BR>
+<BR>
+In order to add a threshold to the point where the BEAMant changes from<BR>
+travelling in a straight line to turning behaviour, one shots or<BR>
+monostables were added to the motor Bicore outputs. This is sometimes<BR>
+called a "dead band" in which motor Bicore duty cycles close to 50% (ie<BR>
+45%-55%) are ignored. The oneshots are really Nv stages with an "ON"<BR>
+time which is shorter than the shortest motor Bicore on time which you<BR>
+want to ignore. In that case the motor will rotate at equal speed if the<BR>
+motor Bicore duty cycle is near 50% This occurs because the motor<BR>
+bicore outputs duration's will be slightly longer than the Nv outputs<BR>
+and small difference will not affect the motor duty cycle. When the<BR>
+motor Bicore duty cycle is changed to the point where one motor Bicore<BR>
+output has a shorter duration than the Nv TC then this shorter pulse <BR>
+will be transmitted unaltered to the output of the corresponding Nv<BR>
+while the bicore output with the longer duration continues to be <BR>
+limited by the Nv time constant. The result is that the on time of one<BR>
+motor output is shorter and the BEAMant will turn into that direction.<BR>
+<BR>
+This turning is caused by several sources including low light<BR>
+"searching" where the slow cycle of the photocore is directly expressed<BR>
+as alternating left/right turns and at very low light clockwise and<BR>
+counter clockwise turning. At Medium light levels the turning is more<BR>
+photo tropic but may exhibit unusual waggles and detours ( phase<BR>
+slipping oscillators), In bright light the behaviour should be quite<BR>
+predictably photo tropic. The speed of the BEAMant should be constant<BR>
+except during turns. The so-called XOR Nu circuits will change this<BR>
+behaviour to turning or reversing or photo phobic in case of a side or<BR>
+head on collision and depending on the duty cycle of the photo Bicore. <BR>
+<BR>
+Bicore details of operation<BR>
+---------------------------<BR>
+<BR>
+The photo bicore (Pcore) is a dual photo to pulse width generator and<BR>
+the motor bicore (Mcore) is a differential voltage controlled duty cycle<BR>
+generator. More precisely the Pcore outputs are complementary signals<BR>
+whose frequency depends on R/C and the sum of the photo currents AND<BR>
+whose duty cycle depends on the difference in photo current. The<BR>
+complementary Pcore outputs are connected to the Mcore with two equal<BR>
+resistors resulting in coupling currents which are dependent on the<BR>
+voltage difference of Pcore outputs and the Mcore biaspoint inputs. The<BR>
+Mcore outputs are complementary signals whose frequency depends on R/C<BR>
+and on the sum of the Pcore coupling current AND whose duty cycle<BR>
+depends on the difference of Pcore coupling currents. <BR>
+<BR>
+The resulting influence of the Pcore on the Mcore output duty cycle is<BR>
+delightfully complex depending on the frequency ratio of the two coupled<BR>
+oscillators and the duty cycle of the Pcore. <BR>
+<BR>
+For the purpose of the BEAMant, frequency ratios are dependent on light<BR>
+conditions as follows: <BR>
+<BR>
+1.In low light, the Pcore frequency is much lower than the Mcore and<BR>
+the ratio is high.<BR>
+2.In medium light, the frequencies are similar and the frequency ratio<BR>
+is low <BR>
+3.In bright light, the Pcore frequency is much higher than the Mcore and<BR>
+the ratio is high.<BR>
+<BR>
+The range of Mcore duty cycle depends on the ratio of the Pcore coupling<BR>
+resistors and the Mcore timing resistor. <BR>
+<BR>
+This gives rise to 3 distinctively different modes of operation:<BR>
+<BR>
+1. In low light the Mcore duty cycle depends on the DC state of the<BR>
+Pcore outputs. ie once every few seconds the Pcore changes state and the<BR>
+duty cycle of the Mcore changes state correspondingly e.g. 25% to 75%.to<BR>
+25% to 75% etc<BR>
+<BR>
+2. In medium light the Mcore duty cycle strongly depends on the phase<BR>
+difference of the Pcore and Mcore signals. At very low frequency<BR>
+ratios, the Mcore duty cycle will be modulated by the difference<BR>
+frequency gradually shifting between 25% and 75 % and back to 25% etc.<BR>
+If the 2 frequencies are nearly equal the Mcore may phase lock to the<BR>
+Pcore with the Mcore duty cycle dependent on the leading or lagging<BR>
+phase difference.<BR>
+<BR>
+3. In bright light, when the Pcore frequency is high, the Mcore duty<BR>
+cycle will depend only on the Pcore duty cycle ie the difference in<BR>
+photo currents.<BR>
+<BR>
+Oneshot Nv Stage/PWM motor drivers - detail of operation<BR>
+<BR>
+The Nv motor driver output stages are "oneshots" which is what Tilden<BR>
+calls them on his neural network drawing. These are not conventional<BR>
+oneshots however since their time constant is not independent of the<BR>
+input signal. For the purpose of this discussion I will call these<BR>
+"resettable oneshots" simply Nv. For a given rising edge on the input,<BR>
+the Nv output goes low for a period determined by RC but this period is<BR>
+shortened if a falling edge occurs on the input before the Nv times out<BR>
+and the output is reset on that falling edge.<BR>
+<BR>
+More than one behaviour is possible depending on various ratios of time<BR>
+constants. The most obvious function of the Nv is as a duty cycle<BR>
+threshold detector providing a "dead band" between driving in a straight<BR>
+line and turning. Since the direction of a 2 motor platform is sensitive<BR>
+to the motor bicore (Mcore) duty cycle, tuning would be required to make<BR>
+it go in a straight direction under "neutral" conditions.<BR>
+<BR>
+In practice, bicores are asymmetrical and coupled oscillators are not<BR>
+particularly stable. Therefore uncontrolled parameters (ie threshold,<BR>
+temperature, frequency) can shift duty cycle which would detune a <BR>
+"straight direction" adjustment. This can be corrected by adding a duty <BR>
+cycle dead band between the mcore and the motor large enough to ignore<BR>
+small duty cycle variations. <BR>
+<BR>
+This is done with a "resettable oneshot" Nv on the motor bicore <BR>
+outputs with Nv R/C time constant (TC(Nv)) adjusted for a "full <BR>
+pulse width" which is shorter than minimum Mcore output pulse width <BR>
+that you want to ignore. Now any pulses from the Mcore that are <BR>
+greater than the TC(Nv) will always be limited to the full pulse width<BR>
+of the Nv but pulses that are shorter than TC(Nv) will reset the output<BR>
+of the Nv on the falling edge and are therefore equal to the Mcore pulse<BR>
+width.<BR>
+<BR>
+Other ratios between the time constants of the motor bicore and <BR>
+the Nv oneshot exist which give rise to a different function but I<BR>
+believe that this description was the reason for including a Nv in <BR>
+the motor Bicore outputs. <BR>
+<BR>
+XOR Nu sensor/direction motor drivers - details of operation<BR>
+<BR>
+The term XOR, as it is applied here, was derived from the boolean<BR>
+eXcluxive OR logic. In this case,it means a motor will turn only if one<BR>
+terminal is high and the other low. One side of each motor is driven by<BR>
+the one shot Nv motor drivers and the other side of each motor is<BR>
+connected to the output a Nu motor driver.<BR>
+<BR>
+Together each Nv and Nu driver form a bridge with the Nv side providing<BR>
+fixed frequency/PWM pulses and the Nu side providing a negative or<BR>
+positive supply reference for motor reversing. When the motor reference<BR>
+supply is high it causes the motors to rotate in the forward direction<BR>
+and when Nu output is low, it causes the motor to rotate in the reverse<BR>
+direction.<BR>
+<BR>
+Each Nu stage input is connected to a tactile sensor which detects <BR>
+collisions on opposite side of the motor to which it is connected as <BR>
+well as full frontal collisions. The function of the Nu stages is to<BR>
+stretch a tactile input (determined by TC(Nu)) and reverse the motor<BR>
+supply reference voltage for the duration of the Nu pulse width<BR>
+<BR>
+When a collision occurs on one side the Nu, the supply reference for <BR>
+the motor on the other side is reversed and for the duration of the <BR>
+TC(Nu) that motor will now rotate in the reverse direction with each<BR>
+active Nv PWM pulse width determined by the normally inactive "off<BR>
+time" for that motor. <BR>
+<BR>
+Assuming high light conditions, the BEAMant behaviour is reasonably<BR>
+predictable, and side collisions cause the BEAMant to pivot or spiral<BR>
+on it's axis. Unless the second tactile sensor is activated it will<BR>
+continue to spiral until the Nu times out. The photo effect for the time<BR>
+that the motor is reversed becomes photo phobic for the reversing motor<BR>
+and photo tropic for the forward motor. <BR>
+<BR>
+If both tactile sensors are activated the BEAMant will exhibit it's <BR>
+normal waggling behaviour in reverse at a faster than normal speed and <BR>
+the overall photo effect will be photo phobic. Under medium and low <BR>
+light conditions behaviour is more complex and (for me) difficult to<BR>
+describe in detail (you'll just have to build a BEAMant and tell<BR>
+me). <BR>
+<BR>
+Well this is my best understanding of the BEAMant circuit operation and<BR>
+predicted BEAMant behaviour. Has anyone seen these critters in action? I<BR>
+look forward to hear examples of the real BEAMant behaviour both Mark<BR>
+Tildens's and of course your own experiments with this design.<BR>
+<BR>
+I think there will be immediate applications for the coupled master<BR>
+Bicore (Unicore?) for walkers and heads.<BR>
+<BR>
+Since the frequency of the motor bicore is more or less fixed, it solves<BR>
+several design obstacles related to the conventional walker and head<BR>
+photo Bicores including the zero power problem for a Bicore Head. <BR>
+<BR>
+enjoy <BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>08835 [alt-beam] Re: Lens Motors</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #08835</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Brad Guillot mach50@&#8230;
+<BR><B>Date:</B> Wed, 05 Jan 2000 17:41:23 -0600
+<BR><B>Subject:</B> [alt-beam] Re: Lens Motors
+<BR>
+<BR>
+<BR>
+	do ya'll have a url for their web pages?(the lens assembly)<BR>
+<BR>
+Bruce Robinson wrote:<BR>
+> <BR>
+> Bob Shannon wrote:<BR>
+> ><BR>
+> > I just found the a lens assembly at Herbach, description lists 2<BR>
+> > gearmotors...!<BR>
+> <BR>
+> You've got more patience then I do, Bob. Which heading was it under, do<BR>
+> you remember?<BR>
+> <BR>
+> Bruce<BR>
+__________________________________________<BR>
+NetZero - Defenders of the Free World<BR>
+Get your FREE Internet Access and Email at<BR>
+<A HREF="http://www.netzero.net/download/index.html">http://www.netzero.net/download/index.html</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	8836	Wed, 05 Jan 2000 17:44:04 -0600	[alt-beam] Re: ZVD was D1	beam@&#8230;	Brad Guillot <mach50@&#8230;>	This circuit looks neat, espicially since i was about to try and built a<BR>
+d1.<BR>
+But i don't see where the load is attached to the circuit. Am i missing<BR>
+something?<BR>
+<BR>
+brad<BR>
+<BR>
+<BR>
+Wilf Rigter wrote:<BR>
+> <BR>
+> While not a direct answer to your D1 question (later that), here is<BR>
+> some related information in the first BEAM article of the 21th century<BR>
+> :<BR>
+> <BR>
+> The Zero Volt Diode (ZVD) is a circuit useful in a variety of<BR>
+> applications including solar chargers of all types. It is a novel<BR>
+> circuit in which a power mosfet acts like a very low voltage drop<BR>
+> diode which switches state at 0V! and which is used to conduct<BR>
+> NEGATIVE! current from drain to source.<BR>
+> <BR>
+> In D1 type solar engines, a low loss diode can be used to charge a cap<BR>
+> to the open circuit voltage of the solar cell and used in solar<BR>
+> battery chargers, the battery is charged at the maximum rate when the<BR>
+> source voltage is highest. The diode must be used in series with<BR>
+> the solar panel or else the cap or battery would discharge through<BR>
+> the solar panel when the panel voltage drops below the stored voltage.<BR>
+> <BR>
+> The diode or equivalent polarity sensitive switch is therefore<BR>
+> essential to solar chargers.<BR>
+> Most diodes used in BEAM SEs and solar chargers are Silicon diodes<BR>
+> like the 1N4001 which have a voltage drop of 0.6V to 1V at currents up<BR>
+> to 1A. More efficient diodes for currents form >100mA to tens of amps<BR>
+> applications are the Schottky type rectifiers with a voltage drop of<BR>
+> from 200mV to 1000mV depending on the current level. For <100mA<BR>
+> applications a Germanium diode can used with 200mV or less drop.<BR>
+> <BR>
+> This voltage drop issue is important in competition solar engines<BR>
+> since you would like to have the maximum voltage to charge the cap and<BR>
+> supply the load (low diode drop) and keep the charge stored on the cap<BR>
+> when the lightlevel drops (leakage current cut off).<BR>
+> and the SE triggers. Moreover, since the energy in the cap is<BR>
+> proportional to the square of the voltage even the small voltage drop<BR>
+> of a diode reduces available energy.<BR>
+> <BR>
+> One obvious simple improvement over the original D1 design is to<BR>
+> substitute a Ge 1N34A diode (Radio Shack) instead of the Si 1N4001<BR>
+> diode.<BR>
+> <BR>
+> An ideal diode would have zero voltage drop. While a straight hookup<BR>
+> of the solar cell has minimum voltage drop it leaks if the light drops<BR>
+> and any real diode has a forward voltage drop. What to do?<BR>
+> <BR>
+> The solution is to use a mosfet as a rectifier just like the<BR>
+> synchronous rectifier applications in volatge converters. The mosfet<BR>
+> should be switched ON when the solar voltage is larger than the<BR>
+> capacitor or battery voltage and switch OFF when the solar voltage<BR>
+> is lower than the stored voltage.<BR>
+> <BR>
+> Here is a little design for charging capacitors from solar cells with<BR>
+> zero voltage drop at the end of the charge cycle. It can be easily<BR>
+> scaled to higher currents by changing the 2N7000 for a larger mosfet.<BR>
+> If a parallel load is present, the circuit also delivers maximum<BR>
+> voltage with minimum insertion loss from the solar cell. The mosfet<BR>
+> turns on when the voltage difference is zero and turns off when the<BR>
+> solar voltage drops less than 100mV below the cap or battery .<BR>
+> <BR>
+> The NPN transistor is normally ON when the cap voltage is more than<BR>
+> .6V and this clamps the gate of the 2N7000 which is turned OFF. The<BR>
+> PNP tarnsistors is connected to the negative terminal of the solar<BR>
+> panel and when the voltage on that terminal drops below 0V the PNP<BR>
+> turns ON. This in turn turns the NPN OFF and the 2N7000 turns ON.<BR>
+> MOSFET have an interesting characteristic in that they act like<BR>
+> bidirectional switches, so the 2N7000 is perfectly happy to have it's<BR>
+> DRAIN conduct a negative current to the 0V line. When the voltage on<BR>
+> the negative terminal of the solar panel is more positive than 0V the<BR>
+> PNP turns OFF and the NPN ON and the 2N7000 turns off with the drain<BR>
+> voltage positive with respect to the source voltage and 0V line.<BR>
+> Since the 2N7000 does not turn on until the gate voltage is more than<BR>
+> 2V (in practice: higher according to the data book) a logic FET with<BR>
+> a lower gate turn on voltage would be preferred. In any case the<BR>
+> mosfet has a integral reverse diode from drain to source which will<BR>
+> carry the current until the voltage on the cap reaches 2V at which<BR>
+> point the mosfet turns on and the forward voltage drops to a few 10s<BR>
+> of mV.<BR>
+> <BR>
+> Anyway it's a start to revisit some of the more primitive solar<BR>
+> circuits and get the technological edge on your competitors in the<BR>
+> WCRG solar races!<BR>
+> <BR>
+> enjoy<BR>
+> <BR>
+> wilf<BR>
+> <BR>
+> <BR>
+> [Image]<BR>
+> <BR>
+> <BR>
+> <BR>
+> Bumper314@&#8230; wrote:<BR>
+> <BR>
+> > I'm looking for a solarengine that works better then the D1. The D1<BR>
+> > is so<BR>
+> > twitchy and needs alot of tweeking so I'm looking for something that<BR>
+> > will<BR>
+> > just charge up all day and kick off for the night..I have found that<BR>
+> > there is<BR>
+> > always plenty of power left in the cap when the D1 turns off (after<BR>
+> > about 10<BR>
+> > minutes even with a .47F cap) Does anyone have a solution<BR>
+> ><BR>
+> > Steve<BR>
+__________________________________________<BR>
+NetZero - Defenders of the Free World<BR>
+Get your FREE Internet Access and Email at<BR>
+<A HREF="http://www.netzero.net/download/index.html">http://www.netzero.net/download/index.html</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	8837	Wed, 05 Jan 2000 19:02:59 -0500	[alt-beam] Re: ZVD was D1	beam@&#8230;	Bob Shannon <bshannon@&#8230;>	Brad Guillot wrote:<BR>
+<BR>
+> This circuit looks neat, espicially since i was about to try and built a<BR>
+> d1.<BR>
+> But i don't see where the load is attached to the circuit. Am i missing<BR>
+> something?<BR>
+><BR>
+> brad<BR>
+<BR>
+Yeah, all this circuit does it to replace the diode between the cap and<BR>
+solar cell. Its not a D1 replacement by itself.<BR>
+<BR>
+Maybe Wilf can do something with the NPN phototransistor / PNP switch<BR>
+'smart-cap' circuit and the ZVD together....?<BR>
+<BR>
+That could rock.<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

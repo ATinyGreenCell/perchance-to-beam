@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00990 [alt-beam] Another idea for Associative Memory</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00990</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Terry Newton wtnewton@&#8230;
+<BR><B>Date:</B> Thu, 25 Feb 1999 12:07:33
+<BR><B>Subject:</B> [alt-beam] Another idea for Associative Memory
+<BR>
+<BR>
+<BR>
+	An idea for a hard-wired RL "brain" - use a static ram (2114 etc)<BR>
+and a counter fed by an oscillator (to serve as a random move maker).<BR>
+Reenforcement Learning (RL) works by keeping the moves that work and<BR>
+randomising memories that don't. The read/write line of the ram and<BR>
+the random move enable (4066 whatever) become the learn input, pulse<BR>
+and the memory changes. When to pulse determines the behavior, for<BR>
+example wire up diodes from the "bad" inputs, use similar diode logic<BR>
+for output conditions that are not desirable. A slow oscillator can<BR>
+provide repeated learning pulses to simplify the behavior logic.<BR>
+Something like...<BR>
+<BR>
+________ ______<BR>
+Left feeler ------|a d|------------*------| |--M--. for L<BR>
+Left light ------|a 2114 d|----------*-|------| |-----' rev L<BR>
+Center light ------|a 6116 d|--------*-|-|------| 245 |-----. for R<BR>
+Right light ------|a etc d|------*-|-|-|------|______|--M--' rev R<BR>
+Right feeler ------|a______w|o-. _|_|_|_|_<BR>
+| | 4066 | (or resistors ?)<BR>
+.-*--------. __ + -100K--* |_________|----------*----------.<BR>
+| | __ `-| \ .1u| _|_|_|_|_ __ | |<BR>
+| `-| \ | )o-*-||--* | counter | / |-' __ |<BR>
+| | )o-*-|__/ _|_ | |_________|-*-o( | / |---*<BR>
+| .-|__/ | -.-2.2u| _|_ \__|-*-o( | |<BR>
+| |slow osc`--220K--* ? | 100p -.- | \__|-. |<BR>
+| `-----------------' | ? *---100K-'fast osc| |<BR>
+`-------------------. | `-----------------' |<BR>
+| `--|>o----------------------------'<BR>
+| <BR>
+learn signal <BR>
+low=good move, high=bad move<BR>
+<BR>
+Bigtime guessing on the parts values. Not tested, just an idea.<BR>
+<BR>
+To get it to do what you want you really tell it what you don't want, <BR>
+my base rules are try not to touch the feelers for too long and try <BR>
+not to go in reverse or stand still when the feelers are not touching,<BR>
+then do something about spinning in circles (an efficient way to<BR>
+satisfy the first two conditions), phototropic or some other way.<BR>
+<BR>
+Assuming positive logic on all inputs (use Nu to condition etc)<BR>
+learn if either feeler goes high for too long, and when feelers <BR>
+are both low learn if both motor forwards are low or if either motor<BR>
+reverse is high. For phototropism, learn if left light is high too <BR>
+long while motor forward left is high, and same for right.<BR>
+<BR>
+A version of this was adopted for my speculative walker brains page.<BR>
+In general directly driving motors as shown produces more reliable<BR>
+motion and should allow for more reliable learning than controlling<BR>
+a microcore walker, not necessarily better (can we tell?). More than<BR>
+4 outputs are really needed for walker use, at least 5. A 6116 provides<BR>
+8 outs, 4 bit counters are duals (string 'em together) and 8 bit buss<BR>
+chips are common. Buss switching might not be not needed, resistors<BR>
+can do the job of only feeding data when the memory is accepting.<BR>
+With a 6116 cmos low power memory, cmos switching is more efficient<BR>
+unless the resistors made high enough not to draw too much current<BR>
+from every opposing output. Resistors limit the maximum clock speed,<BR>
+which has to be high enough to ensure thermal drift etc in the caps<BR>
+will produce moves that are random enough (or run the counter all<BR>
+the time instead of gating). With a 2114 the extra drain wouldn't<BR>
+matter much, the buss switch (4066 as I have it) could probably be<BR>
+replaced with say 10K-47K resistors. An 8 bit counter chip with an<BR>
+output enable pin would be an ideal solution if such a thing exists.<BR>
+<BR>
+More circuitry is needed to pre-process the senses and trigger when<BR>
+to learn, even with the extra stuff it should fit in 4-6 chips.<BR>
+A thought... delay and feed extra bits to unused address lines to<BR>
+encourage a notion of sequence to the memories instead of just pure<BR>
+reaction. Just a few or learning time will increase too much.<BR>
+<BR>
+Terry Newton<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

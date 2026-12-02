@@ -1,0 +1,178 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>10790 [alt-beam] Re: Combining Solar Cells</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #10790</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Ben Hitchcock" beh01@&#8230;
+<BR><B>Date:</B> Thu, 24 Feb 2000 21:52:04 +1100
+<BR><B>Subject:</B> [alt-beam] Re: Combining Solar Cells
+<BR>
+<BR>
+<BR>
+	<BR>
+--MS_Mac_OE_3034273924_79637_MIME_Part<BR>
+content-transfer-encoding: 7bit<BR>
+<BR>
+This is exactly the conundrum I faced with my Seaplane robot:<BR>
+<BR>
+<A HREF="http://wollongong.apana.org.au/~ben/seaplane/">http://wollongong.apana.org.au/~ben/seaplane/</A>
+<BR>
+<BR>
+I used a 2911 solar cell, and I used two SCPD's to boost the voltage. So<BR>
+what's going on with your circuit?<BR>
+<BR>
+Well, the mini solar cells boost voltage, sure, but they HAVE A MAXIMUM<BR>
+CURRENT THROUGHPUT. This means that as soon as you start pushing too much<BR>
+current through them, they actually develop reverse voltage across them!<BR>
+<BR>
+So here's what to do:<BR>
+<BR>
+Put all ten SCPD's in parallel. Now attach the common negative terminal of<BR>
+this SCPD bank to the positive terminal of your SC2433. Now you should have<BR>
+an extra 0.45 volts to charge your solar engine with! That is, the voltage<BR>
+of the SC2433 + 0.45 volts.<BR>
+<BR>
+I did this with two SCPD's on my Seaplane because I wasn't too concerned<BR>
+with how long it would take to charge, but I did want good low light<BR>
+performance. I would suspect that your ten SCPD's in parallel will boost<BR>
+your performance a lot. I did notice that the maximum rate of firing slowed<BR>
+from 3 times a second to once a second when I added the two SCPD's (This is<BR>
+just like you described). But the low light performance is a lot better.<BR>
+<BR>
+Have a look at the schematic (attached) to see how I did it, and in your<BR>
+case I would just keep adding solar cells in parallel with the two that I<BR>
+have shown in my diagram.<BR>
+<BR>
+You could also make two lots of five SCPD's, and put each bank of five in<BR>
+series with each other and the Solar panel to give you an extra 0.9 volts.<BR>
+This will boost your low light performance more, but you will pay for it in<BR>
+terms of longer charging time in bright light.<BR>
+<BR>
+It's always a tradeoff, isn't it?<BR>
+<BR>
+Ben<BR>
+<BR>
+----------<BR>
+>From: "FCO Enr." <fco@&#8230;><BR>
+>To: beam@&#8230;<BR>
+>Subject: Combining Solar Cells<BR>
+>Date: Thu, 24 Feb 2000 20:23<BR>
+><BR>
+<BR>
+> greetings,<BR>
+><BR>
+> Well I've been experimenting with my 1381 SE and<BR>
+> trying to figure out how to boost it's energy gathering capability.<BR>
+> My idea was to use 10 SCPDs and a SC2433 together to make<BR>
+> a solarengine that could work quite actively under my normal<BR>
+> room lighting.<BR>
+><BR>
+> I did a few tests, wiring the 10 SCPDs in series WITH<BR>
+> the SC2433 under my regular lighting produced a pin to pin<BR>
+> voltage of 5+v, but when I wired it to the SE circuit and monitored<BR>
+> the circuit voltage, I was seeing a super slow increase in voltage.<BR>
+> When I removed the 10 SCPDs I noticed it was charging FASTER!<BR>
+><BR>
+> So then I tried using the SC2433 in parallel with the 10 SCPDs<BR>
+> wired in parallel I noticed everytime I connected the 10 SCPDs into the<BR>
+> loop whatever circuit voltage I had dropped to aprox 0.45 volts and<BR>
+> it stayed there!<BR>
+><BR>
+> I looked through my electronics theory book but I didn't<BR>
+> see any mention of such wiring and so I don't know what could<BR>
+> possibly be wrong.<BR>
+><BR>
+> I would appreciate any help, especially theoretical info<BR>
+> that could help me put it into perspective.<BR>
+><BR>
+> thank you for your time!<BR>
+><BR>
+> Andy<BR>
+> fco@&#8230;<BR>
+><BR>
+> hrdware's digital sanctuary - mindless oddities<BR>
+> <A HREF="http://www.angelfire.com/pq/hrdware">http://www.angelfire.com/pq/hrdware</A>
+<BR>
+><BR>
+> The Factory - TF Map Making Tutorial<BR>
+> <A HREF="http://www.planetfortress.com/factory">http://www.planetfortress.com/factory</A>
+<BR>
+<BR>
+<BR>
+--MS_Mac_OE_3034273924_79637_MIME_Part<BR>
+<BR>Attachment: <A HREF="images/10790a.gif">schematic.gif</A>
+<BR>
+<BR>
+--MS_Mac_OE_3034273924_79637_MIME_Part--<BR>
+<BR>
+ <BR>
+	<BR>
+	10791	Thu, 24 Feb 2000 02:57:58 PST	[alt-beam] Re: Seals on motors for aquabots	beam@&#8230;	"Timothy Flytch" <flytch@&#8230;>	On boats they use a "stuffing box"... Basically it is just a tube about 1 <BR>
+1/2 the shaft diameter with seals at each end that the shaft passes <BR>
+through... then it is stuffed with packing grease... I have used them both <BR>
+on full size and models...<BR>
+For beam I think a small length of drinking straw and some teflon washers or <BR>
+O rings with vasiline(petroleum jelly) should work... only question is <BR>
+drag???<BR>
+Timothy...<BR>
+<BR>
+>I haven't had any leaks yet but I only tested it once. One thing that I<BR>
+>have tried is to make my own rubber seal. I haven't tested it yet but<BR>
+>it looks really good. What I did was put a thin film of vaseline on the<BR>
+>shaft of the walkman motor and then place silicone rubber around it.<BR>
+>You have to cover up mounting holes with tape or wax paper so the<BR>
+>silicone doesn't get into the motor. Then I cut out a same diameter<BR>
+>hole in some wax paper, put it over the motor shaft and carefully<BR>
+>flattened out the silicone rubber so it has a nice flat surface. Mine<BR>
+>was about 1/16" thick. It may take a few days for it to cure since the<BR>
+>only exposed area is at the edge of the paper. This way you get a seal<BR>
+>all the way up to the shaft of the motor. It hasn't been tested and it<BR>
+>may make mounting the motor more difficult but it's a new twist.<BR>
+><BR>
+><BR>
+>Tod<BR>
+><BR>
+<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	10792	Thursday, 24 February 2000 1:01	Re: Walker problems	beam@&#8230; <beam@&#8230;>	Jim Taylor <ace27@&#8230;>	<BR>
+><BR>
+><BR>
+><BR>
+>> probably a 4 foot tall killer walker :-)<BR>
+>BING BING BING....show him what wonderful prizes he has won :) I think I<BR>
+>will only need to move maby 2, 3 amps at max, but I still would like a<BR>
+>cushion to fall back on. I had been thinking of using some homemade<BR>
+>airplane Speed controllers. They work on PWM though, more complexity, plus<BR>
+>I don't have any that will do proportional reverse. Remeber I need to be<BR>
+>able to drive these puppys in CC, and CCW.<BR>
+><BR>
+><BR>
+><BR>
+>> I'd go for a commercial motor driver, i've got these free ones that<BR>
+handle<BR>
+>> 55v at 3 amps from national semiconductor - but they are expensive.<BR>
+><BR>
+>any idea of the part number? Don't need that many watts, prolly only 70<BR>
+>watts at max.<BR>
+><BR>
+><BR>
+>> David<BR>
+><BR>
+> |___|<BR>
+> -------O()O-------<BR>
+>James Taylor<BR>
+>URL: <A HREF="http://fly.to/springmeadows">http://fly.to/springmeadows</A>
+<BR>
+><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

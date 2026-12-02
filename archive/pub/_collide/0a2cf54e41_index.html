@@ -1,0 +1,77 @@
+<HTML>
+<HEAD>
+<TITLE>PWM DC Motor Speed Control</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>PWM DC Motor Speed Control</H1>
+
+Power this project from sunlight with a
+<a href="http://www.cirkits.com/">CirKits</a>
+solar power circuit board kit.
+<p>
+
+<img src="pwm0.gif">
+<p>
+
+<h4>Circuit Description</h4>
+This is a circuit for controlling the speed of small DC
+motors, it works nicely as a speed controller for an
+HO or N gauge model railroad.
+
+<h4>Theory</h4>
+The left half of the 556 dual timer IC is used as a fixed frequency
+square wave oscillator.  The oscillator signal is fed into the right
+half of the 556 which is configured as a variable pulse width one-shot
+monostable multivibrator (pulse stretcher).
+The output of the one-shot is a variable width square wave pulse, the
+pulse width is set with the speed control pot on the control voltage input.
+The variable width output pulse
+switches the IRF521 MOSFET transistor on and off.  The MOSFET amplifies
+the current of this signal so that it is powerful enough to control a
+small DC motor.
+The 311 comparator is used to cut off the one-shot via the reset pin when
+the control voltage is below a certain threshold, the 311 is also controlled
+by the speed control pot.  The cut off circuit is necessary because the
+556 one-shot circuit will always put out a small pulse, even when the
+control voltage is at zero.
+<p>
+
+<h4>Calibration</h4>
+Adjust the 10K cutoff pot so that the motor is completely off when the
+speed pot is fully counter clockwise.
+<p>
+
+<h4>Use</h4>
+Connect a source of 12V DC power to the DC power input, connect a
+DC motor to the DC motor output.  Adjust the speed control for the
+desired motor speed.
+<p>
+
+See the <a href="../solarcirc/pwm1/index.html">
+PWM Motor Speed Controller</a>
+page for an improved single-IC PWM circuit.
+<p>
+
+<a href="http://www.solorb.com/elect"><b>Back</b></a> 
+to FC's Electronic Circuits page.
+<p>
+<!--
+<a href="http://www.eklektix.com/"> 
+<img src="http://www.eklektix.com/gfc/gif/eklektixsm.gif"
+alt="Eklektix, inc" WIDTH=80 HEIGHT=21></a>
+-->
+</BODY>
+</HTML>

@@ -1,0 +1,231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09933 [alt-beam] Re: Wilf's thought experiment (part 1)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09933</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Tue, 08 Feb 2000 22:55:46 -0800
+<BR><B>Subject:</B> [alt-beam] Re: Wilf's thought experiment (part 1)
+<BR>
+<BR>
+<BR>
+	Wilf Rigter wrote:<BR>
+> <BR>
+> Here is a little thought experiment: in an open ended 6Nv<BR>
+> (74HC14) chain with LED indicators, what is the maximum<BR>
+> number of processes (output low pulses/LED on) that can be<BR>
+> active at a time? ...<BR>
+<BR>
+> ... Longer chains of n Nv should be capable of maximum n/2<BR>
+> processes but no more before saturating. A bottom up tree-like<BR>
+> Nv structure would see a process propagate down the trunk before<BR>
+> radiating along the branches. ...<BR>
+<BR>
+<BR>
+> ... What about a top down tree with processes propagating down<BR>
+> the branches toward the central neural chain (trunk). Add some<BR>
+> logic such that two processes must be counted or be present at<BR>
+> a junction where branches meet before processes can propagate<BR>
+> any further. ...<BR>
+<BR>
+> ... How about some memory (Nu) at the junctions so that the<BR>
+> junction remembers the last process and "sensitizes" the<BR>
+> junction to lower the propagation threshold.<BR>
+<BR>
+Wild and wonderful ideas. Here is how some of them relate to human (and<BR>
+other mammal) biology.<BR>
+<BR>
+Our muscles are composed of thousands of fibers which slide past each<BR>
+other when triggered by an impulse from a neuron (technically, a motor<BR>
+neuron). Each muscle fiber has it's own neuron, and the neurons are<BR>
+bundled together into nerves, which find their way to our spinal cord,<BR>
+which is an extension of our brain. The muscle fibers are encased in<BR>
+connective tissue that bundles together into tendons, which attach to<BR>
+our bones.<BR>
+<BR>
+Muscles can only pull (contract) and relax; they can't push. And a<BR>
+muscle fiber will not remain contracted indefinitely. It needs to be<BR>
+re-energized by pulses from the attached motor neuron (hundreds of times<BR>
+a second). So how can we exert a steady pull? How can we vary the<BR>
+intensity of our muscular efforts? Our nervous system can simultaneously<BR>
+activate a few or a great many muscle fibers at varying pulse rates. The<BR>
+effects average out to a smooth and variable pull.<BR>
+<BR>
+So let's try to approximate this behaviour using BEAM type neurons:<BR>
+nervous (Nv) and neural (Nu) to use the common BEAM terminology. Let's<BR>
+begin with a simple pulse generator which produces a square wave. Say<BR>
+1/10 second high and 1/10 second low. That's 5 complete high-low cycles<BR>
+a second.<BR>
+<BR>
+Now let's feed that pulse stream into a conventional Nv, causing it to<BR>
+fire five times a second. How long does the Nv stay "on"? Well we can<BR>
+vary it with a sensor, such as a photocell, or noise detector, or heat<BR>
+sensor. The longest delay (or "on" period) should be no more than the<BR>
+pulse length -- in this example 1/5 second. It could be much shorter. So<BR>
+now we have a stream of "on" pulses of varying length, coming at the<BR>
+rate of 5 per second. So what?<BR>
+<BR>
+Let's feed the Nv output through a diode and into a Nu input. This will<BR>
+slowly "charge" our Nu. The wider the pulses coming out of the Nv, the<BR>
+faster the Nu will build up a charge. Eventually the Nu will reach the<BR>
+trigger point and turn "on". Possibly we can use the Nu output to run a<BR>
+motor, or run it in one particular direction, or somehow cause a robot<BR>
+to turn in one direction.<BR>
+<BR>
+But there's a problem with this idea. So long as our pulse generator is<BR>
+running, we'll be feeding pulses, however small, into our Nu. Eventually<BR>
+it is going to fire. What if we don't want it to fire if the incoming<BR>
+pulses are very short? What if we only want the Nu to fire if the charge<BR>
+is building up at a certain rate or higher? We can modify the Nu by<BR>
+adding a large resistor that will slowly drain the charge from the Nu.<BR>
+This means it can only fire if the incoming pulses build up a charge<BR>
+faster than it can drain away.<BR>
+<BR>
+The variable width pulses coming in are approximately like the signals<BR>
+sent to the muscle in our nervous system. The drain on the Nu<BR>
+approximately represents the tendency of our muscles to relax when not<BR>
+activated. The Nu itself is an analog of a human motor neuron.<BR>
+<BR>
+So what has this gained us? We've now got a circuit that uses a pulse<BR>
+generator, a Nv, and a Nu, all to accompish what we normal do with one<BR>
+Nv. This is progress?<BR>
+<BR>
+Hang on. Let's say we want to influence our robot not just with light,<BR>
+but also with noise. We want the robot to turn toward light, AND turn<BR>
+toward noise. The brighter and louder, the stronger the tendency to<BR>
+turn. We can easily accomplish this with our new type of circuit. We<BR>
+just add a second Nv, and feed it's output into the Nu that we already<BR>
+have. We don't need a second pulse generator either -- we can use the<BR>
+one we've got. So what exactly happens here?<BR>
+<BR>
+Presumably we have two sets of circuits, one to make the robot turn one<BR>
+way, and one to make it turn the other way. Each circuit consists of a<BR>
+pair of Nv's feeding into a Nu. One Nv in a pair is influenced by light,<BR>
+and one by sound. Only one pulse generator needed to drive the whole<BR>
+works.<BR>
+<BR>
+The effects of the two Nv's in a pair are additive. Sound and light on<BR>
+the same side of the robot make it respond more quickly. Sound on one<BR>
+side and light on the other charge up the two opposing Nu's at about the<BR>
+same rate. By tuning the Nv's we can alter the relative effect that<BR>
+sound and light will have.<BR>
+<BR>
+But wait, there's more. A robot that turned toward sound and light would<BR>
+have a short life in my house in the winter. A good deal of my heat<BR>
+comes from a wood stove. It pops and ticks as it heats up (noise) and<BR>
+has a transparent ceramic door, which emits light AND heat. The robot<BR>
+turns toward the noise and the light, and gets melted by the heat! So<BR>
+what if I add a pair of heat sensors, simple temperature sensitive<BR>
+resistors, each influencing a third Nv. These Nv's are INVERTED. They<BR>
+produce an opposite output signal. So I can use these to DISCHARGE my<BR>
+Nu's. Too much heat, on one side, and this counteracts the light and<BR>
+noise detectors. This is the exact equivalent of human INHIBITOR<BR>
+neurons, neurons that interfere with the normal reception of signals.<BR>
+<BR>
+The beauty of this system is that I can keep adding Nv outputs to my Nu,<BR>
+with only a diode to connect them. No need for AND gates and OR gates.<BR>
+But I have one little problem. What happens if my hypothetical robot is<BR>
+hit from all sides by a series of camera flashes (it's a famous little<BR>
+robot) and surrounded by noise. If I have a pair of Nu circuits, one to<BR>
+influence each side, they are both going to charge up at about the same<BR>
+rate, and they are both going to fire at roughly the same time. Kind of<BR>
+like trying to bend your arm and straighten it at the same time. Very<BR>
+wasteful of energy. Very hard on H-bridges. Well, here's a little trick,<BR>
+also taken from human physiology. When the Nu on one side fires, it<BR>
+INHIBITS the Nu on the other side. So whichever one fires first, wins.<BR>
+And if they both fire simultaneously, it's a tie and neither one wins.<BR>
+They BOTH discharge.<BR>
+<BR>
+And that is a more directed application of some of the ideas Wilf was<BR>
+throwing at us. But wait, there's more ...<BR>
+<BR>
+Up to this point, we used a typical Nu to accumulate charge from one or<BR>
+more Nv's (or lose the charge to one or more inverted Nv's). The Nu has<BR>
+a Schmitt inverter which "fires" when its threshold is reached. Let's do<BR>
+something a little radical. Let's remove the Schmitt inverter and<BR>
+replace it with an op-amp, say an LM324, which has been configured as a<BR>
+voltage follower. What this means is that whatever voltage level appears<BR>
+on the capacitor in the Nu circuit is reproduced at the output of the<BR>
+op-amp (but without AFFECTING the charge on the capacitor). We can use<BR>
+the op-amp output to (say) drive an H-bridge, or some other analog motor<BR>
+driver. This means instead of the usual on-off output of the<BR>
+conventional Nu, we get a variable output.<BR>
+<BR>
+That's it for Part 1. Fairly advanced. Definitely something to try on<BR>
+the breadboard first. Use Nv and Nu circuits to work a little more like<BR>
+the human nervous system. And yes, it does work. Not the noise part,<BR>
+just heat and light so far. And not in a completed robot (not for a<BR>
+while), but on the breadboard for sure. My problem (as always) is there<BR>
+never seems to be enough breadboard to try out all these ideas.<BR>
+<BR>
+To quote the master, enjoy.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	9934	Tue, 08 Feb 2000 23:24:35 -0800	[alt-beam] Re: Snake robots	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	"Leonardo Boulton F." wrote:<BR>
+> <BR>
+> Try this: <A HREF="http://www3.sympatico.ca/rfws/bwi/">http://www3.sympatico.ca/rfws/bwi/</A>
+<BR>
+> Not sure.....<BR>
+<BR>
+#@&$*% USP provider went and changed their name on me. The new URL for<BR>
+this one is:<BR>
+<BR>
+<A HREF="http://www3.telus.net/rfws/bwi/">http://www3.telus.net/rfws/bwi/</A>
+<BR>
+<BR>
+Anyway, you won't find a true snake-bot on this list yet, but there's a<BR>
+link to Darrel Johnson's Mod-Worm, which is definitely worth a look.<BR>
+<BR>
+Regards,<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	9935	Tue, 08 Feb 2000 23:24:28 -0800	[alt-beam] Re: [Andrew Millers site]	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	Steven Dang wrote:<BR>
+> <BR>
+> The URL to millers walker tutorial is:<BR>
+> <A HREF="http://vsim.freeservers.com/amiller/microcore.html">http://vsim.freeservers.com/amiller/microcore.html</A>
+<BR>
+> I don't know the URL to his homepage<BR>
+<BR>
+Andrew had to close his site down, but arranged with Bram to set up a<BR>
+mirror site. Bram later had to change to a new ISP. The above is the<BR>
+current address.<BR>
+<BR>
+And, yes, Andrew is still lurking about. Just kind of busy, I suppose.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	9936	Wednesday, 9 February 2000 17:48	BEAM NET URL?	beam@&#8230; <beam@&#8230;>	Ian <Ian@&#8230;>	<BR>
+Hi guys, I lost the URL for a site named "BEAM NET" that was on my links<BR>
+page. If you have it bookmarked or whatever can you please e-mail me the<BR>
+URL. Thanks in advance.<BR>
+<BR>
+Laterz<BR>
+<BR>
+--------<BR>
+There is only one true "SyNeT"<BR>
+BEAM Online - <A HREF="http://www.beam-online.com">http://www.beam-online.com</A>
+<BR>
+<BR>
++===============================================================+<BR>
+| DISCLAIMER: The above expressed views are not necessarily |<BR>
+| that of the author. In fact, he disclaims all knowledge of |<BR>
+| his statements and rebutes his own stated beliefs. That said, |<BR>
+| his recommendation: "Take my words to heart." |<BR>
++===============================================================+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

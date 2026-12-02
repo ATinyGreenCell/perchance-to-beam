@@ -1,0 +1,492 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13435 Re: And now for something completely different...</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13435</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Fri, 14 Apr 2000 22:05:40 -0700
+<BR><B>Subject:</B> Re: And now for something completely different...
+<BR>
+<BR>
+<BR>
+	Jean auBois wrote:<BR>
+> <BR>
+> I've been thinking about what kind of bigger systems could use BEAM<BR>
+> technology as a basis. One architecture that comes to mind would look like:<BR>
+> <BR>
+> BEAM Sensor Array --> Conventional Digital Logic As Neural Net --><BR>
+> Latch --> Policy Logic --> Actuators.<BR>
+> <BR>
+> One of the important points about the conventional digital logic is<BR>
+> that we'd be using the same 74... chips that we know and love as a<BR>
+> sort of neural net. Now, a "normal" neural net depends on > interconnectivity and weights applied to every input that comes into a<BR>
+> neuron. When you are using digital logic, you've got on or off and<BR>
+> nothing in between, nothing that could provide weighting. However, I<BR>
+> have a sneaking suspicion that this wouldn't make any difference<BR>
+> whatsoever. Instead of levels, what would be important would be<BR>
+> differences in phase and frequency between the inputs of the elements.<BR>
+<BR>
+Not too different from what Richard Caudle and I were kicking around a<BR>
+few months back, Zoz. I tended to lump "digital logic ->latch -> policy<BR>
+logic" into one fairly complex network of Nv's and Nu's, but you could<BR>
+certainly divide up the network into those components.<BR>
+<BR>
+> ... a boolean combination of a set of inputs might produce outputs<BR>
+> that are recognizable, are useful (a "it is bright to the right of<BR>
+> me but I've got a touch sensor triggered on that side and I'm low<BR>
+> on power" kind of result.)<BR>
+<BR>
+Instead of discrete logic, use an Nu neuron to accumulate impulses from<BR>
+the different sensors. The impulses could be positive and negative<BR>
+(inhibitors), and could be weighted differently. The weightings could<BR>
+even be altered by other elements.<BR>
+<BR>
+> Now, at this point, there would be a simple latch. The latch would be<BR>
+> triggered by the overall clock for the device -- its heartbeat if you<BR>
+> will. As a result, the robot would be taking a snapshot of "recognized<BR>
+> situations" and would extend it, stretch it for a while. The clock might<BR>
+> be fairly fast...<BR>
+<BR>
+I also found the clock to be the key to making the Nv/Nu idea work. The<BR>
+impulses I refered to come from conventional Nv neurons, which are<BR>
+triggered by a "clock" impulse. The sensors control the delay of the Nv<BR>
+neurons, which affects how quickly the charge accumulates on / drains<BR>
+from the Nu neuron.<BR>
+<BR>
+The Nu neuron is, in fact, a sort of latch.<BR>
+<BR>
+The main difference in our approaches is that the Nv/Nu net doesn't<BR>
+takes snapshots. Everything is processed simultaneously. This may or may<BR>
+not be an advantage -- it would certainly require some careful design.<BR>
+<BR>
+> The next section would be policy logic -- in other words, if the<BR>
+> robots recognizes a given situation, more-or-less what would you<BR>
+> want its actuators (motors or wheels or whatever) to do.<BR>
+<BR>
+Entirely do-able with only NAND gates and inverters. I used this idea<BR>
+for the BEAM Robotics Soccer project. However, I'm pretty sure it can be<BR>
+done with Nu neurons as well -- I'm still fooling around with that idea.<BR>
+<BR>
+> ... Since the latch holds the input to the policy logic steady for<BR>
+> a while, the robot would get a chance to actually complete an action<BR>
+> before a new situation comes along.<BR>
+<BR>
+Which is not always good. The key, I think, is to create a hierarchy of<BR>
+situations. The ones at the top of the hierarchy always take precedence.<BR>
+Another interesting notion builds on somthing Bob Shannon mentioned a<BR>
+while back: have the robot monitor itself.<BR>
+<BR>
+> I fear that this scheme might fall prey to the failing Tilden<BR>
+> expressed about computer controlled robots -- what do you do if<BR>
+> a situation occurs that you don't recognize or don't have a policy<BR>
+> for (or even worse, your policy screws things up).<BR>
+<BR>
+For sure. That's why I keep forcing myself away from digital logic (sure<BR>
+is an easy trap to slip into). The Nv/Nu net idea seems to have quite a<BR>
+bit of room for flexibility, but my early experiments have really<BR>
+hammered home the fact that tuning the circuits is a royal pain.<BR>
+<BR>
+In terms of the 40-hour week, most of us spent about 4 person-years of<BR>
+full time effort tuning our bodies to walk -- and we had a built-in<BR>
+control system. I suspect there are a lot of "tuning rules" we need to<BR>
+develop before we can make larger environment-proof systems.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	13436	Sat, 15 Apr 2000 16:14:20 +1000	Re: Solar powered pendulumn project	beam@&#8230;	"Ben Hitchcock" <beh01@&#8230;>	Here's one possible solution:<BR>
+<BR>
+Mount a permanent magnet on the base of the pendulum, pointing North down.<BR>
+<BR>
+Use a reed switch underneath dead center, mounted so that there is a range<BR>
+of at least two centimeters where the reed switch is activated. Also mount<BR>
+the coil below dead center, slightly offset if you feel like it.<BR>
+<BR>
+Connect the solar panel to a capacitor permanently.<BR>
+<BR>
+Now use the reed switch to interrupt the power supply to a simple<BR>
+oscillator, the period of which is equal to a tiny bit less than half the<BR>
+period of the pendulum at low amplitude. This circuit should turn on the<BR>
+coil when it first receives power, then turn off after roughly 0.1 seconds<BR>
+or so. Then it should wait for a that certain time (1/2 T plus a squidgen),<BR>
+then pulse the coil again.<BR>
+<BR>
+<BR>
+Now, here's how it works:<BR>
+<BR>
+Say we have a pendulum swinging away, and light on the solar panel so the<BR>
+cap is charged. When the pendulum gets near the bottom of the travel, the<BR>
+magnet activates the reed switch, which turns on the oscillator circuit.<BR>
+The coil turns on immediately and the pendulum is attracted closer to the<BR>
+bottom dead center. But the coil turns off quickly so the pendulum is free<BR>
+to continue back up to the other end of its travel unimpeded. As the magnet<BR>
+passes away from the center then reed switch turns off, so the circuit turns<BR>
+off as well, ready to be turned on when the pendulum gets back down from the<BR>
+other side.<BR>
+<BR>
+So why the oscillator, I hear you ask?<BR>
+<BR>
+Well, consider the case when the pendulum isn't moving. Then, the reed<BR>
+switch is activated all the time, so a quick pulse every now and again will<BR>
+start the pendulum swinging. While the pendulum is within the reed switch<BR>
+area, the oscillator will slightly 'beat' the pendulum back to dead center,<BR>
+making the amplitude increase until the pendulum is swinging nicely.<BR>
+<BR>
+hope this helps,<BR>
+<BR>
+Ben Hitchcock<BR>
+----------<BR>
+>From: Jeffrey D Spears <jspears@&#8230;><BR>
+>To: beam@&#8230;<BR>
+>Subject: Solar powered pendulumn project<BR>
+>Date: Sat, 15 Apr 2000 11:16<BR>
+><BR>
+<BR>
+> Greetings;<BR>
+><BR>
+> A few weeks ago I stumbled onto BEAM and have become interested in<BR>
+> the whole thing. Seeing how I am taking the second-term circuit<BR>
+> analysis course (FOCs, SOCs, diodes, mosfets--all both time and freq<BR>
+> domain)--Beam technology provides excellent test-bed to hammer it<BR>
+> all home. Fooling around at home, siren RC circuits are boring.<BR>
+> Beam circuits/applications look cool!<BR>
+><BR>
+> So I have in mind to build a Beam style solar powered pendulumn to<BR>
+> hang in my window. What I imagine is some sort of simple linear<BR>
+> motor--a magnet and big coil--delivering a little kick at the right<BR>
+> time. Once the appratus is built I can experiment with different<BR>
+> triggering methods, be it detecting the position of the pendulumn or<BR>
+> a resonate circuit tuned to the period of the pendulumn.<BR>
+><BR>
+> The motor itself may consist of a magnet attached to the pendulumn<BR>
+> via an arc of stiff metal rod. This arrangement would pass through<BR>
+> the coil, mounted to the base, as the pendulumn swings.<BR>
+><BR>
+> Intuition tells me that the push wants to be applied during the<BR>
+> time when the pendulum starts to move down from either side.<BR>
+> Playing with my pencil and a paper, I cannot see any easy way to<BR>
+> configure it this way. Therefore my idea is to have the coil in<BR>
+> the center of pendulumn travel. It will be pulsed with one<BR>
+> polarity when the pendulumn is traveling one way, and the other<BR>
+> polarity when the pendulumn is moving the other way. The pendulumn<BR>
+> itself will be traveling by this point at varying velocites which<BR>
+> will probably need compensating for.<BR>
+><BR>
+> If all this works out, then a seperate circuit could be added to<BR>
+> maintain operation overnight.<BR>
+><BR>
+> The PM-1 from Mike Tilden--a super-cap and timing network<BR>
+> contraption--looks like a fun little circuit and may be suited for<BR>
+> this application.<BR>
+><BR>
+> Any thoughts from the group? What would N. Tesla do?<BR>
+> What say you?<BR>
+><BR>
+> ok..jef<BR>
+><BR>
+><BR>
+> Jeffrey D. Spears<BR>
+> University of Michigan<BR>
+> College of Engineering<BR>
+><BR>
+> ``Double-E, can't spell gEEk without it!''<BR>
+> -Captain Gerald M. Bloomfield II, USMC<BR>
+> (my brother)<BR>
+<BR>
+ <BR>
+	<BR>
+	13437	Sat, 15 Apr 2000 00:30:13 -0600	I hope a 28KB GIF file isn't too big...	beam@&#8230;	Jean auBois <aubois@&#8230;>	--=====================_15397231==_<BR>
+<BR>
+which is a more detailed drawing of what I was going on about.<BR>
+<BR>
+Also a reply to Bruce...<BR>
+<BR>
+>Instead of discrete logic, use an Nu neuron to accumulate impulses from<BR>
+>the different sensors. The impulses could be positive and negative<BR>
+>(inhibitors), and could be weighted differently. The weightings could<BR>
+>even be altered by other elements.<BR>
+<BR>
+I feel fairly uncomfortable about this. Back in college when I was <BR>
+"programming" a Hitachi analog computer, even the best amplifiers and <BR>
+integrators were pretty flaky. I'm afraid that Nu neurons would be really <BR>
+too unpredictable. On the other hand, there is a lot of room for <BR>
+experimentation with the so-called "bias point" (between the passive <BR>
+components and the inverter) that hasn't been done yet.<BR>
+<BR>
+>The Nu neuron is, in fact, a sort of latch.<BR>
+<BR>
+Um, actually, the Nv latch is a latch -- it is an Nv neuron with equal <BR>
+resistances to both Vcc and ground instead of just the single one to ground <BR>
+as in a normal Nv neuron. It remembers the "direction" of the last <BR>
+positive or negative going edge. An Nu is a pulse-stretcher and eventually <BR>
+loses state and sometimes I think you've got to remember something for a <BR>
+Real Long Time.<BR>
+<BR>
+The equal resistances of the Nv latch "eventually" cause the bias point to <BR>
+go to Vcc/2 which is definitely somewhere in the middle of the hysteresis <BR>
+curve (providing you are using something like a 74xxx14 chip). A positive <BR>
+pulse takes the bias point above the upper limit and the output goes to <BR>
+zero, but the bias point never goes down below the lower limit (likewise <BR>
+for negative pulses except the output goes to one).<BR>
+<BR>
+>The main difference in our approaches is that the Nv/Nu net doesn't<BR>
+>takes snapshots. Everything is processed simultaneously. This may or may<BR>
+>not be an advantage -- it would certainly require some careful design.<BR>
+<BR>
+I dunno. I remember agreeing with you (eventually) that beings with <BR>
+nervous systems are doing a massive amount of -asynchronous- <BR>
+processing. The best artillery aiming systems designed during/after the <BR>
+second world war were purely continuous feedback devices and they worked <BR>
+extremely well. However, the kind of actuators we are dealing with (little <BR>
+motors, solenoids, fairly small power supplies and the like) have an <BR>
+enormous amount of hysteresis compared to biological systems and do need <BR>
+some time to actually get something done.<BR>
+<BR>
+>Which is not always good. The key, I think, is to create a hierarchy of<BR>
+>situations. The ones at the top of the hierarchy always take precedence.<BR>
+>Another interesting notion builds on somthing Bob Shannon mentioned a<BR>
+>while back: have the robot monitor itself.<BR>
+<BR>
+Basically that is what subsumption is all about. On the other hand, I've <BR>
+not seen any subsumptive systems designed with more than three levels of <BR>
+hierarchy. Although I may be completely wrong, I get the impression that <BR>
+this sort of design is kind of tough to do even though we people do it all <BR>
+the time ourselves. I haven't seen any new papers out of the MIT bunch <BR>
+about subsumption for years now.<BR>
+<BR>
+Like: I want to drive to the store which is composed of knowing how to <BR>
+navigate and follow traffic rules and so forth which is composed of <BR>
+steering, braking, accelerating -- and I've learned the last so well that I <BR>
+don't even NOTICE them much.<BR>
+<BR>
+<BR>
+	<BR>
+	13438	Sat, 15 Apr 2000 01:36:35 -0500	Quadrapod & More	BEAM <beam@&#8230;>, Twin Cities Robotics Group <tcrobots@&#8230;>	Richard Piotter <richfile@&#8230;>	HOLY COWS!!!<BR>
+<BR>
+I promised I was going to update my page on Friday...<BR>
+<BR>
+Well, It turns out that I kept adding more and more info, that... well,<BR>
+quite frankly, I don't know what to do with all the info.<BR>
+<BR>
+I'll have to work on it piece by piece. So far, it's all been images and<BR>
+graphics. I have yet to touch a character of html. I still have<BR>
+captions, pointers for images, and some schematics yet to do.<BR>
+<BR>
+Since there is no way on earth I can do this any earlier than Sunday,<BR>
+I'll give a list of what I have done and will be in store when the<BR>
+update is completed and goes online...<BR>
+<BR>
+1: Basic blueprints for building your own Quadrapod or Hexapod!<BR>
+Fairly generic design, can use ball or screw ended levers.<BR>
+<BR>
+2: New images of my Quadrapod, featuring battery/charge system.<BR>
+Images from multiple angles, plus leg views.<BR>
+<BR>
+3: Images of the portable A/V display and video components.<BR>
+4" color LCD, Bass reflex speakers, camera<BR>
+<BR>
+4: Latest image of Walkman Jr. Frame.<BR>
+Perfect 37x66 mm size for the new Solarbotics panel.<BR>
+<BR>
+5: Picture of my _still_ unused BASIC Stamp IIsx. Hehe! :)<BR>
+<BR>
+6: A few "Misc" items:<BR>
+Repaired SNES, Homemade Outlet, 1 rev per 8 DAY gearbox!<BR>
+<BR>
+Obviously, a good majority of it will require editing and lots of text<BR>
+to describe it. I also used my camera to do the images of the<BR>
+blueprints. I will eventualy scan them if I have any common sense. If I<BR>
+scan them, they'll be actual size (72 dpi) and easier to follow. Also,<BR>
+note that these plans include a thin (1/16, more or less) border around<BR>
+the cut, so all outside cuts are for the OUTSIDE edge of the blade to<BR>
+follow, and all inside cuts are the same too. I'll explain it on my web<BR>
+page when I can finish all the info.<BR>
+<BR>
+Hope the teaser was worth it. I'll try to hurry. I was going to have<BR>
+this whole weekend freed up, but as usual, I have things to do at the<BR>
+worst possible times!<BR>
+<BR>
+And my stupis BSIIsx still eludes a successful communication via a<BR>
+school PC, so I'm getting fed up with it. It has an LCD and a "Board of<BR>
+Education", which is some sort of expirimentation board. Geez! Seems you<BR>
+need an education just to interface to that little thing!<BR>
+<BR>
+Opinions and questions are welcome, even if the content isn't completed<BR>
+and posted yet.<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13439	Sat, 15 Apr 2000 01:47:52 -0500	Re: And now for something completely different...	beam@&#8230;	Richard Piotter <richfile@&#8230;>	Sounds like a very great idea! The closest I came to this type of system<BR>
+is my little logic circuit for Quadrapod. Mostly AND, OR, and inverters,<BR>
+with an XOR or two thrown in. It takes 5 "command" inputs that redirect<BR>
+the signals from a sequence generator (such as a 6 Nv microcore, or a<BR>
+counter). Signals can be combined for different functions. Some<BR>
+functions "replace" the existing commands. Others run new behaviors by<BR>
+"adding" more than one input.<BR>
+<BR>
+Networks that do more are a big boost to BEAM. When we can make them<BR>
+_do_ more, then maybe more people will notice!<BR>
+<BR>
+<BR>
+Bruce Robinson wrote:<BR>
+> <BR>
+> Jean auBois wrote:<BR>
+> ><BR>
+> > I've been thinking about what kind of bigger systems could use BEAM<BR>
+> > technology as a basis. One architecture that comes to mind would look like:<BR>
+> ><BR>
+> > BEAM Sensor Array --> Conventional Digital Logic As Neural Net --><BR>
+> > Latch --> Policy Logic --> Actuators.<BR>
+> ><BR>
+> > One of the important points about the conventional digital logic is<BR>
+> > that we'd be using the same 74... chips that we know and love as a<BR>
+> > sort of neural net. Now, a "normal" neural net depends on > interconnectivity and weights applied to every input that comes into a<BR>
+> > neuron. When you are using digital logic, you've got on or off and<BR>
+> > nothing in between, nothing that could provide weighting. However, I<BR>
+> > have a sneaking suspicion that this wouldn't make any difference<BR>
+> > whatsoever. Instead of levels, what would be important would be<BR>
+> > differences in phase and frequency between the inputs of the elements.<BR>
+> <BR>
+> Not too different from what Richard Caudle and I were kicking around a<BR>
+> few months back, Zoz. I tended to lump "digital logic ->latch -> policy<BR>
+> logic" into one fairly complex network of Nv's and Nu's, but you could<BR>
+> certainly divide up the network into those components.<BR>
+> <BR>
+> > ... a boolean combination of a set of inputs might produce outputs<BR>
+> > that are recognizable, are useful (a "it is bright to the right of<BR>
+> > me but I've got a touch sensor triggered on that side and I'm low<BR>
+> > on power" kind of result.)<BR>
+> <BR>
+> Instead of discrete logic, use an Nu neuron to accumulate impulses from<BR>
+> the different sensors. The impulses could be positive and negative<BR>
+> (inhibitors), and could be weighted differently. The weightings could<BR>
+> even be altered by other elements.<BR>
+> <BR>
+> > Now, at this point, there would be a simple latch. The latch would be<BR>
+> > triggered by the overall clock for the device -- its heartbeat if you<BR>
+> > will. As a result, the robot would be taking a snapshot of "recognized<BR>
+> > situations" and would extend it, stretch it for a while. The clock might<BR>
+> > be fairly fast...<BR>
+> <BR>
+> I also found the clock to be the key to making the Nv/Nu idea work. The<BR>
+> impulses I refered to come from conventional Nv neurons, which are<BR>
+> triggered by a "clock" impulse. The sensors control the delay of the Nv<BR>
+> neurons, which affects how quickly the charge accumulates on / drains<BR>
+> from the Nu neuron.<BR>
+> <BR>
+> The Nu neuron is, in fact, a sort of latch.<BR>
+> <BR>
+> The main difference in our approaches is that the Nv/Nu net doesn't<BR>
+> takes snapshots. Everything is processed simultaneously. This may or may<BR>
+> not be an advantage -- it would certainly require some careful design.<BR>
+> <BR>
+> > The next section would be policy logic -- in other words, if the<BR>
+> > robots recognizes a given situation, more-or-less what would you<BR>
+> > want its actuators (motors or wheels or whatever) to do.<BR>
+> <BR>
+> Entirely do-able with only NAND gates and inverters. I used this idea<BR>
+> for the BEAM Robotics Soccer project. However, I'm pretty sure it can be<BR>
+> done with Nu neurons as well -- I'm still fooling around with that idea.<BR>
+> <BR>
+> > ... Since the latch holds the input to the policy logic steady for<BR>
+> > a while, the robot would get a chance to actually complete an action<BR>
+> > before a new situation comes along.<BR>
+> <BR>
+> Which is not always good. The key, I think, is to create a hierarchy of<BR>
+> situations. The ones at the top of the hierarchy always take precedence.<BR>
+> Another interesting notion builds on somthing Bob Shannon mentioned a<BR>
+> while back: have the robot monitor itself.<BR>
+> <BR>
+> > I fear that this scheme might fall prey to the failing Tilden<BR>
+> > expressed about computer controlled robots -- what do you do if<BR>
+> > a situation occurs that you don't recognize or don't have a policy<BR>
+> > for (or even worse, your policy screws things up).<BR>
+> <BR>
+> For sure. That's why I keep forcing myself away from digital logic (sure<BR>
+> is an easy trap to slip into). The Nv/Nu net idea seems to have quite a<BR>
+> bit of room for flexibility, but my early experiments have really<BR>
+> hammered home the fact that tuning the circuits is a royal pain.<BR>
+> <BR>
+> In terms of the 40-hour week, most of us spent about 4 person-years of<BR>
+> full time effort tuning our bodies to walk -- and we had a built-in<BR>
+> control system. I suspect there are a lot of "tuning rules" we need to<BR>
+> develop before we can make larger environment-proof systems.<BR>
+> <BR>
+> Bruce<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13440	Sat, 15 Apr 2000 00:57:58 -0600	The simplest part of the idea might be the most difficult part to understand	beam@&#8230;	Jean auBois <aubois@&#8230;>	The BEAMAnt unicore circuit is composed of a bicore "embedded" in another <BR>
+one. Each of the bicores have a direct electrical effect on each <BR>
+other. Because of this, the result is pretty complex and rather hard to <BR>
+characterize.<BR>
+<BR>
+However, we could consider two entirely separate bicores with no <BR>
+appreciable electrical interaction. Each one of those can be used as a PWM <BR>
+generator, with the pulse width depending on whatever sensor you were <BR>
+interested in using.<BR>
+<BR>
+Let's say that somehow you've tuned each bicore so that their basic <BR>
+frequency was pretty close. Furthermore, let's say that you take the <BR>
+output from each of them and run it through separate inputs of an AND <BR>
+gate. The result would be a boolean product of the two individual <BR>
+signals. If the duty cycle happened to be 50% then the output would depend <BR>
+on the delta phase angle between the two signals -- it could range anywhere <BR>
+from 0 to 50% (180 degrees out of phase to 0 degrees out of phase.)<BR>
+<BR>
+In spite of the fact that we are using a purely boolean device -- the AND <BR>
+gate -- we can obtain a result that has a continuous and that has a very <BR>
+smooth gradation between the two extremes. We don't need to resort to an <BR>
+infinitude of voltages.<BR>
+<BR>
+The other case, which I won't go into here right now, concerns what happens <BR>
+when the two signals are of different frequencies. There you'd get some <BR>
+version of a beat frequency sort of signal which boggles the mind in its <BR>
+complexity but probably could be characterized with delta frequency on one <BR>
+axis and starting delta phase angle on the other.<BR>
+<BR>
+In other words, digital devices producing extremely analog effects.<BR>
+<BR>
+<BR>
+Anyhow, it's late, gotta go to bed and all...<BR>
+<BR>
+jab<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

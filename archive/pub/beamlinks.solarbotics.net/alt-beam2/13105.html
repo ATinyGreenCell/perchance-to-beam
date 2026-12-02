@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13105 Re: microcore question</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13105</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> "Ben Hitchcock" beh01@&#8230;
+<BR><B>Date:</B> Fri, 07 Apr 2000 17:09:35 +1000
+<BR><B>Subject:</B> Re: microcore question
+<BR>
+<BR>
+<BR>
+	Hi,<BR>
+<BR>
+> Yes, yes, newbie question..go ahead and flame me :o)<BR>
+<BR>
+the nice thing about this email list is that most of us are newbies! So ask<BR>
+away!<BR>
+<BR>
+> I made a microcore, with the 74c14 (or whatever the name) chip. I put in<BR>
+> LEDs as the shown in the schematic (I forget which web site it was, but it<BR>
+> was a hand-drawn schematic).<BR>
+><BR>
+> When I put power to it, the LEDs just stay constantly lit. Not even using<BR>
+> the shorting-switches does anything.<BR>
+<BR>
+Try touching the input of one of the inverters (pin 1,3,5,9,11,13) to the<BR>
+positive rail. This should kickstart it. Can you remember where you got<BR>
+the schematic from? Is it just a capacitor connecting pins 2-3, 4-5, 6-8,<BR>
+9-10, 11-12, 13-1 and a resistor to ground on pins 1,3,5,9,11,13 with a<BR>
+couple of switches thrown in for good measure? Oh, and pin 14 is +Volts,<BR>
+and pin 7 is 0 volts.<BR>
+<BR>
+><BR>
+> Anybody know what some possible problems are with this symptom? I need some<BR>
+> help, 'cause everything I've tried hasn't worked, and it's getting a bit<BR>
+> discouraging!<BR>
+><BR>
+><BR>
+><BR>
+> --another question is this: Does the 74c14 chip act as "analog" or as<BR>
+> "digital"?? I had thought that chips were *always* digital, but since the<BR>
+> big thing in BEAM is often making analog devices, I'm assuming my original<BR>
+> assumption was incorrect...<BR>
+<BR>
+How long is a piece of string? There really isn't much difference between<BR>
+'digital' and 'analog' circuitry. As far as I'm concerned, digital circuits<BR>
+are just analog circuits that are good at coping with noise. BEAMers use<BR>
+digital chips all the time, but in ways that might appear to be analog in<BR>
+nature. I say everything's analog.<BR>
+<BR>
+> And if it's not too big a question, what exactly does a "Schmitt inverter"<BR>
+> *DO*, anyway?<BR>
+<BR>
+A schmitt inverter is an inverter with positive feedback. In english this<BR>
+means that the transition from low to high is very fast, as is the<BR>
+transition from high to low. It's the speed of the transition that makes a<BR>
+microcore work - hence you need a schmitt trigger.<BR>
+<BR>
+Another (related) thing about the schmitt trigger is that the voltage on the<BR>
+input at which the output changes state isn't the same when you're going<BR>
+from low to high as it is when going from high to low.<BR>
+<BR>
+Allright, here's a better explanation:<BR>
+<BR>
+Say we have a normal inverter. We give it a voltage on the input that<BR>
+starts at 0 volts and ramps up to the supply voltage (call it 5 volts for<BR>
+the sake of argument). At exactly 2.5 volts the output will switch from<BR>
+high to low.<BR>
+<BR>
+Now replace the normal inverter with a schmitt inverter, and we have a<BR>
+different story. The output will change state at 3 volts or so.<BR>
+<BR>
+Now ramp the voltage down from 5 volts to 0. The normal inverter will<BR>
+switch at 2.5 volts, same as before, but the schmitt will switch at about 2<BR>
+volts.<BR>
+<BR>
+There is a region between 2 and 3 volts where the schmitt will stay in the<BR>
+state that it was in previously. This means that a schmitt trigger is very<BR>
+good at filtering out noise because a voltage of 2.5 volts with a noise of<BR>
+0.1 volts will wreak havoc with a normal inverter, but a schmitt won't even<BR>
+see the noise.<BR>
+<BR>
+hth,<BR>
+<BR>
+Ben<BR>
+<BR>
+ <BR>
+	<BR>
+	13106	Fri, 7 Apr 2000 00:18:17 -0700	Re: My head aint turning (beginner stupid q)	<beam@&#8230;>	Elmo <elmo@&#8230;>	<BR>
+> I have seen this problem too.<BR>
+><BR>
+-snip-<BR>
+> 2) Checked my wiring again against my circuit wiring diagram and found a<BR>
+> misplaced wire.<BR>
+><BR>
+> Try both. You can never be 100% sure that your wiring is in the right<BR>
+> place....unless you have only used one wire that is.<BR>
+><BR>
+> Elmo<BR>
+><BR>
+-snip-<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

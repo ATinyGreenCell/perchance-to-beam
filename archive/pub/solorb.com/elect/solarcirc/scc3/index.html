@@ -1,0 +1,178 @@
+<HTML>
+<HEAD>
+<TITLE>SCC3 - 12 Volt 20 Amp Solar Charge Controller</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<H1>SCC3 - 12 Volt 20 Amp Solar Charge Controller</H1>
+
+A kit with the circuit board and parts for this circuit is available from
+<a href="http://www.cirkits.com/"><b>CirKits</b></a>.
+<p>
+
+<img src="scc3b1.jpg" alt="SCC3 Schematic">
+
+
+<H2>SCC3 - 12 Volt 20 Amp Solar Charge Controller</H2>
+<br>
+(C) G. Forrest Cook June 28, 2004
+
+<h3>Introduction</h3>
+
+The SCC3 is a solar charge controller, it's function is to regulate the
+power flowing from a photovoltaic panel into a rechargeable battery.
+It features easy setup with one potentiometer for the float voltage
+adjustment, an equalize function for periodic overcharging, and
+automatic temperature compensation for better battery charging over a
+wide range of temperatures.
+<p>
+
+The design goals of this circuit were efficiency, simplicity, reliability, and
+the use of field replaceable parts.
+A medium power solar system can be built with the SCC3, a 12V solar
+panel that is rated from 100 milliamps to 20 amps, and a lead acid or other
+rechargeable battery that is rated from 500 milliamp hours to 400 amp hours
+of capacity.
+<p>
+
+It is advisable to match the solar panel's maximum current
+to the battery's amp-hour rating (C), a typical battery charging current
+is C/20, so a 100 amp hour battery should have a solar panel rating of
+around 5 amps.  Consult the battery manufacturer's data sheets for the
+best rating. 
+
+<h3>Specifications</h3>
+
+<pre>
+Maximum solar charging current: 20 Amps
+Nominal battery voltage: 12V.
+Night time battery current drain: 1.3ma
+</pre>
+<p>
+
+See the full SCC3 kit <a href="http://www.cirkits.com/scc3/scc3specs.html">
+specifications</a> for a more detailed list.
+
+<h3>Theory</h3>
+
+The power control circuitry of the SCC3 routes the operating current
+from the solar panel input through Q3 and IC3.
+When the solar panel voltage exceeds 12V, zener diode ZD1 conducts and
+turns on Q3, providing power to IC3.  IC3 produces a regulated 5 Volt
+power source.  The 5V is used to power the circuit's logic and as a
+reference voltage for comparing to the battery float voltage.
+<p>
+
+The float voltage comparator IC1a compares the battery voltage
+(divided by R1/VR1 and R3) to a reference voltage (divided by R5 and R6).
+The comparison point is offset by the thermistor TM1 for temperature
+compensation.  The comparison point is also modified by the Equalize
+switch, S1 and R2.  The output of IC1a goes high (+5V) when the battery voltage
+is below the float voltage setting.  The output goes low when the battery
+voltage is above the float voltage setting.  This provides the charge/idle
+signal that controls the rest of the circuit.
+<p>
+
+The charge/idle signal is sent to IC2a and b, a pair of D-type flip-flops.
+The flip-flops are clocked by the IC1b phase-shift clock oscillator.
+The clocking causes the flip-flop output to produce a square wave charge/idle
+signal that is synchronized with the frequency of the clock oscillator.
+The two halves of IC2 operate in synchronization, IC2a is used to
+drive the current switching circuitry, IC2b is used to drive the charging
+state indicator LED either red (charging) or green (floating).
+<p>
+
+The clocked charge/idle signal switches bipolar transistor Q1 on and off.
+The Q1 signal is used to switch power MOSFET Q2, which switches the
+solar current on and off through the battery.
+The solar charging current flows through the heavy lines on the schematic.
+Diode D2 prevents the battery from discharging through the solar panel at
+night.  Fuse F1 prevents excessive battery current from flowing in the event
+of a short circuit.  Transzorb TZ1 absorbs transient voltage spikes that
+may be caused by lightning.
+<p>
+
+The dump load control circuit is optional.
+When the battery reaches the float voltage, the main circuit turns off
+the solar power.  This otherwise wasted power can be steered to
+a power resistor or other load device through the second IRF-4905 MOSFET
+transistor.  Typical uses of the dump current would be to warm the battery
+bank in a cold climate, or to heat a small water tank.  In installations
+where the main battery reaches a full charge early in the day, the dump
+current can be used to provide power to a secondary SCC3
+charge controller/battery pair.
+
+<h3>Alignment</h3>
+
+<pre>
+[]CAUTION: Reversing the battery polarity can damage capacitor C1.
+Large batteries can produce dangerous currents that can cause burns
+and fire hazards.  Remove loose metal jewelry when working with lead
+acid batteries.
+
+[]Connect the board's BAT - terminal to the battery - terminal.
+[]Connect the board's BAT + terminal to the battery + terminal.
+[]Connect the board's PV - terminal to the solar panel - terminal.
+[]Connect the board's PV + terminal to the solar panel + terminal.
+
+[]Point the solar panel toward the sun.
+[]The bicolor LED should light up as the sun shines on the solar panel.
+The LED can be red, green, or alternating red and green.  The LED must be
+shaded from direct sunlight to be visible.
+
+[]Measure the connected solar panel's voltage with the meter.
+[]Measure the battery voltage with the meter.
+The solar panel must be at a higher voltage than the battery for the
+circuit to charge the battery.
+[]Turn the equalize switch off (closest to the board edge).
+[]Turn the potentiometer, VR1 25 turns clockwise, The LED should be red.
+[]Turn VR1 counter clockwise until the LED starts blinking red and
+green.  The battery voltage is now at the float voltage setting.
+
+[]While measuring the battery voltage, adjust VR1 clockwise to align the
+float voltage set point.  If the LED turns red before it reaches the
+desired float voltage, the battery will need to charge for a while.
+[]When the battery is fully charged, it should be at the float voltage
+and the led should show alternating colors.
+[]The float voltage should be set when the board and battery are at room
+temperature. Typical 12V set points are 13.8V for a gell cell and 14.5V
+for a wet cell.
+Follow your battery manufacturer's recommendations for the optimal float
+voltage setting.
+[]Adjust the float voltage again, after the battery has become fully
+charged and the LED is green with occasional red flashes.
+</pre>
+
+
+<h3>Use</h3>
+
+Connect the solar panel to the SCC3 PV terminals,
+connect the battery to the SCC3 battery terminals.
+<p>
+
+Put the solar panel in the sun, and watch the battery charge up.
+Systems where the battery is frequently discharged way down should
+occasionally be run in equalize mode from several hours to a full day.
+<p>
+
+When the battery is low and the sun is shining, the LED will be red.
+As the battery reaches the float voltage, the LED will alternate red/green.
+When the sun goes down, the LED will shut off.
+
+<h3>Solar Charge Controller Kits For Sale</h3>
+
+A kit version of this charge controller circuit is available from</i>
+<a href="http://www.cirkits.com/"><b>CirKits</b></a>.
+<br>
+<b><i>Plug:</i></b> Buying the kit saves you a lot of trouble locating parts
+and wiring the circuit.
+<p>
+<img src="scc3bsmall.jpg" alt="SCC3 Circuit Board Kit" WIDTH=320 HEIGHT=256>
+
+<hr>
+<a href="http://www.solorb.com/elect/solarcirc/"><b>Back</b></a> 
+to FC's Solar Circuits page.
+
+</BODY>
+</HTML>

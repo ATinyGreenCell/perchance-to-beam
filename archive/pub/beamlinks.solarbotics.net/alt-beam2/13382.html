@@ -1,0 +1,404 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13382 Re: Ben's new bot?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13382</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> JVernonM@&#8230;
+<BR><B>Date:</B> Wed, 12 Apr 2000 23:47:08 EDT
+<BR><B>Subject:</B> Re: Ben's new bot?
+<BR>
+<BR>
+<BR>
+	In a message dated 4/12/00 7:13:09 PM Eastern Daylight Time, beh01@&#8230; <BR>
+writes:<BR>
+<BR>
+> The electronics work reasonably well - it chucks a hissy fit<BR>
+> when I turn the light out - but I can't get it to go reliably towards the<BR>
+> light.<BR>
+Ben,<BR>
+This is just a suggestion, but I keep thinking of those little football games <BR>
+that were popular in the late 60s and early 70s. The little men moved in a <BR>
+very directional way through the use of angled bristles underneath them. They <BR>
+were angled back as I recall, which caused the figure to move forward. <BR>
+Perhaps, little feet with small angled bristles on each side of the bot <BR>
+connected directly to the vibe motor mount would work. Stiffness of the <BR>
+bristle would be the area to experiment with. Just a thought, take it for <BR>
+what it's worth.<BR>
+<BR>
+See ya,<BR>
+Jim<BR>
+<A HREF="http://www.geocities.com/SoHo/Exhibit/8281/beamart.html">http://www.geocities.com/SoHo/Exhibit/8281/beamart.html</A>
+<BR>
+ICQ# 55657870<BR>
+<BR>
+ <BR>
+	<BR>
+	13383	Wed, 12 Apr 2000 21:25:01 -0700	RE: Photodiode use in BEAM circuits	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	Hi Duncan,<BR>
+<BR>
+You are right, photodiodes can be used in two distinctly different ways:<BR>
+<BR>
+1. reverse biased as a photo resistor with a linear light to linear output<BR>
+leakage current function over a wide dynamic range. The leakage current is<BR>
+of the order of 10-100 mA in full sunlight. <BR>
+<BR>
+2. forward biased as a photo voltaic generator (like a solar cell) with<BR>
+linear light to log output voltage function. The generated photocurrent is<BR>
+of the order of 100 uA in full sunlight. Some special large area PD can<BR>
+generate over 10ma(sc) and 0.5V (oc)<BR>
+<BR>
+The BEAMant and other bicore oscillators generate an alternating voltage<BR>
+across the back to back PDs. Depending on the polarity of the applied<BR>
+voltage during each half cycle, each reverse biased PD alternately acts like<BR>
+a photo resistor to influence the time constant of that half cycle. <BR>
+<BR>
+The photopopper appears to use forward biased photodiodes as light sensitive<BR>
+voltage references in series with each SE trigger input. The balance pot is<BR>
+used to compensate for small differences in PD sensitivity and 1381 trigger<BR>
+levels in the left/right SE circuits under equal light conditions. During<BR>
+the time the photopopper is charging the capacitor, the voltage on the cap<BR>
+is applied through 50K (half of the 100K pot) and the PD to each 1381<BR>
+voltage sensor. When the voltage on the cap is equal to the sum of the 1381<BR>
+trigger level plus the generated PD voltage that SE will trigger shutting<BR>
+out the other SE. With a light imbalance on the PDs, the SE with the lower<BR>
+light level should have the lower threshold (if my understanding is correct)<BR>
+and trigger first. That would mean that the PD should be mounted on same<BR>
+side as the motor which it's SE controls. This would cause the popper to<BR>
+steer away from shadows. <BR>
+However a close examination of the photopopper 4.2 PCB shows that it's motor<BR>
+are controlled by the opposite PDs which leads me to think that the polarity<BR>
+of the PDs in the schematic is incorrect but I'll admit that my evidence is<BR>
+tenuous at best. Still perhaps someone can give their photopopper a probe<BR>
+with the old ohmmeter (hold still, this won't hurt a bit) and check the<BR>
+polarity of it's PDs.<BR>
+<BR>
+Light Dependent Resistors are similar to reverse biased PDs but are<BR>
+nonlinear, have slower response (lag) and have lower effective resistance.<BR>
+In some applications like the BEAMant bicore or bicore head, the PD maybe<BR>
+replaced with two LDRs in series but with a 1N914 diode across each LDR and<BR>
+cathodes connected back to back. <BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Dr. Duncan Lawrence [SMTP:duncan.lawrence@&#8230;]<BR>
+> Sent: Wednesday, April 12, 2000 1:11 AM<BR>
+> To: 'BEAM list'<BR>
+> Subject: Photodiode use in BEAM circuits<BR>
+> <BR>
+> <BR>
+> Can someone explain, or point me towards an explanation of, why in<BR>
+> photovore circuits the photodiodes are connected anode-anode (via<BR>
+> centralising pot)? But in BEAMAnt circuits, the photodiodes are connected<BR>
+> cathode-cathode.<BR>
+> <BR>
+> I am assuming it has something to do with the resistance properties under<BR>
+> normal and reverse bias, but exactly what that is I don't know.<BR>
+> <BR>
+> Secondly, can the photodiodes be swapped for Light Dependant Resistors in<BR>
+> either application?<BR>
+> <BR>
+> Still a bit to learn yet!<BR>
+> <BR>
+> Many thanks<BR>
+> <BR>
+> Duncan<BR>
+> <BR>
+<BR>
+ <BR>
+	<BR>
+	13384	Tue, 13 Apr 1999 19:39:21 +1000	Core-less walker	beam <beam@&#8230;>	"Ben Hitchcock" <beh01@&#8230;>	--MS_Mac_OE_3006877161_447827_MIME_Part<BR>
+Content-type: text/plain; charset="US-ASCII"<BR>
+Content-transfer-encoding: 7bit<BR>
+<BR>
+All,<BR>
+<BR>
+Yesterday I was toying with the idea of using the position of the feedback<BR>
+pot to tell the bot to stop turning the legs. After a couple of iterations<BR>
+I realised that I could do away with the micro (or bi) core altogether, and<BR>
+just use the position of the pot to tell the walker which way to turn its<BR>
+legs.<BR>
+<BR>
+I tested this circuit out today, and it appears to work. You have to use<BR>
+schmitt triggers as the sensing elements, and I had to use a 74HC245 to<BR>
+drive the motors themselves (a 74HC14 wasn't enough). This circuit will<BR>
+work with hobby servos quite well because they have a feedback pot to tell<BR>
+the driver what the position of the servo is.<BR>
+<BR>
+Problems with this circuit:<BR>
+If a leg gets stuck then bad luck. The circuit will stall. This is to do<BR>
+with the lack of timing elements in the circuit.<BR>
+<BR>
+Good points of this circuit:<BR>
+Simplicity of debugging: You don't need to debug a complex Pulse<BR>
+Neutralisation Circuit, or see how the process is walking around the core.<BR>
+Just plug the leads in and go.<BR>
+Simplicity of building: You don't need any more electronic elements than a<BR>
+74HC14 and a 74HC245. NO other components are necessary (apart from<BR>
+batteries and wire)<BR>
+No leg stops: I dislike the idea of using mechanical stops to prevent my<BR>
+legs from going too far. This circuit does away with them altogether - and<BR>
+your legs will NEVER go too far!<BR>
+<BR>
+<BR>
+I would recommend this circuit for people who want to get into walkers, but<BR>
+are frightened by the complexity of a full-on microcore or bicore. About<BR>
+the only thing you can get wrong with this circuit is hooking up the motors<BR>
+the wrong way - and then the only thing that happens is that the motor goes<BR>
+to the end of its travel and stops. Reversing the leads makes them tick<BR>
+along nicely.<BR>
+<BR>
+Right now I have two servos alternating on my desk, just the way that servos<BR>
+should if they were on a walker. I haven't actually tested this by adding<BR>
+legs and seeing if the thing moves, but it should work reasonably well.<BR>
+<BR>
+In the diagram I have omitted the 74HC245 driver for clarity. I regard this<BR>
+circuit as a bit of a curiosity ("I did it because I can!") rather than a<BR>
+functioning piece of BEAM evolution such as the FRED.<BR>
+<BR>
+If anyone's interested in developing this further then an idea might be to<BR>
+use the remaining three inverters on the 74HC14 as a sort of 'getting stuck'<BR>
+detector... if an output stays on for a long length of time then kick the<BR>
+input over the other way. I haven't drawn this yet because I like the<BR>
+simplicity of this drawing.<BR>
+<BR>
+Oh and another thing, to make the walker turn just bias one of the wipers<BR>
+either high or low with a 5 k resistor and the gait will change perfectly,<BR>
+not hitting any end stops or making the legs do cartwheels. Not bad, eh?:-)<BR>
+<BR>
+Any questions, comments?<BR>
+<BR>
+Ben<BR>
+--MS_Mac_OE_3006877161_447827_MIME_Part<BR>
+Content-type: image/gif; <BR>Attachment: <A HREF="images/13382a.gif">coreless.gif</A>
+<BR>
+<BR>
+--MS_Mac_OE_3006877161_447827_MIME_Part--<BR>
+<BR>
+ <BR>
+	<BR>
+	13385	Thu, 13 Apr 2000 07:23:35 -0700	RE: Core-less walker	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	<BR>
+Hi Ben, <BR>
+<BR>
+I love it! The basic principle of your design is a clear case of parallel<BR>
+evolution when compared to my "earlyBEAMservo1" circuit but your arrangement<BR>
+of using the three 74HC14 inverters to generate the right phase relationship<BR>
+between the legs is unique.<BR>
+<BR>
+When I look back at the basic design, I made the same observation of "no<BR>
+feedback/no time out/hanging up" of the legs when hitting an obstacle. There<BR>
+are lots of possibilities using reversers, switches and timeout elements and<BR>
+the one that evolved for me is shown in the "earlyBEAMservo2" design which<BR>
+combines a photo bridge, the basic R/C timing of an oscillator, a centering<BR>
+pot with feedback from the servo pot to center the gait without springs<BR>
+while allowing the legs to reverse when hitting an obstacle. The final<BR>
+evolution of these servo pot feedback designs was the "uCrawler" - light<BR>
+seeking - one motor/2 legged "walker" which works very well but ironically<BR>
+only on short fiber carpets. The same servo pot feedback principle can<BR>
+evolve to 2 and 3 motor walkers but I haven't (as yet) followed up on that.<BR>
+There were some other points described in the uCrawler article but you'll<BR>
+have to drag it out of the archive to find out. <BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+<<earlyservo1.gif>> <<earlyservo2.gif>> <<uCrawlerschem.gif>> <BR>
+> -----Original Message-----<BR>
+> From: Ben Hitchcock [SMTP:beh01@&#8230;]<BR>
+> Sent: Tuesday, April 13, 1999 2:39 AM<BR>
+> To: beam<BR>
+> Subject: Core-less walker<BR>
+> <BR>
+> All,<BR>
+> <BR>
+> Yesterday I was toying with the idea of using the position of the feedback<BR>
+> pot to tell the bot to stop turning the legs. After a couple of<BR>
+> iterations<BR>
+> I realised that I could do away with the micro (or bi) core altogether,<BR>
+> and<BR>
+> just use the position of the pot to tell the walker which way to turn its<BR>
+> legs.<BR>
+> <BR>
+> I tested this circuit out today, and it appears to work. You have to use<BR>
+> schmitt triggers as the sensing elements, and I had to use a 74HC245 to<BR>
+> drive the motors themselves (a 74HC14 wasn't enough). This circuit will<BR>
+> work with hobby servos quite well because they have a feedback pot to tell<BR>
+> the driver what the position of the servo is.<BR>
+> <BR>
+> Problems with this circuit:<BR>
+> If a leg gets stuck then bad luck. The circuit will stall. This is to do<BR>
+> with the lack of timing elements in the circuit.<BR>
+> <BR>
+> Good points of this circuit:<BR>
+> Simplicity of debugging: You don't need to debug a complex Pulse<BR>
+> Neutralisation Circuit, or see how the process is walking around the core.<BR>
+> Just plug the leads in and go.<BR>
+> Simplicity of building: You don't need any more electronic elements than a<BR>
+> 74HC14 and a 74HC245. NO other components are necessary (apart from<BR>
+> batteries and wire)<BR>
+> No leg stops: I dislike the idea of using mechanical stops to prevent my<BR>
+> legs from going too far. This circuit does away with them altogether -<BR>
+> and<BR>
+> your legs will NEVER go too far!<BR>
+> <BR>
+> <BR>
+> I would recommend this circuit for people who want to get into walkers,<BR>
+> but<BR>
+> are frightened by the complexity of a full-on microcore or bicore. About<BR>
+> the only thing you can get wrong with this circuit is hooking up the<BR>
+> motors<BR>
+> the wrong way - and then the only thing that happens is that the motor<BR>
+> goes<BR>
+> to the end of its travel and stops. Reversing the leads makes them tick<BR>
+> along nicely.<BR>
+> <BR>
+> Right now I have two servos alternating on my desk, just the way that<BR>
+> servos<BR>
+> should if they were on a walker. I haven't actually tested this by adding<BR>
+> legs and seeing if the thing moves, but it should work reasonably well.<BR>
+> <BR>
+> In the diagram I have omitted the 74HC245 driver for clarity. I regard<BR>
+> this<BR>
+> circuit as a bit of a curiosity ("I did it because I can!") rather than a<BR>
+> functioning piece of BEAM evolution such as the FRED.<BR>
+> <BR>
+> If anyone's interested in developing this further then an idea might be to<BR>
+> use the remaining three inverters on the 74HC14 as a sort of 'getting<BR>
+> stuck'<BR>
+> detector... if an output stays on for a long length of time then kick the<BR>
+> input over the other way. I haven't drawn this yet because I like the<BR>
+> simplicity of this drawing.<BR>
+> <BR>
+> Oh and another thing, to make the walker turn just bias one of the wipers<BR>
+> either high or low with a 5 k resistor and the gait will change perfectly,<BR>
+> not hitting any end stops or making the legs do cartwheels. Not bad,<BR>
+> eh?:-)<BR>
+> <BR>
+> Any questions, comments?<BR>
+> <BR>
+> Ben << File: coreless.gif >> <BR>
+<BR>
+	<BR>
+	13386	Thu, 13 Apr 2000 12:18:59 -0400 (EDT)	RE: Core-less walker	Wilf Rigter <Wilf.Rigter@&#8230;>	Dennison I Bertram <dibst11+@&#8230;>	Hey I just breifly checked the list today, and I saw this. I don't know<BR>
+how many people remeber, but there was a servo/pot feedback circuit posted<BR>
+a LONG LONG time ago. I remeber it well because it was 'big fanfair'<BR>
+because it was touted as a microcore type circuit that would never<BR>
+saturate and worked on PWM. This circuit looks significantly simpler<BR>
+however. Very nice!<BR>
+<BR>
+dennison<BR>
+<BR>
+On Thu, 13 Apr 2000, Wilf Rigter wrote:<BR>
+<BR>
+> Hi Ben, <BR>
+> <BR>
+> I love it! The basic principle of your design is a clear case of parallel<BR>
+> evolution when compared to my "earlyBEAMservo1" circuit but your arrangement<BR>
+> of using the three 74HC14 inverters to generate the right phase relationship<BR>
+> between the legs is unique.<BR>
+> <BR>
+> When I look back at the basic design, I made the same observation of "no<BR>
+> feedback/no time out/hanging up" of the legs when hitting an obstacle. There<BR>
+> are lots of possibilities using reversers, switches and timeout elements and<BR>
+> the one that evolved for me is shown in the "earlyBEAMservo2" design which<BR>
+> combines a photo bridge, the basic R/C timing of an oscillator, a centering<BR>
+> pot with feedback from the servo pot to center the gait without springs<BR>
+> while allowing the legs to reverse when hitting an obstacle. The final<BR>
+> evolution of these servo pot feedback designs was the "uCrawler" - light<BR>
+> seeking - one motor/2 legged "walker" which works very well but ironically<BR>
+> only on short fiber carpets. The same servo pot feedback principle can<BR>
+> evolve to 2 and 3 motor walkers but I haven't (as yet) followed up on that.<BR>
+> There were some other points described in the uCrawler article but you'll<BR>
+> have to drag it out of the archive to find out. <BR>
+> <BR>
+> regards<BR>
+> <BR>
+> wilf<BR>
+> <BR>
+> <<earlyservo1.gif>> <<earlyservo2.gif>> <<uCrawlerschem.gif>> <BR>
+> > -----Original Message-----<BR>
+> > From: Ben Hitchcock [SMTP:beh01@&#8230;]<BR>
+> > Sent: Tuesday, April 13, 1999 2:39 AM<BR>
+> > To: beam<BR>
+> > Subject: Core-less walker<BR>
+> > <BR>
+> > All,<BR>
+> > <BR>
+> > Yesterday I was toying with the idea of using the position of the feedback<BR>
+> > pot to tell the bot to stop turning the legs. After a couple of<BR>
+> > iterations<BR>
+> > I realised that I could do away with the micro (or bi) core altogether,<BR>
+> > and<BR>
+> > just use the position of the pot to tell the walker which way to turn its<BR>
+> > legs.<BR>
+> > <BR>
+> > I tested this circuit out today, and it appears to work. You have to use<BR>
+> > schmitt triggers as the sensing elements, and I had to use a 74HC245 to<BR>
+> > drive the motors themselves (a 74HC14 wasn't enough). This circuit will<BR>
+> > work with hobby servos quite well because they have a feedback pot to tell<BR>
+> > the driver what the position of the servo is.<BR>
+> > <BR>
+> > Problems with this circuit:<BR>
+> > If a leg gets stuck then bad luck. The circuit will stall. This is to do<BR>
+> > with the lack of timing elements in the circuit.<BR>
+> > <BR>
+> > Good points of this circuit:<BR>
+> > Simplicity of debugging: You don't need to debug a complex Pulse<BR>
+> > Neutralisation Circuit, or see how the process is walking around the core.<BR>
+> > Just plug the leads in and go.<BR>
+> > Simplicity of building: You don't need any more electronic elements than a<BR>
+> > 74HC14 and a 74HC245. NO other components are necessary (apart from<BR>
+> > batteries and wire)<BR>
+> > No leg stops: I dislike the idea of using mechanical stops to prevent my<BR>
+> > legs from going too far. This circuit does away with them altogether -<BR>
+> > and<BR>
+> > your legs will NEVER go too far!<BR>
+> > <BR>
+> > <BR>
+> > I would recommend this circuit for people who want to get into walkers,<BR>
+> > but<BR>
+> > are frightened by the complexity of a full-on microcore or bicore. About<BR>
+> > the only thing you can get wrong with this circuit is hooking up the<BR>
+> > motors<BR>
+> > the wrong way - and then the only thing that happens is that the motor<BR>
+> > goes<BR>
+> > to the end of its travel and stops. Reversing the leads makes them tick<BR>
+> > along nicely.<BR>
+> > <BR>
+> > Right now I have two servos alternating on my desk, just the way that<BR>
+> > servos<BR>
+> > should if they were on a walker. I haven't actually tested this by adding<BR>
+> > legs and seeing if the thing moves, but it should work reasonably well.<BR>
+> > <BR>
+> > In the diagram I have omitted the 74HC245 driver for clarity. I regard<BR>
+> > this<BR>
+> > circuit as a bit of a curiosity ("I did it because I can!") rather than a<BR>
+> > functioning piece of BEAM evolution such as the FRED.<BR>
+> > <BR>
+> > If anyone's interested in developing this further then an idea might be to<BR>
+> > use the remaining three inverters on the 74HC14 as a sort of 'getting<BR>
+> > stuck'<BR>
+> > detector... if an output stays on for a long length of time then kick the<BR>
+> > input over the other way. I haven't drawn this yet because I like the<BR>
+> > simplicity of this drawing.<BR>
+> > <BR>
+> > Oh and another thing, to make the walker turn just bias one of the wipers<BR>
+> > either high or low with a 5 k resistor and the gait will change perfectly,<BR>
+> > not hitting any end stops or making the legs do cartwheels. Not bad,<BR>
+> > eh?:-)<BR>
+> > <BR>
+> > Any questions, comments?<BR>
+> > <BR>
+> > Ben << File: coreless.gif >> <BR>
+> <BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

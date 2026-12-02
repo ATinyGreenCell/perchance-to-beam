@@ -1,0 +1,254 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13446 Re: A reply to Zoz ... and a challenge for advanced/bored BEAMers.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13446</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Sat, 15 Apr 2000 12:05:42 -0700
+<BR><B>Subject:</B> Re: A reply to Zoz ... and a challenge for advanced/bored BEAMers.
+<BR>
+<BR>
+<BR>
+	Hi, all.<BR>
+<BR>
+The following discussion is relevant to the challenge ... but if you<BR>
+find the talk boring, skip to the end of this note, where I've spelled<BR>
+out the challenge.<BR>
+<BR>
+Jean auBois wrote:<BR>
+> <BR>
+> Also a reply to Bruce...<BR>
+> <BR>
+>> Instead of discrete logic, use an Nu neuron to accumulate impulses from<BR>
+>> the different sensors...<BR>
+> <BR>
+> I feel fairly uncomfortable about this. Back in college when I was<BR>
+> "programming" a Hitachi analog computer, even the best amplifiers and<BR>
+> integrators were pretty flaky. I'm afraid that Nu neurons would be <BR>
+> really too unpredictable. ...<BR>
+<BR>
+Well they certainly aren't as predictable as digital devices :) <BR>
+<BR>
+My first tentative foray into using Nu/Nv networks in place of digital<BR>
+devices was the "beep" counter I devised for Richard Caudle's HPV<BR>
+project (subsequently improved by Wilf). The prototype would count ten<BR>
+impulses and then send an output signal and reset itself. It proved to<BR>
+be very reliable, with an accuracy of +/- 10%. In other words, it would<BR>
+usually count to 10, but sometimes only to 9 and sometimes to 11.<BR>
+<BR>
+A more ambitious undertaking is a circuit to estimate a wheeled robot's<BR>
+direction by counting impulses sent from the moving wheels. Basically<BR>
+one Nu has 4 inputs -- a "count up" and a "count down" signal from each<BR>
+wheel. The total charge on the Nu capacitor indicates the direction.<BR>
+This is proving troublesome, but I'm slowly solving the problems.<BR>
+<BR>
+These kinds of applications are probably not the best place to use<BR>
+analog devices. On the other hand, accumulating sensor information to<BR>
+make a decision seems to be a great place to use an Nu neuron with<BR>
+multiple inputs. One interesting way to make the Nu response more stable<BR>
+is to have the neuron inhibit its "competitors" slightly after it fires.<BR>
+This appears to be a technique used in mammals.<BR>
+<BR>
+I suspect you will also have to keep the number of inputs to a neuron<BR>
+relatively small. For complex "decisions", you will probably need to use<BR>
+lower level Nu neurons to summarize information, which is then passed on<BR>
+to higher level neurons.<BR>
+<BR>
+>> The Nu neuron is, in fact, a sort of latch.<BR>
+> <BR>
+> Um, actually, the Nv latch is a latch -- it is an Nv neuron with<BR>
+> equal resistances to both Vcc and ground instead of just the single<BR>
+> one to ground as in a normal Nv neuron. It remembers the "direction"<BR>
+> of the last positive or negative going edge.<BR>
+<BR>
+Aha! I hadn't thought of that. I just parked that idea in my "toolbox".<BR>
+<BR>
+> An Nu is a pulse-stretcher and eventually loses state ...<BR>
+<BR>
+That's one of many applications for it.<BR>
+<BR>
+I agree that losing state is a problem ... my direction "memory" device<BR>
+degrades about 5% over ten minutes, but I REALLY have to tweak it to<BR>
+pull that off.<BR>
+<BR>
+The question boils down to, "How long do you want to latch a particular<BR>
+condition?"<BR>
+<BR>
+> ... I remember agreeing with you (eventually) that beings with<BR>
+> nervous systems are doing a massive amount of -asynchronous-<BR>
+> processing...<BR>
+> ...However, the kind of actuators we are dealing with (little<BR>
+> motors, solenoids, fairly small power supplies and the like)<BR>
+> have an enormous amount of hysteresis compared to biological<BR>
+> systems and do need some time to actually get something done.<BR>
+<BR>
+True, but this is only the "output" level. I think it's important for<BR>
+"internal" processing to carry on while the output devices are doing<BR>
+something. This means A) when an output task is finished, the robot can<BR>
+respond immediately to the current state of affairs, and B) the output<BR>
+task can be interupted where appropriate.<BR>
+<BR>
+>> ... The key, I think, is to create a hierarchy of situations.<BR>
+>> The ones at the top of the hierarchy always take precedence.<BR>
+> <BR>
+> Basically that is what subsumption is all about. On the other hand,<BR>
+> I've not seen any subsumptive systems designed with more than three<BR>
+> levels of hierarchy.<BR>
+<BR>
+I have only a vague idea of what subsumption involves. I've drawn my<BR>
+ideas from studies I did in human psychology back in the mid-eighties...<BR>
+learning and motor skills mostly.<BR>
+<BR>
+In the BEAM soccer project, I devised a set of hierarchies that allow<BR>
+for crude soccer-playing. Interestingly, the deepest level is three :)<BR>
+Have a look at <BR>
+<BR>
+<A HREF="http://www3.telus.net/rfws/soccer/m_bhv_fp.html">http://www3.telus.net/rfws/soccer/m_bhv_fp.html</A>
+<BR>
+<BR>
+Actually, your observation on 3 levels maximum is interesting. In the<BR>
+soccer-playing hierarchy, there were typically 5 to 6 levels of decision<BR>
+making required before the actual outputs are triggered. However, it<BR>
+made more sense beyond the third level to use a sequential pattern<BR>
+generator rather than a decision process. This also seems to be how<BR>
+humans "work".<BR>
+<BR>
+> Although I may be completely wrong, I get the impression that<BR>
+> this sort of design is kind of tough to do even though we people<BR>
+> do it all the time ourselves.<BR>
+<BR>
+Here's an interesting observation for you. I've tried this approach with<BR>
+both a team of soccer playing robots, and a "search and destroy"<BR>
+fire-fighting robot. The soccer 'bots are in a highly interactive,<BR>
+rapidly changing environment; the fire fighting robot is in a static,<BR>
+highly constrained environment. Yet it has proven much easier to<BR>
+generate a set of soccer-playing hierarchies than it has to generate a<BR>
+set of search hierarchies.<BR>
+<BR>
+> I haven't seen any new papers out of the MIT bunch about subsumption<BR>
+> for years now.<BR>
+<BR>
+I suspect it has limited application. We humans probably use it as just<BR>
+one of many integrated strategies. That's why I would like to use analog<BR>
+"neurons" to build hierarchies rather than digital devices.<BR>
+<BR>
+--------------------------- The Challenge ---------------------------<BR>
+<BR>
+Here is a challenge for BEAMers that are getting bored with solar<BR>
+engines and microcores. Try building a robot that tries to avoid getting<BR>
+stepped on. Zoz's diagram is an excellent model ... do it in<BR>
+BEAM/digital as he suggests, or try it with 99% BEAM as I advocate.<BR>
+<BR>
+The avoidance part is easy: Move out of the way, hide, or attract<BR>
+attention (flash a light, make a noise, wave a flag, dance a jig). These<BR>
+have all been done by various people.<BR>
+<BR>
+The sensors are the tricky bit. You probably need to use several sensors<BR>
+to be "sure" that a human/animal/predator is approaching. Sound,<BR>
+proximity, vibration, heat detection ... these all come to mind.<BR>
+<BR>
+To add to the challenge, avoidance activities should be appropriate to<BR>
+the conditions. Dancing a jig in the dark isn't likely to attract<BR>
+attention :)<BR>
+<BR>
+You can also extend the idea to anti-predator activities. Squirm or make<BR>
+a loud noise when picked up (OK, no scalpels or lethal voltages please<BR>
+:)<BR>
+<BR>
+I'd love to hear about your successes (and failures as well), and I'll<BR>
+be happy to help if you decide to go the all-BEAM route.<BR>
+<BR>
+Enjoy,<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	13447	Sat, 15 Apr 2000 13:22:17 -0600	Re: Solar powered pendulumn project	beam@&#8230;	Dave Hrynkiw <beam@&#8230;>	At 07:16 PM 4/14/2000 , Jeffrey D Spears wrote:<BR>
+>So I have in mind to build a Beam style solar powered pendulumn to<BR>
+>hang in my window. What I imagine is some sort of simple linear<BR>
+>motor--a magnet and big coil--delivering a little kick at the right<BR>
+>time. Once the appratus is built I can experiment with different<BR>
+>triggering methods, be it detecting the position of the pendulumn or<BR>
+>a resonate circuit tuned to the period of the pendulumn.<BR>
+<BR>
+<BR>
+Take a look at this little patent: 5488131<BR>
+<BR>
+It's a self-powered sign-waving device brought to our attention by Douglas <BR>
+Sasse. It's originally a Japanese patent dating back to '92, (from memory). <BR>
+Take a look at the patent, which is very large and detailed! It'll let you <BR>
+do what you want to with very little power. I'm really impressed by this <BR>
+design. It was found by Douglas as a lotto sign-waver at a local <BR>
+convenience store. Go figure, eh?<BR>
+<BR>
+It has a HUGE coil, mounted vertically on a PCB with 5 resistors 2 <BR>
+transistors, and two electrolytic caps and 1 mica cap, powered by a tiiiiny <BR>
+Panasonic 2V 25x5mm calculator cell. The pendulum has a pair of magnets <BR>
+mounted so they have the coil pass between them every swing. Haven't spent <BR>
+the time analyzing the patent yet, but from first appearances, is a very <BR>
+elegant circuit. Something I would expect Wilf or Ben to come up with!<BR>
+<BR>
+This little pendulum works on obscenely low-light levels. Really an <BR>
+efficient design.<BR>
+<BR>
+Regards,<BR>
+Dave<BR>
+<BR>
+---------------------------------------------------------------<BR>
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_. Yes,<BR>
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<BR>
+2 vowels. Pronounciation? _SMITH_".<BR>
+<A HREF="http://www.solarbotics.com">http://www.solarbotics.com</A>
+ <BR>
+<BR>
+ <BR>
+	<BR>
+	13448	Sat, 15 Apr 2000 15:48:36 EDT	2N7000 MOSFET	beam@&#8230;	BUDSCOTT@&#8230;	I just got some 2N7000 MOSFETs and have a question. I've got the three pins, <BR>
+S, G, and D. How do they corespond to the schematic?<BR>
+|---------- 2<BR>
+1 ------|<BR>
+|<--------- 3<BR>
+<BR>
+Which is which?<BR>
+<BR>
+-Spencer<BR>
+<BR>
+<<A HREF="http://www.botic.com/users/beamstop>">http://www.botic.com/users/beamstop></A>
+<BR>
+<BR>
+not a robot scientist<BR>
+not a college major<BR>
+not a grad student<BR>
+not a professor<BR>
+not a very organized person<BR>
+just Spencer (isn't that impressive enough?)<BR>
+<BR>
+ <BR>
+	<BR>
+	13449	Sat, 15 Apr 2000 22:19:58 +0100 (BST)	Robot Books	beam@&#8230;	=?iso-8859-1?q?John=20Lane?= <beam@&#8230;>	Hey everyone, Is there anywhere in the UK that sells<BR>
+decent, CHEAP, books on robots?<BR>
+<BR>
+Jay<BR>
+<BR>
+____________________________________________________________<BR>
+Do You Yahoo!?<BR>
+Get your free @&#8230; address at <A HREF="http://mail.yahoo.co.uk">http://mail.yahoo.co.uk</A>
+<BR>
+or your free @&#8230; address at <A HREF="http://mail.yahoo.ie">http://mail.yahoo.ie</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13450	Sat, 15 Apr 2000 22:01:31 GMT	another walker question	beam@&#8230;	"Alex Hegyi" <moleman24@&#8230;>	Where can I get some good reliable and cheap motors for a miller walker?<BR>
+______________________________________________________<BR>
+Get Your Private, Free Email at <A HREF="http://www.hotmail.com">http://www.hotmail.com</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

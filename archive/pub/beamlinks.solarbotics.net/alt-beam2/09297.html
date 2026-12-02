@@ -1,0 +1,310 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09297 [alt-beam] Re: Interseting, additional idea..........................</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09297</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Dave Hrynkiw dave@&#8230;
+<BR><B>Date:</B> Mon, 17 Jan 2000 18:00:40 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Interseting, additional idea..........................
+<BR>
+<BR>
+<BR>
+	At 02:07 PM 1/17/00 , jester96beam@&#8230; wrote:<BR>
+> > BTW, I've got my servo motors in the mail, so I'm ready to start building<BR>
+> > my first walker!<BR>
+><BR>
+>Speaking of servos - I oredered 5 from Dave a while ago. How long should <BR>
+>it take to get them to Ontario from when I mail the order? I think I <BR>
+>should have paid the extra money for purolator.<BR>
+<BR>
+When we get your order (about 3-4 days in the mail), we send it out usually <BR>
+next day (3-4 days back).<BR>
+<BR>
+-Dave<BR>
+---------------------------------------------------------------<BR>
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_. Yes,<BR>
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<BR>
+2 vowels. Pronounciation? _SMITH_".<BR>
+<A HREF="http://www.solarbotics.com">http://www.solarbotics.com</A>
+ <BR>
+<BR>
+ <BR>
+	<BR>
+	9298	Mon, 17 Jan 2000 19:13:49 -0600	[alt-beam] Re: Interseting, additional idea..........................	beam@&#8230;	Richard Piotter <richfile@&#8230;>	Hey, don't feel bad! I stayerd up till 2 or 3 in the morning finishing<BR>
+up that circuit and making sure no logic conflicts could occur. The next<BR>
+morning, I looked at it and was completely lost!!! I designed the thing<BR>
+and it took me 5 hours to "re figure" it out!!! HAHAHA!!!<BR>
+<BR>
+The circuit reached a point where I was no longer able to accurately<BR>
+represent it with boolean algebra (too many loop latches and variations<BR>
+that I simply couldn't figure it out by the numbers). I have a logic sim<BR>
+program on my Macintosh that handled the first section perfectly. I<BR>
+didn't have the memory or processing power for the rest of the circuit<BR>
+at the time. I should try it on my G3. Can't believe I never thought of it!!!<BR>
+<BR>
+Anyway, to give you a clue, reversing certain motors affects the gait.<BR>
+The circuit uses a sort of a logic H-Bridge to reverse the signals<BR>
+leading to the motors. Some motors have to be stopped for the proper<BR>
+gait effect to be done. I simply have AND gaits set up to block the signals.<BR>
+<BR>
+The first major portion of the input circuit is a latch. Stop kills the<BR>
+forward and reverse latch. This circuit indirectly drives the logic<BR>
+h-bridge that reverse the pulses for forward or reverse motion. It only<BR>
+needs a pulse to start. There is a reason for this. If the robot is<BR>
+stopped and you send a right or a left signal, it'll turn in that<BR>
+direction on a dime. This reverses one side of the robots legs so it<BR>
+rotates in the proper direction. If the bot is walking, the signal from<BR>
+the FWD/REV latches goes to an inverter and prevents the side that must<BR>
+reverse from reversing, rather, it blocks the signal, so one side walks<BR>
+in place as the other walks forward or reverse, giving you two degrees<BR>
+of turning, rotation around the center and rotation around it's side. If<BR>
+both keft and right kick in it will block both the light and right<BR>
+commands themselves from the controller and block the user direction<BR>
+input and reverse itself. For example, if sensors were added to detect<BR>
+obstacles and would turn it left or right, and one was dead ahead, it'd<BR>
+force it to reverse. Due to chaos, it'd eventualy trigger only one first<BR>
+and would turn, or slight time delays can be thrown in to bias it to one<BR>
+direction too. Sensor circuitry is not in the schematic though. This is<BR>
+just an example of use. Stop blocks all the inputs and releases all latches.<BR>
+<BR>
+The H-Bridges are just one of many potential motor driver circuits. I<BR>
+may infact use a PWM circuit and some logic for the motor controls in<BR>
+this robot. It all depends on what I figure out will work best. There is<BR>
+also a possibility that instead of using the physical logic chips, I may<BR>
+opt to use a microcontroler for energy savings and space savings. I also<BR>
+need a DTMF decoder, and the BASIC Stamp has such an option. If I<BR>
+planned on one anyway for that purpose, then why not use it to it's full poitential!<BR>
+<BR>
+I do like that the hard logic would be more stable in the event of a<BR>
+storm of people rattling their keys over it's boards though, plus I<BR>
+already built the circuits!!! :)<BR>
+<BR>
+<BR>
+Bruce Robinson wrote:<BR>
+> <BR>
+> I remember trying to analyze Richard's Quadrapod circuit when I first<BR>
+> got into BEAM. Never did entirely figure it out, even though I was<BR>
+> familiar with logic circuitry.<BR>
+> <BR>
+> Since then I've built a number of complex nervous nets and wrestled with<BR>
+> the problem of making them extremely flexible. Here's an entirely<BR>
+> different scheme.<BR>
+> <BR>
+> Build a separate nervous net for each gait or motion you want (that is,<BR>
+> a separate circuit for each different arrangement of Nv's). For each<BR>
+> circuit provide two inputs ... a "turn off" input (kills all processes,<BR>
+> using diodes), and a "turn on" input (starts up precisely the processes<BR>
+> you want, using diodes and a couple of inverters).<BR>
+> <BR>
+> To control the gait, you kill the circuits you don't want, and start the<BR>
+> circuit you do want.<BR>
+> <BR>
+> To operate the motors/drivers, you need to combine the outputs from all<BR>
+> the gait circuits. This is easily done with NAND gates, which happen to<BR>
+> be available in a great many configurations: 2-input, 3-input, 4-input,<BR>
+> 8-input.<BR>
+> <BR>
+> I've done this on the breadboard, and it works very nicely. The big<BR>
+> advantage is you can tune each neural net circuit separately, so each<BR>
+> one works exactly the way you want for a particular gait. If you build<BR>
+> each neural net on a separate circuit board, you can add or replace<BR>
+> them to experiment with new gaits.<BR>
+> <BR>
+> I can't give you a precise comparison to the method Richard used until I<BR>
+> figure out all the possible combinations of his inputs. My rough<BR>
+> estimate is that the chip count would be the same, assuming each of his<BR>
+> input combinations needed its own neural net.<BR>
+> <BR>
+> Not necessarily a better idea, but certainly a different approach.<BR>
+> Details on request.<BR>
+> <BR>
+> Regards,<BR>
+> Bruce<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	9299	Mon, 17 Jan 2000 20:18:31 EST	[alt-beam] Re: Interseting, additional idea.....................	beam@&#8230;	Meabadboy@&#8230;	In a message dated 1/17/2000 2:10:33 AM Eastern Standard Time, <BR>
+richfile@&#8230; writes:<BR>
+<BR>
+<< I'll answer two things here. I came up with a possible design for a<BR>
+combination Triangular Single Nv/Nu Configurable Hextile that can be<BR>
+trimmed and converted to a DIP type package. This DIP package is 8 pins<BR>
+with an SMT LED, or if you don't want a LED, you can trim it to a mere 6<BR>
+pins!!! I like the idea of having LEDs, but it's also nice to know they<BR>
+can be removed (ie. solar powerd bots and energy conservation).<BR>
+<BR>
+The file was drawn up my myself and is included as an attached GIF file.<BR>
+If you view it on a true scale screen, it SHOULD display it near 1x size<BR>
+I think. Easiest way is to take a ruler against your screen and measure<BR>
+against an on screen ruler. Worked for me!<BR>
+>><BR>
+<BR>
+<BR>
+Humm ~ verry intersting idea and approach ~ so............<BR>
+<BR>
+when will u have 'em ready to sell and how much each??<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	9300	Monday, 17 January 2000 6:15	Re: Interseting, additional idea..........................	beam@&#8230; <beam@&#8230;>	Richard Piotter <richfile@&#8230;>	<BR>
+>I'll answer two things here. I came up with a possible design for a<BR>
+>combination Triangular Single Nv/Nu Configurable Hextile that can be<BR>
+>trimmed and converted to a DIP type package. This DIP package is 8 pins<BR>
+>with an SMT LED, or if you don't want a LED, you can trim it to a mere 6<BR>
+>pins!!! I like the idea of having LEDs, but it's also nice to know they<BR>
+>can be removed (ie. solar powerd bots and energy conservation).<BR>
+><BR>
+>The file was drawn up my myself and is included as an attached GIF file.<BR>
+>If you view it on a true scale screen, it SHOULD display it near 1x size<BR>
+>I think. Easiest way is to take a ruler against your screen and measure<BR>
+>against an on screen ruler. Worked for me!<BR>
+><BR>
+><BR>
+><BR>
+>Next, someone mentioned using logic gates and BEAN technology together...<BR>
+><BR>
+>If you look at my web page and look under Quadrapod, you'll find a link<BR>
+>to a schematic. It uses an Nv loop to generate a drive sequence, but<BR>
+>gates to translate 5 input signals (Stop, Forward, Reverse, Left, and<BR>
+>Right) into changing pathways for the Nv processes, resulting in 9 types<BR>
+>of gaits (Stoped, Forward, Reverse, Rotate Left, Rotate Right, Walk<BR>
+>Forward & Left, Walk Forward & Right, Walk Reverse & Left, and Walk<BR>
+>Reverse & Right).<BR>
+><BR>
+>I intend to add more circuitry to accept manual commands or switch to<BR>
+>autonomous command where it accepts commands from internal sensors. If I<BR>
+>get lucky, I might get my hands on some cash and be able to actualy<BR>
+>build it. Also, rather than use H-Bridge drivers, I'm using the output<BR>
+>signals to drive a PWM generator to create 4 modes (Hold, Up Middle, and<BR>
+>Down). This will give the robot the ability to keep an organized gait<BR>
+>and even be able to level itself when stopped. Important since I have a<BR>
+>tiny camera to go on it!<BR>
+><BR>
+>And I sure wish I could play with some GAL or PLA. My college has a PLC<BR>
+>class (sorta like GALs and PLAs with driver circuitry for driving thing<BR>
+>like industrial motors and such, or it looks like that anyway).<BR>
+><BR>
+><BR>
+><BR>
+><BR>
+>Meabadboy@&#8230; wrote:<BR>
+>><BR>
+>> In a message dated 1/16/2000 9:38:21 PM Eastern Standard Time,<BR>
+>> richfile@&#8230; writes:<BR>
+>><BR>
+>> << It'd be nice to see the single Nv hextile actualy consist of the<BR>
+pattern<BR>
+>> for the DIP<BR>
+>><BR>
+>> You simply cut the PCB around it and solder a pair of male header pins<BR>
+>> into through holes made into the board. Perfect solution to both the<BR>
+>> people looknig for a DIP and those wanting the little triangle<BR>
+hextile!!! >><BR>
+>><BR>
+>> Sounds like a viable solution to both types of intrests ~ but "SMALL" is<BR>
+>> definatly the key here if I understand what the whole theme of this is.<BR>
+>><BR>
+>> When will you have any available for sale????<BR>
+>><BR>
+>> LoL<BR>
+>><BR>
+>> I am hooked on this idea.<BR>
+>><BR>
+>> I do like the idea of the single unit approach ~ I have played a bit with<BR>
+>> this idea myself...<BR>
+>><BR>
+>> Off topic here......... and just a thought I had hit me while reading all<BR>
+the<BR>
+>> information on your individule websites and also after I saw the TV show<BR>
+last<BR>
+>> night on the learning channel on this whole idea/approach to robotic<BR>
+control<BR>
+>> ~ verry novel approach this is indeed ~ only one thought...............<BR>
+>><BR>
+>> In his interview, he discussed the idea that with a microprocessor (or<BR>
+Robot<BR>
+>> brain) ~ if a portion of the circuit (he diminstrated this with dropping<BR>
+a<BR>
+>> set of keys on the circuit bord) was damaged the whole works was "ka-put"<BR>
+~ I<BR>
+>> agree with this example having myself played with microprocessors ~ one<BR>
+>> glitch and its back to the @#$%# workbench ~ and his major point to this<BR>
+BEAM<BR>
+>> approach ~ however ~ in any living creature we are trying to mimic/copy ~<BR>
+>> insect, reptile, etc...... that I have read about, there is a central<BR>
+point<BR>
+>> where all the information comes togeather and is "Processed" ~ or for a<BR>
+lack<BR>
+>> of better words a BRAIN ~ or in most robotics ~ a microprocessor ~<BR>
+>><BR>
+>> How if all we are dealing with here is the "nerves" of the creature are<BR>
+we to<BR>
+>> assemble a creature that can make judgement upon conditions other then<BR>
+just<BR>
+>> "Reflex"?<BR>
+>><BR>
+>> I mean "Reflex" in terms of how the BEAM circuit reacts to the change of<BR>
+the<BR>
+>> RC time constant via sensors or the output of the previous NV/NU.<BR>
+>><BR>
+>> As for the BRAIN or central processor of the creature ~ Has anyone looked<BR>
+at<BR>
+>> the possibility of useing AND/NAND gates as a make up for decision logic<BR>
+>> along with the RC timeing network of the inverter?<BR>
+>><BR>
+>> Or replacing the inverter with a AND/NAND gate of the same type of<BR>
+>> construction.<BR>
+>><BR>
+>> Maybe even X-OR/X-NOR circuits along this theme of RC timing?<BR>
+>><BR>
+>> I havent had the time to play with a AND, NAND, XOR gate yet to see if it<BR>
+>> will exibit the same type of timing/reaction and operation/trigger on the<BR>
+>> rise of the RC charge as does the inverter commonly used in the NU/NV<BR>
+>><BR>
+>> Just courious.<BR>
+>><BR>
+>> I also wonder if this will work along with a GAL or PLA for more complex<BR>
+>> logic.<BR>
+>><BR>
+>> Steve<BR>
+><BR>
+>--<BR>
+><BR>
+><BR>
+>Richard Piotter The Richfiles Robotics & TI web page:<BR>
+>richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+><BR>
+>-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+>-- Click below!!!<BR>
+><BR>
+><A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+><A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

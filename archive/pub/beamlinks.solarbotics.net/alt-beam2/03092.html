@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>03092 [alt-beam] Re: non-block-wave signal for steppermotor</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #03092</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'Wouter Brok'" w.j.m.brok@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Sat, 8 May 1999 12:37:59 -0700
+<BR><B>Subject:</B> [alt-beam] Re: non-block-wave signal for steppermotor
+<BR>
+<BR>
+<BR>
+	<BR>
+Good point Wouter,<BR>
+<BR>
+Most commercial steppers controllers use some kind of bi-level current<BR>
+drive. That is usually done by first applying a two step pulse. During the<BR>
+first part the current must build up in the winding and the rotor/load must<BR>
+be accelerated and this current is sourced from a high voltage supply with<BR>
+a series resistor or current limiting linear driver or with a current<BR>
+limiting PWM driver. Then after the first part of the pulse this is followed<BR>
+with a drop to a lower current source for constant velocity and sometimes<BR>
+followed with even lower current for holding current. The reason for using a<BR>
+high voltage (compliant) current source is to build flux quickly in the<BR>
+inductive windings. If this is not done then the high rotor inertia would<BR>
+severely limit the stepping rate. The voltage across the coils would be a<BR>
+double/triple slope dropping waveform and the current waveform waveform is<BR>
+more complex first rising, then flat and then dropping and then flat. Both<BR>
+cases are limited by the effect of the winding resistance. I believe that<BR>
+for steady state conditions the most efficient waveform for a bipolar<BR>
+stepper would be two quadrature sinewaves. Afaik this is sometimes referred<BR>
+to as synchronous motor operation. To keep things simple, for low stepping<BR>
+rates, you can use short duration pulses which terminate when the rotor has<BR>
+moved to the next position. Since it generally take a lot less current to<BR>
+hold position compared to moving the rotor and load, then for low load<BR>
+(holding) conditions (ie a head) you can remove all current (ie tristate)<BR>
+and rely on the permanent magnets to provide sufficient detent to hold the<BR>
+position or else use low current sources (of the right polarity) to maintain<BR>
+position of the rotor between steps. <BR>
+<BR>
+Here is a recent email to Bram van Zoelen on this subject:<BR>
+<BR>
+Hi Bram,<BR>
+<BR>
+If you like to use these 4 wire steppers for a true Beam application you can<BR>
+use a reversing master-slave BiCore to drive them. These of the steppers<BR>
+have 2 separate independent windings and you can connect one winding to the<BR>
+master and the other winding to the slave. The stepper will continue to<BR>
+rotate in one direction one step at a time and will rotate in the reverse<BR>
+direction when you reverse the slave outputs. The speed of rotation is<BR>
+controlled with the frequency of the BiCore oscillation usually 36 steps for<BR>
+one rotation and you should change the capacitor values to 0.01 for<BR>
+reasonable speed, say 60 RPM. If you want continuous adjustment of the<BR>
+speed you can adjust both BiCore resistor values together. Anyway that is a<BR>
+start and probably easy for you to try out if you have some exiting BiCore<BR>
+circuits hanging around.<BR>
+<BR>
+regards<BR>
+<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Wouter Brok [SMTP:w.j.m.brok@&#8230;]<BR>
+> Sent: Saturday, May 08, 1999 11:08 AM<BR>
+> To: beam@&#8230;<BR>
+> Subject: non-block-wave signal for steppermotor<BR>
+> <BR>
+> Hello,<BR>
+> <BR>
+> just an idea I was thinking about:<BR>
+> <BR>
+> In general stepper motors are driven with block-form waveforms at the<BR>
+> inputs. I don't think this is favorable from the energetic point of view;<BR>
+> what I mean is this: When one input of a bipolar stepper-motor is made<BR>
+> high<BR>
+> (suppose this is the driving voltage level, so all the others are low) the<BR>
+> motor-axis will turn in the appropriate direction because it is attracted<BR>
+> by the powered coil. At a certain point however the axis is at the<BR>
+> position<BR>
+> from where on the powered coil will slow the axis down. At that point the<BR>
+> input which was high should be made low and the next input should be made<BR>
+> high as to power the next coil so that the axis is attracted to the next<BR>
+> position. However, I do think it doesn't happen this way generally: the<BR>
+> input will be made low just to late, so the motor-axis will be slowed<BR>
+> down.<BR>
+> This results in a waste of energy.<BR>
+> My thought was to feed the steppermotor with another waveform to increase<BR>
+> its efficiency, but what is this waveform? another possibility that came<BR>
+> up<BR>
+> thinking about it is: the motor will add an induction-voltage on top of<BR>
+> the<BR>
+> driving voltage and maybe this signal can be used to make an addaptive<BR>
+> motor-driving-circuit. The motordriver could 'decide' from some<BR>
+> characteristic of the induction-voltage if the driving signal should be<BR>
+> altered: feedback; the driving circuit can create the best waveform<BR>
+> itself.<BR>
+> My guess is that this will result in a more efficient steppermotor-motion<BR>
+> and that the angular velocity of the motor can be higher as possible with<BR>
+> a<BR>
+> normal block-wave; the motor will work more smoothly.<BR>
+> <BR>
+> Any comments on this thought?<BR>
+> <BR>
+> Wouter Brok.<BR>
+> <BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.eGroups.com">http://www.eGroups.com</A>
+ - Simplifying group communications<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

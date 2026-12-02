@@ -1,0 +1,431 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00423 [alt-beam] N/2 NEURONS</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00423</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Mon, 15 Feb 1999 03:27:38 -0800
+<BR><B>Subject:</B> [alt-beam] N/2 NEURONS
+<BR>
+<BR>
+<BR>
+	Back by popular demand and full of corrections and latest developments, here<BR>
+is the article on the N/2 NEURON. I send most of this info to Mark T. and<BR>
+the Zoz but while the latter came back with some nice comments including the<BR>
+XOR BEAM anathema which spurred the ELEMENTAL N/2 design , the former<BR>
+appears to be "incommunicado". Still right across the hall from each other<BR>
+eh! (yes am canadian). So without the benefit of the master's comments but<BR>
+looking forward to all your "questions" here is the article.<BR>
+<BR>
+enjoy<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+<BR>
+N/2 NEURONS - MULTIPLY AND DIVIDE (c) wilf rigter Feb 14,1999<BR>
+<BR>
+INTRODUCTION<BR>
+<BR>
+The N/2 neuron is presented here as a proof of concept of a spiky stimuli<BR>
+processing neuron! The N/2 neuron is so named because N/2 is represents the<BR>
+ratio of 1/2*N output pulses for every input pulse.<BR>
+<BR>
+The N/2 neuron has the capability to process spiky inputs and produce spiky<BR>
+outputs over a wide range of transfer functions that includes INHIBIT,<BR>
+ATTENUATE, REGENERATE and AMPLIFY. It seems intuitively obvious that<BR>
+networks of N/2 neurons would be capable of very complex stimuli processing.<BR>
+Despite of its complex capability, the N/2 neuron is a remarkable simple<BR>
+circuit. <BR>
+<BR>
+THE N/2 NEURON MODEL<BR>
+<BR>
+The neuron model of the N/2 neuron is the "programmable spike multiplier" .<BR>
+Input spikes are multiplied at the output by a factor N/2, programmed by the<BR>
+N/2 neuron internal process time constants. Programming (tuning) of the N/2<BR>
+neuron is performed by adjusting analog variables which control two internal<BR>
+process time constants. The ratio of the two process durations determines<BR>
+the ratio of output to input spikes by a discrete factor of N/2 where N is a<BR>
+whole number equal to or greater than zero.<BR>
+<BR>
+The electronic model for the N/2 neuron is the "gated oscillator with<BR>
+memory". An external negative transition is detected by the edge triggered<BR>
+Nv input generating an internal gating pulse which enables an internal<BR>
+oscillator to produce output pulses for the duration of the gating pulse.<BR>
+The last state of the oscillator output is retained when the gating pulse<BR>
+terminates. The number of pulses generated for each input pulse is<BR>
+determined by the ratio of the gating pulse width and oscillator period both<BR>
+of which are adjusted with analog (RC) components. <BR>
+<BR>
+While the ratio of analog variable time constants is infinitely<BR>
+(continuously) variable, the ratio of input to output pulses is a discrete<BR>
+factor N/2. The first 4 factors of 0/2, 1/2, 2/2 and 3/2 are especially<BR>
+important since these generate 0, 1/2, 1 and >1 pulses for each input pulse.<BR>
+<BR>
+<BR>
+The factor of N=0 (0/2) INHIBITS (blocks) the transfer of input pulses. <BR>
+<BR>
+The factor of N=1 (1/2) ATTENUATES (divides) the transfer of input pulses by<BR>
+2. <BR>
+<BR>
+The factor of N=2 (2/2) REGENERATES (but delays) the transfer of input<BR>
+pulses by 1 ( 1 for 1). <BR>
+<BR>
+The factor of N=3 and higher (3/2 and higher) AMPLIFIES the transfer of<BR>
+input pulses by N/2.<BR>
+<BR>
+THE N/2 BINARY COUNTER<BR>
+<BR>
+The N=1 factor is a special case with an interesting property: N/2 neurons<BR>
+you can count on! The N/2 "divide by 2" (or multiply by 1/2) transfer<BR>
+function is equivalent to a binary flip-flop and can be cascaded in a linear<BR>
+network to produce any length neuron ripple counters.<BR>
+<BR>
+THE XOR N/2 NEURON<BR>
+<BR>
+There are a number of N/2 neuron circuits which behave in similar ways: <BR>
+<BR>
+The XOR N/2 neuron consists of three series connected elements:<BR>
+<BR>
+1. Nv input stage<BR>
+2. XOR reversing stage<BR>
+3. Oscillator output stage. <BR>
+<BR>
+The XOR N/2 neuron combines an edge triggered input, a polarity control<BR>
+block, a Nu and a local +/- feedback loop. The RC components of the input<BR>
+and output stages are the analog variables that can be adjusted to give<BR>
+various time constants. It is the ratio of the Nv and Nu time constants<BR>
+that determine the transfer function of the N/2 neuron. <BR>
+<BR>
+<BR>
+Vcc_______ ________________________________<BR>
+| | | XOR Nu |<BR>
++-->[1M] | __ __ |<BR>
+| +--))86 \_ ____|14 \__|__ OUT<BR>
+IN ---||-+------))__ / `--[330K]--| |__ /<BR>
+.001 Nv |<BR>
+.001===<BR>
+|<BR>
+0V<BR>
+<BR>
+FIG 1 - THE XOR N/2 NEURON CIRCUIT)<BR>
+<BR>
+As shown in FIG 1, The N/2 neuron external input uses a Nv at one input of a<BR>
+XOR gate as a "edge triggered" Nervous neuron to generate a gating pulse.<BR>
+The output of the XOR gate is connected to an Nu neuron and the output of<BR>
+the Nu neuron is the external output of the N/2 Neuron. The second XOR input<BR>
+is connected to the Nu output to provide positive or negative feedback with<BR>
+the feedback polarity controlled by the Nv. Under stable (no process)<BR>
+conditions the XOR provides positive feedback for the Nu which then behaves<BR>
+as long term memory. When an input pulse occurs, a Nv process is generated<BR>
+during which the XOR supplies negative feedback to allow the Nu to cycle<BR>
+(Schmitt oscillator). Note the use of different RC components for the Nv<BR>
+and Nu stages because the thresholds of HC86 and HC14 are quite different<BR>
+which affects the time constant for the RC component values. As with most Nv<BR>
+/ Nu neuron circuits, the XOR N/2 neuron requires tuning. <BR>
+<BR>
+<BR>
+THE 2XOR N/2 CIRCUIT<BR>
+<BR>
+A similar approach can be used with a gated CMOS oscillator normally<BR>
+constructed with two inverters (see FIG 3). When the inverters are replaced<BR>
+with non-inverting stages the circuit acts as a memory. The internal gating<BR>
+pulse on the XOR inputs control whether the XORs are inverting or not. It<BR>
+may be necessary to add a small (.001) capacitor to the OUTPUT to clean up a<BR>
+glitch at the end of the Nv period because of slightly different thresholds<BR>
+of the 2 XOR stages. <BR>
+<BR>
+<BR>
+Vcc________ __________________||_______||__ 0V<BR>
+| | | || | || <BR>
+| | |--[500K]---+ .01 | .001<BR>
++-->[1M] | __ | | <BR>
+.01 | +--))86 \___| __ |<BR>
+IN ___||__|------))__ / `---))86 \ __|__ OUTPUT<BR>
+|| `-------------------))__ /<BR>
+<BR>
+FIG 2 - THE 2XOR N/2 NEURON <BR>
+<BR>
+The N/2 circuits in FIG 1 and FIG 2 use XOR gates, for which there are no<BR>
+simple equivalents in biological systems and which are considered to be too<BR>
+"digital" by some (apparently including Mark T.) <BR>
+<BR>
+<BR>
+THE ELEMENTAL N/2 NEURON<BR>
+<BR>
+The last N/2 neuron circuit is in that sense more biomorphic! It is designed<BR>
+with the simplest of all circuit elements avoiding all trappings of digital<BR>
+logic. The active components could in theory be reduced to the equivalent of<BR>
+3 or 5 transistors. The ELEMENTAL N/2 NEURON consists of three series<BR>
+elements.<BR>
+<BR>
+1. Nv input stage <BR>
+2. Bilateral switch<BR>
+3. Nv Oscillator<BR>
+<BR>
+The ELEMENTAL N/2 NEURON uses two each resistors, capacitors, inverters and<BR>
+a single bilateral switch to form the gated oscillator/memory circuit. Since<BR>
+the input switching thresholds of these devices is symmetrical and near<BR>
+Vcc/2, the switching symmetry and time constants of the Nv input and the Nv<BR>
+oscillator stages are close in their characteristics and relatively stable<BR>
+with variations in Vcc. The other advantage of the ELEMENTAL N/2 NEURON is<BR>
+the reset of the capacitor charge when no process is active (Bilateral<BR>
+switch is closed). This means that every active process starts from zero<BR>
+capacitor charge which is precisely the same condition for a freerunning Nv<BR>
+oscillator at the start of each half cycle. As a result, the N/2 ratio pulse<BR>
+multiplying transfer functions of the N/2 change linearly with RC values and<BR>
+maintains a robust predictable relationship between the functions and<BR>
+component values and eliminates empirical "tuning"! <BR>
+The ELEMENTAL N/2 NEURON circuit is shown in FIG 3. <BR>
+<BR>
+Vcc __ <BR>
+| _____ __|04 \___ <BR>
+| | | |__ / |<BR>
+[100K] | |_ |<BR>
+|R1 | | `-[100K]-| <BR>
+IN ____||__|______/ === R2 |____ OUT <BR>
+|| / 4066 | __ |<BR>
+.01 |_____|__/04 |___|<BR>
+\__ | <BR>
+<BR>
+FIG 3 - THE ELEMENTAL N/2 NEURON <BR>
+<BR>
+THE N/2 NEURON PROCESS<BR>
+<BR>
+The examples of the two N/2 circuit in FIG 1 and 2 can be used to<BR>
+demonstrate the basic N/2 capabilities. The Nv generates an active low<BR>
+gating pulse at the input at each falling edge of the input waveform which<BR>
+enables the oscillator process and depending on the duration of the Nv input<BR>
+process (NvTC) and the oscillator process (XTC), the output will generate<BR>
+0,1/2,1,1.5,2, etc output pulses for each negative input transition. <BR>
+<BR>
+The XOR N/2 NEURON PROCESS<BR>
+<BR>
+In the case of the XOR N/2 neuron, the gating pulse causes the oscillator<BR>
+output to input feedback to change from positive to negative feedback. An<BR>
+integrator followed by a Schmitt trigger with negative feedback is a<BR>
+classical Schmitt trigger oscillator alternately charging and discharging<BR>
+the oscillator capacitor with a period determined by the RC components and<BR>
+the Schmitt trigger input thresholds. Note that the initial oscillator<BR>
+process starts at 0V or Vcc and therefore has a much larger timeconstant<BR>
+than the subsequent processes which oscillate between the trigger<BR>
+thresholds. Depending on the ratio of the Nv and oscillator "process" time<BR>
+constants (NvTC and XTC), the oscillator produces 0, 1/2, 1 or more pulses<BR>
+for every negative input transition. For example: An active low Nv process<BR>
+connected to one XOR input changes the other XOR input to output polarity<BR>
+from inverting to non-inverting. This changes the Nu output to input<BR>
+feedback from positive to negative feedback and causes the voltage at Nu<BR>
+bias point will start to changing in the direction of the Nu output<BR>
+polarity. Because of Nu input hysteresis, there is a delay before the Nu<BR>
+bias point voltage reaches the trigger threshold when the output changes<BR>
+state. If XTC is larger than NvTC, the voltage at the Nu bias point will<BR>
+never reach this threshold before the Nv pulse terminates and the transfer<BR>
+of input to output pulses is inhibited (blocked) and the output remains<BR>
+unchanged (N=0). Longer NvTC periods permit the bias point voltage to cross<BR>
+the threshold and the Schmitt trigger output to reverse one or more times.<BR>
+This results in the various N/2 transfer functions described in more detail<BR>
+below. <BR>
+<BR>
+The ELEMENTAL 2/N NEURON PROCESS<BR>
+<BR>
+In the case of the ELEMENTAL N/2 neuron a negative transistion on the NV<BR>
+input generates an active low gating pulse which turns off the bilateral<BR>
+switch. This starts the Nv input time constant with zero charge on the input<BR>
+capacitor which then charges up through the input resistor to Vcc. During<BR>
+that time the bilateral switch is open and the Nv oscillator process starts<BR>
+with zero charge on the oscillator capacitor (like the Nv input capacitor)<BR>
+which charges towards 0V or Vcc depending on the state (memory) of the last<BR>
+process. The processes of the Nv input and Nv oscillator are very similar<BR>
+and if the switching thresholds are near Vcc/2 then these two processes are<BR>
+symmetrical and effects of temperature and voltage variations tend to cancel<BR>
+out. <BR>
+<BR>
+INHIBIT<BR>
+<BR>
+When the time constant of the Nv input (NvTC) is shorter than the time<BR>
+constant for the first oscillator half cycle (XTC) then the oscillator will<BR>
+return to it's starting state when the Nv process terminates and no change<BR>
+in N/2 neuron output will result. As a result no input pulses will reach<BR>
+the output so the N/2 neuron is said to be blocked or inhibited (N=0)<BR>
+<BR>
+ATTENUATE <BR>
+<BR>
+If XTC is approximately equal to NvTC, the voltage at the oscillator bias<BR>
+point will just cross the threshold and oscillator output will change state.<BR>
+The inverted output then starts to charge the capacitor in the direction of<BR>
+the new output polarity. The oscillator output will not change until the<BR>
+bias point voltage reaches the second threshold. As long as the Nv gating<BR>
+pulse terminates before the second threshold is crossed, the oscillator<BR>
+output will only change state once. When the Nv pulse terminates positive<BR>
+feedback will hold the last oscillator output state (memory). On the next<BR>
+falling edge at the Nv input, the process repeats causing the<BR>
+oscillator/memory to change state (flip-flop) on each successive falling<BR>
+edge of the input waveform. As a result, half of the input pulses are<BR>
+transferred to the output (N=1). If several stages of N/2 (N=1) neurons, are<BR>
+connected in series, the resulting network behaves like a binary counter!<BR>
+<BR>
+REGENERATE <BR>
+<BR>
+If XTC is shorter than the NvTC, the voltage at the Nu bias point will cross<BR>
+the first threshold, causing the oscillator output to change state and then<BR>
+the charging voltage will reverse and the bias voltage will cross the second<BR>
+threshold to change the oscillator output state once more. As long as the Nv<BR>
+pulse terminates before the bias voltage again reaches the first threshold,<BR>
+the oscillator output produces one output pulse for every input pulse. (N=2)<BR>
+<BR>
+<BR>
+AMPLIFY <BR>
+<BR>
+If XTC is much larger than the NvTC, and the voltage at the oscillator input<BR>
+voltage crosses thresholds 3 or more times, the oscillator output will<BR>
+produce 1.5 or more pulses for every input transition.The transfer of input<BR>
+pulses is AMPLIFIED when more output pulses than input pulses are generated<BR>
+(N>2)<BR>
+<BR>
+N/2 NEURON DEMONSTRATION<BR>
+<BR>
+Unlike it's digital counterpart, the N/2 neuron depends on the ratio of the<BR>
+analog components for the Oscillator/Nv time constants to select a transfer<BR>
+function. In practice this means you can use a photodiode or other sensor to<BR>
+change one time constant and thereby successively change the transfer<BR>
+function of the N/2 Neuron from INHIBIT to ATTENUATE, REGENERATE and<BR>
+AMPLIFY.<BR>
+<BR>
+To demonstrate the N/2 binary counter example (N=1), we can manually tune<BR>
+the time constants. Tuning the N/2 neuron for a specific function is<BR>
+simple. For example to tune the N/2 neuron for N=1 (divide by 2), apply a<BR>
+pulsing waveform (ie 2Hz MicroCore pulses) to the 2/N input pin. For the<BR>
+components shown, the active low input pulses must be >2ms and can be any<BR>
+frequency below 250 Hz. Higher frequencies can of course be achieved with<BR>
+different component values. The 1M Nv pot is initially set for minimum and<BR>
+then slowly adjust the pot until you observe a squarewave at the output<BR>
+using a LED in series with a 5K resistor between the output and Vcc for<BR>
+indication. If the pot is adjusted further for smaller TC ratios, the N/2<BR>
+neuron becomes a quantizing pulse multiplier, producing one output pulse for<BR>
+each input (N=2=REGENERATE) or 1.5, 2, 2.5, 3, etc output pulses for each<BR>
+input pulse (N>2=AMPLIFY). Note that the minimum input pulse width must<BR>
+always be greater than the Nv time constant. Also note that the fractional<BR>
+output pulses are a combination of a square wave and pulses which will also<BR>
+cause the LED to blink.<BR>
+<BR>
+N/2 BIOMORPHIC CLOCK<BR>
+<BR>
+After tuning the first N/2 neuron to divide by two, measure the resistance<BR>
+of the variable resistor and wire up the remaining gates (replacing the pot<BR>
+with fixed resistors) for a total of four N/2 neurons capable of counting 16<BR>
+input pulses . Any number of N/2 (N=1) neurons can be cascaded to divide the<BR>
+input frequency by 2 to the nth power. For example 5 chips (2 ea. H14 and 3<BR>
+ea. HC86) provide a maximum of 12 neurons which will divide input pulses by<BR>
+4096. I will design a simple decoder which will reset an eleven stage<BR>
+counter chain clocked at one minute intervals, when the counter reaches 1440<BR>
+(the number of minutes in a day) so that the dream of a "BIOMORPHIC CLOCK"<BR>
+is realized. Alternately 12 neurons and decoders for 10, 6, 24 can be used<BR>
+to construct a BIOMORPHIC BCD CLOCK. Remember that these are "ripple"<BR>
+counters and a 1ms delay (settling time) is introduced at each stage. This<BR>
+limits the input frequency and/or limits the maximum length of the network<BR>
+just like digital ripple counters . <BR>
+<BR>
+<BR>
+MONO N/2 NEURON<BR>
+<BR>
+While the N/2 neuron circuit works fine in simple networks, there are some<BR>
+issues that need to be resolved, including normalizing the input and output<BR>
+pulse widths and pulse spacing required to stabilize the behaviour of N/2<BR>
+neurons in complex networks. Narrow negative going input pulses will reset<BR>
+the input Nv before the gating pulse terminates and must be avoided. For a<BR>
+network of N/2(N=1) neurons this is not a an issue because the neuron output<BR>
+has a 50% duty cycle. <BR>
+However in multiple input or complex N/2 networks a minimum pulse width must<BR>
+to be guaranteed at both input and output to ensure predictable operation.<BR>
+The input pulsewidth can be fixed by adding one more Bilateral switch at the<BR>
+input stage as shown in MONO N/2 NEURON in FIG 4 . This switch isolates the<BR>
+IN terminal from the Nv capacitor after the Nv is triggered by an active low<BR>
+transition and for the duration of the NvTC uses R1 to hold the IN side of<BR>
+the cap low. After the voltage across R2 is equal to Vcc/2, the 4066 switch<BR>
+turns on to reconnect the IN to the cap after the Nv times out. Resistor R1<BR>
+provides a "low" impedance current path for charging CNv while the IN<BR>
+terminal is isolated. The voltage drop across R1 introduces a small error in<BR>
+the NvTC and the value of R2 should be at least 20 times the value of R1 to<BR>
+minimize this error. Note the use of "elementary" (non-digital) components<BR>
+for this non-retriggerable Nv monostable circuit. I am presently exploring<BR>
+if an output pulse Nv is required for cascading Amplifying N/2 stages.<BR>
+<BR>
+<BR>
+<BR>
+0V Vcc __ <BR>
+| | _____ __|04 \___ <BR>
+| | | | |__ / |<BR>
+[10K] [1M] | |_ |<BR>
+|R1 |R2 | .001| `--[1M]--| <BR>
+|____||___|______/ === R3 |____ OUT <BR>
+| || | / 4066 | __ |<BR>
+| .001 | |_____|__/04 |___|<BR>
+/_______| \__ | <BR>
+/ <BR>
+|<BR>
+IN <BR>
+<BR>
+FIG 4 - THE ELEMENTAL MONO N/2 NEURON WITH FIXED GATING PULSE<BR>
+<BR>
+<BR>
+COMPLEX N/2 NEURAL NETWORKS<BR>
+<BR>
+I have not yet investigated complex N/2 neural networks that simulate spiky<BR>
+neuron biological systems although there would appear to be the potential<BR>
+for implementing processing functions using these simple N/2 networks. While<BR>
+not needed for N/2 in the N=0 to 2 modes, it appears that a network of<BR>
+AMPLIFYING (N>2) N/2 neurons require an output conditioning to generate<BR>
+fixed width output pulses. <BR>
+The design objective is that one pulse cascading through several linearly<BR>
+connected (1 dimensional) stages of N/2 neurons in the AMPLIFY mode would<BR>
+produce a saturated pulse train with continuous equally spaced pulses of<BR>
+2NvTC period. If the saturated pulse train encounters an N/2 neuron in the<BR>
+ATTENUATE mode the pulse train would be divided by 2. Several stages of<BR>
+attenuation will increase the interval between pulses and an INHIBIT mode<BR>
+neuron would block any pulses. In 2 dimensional networks of N/2 neurons in<BR>
+the AMPLIFY mode, a hemispheric wave of pulses would propagate from the<BR>
+single initiating pulse with the wavefront washing around groups of N/2<BR>
+neurons in the ATTENUATE and INHIBIT mode. <BR>
+<BR>
+NEURAL NETWORK SIMULATOR AND STATUS DISPLAY<BR>
+<BR>
+I have just started to read about the Cellular Automata (CA) work of<BR>
+TOFFOLI. Several CA synthesizers programs (including JC) are available for<BR>
+the PC and are apparently in the public domain. These CA are like arrays of<BR>
+virtual BEAM machines (reproduction by any electronic means prohibited?) The<BR>
+process of each cell is determined by simple rules and the new states of the<BR>
+cell are calculated at each tick of the clock. <BR>
+<BR>
+It may be possible to program the rule table for these CA programs to<BR>
+simulate N/2 neural networks. In any case an analog simulator would be very<BR>
+useful to test some of these ideas. I can't afford the specialized CA<BR>
+computing engines which are not the large scale arrays of silicon CA I had<BR>
+anticipated but instead seem to be RULE engines connected to memory planes<BR>
+with pipelines to video output. These CA engines like the CAM6 plug into a<BR>
+PC to generate 256x256 multicolor displays of CA using multi plane neighbor<BR>
+rule tables at ~60 frames/sec. ( I hope I got most of that right - anyone<BR>
+out there more familiar with the details?) <BR>
+<BR>
+If a virtual MicroCore can be programmed into a PIC (which I'm sure it can<BR>
+be), it should be possible to write a program for the PC that simulates one<BR>
+, several, hundreds of photovore poppers, walkers, I wonder....<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230; <BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,176 @@
+<HTML>
+<HEAD>
+<TITLE>12 Volt Toilet Tank Refiller</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>12 Volt Toilet Tank Refiller</H1>
+(C) G. Forrest Cook November 24, 2002 Rev 2: August 28, 2003.
+<p>
+
+<img src="tankpump.jpg">
+<br>
+<i>The 12V pump on the side of the cistern</i>
+<p>
+
+<img src="tankfillrun.jpg">
+<br>
+<i>The rev 1 circuit in action</i>
+<p>
+
+<img src="toiletswitch2.jpg">
+<br>
+<i>The rev 2 circuit board</i>
+<p>
+
+<img src="tankfill2.jpg">
+<br>
+<i>The schematic</i>
+
+
+<h3>Introduction</h3>
+
+A flushing toilet is something that most city dwellers take for granted,
+but it can be a luxury for those who live away from utility water and
+electricity.
+This circuit provides on-off pump switching for a small 12 Volt pump
+that is used to fill a toilet tank from an external rain water collection
+cistern.  Automotive windshield wiper pumps work nicely in this
+application, they are commonly available at junk yards and auto parts stores.
+The 12 Volt power in my application comes from a small solar power system,
+it may also be provided by a suitable wall-wart DC power supply.
+The cistern is located below the toilet tank, the pump moves the water up
+to the tank.
+
+<h3>Specifications</h3>
+
+<pre>
+Nominal operating voltage: 12V
+Idle current: < 1 ma
+Pump Current: < 5A
+</pre>
+
+<h3>Theory</h3>
+
+The Panasonic hall effect sensor is the heart of the system.
+The hall effect sensor's output pulls to ground when in the
+presence of a relatively strong magnetic field.  When the magnet
+is pulled away from the hall effect sensor, the output goes
+high via the 10K pull up resistor.  This turns on the IRFZ34N MOSFET
+transistor, which pulls the negative lead of the 12V pump to ground,
+turning on the pump.  The LED is also turned on.
+<p>
+The 1N4004 diode
+snubs out potential spikes from the motor, and the 1000uF capacitor
+across the motor eliminates motor brush noise from the DC wiring.
+The 100uF capacitor filters noise from the 12V power source.
+As with all electrical circuitry, it is important to have a fuse
+and a switch in series with the power source, that is not shown in
+the schematic.
+<p>
+The 10 amp silicon diode is used in a crowbar circuit.
+Its purpose is to protect the circuit from reverse DC polarity on
+the power terminals.  Reverse polarity causes the fuse to blow.
+<p>
+This circuit will work with most momentary action (non-latching)
+hall effect sensors, you may want to experiment with the sensor and
+magnet to find the most sensitive orientation for both parts. 
+
+
+<h3>Construction</h3>
+
+The rev 1 version of this circuit had all of the parts inside of
+the toilet.  This turned out to be a bad idea as water splashed onto
+the board and electrolysis corroded the electrical connections.
+<p>
+Rev 2 involved splitting the circuit into two parts, the hall effect
+sensor assembly, and the rest of the electronics.  The hall effect sensor
+was soldered to a small piece of circuit board, that was then
+screwed onto a piece of plumbing strap.  The entire sensor assembly was
+then coated in epoxy glue to make it waterproof.
+A 100nF capacitor was connected from pins 1-3 on the hall effect sensor
+and also covered with epoxy, it reduces the chance of the sensor
+picking up stray radio signals.
+<p>
+The rest of the circuit was built on another circuit board, that was
+mounted on the back side of a standard
+electrical box with wires running to the sensor, the pump motor, and
+the 12V supply.
+<p>
+The magnet was connected to the toilet
+tank float with duct tape, a better magnet mount could certainly be
+fashioned.  Sometimes it is necessary to cheat when working in the field.
+If the magnet has a gap around the side, fill it with silicone sealant
+to prevent rust.  People in damp climates may want to seal the magnet in
+epoxy paint or silicone caulk.
+<p>
+The pump inlet is connected to a valve and reducer assembly at the bottom
+of the cistern tank.  The pump outlet travels through a short section of
+conduit, into the building, and into the toilet tank via a piece of bent
+copper tubing.  The pump inlet should be near the bottom of the supply
+tank, it is a good idea to pass the water through a filter made with some
+metal screen in a plastic pipe to prevent clogging.
+The copper tubing output should be above the highest water
+level to prevent back-siphoning.  Another rev 2 modification was to put
+a water filter ahead of the pump, that prevents gunk from the tank
+from clogging the pump.
+<p>
+The pump output tube and wiring were built with connectors so that the
+pump could be removed when we are away from the building.  A more permanent
+version could be made by mounting the pump in a metal box on the side of
+the building.
+
+
+<h3>Alignment</h3>
+
+Bend the metal strap that holds the PC board, so that the hall effect sensor
+is directly above the magnet.  Adjust the height of the PC board so
+that the circuit shuts off at the desired water level.
+
+
+<h3>Use</h3>
+
+Flush the toilet, the red LED will light up, and the pump will move
+water into the toilet tank.  As soon as the water level reaches the
+top, the pump will shut off.  Just like in the city.
+If you want to use this device in an area where the temperature gets
+below freezing, the water supply, pump, and water tubing will need to
+be mounted in an area that does not freeze, such as underground.
+This circuit has been in use for many years, it sure beats hauling buckets
+of water from the rainwater collection system.
+I have gone through a number of different pumps, mostly due to operation
+below freezing, which locks the pump and causes the winding to burn out.
+The rest of the circuit has managed to survive this abuse, a properly
+sized fuse would likely help to protect the motor.
+A useful revision would be to include a cut-off circuit that prevents the
+motor from running when the outside temperature drops below freezing.
+
+
+<h3>Parts Sources</h3>
+
+<pre>
+Jameco 1-800-831-4242 <a href="http://www.jameco.com/"><b>http://www.jameco.com/</b></a> 
+Digi-Key 1-800-DIGIKEY <a href="http://www.digikey.com/"><b>http://www.digikey.com/</b></a> 
+</pre>
+A 12V automotive windshield wiper fluid pump is suitable for use with
+this circuit.
+<hr>
+
+<a href="http://www.solorb.com/elect/solarcirc/"><b>Back</b></a> 
+to FC's Solar Circuits page.
+
+</BODY>
+</HTML>
+

@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05041 [alt-beam] Re: Something funny with the 1382 voltage triggers?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05041</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Mon, 5 Jul 1999 23:00:46 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Something funny with the 1382 voltage triggers?
+<BR>
+<BR>
+<BR>
+	<BR>
+content-type: text/plain;<BR>
+<BR>
+HellO Bob,<BR>
+<BR>
+I doubt that SMD parts are the problem except that the longer lead length of<BR>
+TO92 packages in freeforming may make the circuit more sensitive to EMI or a<BR>
+small amount of feedback which causes some small oscillations when the latch<BR>
+is on the edge of the linear operating region and which can help initiate<BR>
+the latch turn off. I suggested the increased resistor value to reduce the<BR>
+"gain" of the latch decreasing saturation and increasing the sensitivity to<BR>
+feedback. The side effect of this lower gain is potentially more (not less)<BR>
+oscillation during turn on with some motor loads because the 2N3904 (NPN)<BR>
+may not fully saturate. With an efficient (higher resistance) motor, a 4.7K<BR>
+base resistor for the 2N3906 (PNP) is enough to saturate the NPN during turn<BR>
+on but ought to cause the NPN to come out of saturation earlier to turn the<BR>
+latch off at the end of discharge. A 5K pot for the PNP base resistor<BR>
+allows fine tuning. However all that PNP base resistor fine tuning may not<BR>
+be the best solution since it optimizes the circuit for a narrow operating<BR>
+condition and does not solve the more fundamental problem of the 0.7V drop<BR>
+out voltage. <BR>
+<BR>
+As Steven Bolt points out, the voltage on the cap has to drop below 0.7V for<BR>
+the 2 transistor SE to reset. Ouch! That wastes a lot of energy since the<BR>
+motor probably stalls before that point and the dumps the rest of the<BR>
+capacitor charge without doing any work. Looking at the capacitor voltage in<BR>
+a bit more detail, it's not the voltage on the capacitor but the voltage<BR>
+across the PNP base resistor that determines when the latch resets. When the<BR>
+voltage on the capacitor drops to " 0.7V", we are really looking at the<BR>
+effect of that voltage on the PNP and NPN base currents. At that capacitor<BR>
+voltage, the voltage across the PNP base resistor drops to some value around<BR>
+100mV and depending on the gain of the transistors and motor resistance, the<BR>
+base currents are no longer sufficient, the NPN comes out of saturation and<BR>
+a little feedback causes the latch to reset.<BR>
+<BR>
+While the 1381 SE will trigger reliably at 2.7V, the turnoff voltage is<BR>
+dependent the characteristics of the solar cell, light level, the motor and<BR>
+the motor load. As shown in the attached, adding a LED and 1K resistor<BR>
+across the motor gives a visual indication when the 1381 fires and since the<BR>
+LED is also in series with the (now) 1K PNP base resistor, the voltage drop<BR>
+across the LED will raise the minimum capacitor voltage required to keep the<BR>
+latch on to about 1.7V Since the cap no longer discharges to a low voltage,<BR>
+the motor continues to do useful work until the latch turns off and the cap<BR>
+recharges more quickly. While this may not be a BEST solution, it's simple<BR>
+and worth a try.<BR>
+<BR>
+regards <BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+<BR>
+<BR>
+<<1381ledSE.gif>> <BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Bob Shannon [SMTP:bshannon@&#8230;]<BR>
+> Sent: Monday, July 05, 1999 6:27 AM<BR>
+> To: Bumper314@&#8230;; beam@&#8230;<BR>
+> Subject: Re: Something funny with the 1382 voltage triggers?<BR>
+> <BR>
+> <BR>
+> Bumper314@&#8230; wrote:<BR>
+> <BR>
+> > > Has anyone notices a difference when using SMT components rather than<BR>
+> thru-<BR>
+> > > hole<BR>
+> > > parts?<BR>
+> ><BR>
+> > yes...I have had this problem, twice, I have made 2 robots with SMD<BR>
+> parts,<BR>
+> > and I have another SE from SMD's in my to-do tray, but I have the same<BR>
+> > problem with BOTH SEs. I dont know why, i corrected this by putting a 5k<BR>
+> > resistor in series with the motor/coil, and it worked fine, but i know<BR>
+> this<BR>
+> > really lowers your power output, so you might just try putting a small<BR>
+> value<BR>
+> > in series with the solar cell, i found that if you have it out side and<BR>
+> its<BR>
+> > locked up, and you cover the cell for a second and uncover..it will<BR>
+> fire, so<BR>
+> > try those and tell me what you get...i am anxious to see what others<BR>
+> say.<BR>
+> <BR>
+> Your exactly correct, if I cover the cell, and wait a long while then the<BR>
+> SE will<BR>
+> begin to cycle again.<BR>
+> <BR>
+> You say that you have had this problem with 2 out of 2 SMT SE's? Thats<BR>
+> very<BR>
+> discouraging. Have you tried the same cells, cap and motor on a 'normal'<BR>
+> SE?<BR>
+> <BR>
+> Adding a resistor in series with the motors is a problem for me, I'm using<BR>
+> these<BR>
+> SE's to drive a photovore thats got to carry around some extra cells and<BR>
+> circuits,<BR>
+> so<BR>
+> I really need the power to the motors during the discharge cycle.<BR>
+> <BR>
+> Wilf suggested either raising the resistor levels beyond 2.2k, to 4.7K.<BR>
+> <BR>
+> I've often found (with these same motors and standard parts) that the SE's<BR>
+> usually<BR>
+> work<BR>
+> better with a bit less than 2.2K, and I began using 1.8K. Now it seems<BR>
+> that I've<BR>
+> got to<BR>
+> go the other way, and raise this value.<BR>
+> <BR>
+> I'm thinking that rather than place a resistor in series with your motors,<BR>
+> you<BR>
+> might do better<BR>
+> to place a resistor in series with the solar cell. Charge time will go<BR>
+> up, but<BR>
+> you will still<BR>
+> have full motor current when it fires.<BR>
+> <BR>
+> But I'm not at all sure just how sensitive this problem is to changes in<BR>
+> the<BR>
+> charge current.<BR>
+> <BR>
+> I'm thinking my next SE's will be PIC's, which dont have these problems at<BR>
+> all!<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/05041a.gif">1381ledSE.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

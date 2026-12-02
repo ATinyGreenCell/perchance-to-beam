@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05292 [alt-beam] Re: automatic pnc</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05292</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Wed, 14 Jul 1999 18:05:13 -0700
+<BR><B>Subject:</B> [alt-beam] Re: automatic pnc
+<BR>
+<BR>
+<BR>
+	<BR>
+content-type: text/plain;<BR>
+<BR>
+Hello David,<BR>
+<BR>
+I feel a little guilty knowing that Bruce has invested significant effort in<BR>
+his cold start circuit design but it all part of the learning game so here<BR>
+is a some friendly competition:<BR>
+<BR>
+Although not tested, I think what we have here is an instant auto Pulse<BR>
+Neutralizing Circuit (PNC) which will force a single process at power up and<BR>
+any other time at the cost of two 1N4148 diodes. It makes the assumption<BR>
+that in a 4 Nv ucore you can have zero, one or two processes active at one<BR>
+time. Since the PNC guards against the 2 process condition and since these<BR>
+only occur as process pairs in 1 and 3 or 2 and 4, then adding the diodes<BR>
+will neutralize the twin processes in 2 or 4 whenever a process is active in<BR>
+1 or 3. <BR>
+<BR>
+If you wish to guard against the more unusual zero process condition, you<BR>
+can combine a Pulse Injection Circuit (PIC ( yikes! no flame wars please!))<BR>
+and the function of 4 red LEDs for indication. This is done with the<BR>
+addition of a capacitor and 1K resistor to inject a process into the ucore<BR>
+should all processes for some reason die out (unusual). The PIC is actually<BR>
+a 4 input AND gate made from the 4 LEDs together with the 1K pull up<BR>
+resistor. When all processes die off all four Nv output will go high and the<BR>
+output of the LED AND gate will also go high pulling the 1M resistors of the<BR>
+Nv input high. depending on the value of each Nv time constant one Nv input<BR>
+will cross the positive trigger level and the corresponding output will go<BR>
+low effectively inject a process into the core. Simultaneously the AND gate<BR>
+output drops since there are no longer four high input and the process<BR>
+starts to circulate around the core with each LED lighting to indicate the<BR>
+Nv which is currently active.<BR>
+<BR>
+The additional 0.1 capacitor is there to deglitch the circuit Nv but is<BR>
+probably not be necessary. Using a single 1K resistor instead of the normal<BR>
+4 resistors for LED indication effectively cancels out the 2 additional<BR>
+diodes and the capacitor and so it's fair to say that the PNC and PIC<BR>
+functions comes for free. In addition, the time constants of the Nvs are<BR>
+increased by a factor of 2 or more, since the 1M Nv resistors are referenced<BR>
+to the forward voltage drops of the LEDs (should be about +1.2V) making it<BR>
+practical to use smaller resistors or capacitors. The obvious applications<BR>
+of voltage controlled Nv time constants was covered earlier in my ETC and<BR>
+Servocore articles. The only restrictions for PNC/PIC is a minimum 5V<BR>
+powersupply, a 74HC14 (not 74HCT14) chip and relatively low forward voltage<BR>
+drop red LEDs. Be sure to terminate the unused inputs of the spare<BR>
+inverters to 0V if not used for some other functions (like a 6Nv core).<BR>
+<BR>
+This circuit comes quite close to my BEAM design target of "a linear<BR>
+INCREASE in functionality with a linear REDUCTION in complexity" ie the<BR>
+more I throw out, the more it does, which of course I hope is scalable to<BR>
+"zero complexity=infinite functionality" (reductio ad absurdum =) .<BR>
+<BR>
+enjoy <BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+<<pncpic.gif>> <BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: David Perry [SMTP:davidperry@&#8230;]<BR>
+> Sent: Tuesday, July 13, 1999 10:54 AM<BR>
+> To: beam mailing list<BR>
+> Subject: Re: automatic pnc<BR>
+> <BR>
+> great!<BR>
+> Thanks heaps, but i have a few questions.<BR>
+> Where do the diode outputs connect to, the input of the microcore<BR>
+> inverters?<BR>
+> What's that 3rd inverter along, is it the same as the others? Do i just<BR>
+> use<BR>
+> another 74hc14 for all of them?<BR>
+> Great, this will really help, thanks again!!!<BR>
+> <BR>
+> David Perry<BR>
+> <BR>
+> <BR>
+> Oh and Ben Morgan, when you sent that message EVERYONE GETS IT thats<BR>
+> hundreds of people that get an even more cluttered up mailbox.<BR>
+> <BR>
+> -----Original Message-----<BR>
+> From: Bruce Robinson <Bruce_Robinson@&#8230;><BR>
+> To: David Perry <davidperry@&#8230;><BR>
+> Date: Wednesday, 14 July 1999 11:40<BR>
+> Subject: Re: automatic pnc<BR>
+> <BR>
+> <BR>
+> >> David Perry wrote:<BR>
+> >><BR>
+> >> But i still can't work out how to make a circuit to automatically<BR>
+> >> introduce pulses for one of the following ways:-<BR>
+> >> *detect with logic circuits when the microcore has died out and<BR>
+> >> restart it OR<BR>
+> >> *just introduce a pulse when the circuit starts which i don't really<BR>
+> >> want beacuse i don't know why the circuits died<BR>
+> ><BR>
+> >Hi, David. Here's my cold-start circuit which I posted a while back. It<BR>
+> >starts your microcore up with one pulse, period. No waiting while extra<BR>
+> >pulses die out, or any of that stuff.<BR>
+> ><BR>
+> >This one is 100% guaranteed. I have been experimenting with another<BR>
+> >circuit which does the same thing, but only uses two inverters. It's<BR>
+> >worked perfectly for me so far, just have to get it into GIF format.<BR>
+> ><BR>
+> >Finally, I think I can adapt this circuit to figure out if your<BR>
+> >microcore has gone dead. Essentially, there would be one neuron with a<BR>
+> >very long delay, that would be triggered by one of the neurons in your<BR>
+> >microcore. As long as a pulse kept coming around to trigger it, the<BR>
+> >delay neuron would keep getting reset. However, if all your pulses died<BR>
+> >out, the delay neuron would eventually time out and send out a signal,<BR>
+> >that could be used to start up your microcore again. This one's going to<BR>
+> >take some thought, because I don't know how it will behave on startup.<BR>
+> ><BR>
+> >More to follow.<BR>
+> ><BR>
+> >Regards,<BR>
+> >Bruce<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/05292a.gif">pncpic.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

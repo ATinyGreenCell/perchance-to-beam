@@ -1,0 +1,235 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13598 Re: Photopopper tactile sensors...</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13598</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> turtletek@&#8230;
+<BR><B>Date:</B> Mon, 17 Apr 2000 20:07:21 EDT
+<BR><B>Subject:</B> Re: Photopopper tactile sensors...
+<BR>
+<BR>
+<BR>
+	In a message dated 4/17/00 6:34:15 PM Central Daylight Time, gabe@&#8230; <BR>
+writes:<BR>
+<BR>
+> I've finished a phtotopopper recently (ala chiu style). I'd like to put <BR>
+> tactile sensors on it. I think I have a method that is<BR>
+> easier to implement than any of the designs I've seen. Use standard <BR>
+tactile <BR>
+> sensors and have them simply short the photodiode on the<BR>
+> appropriate side. I tested this on my current photopopper and it seemed to <BR>
+> work fine. Any feedback?<BR>
+> <BR>
+<BR>
+Are you sure they work fine? Do remember that the standard configuration <BR>
+allows the bot to totally ignore the tactile switches if both are triggered <BR>
+at the same time. That way the bot at least doesn't freeze up. Does your <BR>
+configuration provide this feature?<BR>
+<BR>
+-Brien the TurtleTek<BR>
+www.extremesc.com/turtletek<BR>
+<BR>
+ <BR>
+	<BR>
+	13599	Tue, 18 Apr 2000 00:29:22 GMT	Re: Try building a robot that tries to avoid getting stepped on. 	beam@&#8230;	"Justin Fisher" <jaf60@&#8230;>	<BR>
+>As a result, when the Deadly Darkness approached from above, the robot <BR>
+>might zoom straight forward, spin left or right in place until it found a <BR>
+> "good" place to run and then scoot or even simply zoom straight backwards.<BR>
+<BR>
+I've built a robot with similar functionality, but using two SE's instead<BR>
+of logic - a normal inverter-based SE overlayed with a D1. The D1 would<BR>
+normally not affect the operation, but when it was triggered by a lower<BR>
+light level, it would run to a lower voltage than the other SE before<BR>
+switching off again, thus the bot always had a sizeable "panic" reserve in<BR>
+its 2.5F cap that was triggered by the approach of the Deadly Darkness.<BR>
+The problem was that setting the D1 to the sensitivity required to notice<BR>
+the shadow (in an otherwise very bright environment) caused serious<BR>
+charging losses. I might have tweaked or replaced it (I now have a far more<BR>
+efficient design, using err.. logic :-), but as one of my earlier bots, it<BR>
+also had some mechanical shortfalls so it seemed more exciting to just<BR>
+start another bot :-)<BR>
+<BR>
+ <BR>
+	<BR>
+	13600	Mon, 17 Apr 2000 17:35:56 -0700	RE: Try building a robot that tries to avoid getting stepped on.	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	Hi John,<BR>
+<BR>
+Thanks for the Johuco URL. <BR>
+<BR>
+I sure like the feel of this site, the products and what they have to say.<BR>
+<BR>
+The GRAK concept is closest to my own idea of a CPUless robot controller<BR>
+(soccer anyone?). It uses the same GRAK principle but I hardwire behaviours<BR>
+in a 1M EPROM which are expressed by various combinations of sensors and<BR>
+behaviour selectors (up to 14 function generator inputs) together with the<BR>
+sequence count (3 bits) applied to the address lines. The 8 bit data bus<BR>
+output can be used to drive up to 8 motors (with drivers) or combinations of<BR>
+motors and other output devices. The logic would require as little as just 2<BR>
+chips. Adding feedback (from latched outputs) can turn this into a more<BR>
+complex state machine. And a CMOS EPROM requires only a few milliamps of<BR>
+current when active so it's solar compatible. <BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: John A. deVries II [SMTP:zozzles@&#8230;]<BR>
+> Sent: Monday, April 17, 2000 4:01 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Try building a robot that tries to avoid getting stepped on.<BR>
+> <BR>
+> Was Mr. Robinson's challenge. Ben Hitchcock replied:<BR>
+> <BR>
+> >Female chickens will stoop down whenever a shadow falls over them,<BR>
+> because<BR>
+> >they think that a rooster is about to mate with them. A shadow cast by<BR>
+> a<BR>
+> >human works just as well as a rooster. I wonder just how 'sure' a robot<BR>
+> >needs to be?<BR>
+> <BR>
+> His last sentence, I think, is a real clue to the situation. Wandering<BR>
+> off <BR>
+> thinking about various technologies is not necessarily the right place to <BR>
+> start with this challenge.<BR>
+> <BR>
+> Firstly, there isn't a really good definition of "environment", "avoid", <BR>
+> or, for that matter, "being stepped on". Granted, everyone might rush to <BR>
+> say that at least the latter is obvious -- the robot should not be stepped<BR>
+> <BR>
+> on by a person. If you didn't want cockroaches stepping on your robot, or<BR>
+> <BR>
+> your family cat, or the elephant in your back yard you've got a huge range<BR>
+> <BR>
+> of scale. Be that as it may, let's say that the robot is supposed to <BR>
+> behave in such a manner as to avoid being stepped on by a person.<BR>
+> <BR>
+> Well, what does that take? What behaviors are involved? The aggressive <BR>
+> manner has been suggested but actually fails -- so what if someone gets <BR>
+> lots of needles in their foot (silly person!)? They still have stepped on<BR>
+> <BR>
+> the robot.<BR>
+> <BR>
+> I think that the behavior that best fits the situation would be for the <BR>
+> robot simply to Not Be There when a foot comes down. The truly bizarre <BR>
+> imagination might think of "BEAMing" the robot (sorry, just couldn't avoid<BR>
+> <BR>
+> the pun) somewhere else, but we don't know how to do that yet. Thus we<BR>
+> are <BR>
+> left with physical motion, using legs or wheels or whatever. In any case,<BR>
+> <BR>
+> the robot is more-or-less forced to stay on the surface (of wherever it<BR>
+> is) <BR>
+> unless it has a decent early warning system and could fly away before the <BR>
+> foot actually got close. However, this "closeness" would be hard to<BR>
+> define <BR>
+> -- just as Ben writes, "how 'sure' a robot needs to be"? Generally <BR>
+> speaking, the early warning method would cause the robot to flee from ANY <BR>
+> change in its environment presuming it could figure out the direction of <BR>
+> the change and this is pretty wasteful of energy.<BR>
+> <BR>
+> Jonathan Connell, who was Rodney Brook's student something like twelve <BR>
+> years ago, came up with something he called a "photovore" (a teensy bit <BR>
+> earlier than the BEAM phenomenon, I think.) You can wander off to his<BR>
+> site <BR>
+> <A HREF="http://www.pcrealm.net/~johuco/photov.html">http://www.pcrealm.net/~johuco/photov.html</A>
+ and buy an entire kit; you<BR>
+> could <BR>
+> also read about Richard Hughes' modification of the device <BR>
+> <A HREF="http://members.aol.com/rich924/html/vore.html.">http://members.aol.com/rich924/html/vore.html.</A>
+ The cool thing about this <BR>
+> photovore is that it had a light sensor pointing _up_ as well as the usual<BR>
+> <BR>
+> two facing "forward".<BR>
+> <BR>
+> Using just a little bit of digital logic (rather similar to what I was <BR>
+> talking about in that other huge note way back when) Jon was able to come <BR>
+> up with a behavior that is very nearly a solution to Bruce's challenge.<BR>
+> If <BR>
+> the top sensor "saw" light then the photovore worked just as you would <BR>
+> expect, moving toward light. On the other hand, if the top sensor <BR>
+> 'suddenly' was in the dark a new behavior would take over (subsuming the <BR>
+> light chasing behavior, by the way). The photovore would do its best to<BR>
+> go <BR>
+> ANYWHERE quickly, but the ANYWHERE depended on the front sensors -- it <BR>
+> would do its best to avoid the dark, "presuming" that darkness meant an <BR>
+> obstacle.<BR>
+> <BR>
+> As a result, when the Deadly Darkness approached from above, the robot <BR>
+> might zoom straight forward, spin left or right in place until it found a <BR>
+> "good" place to run and then scoot or even simply zoom straight backwards.<BR>
+> <BR>
+> So... with the addition of a single sensor and a teensy bit of digital <BR>
+> logic the robot was enormously more "adept" than a simple photovore.<BR>
+> <BR>
+> <BR>
+> <BR>
+> Zoz <BR>
+<BR>
+ <BR>
+	<BR>
+	13601	Mon, 17 Apr 2000 17:40:55 -0700	RE: REVERSER, Again!	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	Aha! the reverser can't drive a 74ALS245 input when in the non-inverting<BR>
+mode (through the 47K resistor). Try changing the 47K resistor to between a<BR>
+resistor between 1K and 5K, but use the highest possible value. <BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: BUDSCOTT@&#8230; [SMTP:BUDSCOTT@&#8230;]<BR>
+> Sent: Monday, April 17, 2000 4:28 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: REVERSER, Again!<BR>
+> <BR>
+> I've got my two bicores hooked up so that there is a reverser that will <BR>
+> reverser just the front motor, the reverser is hooked up to a ALS245 motor<BR>
+> <BR>
+> driver, and the reverser is the 240 chip with the 47k resistors across the<BR>
+> <BR>
+> inverters, BUT for some reason, the front motor will only run when the<BR>
+> thing <BR>
+> is reversed! What's up with that?<BR>
+> <BR>
+> -Spencer<BR>
+> <BR>
+> <<A HREF="http://www.botic.com/users/beamstop>">http://www.botic.com/users/beamstop></A>
+<BR>
+> <BR>
+> not a robot scientist<BR>
+> not a college major<BR>
+> not a grad student<BR>
+> not a professor<BR>
+> not a very organized person<BR>
+> just Spencer (isn't that impressive enough?)<BR>
+<BR>
+ <BR>
+	<BR>
+	13602	Mon, 17 Apr 2000 18:22:01 -0700	[alt-beam] RE: You guys disappoint me (rules)	BEAM <beam@&#8230;>	David Simmons <devs@&#8230;>	<BR>
+<BR>
+Don Papp wrote:<BR>
+> <BR>
+> On Sun, 16 Apr 2000, Thomas Pilgaard wrote:<BR>
+<BR>
+> > I will have to disagree. Making rules tends to limit peoples imagination and<BR>
+> > leaves no room for imagination and innovation. Besides, different ways of<BR>
+> <BR>
+> Poppycock! Nothing stimulates imagination and innovation like a<BR>
+> set of rules hung on the wall! :)<BR>
+<BR>
+Yes and no! It is like writing poetry, use the forms (rules) to gain a<BR>
+controlled understanding, then just break them all and see what happens.<BR>
+Of course as I say this I am seeing someone opening a TV to see how it<BR>
+works...<BR>
+<BR>
+Some rules are useful, others just hinder growth.<BR>
+<BR>
+Regards,<BR>
+Dave<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

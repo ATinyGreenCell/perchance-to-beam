@@ -1,0 +1,603 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>10968 Re: Solar Cell tests</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #10968</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Wilf Rigter rigter@&#8230;
+<BR><B>Date:</B> Sun, 27 Feb 2000 16:56:25 -0500
+<BR><B>Subject:</B> Re: Solar Cell tests
+<BR>
+<BR>
+<BR>
+	<BR>
+> Very clear and simple analysis!<BR>
+> =<BR>
+<BR>
+> regards<BR>
+> =<BR>
+<BR>
+> wilf<BR>
+> =<BR>
+<BR>
+> CyberBug wrote:<BR>
+> =<BR>
+<BR>
+> > Hi there,<BR>
+> ><BR>
+> > I saw your tests and I was curious about your results, so I did some<BR>
+> > calculations and this are the results (or explanations of your results)=<BR>
+:<BR>
+> ><BR>
+> > 1. When charging a capacitor the solarcell works like a baterie and res=<BR>
+istor<BR>
+> > in series, so to make the calculations we need to now the solarcell's<BR>
+> > resistance, and that would be:<BR>
+> ><BR>
+> > A: 3.5v @ 6 mA<BR>
+> ><BR>
+> > Ra =3D 3.5 v / 6 mA<BR>
+> > Ra =3D 583 ohms aprox.<BR>
+> ><BR>
+> > B: 2.7v @ 16 mA<BR>
+> ><BR>
+> > Rb =3D 2.7 v / 16 mA<BR>
+> > Rb =3D 169 ohms aprox.<BR>
+> ><BR>
+> > 2. Now we test for parallel configuration. As you can see in the schema=<BR>
+tic,<BR>
+> > you have a net formed by V1, V2, V3 and V4.<BR>
+> > According to Kirkchof's law the algebraic sum of all the voltages in th=<BR>
+e net<BR>
+> > must equal 0. So:<BR>
+> ><BR>
+> > 0 =3D V1 + V2 + V3 + V4<BR>
+> ><BR>
+> > We know V3 and V4 (the solarcell's voltage), but since they are not equ=<BR>
+al<BR>
+> > they have to compensate through the resistors, so we now have to calcul=<BR>
+ate<BR>
+> > the real output voltage. First we have to indicate de polarities of eac=<BR>
+h of<BR>
+> > the voltages, in a CCW fashion you get the polarities noted (based on t=<BR>
+he<BR>
+> > known voltages), then we can solve for the know voltages:<BR>
+> ><BR>
+> > V2 + V3 =3D V1 + V4<BR>
+> > V2 + V3 =3D 3.5v + (-2.7v)<BR>
+> > V2 + V3 =3D 0.8v<BR>
+> ><BR>
+> > Now we know that resistors Ra + Rb hold a voltage of 0.8v. The real out=<BR>
+put<BR>
+> > voltage is taken between the Ra and Rb therefore resulting a voltage di=<BR>
+vider<BR>
+> > between the two. Keeping this in mind we know calculate the voltage pre=<BR>
+sente<BR>
+> > at Rb:<BR>
+> ><BR>
+> > Ra =3D 583 ohms<BR>
+> > Rb =3D 169 ohms<BR>
+> > Ra + Rb =3D 752 ohms<BR>
+> ><BR>
+> > V3 =3D 0.8v x (Rb / (Ra + Rb))<BR>
+> > V3 =3D 0.8v x (169 / 752)<BR>
+> > V3 =3D 0.8v x 0.211<BR>
+> > V3 =3D 0.179v<BR>
+> ><BR>
+> > Now for V2:<BR>
+> ><BR>
+> > V2 + V3 =3D 0.8v<BR>
+> > V2 =3D 0.8v - V3<BR>
+> > V2 =3D 0.620v<BR>
+> ><BR>
+> > Now V3 and V4 are in series and this is the real output voltage so:<BR>
+> ><BR>
+> > Vo =3D V3 + V4<BR>
+> > Vo =3D 0.179v + 2.7v<BR>
+> > Vo =3D 2.879v<BR>
+> ><BR>
+> > The real output voltage represents the voltage that you would have if i=<BR>
+t was<BR>
+> > only one solarcell. The output current I is the sum of both solarcell's<BR>
+> > current:<BR>
+> ><BR>
+> > I =3D 6 mA + 16 mA<BR>
+> > I =3D 22 mA<BR>
+> ><BR>
+> > The resulting solarcell is 2.8v @ 22 mA (hence faster charging, more on=<BR>
+this<BR>
+> > later)<BR>
+> ><BR>
+> > 3. Now we test series configuration. Again, as you can see in the schem=<BR>
+atic,<BR>
+> > this is much simpler. We now have two voltages V1 and V2, they are in s=<BR>
+eries<BR>
+> > and the resulting output voltage Vo is:<BR>
+> ><BR>
+> > Vo =3D V1 + V2<BR>
+> > Vo =3D 3.5v + 2.7v<BR>
+> > Vo =3D 6.2v<BR>
+> ><BR>
+> > But now, we have the same problem we had with the voltages in parallel =<BR>
+but<BR>
+> > with the current. We have two different currents, but not to worry, we<BR>
+> > already know the resistance of each solarcell, so:<BR>
+> ><BR>
+> > Rt =3D Ra + Rb<BR>
+> > Rt =3D 583 + 169<BR>
+> > Rt =3D 752<BR>
+> ><BR>
+> > Applying Ohm's Law:<BR>
+> ><BR>
+> > I =3D Vo/Rt<BR>
+> > I =3D 6.2v / 752<BR>
+> > I =3D 8.2 mA<BR>
+> ><BR>
+> > The resulting solarcell is 6.2v @ 8.2 mA (slower than A + B in paraller=<BR>
+l but<BR>
+> > faster than A alone).<BR>
+> ><BR>
+> > So now we have:<BR>
+> ><BR>
+> > A: 3.5v @ 6 mA (11.5 sec)<BR>
+> > A + B series: 6.2 @ 8.2 mA (6 sec)<BR>
+> > B: 2.7v @ 16 mA (3.5 sec)<BR>
+> > A + B parallel: 2.8v @ 22 mA (2.5 sec)<BR>
+> ><BR>
+> > What can you guess from above?<BR>
+> > Right, the larger current charges faster, even though voltage is smalle=<BR>
+r.<BR>
+> ><BR>
+> > But then again, all of the above results are theoretical, in practice t=<BR>
+hey<BR>
+> > vary. You were suposed to have 2.8v total, but in practice you had 2.4v=<BR>
+,<BR>
+> > although it did charged faster because of the current enhancement.<BR>
+> ><BR>
+> > Now for the charging times, if you could see voltage vs. time in a grap=<BR>
+h you<BR>
+> > would see that a charging curve, as you get closer to the maximum volta=<BR>
+ge<BR>
+> > the voltage variations are smaller and much more longer in time. You st=<BR>
+art<BR>
+> > charging very fast but it keeps getting slower until you reach the top<BR>
+> > voltage. If the charging time was linear you would see the same time go=<BR>
+ing<BR>
+> > from 1.1v to 1.2v than going from 1.4v to 1.5v.<BR>
+> ><BR>
+> > Hope this was useful, if you or anyone has any comments please let me k=<BR>
+now.<BR>
+> > See ya.<BR>
+> ><BR>
+> > ----- Original Message -----<BR>
+> > From: FCO Enr. <fco@&#8230;><BR>
+> > To: <beam@&#8230;><BR>
+> > Sent: Thursday, February 24, 2000 3:35 PM<BR>
+> > Subject: Solar Cell tests<BR>
+> ><BR>
+> > > greetings,<BR>
+> > ><BR>
+> > > I did some tests with some various solar cell configurations<BR>
+> > > and here is some of the data I gathered as well as some questions<BR>
+> > > for those of you who can explain this phenomena.<BR>
+> > ><BR>
+> > > First off, I tried various combinations to find the most efficient<BR>
+> > > low light (my ambient light level) setup. The winner is surprising<BR>
+> > considering<BR>
+> > > even my Solarbotics catalogue seems to point in the wrong direction.<BR>
+> > ><BR>
+> > > A - SC2422 (3.5v @ 6ma)<BR>
+> > > B - SC2433 ( 2.7v @ 16ma)<BR>
+> > > ( I also experimented with the SCPDs but I didn't write down and time<BR>
+> > > the results so I won't include them).<BR>
+> > ><BR>
+> > > The goal was to see how fast the circuit could gain .01v in my ambien=<BR>
+t<BR>
+> > > light. I did my best to avoid any movement of cells.<BR>
+> > ><BR>
+> > > A 11.5 seconds<BR>
+> > > A + B in series 6 seconds<BR>
+> > > A + B in parallel 2.5 seconds<BR>
+> > > B 3.5 seconds<BR>
+> > ><BR>
+> > > Now this is pretty odd considering it seems like wiring these<BR>
+> > > cells in parallel improved their low light capability (not by much<BR>
+> > > considering the space it takes up).<BR>
+> > ><BR>
+> > > WEIRD: When the voltage in the circuit reached 2.2 something volts<BR>
+> > > I noticed it was takin MUCH longer.. from 2.23v - 2.24 it took<BR>
+> > > 1 minute 7 seconds!!! I looked at my meter again and it hasn't<BR>
+> > > budged from the 2.24v mark in over 2 mins!!<BR>
+> > ><BR>
+> > > I also noticed the times I stated above were between 1.4 and<BR>
+> > > ` 1.58v. It seems like the charging between 1.1v and 1.2 is almost tw=<BR>
+o<BR>
+> > > times faster! Why does it vary depending on circuit voltage and why<BR>
+> > > did the voltage sort of plateau at 2.24v?<BR>
+> > ><BR>
+> > > Now the light level hasn't changed AT all and I tried again when it g=<BR>
+ot<BR>
+> > > to 2+ volts the cycling was a LOT slower to get the same 0.01v<BR>
+> > > WHY? So this also means if I get the lowest rated trigger it would<BR>
+> > > improve low light capability DRASTICALLY!<BR>
+> > ><BR>
+> > > I would appreciate any feedback on this.<BR>
+> > ><BR>
+> > > Andy<BR>
+> > > fco@&#8230;<BR>
+> > ><BR>
+> > > hrdware's digital sanctuary - mindless oddities<BR>
+> > > <A HREF="http://www.angelfire.com/pq/hrdware">http://www.angelfire.com/pq/hrdware</A>
+<BR>
+> > ><BR>
+> > > The Factory - TF Map Making Tutorial<BR>
+> > > <A HREF="http://www.planetfortress.com/factory">http://www.planetfortress.com/factory</A>
+<BR>
+> > ><BR>
+> =<BR>
+<BR>
+> =<BR>
+<BR>
+<BR>
+<BR>
+content-transfer-encoding: quoted-printable<BR>
+<BR>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><BR>
+<HTML
+><HEAD><BR>
+<META content=3D"text/html; charset=3Diso-8859-1" http-equiv=3DContent-Type=<BR>
+><BR>
+<META content=3D"MSHTML 5.00.2014.210" "Comic Sans MS" size=3D2>Wilf!&nbsp; </FONT></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>You're&nbsp;alive!&nbsp; I swear=<BR>
+if =<BR>
+<BR>
+your&nbsp;print the BEAM Heads 101 article backwards, it spells out: "<FONT=<BR>
+=<BR>
+<BR>
+color=3D#ff0000 =<BR>
+<BR>
+size=3D6><EM>wilfisdead.wilfisdead.wilfisdead</EM></FONT>"</FONT></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>Richard</FONT></DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>&nbsp;</FONT></DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>----- Original Message ----- </F=<BR>
+ONT><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>From: Wilf Rigter <<A =<BR>
+<BR>
+href=3D"mailto:rigter@&#8230;">rigter@&#8230;</A>></FONT></DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>To: <<A =<BR>
+<BR>
+href=3D"mailto:beam@&#8230;">beam@&#8230;</A>></FONT></D=<BR>
+IV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>Sent: Sunday, February 27, 2000 =<BR>
+4:19 =<BR>
+<BR>
+PM</FONT></DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>Subject: Re: Solar Cell =<BR>
+<BR>
+tests</FONT></DIV></DIV><BR>
+<DIV><BR></DIV><FONT face=3D"Comic Sans MS" size=3D2>> Very clear and si=<BR>
+mple =<BR>
+<BR>
+analysis!<BR>> <BR>> regards<BR>> <BR>> wilf<BR>> <BR>> =<BR>
+<BR>
+CyberBug wrote:<BR>> <BR>> > Hi there,<BR>> ><BR>> > I=<BR>
+saw =<BR>
+<BR>
+your tests and I was curious about your results, so I did some<BR>> >=<BR>
+=<BR>
+<BR>
+calculations and this are the results (or explanations of your results):<BR=<BR>
+>> =<BR>
+<BR>
+><BR>> > 1. When charging a capacitor the solarcell works like a =<BR>
+<BR>
+baterie and resistor<BR>> > in series, so to make the calculations we=<BR>
+need =<BR>
+<BR>
+to now the solarcell's<BR>> > resistance, and that would be:<BR>> =<BR>
+<BR>
+><BR>> > A: 3.5v @ 6 mA<BR>> ><BR>> > Ra =3D 3.5 v / 6=<BR>
+=<BR>
+<BR>
+mA<BR>> > Ra =3D 583 ohms aprox.<BR>> ><BR>> > B: 2.7v @ =<BR>
+16 =<BR>
+<BR>
+mA<BR>> ><BR>> > Rb =3D 2.7 v / 16 mA<BR>> > Rb =3D 169 o=<BR>
+hms =<BR>
+<BR>
+aprox.<BR>> ><BR>> > 2. Now we test for parallel configuration.=<BR>
+As =<BR>
+<BR>
+you can see in the schematic,<BR>> > you have a net formed by V1, V2,=<BR>
+V3 =<BR>
+<BR>
+and V4.<BR>> > According to Kirkchof's law the algebraic sum of all t=<BR>
+he =<BR>
+<BR>
+voltages in the net<BR>> > must equal 0. So:<BR>> ><BR>> &gt=<BR>
+; 0 =3D =<BR>
+<BR>
+V1 + V2 + V3 + V4<BR>> ><BR>> > We know V3 and V4 (the solarcel=<BR>
+l's =<BR>
+<BR>
+voltage), but since they are not equal<BR>> > they have to compensate=<BR>
+=<BR>
+<BR>
+through the resistors, so we now have to calculate<BR>> > the real ou=<BR>
+tput =<BR>
+<BR>
+voltage. First we have to indicate de polarities of each of<BR>> > th=<BR>
+e =<BR>
+<BR>
+voltages, in a CCW fashion you get the polarities noted (based on the<BR>&g=<BR>
+t; =<BR>
+<BR>
+> known voltages), then we can solve for the know voltages:<BR>> =<BR>
+<BR>
+><BR>> > V2 + V3 =3D V1 + V4<BR>> > V2 + V3 =3D 3.5v + =<BR>
+<BR>
+(-2.7v)<BR>> > V2 + V3 =3D 0.8v<BR>> ><BR>> > Now we know=<BR>
+that =<BR>
+<BR>
+resistors Ra + Rb hold a voltage of 0.8v. The real output<BR>> > volt=<BR>
+age =<BR>
+<BR>
+is taken between the Ra and Rb therefore resulting a voltage divider<BR>&gt=<BR>
+; =<BR>
+<BR>
+> between the two. Keeping this in mind we know calculate the voltage =<BR>
+<BR>
+presente<BR>> > at Rb:<BR>> ><BR>> > Ra =3D 583 ohms<BR>&=<BR>
+gt; =<BR>
+<BR>
+> Rb =3D 169 ohms<BR>> > Ra + Rb =3D 752 ohms<BR>> ><BR>>=<BR>
+> V3 =<BR>
+<BR>
+=3D 0.8v x (Rb / (Ra + Rb))<BR>> > V3 =3D 0.8v x (169 / 752)<BR>> =<BR>
+> V3 =3D =<BR>
+<BR>
+0.8v x 0.211<BR>> > V3 =3D 0.179v<BR>> ><BR>> > Now for =<BR>
+<BR>
+V2:<BR>> ><BR>> > V2 + V3 =3D 0.8v<BR>> > V2 =3D 0.8v - V=<BR>
+3<BR>> =<BR>
+<BR>
+> V2 =3D 0.620v<BR>> ><BR>> > Now V3 and V4 are in series an=<BR>
+d this =<BR>
+<BR>
+is the real output voltage so:<BR>> ><BR>> > Vo =3D V3 + V4<BR>=<BR>
+> =<BR>
+<BR>
+> Vo =3D 0.179v + 2.7v<BR>> > Vo =3D 2.879v<BR>> ><BR>> &=<BR>
+gt; The =<BR>
+<BR>
+real output voltage represents the voltage that you would have if it was<BR=<BR>
+>> =<BR>
+<BR>
+> only one solarcell. The output current I is the sum of both =<BR>
+<BR>
+solarcell's<BR>> > current:<BR>> ><BR>> > I =3D 6 mA + 16=<BR>
+=<BR>
+<BR>
+mA<BR>> > I =3D 22 mA<BR>> ><BR>> > The resulting solarce=<BR>
+ll is =<BR>
+<BR>
+2.8v @ 22 mA (hence faster charging, more on this<BR>> > later)<BR>&g=<BR>
+t; =<BR>
+<BR>
+><BR>> > 3. Now we test series configuration. Again, as you can se=<BR>
+e in =<BR>
+<BR>
+the schematic,<BR>> > this is much simpler. We now have two voltages =<BR>
+V1 =<BR>
+<BR>
+and V2, they are in series<BR>> > and the resulting output voltage Vo=<BR>
+=<BR>
+<BR>
+is:<BR>> ><BR>> > Vo =3D V1 + V2<BR>> > Vo =3D 3.5v + 2.7=<BR>
+v<BR>> =<BR>
+<BR>
+> Vo =3D 6.2v<BR>> ><BR>> > But now, we have the same proble=<BR>
+m we =<BR>
+<BR>
+had with the voltages in parallel but<BR>> > with the current. We hav=<BR>
+e two =<BR>
+<BR>
+different currents, but not to worry, we<BR>> > already know the =<BR>
+<BR>
+resistance of each solarcell, so:<BR>> ><BR>> > Rt =3D Ra + Rb<=<BR>
+BR>> =<BR>
+<BR>
+> Rt =3D 583 + 169<BR>> > Rt =3D 752<BR>> ><BR>> > App=<BR>
+lying =<BR>
+<BR>
+Ohm's Law:<BR>> ><BR>> > I =3D Vo/Rt<BR>> > I =3D 6.2v / =<BR>
+<BR>
+752<BR>> > I =3D 8.2 mA<BR>> ><BR>> > The resulting solar=<BR>
+cell is =<BR>
+<BR>
+6.2v @ 8.2 mA (slower than A + B in parallerl but<BR>> > faster than =<BR>
+A =<BR>
+<BR>
+alone).<BR>> ><BR>> > So now we have:<BR>> ><BR>> >=<BR>
+A: =<BR>
+<BR>
+3.5v @ 6 mA (11.5 sec)<BR>> > A + B series: 6.2 @ 8.2 mA (6 sec)<BR>&=<BR>
+gt; =<BR>
+<BR>
+> B: 2.7v @ 16 mA (3.5 sec)<BR>> > A + B parallel: 2.8v @ 22 mA (2=<BR>
+.5 =<BR>
+<BR>
+sec)<BR>> ><BR>> > What can you guess from above?<BR>> > =<BR>
+<BR>
+Right, the larger current charges faster, even though voltage is =<BR>
+<BR>
+smaller.<BR>> ><BR>> > But then again, all of the above results=<BR>
+are =<BR>
+<BR>
+theoretical, in practice they<BR>> > vary. You were suposed to have 2=<BR>
+.8v =<BR>
+<BR>
+total, but in practice you had 2.4v,<BR>> > although it did charged f=<BR>
+aster =<BR>
+<BR>
+because of the current enhancement.<BR>> ><BR>> > Now for the =<BR>
+<BR>
+charging times, if you could see voltage vs. time in a graph you<BR>> &g=<BR>
+t; =<BR>
+<BR>
+would see that a charging curve, as you get closer to the maximum =<BR>
+<BR>
+voltage<BR>> > the voltage variations are smaller and much more longe=<BR>
+r in =<BR>
+<BR>
+time. You start<BR>> > charging very fast but it keeps getting slower=<BR>
+=<BR>
+<BR>
+until you reach the top<BR>> > voltage. If the charging time was line=<BR>
+ar =<BR>
+<BR>
+you would see the same time going<BR>> > from 1.1v to 1.2v than going=<BR>
+from =<BR>
+<BR>
+1.4v to 1.5v.<BR>> ><BR>> > Hope this was useful, if you or any=<BR>
+one =<BR>
+<BR>
+has any comments please let me know.<BR>> > See ya.<BR>> ><BR>&=<BR>
+gt; =<BR>
+<BR>
+> ----- Original Message -----<BR>> > From: FCO Enr. <<A =<BR>
+<BR>
+href=3D"mailto:fco@&#8230;">fco@&#8230;</A>><BR>> > To: <<A=<BR>
+=<BR>
+<BR>
+href=3D"mailto:beam@&#8230;">beam@&#8230;</A>><BR>> &=<BR>
+gt; =<BR>
+<BR>
+Sent: Thursday, February 24, 2000 3:35 PM<BR>> > Subject: Solar Cell =<BR>
+<BR>
+tests<BR>> ><BR>> > > greetings,<BR>> > ><BR>> &=<BR>
+gt; =<BR>
+<BR>
+> I did some tests with some various solar cell configurations<BR>> &=<BR>
+gt; =<BR>
+<BR>
+>&nbsp; and here is some of the data I gathered as well as some =<BR>
+<BR>
+questions<BR>> > >&nbsp; for those of you who can explain this =<BR>
+<BR>
+phenomena.<BR>> > ><BR>> > > First off, I tried various =<BR>
+<BR>
+combinations to find the most efficient<BR>> > >&nbsp; low light (=<BR>
+my =<BR>
+<BR>
+ambient light level) setup. The winner is surprising<BR>> > =<BR>
+<BR>
+considering<BR>> > >&nbsp; even my Solarbotics catalogue seems to =<BR>
+point =<BR>
+<BR>
+in the wrong direction.<BR>> > ><BR>> > > A - SC2422 (3.5=<BR>
+v @ =<BR>
+<BR>
+6ma)<BR>> > > B - SC2433 ( 2.7v @ 16ma)<BR>> > > ( I also=<BR>
+=<BR>
+<BR>
+experimented with the SCPDs but I didn't write down and time<BR>> > =<BR>
+<BR>
+>&nbsp;&nbsp; the results so I won't include them).<BR>> > ><BR=<BR>
+>> =<BR>
+<BR>
+> > The goal was to see how fast the circuit could gain .01v in my =<BR>
+<BR>
+ambient<BR>> > >&nbsp; light. I did my best to avoid any movement =<BR>
+of =<BR>
+<BR>
+cells.<BR>> > ><BR>> > > A 11.5 seconds<BR>> > >=<BR>
+A + =<BR>
+<BR>
+B in series 6 seconds<BR>> > > A + B in parallel 2.5 seconds<BR>&g=<BR>
+t; =<BR>
+<BR>
+> > B 3.5 seconds<BR>> > ><BR>> > > Now this is pre=<BR>
+tty =<BR>
+<BR>
+odd considering it seems like wiring these<BR>> > > cells in paral=<BR>
+lel =<BR>
+<BR>
+improved their low light capability (not by much<BR>> > =<BR>
+<BR>
+>&nbsp;&nbsp;&nbsp;&nbsp; considering the space it takes up).<BR>> &g=<BR>
+t; =<BR>
+<BR>
+><BR>> > > WEIRD: When the voltage in the circuit reached 2.2 =<BR>
+<BR>
+something volts<BR>> > > I noticed it was takin MUCH longer.. from=<BR>
+=<BR>
+<BR>
+2.23v - 2.24 it took<BR>> > > 1 minute 7 seconds!!! I looked at my=<BR>
+=<BR>
+<BR>
+meter again and it hasn't<BR>> > > budged from the 2.24v mark in o=<BR>
+ver 2 =<BR>
+<BR>
+mins!!<BR>> > ><BR>> > > I also noticed the times I state=<BR>
+d =<BR>
+<BR>
+above were between 1.4 and<BR>> > > ` 1.58v. It seems like the cha=<BR>
+rging =<BR>
+<BR>
+between 1.1v and 1.2 is almost two<BR>> > > times faster! Why does=<BR>
+it =<BR>
+<BR>
+vary depending on circuit voltage and why<BR>> > > did the voltage=<BR>
+sort =<BR>
+<BR>
+of plateau at 2.24v?<BR>> > ><BR>> > > Now the light leve=<BR>
+l =<BR>
+<BR>
+hasn't changed AT all and I tried again when it got<BR>> > > to 2+=<BR>
+=<BR>
+<BR>
+volts the cycling was a LOT slower to get the same 0.01v<BR>> > > =<BR>
+WHY? =<BR>
+<BR>
+So this also means if I get the lowest rated trigger it would<BR>> > =<BR>
+> =<BR>
+<BR>
+improve low light capability DRASTICALLY!<BR>> > ><BR>> > &g=<BR>
+t; I =<BR>
+<BR>
+would appreciate any feedback on this.<BR>> > ><BR>> > > =<BR>
+<BR>
+Andy<BR>> > > <A href=3D"mailto:fco@&#8230;">fco@&#8230;</A><B=<BR>
+R>> =<BR>
+<BR>
+> ><BR>> > > hrdware's digital sanctuary - mindless =<BR>
+<BR>
+oddities<BR>> > > <A =<BR>
+<BR>
+href=3D"<A HREF="http://www.angelfire.com/pq/hrdware">http://www.angelfire.com/pq/hr=">http://www.angelfire.com/pq/hrdware">http://www.angelfire.com/pq/hr=</A>
+<BR>
+dware</A><BR>> =<BR>
+<BR>
+> ><BR>> > > The Factory - TF Map Making Tutorial<BR>> &g=<BR>
+t; =<BR>
+<BR>
+> <A =<BR>
+<BR>
+href=3D"<A HREF="http://www.planetfortress.com/factory">http://www.planetfortress.co=">http://www.planetfortress.com/factory">http://www.planetfortress.co=</A>
+<BR>
+m/factory</A><BR>> =<BR>
+<BR>
+> ><BR>> <BR>> </FONT><BR>
+<BR>
+</body></html><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

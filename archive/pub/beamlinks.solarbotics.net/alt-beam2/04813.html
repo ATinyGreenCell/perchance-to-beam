@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04813 [alt-beam] Re: Ah! Blessed Skepticism! (was: Feedback explained?)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04813</CENTER></H2>
+<BR>
+<BR><B>To:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>From:</B> DENNLILL dennlill@&#8230;
+<BR><B>Date:</B> Wed, 23 Jun 1999 04:02:33 -0400 (EDT)
+<BR><B>Subject:</B> [alt-beam] Re: Ah! Blessed Skepticism! (was: Feedback explained?)
+<BR>
+<BR>
+<BR>
+	Hey, I just happened to grab this post. Recently, I had built a stryder<BR>
+type robot using bicores and bg micromotors. At first I had no buffering<BR>
+and was driving the shindig directly. (thats changed) but I noticed what<BR>
+your talking about. It may be helpfull, but in my robot I found that It<BR>
+could lead to unhappy bicores. And some 'grumpy' ness from the bicores if<BR>
+the legs were held. Basically I mean it led to seemingly less usefull<BR>
+motions from the robot. But hey, just observations.<BR>
+<BR>
+Dennison<BR>
+<BR>
+On Tue, 22 Jun 1999, Wilf Rigter wrote:<BR>
+<BR>
+> I was impressed by many of the previous comments on this thread (not<BR>
+> including my own).<BR>
+> <BR>
+> Most of Mark T. comments were on microcores and >4Nv cores and some are very<BR>
+> puzzling indeed. Take the following statement:<BR>
+> <BR>
+> <BR>
+> What is surprising<BR>
+> though is that a 4 neuron microcore with a single process in it can<BR>
+> still be influenced by it's prior passing over a neuron 3 neurons<BR>
+> ago. It can "see" itself and be repulsed.<BR>
+> <BR>
+> Try it. Dead short a cap without a process on it, remove quickly<BR>
+> and watch the process rate change in a microcore. Processes live<BR>
+> in a tenuous voltage space very susceptible to any charge<BR>
+> influence.<BR>
+> <BR>
+> Neuron outputs trigger on the log decay of the coupling cap before<BR>
+> the inverter input, which is a very shallow voltage curve and<BR>
+> subject to any charge influences prior to it. Exact equations are<BR>
+> pending, but as many of you know, a 5% variation in coupling<BR>
+> capacitors can mean seconds in variation characteristics.<BR>
+> <BR>
+> But you didn't hear it from me, cause you won't believe it until<BR>
+> you can use it.<BR>
+> <BR>
+> markt.<BR>
+> <BR>
+> This statement about a "memory effect" of previous processes in Nv cores<BR>
+> must have been based on some theoretical work since these effects are<BR>
+> probably caused by an average dc component of the process waveform shifting<BR>
+> the trigger level which shows up as a term in equations that do not include<BR>
+> the "dc restoration" effect of the commonly used HC logic family input<BR>
+> protection diodes. However if this "memory effect" is desired or considered<BR>
+> useful then the simple addition of resistors in series with the Nv bias<BR>
+> point can re-introduce this "DC component term".<BR>
+> <BR>
+> <<Nvmemory.gif>> <BR>
+> Now I agree that garbage in equals garbage out no matter how much positive<BR>
+> or negative feedback you put in the loop and all the mumbo jumbo aside, I<BR>
+> did this bench test:<BR>
+> <BR>
+> To a standard suspended Bicore add a BG micro motor directly to the Bicore<BR>
+> outputs. Observe the rotation and Bicore pulsewidth is about 90 degree each<BR>
+> way and 1 second pulsewidth duration. Now load the output shaft with some<BR>
+> finger pressure (not a complete stall) and note the rotation is about 30<BR>
+> degree each way and the pulse width is 0.5 seconds. So there it is<BR>
+> mechanical AND electronic feedback. Obviously the rotation is reduced by<BR>
+> mechanical loading BUT the pulsewidth is also reduced. This appears to be<BR>
+> caused by a combination of motor noise coupled through the Bicore timing<BR>
+> caps pre-emptively triggering the Bicore and/or the effect of reduced Bicore<BR>
+> output voltage swing coupled through the timing capacitors affecting the<BR>
+> Bicore time constant. <BR>
+> <BR>
+> It seems to me that in a walker this MAY be a useful feedback by reducing<BR>
+> wasted power in case of a stuck leg and it MAY be safer to change walking<BR>
+> gait to a shorter shuffle on slope to avoid tipping over or on a high<BR>
+> resistance surface it MAY produce a more efficient gait. <BR>
+> <BR>
+> If the Bicore output is buffered before connecting to the motor, the output<BR>
+> pulse duration is actually slightly longer when the motor is loaded even if<BR>
+> a small resistor is introduced in series with the powersupply to reduce<BR>
+> supply voltage under load (so much for powersupply feedback).<BR>
+> Next I will add some gain to this motor current feedback signal to see if<BR>
+> these effects can be more precisely controlled.<BR>
+> <BR>
+> enjoy (although that's starting to sound like the Prisoner's "be seeing<BR>
+> you") <BR>
+> <BR>
+> Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+> tel: (604)590-7493 <BR>
+> fax: (604)590-3411<BR>
+> <BR>
+> > -----Original Message-----<BR>
+> > From: Bruce Robinson [SMTP:Bruce_Robinson@&#8230;]<BR>
+> > Sent: Tuesday, June 22, 1999 6:35 PM<BR>
+> > To: beam@&#8230;<BR>
+> > Subject: Re: Ah! Blessed Skepticism! (was: Re: Feedback explained?)<BR>
+> > <BR>
+> > James Wilson wrote:<BR>
+> > > <BR>
+> > > Here's my cents worth!<BR>
+> > > <BR>
+> > > When a motor is stalled (leg stuck) the inductor draws as much current<BR>
+> > > as possible from the power source. The motor then happens to move if<BR>
+> > > even a little bit and this will cause a back emf to increase the<BR>
+> > > resistance of the circuit and thus influence the nervous net. Is this<BR>
+> > > not apparent?<BR>
+> > <BR>
+> > and John A. deVries II wrote:<BR>
+> > <BR>
+> > > Ok, sure, people have -some- sort of qualitative observations indicating<BR>
+> > > that a nervous net robot acts differently when a leg is stuck than when<BR>
+> > > they the legs are free, but NO ONE seems to have made any repeatable<BR>
+> > > experiments that either support or deny any particular hypothesis.<BR>
+> > <BR>
+> > So let's see. Ian brought up the feedback idea. I refuted it. Ben<BR>
+> > pointed out a flaw in my argument. I mentioned that there COULD be some<BR>
+> > feedback at certain points in the walking cycle IF the supply voltage<BR>
+> > was sucked way down. Steve pointed out that we were going over old turf.<BR>
+> > And John said no one's actually done a proper experiment to<BR>
+> > prove/disprove it.<BR>
+> > <BR>
+> > After thinking about it some more, I realized that the main cause of<BR>
+> > feedback to the Nv net would be when a motor was really stalled -- and<BR>
+> > in that case the mechanical effects (motor barely moves) greatly<BR>
+> > outweigh the Nv effects (Nv delay is shortened, reducing the amount the<BR>
+> > motor will move).<BR>
+> > <BR>
+> > And the previous discussions that Steve so kindly sent us (thanks,<BR>
+> > Steve!) seem to support this point of view. When I look at the walker as<BR>
+> > a complete system, I return to my original assertion, that inherent<BR>
+> > feedback to the Nv is bogus. When (if) it IS present, the<BR>
+> > electro-mechanical conditions that cause it have a far greater effect.<BR>
+> > <BR>
+> > So to go back to John's statement, show me a repeatable experiment that<BR>
+> > clearly demonstrates the effect, and I'll agree it's significant.<BR>
+> > Otherwise I'm a confirmed skeptic.<BR>
+> > <BR>
+> > And I promise not to say any more about this for a long, long time <g>.<BR>
+> > <BR>
+> > Take care,<BR>
+> > Bruce<BR>
+> <BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

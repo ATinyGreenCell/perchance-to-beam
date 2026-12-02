@@ -1,0 +1,203 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>Experiments with Frequency-Shifting CW (FSCW)</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Experiments with Frequency-Shifting CW (FSCW)</H1>
+
+<p>
+(C) 2015, G. Forrest Cook, WB0RIO
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+This article describes an experiment involving the modification of standard
+Morse code in order to improve reception in high-noise environments.
+In normal Morse code (CW), the dots and dashes are both sent at the
+same frequency so that they come out of the receiver at one pitch.
+With Frequency-Shifting CW (FSCW) the dots are sent at one frequency
+and the dashes are sent at a slightly different frequency.
+FSCW should not be confused with FSK-CW, where the dots and dashes
+are at one frequency and the spaces between are at another frequency.
+FSK-CW has a 100% transmit duty cycle.
+</p>
+
+<p>
+During reception of regular Morse code in the presence of significant noise,
+it is possible to confuse dots and dashes due to the noise blanking out the
+signal at critical points.
+A burst of noise in the middle of a dash can sound like two dits.
+By varying the pitch of dots and dashes, the person receiving the code has
+a better chance at differentiating the two code elements.
+This comes at the price of slightly higher signal bandwidth.
+If the frequency shift is kept small, the shifting signal should pass
+through most narrow receiving CW filters with no trouble.
+</p>
+
+<p>
+Some standards and definitions will need to be set for this experiment.
+The dot frequency will be higher than the dash frequency.
+The frequency spacing will be defined as the offset in hertz
+so FSCW-50 will specify a dot signal that is 50 hertz higher than
+the dash signal and FSCW-25 will be a difference of 25 Hz.
+Note that the perceived musical pitch difference between the dots and dashes
+will decrease as the two tones are shifted higher in frequency.
+This effect can be easily observed by tuning up and down while listening
+to an RTTY signal.
+</p>
+
+<p>
+Here are two mp3 audio files with example FSCW signals:
+</p>
+
+<ul>
+ <li>
+  <a href="FSCWtest.mp3">FSCW signal with no noise</a>
+ </li>
+ <li>
+  <a href="NoiseFSCW.mp3">Comparison of normal CW and FSCW in a high-noise environment</a>
+ </li>
+</ul>
+
+<p>
+It should be noted that two-tone Morse code was used by Ludwig Koch for
+teaching Morse code, and that it sped up the learning process considerably.
+See page 172 of
+<a href="http://morsefusion.com/wp-content/themes/kefacil/images/artandskill.pdf">The Art And Skill of Radio-Telegraphy</a> by N0HFF for details.
+(Thanks to KB3IPY)
+This mode was apparently used for teaching Morse code, but it was not
+transmitted over the air.
+</p>
+
+<p>
+Another similar varient of Morse code is
+<a href="http://www.w1tag.com/Modes.htm#DFCW_ENTRY">DFCW</a>
+which is sometimes used for QRSS (extremely slow speed) transmission.
+DFCW uses different tones for the dots and dashes but the length of
+the dots and dashes are the same.
+</p>
+
+
+<h3>The Hardware</h3>
+
+<p>
+In this experiment, the two-tone shaped sine wave Morse code audio signal
+was produced by connecting a
+<a href="https://inza.files.wordpress.com/2011/01/accu-keyer.pdf">
+WB4VVF Accu-Keyer</a> circuit board to my
+<a href="http://www.solorb.com/elect/hamcirc/sidetone/">
+Smooth Tone Clickless CW Sidetone Generator</a> circuit.
+The Accu-Keyer's keying signal drives the sidetone circuit's keying input.
+The Accu-Keyer produces dash/not-dash signals on U3A pins 5 and 6 which
+are perfect for shifting the sidetone frequency during dashes.
+The not-dash signal is routed to the sidetone circuit's LM324 pin 13
+through a 1M fixed resistor in series with a 1M variable resistor,
+this shifts the sidetown frequency down during dashes.
+</p>
+
+<p>
+The sine wave audio signal is used to modulate an SSB transmitter for
+generating the transmitted CW signal, this is similar to transmitting
+a PSK31 signal coming from a PC soundcard.
+An <i>active</i> signal is also required for keying the transmitter,
+this is provided by my
+<a href="http://www.solorb.com/elect/hamcirc/QSK1/">QSK Timing Generator</a>
+circuit.
+The <i>active</i> signal keys a 555 timer which sends a 1 Khz keying tone
+to my
+<a href="http://www.solorb.com/elect/hamcirc/ts430interface/">
+TS-430s soundcard interface</a>.
+In effect, the keyer now simulates the two output tones produced by
+a computer when running Fldigi.
+As with PSK31, it is important to keep the audio level below the
+ALC threshold to prevent wide-band splatter.
+</p>
+
+<p>
+This is defnitely a circuit-bending hack, a better solution might be to
+modify a program such as
+<a href="http://w1hkj.com/Fldigi.html">Fldigi</a>
+to produce the appropriate tones in software.
+Another approach would be to use a microprocessor-based keyer to
+produce the necessary commands to shift the frequency of a DDS-based VFO.
+Yet another approach would be to use the dash signal to modulate the
+frequency of a transmitter's crystal oscillator using a varactor-based VXO
+circuit.
+</p>
+
+<p>
+I have modified my
+<a href="http://www.solorb.com/elect/hamcirc/beacon/">CW beacon controller</a>
+project so that it now produces the FSCW pitch-shifting information along
+with the standard Morse code signal.
+The beacon controller can either be implemented as an EPROM-based device or
+as a self-contained Arduino microprocessor project. 
+</p>
+
+
+<h3>Putting it On The Air</h3>
+
+<p>
+The FSCW signal sounds close enough to regular Morse code that most
+hams should instantly be able to copy it.
+One might expect to get some funny RST reports back, especially
+in the tone digit.  A report of 5999 might not be too surprising
+if the remote operator were to rate the quality of the two tones.
+</p>
+
+<p>
+Your author has had a few QSOs with this setup.
+In the first contact, the other operator said that he "got it"
+after a few rounds and did not have any trouble copying the FSCW signal.
+In another contact, an extended rag-chew was conducted on a the 40 meter band
+during a summer night with extremely noisy atmospheric conditions, 
+the operator on the other end reported good copy.
+</p>
+
+<p>
+I have been operating an experimental
+<a href="http://www.solorb.com/elect/hamcirc/28mbeacon1/">
+FSCW beacon transmitter</a> on 28.2715 Mhz.
+An Arduino processor is used to control the beacon.
+</p>
+
+<p>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

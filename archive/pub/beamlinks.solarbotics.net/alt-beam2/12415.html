@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>12415 [alt-beam] Re: Logic puzzle - I need to built a new gate... :-)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #12415</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Richard Weait crs0274@&#8230;
+<BR><B>Date:</B> Thu, 23 Mar 2000 21:56:36 -0500
+<BR><B>Subject:</B> [alt-beam] Re: Logic puzzle - I need to built a new gate... :-)
+<BR>
+<BR>
+<BR>
+	At 10:03 AM 3/24/00 +1200, Justin wrote:<BR>
+>Hiya,<BR>
+>For the turning system of a walker I'm designing, I ran into an engaging<BR>
+>logic problem that I thought I'd share will you (mainly in the hope that<BR>
+>someone could solve it in a more elegant manner than I have :-).<BR>
+<BR>
+Then Richard messed up his 'truth table.'<BR>
+<BR>
+<BR>
+A B | O1 O2<BR>
+----|------<BR>
+0 0 | 1 X<BR>
+1 0 | 1 0<BR>
+1 1 | 0 0<BR>
+0 1 | 1 X<BR>
+<BR>
+Which should be like this when simplified:<BR>
+<BR>
+A B | O1<BR>
+----|---<BR>
+0 0 | 1<BR>
+1 0 | 1<BR>
+1 1 | 1<BR>
+0 1 | 0<BR>
+<BR>
+So, I'll stick with my initial pull-up resistor to Vcc: 1M<BR>
+Then I'll add SW-B to a gentle pull-down to ground: 100K<BR>
+And SW-A to a strong pull-up to Vcc: 10K<BR>
+<BR>
+Vcc o---/\/\/\---------.<BR>
+1M |<BR>
+--- |<BR>
+Vcc o---/\/\/\---o o---o-----o /E<BR>
+10K SW-A |<BR>
+--- |<BR>
+Gnd o---/\/\/\---o o---'<BR>
+100K SW-B<BR>
+<BR>
+So our output voltage to /E (the xx240 enable) is:<BR>
+<BR>
+A B | /E<BR>
+----|---<BR>
+0 0 | 1 1M to Vcc<BR>
+1 0 | 1 10K to Vcc<BR>
+1 1 | 1 90% of Vcc (with 100K to ground not effective)<BR>
+0 1 | 0 10% of Vcc (ground, with 1M to Vcc not effective)<BR>
+<BR>
+Okay, so it isn't the most elegant. . . I just hope my first<BR>
+post with the bad truth table disappears into the ether. :-)<BR>
+Three passive components, two leads each. :-)<BR>
+<BR>
+Cheers,<BR>
+<BR>
+Richard.<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04766 [alt-beam] Heads: reinventing the wheel.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04766</CENTER></H2>
+<BR>
+<BR><B>To:</B> Beam mailing list beam@&#8230;,
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Mon, 21 Jun 1999 23:46:34 -0700
+<BR><B>Subject:</B> [alt-beam] Heads: reinventing the wheel.
+<BR>
+<BR>
+<BR>
+	<BR>
+--------------462657E5BA1A3B7EDDAA395F<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+While sitting around waiting for walker parts to arrive, I decided to<BR>
+play around with head circuits for the first time. I came up with what<BR>
+seemed like a good idea: use some kind of pulse generator to drive two<BR>
+Nv's in parallel. Use some kind of photodevice (photo-resistors in my<BR>
+case) to change the delay. The outputs of the Nv's go to opposite inputs<BR>
+of the head motor (or driver).<BR>
+<BR>
+Theory of operation: when both photocells receive the same amount of<BR>
+light, the motor receives inputs on both sides, and so doesn't move. If<BR>
+one photocell receives more light, its resistance is lower, so the Nv<BR>
+it's attached to will time out first; since the othe Nv is still active,<BR>
+this will turn the motor slightly. Made sense to me, so I tried it --<BR>
+dismal failure. It worked reasonably well in dim light, but not in<BR>
+bright light.<BR>
+<BR>
+Now I save all the messages on BEAM circuits, even if I don't understand<BR>
+them, so I went to my circuit folder to look up the recent discussion on<BR>
+heads (which I didn't follow, but saved). And guess what I found? A<BR>
+suggestion from Ben Hitchcock for pretty much the same circuit -- he<BR>
+used photodiodes and an Nv oscillator, I used photocells and an<BR>
+unbalanced bicore to create pulses. The principle was the same. I also<BR>
+found a comment on this circuit from Wilf:<BR>
+<BR>
+> ... The problem with this circuit is that the output pulse width becomes<BR>
+> progressively narrower as the light level increases reducing output<BR>
+> dutycycle to approach zero.<BR>
+<BR>
+Yeah, well I'd just figured that out the hard way. But I'm a stubborn<BR>
+cuss and it seemed to me there ought to be some way to make this work.<BR>
+Besides, I didn't have the parts used in the other head circuits. I<BR>
+thought about using the light-sensitive optics from modern welding<BR>
+helmets to make a lens that would darken in bright light (too<BR>
+expensive!), and I thought about some kind of primitive iris driven by a<BR>
+tiny motor (too complicated).<BR>
+<BR>
+And then I went back to basics. This circuit is like a race: two runners<BR>
+going like mad to reach the finish line. But we're not interested in the<BR>
+winner's time; all we're interested in is the time between when the<BR>
+winner finishes and the loser crosses the finish line. We could care<BR>
+less about the time while they're both running. So what we really want<BR>
+to do here is once the winner crosses the finish line, get the loser to<BR>
+slow down to a walk -- after all, he/she can't win, so why hurry.<BR>
+<BR>
+In other words, what I wanted to do was have a "normal" delay through a<BR>
+typical (1 meg, say) resistor, but use the photocell in parallel to<BR>
+shorten the delay. But when one Nv timed out, I wanted to cut the other<BR>
+photocell out of the circuit. After several complicated and unworkable<BR>
+designs, I realized the answer was staring me in the face. Remarkably<BR>
+simple, too.<BR>
+<BR>
+Use a large resistor to ground as on a typical Nv. Hook up a photocell<BR>
+in parallel, but instead of grounding it, run it to the output of the<BR>
+other Nv, with an isolating diode. When the two Nv's are triggered, the<BR>
+outputs both go low. This allows the photocells to charge the<BR>
+capacitors quickly, until one of the Nv's times out, sending the output<BR>
+high. That cuts the photocell to the still-active Nv out of the circuit<BR>
+(thanks to the diode), allowing the active Nv to slow down and finish at<BR>
+a leisurely pace.<BR>
+<BR>
+And having learned the hard way, I tested this circuit before<BR>
+broadcasting it, and it works very well indeed. You DO need to have well<BR>
+matched photocells, however.<BR>
+<BR>
+So, with all due credit to Ben, who thought of it first (even if I<BR>
+didn't copy him) ...<BR>
+<BR>
+Enjoy,<BR>
+Bruce<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+--------------462657E5BA1A3B7EDDAA395F<BR>
+<BR>Attachment: <A HREF="images/04766a.GIF">Head.GIF</A>
+<BR>
+<BR>
+--------------462657E5BA1A3B7EDDAA395F--<BR>
+<BR>
+ <BR>
+	<BR>
+	4767	Wed, 2 Jun 1999 09:37:02 +0100	[alt-beam] Re: teeny tiny robots	"BEAM Mailing List" <beam@&#8230;>	"Nicholas Smith" <nik@&#8230;>	>got more inf fo on those bots , the y use muscle wire to expand and<BR>
+contract<BR>
+>kinda like a catipiller ,soooooooooooo anyone want me to post the pic? oh<BR>
+>and when i said the cover had mark t's beam ant on it i meant andrew<BR>
+millers<BR>
+>"Big-Ant Bot", but they used mark's personal pcbs<BR>
+>from '94 bye!<BR>
+><BR>
+> john thurmon<BR>
+<BR>
+YES INDEEDY! Post that picture! Unless anyone else on the list objects then<BR>
+just send it to me!<BR>
+Cheers<BR>
+Nik<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

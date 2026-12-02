@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05507 [alt-beam] Re: BEAM and CPU's</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05507</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Richard Piotter richfile@&#8230;
+<BR><B>Date:</B> Sat, 31 Jul 1999 21:50:29 -0500
+<BR><B>Subject:</B> [alt-beam] Re: BEAM and CPU's
+<BR>
+<BR>
+<BR>
+	What you describe is what I wanted to do with Challenger...<BR>
+Unfortunately, the large frame is a bit expensive to motorize! I<BR>
+intended to have a sort of "spine" that leads to each motor driver<BR>
+input. There would be plugs on that "spine" that would accept boards.<BR>
+each board would have a function (or functions). There would be an<BR>
+inhibit signal that would lock the other boards off as long as it was<BR>
+running (some boards however could simply not recieve the inhibit signal<BR>
+so multiple boards can carry out different tasks). The theory was great,<BR>
+but I could never have afforded all the motors. I wanted space so I woul<BR>
+have room for upgrades. The tops of each board would have an inhibit<BR>
+out, inhibit in, a pulse initiate, and a recycle (pulse output). Higher<BR>
+controllers would only have to send pulses to each board and properly<BR>
+inhibit others.<BR>
+<BR>
+Unfortunately, I can't afford 9 high power/torque motors, nor the<BR>
+batteries to run them. Nuts!!! <BR>
+<BR>
+Quadrapod took another route. it recieves a constant input from a 6 Nv<BR>
+net, and re-routes the signals via logic gates. it has 5 inputs and 7<BR>
+gaits. Again, the motors stop me from building. I suppose I could try<BR>
+with my BG Micro motors, but they are rather small for what I had<BR>
+planned. Besides, I still have other robots to build. I'll have to build<BR>
+a BEAM controller for my new Hexapod!<BR>
+<BR>
+The pics are only a day old! I put them up yesterday! Scratch built 3<BR>
+motor hexapod using nothing but clothes hanger wire and some cheap<BR>
+hinges from the hardware store! Beats Lynxmotion and their $175 price<BR>
+tag, or whatever the heck it is! Not bad!<BR>
+<BR>
+<BR>
+Bruce Robinson wrote:<BR>
+> <BR>
+> Ian Bernstein wrote:<BR>
+> ><BR>
+> > ... It also seems that as soon as you want to add multiple sensors and<BR>
+> > give the bot more gaits the circuit just grows dramatically and becomes<BR>
+> > very complex.<BR>
+> <BR>
+> True ... but you might be able to simplify the complexity by looking at<BR>
+> human motor skills.<BR>
+> <BR>
+> At the lowest level, we use the same motor neurons and feedback sensors<BR>
+> (proprioceptors) to control all our physical skills. When we learn new<BR>
+> skills, at first the brain tries to control all the muscles<BR>
+> individually. That's why people are often awkward and clumsy when<BR>
+> learning new tasks -- their brains get overloaded managing low-level<BR>
+> actions. But when a task is performed often enough (approximately 50<BR>
+> times or so), intermediate neurons are permanently programmed to<BR>
+> co-ordinate muscle groups (Central Pattern Generators). Then the brain<BR>
+> has only to send a few signals to the intermediate neurons, which in<BR>
+> turn take care of co-ordinating very skilled tasks.<BR>
+> <BR>
+> Assuming we builders bypass the motor-learning process and just build<BR>
+> the intermediate circuits, there's a couple of routes we could take.<BR>
+> <BR>
+> One BEAM equivalent would be to use a set of independent Nv networks to<BR>
+> perform individual tasks; connect neurons from the different nets to<BR>
+> individual motor inputs by using AND or NAND gates, and only operate one<BR>
+> Nv net at a time. You could, for example, use one Nv net for a simple<BR>
+> walking gait, a second for a running gait, and a third (on a complex<BR>
+> 'bot) to walk backwards. This would be a very good method when you<BR>
+> wanted to change the sequence that various motors operated in.<BR>
+> <BR>
+> A second BEAM equivalent would be to use completely different resistor<BR>
+> values on the Nv neurons. Each set would be connected to a common<BR>
+> terminal point via diodes. Setting a terminal point to ground would<BR>
+> activate the set of resistors attached to it. Setting the terminal point<BR>
+> to Vcc would inactivate the resistors. This would be a good method when<BR>
+> you wanted to use the same sequence to operate motors, but vary the<BR>
+> timing.<BR>
+> <BR>
+> Both these methods add to the complexity and parts count. The big plus<BR>
+> is that they allow different functions to be individually fine-tuned.<BR>
+> <BR>
+> This idea can be carried to a higher level. Say I have separate Nv nets<BR>
+> to walk forward, back up, turn quickly left, and run forward. Now I can<BR>
+> create a higher level Nv sequence that in turn triggers the "back up"<BR>
+> net, the "turn left" net, and the "run forward" net. So if my<BR>
+> hypothetical 'bot senses a dangerous situation, it can activate the<BR>
+> higher level loop that will cause it to back away, turn, and run in the<BR>
+> direction it came from.<BR>
+> <BR>
+> Sounds good in theory -- will it work? I dunno. I'm going to find out,<BR>
+> but probably not before Christmas. Wouldn't it be easier to program a<BR>
+> CPU? Probably. Would making a CPU 'bot be as much fun? Nope, not for me<BR>
+> <g>.<BR>
+> <BR>
+> > I'm up to the challenge and just wanted to see what you guys thought<BR>
+> > before I start. Also how many motors should I use, 4?<BR>
+> <BR>
+> Go for three -- two for the legs, one for the waist. Then we can compare<BR>
+> results <g>.<BR>
+> <BR>
+> Regards,<BR>
+> Bruce<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter<BR>
+richfile@&#8230;<BR>
+<BR>
+The Richfiles Robotics & TI web page:<BR>
+<A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+For the BEAM Robotics list:<BR>
+BEAM Robotics Tek FAQ<BR>
+<A HREF="http://people.ne.mediaone.net/bushbo/beam/FAQ.html">http://people.ne.mediaone.net/bushbo/beam/FAQ.html</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	5508	Sat, 31 Jul 99 21:56:32 -0600	[alt-beam] Re: BEAM and CPU's	<beam@&#8230;>	Ian Bernstein <ian@&#8230;>	Sounds good. After reading my message again I think maybe I' didn't <BR>
+really get into my idea of buiding a basic master/slave bicore walker and <BR>
+doing all the brain stuff with a cpu. Example: If you've ever seen a <BR>
+spiders leg just after it was disconnected from the body it will keep <BR>
+moving (bicore) but without the brain (cpu) it can't do anything. (I'm <BR>
+not sure if any of that is correct but I'm just giving it as an example).<BR>
+<BR>
+>Go for three -- two for the legs, one for the waist. Then we can compare<BR>
+>results <g>.<BR>
+Just for the records. Mark T. has a 2 motor walker that can make a pivot <BR>
+turn when it bumps an object so turning is possible.<BR>
+<BR>
+Laterz<BR>
+<BR>
+<BR>
+*-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-*<BR>
+Ian Bernstein "aka - Synet" The Master Builder<BR>
+<BR>
+E-Mail - Ian@&#8230;<BR>
+BEAM Online - <A HREF="http://www.beam-online.com">http://www.beam-online.com</A>
+<BR>
+Quote - "Programming today is a race between software engineers <BR>
+striving to build bigger and better idiot-proof programs, and the <BR>
+Universe trying to produce bigger and better idiots. So far, the Universe <BR>
+is winning."<BR>
+- Rich Cook <BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

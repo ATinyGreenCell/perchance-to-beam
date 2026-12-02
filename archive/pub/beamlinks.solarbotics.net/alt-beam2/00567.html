@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00567 [alt-beam] Re: 240-based 'reverser' query</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00567</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Justin jaf60@&#8230;
+<BR><B>Date:</B> Thu, 18 Feb 1999 17:11:38 +1300
+<BR><B>Subject:</B> [alt-beam] Re: 240-based 'reverser' query
+<BR>
+<BR>
+<BR>
+	> 74AC240 is the same low power CMOS technology as the 74HC240 but has<BR>
+> roughly double current ( 4x source current) capability and every 74AC<BR>
+> part has the same type high current buffered outputs (ie 74AC240,<BR>
+> 74AC04,740AC86 etc)!!! (at least National, Zytrex). Try Digikey etc.<BR>
+<BR>
+Ok, I'm sold. I might try to hunt some off old circuit boards first (big<BR>
+hassle, but so is a mail-order that I have to twiddle my thumbs for a<BR>
+week for :-)<BR>
+That's something - any hints from anyone as to what sort of tech-scrap<BR>
+uses these things?<BR>
+<BR>
+> Did you test your diagram? It won't work as a reversing motor driver but<BR>
+> does provide "feedback" unless I'm missing something (which happens to<BR>
+> me all the time).<BR>
+<BR>
+Yep, I had to feed it back (Out-1a connected to In-2a, Out-1b connected<BR>
+to In-2b), then close sensor two permenantly (remove cap etc) to ground,<BR>
+remove two resistors, and it worked as a motor reverser. But only one<BR>
+motor reverser :-(<BR>
+and I think it was still way over safe current limits with just a "TPM"<BR>
+style motor (though it did go...). <BR>
+<BR>
+> Shown below is my interpretation of the missing reverser circuit<BR>
+> connections, note the changed resistor connections for R1-4.<BR>
+<BR>
+Ah yep, so they do have to be fed back through. Pity that - it means you<BR>
+can't have two independant reversers. Judging by Ian's reply, I could<BR>
+get two independant reversers by using motor drivers instead of just the<BR>
+240. More chips... <sigh> :)<BR>
+<BR>
+> This configuration reverses (actually inverts like a bridge) the outputs<BR>
+> with respect to the inputs when sensor 2 is open. but there is still a<BR>
+> problem with sensor 1 which disables the circuit until closed. For the<BR>
+> circuit to be practical, the sensor 1 circuit (stop) should be flipped<BR>
+> (0V/+V) over or just replaced with the PNC output. The stop function is<BR>
+> useful in case of tipping over. I understand you will use this in a<BR>
+> PHOTOVORE of some kind? Wheeled or legged? Perhaps you could provide<BR>
+> more details on your application. I still wonder about the person and<BR>
+> the original intent behind this design.<BR>
+<BR>
+Wheeled photovore. I want to make one that is small (preferably about<BR>
+the size of the 5.5V cells from solarbotics) but with a bit more<BR>
+functionality than normal. Avoiding the edge of desktops is a high<BR>
+priority, and from previous experience, I think that the best way to do<BR>
+this involves a single touch connection triggering a motor direction<BR>
+reverse. Currently, I like the look of the Alf circuit as a starting<BR>
+point (extremely efficient se and light-seeker in one package, able to<BR>
+drive non-inductive loads, and able to change the direction of the bot<BR>
+while the cap is still discharging (thus allowing a big cap for long<BR>
+bursts of light seeking activity), and has been easily modified (on my<BR>
+breadboard) to run extra applications while still light seeking). So<BR>
+while it still blindly follows light, it looks like a good platform on<BR>
+which to build more functionality.<BR>
+<BR>
+<BR>
+> <BR>
+> 240<BR>
+> PIN<BR>
+> 1 sensor 1<BR>
+> 2 in 1 - R1a<BR>
+> 3 out 1<BR>
+> 4 in 2 - R2a<BR>
+> 5 out 2<BR>
+> 6 in 3 - R3a<BR>
+> 7 out 3<BR>
+> 8 in 4 - R4a<BR>
+> 9 out 4<BR>
+> 10 gnd<BR>
+> 11 pin 12 - R4b<BR>
+> 13 pin 14 - R3b<BR>
+> 15 pin 16 - R2b<BR>
+> 17 pin 18 - R1b<BR>
+> 19 sensor 2<BR>
+> 20 V+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

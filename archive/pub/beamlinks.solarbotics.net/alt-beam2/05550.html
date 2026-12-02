@@ -1,0 +1,116 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05550 [alt-beam] Re: Low power oscillator</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05550</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Sat, 7 Aug 1999 00:30:32 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Low power oscillator
+<BR>
+<BR>
+<BR>
+	<BR>
+content-type: text/plain<BR>
+<BR>
+Hi Ben,<BR>
+<BR>
+I thought I would pass on this solution since it easily meets your<BR>
+requirements and is very simple and compact. This micro power (uP) timer<BR>
+uses a TI CMOS rail to rail dual opamp (TLC27L2) which cost less that $1<BR>
+here in sunny Canada. Just add a 5.1M resistor, two 5M trimpots and a<BR>
+tantalum 2.2uf capacitor to complete the circuit. The frequency and duty<BR>
+cycle are stable from 5V to 15V and while current varies from 5uA to 10uA<BR>
+over that voltage range with the 0.2 Hz/ 4% dutycycle waveform which you<BR>
+specified. The output can drive a LED or equal load but of course this will<BR>
+increase supply current. To set the output waveform, first adjust dutycycle<BR>
+since it interacts with frequency and then adjust frequency which is<BR>
+independent of dutycycle. Once the values of the pots are set they could be<BR>
+measured and replaced with fixed resistors.<BR>
+<BR>
+So let us know if the uP timer meets your needs or else it's back to the<BR>
+drawing board.<BR>
+<BR>
+regards<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+<BR>
+<<UPTIMER.gif>> <BR>
+<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Sean Rigter [SMTP:rigter@&#8230;]<BR>
+> Sent: Friday, August 06, 1999 3:19 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: Low power oscillator<BR>
+> <BR>
+> Hi Ben,<BR>
+> <BR>
+> There are many solutions and you'll have to provide a bit more<BR>
+> information to pick the most suitable one. One obvious solution is to<BR>
+> lower the Vdd of the oscillator chip (only) by inserting a series ~7V<BR>
+> zener diode. This dramatically reduces the curent consumption but the<BR>
+> voltage swing is limited to Vbat-7V. A transistor with 1M base and<BR>
+> collector resistors can restore the output voltage swing to 12V.<BR>
+> Alternately, the previously posted 74HC4053 voltage doubler circuit can<BR>
+> easily be adapted provide lowpower and full 12V swing. A micropower CMOS<BR>
+> OPAMP can do the 12V oscillator with 100uA in an 8 pin package. Finally<BR>
+> a universal "power smart" design solution could be designed (my<BR>
+> preference) by adding one or two extra components. The latter may be the<BR>
+> solution for reducing power in a variety of "high voltage" CMOS<BR>
+> oscillator circuits.<BR>
+> <BR>
+> So we like to know a bit more about your application but at the very<BR>
+> least: the "end of life" battery voltage, output voltage requirements,<BR>
+> frequency stability, available space, and your access to purchasing new<BR>
+> parts.<BR>
+> <BR>
+> enjoy<BR>
+> <BR>
+> wilf<BR>
+> <BR>
+> Ben Hitchcock wrote:<BR>
+> <BR>
+> > Although not strictly BEAM, I am putting this question to the list in<BR>
+> the<BR>
+> > hope that someone here can help me...<BR>
+> ><BR>
+> > I'm doing a project for university where I need a small, low power<BR>
+> > oscillator. The oscillator must have an on-time of about 0.2 seconds,<BR>
+> and<BR>
+> > an off time of 5 seconds.<BR>
+> ><BR>
+> > I would like standby power consumption of less than say 0.1 mA.<BR>
+> ><BR>
+> > The voltage used is 12 volts (I can't change that). At the moment, I<BR>
+> have<BR>
+> > tried a couple of designs of oscillator, using a 74C14 chip but the best<BR>
+> > power consumption I get is about 3 or 4 milliamps - way too high for the<BR>
+> > poor little 12 volt battery.<BR>
+> ><BR>
+> > The whole circuit is going to fit inside one of those 'car alarm<BR>
+> > transmitters' which use a 12 volt battery which is about half the size<BR>
+> of a<BR>
+> > AAA battery. The whole thing fits very easily into a pocket, or onto a<BR>
+> > keychain.<BR>
+> ><BR>
+> > Any help would be greatly appreciated.<BR>
+> ><BR>
+> > Thanks,<BR>
+> > Ben Hitchcock<BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/05550a.gif">UPTIMER.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

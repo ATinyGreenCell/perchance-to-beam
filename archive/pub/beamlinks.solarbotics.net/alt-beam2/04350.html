@@ -1,0 +1,121 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04350 [alt-beam] Re: Bicore wasting energy; Power-smart head</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04350</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Wouter Brok w.j.m.brok@&#8230;
+<BR><B>Date:</B> Tue, 08 Jun 1999 13:40:39 +0200
+<BR><B>Subject:</B> [alt-beam] Re: Bicore wasting energy; Power-smart head
+<BR>
+<BR>
+<BR>
+	Hello Evaristo,<BR>
+<BR>
+Thanks for you comments,<BR>
+<BR>
+>I looked at your schematic and I'm wandering about the low-pass filter. In<BR>
+>theory it will take R3*C3 to charge the capacitor up to 60% of its complete<BR>
+>charge which is about the trigger level of the HC240 (@5V Vih=3.15 volts).<BR>
+>If the duty-cycle time of 50% is equal to the RC time then you can detect<BR>
+>the difference between more or less then 50%. This will only work if the<BR>
+>50% duty-cycle time is equal to the RC time. But unfortunate the cycle time<BR>
+>isn't constant but rather dynamic. I'm afraid that your schematic will only<BR>
+>work under certain light conditions.<BR>
+<BR>
+The original idea I had was that R3*C3 is much bigger than the slowest<BR>
+period of oscillation of the suspended bicore, thus that for example the<BR>
+frequency of the bicore is in the order of about 1 kHz and that the<BR>
+timeconstant of the low-pass R3*C3 = 0.1 s or something like that.<BR>
+This way you'll get a fairly nice DC-voltage at the input of U3, which<BR>
+little ripple on top of it.<BR>
+<BR>
+>Next. Suppose that the pulses coming from U1 are to short to charge C3. The<BR>
+>output of U3 will remain high. As a result, U4 will be active all the time.<BR>
+>The PWM output will show the inverted signal from U2. Now the pulses from<BR>
+>U1 are becoming longer and C3 can be charged enough to trigger U3. U4 will<BR>
+>be deactivated and PWM shows the signal from U2. When U1 is active, U2 is<BR>
+>non-active (output low). PWM will be low. When U1 becomes inactive (low<BR>
+>output) then the output of U3 will become high shortly after C3 has<BR>
+>discharged itself enough. As a result U4 becomes active and PWM shows the<BR>
+>inverted output of U2. Result: once the pulses coming from U1 pass through<BR>
+>the low-pass filter, PWM will remain low permanent not effected by U2. <BR>
+<BR>
+It doesn't matter if the pulses coming from U1 are short ... when switching<BR>
+the power on it will take a while (1 s for example; i.e. 1000 pulses my<BR>
+guess is) for C3 to be charged so that the input of U3 feels the average of<BR>
+the output of U1. I think this is were we disagree or where you<BR>
+misunderstood what I meant (sorry, I didn't put any values to the schematic). <BR>
+What you describe is correct if the time-constant of the bicore is<BR>
+approximately the same to the timeconstant of the low-pass before U3<BR>
+<BR>
+How I saw it (a bit too ideal I think though):<BR>
+<BR>
+R3*C3 is much slower than the bicore, as a result U3 will feel the average<BR>
+of the oscillation (smaller than Vcc/2 if the dutycycle is smaller than 50%<BR>
+and vice versa). In this case dutycycleU1 < 50% the output of U3 is high<BR>
+and U4 will not be active: PWM is the output of U2 (which has a dutycycle<BR>
+bigger than 50% because it's the inverted signal of U1). The dutycycle of<BR>
+PWM will get bigger if the relative light-intensities on the photodiodes<BR>
+are more different, thus if the thing is far from equilibrium-position. So<BR>
+the further from this equilibrium, the bigger the duty-cycle, the more<BR>
+power to the motor.<BR>
+In the other case, if dutycycleU1 > 50% the output of U3 will be low, U4<BR>
+will invert, thus the signal of U2 is inverted and PWM is thus equal to the<BR>
+output of U1. Again, the further from equilibrium, the more power to the<BR>
+motor.<BR>
+<BR>
+However, the problem is when the input of U3 is in the linear region of the<BR>
+inverter ... weird stuff will happen I guess and it won't work. I've been<BR>
+thinking about using some feefback to speed up the process of changing<BR>
+state in U3 ... don't know how yet.<BR>
+<BR>
+>Now this could be handy because no PWM can function as a turn/stop output.<BR>
+>You won't need the op-amp anymore. Unfortunate we still have the first<BR>
+>problem. Still more brainstorming needed.<BR>
+<BR>
+Still busy with that<BR>
+<BR>
+>Alternative comparator (not tested yet):<BR>
+<BR>
+>Look at the attached picture. This circuit can work as a voltage comparator<BR>
+>using the trigger levels of the inverters. The "out" output will only be<BR>
+>high when the input voltage floats around the trigger levels of the<BR>
+>inverters. This schematics works due to the fact that no inverter input has<BR>
+>the same threshold level. The output will probably oscillate a bit once the<BR>
+>input voltage reaches the trigger point because the input voltage to the<BR>
+>inverters are floating around the trigger points.<BR>
+><BR>
+>Wilf has the photo diodes in series making a voltage divider. Comparing a<BR>
+>voltage is easier then comparing the duty cycle of a dynamic pulse<BR>
+>generator. Yeah a bicore is a simple but yet tough circuit.<BR>
+<BR>
+That's why I wanted to average the dutycycle to obtain a voltage .... <BR>
+<BR>
+I think your circuit will work .... but there is an XOR in it, which I<BR>
+didn't want to use, although it doesn't matter, an extra chip is needed<BR>
+anyway, so if it's a XOR or a comparator doesn't matter.<BR>
+<BR>
+Thanks for have a critical look at the circuit; what do you think now I<BR>
+explained a bit more about the low-pass.<BR>
+<BR>
+Regards,<BR>
+<BR>
+Wouter Brok.<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

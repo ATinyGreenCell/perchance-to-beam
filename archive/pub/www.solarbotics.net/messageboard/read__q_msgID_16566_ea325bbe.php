@@ -1,0 +1,57 @@
+<html>
+<head>
+<title>message reader</title>
+</head>
+<body>
+
+<center>
+<table border=1 cellspacing=1 cellpadding=1 bgcolor=#669999 bordercolorlight=#669999 bordercolordark=#669999>
+<td>
+<table border=0 cellspacing=0 cellpadding=1 width=600 bgcolor=#99CCCC bordercolorlight=#99CCCC bordercolordark=#99CCCC>
+<tr><td width=120>From:</td><td>Dave Hrynkiw <sbcrap@s...></td></tr>
+<tr><td>Subject:</td><td>Re: [beam] newbie question</td></tr>
+<tr><td>Date:</td><td>Tue Aug 14, 2001  6:15pm</td></tr>
+<tr><td>Previous message:</td><td><a href="read.php?msgID=16565" style="text-decoration:none;color:blue;">Re: [beam] Molded Plastic</a> - Dave Hrynkiw &lt;sbcrap@s...&gt;</td></tr>
+<tr><td>Next message:</td><td><a href="read.php?msgID=16567" style="text-decoration:none;color:blue;">Re: newbie question</a> - Ivan Ivanov &lt;iscrow@b...&gt;</td></tr>
+<tr><td bgcolor=#CCCCCC colspan=2>
+<font color=#CCCCCC>.<br></font>
+At 10:32 AM 8/4/2001, caf_fred@h... wrote:<br>
+>I have been reading Beam stuff online for a couple weeks now and just<br>
+>completed my first project, a solarbotics solarspeeder.  I finished<br>
+>it last night and spent two hours trying to figure out why it didn't<br>
+>work.  It seems to only work in strong direct sunlight, I found out<br>
+>this morning.  Is it normal that my speeder only works in sunlight?<br>
+>I have a few projects in mind for the future.  What do i do if i want<br>
+>my Beam projects to be powered by artificial light?  Would i use<br>
+>different solar cells, if so which ones?<br>
+<br>
+<br>
+Any device that uses anything like a 0.33F Gold capacitor (like the <br>
+SolarSpeeder) has to expect leakage in the cap. That is, huge capacitors <br>
+leak just a bit, and if the solarcell can't overcome the leakage, it won't <br>
+charge up to the trigger point.<br>
+<br>
+What's the answer? Larger Solarcell, more light, or smaller (less leaky) <br>
+capacitor. Since the .33F cap is about the best we can find, you'll have to <br>
+either put a larger solarcell on the SolarSpeeder, or use more light. In <br>
+general, the SolarSpeeder needs a minimum of decent reflected light from a <br>
+window, or a 60 watt light source a few feet away.<br>
+<br>
+Regards,<br>
+Dave<br>
+<br>
+---------------------------------------------------------------<br>
+Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_.  Yes,<br>
+that's right. Yes, I know it looks like HOCKYRINK. Yup, only<br>
+            2 vowels. Pronounciation? _SMITH_.<br>
+                 http://www.solarbotics.com <br>
+<br>
+<br>
+	<br>
+</td></tr>
+</table>
+</td>
+</table>
+</center>
+</body>
+</html>

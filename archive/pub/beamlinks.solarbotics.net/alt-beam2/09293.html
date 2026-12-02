@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09293 [alt-beam] Re: Interseting, additional idea..........................</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09293</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Mon, 17 Jan 2000 16:22:32 -0800
+<BR><B>Subject:</B> [alt-beam] Re: Interseting, additional idea..........................
+<BR>
+<BR>
+<BR>
+	Richard Piotter wrote:<BR>
+> <BR>
+> If you look at my web page and look under Quadrapod, you'll find a link<BR>
+> to a schematic. It uses an Nv loop to generate a drive sequence, but<BR>
+> gates to translate 5 input signals (Stop, Forward, Reverse, Left, and<BR>
+> Right) into changing pathways for the Nv processes, resulting in 9 types<BR>
+> of gaits (Stoped, Forward, Reverse, Rotate Left, Rotate Right, Walk<BR>
+> Forward & Left, Walk Forward & Right, Walk Reverse & Left, and Walk<BR>
+> Reverse & Right).<BR>
+<BR>
+AND<BR>
+<BR>
+Meabadboy@&#8230; wrote:<BR>
+><BR>
+> As for the BRAIN or central processor of the creature ~ Has anyone<BR>
+> looked at the possibility of useing AND/NAND gates as a make up for<BR>
+> decision logic along with the RC timeing network of the inverter?<BR>
+<BR>
+I remember trying to analyze Richard's Quadrapod circuit when I first<BR>
+got into BEAM. Never did entirely figure it out, even though I was<BR>
+familiar with logic circuitry.<BR>
+<BR>
+Since then I've built a number of complex nervous nets and wrestled with<BR>
+the problem of making them extremely flexible. Here's an entirely<BR>
+different scheme.<BR>
+<BR>
+Build a separate nervous net for each gait or motion you want (that is,<BR>
+a separate circuit for each different arrangement of Nv's). For each<BR>
+circuit provide two inputs ... a "turn off" input (kills all processes,<BR>
+using diodes), and a "turn on" input (starts up precisely the processes<BR>
+you want, using diodes and a couple of inverters).<BR>
+<BR>
+To control the gait, you kill the circuits you don't want, and start the<BR>
+circuit you do want.<BR>
+<BR>
+To operate the motors/drivers, you need to combine the outputs from all<BR>
+the gait circuits. This is easily done with NAND gates, which happen to<BR>
+be available in a great many configurations: 2-input, 3-input, 4-input,<BR>
+8-input.<BR>
+<BR>
+I've done this on the breadboard, and it works very nicely. The big<BR>
+advantage is you can tune each neural net circuit separately, so each<BR>
+one works exactly the way you want for a particular gait. If you build<BR>
+each neural net on a separate circuit board, you can add or replace<BR>
+them to experiment with new gaits.<BR>
+<BR>
+I can't give you a precise comparison to the method Richard used until I<BR>
+figure out all the possible combinations of his inputs. My rough<BR>
+estimate is that the chip count would be the same, assuming each of his<BR>
+input combinations needed its own neural net.<BR>
+<BR>
+Not necessarily a better idea, but certainly a different approach.<BR>
+Details on request.<BR>
+<BR>
+Regards,<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	9294	Mon, 17 Jan 2000 19:02:06 EST	[alt-beam] Re: D1	beam@&#8230;	Bumper314@&#8230;	When I tell the list about these problems I am sure to try just about <BR>
+everything in my power first to make sure im not doing something stupid, so I <BR>
+have tried several LEDs, I actually haven't even tried the blue one yet. <BR>
+Tried Several different capacitor values. But still nothing...The LED shines <BR>
+all the time, one the voltage is enough forward bias the LED. I just dont <BR>
+know whats up. I hooked an o-scope up to the caps and they arent <BR>
+discharging...Any ideas<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	9295	Mon, 17 Jan 2000 19:30:27 -0500	[alt-beam] Re: D1	beam@&#8230;	Bob Shannon <bshannon@&#8230;>	Wilf Rigter wrote:<BR>
+<BR>
+> Hey Bob,<BR>
+><BR>
+> What's a smart cap circuit?<BR>
+><BR>
+> regards<BR>
+><BR>
+> wilf<BR>
+<BR>
+The Smart Cap circuit is my solution to the D1 dilemma, I developed it for<BR>
+<BR>
+Chiu's first photovore contest to add long term behavior abilities to the<BR>
+basic<BR>
+photopopper design.<BR>
+<BR>
+I wish I had an electronic schematic, but...<BR>
+<BR>
+All this circuit uses is a NPN phototransistor, a PNP switch, and a single<BR>
+<BR>
+resistor.<BR>
+<BR>
+The NPN phototransistor is connected across the base and emitter of the<BR>
+PNP switch transistor, with the phototransistors collector going to the<BR>
+PNP's emitter. This connection is also the positive supply line.<BR>
+<BR>
+The emitter of the NPN phototransistor is connected to the base of the<BR>
+PNP, and<BR>
+also to a bias resistor to ground. For the common Radio Shack NPN<BR>
+phototransistor (2 lead type, looks like an LED) a value of 5.1 K seems to<BR>
+work<BR>
+well. Adjusting this bias resistor sets turn-on point, and adding a cap<BR>
+can control<BR>
+any hysteresis if desired (you can also play with the base lead of 3<BR>
+terminal phototransistors to get the same effect).<BR>
+<BR>
+The load connects between the PNP transistors collector and ground.<BR>
+Any load will do, so long as its within the PNP transistors abilities.<BR>
+<BR>
+The only leakage current (very low) flows while light (and energy) is<BR>
+available. I find this seems to work better than circuits with a dark<BR>
+leakage<BR>
+current (low-side NPN switch with cds photocell).<BR>
+<BR>
+In Vore-n-more, I used this circuit to dump a 1.5 F gold cap through 75<BR>
+ohms<BR>
+and into the capacitor bank of a photopopper. The 1.5 F cap was charged<BR>
+through a schottkey diode from the photovores 3733 solar cell, through a<BR>
+small set of 'floater' solar cells in series.<BR>
+<BR>
+The idea here is that the main solar cell will charge the 1.5 F cap to a<BR>
+bit<BR>
+below the photopopper's turn on point, but that does the bot no good when<BR>
+the<BR>
+lights go out. I used 1381-J triggers, so I needed the 1.5F cap to charge<BR>
+to around<BR>
+3 volts or so to have a useful energy reserve. A pair of tiny AM-1437<BR>
+cells do this trick nicely.<BR>
+<BR>
+Another feature of this setup is that an empty 1.5 F cap will put the<BR>
+photovore to 'sleep' under a bright light, until its fed long enough to<BR>
+have a good energy reserve.<BR>
+As the supercap charges, the photovore slowly wakes and turns to the<BR>
+light, then becomes as active as usual once its full.<BR>
+<BR>
+'Till the local light pool goes dark....<BR>
+<BR>
+Then the smart cap circuit triggers, and the PNP switch is no longer<BR>
+starved for base current. The supercap is dumped through 75 ohms into the<BR>
+photovores main<BR>
+drive caps, and the bugger takes off like a cockaroach directly towards<BR>
+the next nearest light source (there's an on-line vid of this behavior).<BR>
+<BR>
+Just adding the 1.5 F cap, floater cells, a diode and resistor, the range<BR>
+of behavior has really expanded a lot. This little photovore has long<BR>
+term behaviors and 'memory'.<BR>
+<BR>
+Its really amazing to see how well the photopoppers 'vision' system can<BR>
+operate over a huge range of illumination levels and still accurately<BR>
+track a distant light source. I mostly build CPU based bots, and getting<BR>
+the optical dynamic range that the simple popper has is not easy to do.<BR>
+But put a little energy reserve in there, and see how well a photovore can<BR>
+see in the dark!<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

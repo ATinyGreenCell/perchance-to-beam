@@ -1,0 +1,200 @@
+<HTML>
+<HEAD>
+<TITLE>All-Ears QSK Timing Generator</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>All-Ears QSK Timing Generator</H1>
+(C) G. Forrest Cook 2011
+
+<p>
+<img src="QSKtimgen1.jpg">
+<p>
+<img src="QSKtimingGen.jpg">
+
+<p>
+<h3>Introduction</h3>
+
+<p>
+In the world of amateur (ham) radio morse code communications, QSK refers
+to a method of operation where the transmitter and receiver
+are alternately active when the key is down or up.
+QSK is also known as break-in keying.
+QSK operation allows the operator to hear what is happening on their
+frequency in the brief times between transmitting morse code dits and dahs.
+The conversation can be quickly interrupted by the other station,
+or by a third station.  The sender also knows immediately if their signal is
+being interfered with.
+</p>
+
+<p>
+The design of a QSK-capable radio station is somewhat tricky. A QSK
+system has to quickly switch the antenna between the transmitter and
+receiver, key the transmitter, mute the receiver during transmission
+and disable the transmitter's oscillator during receiving.
+It is also desirable to change the receiver's AGC response time from fast
+to slow when not transmitting.
+By adding small delays at the beginning and ending of the dots and
+dashes, it is possible to generate signals with slightly longer and
+shorter lengths compared the original morse code.  These modified
+signals sequence the entire system in order to eliminate transmitted
+chirps, T/R relay arcing and receiver clicking.
+</p>
+
+<p>
+Here's a typical sequence for sending one morse code "dit", items in
+parentheses happen simultaneously:
+(key down, T/R relay to transmit, transmitter oscillator on, receiver mute),
+delay, transmitter output on for duration of dit,
+(key up, transmitter output off), delay,
+(T/R relay to receive, transmitter oscillator off, receiver unmute)
+Additionally, the receiver AGC slow/fast signal needs to go to fast at
+the beginning the the first key down event, and should switch to fast
+a few seconds after the last key up event.
+</p>
+
+<p>
+This circuit takes a TTL-level keying signal and produces three TTL-level
+output signals, and inverted versions of the three signals.
+This combination of outputs is useful for driving a variety of
+control circuits that can interface to the transmitter and receiver. 
+The timing generator also generates the necessary signals for
+automatic non-QSK transmit/receive switching.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+First, the logic family selected was 74HC (high speed CMOS).  This
+is a relatively modern low power logic type.  The circuit will work
+with other logic types such as 4000 series CMOS or 74LS (low power Schottky),
+the timing capacitors may need new values.
+The two main considerations are power consumption and compatibility with the
+the output of your keyer.  A 74HCT buffer could be used to convert a
+TTL level keyer to the HC levels used by this circuit.
+</p>
+
+<p>
+The external keying input drives three inputs, the timing chain
+buffer (U1 pins 1,2), the TX LED buffer (U1 pins 8,9) and the Active
+timer U3.  The first two section of U2 produce inverted and non-inverted
+versions of the keying signal for use down the line.
+The non-inverted keying signal drives the resistor/diode/capacitor
+delay circuit.  The separate rising and falling controls are used
+to adjust the rising and falling delays independently.
+</p>
+
+<p>
+The output of the delay circuit is squared by the next
+section of U2 and inverted.  The inverted delayed signal is inverted
+again by the fourth section of U2.  The keying signal and delayed
+keying signal (inverted and non-inverted) are combined in the two
+remaining U1 and gate sections to produce the TX and RX! signals,
+these two signals are inverted by the last two sections of U2
+to produce TX! and RX.
+</p>
+
+<p>
+The Active and Active! signals are produced by one-shot U3, the active
+duration control is set so that the active line stays high for a second
+or two after transmission has ended.  The 1N5818 diode is recommended
+by some IC manufacturers to protect the chip from back-fed timing
+capacitor voltage on power-down.
+</p>
+
+<p>
+The six outputs can be used to drive a variety of control circuits
+on the transmitter and receiver.  I recommend using the signals to
+drive opto-couplers inside of the transmitter and receiver where
+possible, current limiting resistors should be used on the opto-coupler LEDs.
+Relays are typically used for the T/R switching and AGC circuit.
+The T/R relay and AGC relays are normally driven by a standard
+NPN transistor relay driver circuit, don't forget the backwards diode
+across the relay coil.  A mercury-wetted reed relay is a good
+choice for a T/R relay.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+I built this circuit inside of the metal box that houses my
+antique WB4VVF Accu-Keyer circuit board and 5V power supply.
+The circuit was constructed on a small piece of perforated circuit
+board using IC sockets and point-to-point wiring.  A solderable
+prototype circuit board would also be a good platform for
+construction.  Bypass capacitors are not shown in the schematic,
+a few 100nF capacitors between +5V and ground is always a good
+idea.  The six output signals can be routed to any convenient
+connector, along with +5V and ground.
+</p>
+
+<p>
+The relay driver circuits can be built into the keyer, or inside of
+the transmitter, receiver and T/R relay boxes.
+If the keyer and timing generator will be used with multiple
+transmitter/receiver setups, a multi-pin connector such as a DE-9 would
+be sufficient to carry the six logic signals, +5V and ground from the keyer
+to the external devices.
+Since the circuit will presumably be used in an environment with a lot
+of stray radio frequency (RF) energy, shielded wires should be used
+for all external connections.
+</p>
+
+
+<h3>Alignment</h3>
+
+<p>
+Connect a dual-trace oscilloscope to the TX and RX signals, then send
+a stream of morse code "dit" characters and adjust the rising and
+falling controls for the desired delays.   Another method is to
+connect everything up and adjust the delays for the minimum amount
+of clicking.  Proper adjustment is largely a function of your
+specific transmitter and receiver characteristics.
+</p>
+
+<p>
+Adjust the Active Duration control for desired operation of your
+receiver's AGC function.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+Once you have your system up and running, operation is completely
+automatic.  Operating a station with QSK makes having a
+morse code conversation feel much more interactive.
+</p>
+
+<HR>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

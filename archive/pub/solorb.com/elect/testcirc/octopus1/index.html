@@ -1,0 +1,274 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>Octopus Curve Tracer</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+
+<H1>Octopus Curve Tracer</H1>
+
+<p>
+(C) 2011-2023, G. Forrest Cook
+</p>
+
+<p>
+<img src="Octopus2front.jpg" alt="Octopus Curve Tracer Photo">
+</p>
+
+<p>
+<img src="octopus2.png" alt="Octopus Curve Tracer Version 2 Schematic">
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+This project involves the construction of a low-cost curve tracer that
+is suitable for testing a wide variety of electronic components both
+in-circuit and out-of-circuit.
+It is easy to construct and is very useful for finding defective
+semiconductors and other components when troubleshooting electronic devices.
+The octopus is a circuit that has been around since at least the 1960s,
+it gets its name from the numerous wires that come out of its box.
+</p>
+
+<p>
+The octopus is used in conjuction with an oscilloscope that is set to
+display in X-Y mode, the scope needs to have a horizontal (X) input.
+The circuit displays voltage across the test probes on one axis
+and current through the probes on the other axis.
+The octopus can be thought of as a curve tracer with a vector graphics
+display format, the trace always returns to its starting point.
+</p>
+
+<p>
+Compared to the classical octopus circuit, this version features a tapped
+low-voltage transformer for selecting a variety of test voltages
+as well as an adjustable current-limit potentiometer for selecting
+the test current range.
+The latest version the octopus, which was publshed in 2023, adds a third
+probe connection for attaching to the base or gate terminal of transistors.
+A base polarity switch with a center-off position and an adjustable base
+current control have been added.
+An LED pilot light is also included in the new circuit.
+Here is my <a href="http://www.solorb.com/elect/testcirc/octopus1/octopus.jpg">
+original circuit</a> and a photo of the
+<a href="http://www.solorb.com/elect/testcirc/octopus1/OctopusTracer.jpg">
+original build</a> for comparison.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+Power is applied to the step-down transformer through a 1 amp fuse
+and a power switch.
+The transformer has output taps at 4V, 8V, 12V and 16V.
+The voltage select switch allows one of four voltages to be selected.
+If you can't find an equivalent transformer, a common
+12.6VAC center-tapped filament transformer will provide two voltages
+or a 10VAC doorbell transformer or 6.3VAC filament transformer will work
+if only one voltage is desired.
+The series resistor on the pilot light circuit should be increased in
+value if it is run on voltages above 4VAC.
+</p>
+
+<p>
+The current limit variable resistor selects the peak current that can go
+through the test probes, the 560 ohm resistor sets the maximum current.
+When the probes are open, the scope will display a vertical line, when the
+scope probes are shorted, the scope will display a horizontal line.
+The octopus places a constantly changing sine wave voltage and current across
+the probed device.
+The horizontal axis shows the current through the probes
+and the vertical axis shows the voltage across the probes.
+As the sine wave changes, the scope trace loops around in accordance with
+the associated current and voltage readings from the probe.
+Probing different electronic components will produce a variety
+of unique patterns on the scope.
+</p>
+
+<p>
+When testing transistors, the two main probes are connected to the
+transistor's emitter and collector leads and the base probe is connected
+to the transistor's base lead.
+Varying the base current control will cause the scope waveform to change,
+indicating the transistor's ability to amplify.
+The base current potentiometer is shown as a common 1M audio-taper part
+in the schematic.
+Current is increased as the pot is turned to the left.
+A log-taper potentiometer can be wired the opposite way for more current
+in the clockwise setting.
+A linear potentiometer will also work, but the range will be more
+compressed towards the higher current settings.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The octopus was built into a 4"x4"x2" electrical utility box as shown
+in the photo.
+A tall lid was used for the top of the box to make enough room for
+the transformer.
+The box knock-outs on the front were removed and the switches and
+potentiometers were mounted on an aluminum plate that was screwed into
+the side of the utility box.
+</p>
+
+<p>
+The test-jack holes were drilled directly into the box and the power and
+oscilloscope cables were secured to the box with Romex cable clamps.
+The oscilloscope cables were made with flexible RG-58 coaxial wire and were
+terminated with BNC connectors for direct connection to the scope inputs.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+Connect the Horizontal and Vertical connectors to the oscilloscope inputs.
+Adjust the Octopus transformer voltage taps and current limit control.
+The 8V tap with the current limit set to mid-way is a good place to start.
+Adjust the scope's vertical and horizontal amplifiers for full screen-width
+lines when the two main probes are open and shorted.
+</p>
+
+<p>
+The vertical and horizontal inputs can be exchanged if you prefer, this
+will cause the displayed pattern to rotate by 90 degrees.
+Place various components across the main test probes and observe the
+resulting display.
+A silicon diode is a good component to start with, it will verify that the
+Octopus is functioning normally by displaying an L-shaped curve.
+</p>
+
+<p>
+Here are some typical curves that the octopus will display using the normal two probe test:
+</p>
+
+<ul>
+ <li>Open Circuit - a vertical line
+ <li>Short Circuit - a horizontal line
+ <li>Resistor - a diagonal line, the slope varies with the value
+ <li>Capacitors and Inductors - ellipses, the shape varies with the value
+ <li>Diode - an L shaped curve
+ <li>Zener Diode - A squared Z-shaped curve
+ <li>Transistor EC - a straight line with a small sideways blip on one end
+ <li>Transistor EB - a squared Z shaped curve
+ <li>Transistor BC - an L shaped curve (same as a diode)
+ <li>Varistor - an S shaped curve
+</ul> 
+
+<p>
+The octopus is especially good at finding defective semiconductor
+devices.
+Power transistors and diodes often short out when they fail.
+The octopus can quickly find shorted parts, even in-circuit.
+Leaky transistors and diodes will have curves with rounded corners
+and/or angle patterns that are wider than 90 degree (right) angles.
+</p>
+
+<p>
+Older germanium transistors will display a different set of patterns
+when compared to modern transistors.
+Keep in mind that antique germanium transistors also tend to show as leaky,
+even when they are perfectly good devices.
+</p>
+
+<p>
+For a more complete test of a bipolar transistor,
+place the main probes on the transistor's emitter and collector leads
+and connect the base probe to the the transistor's base lead.
+Adjust the base current potentiometer and observe the waveform change
+from a line with a small blip on one end to an L-shaped diode curve.
+If the base polarity switch is flipped, one polarity of base current
+will cause the display to show a wider range of control on one or the
+other polarities.
+If the base polarity switch is set to the center-off position, no
+base current will flow and the transistor should show the fully-off
+EC pattern. 
+Low-gain (low-beta) power transistors will be less sensitive to the base
+current control when compared to high-gain small-signal transistors.
+</p>
+
+<p>
+NPN and PNP transistors will show a much wider range of base control with
+the base polarity switch set to one or the other polarity.
+The forward-biased setting will produce a line with a variable but sharp
+angle and the reversed-biased setting will produced a line with a
+variable curved end.
+To discover whether an unknown transistor is an NPN or PNP device,
+compare the patterns to a known transistor type such as generic
+2N3904 NPN and 2N3906 PNP transistors.
+Comparison to known parts is also a good way to discover which leads
+on unknown transistors are the emitter, base and collector.
+</p>
+
+<p>
+MOSFET transistors can be tested with 3 leads, the main probes should be
+connected to the transistor's source and drain leads and the base probe
+should be connected to the transistor's gate lead.
+The MOSFET pattern will show a squared Z-shape curve with the gate bias
+off or low, one end of the pattern will open up as the bias is increased.
+Since MOSFET gate terminals are very high-impedance, the base polarity switch
+may need to be moved between the on polarity and the center-off posititon
+to observe the operation of the transistor in the fullly off condition.
+</p>
+
+<p>
+In-circuit testing with the octopus is a bit of an acquired skill,
+a wide variety of curves with complex shapes can be observed.
+Faulty components can often be identified in-circuit, especially when they
+are shorted out.
+If suspicious components are found, they can be removed from the circuit and
+tested in a stand-alone manner.
+</p>
+
+
+<h3>Resources</h3>
+
+<ul>
+ <li><a href="http://pe2bz.philpem.me.uk/Power/-%20LV/Site-900-WallXformers/octopus.html">Stephen Powell's Octopus</a> with a mod for testing electrolytic capacitors
+ <li><a href="http://www.arrl.org/files/file/QEX_Next_Issue/May-June2017/Ferreora.pdf">Improved Octopus</a> QEX article by PY3PR (pdf)
+ <li><a href="https://www.youtube.com/watch?v=Gwo3pEH7hUE">Octopus Curve Tracer</a> video by W2AE2
+ <li><a href="https://www.youtube.com/watch?v=3RjBFEKmt-g">Octopus IV Curve Tracer</a> video by Gary LaRocco
+</ul>
+
+<p>
+<a href="http://www.solorb.com/elect/testcirc/"><b>Back</b></a>
+to FC's Test Equipment Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

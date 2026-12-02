@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02817 [alt-beam] Hysteresis Solar Engine (HYSE)</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02817</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam beam@&#8230;, Chiu-Yuan Fang chiumanfu@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Fri, 30 Apr 1999 10:02:31 -0700
+<BR><B>Subject:</B> [alt-beam] Hysteresis Solar Engine (HYSE)
+<BR>
+<BR>
+<BR>
+	<BR>
+--------------67F9885D79D07F3DDE1DEB10<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+Hello all, <BR>
+<BR>
+After a few false starts I'm back on track with a new tested SE design.<BR>
+This was build to prove that the hysteresis of a supervisory chip can be<BR>
+increased and used for SE latching. It was tested using a MC34164 (5V)<BR>
+voltage supervisor since I have no 1381 to play with. It worked fine<BR>
+with a range of input currents ma to 30 ma using a simulated 9V OCR<BR>
+solar cell.<BR>
+<BR>
+The design was breadboarded and tested with 3 different motors including<BR>
+the relatively common Mac ejector motor. With the 0.047F cap shown and 5<BR>
+mA supply current @ 5V, the Omron motor runs for about .5 sec every 5<BR>
+sec and the output shaft turns about 90 degrees for each pulse (which,<BR>
+incidentally, is exactly what is needed for a walker application but<BR>
+that's another design) <BR>
+<BR>
+The way that the hysteresis is increased is worth mentioning. In this<BR>
+circuit with V+ = 5.2V, the supervisor is still operating below the<BR>
+threshold (!) This happens because the 34164 output is low and the 50 uA<BR>
+current flowing through the 100K resistor also flows through the 10K<BR>
+resistor raising the trigger threshold by 500mV. When the supervisor<BR>
+trips at about 5.3V, the output changes from 500mV to 5.3V and the<BR>
+current through the 100K and 10K resistors drops to zero while the motor<BR>
+current "snaps" on. When the voltage across the 10K resistor drops to<BR>
+zero, this also drops the lower threshold voltage by about 500mV and<BR>
+provides the required. hysteresis.<BR>
+<BR>
+When the voltage drops down to about 4.8V, the supervisor output turns<BR>
+back on and the process starts again. Since the supervisor output<BR>
+voltage rises to about 500mV before the threshold is reached, the FETs<BR>
+used must have a Vgs (@0.1mA) > 1.0V or else the circuit will not<BR>
+work! <BR>
+<BR>
+I have not yet build a complete working "photopopper" type application<BR>
+with this circuit, so you take your chances. The design should be<BR>
+scalable to other chips and voltages as long as the supervisor chip is<BR>
+the non inverting active low/open collector type and the Vgs of the FETs<BR>
+is higher than the Vhys at the lowest supply current of interest.<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.eGroups.com">http://www.eGroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+--------------67F9885D79D07F3DDE1DEB10<BR>
+<BR>Attachment: <A HREF="images/02817a.gif">HYSE.gif</A>
+<BR>
+<BR>
+--------------67F9885D79D07F3DDE1DEB10--<BR>
+<BR>
+ <BR>
+	<BR>
+	2818	Fri, 30 Apr 1999 11:17:33 -0700	[alt-beam] Re: Smiley	Steven Bolt <sbolt@&#8230;>	Sean Rigter <rigter@&#8230;>	Very nice Steven,<BR>
+<BR>
+a remarkable simple design! It's voltage controlled pulse frequency<BR>
+modulation similar to the PWM idea. Very interesting to see this circuit<BR>
+evolving. I guess the higher order logic gates of your earlier designs<BR>
+were always considered too digital by some but diode logic used here is<BR>
+ok (Hmmm? I wonder if that isn't devolution?) <BR>
+<BR>
+I wonder if using 3 or 4 Si diodes in series with the 390K could<BR>
+replace the transistor/LED? You could adjust 390K resistor value to<BR>
+adjust the diode turn-on curve to give good voltage sensitivity. Of<BR>
+course the capacitor and other resistors would need adjustment as well<BR>
+to maintain the right motor pulse width and low voltage characteristics. <BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+Steven Bolt wrote:<BR>
+> <BR>
+> While waiting for the Suneater_V PCBs to arrive, I had time to<BR>
+> finish an older project. Meet Smiley.<BR>
+> <BR>
+> His behaviour is based on three rules:<BR>
+> <BR>
+> 1. If no feeler switches are closed, the motors will obey the `eyes'.<BR>
+> Smiley moves towards the best light, while trying to avoid shadow<BR>
+> patches.<BR>
+> 2. If one of the feelers touches an obstacle, Smiley "follows the wall" in<BR>
+> the direction of the better light. Both this and the first behaviour<BR>
+> are illustrated here.<BR>
+> 3. With both feeler switches closed, the robot will push against one of<BR>
+> them, trying to get free.<BR>
+> <BR>
+> My other solar-powered `bots show exactly the same behaviour. But<BR>
+> Smiley is the first to manage with just one 74HC14 and one transistor<BR>
+> as `brain'. Inspiration was provided by Wilf's talk of pulse-width<BR>
+> modulation, two months ago. Pictures, schematic, PCB layout and all<BR>
+> other details on:<BR>
+> <BR>
+> <A HREF="http://www.xs4all.nl/~sbolt/e-smiley.html">http://www.xs4all.nl/~sbolt/e-smiley.html</A>
+<BR>
+> <BR>
+> Enjoy,<BR>
+> <BR>
+> Steve<BR>
+> <BR>
+> ----------------------------------------------------------------------<BR>
+> # sbolt@&#8230; # Steven Bolt # popular science monthly KIJK #<BR>
+> ----------------------------------------------------------------------<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.eGroups.com">http://www.eGroups.com</A>
+ - Simplifying group communications<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

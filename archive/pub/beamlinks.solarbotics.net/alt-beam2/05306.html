@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05306 Re: MPNC was AUTOMATIC PNC</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05306</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> David Perry davidperry@&#8230;
+<BR><B>Date:</B> Sun, 18 Jul 1999 16:37:12 -0400
+<BR><B>Subject:</B> Re: MPNC was AUTOMATIC PNC
+<BR>
+<BR>
+<BR>
+	<BR>
+> holy crap! you have revolutionised the microcore!!!!!!!!!<BR>
+> It will be the end of the traditional microcore and PNC as we know it!!!!<BR>
+> damn, to late to implement into my caterpillerBot.<BR>
+><BR>
+> One question while i'm at it, i am using 2x 74hc240 to reverse my new bot,<BR>
+> but it has 4 reverse switches when i only want one. is it safe to hook<BR>
+them<BR>
+> all up ?<BR>
+><BR>
+> David Perry<BR>
+><BR>
+><BR>
+> -----Original Message-----<BR>
+> From: Sean Rigter <rigter@&#8230;><BR>
+> To: BEAM <beam@&#8230;><BR>
+> Date: Sunday, 18 July 1999 4:44<BR>
+> Subject: MPNC was AUTOMATIC PNC<BR>
+><BR>
+><BR>
+> >Hello group,<BR>
+> ><BR>
+> >Nudged by Bruce Robinson,<BR>
+> ><BR>
+> >>But, umm, tell me. How would your circuit look for a 6-Nv microcore?<BR>
+> ><nudge, nudge>.<BR>
+> ><BR>
+> >here is an short article describing an improved PNC circuit with<BR>
+> >examples for 4 and 6 Nv cores. Also included is an introduction to MPIC<BR>
+> >pulse injection controlled gait changes. The latter is an untested<BR>
+> >experimental design and there is much detail to be worked out. Feel<BR>
+> >free to build it and report back to BEAM land.<BR>
+> ><BR>
+> >enjoy<BR>
+> ><BR>
+> >wilf<BR>
+> ><BR>
+> ><BR>
+> ><BR>
+> > MPNC Nvcores - a logical solution for saturation problems<BR>
+> > using the multiple pulse neutralizing circuit<BR>
+> > wilf rigter - 07/99<BR>
+> ><BR>
+> >In a conventional microcore design the dreaded twin process saturation<BR>
+> >problem is addressed with a Nu based pulse neutralizing circuit (PNC)<BR>
+> >which absorbs all circulating processes and when it times out initiates<BR>
+> >a single process in the microcore. Since the PNC forces one Nv output<BR>
+> >active low any motor connected to that Nv would be rotating possibly<BR>
+> >mangling a pair of legs in the process. This is normally avoided by<BR>
+> >disabling the output drivers during the time the PNC is active.<BR>
+> ><BR>
+> >Despite the PNC's longevity in BEAM land, all things must change as old<BR>
+> >PNC based ucore designs are superseded by a new generation of Nv core<BR>
+> >designs which include a "multiple process neutralizing circuit" (MPNC).<BR>
+> >Unlike the PNC base ucore circuits, this new design instantly<BR>
+> >initializes the Nvcore and does not require any motor driver inhibit.<BR>
+> >After power up, the MPNC constantly monitors for and neutralizes<BR>
+> >multiple processes in the core. Since the MPNC does not require an Nu<BR>
+> >inverter, a single 74HC14 can be used for a 6Nv core.<BR>
+> ><BR>
+> >The MPNC design is added to a Nvcore with simple diode logic requiring<BR>
+> >only 2 diodes for a 4Nv ucore and 4 diodes for a 6Nv hexcore.<BR>
+> ><BR>
+> >THE 4NvMPNC<BR>
+> ><BR>
+> >A 4Nv microcore uses 2 diodes to snuff out core saturation by<BR>
+> >neutralizing multiple (twin) processes with the anodes of the diodes<BR>
+> >connected to N1 and Nv2 outputs and the cathodes to Nv3 and Nv4 bias<BR>
+> >points respectively. 4NvMPNC.GIF shows the schematic for a MPNC ucore<BR>
+> >complete with a 74AC240 reverser circuit. The MPNC logic is simple: with<BR>
+> >two possible saturation states (NV1 AND Nv3 active or Nv2 AND Nv4<BR>
+> >active), the 1Nv output is active low and this level connected through<BR>
+> >the diode to the Nv3 bias point forces the Nv3 output high, neutralizing<BR>
+> >the saturation process. Similarly the Nv2 output neutralizes any<BR>
+> >potential saturation process in Nv4.<BR>
+> ><BR>
+> >THE 6NvMPNC<BR>
+> ><BR>
+> >A 6Nv MPNC hexcore requires 4 diodes compared to the 2 diode MPNC ucore<BR>
+> >to neutralize not only twin but also triplett multiple processes. To<BR>
+> >instantly start the 6Nv core with a simgle process in Nv1 the diodes are<BR>
+> >connected as follows: The anodes of 3 diodes are connected to Nv1 output<BR>
+> >with cathodes connected to the bias points of Nv3, Nv4 and Nv5. The<BR>
+> >fourth diode anode is connected to Nv2 output and cathode to Nv6 bias<BR>
+> >point. The graphic 6NvMPNC.GIF is attached showing the schematic of a<BR>
+> >6Nv hexcore with MPNC.<BR>
+> ><BR>
+> >THE 6NvMPIC<BR>
+> ><BR>
+> >As an introduction to the more advanced concept of the Multiple Process<BR>
+> >Injection Circuit (MPIC) for gait control, I have included 6NVMPIC, a<BR>
+> >draft schematic which shows how one can inject (and regenerate) an<BR>
+> >arbitary number of processes in a 6 Nvcore. The MPIC includes the same<BR>
+> >function as the MPNC since it must be able to inject as well as<BR>
+> >neutralize in order to control processes. It is possible to add the MPIC<BR>
+> >to a conventional PNC design to initiate the gait at power up. The MPIC<BR>
+> >control lines can be connected to a number of sources including DIP<BR>
+> >switch, "Collission Nu", "Turning Nu" etc but also (via a simple<BR>
+> >infrared or radio link) to an IBM PC printer port or onboard STAMP or<BR>
+> >PIC I/O line. The example shows a single process default HexCore with 20<BR>
+> >second duration Nu controlled process injection circuits.<BR>
+> ><BR>
+> ><BR>
+><BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

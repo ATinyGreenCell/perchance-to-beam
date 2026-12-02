@@ -1,0 +1,140 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00746 [alt-beam] Re: associative memories</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00746</CENTER></H2>
+<BR>
+<BR><B>To:</B> Noam Rudnick rudnick1@&#8230;, beam beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Sun, 21 Feb 1999 15:51:38 -0800
+<BR><B>Subject:</B> [alt-beam] Re: associative memories
+<BR>
+<BR>
+<BR>
+	<BR>
+Wilf Rigter wrote:<BR>
+<BR>
+>What's the question?<BR>
+<BR>
+Noam Rudnick wrote:<BR>
+<BR>
+>Good question! <BR>
+<BR>
+Hi Noam,<BR>
+<BR>
+I'm a bit out of my element when it comes to the details of associative<BR>
+memory networks but I can sketch out requirements and a possible<BR>
+mechanism for such networks based on intuition and common sense (maybe<BR>
+others higher up on the learning curve could help):<BR>
+<BR>
+> At what point does it become impossible to hold any more<BR>
+> memories? Never?<BR>
+<BR>
+The amount of data you can store will depend on the configuration<BR>
+(number of nodes and layers of the associative memory (AM) network. The<BR>
+larger the number of nodes the higher the resolution of the decision<BR>
+process. <BR>
+<BR>
+>I was thinking more like visual memories. <BR>
+<BR>
+Let's say you have a bot with an AM network with inputs connected to a<BR>
+visual matrix of 16 photo sensors. backup control of the bot. In this<BR>
+simple case the sensors are either on or off dependent on the light<BR>
+level of each sensor and the thresholds. In addition there is a "learn"<BR>
+input which is connected to a "danger" sensor. The "danger" signal<BR>
+occurs for example when sensing high current drain indicating someone's<BR>
+robbing your energy stores (or you've just fallen into the ocean or your<BR>
+motors are stalled). To make the AM useful and do something in response<BR>
+to danger, an output is connected to the bot's reverse motion control.<BR>
+<BR>
+Anyway the idea is to have a circuit which can be trained with visual<BR>
+patterns which represent danger conditions and which can be avoided by<BR>
+backing up. After sufficient "experience", a visual pattern similar to<BR>
+the danger condition produces an output which backs up the bot before<BR>
+the danger signal itself is triggered (anticipation/avoidance).<BR>
+<BR>
+The AM network's association of a visual pattern with a "danger<BR>
+response" (run away!) comes from the learned "pathways" between input<BR>
+and the output layers.<BR>
+<BR>
+So imagine a AM network 16 bits (nodes) wide and 16 layers deep for a<BR>
+total of 256 AM nodes. The visual input is a 16 bit word that is applied<BR>
+to the network input layer. Whenever a "danger" condition occurs, each<BR>
+network layer are "updated". The input layer with the output of the 16<BR>
+bit visual matrix and the next layer with the state of the prior layer.<BR>
+This means that the nodes in each layer change state depending on the<BR>
+state of the inputs to the node including their current state<BR>
+(feedback), the state of their "lateral neighbours" (weight/threshold),<BR>
+and the state of the upstream layer nodes (feedforward). Therefore the<BR>
+network nodes in various layers are turned on or off depending on the<BR>
+history of all previous "danger" events establishing a pathway for<BR>
+matching patterns to reach the output layer to turn on the "reverse"<BR>
+control signal.<BR>
+So the network now responds to patterns which closely match previous<BR>
+patterns associated with danger and produce a corresponding "reverse"<BR>
+output signal. <BR>
+<BR>
+>(to paraphrase Noam): In order to associate two visual patterns is this >just a matter of adjusting the resistances between each neuron? <BR>
+<BR>
+Yes and no. Adjusting weighting factors between AM nodes is part of the<BR>
+filtering process that sorts the information from the noise or tailors<BR>
+the response of the AM to information but after filtering, the<BR>
+information itself is learned and stored in the network node memories. <BR>
+<BR>
+The remembered pathway becomes the "function" of the network to<BR>
+propagate visual patterns to the output layer when the patterns closely<BR>
+match previous patterns remembered at danger time in the previous<BR>
+example.<BR>
+To associate 2 patterns and initiate the same response, the "danger"<BR>
+signal can be replaced with the output of another network which<BR>
+remembers a different pattern with a response. So when the pattern in<BR>
+network A is present at it's inputs, the pattern at the network B inputs<BR>
+is propagated into the B network associating the B pattern with the A<BR>
+pattern and output.<BR>
+<BR>
+The filtering ( weighting) is needed to concentrate information content.<BR>
+Since there may be random visual patterns (noise) at danger time which<BR>
+don't add to useful information to the AM network, additional input<BR>
+layer processing can be used to increase the "information to noise<BR>
+ratio". For example, a logical function (weighing factor) at the pattern<BR>
+inputs can be used to permit "mostly significant" patterns such as<BR>
+visual edges or repeating patterns like stripes to propagate pathways to<BR>
+the output layer. <BR>
+<BR>
+The end result is an AM network which can recognize visual input<BR>
+patterns through a process of learning and initiates avoidance control<BR>
+based on the patterns' association with "danger". <BR>
+<BR>
+> I hope these examples cleared up any misundersatndings about my original<BR>
+> question.<BR>
+<BR>
+Yes! The answers are as good as the examples and questions of the guy<BR>
+who is asking and the knowledge of the guy who is answering. <BR>
+<BR>
+So: excellent examples and questions but warning: I'll now go and read<BR>
+the literature and find out if I'm even close 8^)<BR>
+<BR>
+> > From: Sean Rigter <rigter@&#8230;><BR>
+> > To: Noam Rudnick <rudnick1@&#8230;>; beam <beam@&#8230;><BR>
+> > Subject: Re: associative memories<BR>
+> > Date: Sunday, February 21, 1999 3:49 PM<BR>
+> ><BR>
+> > Hi Noam,<BR>
+> ><BR>
+> > It's Wilf , Sean is my oldest (1 of 5) offspring who is kind enough to<BR>
+> > let me use his fast internet access computer while I'm home.<BR>
+> ><BR>
+> > The question is : what is the question? Memory of what?<BR>
+><BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

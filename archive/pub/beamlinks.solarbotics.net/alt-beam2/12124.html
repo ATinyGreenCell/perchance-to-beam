@@ -1,0 +1,348 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>12124 [alt-beam] Re: Aesthetics</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #12124</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bruce Robinson Bruce_Robinson@&#8230;
+<BR><B>Date:</B> Sat, 18 Mar 2000 23:41:26 -0800
+<BR><B>Subject:</B> [alt-beam] Re: Aesthetics
+<BR>
+<BR>
+<BR>
+	Meabadboy@&#8230; wrote:<BR>
+> <BR>
+> In a message dated 3/19/2000 1:37:45 AM Eastern Standard Time,<BR>
+> andrew@&#8230; writes:<BR>
+> <BR>
+> << I seem to remember that we used to use mercury to disolve silver<BR>
+> and gold, this was then painted on plates, cups and other items<BR>
+> as it was p[ainted the mercury would evaporate and leave the trace<BR>
+> of gold or silver.. it is conductive (dont stick them in the microwave)<BR>
+> >><BR>
+> <BR>
+> yes mercury will disolve gold ~ but ~ it is extreamly toxic to humans<BR>
+<BR>
+Way back in my youth, people didn't take short term exposure to mercury<BR>
+too seriously. We fooled around with it in science classes (and smuggled<BR>
+it out sometimes).<BR>
+<BR>
+Five years later they were decontaminating those classrooms. Since then,<BR>
+the dangers of exposure to low levels of mercury have really become<BR>
+apparent.<BR>
+<BR>
+Nowadays they use cyanide to extract gold from ore. It's a whole lot<BR>
+safer.<BR>
+<BR>
+> ... if you do decide to play with this ~ make sure there is ample<BR>
+> ventillation in the work area ...<BR>
+<BR>
+If you decide to play with this, don't :)<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	12125	Sat, 18 Mar 2000 23:27:30 -0800	[alt-beam] Re: H-Bridge Question (Newbie)	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	Hi, Dave & Kyle.<BR>
+<BR>
+The H-Bridge as shown is NOT smokeless. Turn both sides on at once, and<BR>
+you have a direct short through the transistors.<BR>
+<BR>
+The circuit is good as shown for about 100 mA (you can push it somewhat<BR>
+higher without too much worry). If you need more capacity, replace the<BR>
+two 2N3906 transistors (top row) with PN2907's, and replace the bottom<BR>
+row of 2N3904 transistors with PN2222's. That'll give you 800 mA<BR>
+capacity for about 25 cents extra. You can leave the middle row as<BR>
+2N3904's, because all they do is turn on the other transistors.<BR>
+<BR>
+What circuit are you using to control the H-Bridges? The BEAM Online<BR>
+bridge uses POSITIVE inputs. This is fine for a bicore, since one side<BR>
+is always positive and the other negative (the bicore is pretty much<BR>
+smokeless as well). It, but it is NOT suitable for a conventional<BR>
+microcore, where an active neuron usually has a negative output.<BR>
+<BR>
+If you're going to drive the H-bridge from a ucore, hexcore, etc, you'll<BR>
+have to modify it as follows. Replace the middle row (2N3904) of<BR>
+transistors with 2N3906 transistors, and turn them 180 degrees (flat<BR>
+sides facing the right in the diagram). This makes the "off" condition<BR>
+positive, and the "on" condition negative (or ground). CAUTION: if you<BR>
+fire this circuit up with the inputs NOT connected to Vcc, you'll smoke<BR>
+the bridge.<BR>
+<BR>
+To get the full story on this circuit, look up the "Tilden H-bridge" on<BR>
+the circuits page at the Beam Web Index:<BR>
+<BR>
+<A HREF="http://www3.telus.net/rfws/bwi/index.html">http://www3.telus.net/rfws/bwi/index.html</A>
+<BR>
+<BR>
+I use the full-blown, smoke-proof version (figure 6) as a standard.<BR>
+Overkill, sometimes, but I've never smoked or overloaded one. If you<BR>
+don't want to invest in the 74HC139 chip to protect the bridge, Terry<BR>
+Newton sent us a note a couple of days back on how to protect a bridge<BR>
+with a pair of diodes.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	12126	Sun, 19 Mar 2000 00:06:08 -0800	[alt-beam] Re: "Living Machines" question	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	Pat Wehren wrote:<BR>
+> <BR>
+> The paper says that if the times of the neurons are roughly the<BR>
+> same, they will converge on 100100. I can't for the life of me<BR>
+> see why. If one turning on turns the next one off, which pops back<BR>
+> on after t, the only way the processes wouldn't propogate normally<BR>
+> was if they were actually next to each other. What's with the "at<BR>
+> least two neurons away"? WHAT am I missing?<BR>
+<BR>
+Hi, Pat. It's an interesting question, and I don't know for sure that<BR>
+the impulses will converge on that solution EVERY time. But here's part<BR>
+of the reasoning. Note that the statement in Living Machines refers to<BR>
+the case where only two impulses are circulating in a 6 Nv loop.<BR>
+<BR>
+If the delay times were all exactly the same, the pulses would follow<BR>
+the same pattern indefinitely.<BR>
+<BR>
+If the delay times vary slightly, then there will always be one neuron<BR>
+with the shortest delay, and it will always be followed by neurons with<BR>
+longer delays. So if you have two impulses with one intervening neuron,<BR>
+when the second impulse hits the shortest delay neuron, it will time out<BR>
+and PUSH the preceding impulse out of its neuron prematurely. On the<BR>
+other hand, when the first impulse hits a "fast" neuron, it will move<BR>
+ahead faster than the second one, increasing the number of intervening<BR>
+neurons by one (at least for a short time).<BR>
+<BR>
+This business of pushing a preceding impulse ahead will always be<BR>
+present as long as one neuron separates them. It doesn't happen if two<BR>
+neurons are between them. So in purely non-scientific terms (apologies<BR>
+to all), the impulses are most comfortable when there are two neurons<BR>
+separating them.<BR>
+<BR>
+That isn't all there is to it, of course. I played with some timing<BR>
+diagrams for a while, and found that the impulses settled into a pattern<BR>
+of oscillation, with the separation changing from one neuron to two, and<BR>
+back again.<BR>
+<BR>
+I suspect there are a couple of additional factors that might cause a 2<BR>
+neuron separation (and note that Tilden refers to it as a "fragile" 180<BR>
+degreee mode lock). One factor is the possibility of external influences<BR>
+such as feedback (load-induced voltage drop) shortening the short delay<BR>
+from time to time. The other factor, I suspect, is some influence of one<BR>
+neuron being felt two neurons away. For example, when an impulse gets<BR>
+"pushed" ahead, does it leave behind some residual charge that slows<BR>
+down the following impulse? Dunno.<BR>
+<BR>
+Now that I've got some room on my breadboard, I think I'll try firing up<BR>
+a 6 Nv loop with two impulses and leave it powered up for a couple of<BR>
+days to see what happens.<BR>
+<BR>
+Results to follow,<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	12127	Sunday, March 19, 2000 1:13 PM	Re: Decrease motor voltage	beam@&#8230; <beam@&#8230;>	William Cox <william@&#8230;>	<BR>
+>Ummm.. Just give it less voltage....<BR>
+>-William<BR>
+><BR>
+>----- Original Message -----<BR>
+>From: Corey Centen <biobotics@&#8230;><BR>
+>To: <beam@&#8230;><BR>
+>Sent: Saturday, March 18, 2000 4:15 PM<BR>
+>Subject: Decrease motor voltage<BR>
+><BR>
+><BR>
+>> Is there anyway to decrease the voltage requirement of a motor? It will<BR>
+go<BR>
+>> slower but require a smaller voltage. Does anyone know how?<BR>
+>> ______________________________________________________<BR>
+>> <BR>
+ <BR>
+	<BR>
+	12128	Sun, 19 Mar 2000 06:26:14 -0800 (PST)	Re: Aesthetics	<beam@&#8230;>	Justin <JAF60@&#8230;>	<BR>
+> Print PCb's out, photostat em' onto trans, and since<BR>
+> carbon conducts electricity, pathways can be made.<BR>
+> components can be stuck by whatever means, like<BR>
+> conducting epoxy, or sticking another piece of<BR>
+plastic<BR>
+> onto the connections and melting em' , i.e.<BR>
+laminatin'<BR>
+> em'.<BR>
+> Would look nice if wrapped around caps, or motors :)<BR>
+> any comments? (or criticisms?) :)<BR>
+> <BR>
+> Just one - I don't think it will work :-)<BR>
+> First test - does photocopy toner actually conduct?<BR>
+Does it do so<BR>
+> without massive resistance? Neat idea, but I suspect<BR>
+Reality has other<BR>
+> ideas - photocopying would just be way Too Easy.<BR>
+Perhaps also look into<BR>
+> the possibility of conductive paint. I suspect it<BR>
+exists but is probably<BR>
+> not accessable/affordable. Ways to make our own<BR>
+could bring results. I<BR>
+> suspect a better method might be to put copper tape<BR>
+onto plastic and<BR>
+> etch it like a normal PCB. (Mind you, copper tape is<BR>
+very thin, but it<BR>
+> might not be thin enough. And there is also a<BR>
+possibility that the<BR>
+> etchant might attack the adhesive, though that could<BR>
+be easily avoided).<BR>
+> <BR>
+> On the topic - some stuff that could be useful for<BR>
+some beam apps - that<BR>
+> conductive rubber used on the inside of calculator<BR>
+buttons and similar.<BR>
+> Anyone know where you can get that in sheets?<BR>
+> <BR>
+<BR>
+__________________________________________________<BR>
+Do You Yahoo!?<BR>
+Talk to your friends online with Yahoo! Messenger.<BR>
+<A HREF="http://im.yahoo.com">http://im.yahoo.com</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	12129	Sun, 19 Mar 2000 08:12:34 -0800 (PST)	[alt-beam] Re: Biocore	beam@&#8230;	Evan Dudzik <evandude@&#8230;>	yes, just hook up bot power and grounds and continue<BR>
+right onto the second chip from the first, like it was<BR>
+one big long chip... this oughta work...<BR>
+<BR>
+PS- the terms are BICORE not BIOCORE <BR>
+and it's a NEURAL net not a NEUTRAL net...<BR>
+<BR>
+--- Cory Houck <riven280@&#8230;> wrote:<BR>
+> Is their a way to hook up 2 chips {74***240) to get<BR>
+> a 7 or 8 neutral net <BR>
+> (please correct me if im using the wrong terms) so<BR>
+> you can have like a siw <BR>
+> legged walker with a head on it that will track<BR>
+> light?<BR>
+><BR>
+______________________________________________________<BR>
+> <BR>
+ <BR>
+	<BR>
+	12130	Sun, 19 Mar 2000 11:20:16 EST	[alt-beam] FRED circuit (beginner)	beam@&#8230;	"Corey Centen" <biobotics@&#8230;>	Hi everyone,<BR>
+<BR>
+I just completed the FRED photopopper circuit. I have one problem though. I <BR>
+am feeding 9v into the circuit but either only one motor turns on or they <BR>
+both just stutter...<BR>
+<BR>
+Any ideas. When I put a jumper from the collector of NPN to ground both <BR>
+motors work, but I am afraid this is bypassing some parts of the <BR>
+circuit...Any ideas? I don't think it is a defective NPN, it worked on the <BR>
+breadboard...<BR>
+<BR>
+Thanx.<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	12131	Sun, 19 Mar 2000 11:35:15 EST	[alt-beam] An Idea	beam@&#8230;	"Cory Houck" <riven280@&#8230;>	I had an idea you have a bicore wired up to a nv from the out side so the <BR>
+bicore chip will controll the nv like a brain connected to a spinal cord so <BR>
+it can chose which funtions to use and not use like eyes(photodiodes) ears( <BR>
+com device) arms?? and legs><BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	12132	Sun, 19 Mar 2000 11:48:39 EST	[alt-beam] Re: FRED circuit (beginner)	beam@&#8230;	"Corey Centen" <biobotics@&#8230;>	Quick Update...I substituted the solar panels with a new 9v and now both <BR>
+motors work perfectly. Is there a problem with putting too much voltage into <BR>
+the circuit?<BR>
+<BR>
+>From: "Corey Centen" <biobotics@&#8230;><BR>
+>Reply-To: beam@&#8230;<BR>
+>To: beam@&#8230;<BR>
+>Subject: FRED circuit (beginner)<BR>
+>Date: Sun, 19 Mar 2000 11:20:16 EST<BR>
+><BR>
+>Hi everyone,<BR>
+><BR>
+>I just completed the FRED photopopper circuit. I have one problem though. I<BR>
+>am feeding 9v into the circuit but either only one motor turns on or they<BR>
+>both just stutter...<BR>
+><BR>
+>Any ideas. When I put a jumper from the collector of NPN to ground both<BR>
+>motors work, but I am afraid this is bypassing some parts of the<BR>
+>circuit...Any ideas? I don't think it is a defective NPN, it worked on the<BR>
+>breadboard...<BR>
+><BR>
+>Thanx.<BR>
+>______________________________________________________<BR>
+>Get Your Private, Free Email at <A HREF="http://www.hotmail.com">http://www.hotmail.com</A>
+<BR>
+><BR>
+<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	12133	Sun, 19 Mar 2000 11:52:43 -0500	[alt-beam] HPV Tutorial!	"BEAM" <beam@&#8230;>	"Richard Caudle" <richard@&#8230;>	<BR>
+content-transfer-encoding: quoted-printable<BR>
+<BR>
+Hey all!<BR>
+<BR>
+I finally got my arse in gear and put the HPV tute together. You can find =<BR>
+it on my page: www.geocities.com/frankendaddy/BEAM.html<BR>
+<BR>
+Have fun!<BR>
+<BR>
+Richard Caudle<BR>
+www.geocities.com/frankendaddy<BR>
+Home ICQ - Frankendaddy<BR>
+<BR>
+---------------------------------------------------------------------------=<BR>
+-----<BR>
+<BR>
+Guardians of the sacred words: Nee, Ptang, and NeeWhon! =<BR>
+<BR>
+<BR>
+<BR>
+content-transfer-encoding: quoted-printable<BR>
+<BR>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><BR>
+<HTML
+><HEAD><BR>
+<META content=3D"text/html; charset=3Diso-8859-1" http-equiv=3DContent-Type=<BR>
+><BR>
+<META content=3D"MSHTML 5.00.2014.210" "Comic Sans MS" size=3D2>Hey all!</FONT></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>I finally got my arse in gear an=<BR>
+d put the =<BR>
+<BR>
+HPV tute together.&nbsp; You can find it on my page:&nbsp;&nbsp; <A =<BR>
+<BR>
+href=3D"<A HREF="http://www.geocities.com/frankendaddy/BEAM.html">www.geocities.com/=">http://www.geocities.com/frankendaddy/BEAM.html">www.geocities.com/=</A>
+<BR>
+frankendaddy/BEAM.html</A></FONT></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>Have fun!</FONT></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>Richard Caudle<BR><A =<BR>
+<BR>
+href=3D"<A HREF="http://www.geocities.com/frankendaddy">www.geocities.com/frankendad=">http://www.geocities.com/frankendaddy">www.geocities.com/frankendad=</A>
+<BR>
+dy</A><BR>Home =<BR>
+<BR>
+ICQ - Frankendaddy</FONT></DIV><BR>
+<DIV><BR>
+<HR><BR>
+</DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>Guardians of the sacred words: N=<BR>
+ee, =<BR>
+<BR>
+Ptang, and NeeWhon!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =<BR>
+<BR>
+</FONT></DIV><BR>
+<BR>
+</body></html><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

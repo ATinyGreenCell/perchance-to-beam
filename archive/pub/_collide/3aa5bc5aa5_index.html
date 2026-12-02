@@ -1,0 +1,145 @@
+<HTML>
+<HEAD>
+<TITLE>PC Automatic Power-on Circuit</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>PC Automatic Power-on Circuit</H1>
+(C) G. Forrest Cook 2011
+
+<p>
+<img src="PCautoboot.jpg">
+
+<p>
+November 30, 2011
+
+<h3>Introduction</h3>
+
+This project is for a power-on boot sequencer that works with PC-style
+computers that have a low-voltage controlled power supply such as
+an ATX or Mini-ITX system.
+Some computers have built-in BIOS functionality that
+can be set to boot up the computer when AC power is applied, others do not.
+This circuit is intended for the latter type of computer.
+<p>
+
+A desktop PC can be used for a variety of dedicated purposes such as a
+home automation controller, a burglar alarm or an automatic motion-operated
+camera.  Such a system needs to be able to automatically restart when the AC
+mains power drops out and comes back on.
+A battery-backed uninterruptible power supply (UPS) is
+normally a good solution for this problem, but if the power remains off for
+long enough, the UPS battery will drain and the computer will eventually
+power down.
+<p>
+
+This circuit can be used to manage computers that are located in remote locations.
+It is also useful for booting normal desktop systems where the power to the
+CPU, monitor and printer are controlled from a single plug-strip.
+<p>
+
+This circuit provides the necessary timing to virtually press the PC's
+power on switch and the PC's reset switch.  If the PC uses an external
+12V power supply, such as a Mini-ITX device, power for this circuit can
+come from the PC's power supply.  For larger desktop systems, it may
+be necessary to power this circuit with an external 12V DC supply such
+as a wall-wart.
+
+
+<h3>Theory</h3>
+
+When 12V power is applied to the circuit, the reset pin on the 4017
+counter/demux chip is momentarily held high by the components on the
+reset pin, insuring that the 4017 starts with output 0 active.
+The LMC555 timer IC is wired as an oscillator with an approximate
+frequency of 1/2 Hz.  The first clock pulse from the LMC555 is longer
+than the others due to the way the timer chip is constructed.  During
+this time, the 4017 output 0 stays high.
+<p>
+
+After the first low to high transition from the LMC555, the 4017 chip's
+output 0 goes low and output 1 goes high.  This turns on the lower 2N3904
+transistor and pulls the PC power on line low.  The next clock pulse from
+the LMC555 causes the 4017 chip's output 1 to go low and output 2 to go
+high.  This causes the PC power on line to go high, switching on the
+power supply.  The pc reset line goes low at this point.
+<p>
+
+The next clock pulse from the LMC555 causes the 4017 chip's output 2 to go
+low and output 3 to go high.  This releases the PC reset line and allows
+the PC to boot.  The 4017 output 3 line turns on the 2N3904 that is connected
+to the LMC555 and prevents the timer chip from making any more pulses.
+This competes the boot sequence and the circuit stays idle until power
+is removed and reapplied.
+
+
+<h3>Conection to PC</h3>
+
+In the Mini-ITX system that this circuit was built for, the PC power on
+signal and the PC reset signal were both available from 2 pin headers on
+the motherboard.  As previously mentioned, the Mini-ITX computer's power
+supply produces power as soon as the mains are live.  In this setup, the
+two control lines were tied to the collectors of the two 2N3904 transistors
+and the +12VDC power and ground lines were connected to the power supply
+input on the computer.
+
+<p>
+If your computer does not provide 12V when the mains power comes on, be
+sure to connect the ground side of the power-on circuit to the motherboard
+ground, this should be available on one wire from the 2 pin reset connector.
+The optional reed relay can be used if the PC's power supply activation line
+does not share a common ground with the motherboard, normally this is not
+required.
+
+<p>
+The circuit can be wired in parallel with the original power and reset
+switches, or it can be connected directly to the motherboard with two
+2-pin headers.  This disables the manual switch functions but they are
+should not be needed when the circuit is connected.
+
+
+<h3>Construction</h3>
+
+The circuit was built on a small piece of perforated circuit board using
+IC sockets and point-to-point wiring.  A pre-drilled prototype circuit board
+would also make a good platform for the circuit.  The circuit can be mounted
+inside of the PC, just make sure that it does not short out to the case or
+any of the wiring inside of the PC.
+
+
+<h3>Use</h3>
+
+Apply power to the computer, wait a few seconds for the sequence to
+complete and watch the computer boot.
+
+
+<HR>
+<a href="http://www.solorb.com/elect/bootcirc/"><b>Back</b></a>
+to FC's Computer Boot Management Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

@@ -1,0 +1,521 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13746 RE: Servo Controler</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13746</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter wilf.rigter@&#8230;
+<BR><B>Date:</B> Thu, 20 Apr 2000 10:42:33 -0700
+<BR><B>Subject:</B> RE: Servo Controler
+<BR>
+<BR>
+<BR>
+	Yup, a 74HC04 works like a HC240 but doesn't have tristate or (much) motor<BR>
+drive capability. Use it for oscillators, bicores, etc.<BR>
+Of course don't use 74LS/ALS/F/S04 etc which all suck too much power and are<BR>
+not compatible with large input resistors..<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Richard Piotter [SMTP:richfile@&#8230;]<BR>
+> Sent: Thursday, April 20, 2000 10:10 AM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: Servo Controler<BR>
+> <BR>
+> Just one question? You can use the 7404 like that? Didn't realize that!<BR>
+> I'll have to grab a couple & expiriment.<BR>
+> <BR>
+> Wilf Rigter wrote:<BR>
+> > <BR>
+> > Try this for less parts<BR>
+> > <BR>
+> > <<SERVOLOGIC.gif>><BR>
+> > <BR>
+> > The binary inputs IN1 and IN2 control the PWM as follows.<BR>
+> > <BR>
+> > 0 0 = CW<BR>
+> > 1 0 = CENTER<BR>
+> > 0 1 = CCW<BR>
+> > 1 1 = HOLD<BR>
+> > <BR>
+> > The HOLD function forces the PWM output low and the servo will remain in<BR>
+> > it's present position for a short while.<BR>
+> > Raising the ENABLE line high forces the PWM output high and is probably<BR>
+> not<BR>
+> > very useful.<BR>
+> > <BR>
+> > wilf<BR>
+> > <BR>
+> > > -----Original Message-----<BR>
+> > > From: Richard Piotter [SMTP:richfile@&#8230;]<BR>
+> > > Sent: Wednesday, April 19, 2000 9:20 PM<BR>
+> > > To: Twin Cities Robotics Group; BEAM<BR>
+> > > Subject: Servo Controler<BR>
+> > ><BR>
+> > > Does this circuit look decent?<BR>
+> > ><BR>
+> > > 1x 74HC14 (6 inverter gates)<BR>
+> > > 1x 74xx00 (3 NAND gates)<BR>
+> > > 1x 74xx08 (2 AND gates)<BR>
+> > > 3x Silicon Switching Diodes<BR>
+> > > 3x Multiturn Potentiometer<BR>
+> > > 2x Small Value Resistors<BR>
+> > > 2x Capacitors<BR>
+> > ><BR>
+> > > ___<BR>
+> > > ,----|>o--| \<BR>
+> > > | | |o--|<--o--/\/\/---.<BR>
+> > > | o--|>o--|___/ | ^ |<BR>
+> > > | | |____| |<BR>
+> > > | | ___ |<BR>
+> > > o----|>o--| \ |<BR>
+> > > | | | |o--|<--o--/\/\/---o<BR>
+> > > | o-------|___/ | ^ |<BR>
+> > > In | | |____| |<BR>
+> > > A | | ___ |<BR>
+> > > O--o---------| \ |<BR>
+> > > | | | |o--|<--o--/\/\/---o<BR>
+> > > O----o--|>o--|___/ | ^ |<BR>
+> > > In | | |____| |<BR>
+> > > B | | ___ |<BR>
+> > > o---------| \ |<BR>
+> > > | | |--. |<BR>
+> > > '-------|___/ | ,--/\/\/--o--/\/\/--.<BR>
+> > > | | |<BR>
+> > > | o----|>o-----||-----o<BR>
+> > > ___ | | |<BR>
+> > > / |--' '-----||--o--o<|----'<BR>
+> > > O------------| | |<BR>
+> > > Servo \___|------------------'<BR>
+> > ><BR>
+> > ><BR>
+> > ><BR>
+> > ><BR>
+> > ><BR>
+> > ><BR>
+> > ><BR>
+> > ><BR>
+> > ><BR>
+> > > --<BR>
+> > ><BR>
+> > ><BR>
+> > > Richard Piotter The Richfiles Robotics & TI web page:<BR>
+> > > richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+> > ><BR>
+> > > -- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+> > > -- Click below!!!<BR>
+> > ><BR>
+> > > <A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+> > > <A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+> > <BR>
+> ><BR>
+> ------------------------------------------------------------------------<BR>
+> > Name: SERVOLOGIC.gif<BR>
+> > SERVOLOGIC.gif Type: GIF Image (image/gif)<BR>
+> > Encoding: base64<BR>
+> <BR>
+> -- <BR>
+> <BR>
+> <BR>
+> Richard Piotter The Richfiles Robotics & TI web page:<BR>
+> richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+> <BR>
+> -- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+> -- Click below!!!<BR>
+> <BR>
+> <A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+> <A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13747	Thu, 20 Apr 2000 13:47:44 EDT	Re: Solarizing	beam@&#8230;	JVernonM@&#8230;	In a message dated 4/20/00 1:12:17 PM Eastern Daylight Time, <BR>
+Wilf.Rigter@&#8230; writes:<BR>
+<BR>
+> This is the venerable D1 circuit but the diode has been replaced with a<BR>
+> 2N3904 transistor.<BR>
+Thanks Wilf. I'll play with the circuit and see what it will do. This <BR>
+avoidance behavior has me very interested. I would think other interactive <BR>
+applications of the circuit would work as well. You're one in a million swami.<BR>
+<BR>
+See ya,<BR>
+Jim<BR>
+<A HREF="http://www.geocities.com/SoHo/Exhibit/8281/beamart.html">http://www.geocities.com/SoHo/Exhibit/8281/beamart.html</A>
+<BR>
+ICQ# 55657870<BR>
+<BR>
+ <BR>
+	<BR>
+	13748	Thu, 20 Apr 2000 11:03:17 -0700	My Poor Walker (Its kicking its legs around like a wild....)	beam@&#8230;	Bernard Nazari <beam@&#8230;>	Hi All,<BR>
+Well, I'm still working on my walker and I've gotten the circuit down <BR>
+flat. The PCBs are perfect, the servos are crankin...there are two small <BR>
+problems....The legs aren't turning at the same rate, but that can be <BR>
+fixed with a couple of pots. The problem I can't solve is this: Lets say <BR>
+that I turn the bot off when the front leg has just finished turning CCW; <BR>
+but when I turn it back on, the first move is to turn the front leg CCW. <BR>
+That leads to one screwy looking walker. :-) Do you just rotate the legs to <BR>
+an "initial" state right before power up or is there some way to center <BR>
+out the servos using the original circuitry and controller. I've heard talk <BR>
+about using the pot that's inside the servo to help it focused. (Roughly <BR>
+what's the value of that thing...mine are reduced down to shafts that <BR>
+rotate. Ahh, the power of a pliers!) But on top of that, is there some way <BR>
+to use the servo in the original retail state? I saw Wilf's circuit in the <BR>
+"Servo controller" thread, but I'm having a wee bit of trouble implementing <BR>
+that into my walker. (I'm using a 4Nv microcore right now, I'm going to <BR>
+take that up to 6Nv for the next walker.) Anyway, I'm off to buy some more <BR>
+components!<BR>
+-Bernie<BR>
+---------------------------------------------------------------------------- <BR>
+--------------------<BR>
+DISCLAIMER: JPL now requires notice in all electronic communication<BR>
+that all personal and professional opinions presented herein are my<BR>
+own and do not, in any way, represent the opinion or policy of JPL.<BR>
+<BR>
+ <BR>
+	<BR>
+	13749	Thu, 20 Apr 2000 10:58:49 -0700	Re: 74xxx14 vs. 74xxx240	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	Xaphiosis wrote:<BR>
+> <BR>
+> ... what is the difference between the 74xxx14<BR>
+> (hex inverter) and 74xxx240 (octal driver)?<BR>
+<BR>
+1) Six inverters vs. eight :)<BR>
+2) The '240 is a driver, so can handle roughly twice the current.<BR>
+3) Most important, the '14 is a Schmitt inverter, meaning the<BR>
+input voltage at which it switches to a high output is<BR>
+guaranteed to be higher than the input voltage at which it<BR>
+switches to a lower voltage (Hysteresis to be precise :)<BR>
+<BR>
+On a slow-rising input (such as in a microcore), the Schmitt inverter<BR>
+ensures a very clean on/off transistion. A regular inverter, when it<BR>
+gets near it's transition point, might switch on and off several times<BR>
+if there is any noise in the circuit (say from motors or other devices).<BR>
+A Schmitt device won't, because once it's on, the input voltage has to<BR>
+drop quite a bit before it can switch off.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	13750	Thu, 20 Apr 2000 13:25:03 -0700	RE: My Poor Walker (Its kicking its legs around like a wild....)	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	Hi Bernie,<BR>
+<BR>
+If you already have a microcore then a "retail state servo" PWM controller<BR>
+can be added like this. This design is not yet tested but barring some<BR>
+component value changes, it should work. You'll also need some sort of PNC<BR>
+for the microcore. Note the diode logic required for CW, CCW, and hold.<BR>
+This circuit can be simplified and I am curious to see how turning and<BR>
+reversing will evolve from this idea.<BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Bernard Nazari [SMTP:Bernard.Nazari@&#8230;]<BR>
+> Sent: Thursday, April 20, 2000 11:03 AM<BR>
+> To: beam@&#8230;<BR>
+> Subject: My Poor Walker (Its kicking its legs around like a wild....)<BR>
+> <BR>
+> Hi All,<BR>
+> Well, I'm still working on my walker and I've gotten the circuit<BR>
+> down <BR>
+> flat. The PCBs are perfect, the servos are crankin...there are two small <BR>
+> problems....The legs aren't turning at the same rate, but that can be <BR>
+> fixed with a couple of pots. The problem I can't solve is this: Lets say <BR>
+> that I turn the bot off when the front leg has just finished turning CCW; <BR>
+> but when I turn it back on, the first move is to turn the front leg CCW. <BR>
+> That leads to one screwy looking walker. :-) Do you just rotate the legs<BR>
+> to <BR>
+> an "initial" state right before power up or is there some way to center <BR>
+> out the servos using the original circuitry and controller. I've heard<BR>
+> talk <BR>
+> about using the pot that's inside the servo to help it focused. (Roughly <BR>
+> what's the value of that thing...mine are reduced down to shafts that <BR>
+> rotate. Ahh, the power of a pliers!) But on top of that, is there some way<BR>
+> <BR>
+> to use the servo in the original retail state? I saw Wilf's circuit in the<BR>
+> <BR>
+> "Servo controller" thread, but I'm having a wee bit of trouble<BR>
+> implementing <BR>
+> that into my walker. (I'm using a 4Nv microcore right now, I'm going to <BR>
+> take that up to 6Nv for the next walker.) Anyway, I'm off to buy some more<BR>
+> <BR>
+> components!<BR>
+> -Bernie<BR>
+> --------------------------------------------------------------------------<BR>
+> -- <BR>
+> --------------------<BR>
+> DISCLAIMER: JPL now requires notice in all electronic communication<BR>
+> that all personal and professional opinions presented herein are my<BR>
+> own and do not, in any way, represent the opinion or policy of JPL.<BR>
+<BR>
+ <BR>
+	<BR>
+	13751	Thu, 20 Apr 2000 16:34:50 EDT	One more bot	beam@&#8230;	JVernonM@&#8230;	Hey all,<BR>
+I just posted another finished bot. Look under Carbots/probebot1 on my site. <BR>
+<BR>
+See ya,<BR>
+Jim<BR>
+<A HREF="http://www.geocities.com/SoHo/Exhibit/8281/beamart.html">http://www.geocities.com/SoHo/Exhibit/8281/beamart.html</A>
+<BR>
+ICQ# 55657870<BR>
+<BR>
+ <BR>
+	<BR>
+	13752	Thu, 20 Apr 2000 16:01:09 -0500	Re: Servo Controler	beam@&#8230;	Richard Piotter <richfile@&#8230;>	So it has to be HC/HCT? NUTS!!!<BR>
+<BR>
+Will the 74HC14 work in place of the 74HC04? The school doesn't have the<BR>
+HC version in the parts shelves.<BR>
+<BR>
+<BR>
+<BR>
+Wilf Rigter wrote:<BR>
+> <BR>
+> Yup, a 74HC04 works like a HC240 but doesn't have tristate or (much) motor<BR>
+> drive capability. Use it for oscillators, bicores, etc.<BR>
+> Of course don't use 74LS/ALS/F/S04 etc which all suck too much power and are<BR>
+> not compatible with large input resistors..<BR>
+> <BR>
+> wilf<BR>
+> <BR>
+> > -----Original Message-----<BR>
+> > From: Richard Piotter [SMTP:richfile@&#8230;]<BR>
+> > Sent: Thursday, April 20, 2000 10:10 AM<BR>
+> > To: beam@&#8230;<BR>
+> > Subject: Re: Servo Controler<BR>
+> ><BR>
+> > Just one question? You can use the 7404 like that? Didn't realize that!<BR>
+> > I'll have to grab a couple & expiriment.<BR>
+> ><BR>
+> > Wilf Rigter wrote:<BR>
+> > ><BR>
+> > > Try this for less parts<BR>
+> > ><BR>
+> > > <<SERVOLOGIC.gif>><BR>
+> > ><BR>
+> > > The binary inputs IN1 and IN2 control the PWM as follows.<BR>
+> > ><BR>
+> > > 0 0 = CW<BR>
+> > > 1 0 = CENTER<BR>
+> > > 0 1 = CCW<BR>
+> > > 1 1 = HOLD<BR>
+> > ><BR>
+> > > The HOLD function forces the PWM output low and the servo will remain in<BR>
+> > > it's present position for a short while.<BR>
+> > > Raising the ENABLE line high forces the PWM output high and is probably<BR>
+> > not<BR>
+> > > very useful.<BR>
+> > ><BR>
+> > > wilf<BR>
+> > ><BR>
+> > > > -----Original Message-----<BR>
+> > > > From: Richard Piotter [SMTP:richfile@&#8230;]<BR>
+> > > > Sent: Wednesday, April 19, 2000 9:20 PM<BR>
+> > > > To: Twin Cities Robotics Group; BEAM<BR>
+> > > > Subject: Servo Controler<BR>
+> > > ><BR>
+> > > > Does this circuit look decent?<BR>
+> > > ><BR>
+> > > > 1x 74HC14 (6 inverter gates)<BR>
+> > > > 1x 74xx00 (3 NAND gates)<BR>
+> > > > 1x 74xx08 (2 AND gates)<BR>
+> > > > 3x Silicon Switching Diodes<BR>
+> > > > 3x Multiturn Potentiometer<BR>
+> > > > 2x Small Value Resistors<BR>
+> > > > 2x Capacitors<BR>
+> > > ><BR>
+> > > > ___<BR>
+> > > > ,----|>o--| \<BR>
+> > > > | | |o--|<--o--/\/\/---.<BR>
+> > > > | o--|>o--|___/ | ^ |<BR>
+> > > > | | |____| |<BR>
+> > > > | | ___ |<BR>
+> > > > o----|>o--| \ |<BR>
+> > > > | | | |o--|<--o--/\/\/---o<BR>
+> > > > | o-------|___/ | ^ |<BR>
+> > > > In | | |____| |<BR>
+> > > > A | | ___ |<BR>
+> > > > O--o---------| \ |<BR>
+> > > > | | | |o--|<--o--/\/\/---o<BR>
+> > > > O----o--|>o--|___/ | ^ |<BR>
+> > > > In | | |____| |<BR>
+> > > > B | | ___ |<BR>
+> > > > o---------| \ |<BR>
+> > > > | | |--. |<BR>
+> > > > '-------|___/ | ,--/\/\/--o--/\/\/--.<BR>
+> > > > | | |<BR>
+> > > > | o----|>o-----||-----o<BR>
+> > > > ___ | | |<BR>
+> > > > / |--' '-----||--o--o<|----'<BR>
+> > > > O------------| | |<BR>
+> > > > Servo \___|------------------'<BR>
+> > > ><BR>
+> > > ><BR>
+> > > ><BR>
+> > > ><BR>
+> > > ><BR>
+> > > ><BR>
+> > > ><BR>
+> > > ><BR>
+> > > ><BR>
+> > > > --<BR>
+> > > ><BR>
+> > > ><BR>
+> > > > Richard Piotter The Richfiles Robotics & TI web page:<BR>
+> > > > richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+> > > ><BR>
+> > > > -- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+> > > > -- Click below!!!<BR>
+> > > ><BR>
+> > > > <A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+> > > > <A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+> > ><BR>
+> > ><BR>
+> > ------------------------------------------------------------------------<BR>
+> > > Name: SERVOLOGIC.gif<BR>
+> > > SERVOLOGIC.gif Type: GIF Image (image/gif)<BR>
+> > > Encoding: base64<BR>
+> ><BR>
+> > --<BR>
+> ><BR>
+> ><BR>
+> > Richard Piotter The Richfiles Robotics & TI web page:<BR>
+> > richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+> ><BR>
+> > -- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+> > -- Click below!!!<BR>
+> ><BR>
+> > <A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+> > <A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	13753	Thu, 20 Apr 2000 14:18:06 -0700	RE: My Poor Walker (Its kicking its legs around like a wild....)	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	<BR>
+oops!<BR>
+<BR>
+here it is:<BR>
+<BR>
+<<uCoreservo.gif>> <BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Wilf Rigter [SMTP:Wilf.Rigter@&#8230;]<BR>
+> Sent: Thursday, April 20, 2000 1:25 PM<BR>
+> To: 'beam@&#8230;'<BR>
+> Subject: RE: My Poor Walker (Its kicking its legs around like a<BR>
+> wild....)<BR>
+> <BR>
+> Hi Bernie,<BR>
+> <BR>
+> If you already have a microcore then a "retail state servo" PWM controller<BR>
+> can be added like this. This design is not yet tested but barring some<BR>
+> component value changes, it should work. You'll also need some sort of PNC<BR>
+> for the microcore. Note the diode logic required for CW, CCW, and hold.<BR>
+> This circuit can be simplified and I am curious to see how turning and<BR>
+> reversing will evolve from this idea.<BR>
+> <BR>
+> regards<BR>
+> <BR>
+> wilf<BR>
+> <BR>
+> <BR>
+> <BR>
+> > -----Original Message-----<BR>
+> > From: Bernard Nazari [SMTP:Bernard.Nazari@&#8230;]<BR>
+> > Sent: Thursday, April 20, 2000 11:03 AM<BR>
+> > To: beam@&#8230;<BR>
+> > Subject: My Poor Walker (Its kicking its legs around like a wild....)<BR>
+> > <BR>
+> > Hi All,<BR>
+> > Well, I'm still working on my walker and I've gotten the circuit<BR>
+> > down <BR>
+> > flat. The PCBs are perfect, the servos are crankin...there are two small<BR>
+> <BR>
+> > problems....The legs aren't turning at the same rate, but that can be <BR>
+> > fixed with a couple of pots. The problem I can't solve is this: Lets say<BR>
+> <BR>
+> > that I turn the bot off when the front leg has just finished turning<BR>
+> CCW; <BR>
+> > but when I turn it back on, the first move is to turn the front leg CCW.<BR>
+> <BR>
+> > That leads to one screwy looking walker. :-) Do you just rotate the legs<BR>
+> > to <BR>
+> > an "initial" state right before power up or is there some way to center<BR>
+> <BR>
+> > out the servos using the original circuitry and controller. I've heard<BR>
+> > talk <BR>
+> > about using the pot that's inside the servo to help it focused. (Roughly<BR>
+> <BR>
+> > what's the value of that thing...mine are reduced down to shafts that <BR>
+> > rotate. Ahh, the power of a pliers!) But on top of that, is there some<BR>
+> way<BR>
+> > <BR>
+> > to use the servo in the original retail state? I saw Wilf's circuit in<BR>
+> the<BR>
+> > <BR>
+> > "Servo controller" thread, but I'm having a wee bit of trouble<BR>
+> > implementing <BR>
+> > that into my walker. (I'm using a 4Nv microcore right now, I'm going to <BR>
+> > take that up to 6Nv for the next walker.) Anyway, I'm off to buy some<BR>
+> more<BR>
+> > <BR>
+> > components!<BR>
+> > -Bernie<BR>
+> ><BR>
+> --------------------------------------------------------------------------<BR>
+> > -- <BR>
+> > --------------------<BR>
+> > DISCLAIMER: JPL now requires notice in all electronic communication<BR>
+> > that all personal and professional opinions presented herein are my<BR>
+> > own and do not, in any way, represent the opinion or policy of JPL.<BR>
+<BR>
+	<BR>
+	13754	Thu, 20 Apr 2000 15:17:38 -0600	Re: One more bot	beam@&#8230;	"John A. deVries II" <zozzles@&#8230;>	At 02:34 PM 4/20/00 , Jim wrote:<BR>
+>Hey all,<BR>
+>I just posted another finished bot. Look under Carbots/probebot1 on my site.<BR>
+><A HREF="http://www.geocities.com/SoHo/Exhibit/8281/beamart.html">http://www.geocities.com/SoHo/Exhibit/8281/beamart.html</A>
+<BR>
+<BR>
+<BR>
+Darn! (don't want to use what might be construed as a nasty word)<BR>
+<BR>
+That is one handsome piece of BEAM!!<BR>
+<BR>
+<BR>
+Zoz<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

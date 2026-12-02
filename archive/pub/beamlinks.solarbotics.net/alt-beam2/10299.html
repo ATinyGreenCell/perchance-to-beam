@@ -1,0 +1,195 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>10299 [alt-beam] Re: FLED SE</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #10299</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> BUDSCOTT@&#8230;
+<BR><B>Date:</B> Wed, 16 Feb 2000 17:02:56 EST
+<BR><B>Subject:</B> [alt-beam] Re: FLED SE
+<BR>
+<BR>
+<BR>
+	oh, i see, Then it will flash as the motor triggers. makes sense. does that <BR>
+voltage drop vary per FLED? I'm thinkin (gulp) of goin to the shack to get <BR>
+one, they stock them there and i'd rather not spend a week in waiting. thx <BR>
+for the help!<BR>
+<BR>
+-Spencer<BR>
+<BR>
+ <BR>
+	<BR>
+	10300	Thu, 17 Feb 2000 09:03:02 +1100 (EST)	[alt-beam] Re: FLED SE	beam@&#8230;	Ben Hitchcock <beh01@&#8230;>	Hi,<BR>
+<BR>
+> OKay, the FLED SE is a solar engine that excludes the CMOS 1381J and uses a <BR>
+> flashing light emitting diode to regulate the capacitor storage. How in the <BR>
+> blazes does this work out. I'm not all to sure on the specs of a FLED and was <BR>
+> wondering if someone could (dare i say it) shed some light on the subject. <BR>
+> I'm trying to work on three projects at the same time, so my messages have <BR>
+> been a little scatterbrained lately.<BR>
+<BR>
+To understand this we have to delve a little bit into how a solar engine<BR>
+works. Just for the record: a Solar engine is a device that allows a high<BR>
+current device (such as a motor or the like) to be powered by a low<BR>
+current supply (such as a solar cell). A solar cell might be able to<BR>
+provide a milliamp or so under good light, but the motor draws tens of<BR>
+milliamps! How can this work?<BR>
+<BR>
+The secret is to not have the motor on all the time. If you put a storage<BR>
+device in between the solar cell and the motor, then the solar cell can<BR>
+charge the storage device up constantly, and the motor can take little<BR>
+'sips' of the available charge.<BR>
+<BR>
+So now we come to the fun part: getting a solar engine to work. The<BR>
+hardest part of designing a solar engine is the voltage sensor. This part<BR>
+will 'turn on' when the voltage on the cap rises to a certain value. An<BR>
+easy solution is to use something designed for this purpose: a 1381<BR>
+trigger. But there are other (cheaper!) ways of doing this...<BR>
+A red FLED will 'turn on' at about 1.8 or so volts - that is, it will<BR>
+allow current through it when the voltage across it reaches that value.<BR>
+So a FLED solar engine will take that current as it's trigger to turn the<BR>
+motor on. So when the voltage across the FLED reaches 1.8 volts, the<BR>
+FLED turns on, which turns on the trigger, which turns on the motor<BR>
+driver, which turns on the motor. Once the motor is connected, you run<BR>
+out of voltage very fast. The motor is sucking juice like it's going out<BR>
+of style, which means the voltage across the cap drops VERY quickly. When<BR>
+the voltage across the cap reaches 0.8 volts or thereabouts, the trigger<BR>
+turns off, the motor turns off, and the solar cell gets to try to fill the<BR>
+cap up again.<BR>
+<BR>
+So even if the solar cell is capable of supplying 5 volts, it will never<BR>
+get there because the motor will turn on way before the voltage even<BR>
+reaches 2.5 volts.<BR>
+<BR>
+For a 'better' FLED circuit, visit<BR>
+<A HREF="http://wollongong.apana.org.au/~ben/fred/">http://wollongong.apana.org.au/~ben/fred/</A>
+<BR>
+This circuit works well at low light levels. Check out the seaplane as<BR>
+well for another implementation of this circuit.<BR>
+<BR>
+Ben<BR>
+<BR>
+ <BR>
+	<BR>
+	10301	Wed, 16 Feb 2000 17:41:35 EST	[alt-beam] reverser, resistors stuff	beam@&#8230;	StickG@&#8230;	I'm still in the planning stage for my walker (two motor bicore) and I <BR>
+have a question I hope someone out there can help me with.<BR>
+On Ian's Beam-online site, there is a reverser circuit for a bicore, but <BR>
+it is just labelled with inputs and outputs, no specifics. How does this <BR>
+connect to the bicore? <BR>
+Also, is there a way to make the touch sensors behave like variable <BR>
+resistors, so that the walker will turn when it hits something and not just <BR>
+back up? maybe that's a dumb question. (as i've said before, please use "see <BR>
+spot run language" , so that I and all the other slow witted people can <BR>
+understand) <BR>
+thanks<BR>
+stick<BR>
+<BR>
+ <BR>
+	<BR>
+	10302	Wed, 16 Feb 2000 17:47:20 EST	[alt-beam] FLED SE q's a'ed	beam@&#8230;	BUDSCOTT@&#8230;	thx for the helpful answers on the intricacies of the SE. I plan on building <BR>
+a small symet with the FLED circuit i've been talking about. i have finally <BR>
+gotten all the SE parts except for the 3 1000uF caps. I've had a small tape <BR>
+player motor lying around for quite some time now and want to put it to work. <BR>
+Thx for all the help. <BR>
+<BR>
+-Spencer<BR>
+<BR>
+ <BR>
+	<BR>
+	10303	Wed, 16 Feb 2000 16:28:29 -0700	Re: osciloscope	beam@&#8230; =	Blumojo13@&#8230; =	<BR>
+<A HREF="http://www.cs.tcd.ie/courses/baict/bac/jf/labs/scope/oscilloscope.html">http://www.cs.tcd.ie/courses/baict/bac/jf/labs/scope/oscilloscope.html</A>
+<BR>
+<A HREF="http://www3.ncsu.edu/ECE480/scope1.htm">http://www3.ncsu.edu/ECE480/scope1.htm</A>
+<BR>
+<BR>
+These are the only scope sites I have. Hope it helps.<BR>
+Blumojo13<BR>
+<BR>
+<BR>
+content-transfer-encoding: quoted-printable<BR>
+<BR>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><BR>
+<HTML
+><HEAD><BR>
+<META content=3D"text/html; charset=3Diso-8859-1" http-equiv=3DContent-Type=<BR>
+><BR>
+<META content=3D"MSHTML 5.00.2614.3500" "<A HREF="http://progdev.sait.ab.ca/cmph200/cmph227.htm">http://progdev.sait.=">http://progdev.sait.ab.ca/cmph200/cmph227.htm">http://progdev.sait.=</A>
+<BR>
+ab.ca/cmph200/cmph227.htm</A></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV>There are also a few student reports on this site which are not warran=<BR>
+tee'd =<BR>
+<BR>
+to be accurate</DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV>Hope this helps</DIV><BR>
+<DIV><BR>Craig Maynard<BR>JCM Electronic Services<BR>3335 Caribou Drive =<BR>
+<BR>
+NW<BR>Calgary, Alberta, Canada T2L-0S4</DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV>( <A href=3D"<A HREF="http://members.home.net/cybug">http://members.home.net/cy=">http://members.home.net/cybug">http://members.home.net/cy=</A>
+<BR>
+bug</A> =<BR>
+<BR>
+)<BR>Enter the Millennium robotgames at <A =<BR>
+<BR>
+href=3D"<A HREF="http://www.robotgames.com">http://www.robotgames.com</A></DIV>">http://www.robotgames.com">http://www.robotgames.com</A></DIV></A>
+<BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV>* * * * * * * * * * * * * * * * * * * * * * * * * * * * *</DIV><BR>
+<BLOCKQUOTE =<BR>
+<BR>
+style=3D"BORDER-LEFT: #000000 2px solid; MARGIN-LEFT: 5px; MARGIN-RIGHT: 0p=<BR>
+x; PADDING-LEFT: 5px; PADDING-RIGHT: 0px"><BR>
+<DIV style=3D"FONT: 10pt arial">----- Original Message ----- </DIV><BR>
+<DIV =<BR>
+<BR>
+style=3D"BACKGROUND: #e4e4e4; FONT: 10pt arial; font-color: black"><B>Fro=<BR>
+m:</B> =<BR>
+<BR>
+<A href=3D"mailto:Blumojo13@&#8230;" =<BR>
+<BR>
+title=3DBlumojo13@&#8230;>Blumojo13@&#8230;</A> </DIV><BR>
+<DIV style=3D"FONT: 10pt arial"><B>To:</B> <A href=3D"mailto:beam@sgiblab=<BR>
+.sgi.com" =<BR>
+<BR>
+title=3Dbeam@&#8230;>beam@&#8230;</A> </DIV><BR>
+<DIV style=3D"FONT: 10pt arial"><B>Sent:</B> Tuesday, February 15, 2000 5=<BR>
+:43 =<BR>
+<BR>
+AM</DIV><BR>
+<DIV style=3D"FONT: 10pt arial"><B>Subject:</B> Re: osciloscope</DIV><BR>
+<DIV><BR></DIV><A =<BR>
+<BR>
+href=3D"<A HREF="http://www.cs.tcd.ie/courses/baict/bac/jf/labs/scope/oscilloscope=">http://www.cs.tcd.ie/courses/baict/bac/jf/labs/scope/oscilloscope=</A>
+<BR>
+.html"><A HREF="http://www.cs.tcd.ie/courses/baict/bac/jf/labs/scope/oscilloscope.ht=">http://www.cs.tcd.ie/courses/baict/bac/jf/labs/scope/oscilloscope.ht=</A>
+<BR>
+ml</A><BR><A =<BR>
+<BR>
+href=3D"<A HREF="http://www3.ncsu.edu/ECE480/scope1.htm">http://www3.ncsu.edu/ECE4=">http://www3.ncsu.edu/ECE480/scope1.htm">http://www3.ncsu.edu/ECE4=</A>
+<BR>
+80/scope1.htm</A><BR><BR>&nbsp;These =<BR>
+<BR>
+are the only scope sites I have. Hope it =<BR>
+<BR>
+helps.<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=<BR>
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=<BR>
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =<BR>
+<BR>
+Blumojo13</BLOCKQUOTE><BR>
+<BR>
+</body></html><BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/10299a.gif">backg3b.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

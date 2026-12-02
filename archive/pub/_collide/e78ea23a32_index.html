@@ -1,0 +1,271 @@
+<HTML>
+<HEAD>
+<TITLE>Modular CW Transmitter Prototyping System</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Modular CW Transmitter Prototyping System</H1>
+(C) G. Forrest Cook 2014
+
+<p>
+<img src="QSKintsm.jpg">
+<br>
+Antenna Relay, junction box, interface cables and keyer
+</p>
+
+<p>
+<img src="DDSVFOsm.jpg">
+<br>
+Direct Digital Synthesis VFO
+</p>
+
+<p>
+<img src="4030andPSsm.jpg">
+<br>
+Power supply and the 40-30 transmitter
+</p>
+
+<p>
+<img src="ChickadeePsTanksm.jpg">
+<br>
+Power supply, the Little Chickadee transmitter and modular PI output filter
+</p>
+
+<p>
+<table>
+<tr>
+ <td>
+ <img src="IRF531TXsm.jpg">
+ </td>
+ <td>
+ <img src="15mtrQRPpsm.jpg">
+ </td>
+</tr>
+<tr>
+ <td>
+  40 meter MOSFET xmtr
+ </td>
+ <td>
+  15 meter crystal oscillator transmitter
+ </td>
+</tr>
+</table>
+</p>
+
+<p>
+<img src="modQSK.jpg">
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+This is a meta-project, a collection of smaller projects that go together
+to form a larger system.
+The objective is to assemble a modular ham radio Morse code (CW)
+transmitter/receiver system with full break-in (QSK) capabilities and
+digital frequency control.
+A secondary objective is to construct a platform in which prototype
+transmitters can be built without the need to rebuild the entire system.
+Some of the ideas used here, including re-usability and fractal structure
+resemble concepts used in software design.
+</p>
+
+<p>
+By using standardized connector types, a variety of
+different components can be easily plugged in and used in different
+combinations.
+Common sections such as the keying system, T/R relay, VFO and receiver
+can be used with different transmitter modules for operation at
+different frequencies and power levels.
+</p>
+
+<p>
+Most of the transmitters used in this project started out as stand-alone
+projects, they had to have minor modifications to work with the standardized
+wiring required by this system.
+This system allows even the simplest transmitter designs to work with
+QSK capabilities.
+My future transmitter designs will be compatible with these standards.
+</p>
+
+<h3>Warning</h3>
+
+<p>
+Some of the components used in this project use potentially lethal high
+voltages including 120 VAC, high voltage DC and high voltage RF.
+The project should only be taken on by someone who has experience working
+with high voltage circuitry.
+When working on any high voltage sections of this project,
+power should be disconnected and the power supply capacitors
+should be discharged.
+</p>
+
+
+<h3>Modules</h3>
+
+<p>
+The keyer consists of a 1970s vintage WB4VVF Accu-Keyer board in a box
+with a 5V DC power supply, the
+<a href="http://www.solorb.com/elect/hamcirc/QSK1/">
+All-Ears QSK Timing Generator</a> circuit and the
+<a href="http://www.solorb.com/elect/hamcirc/sidetone/">
+Smooth Tone Clickless CW Sidetone Generator</a> circuit.
+Three keying outputs from the QSK timing generator are sent to a junction
+box called the starfish hub, which routes the signals to the VFO, the
+transmitter, the antenna relay and the receiver's AGC control.
+Wiring details for the starfish hub are shown in the All-Ears QSK Timing
+Generator page.
+</p>
+
+<p>
+Four transmitter modules are shown, they include the
+<a href="http://www.solorb.com/elect/hamcirc/4030trans/">
+40-30 CW Transmitter</a>, the
+<a href="http://www.solorb.com/elect/hamcirc/6U8qrptrans1/">
+Little Chickadee 6U8A QRP Transmitter</a>,
+an IRF510 MOSFET transmitter that was based on a QST magazine article from
+the 1990s and an experimental 15 meter QRPp transmitter that uses
+a 21.0526 Mhz solid-state oscillator.
+</p>
+
+<p>
+Note that the Little Chickadee transmitter is split into two modules, one
+for the tube and associated circuitry and another for the PI output filter.
+All of the transmitters are powered by external power supply modules.
+This shows how larger modules can be divided into smaller reusable modules.
+All of the transmitter VFO inputs and RF outputs use BNC jacks.
+All of the transmitter keying signals use the same 3.5mm jack wired to drive
+an opto-isolator LED.
+</p>
+
+<p>
+The VFO module consists of a DC power supply, an A&amp;A Engineering DDS VFO
+board and a 68HC11 controller microprocessor board with control switches
+and an LCD display.
+The DDS VFO connects to the various transmitters via a BNC cable.
+It also has a mute line that connects to the keyer's junction box.
+This is a fairly dated VFO, it produces frequencies from 1 Hz to 8Mhz.
+The DDS board produces a 0.5V peak to peak sine wave that is fed to
+a NE5205 20dB broadband buffer IC.
+</p>
+
+<p>
+The VFO output needs to go through a frequency multiplier circuit when
+operating above 8Mhz.
+The 40-30 transmitter has a built-in doubler circuit for operating
+on the 30 meter band.
+There are a number of newer DDS ICs such as the
+AD9834, the AD9851 and the Si570, all of these can produce direct
+outputs up to and beyond 28 Mhz.
+</p>
+
+<p>
+The antenna relay box contains two reed relays, a control input jack
+and three BNC jacks.
+The first relay is an SPDT mercury-wetted device that connects the antenna
+jack to either the receiver or the transmitter.
+The second relay is an SPST device that shorts the receiver input to ground
+during transmit to prevent overload.
+The QSK timing generator provides the signal that switches the relays,
+the antenna relay is never switched with live RF on the contacts.
+Power through a small reed relay should be kept below 100 Watts.
+Wiring details for the antenna relay are shown in the All-Ears QSK Timing
+Generator page.
+</p>
+
+<p>
+The receiver module can be one of several choices.
+The main receiver used in this system is an antique Drake 2B, it has
+the ability to externally control the AGC speed.
+The AGC is slow during receive and fast during transmitting.
+Other receivers have been used including a Kenwood TS430-S and the
+experimental <a href="http://www.solorb.com/elect/hamcirc/6U8directconv1/">
+House Finch Direct Conversion Tube Receiver</a>.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+A variety of construction methods were used for the various parts of this
+system.
+See the individual project pages for details.
+Numerous steel electrical utility boxes were used since they are inexpensive
+and provide acceptable RF shielding.
+Standard romex cable clamps were used for many of the cables going to and
+from the utility boxes.
+</p>
+
+
+<h3>Future Modules and Additions</h3>
+
+<p>
+Any and all of the modules in this system can be easily exchanged
+with newer designs.
+Potential future modules include a VXO-VFO, a DDS VFO with more frequency
+range, a more powerful T/R relay and of course, more transmitters.
+</p>
+
+<p>
+I plan on adding a connection between my
+<a href="http://www.solorb.com/elect/hamcirc/ts430interface/">
+Sound Card Interface</a> and the Accu-Keyer for computer-controlled
+keying (cheating).
+I also plan on adding a straight-key input to the keyer.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+The first step is to plug everything in for a given configuration.
+I usually leave my 40-30 transmitter plugged in by default.
+Once everything is plugged in and powered up, operation is just a matter
+of tuning the transmitter to the antenna and using the keyer paddles to
+transmit.
+The QSK circuitry makes the T/R switching fully automatic.
+</p>
+
+<p>
+Switching transmitter modules is fairly easy.
+Just power off one tranmitter and move the VFO, keying and RF output
+connectors to the second transmitter before powering it up.
+The VFO output level may need to be adjusted for a particular transmitter.
+My VFO has a variable output control and each transmitter has a unique
+optimum input level.
+A future revision may involve setting the VFO to the highest output level
+and adding a variable attenuator to the input of each transmitter.
+</p>
+
+
+<HR>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

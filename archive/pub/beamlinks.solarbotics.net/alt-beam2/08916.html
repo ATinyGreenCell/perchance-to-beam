@@ -1,0 +1,498 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>08916 [alt-beam] Re: Yo, Team!</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #08916</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Sat, 8 Jan 2000 09:35:40 -0800
+<BR><B>Subject:</B> [alt-beam] Re: Yo, Team!
+<BR>
+<BR>
+<BR>
+	Happy new year to you John (and the best to your alter egos),<BR>
+<BR>
+(a) With rare exceptions, the data books suggest opamps and comparators are<BR>
+not suitable for driving motors directly but remember this applies to HC<BR>
+logic specs as well so still worth an experiment or two. The best "garden<BR>
+variety" candidate is the LM324 quad opamp which has no current limiting for<BR>
+current sinking and the output swing includes ground. This means you can<BR>
+drive a small (30ma) motor connected between +5V and the opamp output. A<BR>
+reverse diode across the motor will protect the output from back EMF. The<BR>
+output voltage drop for current source with the load connected to ground is<BR>
+too high, making it inefficient and likely to overheat. So a bridge circuit<BR>
+with the motor between two outputs is probably not practical. The newer CMOS<BR>
+rail to tail output opamps are suitable for driving small motors in a bridge<BR>
+configuration. I will check the specs for a recommended part number and what<BR>
+limits apply. Power audio amps such as the LM386 have been used in motor<BR>
+driver designs. The CD/VCR eject motor driver chips (with those difficult<BR>
+Japanese part numbers) are a large as yet untapped resource for future Beam<BR>
+designs.<BR>
+<BR>
+(a)(1) You can drive the standard h-bridge if the (CMOS) opamp outputs<BR>
+driving the h-bridge swing rail to rail. <BR>
+<BR>
+(b) You can drive an h-bridge with a LM339 open collector output with a<BR>
+suitable load resistor to Vcc. You can probably forget about driving the<BR>
+motor directly from the 339 comparator outputs since it has poor current<BR>
+sinking capability. There are (rare) power comparators that are suitable<BR>
+though. <BR>
+<BR>
+(c) The newer CMOS opamps can do practically everything and are "extreme"<BR>
+power misers to boot. (check Ben Hitchcock's Whistle Blower application for<BR>
+a 1uA oscillator at 9V which can't be done with any digital CMOS circuit I'm<BR>
+aware of)<BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: John A. deVries II [SMTP:aubois@&#8230;]<BR>
+> Sent: Friday, January 07, 2000 11:55 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Yo, Team!<BR>
+> <BR>
+> A couple-three questions:<BR>
+> <BR>
+> (a) can you drive a "typical" BEAM motor from the output of a "garden<BR>
+> variety" 741?<BR>
+> (a)(1) presuming you had an "unlimited" power source, using a couple of<BR>
+> 741's to drive a "standard" h-bridge would likely end in fried parts under<BR>
+> normal operating conditions (whatever the heck they are) of a BEAM device,<BR>
+> right?<BR>
+> <BR>
+> (b) would it be better to use a comparator, something like a 339 instead<BR>
+> (and you get four in one chip..)? In this case I'm supposing direct drive<BR>
+> of the motor with the comparators and not even considering an h-bridge.<BR>
+> <BR>
+> (c) I'm not ignoring the '14s and other digital stuff but, sheesh, isn't<BR>
+> there any decent more-or-less linear analog stuff that isn't too<BR>
+> gosh-awful<BR>
+> <BR>
+> <BR>
+> Anybody have any thoughts?<BR>
+> <BR>
+> <BR>
+> Zoz<BR>
+> <BR>
+> <BR>
+> <BR>
+> p.s. Happy Bloody New Year, Y'all!<BR>
+> <BR>
+<BR>
+ <BR>
+	<BR>
+	8917	Sat, 8 Jan 2000 12:57:21 -0500	[alt-beam] Fw: Yo, Team!	"beam" <beam@&#8230;>	"tom barker" <crowbar@&#8230;>	<BR>
+<BR>
+----------<BR>
+> From: Wilf Rigter <Wilf.Rigter@&#8230;><BR>
+> To: 'beam@&#8230;'<BR>
+> Subject: RE: Yo, Team!<BR>
+> Date: Saturday, January 08, 2000 12:35 PM<BR>
+> <BR>
+> Happy new year to you John (and the best to your alter egos),<BR>
+> <BR>
+> (a) With rare exceptions, the data books suggest opamps and comparators<BR>
+are<BR>
+> not suitable for driving motors directly but remember this applies to HC<BR>
+> logic specs as well so still worth an experiment or two. The best<BR>
+"garden<BR>
+> variety" candidate is the LM324 quad opamp which has no current limiting<BR>
+for<BR>
+> current sinking and the output swing includes ground. This means you can<BR>
+> drive a small (30ma) motor connected between +5V and the opamp output. A<BR>
+> reverse diode across the motor will protect the output from back EMF. The<BR>
+> output voltage drop for current source with the load connected to ground<BR>
+is<BR>
+> too high, making it inefficient and likely to overheat. So a bridge<BR>
+circuit<BR>
+> with the motor between two outputs is probably not practical. The newer<BR>
+CMOS<BR>
+> rail to tail output opamps are suitable for driving small motors in a<BR>
+bridge<BR>
+> configuration. I will check the specs for a recommended part number and<BR>
+what<BR>
+> limits apply. Power audio amps such as the LM386 have been used in motor<BR>
+> driver designs. The CD/VCR eject motor driver chips (with those difficult<BR>
+> Japanese part numbers) are a large as yet untapped resource for future<BR>
+Beam<BR>
+> designs.<BR>
+> <BR>
+> (a)(1) You can drive the standard h-bridge if the (CMOS) opamp outputs<BR>
+> driving the h-bridge swing rail to rail. <BR>
+> <BR>
+> (b) You can drive an h-bridge with a LM339 open collector output with a<BR>
+> suitable load resistor to Vcc. You can probably forget about driving the<BR>
+> motor directly from the 339 comparator outputs since it has poor current<BR>
+> sinking capability. There are (rare) power comparators that are suitable<BR>
+> though. <BR>
+> <BR>
+> (c) The newer CMOS opamps can do practically everything and are "extreme"<BR>
+> power misers to boot. (check Ben Hitchcock's Whistle Blower application<BR>
+for<BR>
+> a 1uA oscillator at 9V which can't be done with any digital CMOS circuit<BR>
+I'm<BR>
+> aware of)<BR>
+> <BR>
+> regards<BR>
+> <BR>
+> wilf<BR>
+> <BR>
+> > -----Original Message-----<BR>
+> > From: John A. deVries II [SMTP:aubois@&#8230;]<BR>
+> > Sent: Friday, January 07, 2000 11:55 PM<BR>
+> > To: beam@&#8230;<BR>
+> > Subject: Yo, Team!<BR>
+> > <BR>
+> > A couple-three questions:<BR>
+> > <BR>
+> > (a) can you drive a "typical" BEAM motor from the output of a "garden<BR>
+> > variety" 741?<BR>
+> > (a)(1) presuming you had an "unlimited" power source, using a couple<BR>
+of<BR>
+> > 741's to drive a "standard" h-bridge would likely end in fried parts<BR>
+under<BR>
+> > normal operating conditions (whatever the heck they are) of a BEAM<BR>
+device,<BR>
+> > right?<BR>
+> > <BR>
+> > (b) would it be better to use a comparator, something like a 339<BR>
+instead<BR>
+> > (and you get four in one chip..)? In this case I'm supposing direct<BR>
+drive<BR>
+> > of the motor with the comparators and not even considering an h-bridge.<BR>
+> > <BR>
+> > (c) I'm not ignoring the '14s and other digital stuff but, sheesh,<BR>
+isn't<BR>
+> > there any decent more-or-less linear analog stuff that isn't too<BR>
+> > gosh-awful<BR>
+> > <BR>
+> > <BR>
+> > Anybody have any thoughts?<BR>
+> > <BR>
+> > <BR>
+> > Zoz<BR>
+> > <BR>
+> > <BR>
+> > <BR>
+> > p.s. Happy Bloody New Year, Y'all!<BR>
+> > <BR>
+<BR>
+ <BR>
+	<BR>
+	8918	Sat, 8 Jan 2000 10:16:29 -0800	[alt-beam] Re: Yo, Team!	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	Hi tom,<BR>
+<BR>
+I did not get the text in the body of your message. Can you please<BR>
+re-send!<BR>
+<BR>
+best regards<BR>
+<BR>
+wilf<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: tom barker [SMTP:crowbar@&#8230;]<BR>
+> Sent: Saturday, January 08, 2000 9:57 AM<BR>
+> To: beam<BR>
+> Subject: Fw: Yo, Team!<BR>
+> <BR>
+> <BR>
+> ----------<BR>
+> > From: Wilf Rigter <Wilf.Rigter@&#8230;><BR>
+> > To: 'beam@&#8230;'<BR>
+> > Subject: RE: Yo, Team!<BR>
+> > Date: Saturday, January 08, 2000 12:35 PM<BR>
+> > <BR>
+> > Happy new year to you John (and the best to your alter egos),<BR>
+> > <BR>
+> > (a) With rare exceptions, the data books suggest opamps and comparators<BR>
+> are<BR>
+> > not suitable for driving motors directly but remember this applies to HC<BR>
+> > logic specs as well so still worth an experiment or two. The best<BR>
+> "garden<BR>
+> > variety" candidate is the LM324 quad opamp which has no current limiting<BR>
+> for<BR>
+> > current sinking and the output swing includes ground. This means you can<BR>
+> > drive a small (30ma) motor connected between +5V and the opamp output. A<BR>
+> > reverse diode across the motor will protect the output from back EMF.<BR>
+> The<BR>
+> > output voltage drop for current source with the load connected to ground<BR>
+> is<BR>
+> > too high, making it inefficient and likely to overheat. So a bridge<BR>
+> circuit<BR>
+> > with the motor between two outputs is probably not practical. The newer<BR>
+> CMOS<BR>
+> > rail to tail output opamps are suitable for driving small motors in a<BR>
+> bridge<BR>
+> > configuration. I will check the specs for a recommended part number and<BR>
+> what<BR>
+> > limits apply. Power audio amps such as the LM386 have been used in<BR>
+> motor<BR>
+> > driver designs. The CD/VCR eject motor driver chips (with those<BR>
+> difficult<BR>
+> > Japanese part numbers) are a large as yet untapped resource for future<BR>
+> Beam<BR>
+> > designs.<BR>
+> > <BR>
+> > (a)(1) You can drive the standard h-bridge if the (CMOS) opamp outputs<BR>
+> > driving the h-bridge swing rail to rail. <BR>
+> > <BR>
+> > (b) You can drive an h-bridge with a LM339 open collector output with a<BR>
+> > suitable load resistor to Vcc. You can probably forget about driving the<BR>
+> > motor directly from the 339 comparator outputs since it has poor current<BR>
+> > sinking capability. There are (rare) power comparators that are suitable<BR>
+> > though. <BR>
+> > <BR>
+> > (c) The newer CMOS opamps can do practically everything and are<BR>
+> "extreme"<BR>
+> > power misers to boot. (check Ben Hitchcock's Whistle Blower application<BR>
+> for<BR>
+> > a 1uA oscillator at 9V which can't be done with any digital CMOS circuit<BR>
+> I'm<BR>
+> > aware of)<BR>
+> > <BR>
+> > regards<BR>
+> > <BR>
+> > wilf<BR>
+> > <BR>
+> > > -----Original Message-----<BR>
+> > > From: John A. deVries II [SMTP:aubois@&#8230;]<BR>
+> > > Sent: Friday, January 07, 2000 11:55 PM<BR>
+> > > To: beam@&#8230;<BR>
+> > > Subject: Yo, Team!<BR>
+> > > <BR>
+> > > A couple-three questions:<BR>
+> > > <BR>
+> > > (a) can you drive a "typical" BEAM motor from the output of a "garden<BR>
+> > > variety" 741?<BR>
+> > > (a)(1) presuming you had an "unlimited" power source, using a<BR>
+> couple<BR>
+> of<BR>
+> > > 741's to drive a "standard" h-bridge would likely end in fried parts<BR>
+> under<BR>
+> > > normal operating conditions (whatever the heck they are) of a BEAM<BR>
+> device,<BR>
+> > > right?<BR>
+> > > <BR>
+> > > (b) would it be better to use a comparator, something like a 339<BR>
+> instead<BR>
+> > > (and you get four in one chip..)? In this case I'm supposing direct<BR>
+> drive<BR>
+> > > of the motor with the comparators and not even considering an<BR>
+> h-bridge.<BR>
+> > > <BR>
+> > > (c) I'm not ignoring the '14s and other digital stuff but, sheesh,<BR>
+> isn't<BR>
+> > > there any decent more-or-less linear analog stuff that isn't too<BR>
+> > > gosh-awful<BR>
+> > > <BR>
+> > > <BR>
+> > > Anybody have any thoughts?<BR>
+> > > <BR>
+> > > <BR>
+> > > Zoz<BR>
+> > > <BR>
+> > > <BR>
+> > > <BR>
+> > > p.s. Happy Bloody New Year, Y'all!<BR>
+> > > <BR>
+<BR>
+ <BR>
+	<BR>
+	8919	Sat, 8 Jan 2000 10:45:37 -0800	[alt-beam] Re: SIMPLIFIED D1 CIRCUIT	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	Hi Jim,<BR>
+<BR>
+The timer in the type 2 SE is designed to reset the SE before the<BR>
+charge is fully depleted. This speeds up re-charging and avoid wasting time<BR>
+and energy without doing any "real work" while the SE sucks the last little<BR>
+bit of low grade power from the bottom of the barrel. Now the D1 is a<BR>
+"charge by day/discharge by night" kind of circuit, so some of the type 2<BR>
+considerations don't apply. <BR>
+<BR>
+However this is a good suggestion since it is possible to use for a<BR>
+timer as a way of extending the operating time of the SIMD1 after it fires.<BR>
+Assume that the normal SIMD1 circuit has a cap and load combination which is<BR>
+good for 1 hour of continuous "after dark" operation. This could be extended<BR>
+to 4 hours of intermittent operation with an additional timer which turns<BR>
+the load ON for 5 minutes and OFF for 15 minutes and then repeats until the<BR>
+SIMD1 resets about 4 hrs later. That way you can stretch and enjoy a pummer<BR>
+light show during the whole evening instead of just the first hour. This is<BR>
+one more way to optimize solar cell size, capacitor size and LED brightness<BR>
+with respect to usable duration of operation. I'll draw up a little circuit<BR>
+for this shortly.<BR>
+<BR>
+Thanks for the idea!<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Jim Taylor [SMTP:ace27@&#8230;]<BR>
+> Sent: Friday, January 07, 2000 1:17 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: SIMPLIFIED D1 CIRCUIT<BR>
+> <BR>
+> Is their anyway to add a simple timer to make this a type 2 D1 SE?<BR>
+> <BR>
+> <BR>
+> <BR>
+> James Taylor<BR>
+> URL: <A HREF="http://fly.to/springmeadows">http://fly.to/springmeadows</A>
+<BR>
+> <BR>
+> ----- Original Message -----<BR>
+> From: Wilf Rigter <Wilf.Rigter@&#8230;><BR>
+> To: <beam@&#8230;><BR>
+> Sent: Thursday, January 06, 2000 11:57 PM<BR>
+> Subject: SIMPLIFIED D1 CIRCUIT<BR>
+> <BR>
+> <BR>
+> > Hi Jim,<BR>
+> ><BR>
+> > I hope this circuit will shine a little light on your D1 problems.<BR>
+> Consider<BR>
+> > using this simplified D1 (SIMD1) type solar charger /darkness trigger.<BR>
+> It<BR>
+> <BR>
+> <SNIP><BR>
+> <BR>
+> > > to me. Sorry for the book, I'm just excited that someone mentioned the<BR>
+> > > idea!<BR>
+> > ><BR>
+> > > See ya,<BR>
+> > > Jim<BR>
+> > > <A HREF="http://www.geocities.com/SoHo/Exhibit/8281/beamart.html">http://www.geocities.com/SoHo/Exhibit/8281/beamart.html</A>
+<BR>
+> > > ICQ# 55657870<BR>
+> ><BR>
+<BR>
+ <BR>
+	<BR>
+	8920	Sat, 8 Jan 2000 12:22:25 -0800	[alt-beam] Re: Pressure Sensors	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	I've found a possible cheap source of material for pressure transducers (in<BR>
+fact I'm surrounded by the stuff)!<BR>
+<BR>
+Introducing the Compression Dependent Resistor (CDR) ! <BR>
+<BR>
+The material is high voltage "semi-con" rubber, extensively used for voltage<BR>
+grading in high voltage XLPE power cables. Most high voltage molded rubber<BR>
+parts use this stuff too. It is also available as tape from 3M in a 15' long<BR>
+roll x 3.4" wide (type 13 Scotch Electrical Semi-Conducting tape - sorry, I<BR>
+don't know the cost). The stuff looks like "inner tube" rubber but is less<BR>
+compressible and not as elastic.<BR>
+<BR>
+I scrounged a little piece 1/8"x1/4"x1/4" square semi-con rubber from some<BR>
+HV equipment, sandwiched it between two flat contacts (tiny 1/4" square<BR>
+PCBs), with two wires solder to the contacts and some heat shrink tubing to<BR>
+hold it all together. The resistance varies from 200K to 50K with zero to<BR>
+2000 grams of pressure applied to the CDR assembly. The range is narrow<BR>
+because the CDR is already compressed by heatshrinking the assembly. The<BR>
+rate of change of resistance is somewhat slow very similar to an Light<BR>
+Dependent Resistor reponse time to a change in light. The value of<BR>
+resistance with the same compression applied is reasonably repeatable.I also<BR>
+tried a small tube of CDR 1/4" OD and 1/8" ID on a plastic rod with copper<BR>
+washers on each end for contacts and the resistance varied between 1M and<BR>
+5K. <BR>
+<BR>
+For example, a robot foot could be made from a assembly of two PCBs<BR>
+separated by four CDR sensors, one at each corner. One PCB provides the<BR>
+common contact for the sensors and the second PCB has 4 separate contacts<BR>
+for the other side of the sensors. Now with molded CDR sensors you could<BR>
+do anything..... <BR>
+<BR>
+enjoy<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Wilf Rigter [SMTP:Wilf.Rigter@&#8230;]<BR>
+> Sent: Friday, January 07, 2000 7:15 PM<BR>
+> To: 'beam@&#8230; '; 'Sathe Dilip '<BR>
+> Subject: RE: Pressure Sensors<BR>
+> <BR>
+> I will have to check this later but there are elastomer "o"rings and<BR>
+> gasket<BR>
+> strips that are used in RFI control around enclosure doors etc. and these<BR>
+> may be suitable for the "rubber band sensor" application.<BR>
+> <BR>
+> regards<BR>
+> <BR>
+> wilf <BR>
+> <BR>
+> ----------<BR>
+> From: Sathe Dilip<BR>
+> To: beam@&#8230;<BR>
+> Sent: 1/7/00 1:02:27 PM<BR>
+> Subject: Re: Pressure Sensors<BR>
+> <BR>
+> Hi Wilf,<BR>
+> <BR>
+> What you say is true & such a conductive rubber band will be ideal for<BR>
+> many applications. However I haven't come across any easy/cheap source<BR>
+> of such material. Once I was thinking about the antistatic mats. But<BR>
+> their conductivity is very low & sometimes the rubber material is bonded<BR>
+> to another cloth like layer. Do you know of something that will fit the<BR>
+> bill?<BR>
+> <BR>
+> Meanwhile, the sandwich of a zebra strip (oriented properly) should work<BR>
+> better than the foam.<BR>
+> <BR>
+> Dilip<BR>
+> -----------------------------------------------------------<BR>
+> <BR>
+<BR>
+ <BR>
+	<BR>
+	8921	Sat, 08 Jan 2000 21:18:31 CET	[alt-beam] photovore	beam@&#8230;	"johannes urke" <j_o_h_a_n_n_e_s_@&#8230;>	hey guys i finally started making a photopopper photovore and when i had <BR>
+glued the transistors, 1381`s,the trimpot and the photodiodes together <BR>
+(usind chiu`s tutorial of course)i found out that the caps i had were 2.2uf <BR>
+not 0.22uf.<BR>
+now ill solder together the stuff i can without them,<BR>
+and when i get some caps there will be a mail with the subject: "why the <BR>
+#Ï@$ doesnt it work?" in your inbox so get ready to reply guys.<BR>
+<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	8922	Sat, 8 Jan 2000 15:46:59 EST	[alt-beam] Re: SIMPLIFIED D1 CIRCUIT	beam@&#8230;	JVernonM@&#8230;	In a message dated 1/8/00 1:46:40 PM Eastern Standard Time, <BR>
+Wilf.Rigter@&#8230; writes:<BR>
+<BR>
+> Thanks for the idea!<BR>
+No, no, that's your idea Wilf. I'm just lapping at your heals here :). I've <BR>
+been testing/comparing the SIMD1 with the old, traditional D1 today and there <BR>
+is just no contest. I even have the SIMD1 configured in the less efficient <BR>
+diode arrangement. The fact that I can freeform a single 74hc14 into a SIMD1, <BR>
+and have 5 inverters left to play with is simply awesome. I seriously think <BR>
+you have solved the problems associated with night time use of these BEAM <BR>
+circuits and all of my future bots will reflect that. I can't thank you <BR>
+enough, I've been on cloud nine all day. As always, I look forward to your <BR>
+future postings. <BR>
+<BR>
+See ya,<BR>
+Jim<BR>
+<A HREF="http://www.geocities.com/SoHo/Exhibit/8281/beamart.html">http://www.geocities.com/SoHo/Exhibit/8281/beamart.html</A>
+<BR>
+ICQ# 55657870<BR>
+<BR>
+ <BR>
+	<BR>
+	8923	Sat, 8 Jan 2000 16:37:15 -0500	[alt-beam] Re: SIMPLIFIED D1 CIRCUIT	<beam@&#8230;>	"Richard Caudle" <richard@&#8230;>	Evening Wilf (et al),<BR>
+<BR>
+You could also use sound as an initiating method. Instead of it being off<BR>
+for X number of minutes, it would be off until the sound level makes it<BR>
+activate. That way the operational time could be extended even more, with<BR>
+the possibility of making it through until the next morning so that the<BR>
+voltage level never makes it the the 'death' point. Put a battery and solar<BR>
+charger on it and you have a fully functional robot 90+% of the time!<BR>
+<BR>
+Just another HPV thingy insinuating itself into the conversation!<BR>
+<BR>
+Richard<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

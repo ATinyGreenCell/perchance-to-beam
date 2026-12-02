@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>11609 [alt-beam] Re: Diodes in microcores</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #11609</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Sat, 11 Mar 2000 12:43:30 -0800
+<BR><B>Subject:</B> [alt-beam] Re: Diodes in microcores
+<BR>
+<BR>
+<BR>
+	Hi Jeff,<BR>
+<BR>
+Welcome and a pleasure to read about your Nv circuit observations. <BR>
+<BR>
+If you use LEDs to indicate the active low output state of each process, you<BR>
+probably noticed that the 4Nv microcore starts up saturated with 2 active<BR>
+processes shown by the following LED sequence:<BR>
+<BR>
+1 0 1 0 (On Off On Off)<BR>
+0 1 0 1<BR>
+1 0 1 0<BR>
+etc <BR>
+<BR>
+and a micro core with PNC starts as: <BR>
+<BR>
+1 0 1 0<BR>
+1 0 0 1<BR>
+1 0 0 0 <BR>
+stop<BR>
+<BR>
+until the PNC times out and continues:<BR>
+<BR>
+0 1 0 0<BR>
+0 0 1 0<BR>
+0 0 0 1<BR>
+1 0 0 0<BR>
+0 1 0 0<BR>
+etc<BR>
+<BR>
+If you have motors connected to the microcore perhaps using a 245 buffer or<BR>
+h-bridges, then the motor connected to the PNC controlled Nv will be turning<BR>
+in one direction until the PNC times out. The usual solution is to add a<BR>
+connection from the PNC to the 245 chip enable pin to tristate the buffer<BR>
+and disable the motors until the PNC times out. H-bridges are more difficult<BR>
+and some will self destruct if both inputs are active! Microcores are now<BR>
+probably less popular because of the unpleasant experiences of smoking<BR>
+h-bridges. The 2 diode PNC free solution eliminates that problem altogether<BR>
+and who knows how Beam would have evolved if that solution had be been found<BR>
+early on. <BR>
+<BR>
+I like your analogy of energy states of neural networks and I must think<BR>
+more deeply about that one. But I wonder if the saturation isn't the lower<BR>
+state and a single process, the higher state. I say this because the number<BR>
+of different output patterns generated with one process is 4 but with 2<BR>
+processes (saturation) the number of different output patterns is only 2. <BR>
+<BR>
+In fact, if the motors are connected in the normal way from the output of Nv<BR>
+1 to 3 and Nv 2 to 4, when saturation occurs, the motors do nothing and no<BR>
+motor current flows because the levels on each the motor terminal are always<BR>
+the same polarity.<BR>
+<BR>
+So reading your observations made me curious since the behaviour you<BR>
+described is a bit different from what I expected but hey, I am happiest<BR>
+when I make a counter-intuitive discovery and you never know what new ideas<BR>
+may pop up next.<BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+BTW I'm too fumble-fingered for freeforming any but the simplest circuits<BR>
+myself but others have perfected it to a fine art!<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

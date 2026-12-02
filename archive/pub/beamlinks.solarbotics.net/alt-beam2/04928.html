@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>04928 [alt-beam] Bicore Feedback Experiments</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #04928</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Ivar Thorson ivar@&#8230;
+<BR><B>Date:</B> Tue, 29 Jun 1999 12:44:51 -0700
+<BR><B>Subject:</B> [alt-beam] Bicore Feedback Experiments
+<BR>
+<BR>
+<BR>
+	Hey, all.<BR>
+<BR>
+I found the discussion on Bicore feedback facinating, so I pulled<BR>
+out the breadboard to do some more experimenting.<BR>
+<BR>
+I made a suspended Bicore, tripled the outputs for extra driving<BR>
+power and to use all the invertors, and connected it to a BG micro<BR>
+motor. Exactly like Wilf said, the frequency of occilation increased<BR>
+<BR>
+as I held the motor shaft. Shorter, faster movements of the legs.<BR>
+<BR>
+But I found I different state which I think Wilf may have<BR>
+accidentally looked over. If you hold the shaft nearly completely<BR>
+rigid (You need to attach legs so that you can get enough torque<BR>
+with these motors...), the length of the frequency drastically<BR>
+_decreases_, to perhaps half of the original frequency. It's really<BR>
+interesting. The bicore will accept a certain amount of load and<BR>
+just increase the frequency to a point, but when it gets really<BR>
+stuck it decreases the step speed so it has longer "thrashings".<BR>
+<BR>
+I think that seems to be an effective use of feedback, if you ask<BR>
+me. It gets a little stuck, and it shakes faster. It gets really<BR>
+stuck, and it thrashes violently with long strides until it is free.<BR>
+<BR>
+As a comparison, if you hold the motor shaft of a regular bicore<BR>
+(not suspended, but 2 resistors to ground), holding the legs does<BR>
+indeed increase the speed of the shaft, but the 'critical point'<BR>
+never happens. The frequency of the bicore just increases up to the<BR>
+stall point of the motor. This also holds true for the microcore and<BR>
+<BR>
+multi-neuron designs.<BR>
+<BR>
+Getting back to the suspended bicore bit, I ran a few more tests to<BR>
+see if I could determine why the suspended bicore does this and not<BR>
+the regular bicore, and under what conditions it did it. I'm using a<BR>
+<BR>
+74HC240 at 6volts, by the way.<BR>
+<BR>
+First, I simply connected the motor directly to the outputs of a<BR>
+suspended bicore. No buffers. Little driving power, mega feedback.<BR>
+It doesn't even act like a bicore, but is interesting just the same.<BR>
+<BR>
+The motor spins (weakly) one direction indefinitely, and stopping<BR>
+the turning of the leg with your hand causes it to press against<BR>
+your hand briefly and spin the other direction indefinately until it<BR>
+<BR>
+encounters a similar bump. After you apply a certain amount of<BR>
+resistance to the turning of the leg, however, it begins to occilate<BR>
+<BR>
+like a bicore normally does. The more pressure, the faster the<BR>
+occilation up until it reaches stall.<BR>
+<BR>
+Now is when the weird stuff started happening. Stick inverters (One<BR>
+for each wire going to the motor) in the circuit between the motor<BR>
+and the bicore to act as a buffer. Suddenly, it works like a bicore<BR>
+at no load. Presumably the inverter reduces the feedback to the<BR>
+bicore, but not totally. At a very light load, the occilation<BR>
+frequency increases like expected. But at moderate and heavy loads,<BR>
+the Bicore occilation _slows down_ a lot, maybe to half of the<BR>
+original frequency.<BR>
+<BR>
+Now, if you put another inverter in parallel with the buffer<BR>
+inverters (Pardon me if my elektrik(tm) speak is no good;-) the<BR>
+effect becomes easiest to notice. Light load, and the frequency<BR>
+increases. Heavy load, and it slows down below the original<BR>
+frequency.<BR>
+<BR>
+Put three inverters in parallel to use all of the inverters in a<BR>
+240, and the results are much the same as with two inverters, but<BR>
+you have to reach a higher load level before the frequency shifts to<BR>
+<BR>
+the slow frequency.<BR>
+<BR>
+My basic conclusion from one night of playing with these is that:<BR>
+<BR>
+<BR>
+-The bicore responds to feedback from the motors by<BR>
+increasing the frequency of occilation up to the shift point.<BR>
+-Further motor load after the shift point makes the motor<BR>
+slow considerably up until the motor stalls.<BR>
+-The shift point is determined by the amount of amperage the<BR>
+motor drivers can handle. The more power available, the higher the<BR>
+shift point and the harder the motors have to be loaded before the<BR>
+occilation shifts speeds.<BR>
+<BR>
+Now, I would really like somebody to explain why all this happens,<BR>
+or at least duplicate it on a breadboard so I know I'm not going<BR>
+insane. I have breadboarded this three or four times with similar<BR>
+results all the times. It may be a particular lucky combination of<BR>
+the BG Micro motors and the 74HC240, I am not sure and it's late at<BR>
+night so I may be making mistakes.<BR>
+<BR>
+Doing similar experiments with H-Bridges for motor drivers would be<BR>
+nice, too. How much feedback to different designs provide, does a<BR>
+feedbark resistor help, etc.<BR>
+<BR>
+So, assuming that the feedback tendancies of the suspended bicore is<BR>
+<BR>
+useful to a robot (Shake at light load, kick at high load), what<BR>
+about those robots with microcores, couldn't this be harnessed too?<BR>
+Enter the suspended microcore? I tried to figure out how this would<BR>
+work, but I was unable to because I have read (less than) one book<BR>
+on electronics theory, so circuit design is not my strong point...<BR>
+Tying all of the bias resistors to each other, or to the opposite<BR>
+pairs didn't work like I had hoped, although the experiments led to<BR>
+some other interesting circuits. If you make a four neuron<BR>
+'suspended' microcore on a HC240, you end up with a Self Healing<BR>
+Super Whoosh Bicore/Quadcore Thingy. You can remove two of the<BR>
+resistors opposite each other, even connect two to ground or<BR>
+positive, and it continues to run flawlessly. It can't go to a<BR>
+regular single pulse state, either. It 'heals' itself if one of the<BR>
+pulses are killed so it is always running at two. It is very<BR>
+difficult to kill all the pulses, as well. You have to kill two<BR>
+pulses simultaniously or it heals. Could be useful in very rugged<BR>
+bots or ones with bicore stability problems. I will post a schematic<BR>
+<BR>
+if nobody understands what I mean.<BR>
+<BR>
+Well, I better go to sleep if I want to get more than 4 hours...<BR>
+<BR>
+<BR>
+Ivar Thorson<BR>
+--<BR>
+www.welcome.to/beam/<BR>
+--<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+<BR>
+eGroups.com home: <A HREF="http://www.egroups.com/group/alt-beam">http://www.egroups.com/group/alt-beam</A>
+<BR>
+<A HREF="http://www.egroups.com">http://www.egroups.com</A>
+ - Simplifying group communications<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

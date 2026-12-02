@@ -1,0 +1,234 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>11279 [alt-beam] Power mirror motors</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #11279</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> CIRCITZ@&#8230;
+<BR><B>Date:</B> Thu, 2 Mar 2000 19:22:35 EST
+<BR><B>Subject:</B> [alt-beam] Power mirror motors
+<BR>
+<BR>
+<BR>
+	I was just driving and had to adjust my power mirrors, when it hit me, would <BR>
+motors like this be good use for BEAM??? Anybody ever use them, or would they <BR>
+just not be good enough to use, You could probably pick something like them <BR>
+up at the car scrap yard really cheap...Just a thought, and if somebody has <BR>
+tried it let me know how well they work.<BR>
+Dan<BR>
+<BR>
+ <BR>
+	<BR>
+	11280	Thu, 2 Mar 2000 19:37:25 EST	[alt-beam] Re: Nice stryder!	beam@&#8230;	Bumper314@&#8230;	In a message dated 3/2/00 5:17:11 PM Mountain Standard Time, <BR>
+dave@&#8230; writes:<BR>
+<BR>
+> Nope. Actually, I have the backup function installed, but no tactile <BR>
+> switches...yet. But no optic sensors.<BR>
+<BR>
+Still a beautiful creature. I was wondering where you plan to get your <BR>
+hextiles made (assuming that you will sell them eventually) and when your <BR>
+projected date for their availablity is.<BR>
+<BR>
+> It's mostly on BEAM-ONLINE already. Ian built a Stryder Jr. too, but his <BR>
+> doesn't have the "pace-maker". I think there's better ways, but the way I <BR>
+> did it (which worked) is to set up a single pair of '240 gates in <BR>
+suspended <BR>
+> bicore mode, run the outputs to each of the master bicores inputs thru <BR>
+> resistors near the master oscillator value. So there's 4 resistors coming <BR>
+> off the 240; two to the front left master, and two to the front right <BR>
+> master. Do that help?<BR>
+<BR>
+Very clear<BR>
+<BR>
+> You're asking _ME_ after I admit I toasted mine?!? Sure, I'll tell you how <BR>
+> to kill them! ;> (as a rule trickle charge at ~15mA is VERY safe)<BR>
+<BR>
+that will be a very useful hextile to make. battery chargers....<BR>
+<BR>
+ <BR>
+	<BR>
+	11281	Thu, 02 Mar 2000 16:45:38 -0800	[alt-beam] Re: Photovore Field of Vision	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	Flaming Headphones wrote:<BR>
+> <BR>
+>> a) make sure overhead light doesn't shine directly on the<BR>
+>> photodiodes (it often overwhelms them).<BR>
+><BR>
+> So even sunlight would overwhelm them, eh? So how much/what sort of<BR>
+> shielding would one use for this?<BR>
+<BR>
+The idea is to eliminate light sources that don't actually contribute to<BR>
+the direction-seeking behaviour. The greater the difference in light<BR>
+levels striking the "eyes" the better the response. Since the brightest<BR>
+sources are usually overhead (room lights, sun), unless your robot is a<BR>
+climber of flyer, these lights do nothing but interfere with the light<BR>
+seeking sensitivity.<BR>
+<BR>
+You can use card stock over the eyes, recess the eyes (hmm, wonder why<BR>
+we have eye sockets), or, as many builders do, wrap the eyes in heat<BR>
+shrink tubing.<BR>
+<BR>
+>> > b) turn them so they are not pointing parallel to each other. This<BR>
+>> will make your robot lock onto a bright light source more easily.<BR>
+> <BR>
+> OK, so instead of having them point like....<BR>
+> <BR>
+> V|-----|V<BR>
+> <BR>
+> Where the open ends of the V's are the radiant sensetive areas of the<BR>
+> photodiode and the part in the middle is the rest of the bot<BR>
+> <BR>
+> ....You'd want them to point away from each other like<BR>
+> <BR>
+> _| |-----| |_<BR>
+> <BR>
+<BR>
+Yes, but you want some overlap in the field of vision. The idea of the<BR>
+angle is to cause a differential in light intensity if the eyes are even<BR>
+a little off target. Turning the head slightly with this arrangement<BR>
+causes one eye to receive light more directly, and the other eye to<BR>
+receive it less directly. If the eyes are exactly parallel as in your<BR>
+first diagram, they can be turned a considerable distance off target and<BR>
+still receive equal amounts of light.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	11282	Thu, 02 Mar 2000 16:47:02 -0800	[alt-beam] Re: photoresistors	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	<BR>
+--------------0BB78B0E534F068BF68B7FE0<BR>
+content-transfer-encoding: 7bit<BR>
+<BR>
+William Cox wrote:<BR>
+> <BR>
+> Does any body have a schematic for a phototropic head<BR>
+> or ant that uses photoresistors instead of diodes?<BR>
+<BR>
+Here's one that has worked well for me. The photoresistors are the ones<BR>
+to the right of the 1 meg resistors.<BR>
+<BR>
+You'll need a slow oscillator of some sort to generate pulses for it ...<BR>
+easy enough to make one from a Schmitt inverter. <BR>
+<BR>
+In operation:<BR>
+<BR>
+- a pulse causes two parallel Nv's to go active simultaneously.<BR>
+Since the two outputs feed two sides of the head motor, the<BR>
+head won't move.<BR>
+<BR>
+- the photoresistors have a much lower resistance than the 1 meg<BR>
+resistors, so they shorten the usual Nv delays considerably. With<BR>
+different amounts of light striking the photoresistors, the Nv on<BR>
+the brighter side will time out more quickly and go inactive.<BR>
+<BR>
+- this will immediately start the head moving, until the slower Nv<BR>
+times out.<BR>
+<BR>
+- In order to make the motor run longer, the photoresistors are <BR>
+connected via diodes to the opposing Nv outputs. This means<BR>
+when the faster Nv times out, it effectively takes the<BR>
+photoresistor out of the slower Nv. This slows the Nv right<BR>
+down.<BR>
+<BR>
+- Each pulse from the oscillator moves the head a little.<BR>
+<BR>
+- The effect is to move the head in short bursts until the<BR>
+resistance in the photoresistors is balanced.<BR>
+<BR>
+Point the photoresistors slightly away from each other (i.e., not<BR>
+parallel) and shield them from overhead light. You will also want to<BR>
+have well matched phtotresistors. The circuit responds very nicely, but<BR>
+is highly sensitive to anything that unbalances the circuit.<BR>
+<BR>
+Note that you can't feed a common H-bridge with this circuit, as it will<BR>
+turn on both sides at once & fry the bridge. With a low current motor,<BR>
+you could use a 74HC245 to drive the head; or try one of Wilf's<BR>
+"smokeless" bridges on the Beam Heretics site (Rigter Archive). I<BR>
+believe Wilf also created a similar circuit to this one which used a<BR>
+single chip to provide some limited head driving capability.<BR>
+<BR>
+Enjoy,<BR>
+Bruce<BR>
+<BR>
+--------------0BB78B0E534F068BF68B7FE0<BR>
+<BR>Attachment: <A HREF="images/11279a.GIF">Head.GIF</A>
+<BR>
+<BR>
+--------------0BB78B0E534F068BF68B7FE0--<BR>
+<BR>
+ <BR>
+	<BR>
+	11283	Thu, 2 Mar 2000 20:06:05 -0500	beambotix relations	<beam@&#8230;>	Mike Kulesza <mikekulesza@&#8230;>	<BR>
+> <BR>
+> <BR>
+> Anyone want to trade links between your site and beambotix?????<BR>
+> ______________________________________________________<BR>
+> <BR>
+ <BR>
+	<BR>
+	11284	Thu, 2 Mar 2000 20:30:29 -0500	[alt-beam] HPV BaseBoards Pix	"BEAM" <beam@&#8230;>	"Richard Caudle" <richard@&#8230;>	<BR>
+content-transfer-encoding: quoted-printable<BR>
+<BR>
+Evening BEAM cats!<BR>
+<BR>
+If anyone's interested in seeing the HPV boards, my BEAM page has a pic of =<BR>
+them and a 9V battery (for reference). There's also a pic on the Buy Some =<BR>
+Bugs page of an HPV (sans solar cells). Big Manly Motors. No more whimpy =<BR>
+PhotoVores!<BR>
+<BR>
+Richard Caudle<BR>
+www.geocities.com/frankenddy/BEAM.html<BR>
+Home ICQ - Frankendaddy<BR>
+<BR>
+Guardians of the sacred words: Nee, Ptang, and NeeWhon! =<BR>
+<BR>
+<BR>
+<BR>
+content-transfer-encoding: quoted-printable<BR>
+<BR>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><BR>
+<HTML
+><HEAD><BR>
+<META content=3D"text/html; charset=3Diso-8859-1" http-equiv=3DContent-Type=<BR>
+><BR>
+<META content=3D"MSHTML 5.00.2014.210" "Comic Sans MS" size=3D2>Evening BEAM cats!</FONT></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>If anyone's interested in seeing=<BR>
+the HPV =<BR>
+<BR>
+boards, my BEAM page has a pic of them and a 9V battery (for reference).&nb=<BR>
+sp; =<BR>
+<BR>
+There's also a pic on the <A =<BR>
+<BR>
+href=3D"<A HREF="http://www.geocities.com/frankendaddy/BuySomeBugs.html">Buy">http://www.geocities.com/frankendaddy/BuySomeBugs.html">Buy</A>
+ Some Bu=<BR>
+gs</A> =<BR>
+<BR>
+page of an HPV (sans solar cells).&nbsp; Big Manly Motors.&nbsp; No more wh=<BR>
+impy =<BR>
+<BR>
+PhotoVores!</FONT></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>Richard Caudle<BR><A =<BR>
+<BR>
+href=3D"<A HREF="http://www.geocities.com/frankenddy/BEAM.html">www.geocities.com/fr=">http://www.geocities.com/frankenddy/BEAM.html">www.geocities.com/fr=</A>
+<BR>
+ankenddy/BEAM.html</A><BR>Home =<BR>
+<BR>
+ICQ - Frankendaddy</FONT></DIV><BR>
+<DIV>&nbsp;</DIV><BR>
+<DIV><FONT face=3D"Comic Sans MS" size=3D2>Guardians of the sacred words: N=<BR>
+ee, =<BR>
+<BR>
+Ptang, and NeeWhon!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =<BR>
+<BR>
+</FONT></DIV><BR>
+<BR>
+</body></html><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

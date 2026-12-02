@@ -1,0 +1,208 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00319 [alt-beam] Re: VORE N MORE... help me.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00319</CENTER></H2>
+<BR>
+<BR><B>To:</B> Evan Dudzik evandude@&#8230;
+<BR><B>From:</B> Bob Shannon bshannon@&#8230;
+<BR><B>Date:</B> Wed, 10 Feb 1999 21:52:36 -0800
+<BR><B>Subject:</B> [alt-beam] Re: VORE N MORE... help me.
+<BR>
+<BR>
+<BR>
+	Evan Dudzik wrote:<BR>
+> <BR>
+> Help me... I came up with a sort-of schematic for VORE N MORE but i<BR>
+> cant seem to figure out how to integrate the the light sensor so it<BR>
+> knows when the light is too low to go on and starts using the power<BR>
+> from the large cap to run really fast towards a new light.<BR>
+> can anyone help me? i have the cap and everthing, all i need is the<BR>
+> light sensor that actually lets the cap discharge to the rest of the<BR>
+> circuit.<BR>
+<BR>
+Wow, this is the second request for Vore-n-More info is less than 20<BR>
+minutes. <BR>
+<BR>
+And my bots are not even on the BEAM web ring! <BR>
+<BR>
+Vore-n-more uses a Radio Shack NPN phototransistor. It looks like a<BR>
+large, clear LED with two leads.<BR>
+<BR>
+I call this circuit the Smart Capacitor, as it will slow or stop the<BR>
+photovore (which should be near light, right?) to recharge the<BR>
+supercapacitor energy reserve. Then, when it gets dark, this stored<BR>
+energy reserve is fed into the photovores main drive capactiors for a<BR>
+burst of high speed movement towards another source of light.<BR>
+<BR>
+It really works quite well, and I have had several requests for the<BR>
+circuit. Here it is:<BR>
+<BR>
+Start with a normal photopopper photovore. It should have a largish<BR>
+solar cell, like a 3733, or a pair of 2224 cells from Solarbotics.<BR>
+<BR>
+You will need to add (to plan ahead for this):<BR>
+<BR>
+A 'floater' solar cell(s), another 2224, or a pair of Sanyo AM-1437<BR>
+cells (as in the original Vore-N-More) wired in PARALLEL.<BR>
+<BR>
+A 1N5817 Schottkey diode (do not substitue non-shottkeys here).<BR>
+<BR>
+A Panasonic Gold Series super capacitor, I used 1.5 Farads, a larger cap<BR>
+will cause a hungery Vore-n-more to sleep longer in the sun, and run<BR>
+longer in the dark. Smaller values will give shorter sleep and burst<BR>
+mode times of course.<BR>
+<BR>
+A NPN phototransistor (like the Radio Shack part I used). This should<BR>
+be a two lead type, or cut off the base lead from a three lead device,<BR>
+just so electrostatic charges dont cause odd behaviors.<BR>
+<BR>
+A 5.1 K resistor. I used 1/16 watt devices to 'hide' them in the main<BR>
+drive capacitor banks wiring. This value sets the darkness detection<BR>
+threshold, and may vary if you use a different phototransistor.<BR>
+<BR>
+A PNP switch transistor, like a 2N3906<BR>
+<BR>
+A discharge rate control capacitor. I used 75 ohms. This will set the<BR>
+burst mode discharge rate, how fast your Vore-n-more will move when its<BR>
+running from the super capacitor.<BR>
+<BR>
+If this value is too low, your Vore-n-more will lock up, and spin in<BR>
+circles when the lights go out. (maybe you like this?) If its too high,<BR>
+your photovores SE's may never fire.<BR>
+<BR>
+(Random Tip - For the photovore's drive capacitor, I often like to use<BR>
+an array of smaller capactiors wired in parallel rather than a single,<BR>
+larger value cap. This way all their series resistances are in parallel,<BR>
+making a 'more efficient' main drive capacitor. Its also possible to<BR>
+arange the main drive capacitor around the rest of the photovore, rather<BR>
+than the other way around, see the Eat at Joe's photovore to see this<BR>
+trick in a different form.)<BR>
+<BR>
+How does it get hooked together?<BR>
+<BR>
+Its so simple, you'll kick yourself once you get it.<BR>
+<BR>
+Run a wire from the positive side of your solar cell, to the negative<BR>
+lead of your 'floater' cell(s). This puts your floater cell in series<BR>
+with the main solar cell.<BR>
+<BR>
+But your not supposed to connect solar cells in series, right?<BR>
+<BR>
+Well, sometimes. I'll get to that later... <BR>
+<BR>
+Connect the positive side of the floater cell(s) to the anode of the<BR>
+schottkey diode. The cathode of the diode connects to the positive side<BR>
+of the super capacitor. The negative side of the super capacitor is<BR>
+connected to the photovores ground connection.<BR>
+<BR>
+Next, we make a voltage divider circuit with the phototransistor and<BR>
+5.1K bias resistor. The collector of the NPN phototransistor is<BR>
+connected to the positive side of the super capacitor. The emitter goes<BR>
+to the 5.1K resistor. The remaining lead of the 5.1K resistor goes to<BR>
+the main photovore ground (negative side of the main drive caps).<BR>
+<BR>
+Next, we add the PNP switch transistor. The PNP's emitter goes to the<BR>
+collector of the phototransistor. The base of hte PNP connects to the<BR>
+emitter of the NPN phototransistor.<BR>
+<BR>
+(I mounted this transistor right onto the NPN phototransistor by<BR>
+notching out the clear plastic and gluing the PNP transistor into the<BR>
+notch. You can sorta see thin in the guts view photos.)<BR>
+<BR>
+The collector lead is the output of the smart capacitor circuit.<BR>
+You can connect this to any small device you wish to operate, like a<BR>
+LM3909 LED flasher.<BR>
+<BR>
+To drive the photovore with the output, we connect a 75 ohm resistor<BR>
+from the collector of the PNP switch to the positive side of the<BR>
+photovore's main drive capacitor. You may want slower bursts, and may<BR>
+get away with faster ones as well, by experimenting with the value of<BR>
+this resistor.<BR>
+<BR>
+So how does it work?<BR>
+<BR>
+First, lets assume that Vore-n-more has zero power. Its dark, so<BR>
+nothing happens, and we are asleep. <BR>
+<BR>
+When the sun rises, the super capacitor acts like a dead short, and<BR>
+prevents the photovore from moving. We are now in feeding mode.<BR>
+The super capacitor voltage slowly begins to rise. <BR>
+<BR>
+Once the super capacitor voltage rises above 2.5 volts or so, the<BR>
+photovore begins to wake up, and seek light normally. We are awake.<BR>
+<BR>
+The voltage from the photovores main solar array is now changing,<BR>
+charging up for each step. The floater solar cell takes this changing<BR>
+voltage, and adds to that, so we are using a peak charging voltage that<BR>
+is higher than the trigger voltage of the solar engines. <BR>
+<BR>
+The schottkey diode prevents the super cap from discharging through the<BR>
+solar cells in the dark. We must use a schottkey to keep the voltage<BR>
+drop across the diode very low.<BR>
+<BR>
+This is critical, we must charge the supercapacitor to a voltage higher<BR>
+than the SE's trigger point. For 1381-J triggers, a good 'fully<BR>
+charged' voltage would be around 3 volts. Once we reach this point, we<BR>
+are ready for burst mode behavior.<BR>
+<BR>
+Light falling on the NPN phototransistor holds the transistor in a state<BR>
+where is starves the PNP switch transistor off. As the light level<BR>
+falls, the phototransistor will switch off (at a point set by the 5.1K<BR>
+bias resistor). This in turn switches the PNP transistor on.<BR>
+<BR>
+Now we are in burst mode. The light level has fallen, and the switch is<BR>
+on. The super capacitor begins to discharge through the switch<BR>
+transistor and the 75 ohm discharge rate resistor. The power is used to<BR>
+drive the photovore. With 75 ohms, it will move FAST, and still be<BR>
+highly phototropic. The photovore will lock onto a dim, distant light<BR>
+source in another room, and track it perfectly.<BR>
+<BR>
+Your Vore-n-more will also move for quite a distance in a burst. With a<BR>
+1.5 farad cap, you will get several dozen of steps per charge.<BR>
+<BR>
+This circuit can be used to drive a photovore, or even a Turbot (right<BR>
+Dave?), perhaps even a solarized walker as well. It can drive SE's,<BR>
+microcores, and bicores.<BR>
+<BR>
+I've even used it to power up a PIC when it gets dark.<BR>
+<BR>
+On my beam robot site, you will also see a Symet (Triluminary) that<BR>
+carries around a smart capacitor circuit and a LM 3909 LED flasher, so<BR>
+it blinks away (for about half an hour on a 1.5 farad cap) when it gets<BR>
+dark and stops moving. In this robot, the solar cell that charges the<BR>
+super capacitor is not connected to the drive capacitors in any way, yet<BR>
+the two system still interact perfectly.<BR>
+<BR>
+One list reader has already made a .GIF (or .JPG ?) file that shows the<BR>
+basic circuit. The interconnection of the basic smart capacitor curcuit<BR>
+and the photopopper should be fairly clear in the description above.<BR>
+<BR>
+I'll try to get a full diagram onto the web site soon.<BR>
+<BR>
+I hope this gets some people playing with the circuit. There are<BR>
+several variations you can try:<BR>
+<BR>
+Replace the PNP switch with a PNP darlington.<BR>
+<BR>
+Replace the NPN phototransistor with a photodarlington.<BR>
+<BR>
+Replace the floater cell and schottkey diode with a coin cell and series<BR>
+resistor. This is the 'smart socket' varient. You can see this circuit<BR>
+in the Symet Zaraam on the web site, where it flashes a LED just like in<BR>
+Triluminary.<BR>
+<BR>
+Enjoy, and let me have any questions if I've left out any important<BR>
+details.<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

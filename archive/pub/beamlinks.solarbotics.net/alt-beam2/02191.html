@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02191 [alt-beam] Re: Constant current solar chargers -WAS- Microcore memory for 100Farad caps.</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02191</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bob Shannon bshannon@&#8230;
+<BR><B>Date:</B> Sat, 10 Apr 1999 11:29:09 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Constant current solar chargers -WAS- Microcore memory for 100Farad caps.
+<BR>
+<BR>
+<BR>
+	Chiu-Yuan Fang wrote:<BR>
+<BR>
+> <BR>
+<BR>
+> Do you have a schematic handy for a constant current solar charger? > Thanks.<BR>
+<BR>
+> <BR>
+<BR>
+> Chiu<BR>
+<BR>
+<BR>
+<BR>
+For small (BEAM) applications, you can simply use a LM317L as a constant<BR>
+<BR>
+current regulator. <BR>
+<BR>
+<BR>
+<BR>
+I connect a small value cap, not more than 200 uf across the solar<BR>
+cell. <BR>
+You can use a smaller, lower valued part though.<BR>
+<BR>
+<BR>
+<BR>
+Then connect the postive output of the cell and cap to the input<BR>
+<BR>
+terminal of the LM317L regualator.<BR>
+<BR>
+<BR>
+<BR>
+Connect the output of the LM317 to a series resistor, say 240 ohms (for<BR>
+<BR>
+a 5 ma charge current). The other side of this resistor goes to the<BR>
+postive<BR>
+<BR>
+battery terminal. <BR>
+<BR>
+<BR>
+<BR>
+Connect the adjustment lead of the LM317L to the positive battery<BR>
+<BR>
+terminal.<BR>
+<BR>
+<BR>
+<BR>
+To change the charge current, simply change the resistor value. Assume<BR>
+<BR>
+a voltage of 1.2 volts, and select a resistor value for the desired<BR>
+maximum<BR>
+<BR>
+current (within the limits of the LM317 of course...). There are<BR>
+several<BR>
+schools of thought on how this charge current should be selected. I'm<BR>
+going to reccomend that you shoot for C/10 for BEAM applications. Just <BR>
+make sure that the 'bots activity level and behavior cause it to wander<BR>
+away from the light enough (thats why you gave it a battery, right?) to<BR>
+prevent overcharging.<BR>
+<BR>
+If you want to be immune to overcharge, the simplest thing you can do is<BR>
+to lower the charge current to C/20. (thats 3.5 ma charge current for a<BR>
+70 maH battery).<BR>
+<BR>
+<BR>
+<BR>
+Your solar cell does need to have a higher voltage than your battery<BR>
+<BR>
+however. This circuit works very well for 3.6 volt applications with<BR>
+<BR>
+small Varta Ni-MHD cells.<BR>
+<BR>
+<BR>
+<BR>
+Larger capacity cells will probably want a higher charge current.<BR>
+<BR>
+<BR>
+<BR>
+If you need to charge a higher voltage battery, say a 7.2 volt Ni-Cad or<BR>
+<BR>
+Ni-MHD pack you will need to use a boost DC to DC converter. <BR>
+<BR>
+<BR>
+<BR>
+Linear Technology makes some small, inductorless converters in SOT-23<BR>
+<BR>
+and SO-8 packages. The LTC1517 series are packaged in a five lead<BR>
+SOT-23 pack and only need three external caps, 6.8 uf, 3.3uf, and 0.1<BR>
+uf.<BR>
+<BR>
+<BR>
+<BR>
+The input current is as low as 6 microamps.<BR>
+<BR>
+<BR>
+<BR>
+Maxim also makes a number of excellent parts for this application.<BR>
+<BR>
+By placing a 220 uf cap across the solar cell, and using a comparitor<BR>
+with histerisis (Nv net application?) to shut down the DC to DC<BR>
+converter<BR>
+unless the capacitors voltage was above 0.484 v / solar cell element,<BR>
+you<BR>
+will operate the DC to DC converter in small bursts un low light, always<BR>
+keeping the solar cell and capacitor combination chaging at the peak<BR>
+efficieny point for your solar cell. In full sun the converter will<BR>
+operate full time while the battery always receives a constant current<BR>
+charge.<BR>
+<BR>
+<BR>
+These micro-switching power systems and the low voltage PIC design by<BR>
+<BR>
+Terry Newton make a very powerful combination. I think that this could<BR>
+more<BR>
+<BR>
+than compete with any conventional SE based design.<BR>
+<BR>
+<BR>
+<BR>
+Imagine a tiny creature built under a Panasonic VL2320 battery, with a<BR>
+<BR>
+2224 solar cell on top and a pair of tiny pager motors. It could also<BR>
+<BR>
+have a bitty piezo beeper hidden in there as well! <BR>
+<BR>
+<BR>
+<BR>
+The solar charged battery can also be used to replace the gold series<BR>
+<BR>
+capacitor in a BEAM design like Vore-n-more, or a (small) walker.<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,158 @@
+<HTML>
+<HEAD>
+<TITLE>12V Low Voltage Disconnect with Common Ground</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>12V Low Voltage Disconnect with Common Ground</H1>
+<a href="http://www.cirkits.com/">CirKits</a>
+sells solar power circuit board kits.
+<p>
+
+<img src="lvd1.jpg">
+<p>
+<HR>
+
+
+<H2>12V Low Voltage Disconnect with Common Ground</H2>
+
+(C) G. Forrest Cook August 3, 2010
+<br>
+
+
+<h3>Introduction</h3>
+
+This circuit provides a low voltage disconnect (LVD) function for
+battery operated 12 Volt DC power systems.  It is ideal for use with
+solar powered and automotive battery systems.
+The LVD circuit is useful for protecting a battery from excessive discharge.
+Most rechargeable batteries will lead a much longer life if they are never
+allowed to discharge below a certain voltage.
+<p>
+
+The circuit features both Automatic and Manual modes of operation.
+In Manual mode, the load is turned on and off with pushbuttons, and
+once the battery voltage drops below the LVD setpoint, the load will
+stay off until the battery voltage rises and the On switch is pushed.
+<p>
+
+In Automatic mode, the circuit will shut off the load when the battery
+voltage drops below the LVD setpoint, and the circuit will turn the load
+back on when the battery voltage is slightly higher than the LVD setpoint.
+The difference between the off and on points can be adjusted by varying the
+value of R7.
+<p>
+
+This circuit can be used in conjunction with the
+<a href="http://www.solorb.com/elect/solarcirc/scc3/">SCC3</a>
+solar charge controller, SCC3 kits are available from
+<a href="http://www.cirkits.com/">CirKits</a>.
+An earlier version of this circuit appeared in the August/September, 2007
+issue of Home Power Magazine.
+
+<p>
+
+<h3>Specifications</h3>
+
+<pre>
+Battery System Voltage: 12V (nominal), works from 8V to 18V.
+Maximum Load Current: 20 Amps
+Voltage Drop at 20 Amps: 1V (approx.), less at lower currents.
+Circuit Operating Current: 15mA
+</pre>
+
+
+<h3>Theory</h3>
+
+IC2 provides a steady 5 volt reference for comparing the battery voltage
+to.  IC1a is an analog comparator that compares the 5V reference to the
+battery voltage.  The battery voltage is divided by variable resistor
+VR1 to convert 12V down to around 5V for comparison purposes.
+Resistors R6 and R7 give the comparator a bit of hysteresis (positive feedback)
+so that the circuit does not switch on and off near the shut-off point.
+<p>
+
+When the battery voltage is above the shut-off point set by VR1, the output
+of IC1a is high.  This puts a positive voltage on the R2/R3 voltage
+divider and causes the IC1b oscillator circuit to oscillate.
+When active, the output of IC1b is a 5 Khz square wave signal that drives
+a diode-capacitor voltage tripler.  The voltage tripler produces about
+30V, which drives the gate of Q1, the power MOSFET.
+<p>
+
+When driven on, power MOSFET Q1 connects the Battery + voltage to the
+load + terminal, causing the load to turn on.  Resistor R5 discharges
+the voltage tripler when the low voltage disconnection happens, turning
+off Q1 and removing power from the load.
+<p>
+
+The Auto/Manual switch allows the LVD circuit to turn on and off
+automatically (Auto mode) or to turn off and stay off (Manual mode) when
+the low voltage setpoint is reached.  The On switch restarts the
+LVD circuit when in Manual mode and when the battery voltage rises above
+the LVD setpoint.
+<p>
+
+Fuse F1 protects the circuit from excessive current and diode D7 removes
+negative pulses that can come from inductive loads such as motors and
+solenoids.
+
+
+<h3>Construction</h3>
+
+The circuitry was built in "dead bug style" on a blank piece of copper-clad
+printed circuit board.  Transistor Q1 should be mounted on an electrically
+isolated aluminum heat sink, if you will be running the circuit at the full
+20 Amp capacity, be sure to size the heat sink so that Q1 stays cool enough
+to touch.
+
+<h3>Alignment</h3>
+
+Place the circuit in Auto mode and connect a load such as a light bulb
+to the load terminals.  If possible, use a variable voltage power supply
+to provide 12V to the LVD circuit's battery input.
+Adjust VR1 until the light turns on.  Reduce the power supply voltage
+until the light goes out.  Adjust VR1 and repeat the previous steps until
+the desired shutoff voltage is reached.  Typical shutoff voltages for
+lead acid rechargeable batteries are in the range of 11-12V.
+
+
+<h3>Use</h3>
+
+Connect the battery and load to the LVD circuit, set to Auto or Manual
+mode and your battery will be protected from over-discharge.
+As with all high-current devices, be sure to insulate and physically
+secure all wiring to prevent shorts and fires.  It is a very good idea
+to include a circuit breaker or fuse on the battery's + terminal.
+
+
+<HR>
+<a href="http://www.solorb.com/elect/solarcirc/"><b>Back</b></a> 
+to FC's Solar Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

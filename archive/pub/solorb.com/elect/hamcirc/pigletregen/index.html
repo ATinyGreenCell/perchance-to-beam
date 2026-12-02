@@ -1,0 +1,327 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>The WB0RIO Piglet 6U8A Regenerative Receiver</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+
+<H1>The WB0RIO Piglet 6U8A Regenerative Receiver</H1>
+
+<p>
+(C) 2014, G. Forrest Cook
+</p>
+
+<p>
+<img src="Piglet8sm.jpg" alt="Piglet Regen Front Panel">
+</p>
+
+<table>
+ <tr>
+ <td>
+  <img src="Piglet6sm.jpg" alt="Piglet Regen Top View">
+ </td>
+ <td>
+  <img src="Piglet4sm.jpg" alt="Piglet Regen Bottom View">
+ </td>
+ </tr>
+</table>
+
+<img src="PigletRcvr.png" alt="Piglet Regen Schematic">
+
+
+<h3>Introduction</h3>
+
+<p>
+This project is your author's first attempt at building a regenerative
+receiver.
+The "Piglet" name comes from the squealing sounds that regenerative receivers
+make when the regeneration control is adjusted.
+The receiver tunes from 5-10 Mhz in the shortwave band and it can
+pick up foreign and domestic AM broadcast stations with ease.
+The Piglet can receive SSB and CW radio signals in the 40 meter ham band.
+If you want to use the circuit as a communications receiver, the tuning range
+should be reduced by using a small-value variable tuning capacitor across
+a fixed capacitor.
+</p>
+
+<p>
+Regens have always been very popular because they deliver a lot of
+performance from a small number of parts.
+Their disadvantages include being rather "tweaky" to adjust,
+de-tuning from wind on the antenna and a tendency to transmit RF if
+not properly adjusted.
+This design fixes the second and third of those issues with an
+RF isolation amplifier.
+</p>
+
+<p>
+The 6U8A tube includes a triode and a pentode in one 9 pin envelope.
+Most 6U8A regen designs use the pentode as the detector and the triode
+as an audio amp.
+This design uses the triode as a tuned grounded-grid RF amplifier ahead
+of the pentode detector section.
+This arrangement isolates the antenna from the detector stage and
+greatly improves rejection from strong out-of-band signals.
+All of the audio amplfication is done outside of the Piglet.
+</p>
+
+<p>
+My <a href="http://www.solorb.com/elect/hamcirc/tubesupply1/">
+Power Supply for Vacuum Tube Experiments</a> (set for 160VDC) was used
+to power this project.
+Note that the schematic shows a 10H choke coil in the B+ line, this
+coil was installed on the power supply, not the receiver box.
+</p>
+
+<p>
+The supply is sufficient to power the Piglet and the
+<a href="http://www.solorb.com/elect/musiccirc/6U8AmpV3/">
+Low Power 6U8A Vacuum Tube Audio Amp V3</a>.
+If you don't want to build the outboard tube amplifier,
+a pair of stand-alone amplified computer speakers will work just as well.
+</p>
+
+
+
+<h3>Warning</h3>
+
+<p>
+This project involves the use of potentially lethal high voltages
+including 120 VAC and 160 VDC.
+The project should only be taken on by someone who has experience working with
+high voltage circuitry.
+The power supply should always be disconnected and the power supply capacitors
+should be discharged when working on the receiver.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+A 10H choke coil and 100uF capacitor are inline with the external power
+supply's B+ line to keep power supply hum from coming through the audio signal.
+These parts are mounted on the power supply assembly in the prototype.
+Two 10nF filament bypass capacitors were used to bypass any extraneous
+RF to ground.
+</p>
+
+<p>
+The triode section of the 6U8A is wired in a tuned input grounded grid
+amplifier configuration.
+The 50 ohm antenna input is coupled via a 4 turn winding to the tuned
+input circuit's toroid coil.
+A 36 turn winding and a 10-156 pF variable capacitor form the
+resonant part of the tuned input circuit, it covers just beyond
+the 5-10 Mhz tuning range of the detector.
+A 7 turn winding matches the input tuned circuit to the
+cathode of the grounded grid amplifier via a 1nF DC blocking capacitor.
+The 5.6K resistor sets the bias level of the grounded grid amplifier and
+the 250uH RF choke isolates the amplified RF input signal from the B+ supply.
+</p>
+
+<p>
+The output of the RF amplifier is lightly coupled to the pentode detector
+stage via an 8pF capacitor.
+The detector's tuned circuit consists of a tapped solenoid coil in
+parallel with an 12-105pF tuning capacitor.
+The tuned circuit is lightly coupled to the pentode's control grid via a 20pF
+capacitor.
+A 10M grid leak resistor provides the grid bias.
+The value of the small coupling capacitors determine the Q (bandwidth)
+of the overall receiver.
+Like all regenerative receivers, the regeneration control is used to keep
+the detector circuit at the point just below oscillation.
+</p>
+
+<p>
+The audio output of the detector is picked up on the 220V winding
+of T2, a common split-bobbin power transformer.
+The 6.8K resistor across the transformer lowers the Q for wider audio
+bandwidth and the 3nF capacitor limits the high frequency response.
+If a narrower audio bandwith is desired, such as for CW reception,
+the 6.8K resistor can be eliminated and the 3nF capacitor can be
+increased in value so that the output transformer resonates at a
+desirable frequency.
+The audio output is taken from the 12V winding on T2, this is fed
+to the external audio amplifier via the 3.5mm stereo jack.
+</p>
+
+<p>
+The Regeneration circuit uses a 47K resistor and a 22V (or 24V) Zener diode to
+produce a regulated 22V supply.
+The 10K Regeneration potentiometer varies the pentode's screen grid voltage
+from 0-22V, which spans the region below and above the point of oscillation.
+The 4.7uF capacitor gives the Regeneration control a smoother response.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The receiver was built into a 4-1/2"x4-1/2"x2" electrical utility box.
+An aluminum plate was mounted on the side of the box with some 6-32
+screws to serve as the front panel.
+The 6U8A tube socket and the Octal coil form socket were installed into
+knockout holes on the top of the box.
+A solid box cover plate was used for the bottom of the box.
+Appropriate holes were drilled for the rest of the components.
+A number of multi-point terminal strips were installed inside the box and
+components were installed with the point-to-point wiring method.
+All RF wiring should be kept as short as possible.
+</p>
+
+<p>
+The Audio output transformer T2 is held against the bottom of the
+box using a spring-loaded aluminum bracket that is bolted to the side
+of the box.
+</p>
+
+<p>
+The L1 mixer coil was wound onto a custom coil form.
+The form was made by gluing a section of plastic sink drain pipe to the
+base of an old octal tube.  Small holes were drilled in the pipe
+to secure the ends of the wires.  A matching octal tube socket was
+mounted to the chassis.
+</p>
+
+<p>
+The L1 pluggable coil form was originally used with the intention of being
+able to use different coils for different bands.
+The circuit design changed during prototyping and the T1 tuned input
+circuit was added.
+Transformer T1 could be bult as a pluggable coil if you want to be
+able to change bands.
+For single band operation, L1 could be built without the plug and socket.
+</p>
+
+<p>
+In this first prototype, the coil form was mounted too close to the 6U8A
+tube and undesired oscillations would occur with certain tubes.
+The solution involved placing a grounded piece of printed
+circuit board material between the tube and the coil.
+A better solution would be to use a metallic tube shield and/or move the
+tube to a box hole that is farther from the coil.
+</p>
+
+
+<h3>Parts Sources</h3>
+
+<p>
+A well-stocked junk box is the first place to start, your author scrounged
+most of the parts for this project from discarded electronics.
+The tuning capacitor was a gear-reduction type from an old radio,
+a vernier dial is strongly recommended if you use a regular variable
+capacitor.
+Tubes and sockets can be found at Antique Electronic Supply or on eBay.
+The split-bobbin transformer can be purchased from Mouser, Newark, Jameco or
+Digi-Key.
+Home Depot, or any well-stocked hardware store will carry the electrical boxes
+and plumbing parts. 
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+Connect an antenna, power supply and audio amplifier or amplified computer
+speakers to the receiver.
+Be sure to ground the receiver chassis for safety and performance.
+A standard 40 meter ham radio dipole will work well with this receiver,
+a random longwire antenna will also be sufficient.
+Apply power to the receiver and let it warm up for a few minutes.
+</p>
+
+<p>
+Adjust the Tuning capacitor to a part of the band that you want to listen to.
+Adjust the Regeneration control until the receiver just starts to hiss.
+Adjust the Preselect control for the loudest signal, if the receiver starts
+to squeal, turn the Regen control down a bit.
+Adjust the Tuning control until you hear a station.
+All three controls will interact with each other so it is a bit of an
+art form to get the receiver tuned to a station and peaked for the best
+signal.
+Once the controls are set correctly, the audio quality will be quite good.
+If you tune to an active area on the shortwave band, multiple stations
+can be selected with just the Tuning control.
+</p>
+
+
+<h3>Circuit Variations</h3>
+
+<p>
+The initial design of this receiver covers 5-10 Mhz, which includes several
+shortwave broadcast bands, the 40 meter ham radio band and the 5 and 10 Mhz
+WWV time signal.
+This design can easily be modified to receive frequencies from the AM
+broadcast band up to 25 Mhz or so.
+Different bands can be covered by changing the resonant frequencies of
+the two tuned circuits.
+</p>
+
+<p>
+The detector coil is already built with a plug-in coil form, it would
+be relatively easy to construct other coils, just use a similar
+turns percentage (about 30%) for locating the cathode tap.
+The extra pins on the coil socket could be used to connect the unused
+tuning capacitor sections for operation on lower frequencies.
+The preselector coil could also be built with a plug-in form,
+different types of toroid material and turn counts would be required
+for coverage of other frequency bands.
+</p>
+
+<p>
+If the receiver is to be used to pick up ham radio signals, the tuning
+range should be reduced to cover a much smaller range, such as 6.9-7.4 Mhz.
+This can be accomplished by replacing the tuning capacitor with a much
+smaller value variable capacitor and placing a fixed capacitor across
+the new tuning capacitor.
+</p>
+
+
+<h3>Resources</h3>
+
+<ul>
+ <li><a href="http://makearadio.com/misc-stuff/regennotes.php">Regen Notes</a> by Dave Schmarder
+ <li><a href="http://www.w7ekb.com/glowbugs/rx/Regens/6U8rx/6u8receiver.htm">Neophyte 1</a> old-style 6U8A regen
+ <li><a href="http://www.k4gc.com/onetuberegen.html">The K4GC Neophyte 1 rebuild</a>
+ <li><a href="http://www.antiqueradios.com/forums/viewtopic.php?t=66682">discussion about regen preamps</a> on antiqueradios.com
+</ul>
+
+
+<p>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

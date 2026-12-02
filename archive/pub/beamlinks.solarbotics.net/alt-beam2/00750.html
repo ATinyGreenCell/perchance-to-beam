@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00750 [alt-beam] Re: It works, but I don't know how... new diagram</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00750</CENTER></H2>
+<BR>
+<BR><B>To:</B> Justin jaf60@&#8230;, beam beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Sun, 21 Feb 1999 19:23:23 -0800
+<BR><B>Subject:</B> [alt-beam] Re: It works, but I don't know how... new diagram
+<BR>
+<BR>
+<BR>
+	Hi Justin,<BR>
+<BR>
+Nice schematic!<BR>
+<BR>
+But I'm amazed it works at all.<BR>
+<BR>
+Here's my guess why it first it didn't work and then worked when you<BR>
+added the LED. <BR>
+<BR>
+Looks like you were missing a pull-up resistor on 245 pin 19 so the<BR>
+leakage through the "off" transistor was enough to turn on the 245 at<BR>
+low voltage never allowing the V+ voltage to rise above about 1.2V.<BR>
+Adding all that other stuff was not enough to make a difference. <BR>
+<BR>
+When you added the series LED ~ 1.5V forward potential and maybe some<BR>
+"photo voltaic" effects, it set the voltage at pin 19 at about 1.5V<BR>
+Since the logic 0 threshold of HC logic is proportional to Vcc, this<BR>
+requires the voltage level of Vcc to rise above ~ 3V before the HC low<BR>
+threshold rises above the 1.5V at pin 19 and is enough to turn on the<BR>
+245. <BR>
+<BR>
+Still, with so many uncontrolled variables it's hard to figure out<BR>
+what's happening! Don't bother measuring voltages at pin 19 of this<BR>
+"working" circuit. It will probably stop working because of the<BR>
+extremely low currents involved. <BR>
+<BR>
+Anyway here are some questions and suggestions for improvements for you.<BR>
+<BR>
+What's the narrow pulse generator for? Looks like any pulse above 1.8V<BR>
+is latched anyway. Pulse gen just a delay? Can't you just connect the 3<BR>
+diodes to +V? The 2 feedback diodes hold the latched state until V+<BR>
+drops below 1.2V. The transistor inverts the latch output but the first<BR>
+inverter in the latch has the inverted output available. Dump the<BR>
+transistor and connect pin 19 direct to the inverted latch output.<BR>
+Probably still needs a (1M) pull-up resistor on pin 19 to hold the 245<BR>
+in tristate during start-up because if pin 19 is left floating it may<BR>
+turn on the 245 at V+=1.2V and the motor current would prevent the V+<BR>
+from rising any higher. Consider using reverse biased (Ge?) diodes from<BR>
+the motor terminals to 0V and +V. In theory, when the 245 turns off,<BR>
+some of the stored (magnetic and kinetic) energy is dumped back into the<BR>
+cap through those diodes. <BR>
+<BR>
+What's in the "sensors,control circuits" box? Presumably photo diode<BR>
+stuff to figure out which motor(s) get fired next provide full turning<BR>
+and reverse drive capability. Shouldn't need any additional logic<BR>
+though. <BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+Justin wrote:<BR>
+<BR>
+> > I don't quite understand why the LED made all the difference (this is a<BR>
+> > case of orang-utan electonics :-), and am interested to find out, as the<BR>
+> > circuit is now _technically_ doing what I wanted it to do, but seems to<BR>
+> > be losing a fair bit of power to the drivers while not engaged, among<BR>
+> > other things (my assumption is still that I'm going about this in very<BR>
+> > much the wrong way).<BR>
+<BR>
+> > If I replace the LED with anything else (diode, photodiode, short,<BR>
+> > resistor, etc) it won't work. The amount of light falling on the LED<BR>
+> > affects things however (seems to change duration or cutoff of drive),<BR>
+> > which might turn out to be useful, but at the moment is not.<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

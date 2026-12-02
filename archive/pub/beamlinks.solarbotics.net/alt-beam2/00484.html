@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00484 [alt-beam] Re: What is the connection between current and torque?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00484</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Steven Bolt sbolt@&#8230;
+<BR><B>Date:</B> Tue, 16 Feb 1999 17:18:08 +0100 (CET)
+<BR><B>Subject:</B> [alt-beam] Re: What is the connection between current and torque?
+<BR>
+<BR>
+<BR>
+	On Tue, 16 Feb 1999, jim cardona wrote:<BR>
+<BR>
+> Increasing VOLTAGE to a DC motor will increase the motors speed. (only<BR>
+> applies to DC)<BR>
+> <BR>
+> There is no way to change the internal resistance of the motor, Therefore,<BR>
+> by changing current, you must mean that you want to add external resistors?<BR>
+> <BR>
+> What this will do is reduce the voltage at the motor terminals, which again,<BR>
+> will reduce the speed.<BR>
+> <BR>
+> The only way that I know to increase torque is to add some sort of reduction<BR>
+> mechanism to the shaft (reduction gears for example). An easy method that I<BR>
+> used was to run a rubber band from the motor shaft to a large wheel with a<BR>
+> groove in it. The motor was about 1000 RPM, so the wheel turned about 50<BR>
+> RPM. With a much increased torque.<BR>
+<BR>
+Actually, the starting torque of a reasonable motor does increase<BR>
+with current, and the internal resistance varies with the rpm.<BR>
+One has to take this into consideration when designing Solar Engine<BR>
+driven `bots, as they have to make the most of the limited charge<BR>
+in their storage caps. That's why the often used 2N3904 is not<BR>
+really an appropriate driver in most cases.<BR>
+<BR>
+A not untypical small recorder motor on my desk has a resistance of<BR>
+less than 10 ohms when stopped, which means that ideally switching<BR>
+2.5V to it will cause 250mA to pass through its windings. When it's<BR>
+running free, it uses just 20mA, indicating a `resistance' of 125<BR>
+ohms. A pager motor scores similar values and may actually use more<BR>
+than 20mA (up to 50mA) when running free.<BR>
+<BR>
+With a good storage cap in the usual range, a Solar Engine will<BR>
+dump most of its energy in the first fraction of a second. For part<BR>
+of that time, the motor isn't running. A high current is required<BR>
+to get it going, which the transistor driving it must be able to<BR>
+handle immediately and fully. The voltage over that transistor must<BR>
+drop like this:<BR>
+<BR>
+Vcap ----<BR>
+|<BR>
+|<BR>
+| (VCEsat is what remains over the transistor<BR>
+VCEsat |____ when it's fully conducting)<BR>
+0 ----------------<BR>
+<BR>
+And not like this:<BR>
+<BR>
+Vcap ---<BR>
+\<BR>
+\ <BR>
+\<BR>
+VCEsat \____<BR>
+0 ----------------<BR>
+<BR>
+Because in that case, some or most of the initial power `kick' is<BR>
+used to warm up the transistor.<BR>
+<BR>
+Now let's look at the characteristics of the 2N3904, as determined<BR>
+using a little tool I posted some time ago:<BR>
+<BR>
+Ic setting Ib Ic VCE<BR>
+<BR>
+2N3904 1 10uA 100uA 0.1<BR>
+2 50uA 1mA 0.1<BR>
+3 500uA 10mA 0.1<BR>
+4 5mA 100mA 0,24<BR>
+5 10mA 240mA 1.2<BR>
+<BR>
+Ib = base current, Ic = collector current, VCE = voltage between<BR>
+collector and emitter, and the settings 1 - 5 switch resistors<BR>
+between collector and Vcc from 47K downwards to 15 ohms. (The<BR>
+diagram is at <A HREF="http://www.xs4all.nl/~sbolt/Other/hFEmeter.gif)">http://www.xs4all.nl/~sbolt/Other/hFEmeter.gif)</A>
+<BR>
+<BR>
+We can see that the transistor is performing reasonably well up to<BR>
+setting 3, though base currents need to be rather high to get the<BR>
+VCE where we would like it for our applications (below 0.1V). At<BR>
+Ic setting 4, VCE rises no matter how high the base current, and at<BR>
+setting 5 it is clearly overloaded.<BR>
+<BR>
+But that small recorder motor wants a current higher than 100mA to<BR>
+accelerate from stop. So let's have a look at the BC337 (npn like<BR>
+the 2N3904; a good equivalent would be the 2N2219 or 2N2222):<BR>
+<BR>
+Ic setting Ib Ic VCE <BR>
+<BR>
+BC337-25 1 1uA 100uA < 0.1<BR>
+2 10uA 1mA 0.1<BR>
+3 100uA 10mA 0.1<BR>
+4 5mA 100mA 0.1<BR>
+5 10mA 300mA 0.3<BR>
+<BR>
+This transistor clearly has much less trouble achieving a low VCE.<BR>
+At Ic = 10mA it needs just 1/5 of the 2N3904's base current to do<BR>
+so, and saturation is easy to achieve at 300mA. Thus it will do a<BR>
+much better job accelerating a small motor from stop.<BR>
+<BR>
+Like the BC549C, the 2N3904 is clearly intended for very small<BR>
+collector currents. But it isn't as good as the 549C, as this<BR>
+table shows:<BR>
+<BR>
+Ic setting Ib Ic VCE<BR>
+<BR>
+BC549C 1 1uA 100uA < 0.1<BR>
+2 5uA 1mA < 0.1<BR>
+3 50uA 10mA < 0.1<BR>
+4 5mA 100mA 0,2<BR>
+5 10mA 240mA 1.2<BR>
+<BR>
+I also determined best hFE for all three transistors:<BR>
+<BR>
+BC549C: 570<BR>
+BC337-25: 250<BR>
+2n3904: 200<BR>
+<BR>
+The first two values are typical for these types. According to my<BR>
+tables, the BC549C should score between 420 and 800, the BC337-25<BR>
+between 160 and 400, and the 2N3904 between 100 and 300.<BR>
+Finally, the approximate US$ prices may be interesting:<BR>
+<BR>
+BC549C: $0.13<BR>
+BC337-25: $0.25<BR>
+2n3904: $0.15<BR>
+<BR>
+Best,<BR>
+<BR>
+Steve<BR>
+<BR>
+----------------------------------------------------------------------<BR>
+# sbolt@&#8230; # Steven Bolt # popular science monthly KIJK #<BR>
+----------------------------------------------------------------------<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

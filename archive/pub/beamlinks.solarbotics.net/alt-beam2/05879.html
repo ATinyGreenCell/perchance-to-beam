@@ -1,0 +1,263 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05879 [alt-beam] Re: blinking bicore</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05879</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Richard Piotter richfile@&#8230;
+<BR><B>Date:</B> Wed, 25 Aug 1999 17:57:47 -0500
+<BR><B>Subject:</B> [alt-beam] Re: blinking bicore
+<BR>
+<BR>
+<BR>
+	No LEDs (to save power), one motor, driven by the 240 chip that also<BR>
+holds the bicore.<BR>
+<BR>
+I then basicly attach it to the PM1 solar engine. It uses a MAXON motor<BR>
+that I got from MECI. I'll have to get the materials for the PM1 though.<BR>
+I don't have anything CLOSE to that size. Well, Maybe later on. It runs<BR>
+so nice off batteries now! :)<BR>
+<BR>
+<BR>
+JVernonM@&#8230; wrote:<BR>
+> <BR>
+> In a message dated 8/25/99 10:08:14 AM Eastern Daylight Time,<BR>
+> richfile@&#8230; writes:<BR>
+> <BR>
+> > I too would like to solarize a bicroe based robot. I've got now<BR>
+> > expirience with solar powered bicore devices. I realy have no clue what<BR>
+> > kind of capacitor is ideal, or if the bicore recieves power at all times<BR>
+> > and only the motor uses the cap, or what??? I simply have never done<BR>
+> > this before. if anyone has recomendations as to how the SE and Bicore<BR>
+> > are connected, please, do tell!<BR>
+> This is fairly simple and straight forward. To get LEDs to blink at night,<BR>
+> hook a D1 power outlets to the Bicore power inputs. Hook your LEDs to the<BR>
+> Bicore motor outputs and you are in bidnez. Use a 1F gold cap for about an<BR>
+> hour of blinking. Use the HC chip. If you are running in the daylight, then<BR>
+> substitute a PM1 for the D1. Hook it to your Master Bicore power leads. That<BR>
+> would work for a 2 motor Master slave walker, but I'm not sure of the best<BR>
+> configuration for 3 or more motor designs. That sounds like a question for<BR>
+> the Wilfmiester. Don't forget those motor drivers.<BR>
+> By the way, I just got 2 Chloroplast Solar Engine PCBs in the mail today.<BR>
+> Sleek and black. I'm gonna try switching them out for the PM1, which I've<BR>
+> always had trouble getting to run anything with more torque than a pager or<BR>
+> Walkman motor. Adjustable trigger level and a uC reserve of 5 volts, I can't<BR>
+> wait to start building. Thanks Craig!<BR>
+> Jim<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter<BR>
+richfile@&#8230;<BR>
+<BR>
+The Richfiles Robotics & TI web page:<BR>
+<A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+For the BEAM Robotics list:<BR>
+BEAM Robotics Tek FAQ<BR>
+<A HREF="http://people.ne.mediaone.net/bushbo/beam/FAQ.html">http://people.ne.mediaone.net/bushbo/beam/FAQ.html</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	5880	Thu, 26 Aug 1999 15:14:46 +0000	[alt-beam] Re: Newbie question	beam <beam@&#8230;>	"Ben Hitchcock" <beh01@&#8230;>	Hi,<BR>
+<BR>
+>From: mr_squishee@&#8230;<BR>
+>Hi,<BR>
+>I'm new to BEAM and stuff like this in general and what I wanted to<BR>
+>know is, How do you reverse a motor?<BR>
+>Thanks,<BR>
+>Steven M<BR>
+<BR>
+You simply reverse the connections to the motor. This makes it spin<BR>
+backwards. <BR>
+<BR>
+Here's an article I wrote a while ago about the H-bridge:<BR>
+<BR>
+------------------------------------------------------------------<BR>
+The H-Bridge<BR>
+Ben Hitchcock 13/12/98<BR>
+------------------------------------------------------------------<BR>
+<BR>
+The basic problem is this: We have a robot that loves to run around, seek<BR>
+out light, run away from walls and cause havoc with the sanity of any<BR>
+household pets. The only problem is that as soon as the poor little robot<BR>
+runs headlong into a wall, it is trapped. Then the pets have a field day<BR>
+dancing around and proclaiming loudly to the world that they have caught a<BR>
+new and interesting species of bug!<BR>
+What we need is some way to make the robot back up, to really show the cat<BR>
+who's boss. Unfortunately it takes more than one extra transistor. In<BR>
+fact, it needs four.<BR>
+<BR>
+The way it works is simple. Simply reverse the supply to the motor, and it<BR>
+will spin backwards. So let's start with the basic motor driver circuit:<BR>
+<BR>
++ volts rail --------------------------------------o---------<BR>
+| <BR>
+| <BR>
+Motor <BR>
+| <BR>
+| <BR>
+n R1<BR>
+p----/\/\/\---- input<BR>
+N <BR>
+| <BR>
+0 volts rail --------------------------------------o---------<BR>
+<BR>
+When the input is high, the motor will spin. So how can we make the supply<BR>
+reverse itself? We need to put a ground connection on the wire that now has<BR>
+the positive voltage, and a + voltage on the place where the ground is now.<BR>
+<BR>
+The + part is easy, but the 0 volts is a bit harder: if we were to just put<BR>
+0 volts on the part above the motor, we would blow up our power supply. So<BR>
+we need another transistor thus:<BR>
+<BR>
++ volts rail --------------------------------------o---------<BR>
+| <BR>
+P R2<BR>
+n----/\/\/\---- input1<BR>
+p <BR>
+| <BR>
+Motor <BR>
+| <BR>
+| <BR>
+n R1<BR>
+p----/\/\/\---- input2<BR>
+N <BR>
+| <BR>
+0 volts rail --------------------------------------o---------<BR>
+<BR>
+So now to turn the motor on, we put a low on input 1, and a high on input 2.<BR>
+<BR>
+But back to the problem: how do we reverse the motor? It takes two more<BR>
+transistors. Here I will draw the motor sideways to make the drawing<BR>
+easier:<BR>
+<BR>
++ volts rail -----------------------o---------------o---------<BR>
+| | <BR>
+R3 P P R2<BR>
+input 3 --/\/\/---n n----/\/\/\---- input1<BR>
+p p <BR>
+| | <BR>
+o------Motor----o <BR>
+| | <BR>
+| | <BR>
+R4 n n R1<BR>
+input 4 --/\/\/---p p----/\/\/\---- input2<BR>
+N N <BR>
+| | <BR>
+0 volts rail -----------------------o---------------o---------<BR>
+<BR>
+Where the capital letters represent the emitter of the transistor.<BR>
+(See how the diagram looks sort of like a capital H? Try squinting at it!)<BR>
+<BR>
+To make the motor spin, we need to turn two transistors on. Let's pick<BR>
+input 1 and input 4. Now the current will flow through the transistor on<BR>
+the top right hand side, flow right to left through the motor, and then flow<BR>
+down through the transistor on the bottom left of the diagram. This means<BR>
+that input 1 must be low, and input 4 must be high before anything will<BR>
+happen. Now, to get the motor to spin the other way, we need to make the<BR>
+current flow in the opposite direction: left to right. <BR>
+<BR>
+We do this by switching on the transistor on the top left, and also the<BR>
+bottom right. <BR>
+<BR>
+An interesting problem arises here: what if the transistors at input 1 and<BR>
+input 2 are both on at the same time? The current will flow down through<BR>
+the first transistor, through the second, and out to ground with no load<BR>
+being driven.<BR>
+<BR>
+This is bad. <BR>
+<BR>
+This is very bad. <BR>
+<BR>
+If your battery is large, you might watch your transistors explode, if R1<BR>
+and R2 are low enough. If it isn't large, you might see the battery itself<BR>
+explode. This is definitely not recommended - so here is a solution:<BR>
+<BR>
++ volts rail -----------------------o---------------o---------<BR>
+| | <BR>
+R3 P P R2<BR>
+.--/\/\/---n n----/\/\/\--.<BR>
+| p p |<BR>
+| | | |<BR>
+| o------Motor----o |<BR>
+| | | |<BR>
+| | | |<BR>
+| R4 n n R1 |<BR>
+input 1 ----o--/\/\/---p p----/\/\/\--o-- input2<BR>
+N N <BR>
+| | <BR>
+0 volts rail -----------------------o---------------o---------<BR>
+<BR>
+Now, if the inputs are driven by CMOS logic (Or most other types of logic)<BR>
+then you will never see your H-bridge smoke. You just pretend that the<BR>
+inputs are the motor terminals: you make one high and the other low to make<BR>
+the motor spin, and reverse them to make the motor spin in the other<BR>
+direction.<BR>
+If both are at the same level, then nothing will happen.<BR>
+<BR>
+You can use CMOS chips to drive motors directly - two examples are the<BR>
+74HC245 and the Z-bridge (I forget which chip that is). Anyway, here we are<BR>
+being really naughty and just using normal logic chips to drive loads that<BR>
+they weren't designed for. You can be tricky and use lots of gates to drive<BR>
+the same input, so your motor can use a higher current than any one gate can<BR>
+provide. This practice is often useful when you have a small motor, but for<BR>
+anything larger than a pager motor you are often better off with an<BR>
+H-bridge.<BR>
+<BR>
+You can find some other articles of mine at:<BR>
+<A HREF="http://wollongong.apana.org.au/~ben/info">http://wollongong.apana.org.au/~ben/info</A>
+<BR>
+<BR>
+Ben Hitchcock<BR>
+<BR>
+ <BR>
+	<BR>
+	5881	Wed, 25 Aug 1999 18:08:58 -0600	[alt-beam] Re: blinking bicore	beam@&#8230;	Craig Maynard <cybug@&#8230;>	No problem, Jim... If anyone else wants one, just email me!<BR>
+<BR>
+Craig<BR>
+<BR>
+JVernonM@&#8230; wrote:<BR>
+> <BR>
+> In a message dated 8/25/99 10:08:14 AM Eastern Daylight Time,<BR>
+> richfile@&#8230; writes:<BR>
+> <BR>
+> > I too would like to solarize a bicroe based robot. I've got now<BR>
+> > expirience with solar powered bicore devices. I realy have no clue what<BR>
+> > kind of capacitor is ideal, or if the bicore recieves power at all times<BR>
+> > and only the motor uses the cap, or what??? I simply have never done<BR>
+> > this before. if anyone has recomendations as to how the SE and Bicore<BR>
+> > are connected, please, do tell!<BR>
+> This is fairly simple and straight forward. To get LEDs to blink at night,<BR>
+> hook a D1 power outlets to the Bicore power inputs. Hook your LEDs to the<BR>
+> Bicore motor outputs and you are in bidnez. Use a 1F gold cap for about an<BR>
+> hour of blinking. Use the HC chip. If you are running in the daylight, then<BR>
+> substitute a PM1 for the D1. Hook it to your Master Bicore power leads. That<BR>
+> would work for a 2 motor Master slave walker, but I'm not sure of the best<BR>
+> configuration for 3 or more motor designs. That sounds like a question for<BR>
+> the Wilfmiester. Don't forget those motor drivers.<BR>
+> By the way, I just got 2 Chloroplast Solar Engine PCBs in the mail today.<BR>
+> Sleek and black. I'm gonna try switching them out for the PM1, which I've<BR>
+> always had trouble getting to run anything with more torque than a pager or<BR>
+> Walkman motor. Adjustable trigger level and a uC reserve of 5 volts, I can't<BR>
+> wait to start building. Thanks Craig!<BR>
+> Jim<BR>
+<BR>
+ <BR>
+	<BR>
+	5882	Wed, 25 Aug 1999 17:16:47 -0700	[alt-beam] Newbie question	alt-beam@eGroups.com	mr_squishee@&#8230;	Hi,<BR>
+I'm new to BEAM and stuff like this in general and what I wanted to<BR>
+know is, How do you reverse a motor?<BR>
+Thanks,<BR>
+Steven M<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

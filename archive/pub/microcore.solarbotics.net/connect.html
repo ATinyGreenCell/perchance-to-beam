@@ -1,0 +1,197 @@
+<!-- AWS SiteStats -->
+<script><!--
+if(!window.BeginTimer) BeginTimer=new Date();
+//--></script>
+<!-- AWS SiteStats -->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"><HTML><HEAD>   <TITLE>Microcore Leg Interfacing</TITLE>   <META NAME="Author" CONTENT="andrew miller">   <META NAME="GENERATOR" CONTENT="Mozilla/3.01b1Gold (Win95; I) [Netscape]"></HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF">
+<div align="left"><i><font color="#000000"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="5">MicroCore 
+  - </font><font face="Verdana, Arial, Helvetica, sans-serif" size="3">Leg Interfacing</font></b></font></i></div>
+<HR SIZE=5 WIDTH="100%" align="left">
+<div align="left"><i><font color="#000000"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2">This 
+  section covers connecting the Nv net to the Muscles, in this case that means 
+  motors. What follows is a Low Current solution. High current motors and drives 
+  present a whole new set of problems that, trust me, you don't want to deal with 
+  right now. Besides, the MicroCore does it's best when driving through a Low 
+  gain system. </font></b></font></i></div>
+<HR SIZE=5 WIDTH="100%" align="left">
+<div align="left">
+  <p>&nbsp;</p>
+  <p><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><b>1: 
+    Rethinking the NV net: </b></font> </font> </p>
+  <UL>
+    <font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">By 
+    now you should have familiarized yourself with the basic 6 NV MicroCore circuit. 
+    But a little math and you'll notice that with two motors and two directions 
+    each 4 Nv's would seem appropriate. For basic walking functionality 4 of the 
+    6 available NV's are needed in a two motor walker (although 6 makes for a 
+    whole new set of behaviors), so rebuild the basic circuit so you get this....</font></font> 
+    <font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><IMG SRC="images/4nv.gif" HEIGHT=32 WIDTH=49></font></font> 
+    <font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Have 
+    no fear the other two NV's will be useful later...</font></font> 
+  </UL>
+</div>
+<TR> 
+  <TD> 
+    <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><b>2: 
+      The ALS245 Driver:</b> </font> </font> 
+      <UL>
+        <table width="630" border="0" cellspacing="3" cellpadding="3">
+          <tr> 
+            <td><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">The 
+              74ALS245 is an Octal bus transceiver designed for data transmission. 
+              Well, &quot;screw em&quot; we are gonna use it to drive Motors. 
+              If you've chosen you Motor/Gear combination properly then this won't 
+              be a problem. If you dig Up a TTL data book you'll see that the 
+              245 has 8 bi-directional non-inverting amplifiers each capable of 
+              driving 50mA, a direction pin (Dir)for selecting which way through 
+              the chip and an enable pin (E). If you tie the Dir pin to +ve and 
+              the E pin to -ve you can essentially think of the chip as 8 active 
+              drivers going from left to right like this graphic... .A data book 
+              will show you more but for the purposes of driving your legs this'll 
+              do...... The ALS version has been found to be the best for current, 
+              feedback etc... CMOS such as HCT, HC, C will work but they loose 
+              a little in the feedback. They do consume less parasitic power so 
+              for solar apps they are the better choice..... If you are building 
+              a battery walker use ALS were ever you can and Contrary to what 
+              some people will tell you you can still get them.... try <a href="http://www.digikey.com" target="_blank">DIGI-KEY</a> 
+              </font></font></td>
+            <td><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"> 
+              &nbsp;&nbsp; <img src="images/245_1.gif" alt="als 245" height=293 width=180></font></font></td>
+          </tr>
+        </table>
+        <p><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"> 
+          </font></font></p>
+        <p><font color="#000000"></font> </p>
+      </UL>
+    </div>
+  </TD>
+</TR>
+<TR> 
+  <TD> 
+    <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><b>3: 
+      Ganging up for Current </b></font> </font> </div>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">If 
+        you've tested your motors you probably find that they need a little more 
+        than 50mA to anything useful. And </font></font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">with 
+        a little math you'll see that there are 2 drivers available for each NV 
+        so gang them together like so....</font></font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><IMG SRC="images/245_2.gif" ALT="double drives" HEIGHT=135 WIDTH=432></font></font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">The 
+        result is four drives capable of 100mA each. Good but not great....</font></font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">So 
+        if you need more, double your output by stacking a few chips...</font></font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><IMG SRC="images/245_3.gif" ALT="double chips" HEIGHT=119 WIDTH=167></font></font></div>
+    </DD>
+  </TD>
+</TR>
+<TR> 
+  <TD> 
+    <div align="left">
+      <p>&nbsp;</p>
+      <p><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><b>4: 
+        The connection </b></font> </font> </p>
+    </div>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">So 
+        now you have a 4 NV loop set up and a 4 channel driver set up. The next 
+        step is to glue em together and add</font></font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">the 
+        motors. Kind of like so...</font></font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><IMG SRC="images/conection.gif" ALT="Connection" HEIGHT=288 WIDTH=144></font></font></div>
+    </DD>
+  </TD>
+</TR>
+<TR> 
+  <TD> 
+    <div align="left">
+      <p>&nbsp;</p>
+      <p><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><b>5: 
+        Power Up </b></font> </font> </p>
+    </div>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Power 
+        on the whole thing, stabilize the loop (one process),and you should get 
+        <A HREF="walk1.html">This....</A>(120K animation)</font></font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">If 
+        things aren't right change the motor polarity on one of the motors and 
+        it should work.</font></font></div>
+    </DD>
+  </TD>
+</TR>
+<TR> 
+  <TD> 
+    <div align="left">
+      <p>&nbsp;</p>
+      <p><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><b>6: 
+        </b></font> </font> <b><font color="#000000"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><A HREF="convergance.html">Tuning 
+        for a walking Gate...</A> </font></font></b></p>
+    </div>
+  </TD>
+</TR>
+</BODY></HTML>
+<!-- AWS SiteStats -->
+<script><!--
+ var jv=1.0;
+//--></script>
+<script language=Javascript1.1><!--
+ jv=1.1;
+//--></script>
+<script language=Javascript1.2><!--
+ jv=1.2;
+//--></script>
+<script language=Javascript1.3><!--
+ jv=1.3;
+//--></script>
+<script language=Javascript1.4><!--
+ jv=1.4;
+//--></script>
+<script><!--
+ function SiteStats(){
+  var t=new Date();
+  t=t.getTime();
+  var isNN4=(document.layers)?true:false;
+  var isCSS=(document.all)?true:false;
+  var i='i='+((t%1000000)*10000+1430)+';';
+  var l='l='+(t-BeginTimer.getTime())+';';
+  var t='t='+Math.floor(t/1000)+';';
+  var b='b='+(isCSS?(document.body.clientWidth+'x'+document.body.clientHeight):isNN4?(innerWidth+'x'+innerHeight):'')+';';
+  var s='s='+(isCSS||isNN4?(screen.width+'x'+screen.height):'')+';';
+  var c='c='+(isCSS||isNN4?screen.colorDepth :'')+';';
+  var j='j='+jv+';'
+  var o='o='+BeginTimer.getTimezoneOffset()+';';
+  var r='r='+escape(document.referrer)+';';
+  var y='http://vsim.freeservers.com/cgi-bin/sitestats.gif?';
+  var u=y+i+l+t+b+s+c+j+o+r;
+  document.cookie='SS'+i+';Path=/;Domain=vsim.freeservers.com;';
+  if(jv>=1.1) { var I=new Image(1,1);  I.src=u; }
+  else document.writeln('<img src='+u+' width=1 height=1>');
+  if(jv>=1.1){
+   var f='var e=new Date();e=e.getTime()-BeginTimer.getTime();var I=new Image(1,1);I.src="'+u+'e="+e+";";';
+   window.onunload=new Function(f);
+   setTimeout('alive1430("'+(y+i)+'")',0x249F0);
+  }
+ }
+ function alive1430(u){
+  var e=new Date();var I=new Image(1,1); I.src=u+'alive=1;t='+e.getTime(); setTimeout('alive1430("'+u+'")',0x249F0);
+ }
+ SiteStats();
+//--></script><noscript></noscript>

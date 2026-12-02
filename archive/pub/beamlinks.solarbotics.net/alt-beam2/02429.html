@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02429 [alt-beam] Slave BiCore operation</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02429</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Sat, 17 Apr 1999 11:03:58 -0700
+<BR><B>Subject:</B> [alt-beam] Slave BiCore operation
+<BR>
+<BR>
+<BR>
+	<BR>
+content-type: text/plain<BR>
+<BR>
+Hello to all BiCore fans,.<BR>
+<BR>
+I wrote this description of the operation of a slave BiCore a little while<BR>
+ago but forgot to post it. I know that some readers already know this stuff<BR>
+but I thought you might enjoy reading it and especially the surprise ending<BR>
+in the next post. <BR>
+<BR>
+The attached GIF of a Master-Slave BiCore shows the relevant waveforms. The<BR>
+description of the master BiCore was previously posted. Because of the<BR>
+symmetry of circuit operation, the waveforms on the bottom side of the<BR>
+circuit would be identical but "upside/down". <BR>
+<BR>
+In normal operation the familiar Slave BiCore is a kind of complementary Nu<BR>
+Neuron with feedback.<BR>
+<BR>
+Assume a stable condition where: <BR>
+<BR>
+The outputs of the master are 1 and 0,<BR>
+the inputs of the slave are 1 and 0,<BR>
+the outputs of the slave are 0 and 1.<BR>
+<BR>
+Therefore the voltage across the slave coupling resistors (Vsr) = 0V and the<BR>
+voltage across the slave capacitors (Vsc) = 0V. Now assume the master BiCore<BR>
+has just flipped it's bits. <BR>
+<BR>
+The master outputs are now 0 and 1,<BR>
+the slave inputs are still 1 and 0,<BR>
+the slave outputs are still 1 and 0.<BR>
+<BR>
+Therefore Vsr=Vcc and Vsc=0V and the slave capacitors start to charge /<BR>
+discharge through the "coupling" resistors. So far, no different from two Nu<BR>
+neurons (integrators) delaying a step input by their RC time constant :<BR>
+<BR>
+The slave inputs 1 and 0 charge towards opposite values and when either of<BR>
+the slave inputs reaches the switching threshold at approximately 1/2 Vcc,<BR>
+the corresponding slave output starts to switch from 1 or 0 to 0 or 1. Now<BR>
+feedback occurs, which is quite different from the Nu neuron and more like a<BR>
+Nv neuron:<BR>
+<BR>
+When the first output changes, this change is capacitively coupled into the<BR>
+other slave input and causes that input, already near 1/2 Vcc to cross it's<BR>
+threshold which in turn causes the second output to change, which is<BR>
+capacitively coupled into the first input. The second RC node with the<BR>
+larger time constant plays no role in the timing of the slave BiCore and<BR>
+the RC components can be eliminated. This positive feedback results in an<BR>
+rapid voltage change at both slaves input towards the value as the<BR>
+corresponding master outputs. During this rapid change, each slave<BR>
+capacitor charge is "dumped" through the slave input protection diodes so<BR>
+that the voltage across the caps and resistors rapidly changes to 0V. At<BR>
+that point the following stable condition exists: <BR>
+<BR>
+The master outputs are 0 and 1,<BR>
+the slave inputs are 0 and 1,<BR>
+the slave outputs are 1 and 0<BR>
+Vsr = 0V and Vsc = 0V<BR>
+<BR>
+The process repeats when the master BiCore again flips it's bits in the<BR>
+opposite direction.<BR>
+<BR>
+The formula for the delay time of a 74HC/ACxx Slave BiCore is approximately<BR>
+0.7RC.<BR>
+<BR>
+The time constant of the master BiCore is much trickier to calculate<BR>
+especially when components are closely matched since the switching threshold<BR>
+is close to 0V across the suspended resistor (ie on the flat part of the<BR>
+exponential discharge curve). This is what makes the master BiCore time<BR>
+constant long for a given RC and quite sensitive to preemptive triggering by<BR>
+"feedback" from the load. A rule of thumb used for determining the 74HC/AC04<BR>
+or 74HC/AC240 type master BiCore time constant is approximately 1.4RC. Based<BR>
+on the requirement for 90 degree phase delay between Master and Slave<BR>
+BiCores the same RC components can be used in both. The 90 degree phase<BR>
+shift means that the Slave BiCore output changes occur half way in time<BR>
+between the Master BiCore output changes. <BR>
+<BR>
+enjoy<BR>
+<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+> <<MSBICO.gif>> <BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR>
+<BR>
+<BR>Attachment: <A HREF="images/02429a.gif">MSBICO.gif</A>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

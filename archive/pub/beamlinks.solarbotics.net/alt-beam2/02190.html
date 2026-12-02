@@ -1,0 +1,99 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02190 [alt-beam] Re: H-Bridge</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02190</CENTER></H2>
+<BR>
+<BR><B>To:</B> Ben Hitchcock beh01@&#8230;
+<BR><B>From:</B> Steven Bolt sbolt@&#8230;
+<BR><B>Date:</B> Sat, 10 Apr 1999 14:37:24 +0200 (CEST)
+<BR><B>Subject:</B> [alt-beam] Re: H-Bridge
+<BR>
+<BR>
+<BR>
+	On Sat, 10 Apr 1999, Ben Hitchcock wrote:<BR>
+<BR>
+> You need to use transistors that can handle the current (obviously!), and<BR>
+> you also need to give them enough base current for them to work properly.<BR>
+<BR>
+That's correct, but...<BR>
+<BR>
+> For example, if I were to use a transistor with a gain of 100, I would need<BR>
+> to give it at least 2 mA of base current to get 200 mA flowing in the motor.<BR>
+<BR>
+...The gain (hFE) you see in a table is often the max. in ideal<BR>
+circumstances, and is not equal to what you get if you need to<BR>
+saturate (fully switch on) a transistor against a sizeable<BR>
+collector-emitter current. What you need to know for H-bridge use<BR>
+is the base current you must supply to get minimal voltage drop<BR>
+across collector and emitter (VCE). For instance:<BR>
+<BR>
+Ib Ic VCE gain<BR>
+<BR>
+BC337-25 1uA 100uA < 0.1 100<BR>
+10uA 1mA 0.1 100<BR>
+100uA 10mA 0.1 100<BR>
+5mA 100mA 0.1 20<BR>
+10mA 300mA 0.3 30<BR>
+<BR>
+Which compares with:<BR>
+<BR>
+Ib Ic VCE gain<BR>
+<BR>
+2N3904 10uA 100uA 0.1 10<BR>
+50uA 1mA 0.1 20<BR>
+500uA 10mA 0.1 20<BR>
+5mA 100mA 0.24 20<BR>
+10mA 240mA 1.2 --<BR>
+<BR>
+And:<BR>
+<BR>
+Ib Ic VCE gain<BR>
+<BR>
+BC549C 1uA 100uA < 0.1 100<BR>
+5uA 1mA < 0.1 200<BR>
+50uA 10mA < 0.1 200<BR>
+5mA 100mA 0.2 20<BR>
+10mA 240mA 1.2 --<BR>
+<BR>
+<BR>
+The best hFE of the actual transistors used in this test was:<BR>
+<BR>
+BC337-25: 250<BR>
+2n3904: 200<BR>
+BC549C: 570<BR>
+<BR>
+> Since most 74HC chips don't give out more than a few mA,<BR>
+<BR>
+This depends on Vcc and temperature. At 4.5V supply, a normal high<BR>
+output will drop about 0.2V when sourcing 4mA, and a normal low<BR>
+output will rise about 0.2V when sinking 4mA. But if Vcc comes down<BR>
+to 3V or the temperature goes up, you're soon looking at about half<BR>
+that performance.<BR>
+<BR>
+> None of my robots need 200 mA, so I'm pretty safe with my BC337<BR>
+> and BC327's.<BR>
+<BR>
+Perhaps the best you can find, especially the BC337-40 and BC327-40.<BR>
+<BR>
+Best,<BR>
+<BR>
+Steve<BR>
+<BR>
+----------------------------------------------------------------------<BR>
+# sbolt@&#8230; # Steven Bolt # popular science monthly KIJK #<BR>
+----------------------------------------------------------------------<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

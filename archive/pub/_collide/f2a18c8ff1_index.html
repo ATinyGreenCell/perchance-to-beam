@@ -1,0 +1,195 @@
+<HTML>
+<HEAD>
+<TITLE>High Efficiency 12V White LED Driver</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>High Efficiency 12V White LED Driver</H1>
+Power this project from sunlight with a
+<a href="http://www.cirkits.com/">CirKits</a>
+solar power circuit board kit.
+<br>
+Other LED lamp circuits can be seen at
+<a href="http://www.solorb.com/elect/solarcirc/">FC's Solar Circuits</a>.
+<p>
+
+<img src="DC2DC-8ledprotoA.jpg">
+<p>
+<img src="DC2DC-10LEDa.jpg">
+<p>
+<HR>
+
+
+<H2>High Efficiency 12V White LED Driver</H2>
+
+(C) G. Forrest Cook February 3, 2006
+
+
+<h3>Introduction</h3>
+
+<p>
+DC powered LED lighting circuits can vary from trivial
+single LEDs with series resistors and LEDs with simple analog current
+regulators to more complicated switching power supply circuits such as
+this project.
+There is a tradeoff between simplicity and circuit capabilities.
+This more complex circuit adds features such
+as regulated light level across a wide range of input voltages
+and automatic circuit shutoff on low input voltage.
+<p>
+
+</p>
+By using a high frequency switching regulator, the power loss associated with
+the current dropping resistors found in simpler circuits is reduced.
+This offsets the power consumed by the circuit's active parts.
+This circuit can power 10 white LEDs at 24mA of current with only 98mA
+of input supply current when running on 12V DC.
+The LED intensity is fully regulated across the entire operating voltage range.
+</p>
+
+<p>
+This circuit was inspired by F. Garcia's IR LED video illumination
+circuit, published in the July 2001 edition of Nuts and Volts magazine.
+I modified the LED count and feedback circuit, and added the important
+low voltage shutdown feature which prevents the LM3578 regulator from
+self-destructing when the supply voltage drops below 10V.
+</p>
+
+
+<h3>Specifications</h3>
+
+<pre>
+Power Requirements:
+Operating Voltage: 10-18V DC
+Operating Current: 98mA @ 12V DC (10 LEDs)
+Current at low voltage shutoff point: 5mA
+</pre>
+
+
+<h3>Theory</h3>
+
+<p>
+This circuit drives a string of ten white LEDs.
+The LEDs are wired in series and are powered by a current-regulated
+step-up switching power supply circuit.
+</p>
+
+<p>
+The LM3578 switching regulator and its associated inductor, 1N5819 schottky
+diode, and 100uF 50V capacitor step the 12V power supply up to a higher DC
+voltage.  The voltage is approximately 3.7 X the number of LEDs.
+The 4.7 ohm resistor on the cathode end of the LED string develops
+a voltage that is proportional to the current through the LEDs.
+This voltage is amplified by half of the LM358 op-amp which sends
+a negative feedback signal through a 4.7K resistor back to the LM3578.
+The 36K op-amp feedback resistor sets the LED series current to approximately
+24mA.
+Not all general purpose op-amps will work in this circuit, the LM358 is
+used because it can operate from a single-rail power supply with both input
+pins near 0V.
+</p>
+
+<p>
+The other half of the LM358 (pins 1,2,3) is wired as a 10V voltage comparator.
+The 1N5231 zener diode and 10K series resistor produces a steady 5V on
+pin 2 of the LM358.  The two 100K resistors on pin 3 of the LM358 divide
+the power supply voltage in half.
+If the supply voltage drops below 10V the output of the LM358 goes low and
+pulls pin 2 of the LM3578 down through a 1N5819 schottky diode,
+causing the LM3578 to shut down.
+A schottky diode, with it's lower forward voltage drop, is required here in
+order for the LM3578 pin 2 voltage to go low enough to disable the circuit.
+Without the low voltage shutdown circuit, the LM3578 current will increase
+as the supply voltage decreases until the IC self-destructs.
+</p>
+
+<p>
+The 2.2M resistor across the LM358 produces a hysteresis effect for the
+low voltage shutoff.
+The circuit turns off about .25V below where it turns back on, this prevents
+oscillation around the shutoff threshold.
+When operated below the low voltage shutoff point, the circuit will consume
+about 5mA of current.
+</p>
+
+<p>
+An interesting characteristic of this circuit is that it acts as a
+negative resistance at the power supply terminals.  As the supply voltage is
+increased, the current will drop.  The total power consumption stays
+nearly even across changing input voltage conditions.
+</p>
+
+<h3>Use</h3>
+
+<p>
+Connect the circuit to a 12V DC power supply such as a solar-charged
+lead acid battery.  The light level will remain constant until the battery
+voltage drops below 10V, then the light will shut off.
+The circuit consumes a minimal amount of power.
+</p>
+
+<p>
+It is possible to vary the number of white LEDs in this circuit
+from 8 to 12, as the LED count goes up, so does the regulator's output
+voltage and input current.
+The maximum numer of white LEDs that the LM3578 IC can drive is twelve.
+If you are driving lower voltage LEDs such as 1.4V IR, red or
+amber parts, the series string can have up to 30 LEDs.
+</p>
+
+<h3>Parts</h3>
+<pre>
+1X LM3578AN switch-mode voltage regulator IC
+1X LM358P dual op-amp
+1X 1N5231 5V zener diode
+2X 1N5819 schottky diodes
+10X high intensity 25mA white LEDs
+1X 100uF 25V electrolytic capacitor
+1X 100uF 50V electrolytic capacitor
+1X 100nF 50V ceramic or MLCC capacitors
+1X 2nF 50V ceramic or MLCC capacitor
+2X 1nF 50V ceramic or MLCC capacitors
+1X 22pF ceramic disc capacitor
+1X 0.3 ohm 1/4 W resistor (Substitutes: 3X 1 ohm or 2X 0.62 ohm 1/4W resistors in parallel)
+1X 4.7 ohm 1/2W resistor
+2X 4.7K 1/4W resistors
+1X 10K 1/4W resistor
+1X 36K 1/4W resistor
+2X 100K 1/4W resistors
+1X 220K 1/4W resistor
+1X 2.2M 1/4W resistor
+1X 1mH 200mA switching power supply inductor
+    Inductors that are known to work: 
+      Mouser part 851-CDRH74NP-102MC (Sumida SMD)
+      Digi-Key part TKS3504CT-ND (Toko 875FU-102M=P3)
+</pre>
+<HR>
+<a href="http://www.solorb.com/elect/ledcirc/"><b>Back</b></a> 
+to FC's LED Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

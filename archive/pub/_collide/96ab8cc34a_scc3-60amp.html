@@ -1,0 +1,160 @@
+<HTML>
+<HEAD>
+<TITLE>60 Amp Modification for the SCC3-d1 12 Volt Solar Charge Controller</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>60 Amp Modification for the SCC3-d1 12 Volt Solar Charge Controller</H1>
+
+A <a href="http://www.cirkits.com/scc3/"><b>kit</b></a>
+for the standard 20 Amp SCC3-d1 circuit board used in this
+project is available from
+<a href="http://www.cirkits.com/"><b>CirKits</b></a>.
+<p>
+
+<img src="scc3d160Amp.jpg" alt="SCC3 60 Amp Modification Schematic">
+<p>
+<img src="scc3-60amp1.jpg" alt="SCC3 60 Amp Modification Photo">
+
+<H2>60 Amp Modification for the SCC3-d1 12 Volt Solar Charge Controller</H2>
+<br>
+(C) 2011, G. Forrest Cook
+
+<h3>Introduction</h3>
+
+This article describes modifications that can be made to the 20 Amp 12V
+<a href="http://www.solorb.com/elect/solarcirc/scc3/">
+SCC3 solar charge controller</a> to allow operation at up to 60 Amps.
+Each pair of IRF4905 MOSFET and 20L15T diode can handle 20 amps
+of current.  The circuit can be built to handle 40 amps (2 pairs),
+60 amps (3 pairs) and 80 amps (4 pairs).
+<p>
+
+These modifications should be performed by someone with a fair level
+of electronics skills, they involve tracing signals on a circuit board,
+detailed soldering work and mechanical work.  The high currents involved
+in this project can cause risk of burns and fire hazards, protective
+over-current devices should always be used.
+<p>
+
+This circuit has been field-tested for more than a year in an off-grid
+house, it will work reliably if it is done correctly.
+
+<h3>SCC3 board modifications</h3>
+
+A few changes need to be made to the SCC3-d1 circuit board.  Note that
+the board in the photo is an earlier SCC3-c1 board that has been modified
+to the SCC3-d1 schematic.  The charge current switch components Q2 and D1
+need to be removed from the SCC3 board, if you are starting with an
+assembled SCC3, it is best to just unscrew both of these parts and clip
+the leads off where they meet the board.
+<p>
+
+The MOSFET driver circuit needs to be modified from the original SCC3
+design.  The Q1 collector
+resistor R18 should be changed to 100 ohms and R14 should be removed.
+Two new transistors, a 2N3904 and a 2N3906 need to be added, along with
+four resistors as shown in the schematic.  This change improves the
+current-handling capacity of the MOSFET driver to create faster
+rise and fall times on the MOSFET gate signal.  The MOSFET driver
+parts were assembled on the bottom of the SCC3 board, they are not
+visible in the photo.
+
+<p>
+
+At the 60 amp level, it is important to mount the SCC3 thermistor
+in thermal contact with the battery, this connection is is visible in the
+photo as a red/black twisted pair.  A 2 pin connector and matching header
+were used to allow easy removal of the thermistor wires.
+
+<h3>Off-Board Transistors and Diodes</h3>
+
+Three pairs of IRF4905 MOSFET transistors and 20L15T Schottky diodes
+need to be installed on a large aluminum heat sink.  These parts should
+be insulated from the aluminum heat sink by using thermally conductive
+insulators (amber rectangles in the photo) and plastic shoulder washers.
+Heat sink grease should be used on both sides of the insulators to insure
+good heat transfer.  Before wiring these parts, check the electrical
+continuity between the screw tabs and the heat sink and fix any shorts.
+<p>
+
+Note that the transistor and diode mounting screws are electrically
+live, it is a good idea to cover them with an insulated block on their
+back side to prevent the possibility of a short-circuit should they
+come in contact with metal objects.
+Another approach is to mount the heat sink inside of
+a larger metal box, be sure to allow sufficient air flow through the
+box to dissipate the heat.
+<p>
+
+The three MOSFET/Schottky diode pairs should have equal wire lengths
+to insure equal current distribution.  Note the arrangement in the
+photo with three diodes, three MOSFETs and equal length red wires.
+The wiring should be done with heavy wire to handle the high current.
+The three MOSFET gate terminals should be tied together and run back
+to the original Q2 gate pin on the SCC3 board.
+A heavy-duty terminal block should be used for the external
+PV and battery connections.  These should be connected back to the original
+SCC3 four-pin connector.
+
+<h3>External Wiring and Fuse</h3>
+
+External connections should be made to a high current terminal block.
+If you cannot locate a sufficient terminal block, it is possible to
+build your own using a piece of insulating material such as phenolic
+block and 1/4-20 threaded bolts.  Connections to the bolts should be
+made with heavy-duty circular crimp lugs, the bolts should be sufficiently
+tightened and inspected for heating during operation.
+The insulating block should be mounted to the enclosure with spacers
+to ensure electrical isolation and physical strength.
+<p>
+
+The 60 amp fuse is not shown in the photo, it has been replaced by
+a pair of 60 amp DC-rated circuit breakers, one breaker interrupts
+the PV+ wire and the other breaker interrupts the Battery+ wire.
+If you decide to use a fuse, it should be a DC-rated class T part.
+<p>
+
+The wiring from the PV array to
+the charge controller and from the charge controller to the battery
+should be done with 6 gauge stranded wire, this is rated at 60 amps.
+If you will be wiring a system with 45 amps or less, 8 gauge wire may
+be used.  It is recommended that all of the high current wiring be
+installed in metal conduit for protection from fire hazards.
+
+<h3>Parts</h3>
+The IRF4905 MOSFET transistors and 20L15T diodes are available from
+<a href="http://www.digikey.com/">Digi-Key</a> and
+<a href="http://www.mouser.com/">Mouser Electronics</a>.
+
+<p>
+<a href="http://www.solorb.com/elect/solarcirc/scc3/"><b>Back</b></a> 
+to the SCC3 page.
+
+<hr>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

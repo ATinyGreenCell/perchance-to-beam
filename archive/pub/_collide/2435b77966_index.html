@@ -1,0 +1,161 @@
+<HTML>
+<HEAD>
+<TITLE>Panner Waveform Generator</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Panner Waveform Generator</H1>
+<br>
+
+<img src="wavegen.jpg">
+<p>
+<img src="panwavgen.png">
+<p>
+<HR>
+
+
+<H2>Panner Waveform Generator</H2>
+
+(C) G. Forrest Cook December 17, 2005
+
+
+<h3>Introduction</h3>
+
+This device is a microprocessor controlled waveform generator that can
+be used for driving a voltage controlled stereo panner for music
+applications.
+Panning is simply the movement of a mono audio signal between the
+left and right channels of a stereo sound system.
+<p>
+The circuit can also be used to drive other voltage controlled
+modules that are used in analog music synthesis.
+The output of the waveform generator is a 0-10V DC control voltage.
+<p>
+One of eight waveforms can be selected using an 8 position BCD switch.
+Waves include: ramp, triangle, sine, cos(x)*sin(5x), damped 4 cycle sine
+wave, and pseudo random.  Other waveforms may be substituted by changing
+the assembly language waveform tables.
+<p>
+The waveform generator runs in an asyncronous manner, int can be syncronized
+with other devices by use of an external (5V logic) sync signal or a manual
+sync trigger button.
+The waveform is generator is clocked by an oscillator circuit, the oscillator
+has three range selections, and an LFO rate control for fine speed adjustments.
+<p>
+The output waveform can be smoothed with an adjustable low pass filter.
+This can be used to remove the stair steps in the output waveform for a
+more rounded waveform.
+<p>
+An array of 8 LEDs is included for displaying where the current
+panning position is located, these are spread evenly across the device
+front panel for an interesting visual effect.
+
+<h3>Specifications</h3>
+
+<pre>
+Power Requirements:
++5V DC @ approximately 200mA
++12V DC @ approximately 25mA
+Output Levels: 0-10V DC
+External Sync Input: rising TTL level (0-5V) DC
+</pre>
+
+
+<h3>Theory</h3>
+The NE555 timer is wired as an asyncronous rectangular wave clock oscillator.
+It creates pulses that are used by the microprocessor to step through the
+selected waveform.  Coarse adjustment to the 555 is made by selection of three
+timer capacitors.  Fine adjustment is performed by changing a variable
+resistor.
+<p>
+The LFO clock signal is fed into the microprocessor's interrupt pin.
+Each pulse causes the software to advance to the next waveform value in
+a stored table.  When the end of the table is reached, the software
+loops back to the beginning of the table.
+The sync input goes to pin PC3.  This signal is either manually generated
+with a pushbutton, or externally generated with a TTL level signal.
+When the sync input goes high, the microprocessor resets the to the beginning
+of the selected waveform table.
+<p>
+One of eight waveforms is selected from eight tables using the 3 bit BCD
+select switch that is wired to PC0, PC1 and PC2.
+If a suitable BCD switch cannot be found, three
+SPDT toggle switches can be substituted.
+<p>
+The microprocessor is set to use its internal clock, the 15K resistor
+on the Xtal pin is part of the oscillator circuit.  The internal oscillator
+only provides low clock accuracy, this is fine since the timing is gated by
+the LFO clock. For stable LFO operation, good quality capacitors should be
+used for the three LFO range parts.
+<p>
+The microprocessor reset circuit involves a resistor, diode, and capacitor.
+This produces a slowly rising reset signal at power-up, and a quickly
+falling signal in the event of a brief power outage.
+<p>
+The eight waveform display LEDs are connected to the microprocessor's
+PB0 through PB7 outputs via some 330 ohm current limiting resistors.
+<p>
+The MC1408P8 DAC receives the waveform level values from the microprocessor's
+PA0 through PA7 outputs.  The DAC converts the digital values into one of
+256 analog levels.  The output of the DAC is fed through the LM741 low pass
+filter stage for waveform smoothing.  The LPF value is selected by changing
+the value of the capacitor across the feedback path.
+<p>
+Power is supplied to the circuit from a triple voltage "wall wart" or another
+source of regulated +5, +12, and -12V DC power.
+Standard bypass capacitors are connected across the three power supply lines.
+
+<h3>Software</h3>
+The control program
+<a href="pan.asm">pan.asm</a>
+is written in 6805 assembly language, it needs to be assembled
+and loaded into an MC68705P3 microcontroller IC.
+
+<h3>Construction</h3>
+
+The prototype of this circuit was built on a hand-wired perforated
+circuit board using wire-wrap technology.  The analog components were
+installed in DIP headers and were connected with wire-wrap wire.
+8-way resistor networks were used for the 10K and 330 ohm resistors.
+The controls and input/output connections were mounted on a rack mount
+metal chassis, the wiring was connected to the circuit board with a single
+dual inline header.
+
+
+<h3>Use</h3>
+Connect the waveform gennerator to the
+<a href="http://www.solorb.com/elect/musiccirc/panner/index.html">
+voltage controlled panner</a> circuit, wire up the mono audio input
+and stereo audio outputs to the panner.
+Select a waveform with the 8 position switch.
+Tune the LFO range and rate controls for the desired panning speed.
+Adjust the low pass frequency switch for the desired smoothness.
+Play with the various controls until a good panning sound is heard.
+<p>
+It is advisable to observe the control voltage output on an oscilloscope
+in order to become familiar with the effect of the various controls on the
+output signal.
+<p>
+This effect is featured on my
+<a href="http://www.solorb.com/fracmus/">
+Soundtrack for a Low-Budget Sci-Fi Movie</a> audio CD.
+
+
+<HR>
+<a href="http://www.solorb.com/elect/musiccirc/"><b>Back</b></a> 
+to FC's Music Circuits page.
+
+</BODY>
+</HTML>

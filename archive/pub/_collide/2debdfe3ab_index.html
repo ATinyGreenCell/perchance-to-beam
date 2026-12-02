@@ -1,0 +1,142 @@
+<HTML>
+<HEAD>
+<TITLE>Battery Low Voltage Beeper</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#bdffff" text="black" link="#0000DF" vlink="#008F00">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>Battery Low Voltage Beeper</H1>
+(C) G. Forrest Cook February 12, 2002
+<br>
+Last modified: January 31, 2005
+<p>
+This project can be used with a
+<a href="http://www.cirkits.com/">CirKits</a> solar circuit kit.
+<p>
+
+<img src="lvbeeppix.jpg">
+<br>
+<i>Photo of the assembled circuit</i>
+<p>
+
+<img src="lvbeep.jpg">
+<br>
+<i>Schematic</i>
+
+
+<h3>Introduction</h3>
+This circuit provides an audible and visual low voltage warning
+for 12V battery powered devices.  When the battery voltage
+is above the set point (typically 11V), the circuit is idle.
+If the battery voltage should fall below the set point, the
+LED will light and the speaker will emit a periodic beeping
+sound to warn of the impending loss of power.
+The circuit was designed for monitoring solar systems, but it could
+also be useful for automotive and other 12V applications.
+
+
+<h3>Specifications</h3>
+
+<pre>
+Nominal operating voltage: 12V
+Idle current: 6ma
+Low Voltage Warning current: 15ma
+</pre>
+
+<h3>Theory</h3>
+
+U2 provides a 5V regulated voltage reference.
+U1 is wired as a comparator, it compares the fixed 5V regulated
+voltage to the voltage on the wiper of VR1, that is proportional
+to the 12V supply.  When the supply drops below the set point,
+the output of U1 goes low, turning on Q1 and powering the
+beeper and the LED.
+<p>
+The beeper consists of U4, a tone generator, and
+U3, a low duty cycle pulse generator.  The tone can be changed by
+adjusting R7, the beep rate can be changed by adjusting R5.
+A small amount of hysteresis is provided by R1 and the current through
+LED1 and the beeper, this separates the on and off points for the circuit.
+
+
+<h3>Construction</h3>
+
+The circuit board was made by printing the pattern (see below) onto
+Press-n-peel blue circuit board transfer film with a laser printer.
+Etch the board, drill the holes, and assemble the parts on the board
+as per the board photo.  Be sure to correctly orient the diode,
+electrolytic capacitors, ICs, and transistor.  The CA3160 op-amp may
+be difficult to find, other low power CMOS op-amps may be substituted.
+A standard 741 op-amp would also work, but the idle current will be
+higher.  The speaker shown was removed from an old computer motherboard,
+most of the larger electronics supply companies sell a variety of
+miniature speakers that will work for this circuit.
+<p>
+It is not shown in the schematic, but an inline fuse rated at 1 amp
+should be placed in series with the +12V input wire to prevent fire
+in the case of a short circuit.
+The circuit board should be mounted inside of a small plastic or metal
+project box, holes can be drilled in the box to accomodate the
+LED, on/off switch, speaker and power wires.
+
+
+<h3>Alignment</h3>
+
+Connect the circuit to an adjustable DC voltage source.  Set the voltage
+source to 11V or wherever you would like the circuit to turn on.
+Turn on switch S1.  Adjust VR1 until the point where LED1 just comes
+on and the beeping starts.
+
+<h3>Use</h3>
+
+Connect the circuit to the 12V source that you wish to monitor.
+Turn S1 on, if the battery voltage is above the set point,
+nothing should happen.
+<p>
+As the battery voltage drops below the set point, the LED will light and
+a periodic beeping will come from the speaker.  If the beeping becomes
+annoying, turn off S1.  Be sure to charge the battery soon, excessive
+discharging will shorten the life of most rechargeable batteries.
+
+
+<h3>Parts Sources</h3>
+
+<a href="lvbeep.output_group1.ps">Printed Circuit Image</a> (PostScript File)
+<p>
+<a href="lvbeep.output_componentsilk.ps">Component Placement Silkscreen</a> (PostScript File)
+
+<pre>
+Jameco 1-800-831-4242 <a href="http://www.jameco.com/"><b>http://www.jameco.com/</b></a> 
+Digi-Key 1-800-DIGIKEY <a href="http://www.digikey.com/"><b>http://www.digikey.com/</b></a> 
+</pre>
+<hr>
+
+<a href="http://www.solorb.com/elect/solarcirc/"><b>Back</b></a> 
+to FC's Solar Circuits page.
+
+<p>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>
+

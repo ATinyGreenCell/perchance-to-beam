@@ -1,0 +1,150 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>00739 [alt-beam] Re: stepper motors</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #00739</CENTER></H2>
+<BR>
+<BR><B>To:</B> richfile@&#8230;, beam beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Sun, 21 Feb 1999 12:29:07 -0800
+<BR><B>Subject:</B> [alt-beam] Re: stepper motors
+<BR>
+<BR>
+<BR>
+	<BR>
+<BR>
+S'allright Rich! The MicroCore has complementary outputs (active high<BR>
+and low) so doesn't need the Rbe. If you drive your transistor buffer<BR>
+from an open collector or tristate device you do need it. I suggest<BR>
+using 2N7000 N channel Power MOSFETs ($0.50 ea) transistors with an<BR>
+"upside down" MicroCore since you can then use a high voltage (12V)<BR>
+supply for the stepper windings (fig 3). This circuit is good for small<BR>
+steppers requiring less than 1A. I mean is anybody actually interested<BR>
+in this? (arrgh! maybe I'm not getting enough sleep)<BR>
+<BR>
+You may want to point out that the MicroCore Stepper Circuit only does<BR>
+"unipolar" steppers. These have 4 windings generally connected together<BR>
+at one common end and so have 5 wires (fig 1). Sometimes unipolar<BR>
+steppers have 6 wires which means 2 common leads (fig 2) which should be<BR>
+tied together. Use an ohm<BR>
+meter to identify leads and play around with the sequences.<BR>
+<BR>
+With one process in MicroCore, the outputs go through what is called a<BR>
+"wave" step sequence. After starting the microcore process with the<BR>
+usual PNC, you can stop the process (and stop the motor) by opening<BR>
+switch S1 which applies Vcc/2 to the common point for the 4 microcore<BR>
+resistors. This puts the Nv neurons in the memory mode (I have<BR>
+previously explained the operation of this ETC terminal for a microcore.<BR>
+In fact it was my first article to this list). With the switch closed,<BR>
+the common of all the resistors (ETC) is connected to Vcc and allows the<BR>
+microcore process to continue. <BR>
+<BR>
+Depending on the number of poles in the motor, the rotation of the shaft<BR>
+is 360/poles=degrees/step and the numbers of steps required for a full<BR>
+rotation is 360/degrees/step steps. (I think I got that right). A<BR>
+bicore<BR>
+(240 or 14) master-slave with it's quadrature outputs should be able to<BR>
+handle bipolar steppers. I believe a reversing bicore may reverse the<BR>
+rotation but I haven't thought it through. Maybe I'l post a GIF of the<BR>
+full circuit. <BR>
+<BR>
+coil<BR>
+1------/\/\/\/\--|<BR>
+2------/\/\/\/\--|_____ 5 (common)<BR>
+3------/\/\/\/\--|<BR>
+4------/\/\/\/\--|<BR>
+<BR>
+<BR>
+FIG 1 - 5 WIRE UNIPOLAR STEPPER MOTTOR WINDINGS <BR>
+<BR>
+<BR>
+1------/\/\/\/\--|______5 (common 1/2)<BR>
+2------/\/\/\/\--|<BR>
+<BR>
+3------/\/\/\/\--|______6 (common 3/4)<BR>
+4------/\/\/\/\--|<BR>
+<BR>
+FIG 2 - 6 WIRE UNIPOLAR STEPPER MOTTOR WINDINGS <BR>
+<BR>
+<BR>
+Vcc<BR>
+| <BR>
+S1 / START/STOP<BR>
+/ SWITCH<BR>
+| <BR>
+Vcc--[10K]--[10K]--0V <BR>
+| <BR>
+to | coil 1 <BR>
+R2-4 <--| 1 +------/\/\/\/\------ 5 +12V <BR>
+[R1] | <BR>
+| __ |__| <BR>
+____||__|_|14 \___________ |<BR>
+| || |__ / | `----|<-+ 2N7000<BR>
+| C1 | |__| <BR>
+v v | |<BR>
+|<BR>
+to other Nv stages 0V <BR>
+<BR>
+FIG 3 UPSIDE/DOWN MICROCORE STEPPER WITH START/STOP<BR>
+<BR>
+IMHO there are hints here (together with Dennison's "invisible Nv's) for<BR>
+interfacing microcores to MPUs<BR>
+(let's see if this nudge gets anywhere).<BR>
+<BR>
+enjoy <BR>
+<BR>
+wilf <BR>
+<BR>
+-----Original Message-----<BR>
+> From: Richard Piotter [SMTP:richfile@&#8230;]<BR>
+> Sent: Sunday, February 21, 1999 7:31 AM<BR>
+> To: beam<BR>
+> Subject: Re: stepper motors<BR>
+<BR>
+> As i said, I took i from my digital electronics book around 12:00 AM.<BR>
+The<BR>
+> basic<BR>
+> schematic will work, throw any reasonably sized transistor in it's<BR>
+place<BR>
+> and you<BR>
+> have a driver. I suppose the book assumes your driving a tank made<BR>
+with<BR>
+> stepper coils.<BR>
+><BR>
+> I would assume most people would just throw in a transistor in it's<BR>
+place<BR>
+> and<BR>
+> leave it at that. I saw why they put the pull up resistor in the<BR>
+whole<BR>
+> circuit.<BR>
+> So maybe the microcore doesn't need it!<BR>
+><BR>
+> Try this then.<BR>
+><BR>
+> +5v<BR>
+> ___<BR>
+> |<BR>
+> |<BR>
+> |<BR>
+> |<BR>
+> |<BR>
+> /<BR>
+> 470 |<' 1N4001 or equivalent<BR>
+> o---/\/\/-------| ,------|<-------.<BR>
+> from |\ | |<BR>
+> microcore `---o--o to coil o--o--.<BR>
+> PNP |<BR>
+> transistor _|_<BR>
+><BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

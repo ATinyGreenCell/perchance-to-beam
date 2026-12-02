@@ -1,0 +1,308 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>The WB0RIO 28 Mhz FSCW Beacon</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+<H1>The WB0RIO 28 Mhz FSCW Beacon</H1>
+
+<p>
+(C) 2015, G. Forrest Cook, WB0RIO
+</p>
+
+<p>
+<img src="00002sm.jpg" alt="28 Mhz FSCW Beacon Exciter">
+</p>
+
+<p>
+<img src="00006sm.jpg" alt="28 Mhz FSCW Beacon RF Amplifier">
+</p>
+
+<p>
+<img src="28Mbeacon2.png" alt="28 Mhz FSCW Beacon Exciter Schematic">
+</p>
+
+<p>
+<img src="28M5Wamp1.png" alt="28 Mhz FSCW Beacon RF Amplifier Schematic">
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+This project involves the construction of a 5 Watt Morse code
+beacon transmitter that operates in the 28.200 to 28.300 section
+of the 10 Meter Amateur Radio band.
+Beacons continuously transmit a repeating message.
+Amateur radio operators listen for beacon signals in order to determine
+if long-distance propagation conditions are happening on the band.
+<p>
+
+<p>
+The beacon controller uses an Arduino Uno microprocessor board to
+produce the three signals that control the transmitter.
+The project is also an experiment in using
+<a href="../fscw/">Frequency Shifting CW</a> (FSCW), or two-tone Morse code.
+FSCW can be heard more easily than regular Morse code when
+low signal to noise conditions exist.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+The Arduino microprocessor is programmed with this simple
+<a href="CWBeacon101.ino">Arduino beacon sketch</a>.
+The sketch contains a generic test message.
+A custom message with your own call sign can be created with the
+CW2hex software from my <a href="../beacon/">beacon keyer</a>
+project.
+</p>
+
+<p>
+The three control signals from the Arduino include Osc. Enable (Digital 10),
+FSCW (Digital 9) and CW Keying (Digital 8).
+The beacon transmitter and the Arduino are both powered by a 12VDC (nominal)
+power source.
+At 13VDC, the idle current for the Arduino and transmitter is 45mA
+and the active current is 160mA.
+</p>
+
+<p>
+A small solar power system could be used to provide the 12VDC used by this
+device.
+To further reduce the beacon's power consumption, it should be possible
+to remove the Arduino Atmel processor chip from the Arduino board
+and run the chip with some minimal support circuitry.
+This <a href="../../musiccirc/ArduinoLFO2/">LFO project</a> is an
+example of a stand-alone Arduino processor chip.
+</p>
+
+<p>
+Three level-shifting circuits are used to convert the 0-5V control signals
+into 0-12V signals for operating the transmitter.
+The first two level shifters use a 2N2904 transistor to activate a 2N3906
+transistor.
+The third level shifter replaces the 2N3906 with an IRFD9010 P-channel MOSFET.
+The MOSFET has a lower voltage drop than the 2N3906 which maximizes the
+RF power output from the power amp.
+</p>
+
+<p>
+The oscillator circut uses a 28 Mhz overtone crystal in a Pierce configuration.
+The basic circuit was found in the ARRL publication:
+<i>W1FB's QRP Notebook</i>.
+The oscillator features a VXO capacitor for adjusting the base frequency
+and I added an FSCW control input for lowering the frequency during dashes.
+Note that there is a typo in the W1FB schematic, the impedance of L1 should be
+around 1.3K, not the 1.3 ohms shown.
+Testing at 28 Mhz showed that an L1 impedance of around 1K produced a more
+stable VXO range.
+</p>
+
+<p>
+Several different oscillator circuits were tried before using the Pierce
+circuit.  Its output level is lower, but it produces much less harmonic
+energy.  Some oscillator types may cause the overtone crystal to oscillate
+at a different resonance frequency.
+</p>
+
+<p>
+Crystals in the 28 Mhz beacon band are available from
+<a href="http://www.af4k.com/">AF4K</a>.
+A 28.258 Mhz (nominal) crystal was used in the oscillator, the actual
+VXO frequency range was 28.269 Mhz to 28.273 Mhz.
+</p>
+
+<p>
+The output of the VXO is sent to an MPF102 FET buffer circuit.
+The buffer has negative gain, but it greatly reduces the oscillator frequency
+shift between key-up and key-down conditions.
+Both the Oscillator and Buffer circuits are powered by a 78L08 voltage
+regulator which increases the oscillator's frequency stability.
+</p>
+
+<p>
+The first RF Amp stage uses a 2N4401 transistor biased to run
+in class A.
+This stage boosts the 28 Mhz signal up enough to drive the power amp.
+The RF Amp's output is fed through a tuned RF transformer to reduce
+undesired harmonics.  The collector circuit on the RF Amp includes a
+simple RC waveshaping network to eliminate keying clicks.
+</p>
+
+<p>
+The RF Driver Amp uses the
+<a href="http://kitsandparts.com/">Kits and Parts.com</a>
+Version 1.3 Wideband RF Amp kit.
+They also sell the toroid cores used in this project.
+The driver amp uses a 2N5109 transistor biased to run in class A.
+The amp's output is lowered to the level required by the RF power amp
+by using a 220 ohm resistor in series with the VCwKey supply.
+The 3dB pad on the output of the amplifier stabilizes the input of
+the power amp.
+</p>
+
+<p>
+The RF Power Amp uses a Mitsubishi RD16HHF1 MOSFET transistor as the
+active device.
+The MOSFET is biased to run in class A.
+Transformer T1 raises the impedance of the 50 ohm driver amp signal to
+better match the impedance of the MOSFET's gate.
+Transformer T2 raises the impedance of the MOSFET's drain circuit to
+match the input impedance of the low pass filter.
+</p>
+
+<p>
+The 1nF capacitor and 4.7K resistor across the MOSFET gate and drain
+provide a small amount of negative feedback which lowers the
+amplifier's distortion.
+The LM317 LZ variable voltage regulator provides an adjustable bias voltage
+for the MOSFET transistor.
+</p>
+
+<p>
+The output of the RF Power amp is fed through a 7 element low-pass filter
+to reduce the harmonic output level.
+When the low-pass filter is properly adjusted, the first harmonic is
+about 44dB below the carrier and the second harmonic is 60dB below.
+Common lowpass filter designs found on the net use fixed capacitors and
+inductors.
+Those circuits would work here, but having adjustable capacitors
+allows the amplifier to be tweaked for lower harmonics and higher power.
+Both type 10 and type 6 powdered iron cores were tried in this filter,
+similar results were found.  If you use T50-6 cores, the turns counts
+should be 9-10-9 compared to the 11-12-11 for the T50-10 cores.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+The level shifters, oscillator, buffer and RF Amp stages were built
+on a single piece of blank circuit board material using the <i>ugly</i>
+construction method.
+Many of the oscillator's components were physically stabilized by
+using 10M 1/2W resistors as standoffs and the coils were stabilized
+with hot-glue.
+</p>
+
+<p>
+Small strips of blank circuit board material were soldered to the main
+board as circuit isolation shields.
+Shields were placed between the oscillator and buffer and the buffer and
+the RF Amp.
+</p>
+
+<p>
+The Power Amp was installed in a separate metal box.
+BNC connectors were used for the input and output terminals and the VCwKey
+signal was sent through a feed-through capacitor and ferrite bead mounted
+on the box.
+A separate ground connection is run between the power supply and the RF
+Amp box to provide good current flow and maximum power output.
+The MOSFET transistor is bolted to a fairly large aluminum heat sink,
+heat conducting grease should be used between the transistor and heat sink.
+</p>
+
+<p>
+The low-pass filter was contructed in a small metal box that was
+mounted on the side of the power amp box, the photo of the amp shows
+an earlier version of the circuit where the low-pass components were
+mounted inside of the power amp box.
+</p>
+
+<h3>Alignment</h3>
+
+<p>
+The RF Power Amp's bias adjustment should be set for 5.25V before
+doing any other testing on the beacon.
+Beware that adjusting the bias much higher than this will cause
+the RF output transistor to run hot or possibly burn up.
+If the heat sink becomes too hot to touch, reduce the bias voltage.
+</p>
+
+<p>
+Connect the RF Out signal to a 50 ohm dummy load and place
+a high impedance oscilloscope probe across the load.
+An oscilloscope with a minimum of 100 Mhz of bandwidth should be used to
+monitor the output signal.
+Adjust the four variable low-pass filter capacitors for
+the highest amplitude and the most pure sine-wave output waveform.
+The capacitors are interactive and the adjustments should be made several
+times.
+</p>
+
+<p>
+Most beacon messages start with a solid tone, followed by the station ID
+and grid-square location.
+During the tone part of the message, use a calibrated receiver to adjust
+the VXO control for the desired base frequency.
+Adjust the FSCW control while the Morse code message is being sent.
+The FSCW shift should typically be set somewhere between 25 Hz and 50 Hz.
+Tune the receiver so that it produces a fairly low tone, around 500 Hz.
+Adjust the FSCW control until the change in the tone of the dashes is
+noticeable.
+</p>
+
+
+<h3>Putting it On The Air</h3>
+
+<p>
+The beacon transmitter should be connected to an antenna that is resonant
+at around 28.250 Mhz.
+An antenna analyzer or SWR meter may be used to adjust the antenna
+resonance.
+Use the shortest feedline possible to reduce power losses.
+Most beacon transmitters use a vertical antenna for an omnidirectional
+radiation pattern.
+Once the transmitter is operational, it is a good idea to monitor the
+signal from a distance using a mobile receiver or ask a nearby ham friend
+to give you a signal report.
+</p>
+
+<p>
+The FSCW beacon is currently operating at 28.2715 Mhz, typically from dawn
+to dusk.
+The message is *tone* DE WB0RIO/B /FSCW DM79IX *pause*.
+Reception reports are appreciated.
+</p>
+
+
+<p>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

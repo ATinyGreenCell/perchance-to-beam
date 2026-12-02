@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02037 [alt-beam] Re: Better 74HC design</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02037</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'Steven Bolt'" sbolt@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Mon, 5 Apr 1999 02:43:39 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Better 74HC design
+<BR>
+<BR>
+<BR>
+	<BR>
+Wilf Rigter wrote:<BR>
+<BR>
+> > the 74HC cmos oscillator could be made more efficient with<BR>
+> > the addition of a 10M resistor at the input of the first stage<BR>
+> > forcing a larger input voltage swing (2 times the power supply)<BR>
+> > and longer time constant for a given RC.<BR>
+<BR>
+---8<--- (snip that is)<BR>
+<BR>
+> > I will test at different supply voltages and I believe there are<BR>
+> > some other tricks to speed the transition through the linear<BR>
+> > input region for ultra low power applications. I will report<BR>
+back<BR>
+> > with the results.<BR>
+<BR>
+Steven Bolt wrote:<BR>
+<BR>
+---8<---<BR>
+<BR>
+> I look forward to reading about them. Note that 74HC micropower<BR>
+> generally means a Vcc of about 2V.<BR>
+<BR>
+> I had a look and was able to gain about 1uA. At 0.005, the<BR>
+> pulse/pause ratio is already very small. The dominant factor is<BR>
+> actually the chip manufacturer. With two of three I tried, the<BR>
+> SunEater_II/IV approach results in a wasted current (not going<BR>
+into<BR>
+> the storage cap) of about 10uA. The third (Motorola) needed<BR>
+> something like 36uA. <BR>
+<BR>
+Steven Bolt is obviously very experienced with the low voltage/low<BR>
+current applications of HC devices but it is a exciting new experiment for<BR>
+me which I would like to share with others.<BR>
+<BR>
+Even with the best choice of chip manufacturer some improvement can<BR>
+be gained by adding the 10M resistor. <BR>
+The experimental data below show the improved efficiency. So the<BR>
+advantage of using a series 10M input resistor is real but justifying the<BR>
+additional resistor depends on the operating voltage and the circuit<BR>
+efficiency requirements. The experiment also shed light on the causes of<BR>
+"linear" operating current. The basis for improved performance of the<BR>
+oscillator is same as the sampled threshold detector: It is based on<BR>
+increasing ratio of "digital" to "analog" time at the HC input. That is,<BR>
+increasing the time a "digital" voltage present at the HC gate input<BR>
+compared to the time the "linear" voltage is present. <BR>
+<BR>
+The "linear" supply current occurs in HC logic when the input<BR>
+voltage is between logic levels and this causes input circuit n and p<BR>
+mosfets to turn on at the same time, allowing current to flow from +V to 0V.<BR>
+Normally, these are short current pulses which occur during fast transitions<BR>
+between logic levels and is referred to as "dynamic" current. Since this<BR>
+dynamic current is the integral of the linear current pulses, it is<BR>
+proportional to <BR>
+the supply voltage (Vcc) as well as the frequency and rise/fall<BR>
+times of the input waveform. <BR>
+<BR>
+In BEAM Nv / Nu circuits, frequencies are low and transitions are<BR>
+slow and "linear/dynamic" current pulses become "visible" instead of being<BR>
+integrated as average current. This is particularly true of the voltage<BR>
+comparator circuit where the input voltage duration in the linear region<BR>
+approaches 100% of the time near the trigger point. Steven Bolt's innovation<BR>
+was the use of an HC voltage comparator with a short analog sampling pulse<BR>
+which decreased the comparator power dissipation by 3 orders of magnitude. <BR>
+<BR>
+The sampling technique requires an oscillator which itself becomes<BR>
+the dominant load with dynamic power dissipation during transitions when the<BR>
+input is in the linear region. Steven Bolt's technique of using a Schmitt<BR>
+trigger in a capacitive feedback CMOS oscillator improves the power<BR>
+efficiency of this circuit compared to using linear inverters ie 74HC04. <BR>
+<BR>
+Here are the results of testing a National 74HC14 CMOS oscillator of<BR>
+SunEater_IV type described earlier by Steven Bolt with and without the<BR>
+series input resistor (10M) at various supply voltages. The range of<BR>
+voltages tested was from 5.2V to 1.2V. Below 2.0V, the operating current<BR>
+drops almost to zero and there was no improvement using the 10M resistor.<BR>
+The 74HC14 oscillator actually worked down to 800mV at which point the<BR>
+current was less than 100nA. <BR>
+<BR>
+The same frequency and pulse/pause ratio was used for all tests<BR>
+although low duty cycle actually increased the current consumption of the<BR>
+oscillator itself, with or without the series resistor. The sampling<BR>
+threshold detector was not part of the test circuit since it is not directly<BR>
+affected by the series 10M resistor. <BR>
+<BR>
+Vcc w/o 10M (uA) with 10M (uA)<BR>
+<BR>
+1.2 1.0 1.0<BR>
+2.0 7.1 6.4 <BR>
+2.5 22.5 18.7 <BR>
+2.7 31.8 26.0<BR>
+3.0 50.9 39.1<BR>
+4.0 131 100 <BR>
+4.5 183 138<BR>
+5.2 326 231<BR>
+<BR>
+Interestingly, a 74C14 required only 10uA @ 3.0V and 1uA @ 2V<BR>
+<BR>
+After the experiment, I am convinced of the benefits of operating<BR>
+low-power HC BEAM type circuits at 2V or even 1.2V. I believe that for low<BR>
+power 5-6V voltage HC applications, a 2V voltage "analog" core with 5-6V<BR>
+digital outputs (like a Pentium 8^) would be a good solution. <BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

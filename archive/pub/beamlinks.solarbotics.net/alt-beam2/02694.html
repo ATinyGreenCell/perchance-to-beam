@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02694 [alt-beam] Re: Bicore head targeting?</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02694</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam beam@&#8230;
+<BR><B>From:</B> Richard Piotter richfile@&#8230;
+<BR><B>Date:</B> Tue, 27 Apr 1999 16:41:13 -0500
+<BR><B>Subject:</B> [alt-beam] Re: Bicore head targeting?
+<BR>
+<BR>
+<BR>
+	PERRRRRRRRRFECT!!!<BR>
+<BR>
+This is EXACTLY what a switching power supply does. It creates a pulse<BR>
+that can have a variable duty cycle. A filter (caps, inductors) filter<BR>
+it into DC.<BR>
+<BR>
+You can cut the negative portion of the output with a diode, since there<BR>
+is never an inactive state. Filter the output using a filter that you<BR>
+might use for an average Switching powersupply. You should have a<BR>
+varying voltage level.<BR>
+<BR>
+Duty Cycle controlled variable voltage output (how a switching supply works)<BR>
+<BR>
+50% duty cycle<BR>
++ | ________ ________<BR>
+| | | | | |<BR>
+0 |-|--------|--------|--------|--------|-<BR>
+| | |________| |________|<BR>
+- |<BR>
+<BR>
+Volts out (after filter and diode using 5 volt scale for example)<BR>
+5 |<BR>
+4 |<BR>
+3 |_______________________________________<BR>
+2 |<BR>
+1 |<BR>
+0 '---------------------------------------<BR>
+<BR>
+<BR>
+30% duty cycle<BR>
++ | ____ ____<BR>
+| | | | | |<BR>
+0 |-|----|------------|----|------------|-<BR>
+| | |____________| |____________|<BR>
+- |<BR>
+<BR>
+Volts out (after filter and diode using 5 volt scale for example)<BR>
+5 |<BR>
+4 |<BR>
+3 |<BR>
+2 |_______________________________________<BR>
+1 |<BR>
+0 '---------------------------------------<BR>
+<BR>
+<BR>
+70% duty cycle<BR>
++ | ____________ ____________<BR>
+| | | | | |<BR>
+0 |-|------------|----|------------|----|-<BR>
+| | |____| |____|<BR>
+- |<BR>
+<BR>
+Volts out (after filter and diode using 5 volt scale for example)<BR>
+5 |<BR>
+4 |---------------------------------------<BR>
+3 |<BR>
+2 |<BR>
+1 |<BR>
+0 '---------------------------------------<BR>
+<BR>
+<BR>
+If desired, attach that filtered output to a comparitor. Have the<BR>
+variable resistor set up to allow you to adjust the "center point" (find<BR>
+the area where you get a 50% duty cycle). You'll get a high or a low<BR>
+output depending on whether the head is facing left or right (or<BR>
+up/down) of the center point, where the Bicore is at 50% duty cycle.<BR>
+<BR>
+If you want to take it further, you can use two comparitors, on it, one<BR>
+tuned just below 50% duty cycle, and the other tuned just above. When<BR>
+set up properly, the one set below 50% duty cycle (say 45% for an<BR>
+example) will output high when the value is lower, and low when higher.<BR>
+The other one is set just above 50% duty cycle (say 55% for example). It<BR>
+will output low when the value is lower, and high when higher. The<BR>
+result is as follows...<BR>
+<BR>
+(note, I havn't actualy determined the polarity. I'm going by memory,<BR>
+but you get the idea, I hope. Play around with it!)<BR>
+<BR>
+The output from the + comparitor represents <55%, and the - comparitor<BR>
+represents >45% (percents would be adjustable, just using the example<BR>
+numbers). Say that a low duty cycle is left, and a high duty cycle is<BR>
+right. then the + comparitor will output a low when the head is either<BR>
+in the center "boundary" or lower duty cycle. In other words, 55% or<BR>
+less. The - comparitor outputs a low when it's in the center threshold<BR>
+or has a greater duty cycle. The result is as follows: <BR>
+<BR>
++ | -<BR>
+---|---<BR>
+0 | 1 - configured comparitor with a value below threshold<BR>
+| + configured comparitor with a value below threshold<BR>
+| <BR>
+0 | 0 - configured comparitor with a value above threshold<BR>
+| + configured comparitor with a value below threshold<BR>
+| <BR>
+1 | 0 - configured comparitor with a value above threshold<BR>
+| + configured comparitor with a value above threshold<BR>
+<BR>
+<BR>
+0% 45% 55% 100%<BR>
+|_____________|___|_____________|<BR>
+| | | |<BR>
+| Left |Cen| Right |<BR>
+|_____________|___|_____________|<BR>
+|<BR>
+Center threshold is adjustable<BR>
+<BR>
+The function of all this is simple. A diode cuts the negative value out<BR>
+of the output of the bicore. the pulse is put into a filter (like used<BR>
+in a switching power supply). What you've essentialy created, is a<BR>
+bicore driven switching power supply. The voltage varies higher or lower<BR>
+depending on the duty cycle, which is determined by the diference of the<BR>
+2 inputs. The 1 comparitor version just tells you whether the head is<BR>
+above or below an adjustable threshold. The 2 comparitor verison creates<BR>
+an adjustable boundary between left and right. There is a point where<BR>
+the circuit registers the head as being BOTH left and right. When both<BR>
+signals go low, the head has a fairly equal duty cycle.<BR>
+<BR>
+Anyone want to try???<BR>
+<BR>
+<BR>
+> Dennison wrote:<BR>
+> <BR>
+> I found out from dave that the controll system for his and Mark T's<BR>
+> Heads are not Bicores. They use some other "poppernets" or something<BR>
+> like that to control things. So that brings me back to bicores, how<BR>
+> does one tell if the bicore has 'targeted' something? You should be<BR>
+> able to compare pulse durrations, when the pulse durrations are equal<BR>
+> in length you know that the head has 'locked on' and is no longer in<BR>
+> motion. But how to compare these pulse's is the question. My first<BR>
+> Idea was to connect both outputs in some fashion to the +v or gnd side<BR>
+> of a sizable cap. The idea goes that, while one output charges the<BR>
+> cap, the other output discarges. When the pulse durations are equal,<BR>
+> then in theory the average net change in voltage across the cap should<BR>
+> be zero. That would mean that at any other point, when the avereage<BR>
+> net change was a positive value, the head was still in motion. I know<BR>
+> it's confusing, but think about what would happen if the cap was being<BR>
+> charged and discharged.<BR>
+> <BR>
+> Dennison<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter<BR>
+richfile@&#8230;<BR>
+<BR>
+The Richfiles Robotics & TI web page:<BR>
+<A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+For the BEAM Robotics list:<BR>
+BEAM Robotics Tek FAQ<BR>
+<A HREF="http://people.ne.mediaone.net/bushbo/beam/FAQ.html">http://people.ne.mediaone.net/bushbo/beam/FAQ.html</A>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/group/alt-beam">http://www.eGroups.com/group/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>01912 [alt-beam] Re: 74HC240</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #01912</CENTER></H2>
+<BR>
+<BR><B>To:</B> Benjamin Edward Hitchcock beh01@&#8230;, beam beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Wed, 31 Mar 1999 07:19:16 -0800
+<BR><B>Subject:</B> [alt-beam] Re: 74HC240
+<BR>
+<BR>
+<BR>
+	Hello Ben<BR>
+<BR>
+Tri-state only refers to the "floating" or high impedance state of the<BR>
+240 output. The inputs are NOT designed to sense 3 different logic<BR>
+states. ie zero, one and floating. Always tie unused inputs to 0V or +V<BR>
+or else your chip may get quite warm! <BR>
+<BR>
+Tristate outputs can be connected together on a common bus with only one<BR>
+output active (ie high or low) at a time. A bus of this type often has<BR>
+termination resistors which pull up the bus when all outputs on the bus<BR>
+are tri-stated. At 5V supply voltage, if you allow all 74HC240 inputs to<BR>
+float, the chip could draw as much as 150 mA of supply current! Just<BR>
+try tying all HC240 inputs together and to the wiper of a pot with the<BR>
+pot connected across the 5V supply. Then adjust the pot for maximum<BR>
+supply current through the chip and stand back. The same thing can<BR>
+happen if you let the HC240 inputs "float". <BR>
+<BR>
+This also means that quasi linear circuits like the microcore, bicore,<BR>
+and other Nv neuron circuits draw substantial pulses of supply current<BR>
+when the voltage at the input of the 74HC240 or 74HC14 enters the linear<BR>
+region. Fortunately, the voltage is in the linear region for only a<BR>
+short time but the supply current pulses can cause circuit to misbehave <BR>
+(saturation etc) unless you provide adequate bypass caps on the supply<BR>
+pins of the logic chips.<BR>
+<BR>
+Long time constant Nu circuits like the PNC will draw high supply<BR>
+current for a longer duration. Solar engines, which are in effect mono<BR>
+Nu cores, can draw so much current when entering the linear operating<BR>
+region (close to the trigger point) that the solar cell cannot supply<BR>
+enough current and the charging of the capacitor stalls preventing the<BR>
+SE from firing. <BR>
+<BR>
+This high current also makes it difficult to design a 5V solar engine<BR>
+using logic gates. The problem is much less severe at 2V supply<BR>
+voltage, and this "linear region" current drops down to a few hundred<BR>
+uA. This is one reason why the Steven Bolt's Sun Eaters circuits must be<BR>
+operated at 2-3V. It is also the reason why a 5uA supply current opamp<BR>
+designed to operate in the linear region is such a good choice for a<BR>
+solar engine (nuff said). <BR>
+<BR>
+enjoy<BR>
+<BR>
+wilf<BR>
+<BR>
+Benjamin Edward Hitchcock wrote:<BR>
+> <BR>
+> The 74HC240 is listed as a tri-state line driver.<BR>
+> What does tri-state mean? High, low, and floating?<BR>
+> <BR>
+> Would it differentiate between two voltages that were very close to half<BR>
+> the supply voltage like a normal 74HC14 chip does?<BR>
+> <BR>
+> What I mean is, what outputs are possible for values of input very close<BR>
+> to half supply voltage.<BR>
+> <BR>
+> Thanks for any help,<BR>
+> Ben<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

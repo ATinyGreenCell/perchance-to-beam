@@ -1,0 +1,215 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+
+<HTML>
+<HEAD>
+<TITLE>Power Supply for Vacuum Tube Experiments</TITLE>
+
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</HEAD>
+
+<BODY BGCOLOR="#D0F0F0" text="#000000" link="#0000FF" vlink="#6000E0">
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+
+<H1>Power Supply for Vacuum Tube Experiments</H1>
+
+<p>
+(C) 2013, G. Forrest Cook
+</p>
+
+<p>
+<img src="HVTestSupTopSM.jpg" alt="Vacuum Tube Power Supply Photo">
+</p>
+
+<p>
+<img src="HVTestSup.jpg" alt="Vacuum Tube Power Supply Schematic">
+</p>
+
+
+<h3>Introduction</h3>
+
+<p>
+This project is a general purpose power supply for small vacuum tube projects.
+It can be used for prototyping low power tube devices with one or more
+vacuum tubes.
+It is also useful for powering QRP (low power) transmitters, audio preamps and 
+other small tube circuits.
+</p>
+
+<p>
+The supply provides a 6.3VAC filament output, an unregulated 8VDC output
+and a switchable 160VDC or 320VDC (unloaded) output.
+The high voltage values will be lower during use and will depend on the
+current used by the load.
+Two inexpensive and common 6V/12V transformers are used in a back-to-back
+configuration, eliminating the need for a more expensive high voltage power
+transformer.
+</p>
+
+<p>
+The above photo shows the supply powering an EAM86/6GX8
+<a href="http://www.solorb.com/elect/misc/magiceye/">Magic Eye tube</a>
+on a prototype board, this eventually became my
+<a href="http://www.solorb.com/elect/hamcirc/eyetubewavemeter/index.html">
+Magic Eye Tube Wavemeter</a> project.
+Other projects that will run on this supply include the
+<a href="http://www.solorb.com/elect/musiccirc/6U8Amp/index.html">
+6U8A audio amp</a>, the
+<a href="http://www.solorb.com/elect/hamcirc/6U8qrptrans1/index.html">
+Little Chickadee QRP transmitter</a>, the
+<a href="http://www.solorb.com/elect/hamcirc/pigletregen/index.html">
+WB0RIO Piglet regenerative receiver</a> and the
+<a href="http://www.solorb.com/elect/hamcirc/6U8codeosc/index.html">
+The WB0RIO 6U8A Code Practice Oscillator</a>.
+</p>
+
+
+<h3>Warning</h3>
+
+<p>
+This project uses high voltages including 120VAC and 160VDC/320VDC.
+The project should only be taken on by someone who has experience working
+with high voltage circuitry.
+The power cord should always be removed when working on the supply.
+It is advisable to short out the B+ line before working on the supply.
+</p>
+
+
+<h3>Theory</h3>
+
+<p>
+The first power transformer converts 120VAC into 6.3VAC/2A, this provides
+power for tube filaments and the low voltage DC output.
+The transformer's dual primaries are wired in parallel, the dual
+secondaries are also wired in parallel.
+</p>
+
+<p>
+The DC supply is produced by feeding the 6.3VAC signal into a standard
+bridge rectifier with a 470uF filter capacitor.
+The DC supply powers the red power LED.
+Note that the DC output rides on a 60 cycle waveform relative to the
+filament winding, it should only be used for isolated DC devices and
+is not suitable for low-level audio circuits.
+</p>
+
+<p>
+The second transformer is reverse-wired to convert 6.3VAC back to
+high voltage, this is done to provide isolation from the power mains.
+The second transformer's secondary is switch-selected to run in
+parallel or series to produce either 120VAC or 240VAC.
+</p>
+
+<p>
+The high voltage AC is sent to a 1N4007 bridge rectifier circuit where
+it is converted to DC.
+The DC signal is filtered by the 47uF capacitor.
+The 3.9M bleeder resistor insures that the 47uF capacitor will discharge
+after the power is turned off.
+The DC output is either 160VDC (unloaded) or 320VDC (unloaded),
+depending on the setting of the output voltage selector switch.
+</p>
+
+
+<h3>Construction</h3>
+
+<p>
+This circuit was built directly onto a piece of bare glass/epoxy
+printed circuit board material with point-to-point wiring on the
+back side of the board.
+A T-square was held against the parts to keep everything oriented correctly.
+The smaller components were aligned by drawing regularly spaced dots
+with a Sharpie pen in various locations around the board, then
+drilling out the holes.
+</p>
+
+<p>
+The larger components were placed on the pcb material and the lead locations
+were marked with the pen.
+Holes were drilled for each of the lead locations, the components
+were inserted into the holes and are held in place by the wire connections
+on the bottom.
+</p>
+
+<p>
+Four metal spacers were installed on the board, they can be used to
+isolate the board from a metal chassis or for mounting to another blank
+piece of PC board material.
+History buffs may notice that the blank PC board is a repurposed DEC
+bus-grant board from a Vax 11/780 computer.
+</p>
+
+<p>
+The high voltage select switch should be mounted on a grounded metal
+bracket to keep leakage currents off of the switch handle.
+</p>
+
+
+<h3>Use</h3>
+
+<p>
+All of the projects that use this supply receive power via
+common 4 pin Molex PC disk drive power connectors.
+Multiple female connectors are attached to the supply so that
+several devices can be powered at once.
+The filament circuit uses the yellow/black pair and the high voltage
+supply uses the red/black pair.
+</p>
+
+<p>
+Connect the filament connections to the tube circuit's filamenent
+connections and the B+/B- connections to the tube circuit's high
+voltage connections.  Set the high voltage selector switch to
+either 160V or 320V.
+Power up the supply and the tube circuit should come to life.
+</p>
+
+<p>
+Note that the filament voltage will probably be around 8V, depending
+on the amount of filament current used.
+A series dropping resistor in the range of 0.5 to 20 ohms at a few watts
+can be used to adjust the actual filament voltage to 6.3VAC.
+This resistor is especially important when dealing with fragile antique tubes.
+</p>
+
+<p>
+The total power output of the supply is around 12 Watts, power used
+by the filaments reduces the available power for the B+ supply.
+A nice side-effect of this is that the B+ supply rises up slowly
+because cold filaments consume much more current until they warm up.
+You may be interested in reading about my more advanced
+<a href="http://www.solorb.com/elect/musiccirc/bplusdelay/index.html">
+Vacuum Tube B+ Delay Circuit</a>.
+</p>
+
+<p>
+<a href="http://www.solorb.com/elect/hamcirc/"><b>Back</b></a>
+to FC's Ham Radio Circuits page.
+</p>
+
+<HR>
+<script type="text/javascript"><!--
+google_ad_client = "pub-6319869764928220";
+google_ad_width = 728;
+google_ad_height = 90;
+google_ad_format = "728x90_as";
+google_ad_channel ="2124398723";
+//--></script>
+<script type="text/javascript"
+  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+</script>
+
+</BODY>
+</HTML>

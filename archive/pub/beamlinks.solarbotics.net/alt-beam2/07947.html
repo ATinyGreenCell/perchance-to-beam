@@ -1,0 +1,352 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>07947 [alt-beam] Re: photowalker</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #07947</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> BotDoc botdoc@&#8230;
+<BR><B>Date:</B> Tue, 23 Nov 1999 14:24:54 -0800 (PST)
+<BR><B>Subject:</B> [alt-beam] Re: photowalker
+<BR>
+<BR>
+<BR>
+	As far as increasing function, adding a head probably<BR>
+wouldn't improve much, if anything at all. As far as<BR>
+the coolness factor goes, it would just be more<BR>
+entertaining if it was able to look around as it<BR>
+walks. It might be too difficult to get it to work as<BR>
+well, but it is worth a try nonetheless.<BR>
+justin<BR>
+<BR>
+>My question is, why would you need a HEAD at all?<BR>
+>I mean if it already goes to and locks on the<BR>
+>brightest source of light.<BR>
+>I'm sure i'm missing something here.<BR>
+>_sparky<BR>
+<BR>
+<BR>
+=====<BR>
+A motor is a robot waiting to happen<BR>
+__________________________________________________<BR>
+Do You Yahoo!?<BR>
+Bid and sell for free at <A HREF="http://auctions.yahoo.com">http://auctions.yahoo.com</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	7948	Tue, 23 Nov 1999 23:46:34 +0100	[alt-beam] Re: photowalker	beam@&#8230;	Thomas Pilgaard Nielsen <ascii@&#8230;>	BotDoc wrote:<BR>
+> <BR>
+> Wilf,<BR>
+> You are the man.<BR>
+<BR>
+That is so true, !BUT! not to forget you (As of now I am attempting a<BR>
+PCB design for your Bicore Photovore. It rocks!)<BR>
+<BR>
+Anyway, would it be too much to ask if it is possible for you to post a<BR>
+complete schematic on the phototropic bot. I am sorry to say that my<BR>
+knowledge on electronics are rather limited - schemata would be a great<BR>
+help.<BR>
+<BR>
+Thanks in advance and cheers.<BR>
+<BR>
+Thomas<BR>
+<BR>
+> The schematic that you posted last<BR>
+> night works like a peach. A lot of my hair thanks you<BR>
+> as they get to hang out and party on my head a while<BR>
+> longer. I put the circuit (minus the head motor) on<BR>
+> my walker and it does display phototropic abilities.<BR>
+> If the light is off to the side, it walks that way<BR>
+> then straightens out when going directly to it (one of<BR>
+> the led's starts blinking away when it is locked on...<BR>
+> kind of helpful and cool to see). I'll put the head<BR>
+> motor on later on today and start to fiddle with it in<BR>
+> that way. Just had to make sure it could walk<BR>
+> phototropically first (who said you can't make a<BR>
+> phototropic 2 motor walker?). I am not quite sure how<BR>
+> I am going to make the body keep up with the head,<BR>
+> that could pose some sort of a problem as the head is<BR>
+> going to be in the front of the bot. I thought that<BR>
+> maybe some sort of one shot nv that diables the head<BR>
+> motor when the body is swinging around to allow it to<BR>
+> catch up might work but will work on it later. I'll<BR>
+> let you know how the expirementing goes with it.<BR>
+> Thanks again Wilf, you made my day... or week rather.<BR>
+> Justin<BR>
+> <BR>
+> =====<BR>
+> A motor is a robot waiting to happen<BR>
+> __________________________________________________<BR>
+> Do You Yahoo!?<BR>
+> Bid and sell for free at <A HREF="http://auctions.yahoo.com">http://auctions.yahoo.com</A>
+<BR>
+<BR>
+-- <BR>
+---<BR>
+"Fremtidens computere vejer maaske ikke mere end halvandet ton."<BR>
+Popular Mechanics 1949<BR>
+<BR>
+ <BR>
+	<BR>
+	7949	23-Nov-99,Time: 15:55:00	[alt-beam] Re: photowalker	beam@&#8230;	harsh@&#8230;	 <BR>
+	<BR>
+	7950	Tue, 23 Nov 1999 15:06:23 -0800 (PST)	[alt-beam] will this work???	beam@&#8230;	Evan Dudzik <evandude@&#8230;>	<BR>
+--0-596516649-943398383=:1014<BR>
+content-disposition: inline<BR>
+<BR>
+I made up this little circuit, it needs some notes... <BR>
+i had to make it in MS paint, so its not too good. <BR>
+1st of all, the thing circled in red is NOT connected.<BR>
+the things on the left are phototransistors from<BR>
+inside an optocoupler, so the brain can run the servos<BR>
+without screwups. the things in black are 555 timer<BR>
+IC oscillators, which drive the things in grey, which<BR>
+are hobby servos... BTW, there is only one servo, not<BR>
+three, like show, the circuit just drives the servo <BR>
+at different rates... heres how it is supposed to<BR>
+work... the controller will bring either one or the<BR>
+other phototransistor high (turning it on) thru the<BR>
+optoisolator. this turns on the attached transistor,<BR>
+turning on the next transistor, which allows current<BR>
+to flow thru the oscillator #1, as well as the<BR>
+servo... I know that the signal pin of the servo<BR>
+should go to + and the ground should go to the output<BR>
+of the oscillator. is this making sense at all? <BR>
+Well, the first transistors after the phototransistors<BR>
+are connected to a third transistor, and when either<BR>
+of them turn on, they sink the current from the<BR>
+oscillator and servo connected to that transistor, so<BR>
+that the oscillator and the servo turn off... this all<BR>
+has the effect that when the two inputs (via the<BR>
+optoisolator) are both low, the oscillator to the<BR>
+right goes to the servo, and the oscillator is such<BR>
+that it centers the servo (supposing that anyone knows<BR>
+how to operate a hobby servo). when either one is<BR>
+high, that oscillator goes off, and the corresponding<BR>
+one (to the input) turns on, making the servo move<BR>
+(one oscillator makes it go 90 degrees left, the other<BR>
+90 degrees right (again assuming someone understands<BR>
+how to operate these servos)... this way, a robot<BR>
+has basic control of its servos (for legs) as in left,<BR>
+right, center... a few things i dont know about, are<BR>
+1) what do the resistors connected to the transistors<BR>
+do? i have seen them connected to other circuits like<BR>
+so, and thus I put them in there... 2) WILL THIS<BR>
+WORK??? PLEASE HELP ME OUT HERE!!! this whole thing is<BR>
+just a little piece of a giant project, in which I<BR>
+would like to make something like either genghis or<BR>
+attila (both from MIT)<BR>
+with 12 or so servos 6 legs, 2 servos per leg, plus<BR>
+maybe more for some aimable vision system), and this<BR>
+circuit would control ONE servo, and could fit two of<BR>
+them on a 4X optoisolator IC, which would mean a<BR>
+circuit that would be repeated for each leg, leading<BR>
+to more simplicity, since I would be etching PCB's for<BR>
+this thing... so just etch 6 boards, and i'm set. <BR>
+after that, its just a matter of a few PICs and some<BR>
+clean programming, mixed in with a staggering sum of<BR>
+money... and I have the potential for one of the most<BR>
+advanced robots ever built by one person (if not THE<BR>
+most), especially someone without a big fancy<BR>
+electronics degree and not even a full high school<BR>
+education (yet... getting there!)... I know it sounds<BR>
+like a crazy dream, but It could happen If this<BR>
+circuit works (or if I can make a substitute)... thank<BR>
+you all for your help in advance, I know its a big<BR>
+strain, and means actually thinking a bit for most,<BR>
+but it is very important to me, and I really need to<BR>
+have someone help me fix this (if it doesnt work).. thanks...<BR>
+<BR>
+=====<BR>
++------------------------+<BR>
+|<A HREF="http://surf.to/photovore|">http://surf.to/photovore|</A>
+<BR>
+|Photovores online! |<BR>
+|Evandude Dudzik |<BR>
++------------------------+<BR>
+__________________________________________________<BR>
+Do You Yahoo!?<BR>
+Bid and sell for free at <A HREF="http://auctions.yahoo.com">http://auctions.yahoo.com</A>
+<BR>
+<BR>
+--0-596516649-943398383=:1014<BR>
+<BR>Attachment: <A HREF="images/07947a.gif">schem.gif</A>
+<BR>
+<BR>
+--0-596516649-943398383=:1014--<BR>
+<BR>
+ <BR>
+	<BR>
+	7951	Tue, 23 Nov 1999 15:39:01 -0800 (PST)	[alt-beam] kool, MIT solar robot!	beam@&#8230;	Evan Dudzik <evandude@&#8230;>	this beastie looks simple, but with kool stuff...<BR>
+radio communications!?!? it does, however, have a<BR>
+solar panel, and stores power in a 1F cap...<BR>
+<BR>
+<A HREF="http://www.ai.mit.edu/projects/mars-rovers/rockettes.html">http://www.ai.mit.edu/projects/mars-rovers/rockettes.html</A>
+<BR>
+<BR>
+<BR>
+=====<BR>
++------------------------+<BR>
+|<A HREF="http://surf.to/photovore|">http://surf.to/photovore|</A>
+<BR>
+|Photovores online! |<BR>
+|Evandude Dudzik |<BR>
++------------------------+<BR>
+__________________________________________________<BR>
+Do You Yahoo!?<BR>
+Bid and sell for free at <A HREF="http://auctions.yahoo.com">http://auctions.yahoo.com</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	7952	Tue, 23 Nov 1999 15:42:41 -0800	[alt-beam] Re: photowalker	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <Wilf.Rigter@&#8230;>	Cool and very biological. It makes about as much sense to use a head on a<BR>
+walker as it does on your own body. It provides direct measurement about the<BR>
+angle between the light source and the centerline of the bot. It could allow<BR>
+a walker to back up to the light. Since the head moves much faster than the<BR>
+slow turning walker it can track a target independent of the motion of the<BR>
+bot. Walkers jerk around a lot when moving and that jerky motion could<BR>
+easily interfere with signals from fixed photosensors. Besides this is only<BR>
+the start: for example a loud sound could initiate a quick head scan to see<BR>
+if there is a bright light associated with the sound. Then there was the<BR>
+idea of mounting a web cam on a walker but you'd have to mount it on a 2DOF<BR>
+head to avoid total barforama.<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+tel: (604)590-7493 <BR>
+fax: (604)590-3411<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: BotDoc [SMTP:botdoc@&#8230;]<BR>
+> Sent: Tuesday, November 23, 1999 2:25 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: photowalker<BR>
+> <BR>
+> As far as increasing function, adding a head probably<BR>
+> wouldn't improve much, if anything at all. As far as<BR>
+> the coolness factor goes, it would just be more<BR>
+> entertaining if it was able to look around as it<BR>
+> walks. It might be too difficult to get it to work as<BR>
+> well, but it is worth a try nonetheless.<BR>
+> justin<BR>
+> <BR>
+> >My question is, why would you need a HEAD at all?<BR>
+> >I mean if it already goes to and locks on the<BR>
+> >brightest source of light.<BR>
+> >I'm sure i'm missing something here.<BR>
+> >_sparky<BR>
+> <BR>
+> <BR>
+> =====<BR>
+> A motor is a robot waiting to happen<BR>
+> __________________________________________________<BR>
+> Do You Yahoo!?<BR>
+> Bid and sell for free at <A HREF="http://auctions.yahoo.com">http://auctions.yahoo.com</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	7953	Tue, 23 Nov 1999 16:13:46 -0800 (PST)	[alt-beam] Re: photowalker	beam@&#8230;	BotDoc <botdoc@&#8230;>	<BR>
+--0-719885386-943402426=:28982<BR>
+content-disposition: inline<BR>
+<BR>
+Thomas, here is the schematic. Hope it helps<BR>
+justin<BR>
+BotDoc wrote:<BR>
+> <BR>
+> Wilf,<BR>
+> You are the man.<BR>
+<BR>
+That is so true, !BUT! not to forget you (As of now I<BR>
+am attempting a<BR>
+PCB design for your Bicore Photovore. It rocks!)<BR>
+<BR>
+Anyway, would it be too much to ask if it is possible<BR>
+for you to post a<BR>
+complete schematic on the phototropic bot. I am sorry<BR>
+to say that my<BR>
+knowledge on electronics are rather limited - schemata<BR>
+would be a great<BR>
+help.<BR>
+<BR>
+Thanks in advance and cheers.<BR>
+<BR>
+Thomas<BR>
+<BR>
+> The schematic that you posted last<BR>
+> night works like a peach. A lot of my hair thanks<BR>
+you<BR>
+> as they get to hang out and party on my head a while<BR>
+> longer. I put the circuit (minus the head motor) on<BR>
+> my walker and it does display phototropic abilities.<BR>
+> If the light is off to the side, it walks that way<BR>
+> then straightens out when going directly to it (one<BR>
+of<BR>
+> the led's starts blinking away when it is locked<BR>
+on...<BR>
+> kind of helpful and cool to see). I'll put the head<BR>
+> motor on later on today and start to fiddle with it<BR>
+in<BR>
+> that way. Just had to make sure it could walk<BR>
+> phototropically first (who said you can't make a<BR>
+> phototropic 2 motor walker?). I am not quite sure<BR>
+how<BR>
+> I am going to make the body keep up with the head,<BR>
+> that could pose some sort of a problem as the head<BR>
+is<BR>
+> going to be in the front of the bot. I thought that<BR>
+> maybe some sort of one shot nv that diables the head<BR>
+> motor when the body is swinging around to allow it<BR>
+to<BR>
+> catch up might work but will work on it later. I'll<BR>
+> let you know how the expirementing goes with it.<BR>
+> Thanks again Wilf, you made my day... or week<BR>
+rather.<BR>
+> Justin<BR>
+> <BR>
+> =====<BR>
+> A motor is a robot waiting to happen<BR>
+> __________________________________________________<BR>
+> Do You Yahoo!?<BR>
+> Bid and sell for free at <A HREF="http://auctions.yahoo.com">http://auctions.yahoo.com</A>
+<BR>
+<BR>
+-- <BR>
+---<BR>
+"Fremtidens computere vejer maaske ikke mere end<BR>
+halvandet ton."<BR>
+Popular Mechanics 1949<BR>
+<BR>
+<BR>
+=====<BR>
+A motor is a robot waiting to happen<BR>
+__________________________________________________<BR>
+Do You Yahoo!?<BR>
+Bid and sell for free at <A HREF="http://auctions.yahoo.com">http://auctions.yahoo.com</A>
+<BR>
+<BR>
+--0-719885386-943402426=:28982<BR>
+<BR>Attachment: <A HREF="images/07947b.gif">photowalker.gif</A>
+<BR>
+<BR>
+--0-719885386-943402426=:28982--<BR>
+<BR>
+ <BR>
+	<BR>
+	7954	Wed, 24 Nov 1999 18:45:26 -0600	[alt-beam] Re: photowalker	beam@&#8230;	SG <Sparkyg@&#8230;>	At 03:42 PM 11/23/99 -0800, you wrote:<BR>
+>barforama.<BR>
+><BR>
+> Wilf Rigter<BR>
+<BR>
+Heh HA!<BR>
+yup, a head would allow independant survelance apart from the body...<BR>
+besides, the coolness factor. you know?<BR>
+<BR>
+<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

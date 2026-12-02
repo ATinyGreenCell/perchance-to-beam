@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>02109 [alt-beam] Re: capacitors</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #02109</CENTER></H2>
+<BR>
+<BR><B>To:</B> westy civic83@&#8230;
+<BR><B>From:</B> Steven Bolt sbolt@&#8230;
+<BR><B>Date:</B> Thu, 8 Apr 1999 10:24:59 +0200 (CEST)
+<BR><B>Subject:</B> [alt-beam] Re: capacitors
+<BR>
+<BR>
+<BR>
+	On Wed, 7 Apr 1999, westy wrote:<BR>
+<BR>
+> Hi, I need some .22uf capacitors, I have a large quantity of<BR>
+> ceramic disk capacitors and was wondering what number .22 is,<BR>
+> eg, alot of these caps are marked 222 and 271, ect.<BR>
+> <BR>
+> what formula do you use to determine these numbers.<BR>
+<BR>
+.22uF equals 220N (nanofarad), which in turn equals 220000P<BR>
+(picofarad). That latter number can be written as 224, the `4'<BR>
+indicating the number of zeroes.<BR>
+Since many manufacturers have acquired the odd habit of using<BR>
+invisibly small print and colors like light brown on yellow to make<BR>
+cap values as difficult to read as possible, other manufacturers<BR>
+now provide us with quite affordable multimeters which can measure<BR>
+small caps. Something to keep in mind when you buy your next DMM.<BR>
+<BR>
+> On a positive note, I got my first fled solar engine to work<BR>
+> today, it uses a 0.047f memory backup capacitor from a<BR>
+> camcorder, a panasonic bp-2433 solar cell, and a 2.2k resistor.<BR>
+> It works ok, but I have one question, the 2.2k resistor, what is<BR>
+> it's function, and what would happen if I changed it to say, a<BR>
+> 4.7k resistor?<BR>
+<BR>
+Look at the circuit. When the cap is charging, the motor can be<BR>
+viewed as a short. So the base of the first (pnp) tor is pulled<BR>
+high by the resistor, which keeps it switched off until the fled<BR>
+triggers. At that moment the pnp tor gets some base current and<BR>
+pulls the second (npn) tor into conduction. This in turn pulls the<BR>
+connection between motor and resistor to almost gnd (or `-' or<BR>
+whatever it says in your version of the schematic). <BR>
+That not only starts the motor, but also provides the pnp transistor <BR>
+with base current through the resistor. Which is necessary, because<BR>
+as the motor starts, the voltage begins to drop and the fled<BR>
+doesn't trigger anymore. Now as long as the pnp tor gets sufficient<BR>
+base current, it will provide the npn tor with base current, so<BR>
+both keep getting base current. This part of the process is called<BR>
+`latching'. The latch holds until the current flowing through the<BR>
+resistor is no longer sufficient, which state is reached when the<BR>
+voltage drops almost to the base/emitter voltage of the transistors<BR>
+(about 0.7V). <BR>
+<BR>
+If the resistor value is larger, the latch may release sooner, or<BR>
+latching may not occur to begin with. If the resistor value is<BR>
+smaller, wasted and possibly even damaging excess current will flow<BR>
+into the bases of both transistors. The best possible resistor<BR>
+value depends on the trigger voltage, the properties of both<BR>
+transistors and the fled, on the motor, and on the mechanical load.<BR>
+<BR>
+The combination of latch and driver makes the circuit rather happy<BR>
+to oscillate if things are not exactly right. In your mind's eye,<BR>
+you can see the npn tor start to pull on the motor and the<BR>
+resistor. Current flows, but the voltage over the motor doesn't<BR>
+rise above the base/emitter voltage of the pnp tor, which means<BR>
+that base current is still lost rather than gained through the<BR>
+resistor. Now the stored voltage drops, the fled switches off, the<BR>
+voltage rises, the fled triggers again and so on. <BR>
+This unhappy state of affairs is more likely if the resistor value<BR>
+is larger, but also when the npn transistor is unsuitable as a<BR>
+driver, or when the motor demands excessive current to start. In<BR>
+such cases the npn transistor doesn't fully switch on (saturate),<BR>
+and the latch will fail.<BR>
+<BR>
+The above is by no means a complete description of this `simple'<BR>
+circuit and its pitfalls, but perhaps it begins to answer your<BR>
+questions...<BR>
+<BR>
+Best,<BR>
+<BR>
+Steve<BR>
+<BR>
+----------------------------------------------------------------------<BR>
+# sbolt@&#8230; # Steven Bolt # popular science monthly KIJK #<BR>
+----------------------------------------------------------------------<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+------------------------------------------------------------------------<BR>
+eGroup home: <A HREF="http://www.eGroups.com/list/alt-beam">http://www.eGroups.com/list/alt-beam</A>
+<BR>
+Free Web-based e-mail groups by eGroups.com<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

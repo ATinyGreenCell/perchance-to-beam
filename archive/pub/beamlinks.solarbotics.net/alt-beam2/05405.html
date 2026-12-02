@@ -1,0 +1,161 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>05405 [alt-beam] Re: Solar cell v. doubler</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #05405</CENTER></H2>
+<BR>
+<BR><B>To:</B> BEAM beam@&#8230;
+<BR><B>From:</B> Sean Rigter rigter@&#8230;
+<BR><B>Date:</B> Sat, 24 Jul 1999 18:47:13 -0700
+<BR><B>Subject:</B> [alt-beam] Re: Solar cell v. doubler
+<BR>
+<BR>
+<BR>
+	<BR>
+--------------32D404794D6C62C958ED7D95<BR>
+content-transfer-encoding: 7bit<BR>
+content-type: text/plain; charset=us-ascii<BR>
+<BR>
+Hi Bob,<BR>
+<BR>
+Thank you for the info on solar cell max power operating point.<BR>
+<BR>
+Using a 74AC04 and 1N5817 Shottky diodes, the CMOSPUMP (attached)<BR>
+converter losses are even lower and I get 77% efficiency with 3.1V/103ma<BR>
+input and 5V/50ma output and a whopping 85% efficiency with 2.9V/50ma<BR>
+input and 5.0V/25ma output. I don't know what the maximum power point<BR>
+voltage for those Solarbotic's solar cells but if they use 6 sections<BR>
+then 2.9V is in the neighbourhood.<BR>
+<BR>
+When charging a SE super cap the output rises to over 6V if the SE if<BR>
+not fired. If the typical end of charge SE firing voltage is 3.6V, 4.5V<BR>
+or 5V (?) it occurs on a more linear part of the charging curve which if<BR>
+the solar cell efficiency operating point is optimized is faster for<BR>
+sure (grin) and more efficient that just using the solarcell by itself.<BR>
+( no free lunch eh? ) With a benchtop supply set to 3.6V and a 100 ohm<BR>
+series resistor, a 0.047F cap charges through the converter to 3.1V in<BR>
+about 10 seconds which is the same as without the converter but look<BR>
+what happens with the converter in the circuit at higher 0.047F output<BR>
+voltages :<BR>
+<BR>
+3.6V - 12 sec<BR>
+4.1V - 14 sec<BR>
+4.5V - 16 sec<BR>
+4.8V - 18 sec<BR>
+5.0V - 20 sec<BR>
+<BR>
+Which can translate into a significant improvement in the power<BR>
+efficiency for a number of reasons ie if a higher voltage lower current<BR>
+motor is used! And it is compatable with the chloroplast SE.<BR>
+<BR>
+You can scale these results for lower input voltages, typical of low<BR>
+light levels, and get similar improvements.<BR>
+<BR>
+I don't have a solar cell and need someone else to test some real<BR>
+performance figures. One can quickly try out the circuit by using a<BR>
+typical Beam chip (74HC240) and some 1N4148 Si diodes but best<BR>
+perfomance and highest output require the specified components. I am<BR>
+working on a synchronous rectifier and the Bicore INVERTER (attached)<BR>
+is an early example that works "ok" but needs improvement for low<BR>
+voltage/startup performance. If all goes well, the final version of the<BR>
+converter will have synchronous rectifiers and use feedback to regulate<BR>
+the input voltage to the maximum power point of the solar cell (weird!)<BR>
+and be embedded in a SE.<BR>
+<BR>
+enjoy<BR>
+<BR>
+Wilf Rigter mailto:wilf.rigter@&#8230;<BR>
+<BR>
+<BR>
+> From: Bob Shannon [SMTP:bshannon@&#8230;]<BR>
+> Sent: Friday, July 23, 1999 8:45 PM<BR>
+> To: beam@&#8230;<BR>
+> Subject: Re: Solar cell v. doubler<BR>
+><BR>
+<BR>
+---8<---<BR>
+><BR>
+The trick here is to start and stop your charge pump based on the<BR>
+voltage from the solar cell. If you keep the load on the cell (a small<BR>
+cap) at the peak efficiency point of the cells V/I curve, you can<BR>
+easily overcome converter losses.<BR>
+<BR>
+For polysilicon cells, you want to keep the solar cells output at .484<BR>
+volts per solar cell junction. By placing a small cap (220 uf) across<BR>
+the cell, and starting and stopping the converter when the cell / cap<BR>
+voltage rises above / drops below .484 volts per junction you will<BR>
+always get peak performance from the cell regardless of light level and<BR>
+load.<BR>
+><BR>
+<BR>
+<BR>
+<BR>
+<BR>
+--------------32D404794D6C62C958ED7D95<BR>
+<BR>Attachment: <A HREF="images/05405a.gif">CMOSPUMP.gif</A>
+<BR>
+<BR>
+--------------32D404794D6C62C958ED7D95<BR>
+<BR>Attachment: <A HREF="images/05405b.gif">BINVERTER.gif</A>
+<BR>
+<BR>
+--------------32D404794D6C62C958ED7D95--<BR>
+<BR>
+ <BR>
+	<BR>
+	5406	Sat, 24 Jul 1999 20:54:01 -0500	[alt-beam] out of step walker	beam@&#8230;	matthew landry <stratguitar911@&#8230;>	hey all<BR>
+well i figured out that the only thing i haven't tried to straighten out<BR>
+my servos is to use centering springs,<BR>
+i tried them and it worked great. just one question, how will this<BR>
+affect my servo's life time?<BR>
+(well maybe two ?'s) is it bad to run power through a motor that can't<BR>
+move it's load?<BR>
+<BR>
+thanks again<BR>
+<BR>
+matthew<BR>
+<BR>
+*************************************************************************<BR>
+matthew landry stratguitar911@&#8230;<BR>
+<A HREF="http://www2.crosswinds.net/~stratguitar911/index.html">http://www2.crosswinds.net/~stratguitar911/index.html</A>
+<BR>
+*************************************************************************<BR>
+<BR>
+___________________________________________________________________<BR>
+Get the Internet just the way you want it.<BR>
+Free software, free e-mail, and free Internet access for a month!<BR>
+Try Juno Web: <A HREF="http://dl.www.juno.com/dynoget/tagj.">http://dl.www.juno.com/dynoget/tagj.</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	5407	Sat, 24 Jul 1999 21:22:26 -0400	[alt-beam] Re: h-bridge problems	beam@&#8230;	SG <Sparkyg@&#8230;>	10K ? wow! i was told just 1K at the highest, 500ohm at the lowest.<BR>
+-Sparky<BR>
+<BR>
+At 10:26 PM 7/23/99 +1000, you wrote:<BR>
+>done that, 10k, nothings caught on fire yet.<BR>
+><BR>
+><BR>
+>-----Original Message-----<BR>
+>From: SG <sparkyg@&#8230;><BR>
+>To: beam@&#8230; <beam@&#8230;><BR>
+>Date: Saturday, 24 July 1999 12:48<BR>
+>Subject: Re: h-bridge problems<BR>
+><BR>
+><BR>
+>>>Please help, you wouldn't want all the<BR>
+>>>prizes to go to Darrel :-) David Perry <BR>
+>><BR>
+>>be sure to put resistors on yur LEDs!!!<BR>
+>>heh heh<BR>
+>>-Sparky <BR>
+>><BR>
+><BR>
+><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->
