@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Publish what the mirror has fetched: rebuild the search index, the archive
-# listings and the homepage's figures, commit them to main and push, so the
-# GitHub Pages site serves the new pages. Once installed, a systemd user
-# timer runs it every six hours.
+# Publish what the mirror has fetched: make the copies of the new files that
+# the site serves (email addresses shortened), rebuild the search index, the
+# archive listings and the homepage's figures, commit them to main and push,
+# so the GitHub Pages site serves the new pages. Once the mirror has
+# finished, it also packs the whole archive as a download (a GitHub release),
+# once. Once installed, a systemd user timer runs it every six hours.
 #
 #   tools/refresh.sh run         refresh once, now (what the timer runs)
 #   tools/refresh.sh install     install the timer and start it
@@ -22,7 +24,7 @@ LOG="$ROOT/data/refresh.log"
 UNIT=beam-refresh
 UNITDIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 # Everything the build writes. Nothing outside this list is ever committed.
-GEN=(data/search data/archive data/catalogue.jsonl.gz data/pages.json index.html compendium)
+GEN=(data/search data/archive data/catalogue.jsonl.gz data/pages.json index.html compendium archive/pub)
 export GIT_TERMINAL_PROMPT=0     # fail, rather than wait for a password nobody will type
 
 say() { printf '%s %s\n' "$(date '+%F %T')" "$*" | tee -a "$LOG"; }
@@ -81,6 +83,7 @@ run() {
   before=$(git show origin/main:data/search/meta.json 2>/dev/null | pages 2>/dev/null || echo 0)
   say "refresh: building from the mirror"
   if ! { python3 -I tools/extract.py &&
+         python3 -I tools/build_copies.py &&
          python3 -I tools/build_archive.py &&
          python3 -I tools/build_site.py &&
          python3 -I tools/catalogue.py export --if-new-urls; } 2>&1 | indent; then
@@ -102,7 +105,7 @@ run() {
       -m "Archive: publish what the mirror has fetched ($(fmt "$now") pages)" \
       -m "Rebuilt from the local mirror by tools/refresh.sh." -- "${GEN[@]}"
   elif [ "$ahead" -eq 0 ]; then
-    say "nothing new to publish"; return 0
+    say "nothing new to publish"; download; return 0
   fi
 
   # ------------------------------------------------------------- publish
@@ -111,12 +114,32 @@ run() {
   if [ "$bad" != 0 ]; then
     say "error: a commit to be pushed carries an email that isn't a GitHub no-reply address; not pushing"; return 1
   fi
-  if ! timeout 300 git push --quiet origin main 2>&1 | indent; then
+  # The copies make some pushes large: give a slow connection time.
+  if ! timeout 2400 git push --quiet origin main 2>&1 | indent; then
     say "error: the push to GitHub failed; the commit is kept, and the next run pushes it"; return 1
   fi
   local after
   after=$(pages < data/search/meta.json)
   say "published $(git rev-parse --short HEAD): $(fmt "$after") pages in the search index (+$(fmt $((after - before))))"
+  download
+}
+
+# Once the mirror has finished, the whole of it goes out as a GitHub release,
+# for anyone to download and read offline (tools/package.py), once. It runs
+# as a unit of its own, beam-release, because uploading a few GB can take
+# longer than a refresh may.
+download() {
+  if systemctl --user is-active --quiet beam-release.service 2>/dev/null; then
+    say "the download is still being packed or uploaded (journalctl --user -u beam-release)"; return 0
+  fi
+  python3 -I tools/package.py --due >/dev/null 2>&1 || return 0
+  if systemd-run --user --unit=beam-release --collect --quiet --nice=10 \
+       --property=OnFailure=beam-refresh-failure.service --working-directory="$ROOT" \
+       python3 -I "$ROOT/tools/package.py" --publish --if-finished; then
+    say "the mirror has finished: packing the whole archive as a download (journalctl --user -u beam-release)"
+  else
+    say "error: couldn't start packing the download"; return 1
+  fi
 }
 
 install_timer() {

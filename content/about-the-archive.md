@@ -80,8 +80,8 @@ The Internet Archive is a non-profit running on donations, and this is a large
 request to make of it. Measurement showed it permits about **two concurrent
 connections per IP** — one succeeds reliably, two gives the best throughput,
 three is refused outright. The crawler is therefore fixed at two workers, which
-caps the whole mirror at a couple of items a second and makes it a multi-day
-job rather than a multi-hour one.
+holds the whole mirror to about a third of a file a second and makes it a
+job of days rather than hours.
 
 That constraint shapes the design: the crawl is fully resumable, it fetches
 **text and PDFs before images** so that an interrupted mirror is still a
@@ -93,12 +93,37 @@ If you are running this yourself, `tools/mirror.sh start` picks up wherever it
 left off, and `tools/mirror.sh status` tells you how far along it is. Please do
 not raise the concurrency.
 
+## What the site serves, and the download
+
+The mirror itself, every file exactly as it was captured, stays on the
+computer that made it. What the site serves are copies, and they differ from
+the captures in one way: **email addresses are shortened to the name before
+the @**. Pages of the era signed off with their author's address, and the
+mailing lists' archives print every poster's at the head of each post. A site
+full of them would be a harvesting ground for spammers, and most of those
+people never expected their address to outlive their ISP. The lists' own
+addresses, such as beam@yahoogroups.com, are left as they were. Each changed
+page says so in a note at its end, as the Open Content License that much of
+solarbotics.net was published under asks. The Wayback Machine's original is
+a link away from every page.
+
+GitHub Pages, which hosts this site, takes about a gigabyte, and the whole
+mirror is several times that. So the site carries its own copies of what
+matters most: Wilf Rigter's sites and the mailing lists whole, the reference
+sites, and the pages of everyone else's. Their pictures, PDFs and videos come
+from the Wayback Machine when you follow a link.
+
+The whole archive is also a
+[download](https://github.com/ATinyGreenCell/perchance-to-beam/releases/latest)
+that runs on your own computer, with every file in it, readable offline.
+Unzip the first part and run `serve.py` in it, as its README says.
+
 ## What this does not claim
 
 The mirror is a copy of what the Wayback Machine holds, which is a sample, not a
-census. Pages that were never crawled are gone for good. Pages behind forms,
-most forum software, and anything that was only ever in a mailing list are
-largely absent.
+census. Pages that were never crawled are gone for good. Pages behind forms
+and most forum software are largely absent, and of the mailing lists only what
+the Wayback Machine captured of their web archives survives.
 
 Everything archived here was published openly on the public web by its authors,
 and is preserved for study and for the people who made it. If something here is

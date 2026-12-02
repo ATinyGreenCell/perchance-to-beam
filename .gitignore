@@ -16,19 +16,19 @@ __pycache__/
 /data/archive.db-shm
 
 # ---------------------------------------------------------------------------
-# The raw mirror is deliberately NOT committed by default.
+# The raw mirror is never committed: it is the files exactly as captured,
+# email addresses and all, and the whole of it runs to several GB.
 #
-# A complete mirror of the BEAM web is on the order of 1-2 GB, which is more
-# than a Git repository or GitHub Pages wants to carry. What IS committed is
-# the part that makes the corpus usable: the catalogue of every archived URL
-# and the full-text search index built from the pages. With those, the site is
-# searchable even with no mirrored files present, and every result links
-# straight to the Wayback original.
+# What the site serves are copies made from it by tools/build_copies.py, with
+# each address shortened. archive/pub/ is the part GitHub Pages carries, and
+# is committed. archive/local/ is the rest: too big for Pages, it is served by
+# a local copy of the site (tools/serve.py) and packed into the download
+# (tools/package.py).
 #
 # To build the local mirror:      tools/mirror.sh start
-# To publish a bounded subset:    git add -f archive/raw/<host>
 # ---------------------------------------------------------------------------
 /archive/raw/
+/archive/local/
 
 # crawl database: large and regenerable (see tools/catalogue.py)
 /data/archive.db

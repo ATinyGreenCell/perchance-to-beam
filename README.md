@@ -100,16 +100,57 @@ articles are drawn as much as written.
 
 ```sh
 python3 tools/extract.py          # mirrored HTML -> text, titles, links (--rebuild after changing it)
+python3 tools/build_copies.py     # -> the copies the site serves, email addresses shortened
 python3 tools/build_archive.py    # -> host index + BM25 search index
 python3 tools/build_site.py       # content/*.md -> the compendium
 ```
 
-The raw mirror is gitignored by default (it runs to 1–2 GB complete). The
-**search index is committed**, so the published site is fully searchable even
-with no mirrored files present: the viewer then shows the Wayback Machine's own
-capture of the page instead of the local copy. To publish a subset,
-`git add -f archive/raw/<host>` and rebuild; `data/archive/published.json`
-tells the viewer which hosts this copy of the site carries.
+### What the site serves
+
+The raw mirror (`archive/raw`) is never published. It holds every file exactly
+as captured, email addresses and all, and comes to several GB when complete.
+The site serves copies that `tools/build_copies.py` makes from it, with each
+address shortened to the name before the @ (`wilf@…`). The lists' own
+addresses, such as `beam@yahoogroups.com`, stay as they are. A page that
+changed says so in a comment at its end, as the Open Content License that much
+of solarbotics.net was published under asks. A copy that needs no change is a
+hard link to the mirror's file, so it costs no disk.
+
+GitHub Pages serves a site of at most 1 GB, so the copies are split in two:
+
+- `archive/pub/` is committed, and is what the public site carries: Wilf
+  Rigter's sites and the mailing lists whole, the reference sites except their
+  videos, and the pages of everyone else's sites. It is capped at 750 MB, and
+  the finished mirror should need about 680 MB of it.
+- `archive/local/` is gitignored, and holds everything else: mostly the
+  pictures, PDFs and videos from personal sites, about 3 GB in the end.
+
+Each host's listing marks the files in `archive/pub`. On the public site, a
+link to any other file goes to the Wayback Machine. A full copy of the site
+(one with `archive/local/full.json`) serves every file itself.
+
+### Reading the whole archive on your own computer
+
+```sh
+python3 tools/serve.py       # http://localhost:8000/, answering this computer only
+```
+
+This serves the site with both halves of the copies. It never serves the raw
+mirror, the crawl database or the logs. A file it doesn't have, it fetches
+from the Wayback Machine.
+
+### The download
+
+```sh
+python3 tools/package.py             # build/package/perchance-to-beam-part*.zip
+python3 tools/package.py --publish   # ...published as a GitHub release
+```
+
+This packs the site and every copy into zips of under 1.9 GB each. GitHub takes
+release files of up to 2 GiB each, with no limit on their number. Whoever
+downloads them unzips part 1 and runs `serve.py` inside it. That unpacks the
+other parts and opens the archive in a browser. Once the mirror has finished,
+the six-hourly refresh publishes the release on its own, once.
 
 ### Keeping the published site current
 
@@ -120,11 +161,16 @@ tools/refresh.sh status      # the timer, and what its last runs did
 tools/refresh.sh uninstall
 ```
 
-A refresh runs the three builders above, re-exports the URL catalogue if a
-discovery run has added URLs, and checks the new index with
-`tools/check_index.mjs` (every file parses, the index hasn't shrunk, and the
-search page's own code finds things in it). Then it commits the generated files
-to `main` and pushes, and the site fills in as the mirror does.
+A refresh runs the four builders above, re-exports the URL catalogue if a
+discovery run has added URLs, and checks the result with
+`tools/check_index.mjs`. The check makes sure every file parses, the index
+hasn't shrunk, and the search page's own code finds things in it. It also
+makes sure no email address is left whole in the index, every file the
+listings mark is in `archive/pub`, and the site stays under 950 MB. Then the
+refresh commits the generated files, the new copies among them, to `main` and
+pushes, and the site fills in as the mirror does. Once the mirror has
+finished, a refresh also starts packing the download in a unit of its own,
+`beam-release`.
 
 It publishes nothing else. It stands aside, and logs why in `data/refresh.log`,
 whenever `main` isn't checked out, another tracked file has uncommitted
@@ -146,7 +192,9 @@ studio/                 the simulator (hand written)
   js/sim/               MNA engine, devices, SPICE/datasheet model import
   js/mech/              rigid-body world, light field, stick-slip friction
 archive/                browser, search, viewer
-  raw/                  the mirror (gitignored)
+  raw/                  the mirror, exactly as captured (gitignored, never published)
+  pub/                  the copies GitHub Pages serves, addresses shortened
+  local/                the rest of the copies (gitignored; serve.py, the download)
 content/                compendium sources, Markdown + front matter
 data/                   archive.db, search index, host index
 tools/                  crawler, extractor, builders, tests
@@ -162,7 +210,8 @@ node tools/test/test_creature.mjs   #  7 - circuit <-> world integration
 node tools/test/test_netlist.mjs    # 16 - solder joints -> netlist
 node tools/test/test_presets.mjs    # 57 - every classic circuit runs and behaves
 node tools/test/test_ui.mjs         # 24 - headless studio, real canvas pixels
-node tools/test/test_archive.mjs    # 28 - search quality, viewer link rewriting
+node tools/test/test_archive.mjs    # 35 - search quality, viewer link rewriting, copies
+python3 tools/test/test_copies.py   # 33 - address shortening, what goes where
 tools/test/run_all.sh               # all of the above
 ```
 

@@ -14,10 +14,9 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 let pass=0, fail=0;
 const ok=(l,c,x='')=>{c?(pass++,console.log('  ok  ',l,x)):(fail++,console.log('  FAIL',l,x));};
 
-/* fetch -> local files, relative to archive/ */
+/* fetch -> local files, resolved as the pages in archive/ resolve them */
 globalThis.fetch = async (u) => {
-  const rel = String(u).replace(/^\.\.\//, '');
-  const p = path.join(ROOT, rel);
+  const p = path.join(ROOT, decodeURIComponent(new URL(String(u), 'http://localhost/archive/view.html').pathname));
   if (!fs.existsSync(p)) return { ok:false, status:404, json:async()=>null, text:async()=>'', arrayBuffer:async()=>new ArrayBuffer(0) };
   const buf = fs.readFileSync(p);
   return { ok:true, status:200,
@@ -85,10 +84,11 @@ console.log('\n--- the viewer rewrites links into the mirror');
     ok('document prepared', res.html.length > 100, `${res.html.length} bytes, ${res.local} local links, ${res.remote} outbound`);
     ok('scripts were stripped', !/<script/i.test(res.html));
     const localLinks = (res.html.match(/view\.html\?u=/g)||[]).length;
-    const rawLinks = (res.html.match(/"raw\//g)||[]).length;
+    const fileLinks = (res.html.match(/"(pub|local)\//g)||[]).length;
     const wbLinks = (res.html.match(/web\.archive\.org/g)||[]).length;
-    console.log(`        rewritten: ${localLinks} -> viewer, ${rawLinks} -> local files, ${wbLinks} -> Wayback`);
-    ok('something was rewritten', localLinks+rawLinks+wbLinks > 0);
+    console.log(`        rewritten: ${localLinks} -> viewer, ${fileLinks} -> copies here, ${wbLinks} -> Wayback`);
+    ok('something was rewritten', localLinks+fileLinks+wbLinks > 0);
+    ok('nothing points at the raw mirror', !/"raw\//.test(res.html));
     ok('no original absolute solarbotics links left un-rewritten',
        !/(href|src)="https?:\/\/[^"]*solarbotics\.net/i.test(res.html.replace(/web\.archive\.org[^"]*/g,'')));
   }
@@ -105,48 +105,76 @@ console.log('\n--- lookup resolves a URL to its mirrored file');
   ok('lookup normalises :80', !!(await A.lookup(withPort)));
 }
 
-console.log('\n--- a published copy links only to the mirrored files it carries');
+console.log('\n--- the public site serves only the copies it carries');
 {
-  // The raw mirror is gitignored, so the public site usually has none of it.
-  // Load the client as a deployed copy sees it: not localhost, and with
-  // published.json saying which hosts' files were committed.
+  // GitHub Pages has room for part of the mirror: a host's listing marks the
+  // files in archive/pub with s, and archive/local/full.json is absent.
   const realFetch = globalThis.fetch;
-  let publishedHosts = [];
-  globalThis.fetch = async u => /archive\/published\.json$/.test(String(u))
-    ? { ok: true, status: 200, json: async () => ({ hosts: publishedHosts }) }
+  let fullCopy = false;
+  globalThis.fetch = async u => /local\/full\.json$/.test(String(u))
+    ? (fullCopy ? { ok: true, status: 200, json: async () => ({}) } : { ok: false, status: 404, json: async () => null })
     : realFetch(u);
   globalThis.location = new JSDOM('', { url: 'https://example.github.io/perchance-to-beam/archive/view.html' }).window.location;
 
   const hostsData = await A.hostsIndex();
-  let page = null;
+  let page = null, off = null;
   for (const h of hostsData.hosts) {
     const d = await A.hostItems(h.host);
-    page = d.items.find(i => /html/.test(i.c) && i.n);
-    if (page) break;
+    page = page || d.items.find(i => /html/.test(i.c) && i.n && i.s);
+    off = off || d.items.find(i => !i.s);
+    if (page && off) break;
   }
-  const raw = fs.readFileSync(path.join(ROOT, 'archive', 'raw', page.p));
-  let text; try { text = new TextDecoder('utf-8', { fatal: true }).decode(raw); }
-  catch { text = new TextDecoder('windows-1252').decode(raw); }
+  // Until the mirror reaches the long tail's pictures, every file is marked.
+  off = off || { u: 'http://example.invalid/robot.gif', p: 'example.invalid/robot.gif', t: '2001', c: 'image/gif' };
+  ok('the listings mark files the public site carries', !!page, page ? page.p : 'none marked');
+  const copy = path.join(ROOT, 'archive', 'pub', page.p);
+  ok('…and each is in archive/pub', fs.existsSync(copy));
+  const buf = fs.readFileSync(copy);
+  let text; try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+  catch { text = new TextDecoder('windows-1252').decode(buf); }
 
-  const none = await import('../../archive/js/archive.js?published=none');
-  await none.loadPublished();
-  ok('with no host published, the page is not served', !none.served(page.p), page.p);
-  const res = await none.prepareDocument(text, page.u, '/archive/view.html');
-  ok('…and nothing in it points at a mirrored file', res.local === 0 && !/"raw\//.test(res.html),
-     `${res.remote} links go to the Wayback Machine`);
+  const pages = await import('../../archive/js/archive.js?copies=pages');
+  ok('a public copy is not a full copy', (await pages.loadCopies()) === false);
+  ok('it serves a marked file, from archive/pub', pages.served(page) && pages.fileUrl(page) === `pub/${page.p}`);
+  ok('…and not an unmarked one', !pages.served(off), off.p);
+  const res = await pages.prepareDocument(text, page.u, '/archive/view.html');
+  ok('links inside a page go to archive/pub or the Wayback Machine, never local/ or raw/',
+     !/"(local|raw)\//.test(res.html), `${res.local} local, ${res.remote} outbound`);
   ok("the viewer frames the capture in Wayback's if_ mode",
-     none.waybackFramed(page.t, page.u) === `https://web.archive.org/web/${page.t}if_/${page.u}`);
+     pages.waybackFramed(page.t, page.u) === `https://web.archive.org/web/${page.t}if_/${page.u}`);
   ok('listings fetch files through id_ (original bytes)',
-     none.waybackFile(page.t, page.u) === `https://web.archive.org/web/${page.t}id_/${page.u}`);
+     pages.waybackFile(page.t, page.u) === `https://web.archive.org/web/${page.t}id_/${page.u}`);
 
-  publishedHosts = [page.p.split('/')[0]];
-  const some = await import('../../archive/js/archive.js?published=one');
-  await some.loadPublished();
-  ok('a published host is served', some.served(page.p), publishedHosts[0]);
-  ok('…and other hosts still are not', !some.served('not-a-published-host.example/index.html'));
+  fullCopy = true;
+  const whole = await import('../../archive/js/archive.js?copies=full');
+  ok('a full copy says so', (await whole.loadCopies()) === true);
+  ok('…and serves every listed file, the rest from archive/local',
+     whole.served(off) && whole.fileUrl(off) === `local/${off.p}`, off.p);
 
   globalThis.fetch = realFetch;
   globalThis.location = dom.window.location;
+}
+
+console.log('\n--- the copies shorten email addresses');
+{
+  const hostsData = await A.hostsIndex();
+  let checked = 0, whole = 0, shortened = 0;
+  const ADDR = /[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})/g;
+  for (const h of hostsData.hosts.slice(0, 40)) {
+    const d = await A.hostItems(h.host);
+    for (const it of d.items.filter(i => i.s && /html/.test(i.c)).slice(0, 60)) {
+      const raw = path.join(ROOT, 'archive', 'raw', it.p);
+      if (!fs.existsSync(raw)) continue;
+      const a = fs.readFileSync(raw, 'latin1'), b = fs.readFileSync(path.join(ROOT, 'archive', 'pub', it.p), 'latin1');
+      const had = [...a.matchAll(ADDR)].filter(m => !/(yahoogroups|egroups|onelist)\.com$/i.test(m[1])).length;
+      if (!had) continue;
+      checked++;
+      whole += [...b.matchAll(ADDR)].filter(m => !/(yahoogroups|egroups|onelist)\.com$/i.test(m[1])).length;
+      shortened += (b.match(/@&#8230;/g) || []).length;
+    }
+  }
+  ok('pages with addresses were found to check', checked > 0, `${checked} pages`);
+  ok('no address is whole in their copies', whole === 0, `${shortened} shortened`);
 }
 
 console.log(`\n${'='.repeat(58)}\n  ${pass} passed, ${fail} failed\n${'='.repeat(58)}`);

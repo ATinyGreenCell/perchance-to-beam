@@ -33,6 +33,8 @@
   .statgrid div{border-top:1px solid var(--line-str);padding-top:.6rem}
   .statgrid b{display:block;font-family:var(--f-display);font-size:1.7rem;color:var(--phosphor);line-height:1.1;font-weight:500}
   .statgrid span{font-family:var(--f-ui);font-size:.74rem;color:var(--text-dim)}
+  .copies{margin:0 0 2.2rem;padding:.95rem 1.1rem;border:1px solid var(--line-str);border-radius:10px;background:var(--ink-700);font-family:var(--f-ui);font-size:.9rem;line-height:1.6;color:var(--text-dim);max-width:54rem}
+  .copies b{color:var(--text);font-weight:600}
   .provenance{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;padding:.6rem .85rem;background:var(--ink-700);border:1px solid var(--line-str);border-radius:8px;font-family:var(--f-mono);font-size:.72rem;color:var(--text-dim);margin-bottom:.8rem}
   .provenance b{color:var(--amber);font-weight:500}
   .viewer{width:100%;height:calc(100vh - 16rem);min-height:28rem;border:1px solid var(--line-str);border-radius:10px;background:#fff}
@@ -66,6 +68,7 @@
   <p class="muted" id="searchnote"></p>
 
   <div class="statgrid" id="stats"></div>
+  <div class="copies" id="copies" hidden></div>
 
   <h2>Hosts</h2>
   <p class="muted">Every host is a site that once stood on its own. Click to see what survived.</p>
@@ -75,7 +78,8 @@
   <p style="margin-top:1.4rem"><a href="../compendium/about-the-archive/index.html">How this archive was made, and what was deliberately thrown away →</a></p>
 </main>
 <script type="module">
-import { hostsIndex, fmtBytes } from './js/archive.js';
+import { hostsIndex, copiesInfo, loadCopies, fmtBytes } from './js/archive.js';
+const DOWNLOAD = 'https://github.com/ATinyGreenCell/perchance-to-beam/releases/latest';
 document.getElementById('themebtn').onclick = () => {
   const r = document.documentElement;
   r.dataset.theme = r.dataset.theme === 'light' ? 'dark' : 'light';
@@ -116,7 +120,28 @@ if (!data) {
     </a>`).join('');
   const pend = data.states.pending || 0;
   if (pend) document.getElementById('pending').textContent =
-    `${pend.toLocaleString()} URLs are still queued. The mirror runs at about two files a second — the rate the Internet Archive allows a single address — so it fills in over days, and this page grows with it.`;
+    `${pend.toLocaleString()} URLs are still queued. The mirror fetches about a third of a file a second, which is what the Internet Archive allows a single address, so it fills in over days, and this page grows with it.`;
+}
+const C = await copiesInfo();
+if (C) {
+  const el = document.getElementById('copies');
+  const n = x => x.toLocaleString();
+  el.innerHTML = (await loadCopies()
+    ? `This is a full copy of the archive: it serves every one of the <b>${n(C.all.files)}</b>
+       files mirrored so far (${fmtBytes(C.all.bytes)}) itself.`
+    : C.pages.files < C.all.files
+    ? `This site serves its own copies of <b>${n(C.pages.files)}</b> of the
+       ${n(C.all.files)} files mirrored so far (${fmtBytes(C.pages.bytes)}): Wilf Rigter's sites
+       and the mailing lists whole, the reference sites, and the pages of everyone else's.
+       The rest, mostly pictures, PDFs and videos from personal sites, is more than this host takes,
+       so those come from the Wayback Machine. <a href="${DOWNLOAD}">Download the whole archive</a>
+       to keep every file and read it offline.`
+    : `This site serves its own copies of all <b>${n(C.all.files)}</b> files mirrored so far
+       (${fmtBytes(C.all.bytes)}). The pictures, PDFs and videos of everyone else's sites, still to
+       come, are more than this host takes: here they will come from the Wayback Machine, and
+       <a href="${DOWNLOAD}">the download</a> will have every one, to keep and read offline.`)
+    + ` In every copy, email addresses are shortened to the name before the @.`;
+  el.hidden = false;
 }
 </script>
 </body></html>

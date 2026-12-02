@@ -3,8 +3,8 @@
 
 Produces:
   data/archive/hosts.json          one row per host, with counts
-  data/archive/published.json      hosts whose mirrored files are committed
-  data/archive/h/<host>.json       url -> {path, ts, title, type, size}
+  data/archive/h/<host>.json       url -> {path, ts, title, type, size, and
+                                   whether the public site carries the file}
   data/search/docs-<n>.json        document records for the search UI
   data/search/idx/<aa>.json        inverted index, sharded by term prefix:
                                    term -> [document frequency, postings]
@@ -16,11 +16,15 @@ which the hand-written pages in archive/ (index, host, view and search
 The index is plain static JSON so the whole thing works on GitHub Pages with
 no backend: a query loads only the shards for the terms you typed.
 """
-import argparse, collections, glob, json, os, re, sqlite3, subprocess, sys, unicodedata
+import argparse, collections, glob, json, os, re, sqlite3, sys, unicodedata
 import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from unmail import unmail
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
+PUB = os.path.join(ROOT, "archive", "pub")
 
 STOP = set("""a an and are as at be been but by can could did do does for from had has have he
 her here him his how i if in into is it its just me more most my no not of on once one only or
@@ -48,14 +52,8 @@ def shard_for(term):
     b = b if b.isalnum() else "_"
     return f"{a}{b}"
 
-# Pages of the era signed off with their author's address, and list posts
-# open with it. The published index should not be a harvesting ground for
-# them, so a snippet keeps the name and drops the domain: bushbo@xtdl.com
-# becomes bushbo@… (the archived page itself is left exactly as it was).
-EMAIL = re.compile(r"([A-Za-z0-9._%+-]+)@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
-
-def unmail(s):
-    return EMAIL.sub(lambda m: m.group(1) + "@\u2026", s or "")
+# Titles and snippets shorten email addresses as the site's copies of the
+# pages do (tools/unmail.py): bushbo@xtdl.com becomes bushbo@….
 
 def snippet(text, n=240):
     s = unmail(" ".join(text.split()))
@@ -144,18 +142,6 @@ def clear(pattern):
     for f in glob.glob(pattern):
         os.remove(f)
 
-def published_hosts():
-    """Hosts whose mirrored files are committed, and so served by the public
-    site. The raw mirror is gitignored; `git add -f archive/raw/<host>`
-    publishes one. Outside a git checkout, assume everything mirrored is
-    served (None)."""
-    try:
-        out = subprocess.run(["git", "-C", ROOT, "ls-files", "--", "archive/raw"],
-                             capture_output=True, text=True, check=True).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return None
-    return sorted({p.split("/")[2] for p in out.splitlines() if p.count("/") >= 3})
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=os.path.join(DATA, "archive.db"))
@@ -172,9 +158,21 @@ def main():
     rows = conn.execute(
         "SELECT url, host, path, ts, ctype, bytes, state FROM items "
         "WHERE state IN ('ok','dup') AND path IS NOT NULL").fetchall()
+    on_pages = {}
     for url, host, path, ts, ctype, nbytes, state in rows:
-        hosts[host].append(dict(u=url, p=path, t=ts, c=(ctype or ""),
-                                b=nbytes or 0, n=unmail(titles.get(url, ""))))
+        if "mailto:" in url.lower():
+            continue        # a relative mailto: link, crawled as if it were a page
+        # s: the public site carries this file (tools/build_copies.py put
+        # it in archive/pub). Without it, the public site sends the reader
+        # to the Wayback Machine for the file, and a full copy of the site
+        # serves it from archive/local.
+        if path not in on_pages:
+            on_pages[path] = os.path.isfile(os.path.join(PUB, path))
+        item = dict(u=url, p=path, t=ts, c=(ctype or ""), b=nbytes or 0,
+                    n=unmail(titles.get(url, "")))
+        if on_pages[path]:
+            item["s"] = 1
+        hosts[host].append(item)
     host_rows = []
     for host, items in sorted(hosts.items()):
         items.sort(key=lambda d: d["u"])
@@ -195,14 +193,15 @@ def main():
     with open(os.path.join(DATA, "archive", "hosts.json"), "w", encoding="utf-8") as f:
         json.dump({"hosts": host_rows, "states": pend,
                    "catalogued": total_catalogued, "allHosts": all_hosts}, f, separators=(",", ":"))
-    print(f"  {len(host_rows)} hosts indexed, {len(rows)} files")
-    pub = published_hosts()
-    with open(os.path.join(DATA, "archive", "published.json"), "w", encoding="utf-8") as f:
-        json.dump({"hosts": pub}, f, separators=(",", ":"))
-    print(f"  mirrored files published for {'every' if pub is None else len(pub)} host(s)")
+    print(f"  {len(host_rows)} hosts indexed, {len(rows)} files, "
+          f"{sum(on_pages.values())} of them carried by the public site")
+    stale = os.path.join(DATA, "archive", "published.json")
+    if os.path.exists(stale):
+        os.remove(stale)    # superseded by the per-file flag above
 
     # ---------------- search index ----------------
-    rows = conn.execute("SELECT url,host,title,headings,text,nwords,ts FROM docs ORDER BY url").fetchall()
+    rows = conn.execute("SELECT url,host,title,headings,text,nwords,ts FROM docs "
+                        "WHERE url NOT LIKE '%mailto:%' ORDER BY url").fetchall()
     unique = distinct_pages(rows)
     print(f"  {len(unique)} distinct pages among {len(rows)} extracted")
     pages = []

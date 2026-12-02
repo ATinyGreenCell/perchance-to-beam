@@ -8,6 +8,8 @@ for t in test_sim test_models test_creature test_netlist test_presets test_ui te
   printf '\n\033[1m### %s\033[0m\n' "$t"
   if node "tools/test/$t.mjs" 2>&1 | tail -n 40; then :; else fail=1; fi
 done
+printf '\n\033[1m### %s\033[0m\n' test_copies
+if python3 -I tools/test/test_copies.py 2>&1 | tail -n 40; then :; else fail=1; fi
 echo
 [ $fail -eq 0 ] && echo "ALL SUITES PASSED" || echo "SOME SUITES FAILED"
 exit $fail

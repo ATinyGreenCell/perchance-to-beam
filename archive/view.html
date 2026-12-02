@@ -52,7 +52,7 @@
   <p class="muted" id="foot" style="margin-top:.8rem"></p>
 </main>
 <script type="module">
-import { lookup, prepareDocument, fmtTs, loadPublished, served, waybackFramed } from './js/archive.js';
+import { lookup, prepareDocument, fmtTs, loadCopies, served, fileUrl, waybackFramed } from './js/archive.js';
 try { const t = localStorage.getItem('beam-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 const url = new URLSearchParams(location.search).get('u') || '';
 const prov = document.getElementById('prov');
@@ -69,10 +69,10 @@ else {
   } else {
     document.title = (it.n || url) + ' — Perchance To BEAM';
     let res = null;
-    await loadPublished();
-    if (served(it.p)) {
+    await loadCopies();
+    if (served(it)) {
       try {
-        const r = await fetch(`raw/${it.p}`);
+        const r = await fetch(fileUrl(it));
         if (r.ok) {
           const buf = await r.arrayBuffer();
           let text;
@@ -89,10 +89,11 @@ else {
       <span style="word-break:break-all">${url.replace(/[<>&]/g,'')}</span>
       <span style="margin-left:auto"><a href="${wb(it.t)}" target="_blank" rel="noopener">Wayback original ↗</a></span>`;
     if (res) {
-      foot.textContent = `${res.local} link${res.local===1?'':'s'} on this page resolve inside the mirror; ${res.remote} point back out to the Wayback Machine. Scripts are stripped; the layout is the original.`;
+      foot.textContent = `${res.local} link${res.local===1?'':'s'} on this page resolve inside the mirror; ${res.remote} point back out to the Wayback Machine. Scripts are stripped, and email addresses are shortened to the name before the @; otherwise this is the page as it was captured.`;
     } else {
-      // No mirrored copy on this site (the raw mirror is large, and gitignored
-      // by default): show the capture itself, served by the Wayback Machine.
+      // This copy of the site doesn't carry the file (the whole mirror is
+      // too big for GitHub Pages): show the capture itself, served by the
+      // Wayback Machine.
       frame.src = waybackFramed(it.t, url);
       foot.innerHTML = `Shown from the Wayback Machine's capture of ${fmtTs(it.t)}; links inside it carry on
         through the Wayback Machine. <a href="${wb(it.t)}" target="_blank" rel="noopener">Open it there \u2197</a>`;

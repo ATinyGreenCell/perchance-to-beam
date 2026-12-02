@@ -112,6 +112,8 @@ export function highlight(text, terms) {
 /* ------------------------------------------------------------- host listing */
 export async function hostsIndex() { return getJSON('archive/hosts.json'); }
 export async function hostItems(host) { return getJSON(`archive/h/${hostFile(host)}.json`); }
+/** How many of the mirrored files this site carries, and the whole mirror's size. */
+export async function copiesInfo() { return getJSON('archive/copies.json'); }
 
 /* ------------------------------------------------------------------ viewer */
 /** Resolve a URL recorded in an archived page against its original address. */
@@ -149,23 +151,24 @@ export const waybackFile = (ts, url) => `https://web.archive.org/web/${ts || '20
 export const waybackFramed = (ts, url) => `https://web.archive.org/web/${ts || '2004'}if_/${url}`;
 
 /* ----------------------------------------------------- what is served here */
-// The raw mirror is gitignored, so a published copy of the site normally
-// carries the index but none of the mirrored files; `git add -f
-// archive/raw/<host>` publishes a host, and the build lists those in
-// published.json. Served locally, whatever has been mirrored is on disk.
-const LOCAL = location.protocol === 'file:' ||
-  ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-let pubHosts;   // undefined: not loaded yet; null: every mirrored file is served
-export async function loadPublished() {
-  if (pubHosts === undefined) {
-    const p = LOCAL ? { hosts: null } : await getJSON('archive/published.json');
-    pubHosts = p ? (p.hosts ?? null) : [];
+// The site serves copies of the mirrored files, with each email address
+// shortened to the name before the @ (tools/build_copies.py). archive/pub
+// holds the part GitHub Pages carries, and a host's listing marks each of
+// those files with s. archive/local holds the rest, too big for Pages. A
+// full copy of the site has both: run by tools/serve.py on your own
+// computer, or unpacked from the download. It says so with
+// archive/local/full.json.
+let full;   // undefined until loadCopies() has looked
+export async function loadCopies() {
+  if (full === undefined) {
+    full = await fetch('local/full.json').then(r => r.ok).catch(() => false);
   }
-  return pubHosts;
+  return full;
 }
-/** After loadPublished(): is the mirrored file at this path served here? */
-export const served = path =>
-  pubHosts === null || (pubHosts || []).includes(String(path).split('/')[0]);
+/** After loadCopies(): does this copy of the site serve this listed file? */
+export const served = it => !!it && (!!it.s || full === true);
+/** Where it does, relative to archive/. */
+export const fileUrl = it => (it.s ? 'pub/' : 'local/') + it.p;
 
 /** Rewrite an archived document so it can be read in place.
  *  Anything we hold locally points at our copy; anything we do not points at
@@ -185,7 +188,7 @@ export async function prepareDocument(rawText, originalUrl, selfPath) {
     }
   }
   const idx = await indexFor(found);
-  await loadPublished();
+  await loadCopies();
   let local = 0, remote = 0;
   for (const [tag, attr] of attrs) {
     for (const node of doc.querySelectorAll(`${tag}[${attr}]`)) {
@@ -194,11 +197,11 @@ export async function prepareDocument(rawText, originalUrl, selfPath) {
       delete node.dataset.beamAbs;
       const hit = idx.get(normalise(abs));
       const isPage = tag === 'a' || tag === 'area' || tag === 'frame' || tag === 'iframe';
-      if (hit && served(hit.p)) {
+      if (hit && served(hit)) {
         local++;
         node.setAttribute(attr, isPage && /html|^$/.test(hit.c)
           ? `view.html?u=${encodeURIComponent(abs)}`
-          : `raw/${hit.p}`);
+          : fileUrl(hit));
         if (isPage) node.setAttribute('target', '_top');
       } else {
         remote++;
