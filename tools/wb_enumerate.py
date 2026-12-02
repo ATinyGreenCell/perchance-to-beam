@@ -28,7 +28,8 @@ SPAM_NAME = re.compile(r"^[a-z]{1,14}\d{3,8}\.(html?|php|asp)$", re.I)
 SPAM_NAME2 = re.compile(r"^[a-z]{1,6}\d{1,4}[a-z]{1,6}\d{2,8}\.(html?|php)$", re.I)
 JUNK_URL = re.compile(
     r"(\?|&)(C=[NMSD];O=[AD])|/cgi-bin/|[?&](PHPSESSID|sid|utm_)=|"
-    r"/wp-(admin|includes|content/plugins)/|\.(exe|dll|msi)$", re.I)
+    r"/wp-(admin|includes|content/plugins)/|\.(exe|dll|msi)$|"
+    r"groups\.yahoo\.com/group/[^/]+/(calendar|members|member_detail|database|rss|post|join|subscribe)", re.I)
 WIKI_JUNK = re.compile(
     r"(title=[^&]*&(action=(edit|history|raw|info|purge|watch|unwatch|credits|delete)|"
     r"diff=|oldid=|printable=|redirect=no|feed=)|"

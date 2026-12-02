@@ -15,7 +15,8 @@ Produces:
 The index is plain static JSON so the whole thing works on GitHub Pages with
 no backend: a query loads only the shards for the terms you typed.
 """
-import argparse, json, math, os, re, sqlite3, subprocess, sys, unicodedata, collections, html
+import argparse, collections, glob, hashlib, html, json, math, os, re, sqlite3, subprocess, sys, unicodedata
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -59,6 +60,57 @@ def unmail(s):
 def snippet(text, n=240):
     s = unmail(" ".join(text.split()))
     return s[:n] + ("…" if len(s) > n else "")
+
+def message_key(url):
+    """Yahoo Groups' ?unwrap= / ?source= / ?threaded= renderings of a post
+    are one post."""
+    s = urllib.parse.urlsplit(url)
+    host = s.netloc.lower()
+    host = host[4:] if host.startswith("www.") else host
+    if host in ("groups.yahoo.com", "egroups.com") and "/message/" in s.path:
+        return host + s.path.rstrip("/")
+    return None
+
+def shingles(text, k=4):
+    # words only: two captures of one page differ mostly in stray markup
+    # (a ">" here, a counter there), which must not count as a difference
+    w = re.findall(r"[a-z0-9]+", text.lower())
+    return {hash(" ".join(w[i:i + k])) for i in range(max(1, len(w) - k + 1))}
+
+def distinct_pages(rows):
+    """Search shows each page once. The same page was often captured several
+    times over: www and bare host, a directory and its index.html, the
+    solarbotics.net subdomains that mirrored one another, an article on both
+    of its author's sites -- each copy a word or two different from the next.
+    Pages with the same title whose four-word shingles overlap by 80% are one
+    page; the plainest URL stands for it."""
+    rank = lambda r: ("?" in r[0], len(r[0]), r[0])
+    posts, by_title = {}, collections.defaultdict(list)
+    for r in rows:
+        k = message_key(r[0])
+        if k:
+            if k not in posts or rank(r) < rank(posts[k]): posts[k] = r
+        else:
+            by_title[" ".join((r[2] or "").lower().split())].append(r)
+    keep = list(posts.values())
+    for group in by_title.values():
+        reps = []                     # (words, shingles, row) already kept
+        for r in sorted(group, key=rank):
+            n = len((r[4] or "").split())
+            sh = shingles(r[4] or "") if n >= 25 else None
+            dup = sh is not None and any(
+                s is not None and abs(m - n) <= 0.1 * max(m, n) and len(sh & s) >= 0.8 * len(sh | s)
+                for m, s, _ in reps)
+            if not dup:
+                reps.append((n, sh, r))
+        keep.extend(r for _, _, r in reps)
+    return sorted(keep, key=lambda r: r[0])
+
+def clear(pattern):
+    """Remove the previous build's files, so none can outlive the documents
+    they describe (a stale shard would point a query at the wrong page)."""
+    for f in glob.glob(pattern):
+        os.remove(f)
 
 def published_hosts():
     """Hosts whose mirrored files are committed, and so served by the public
@@ -121,8 +173,10 @@ def main():
     # ---------------- search index ----------------
     docs, postings = [], collections.defaultdict(list)
     df = collections.Counter()
-    for i, (url, host, title, headings, text, nwords, ts) in enumerate(conn.execute(
-            "SELECT url,host,title,headings,text,nwords,ts FROM docs ORDER BY url")):
+    rows = conn.execute("SELECT url,host,title,headings,text,nwords,ts FROM docs ORDER BY url").fetchall()
+    unique = distinct_pages(rows)
+    print(f"  {len(unique)} distinct pages among {len(rows)} extracted")
+    for i, (url, host, title, headings, text, nwords, ts) in enumerate(unique):
         body = f"{title}\n{headings}\n{text}"
         tf = collections.Counter(tokens(body))
         if not tf: continue
@@ -147,6 +201,8 @@ def main():
         idf = math.log(1 + ndocs / max(df[term], 1))
         shards[shard_for(term)][term] = [round(idf, 3), [x for p in plist for x in p]]
         kept += 1
+    clear(os.path.join(DATA, "search", "idx", "*.json"))
+    clear(os.path.join(DATA, "search", "docs-*.json"))
     for name, obj in shards.items():
         with open(os.path.join(DATA, "search", "idx", f"{name}.json"), "w", encoding="utf-8") as f:
             json.dump(obj, f, separators=(",", ":"))

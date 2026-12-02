@@ -89,7 +89,7 @@ tail of personal pages.
 ### Rebuilding the index
 
 ```sh
-python3 tools/extract.py          # mirrored HTML -> text, titles, links
+python3 tools/extract.py          # mirrored HTML -> text, titles, links (--rebuild after changing it)
 python3 tools/build_archive.py    # -> host index + BM25 search index
 python3 tools/build_site.py       # content/*.md -> the compendium
 ```

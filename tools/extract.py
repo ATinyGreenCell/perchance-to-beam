@@ -65,6 +65,76 @@ class Extract(HTMLParser):
         t = re.sub(r"\n\s*\n\s*", "\n\n", t)
         return t.strip()
 
+# ------------------------------------------------------------ list archives
+# eGroups and Yahoo! Groups served each post as a page of navigation chrome
+# around one message: From / Date / Subject in bold labels, the body in a
+# <pre>. Index the post rather than the chrome, title it by subject, author and
+# date, and leave out the earlier messages it quotes -- otherwise every reply
+# also matches whatever it replied to.
+LIST_URL = re.compile(r"^https?://(?:www\.)?(?:groups\.yahoo\.com/group/[^/]+/message/\d+"
+                      r"|egroups\.com/message/[^/]+/\d+)", re.I)
+LIST_NOISE = re.compile(r"^(?:eGroups? home:|Free Web-based e-mail groups|Your use of Yahoo! Groups is subject"
+                        r"|To unsubscribe from this group|Yahoo! Groups (?:Sponsor|Links)|ADVERTISEMENT"
+                        r"|<\*>|[-_=]{10,}$)", re.I)
+
+def _field(region, name):
+    m = re.search(rf"(?is)<b>\s*{name}:\s*</b>(.*?)(?:<br|</font|</td)", region)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).split()) if m else ""
+
+def list_message(txt):
+    """(title, headings, body) for a mailing-list message page, or None when
+    the page is a sign-in wall, a cookie error or anything else but a post."""
+    guts = re.search(r"(?is)<!--\s*start of guts.*?<!--\s*end of guts", txt)
+    region = guts.group(0) if guts else txt
+    subject, sender, date = _field(region, "Subject"), _field(region, "From"), _field(region, "Date")
+    if subject:
+        # The body follows the header cell: a <pre> for plain-text mail, the
+        # sender's own HTML for HTML mail.
+        m = re.search(r"(?is)<b>\s*Subject:\s*</b>.*?</tr>", region)
+        rest = region[m.end():] if m else region
+        pre = re.search(r"(?is)<pre[^>]*>(.*?)</pre>", rest)
+        if pre:
+            body = html.unescape(re.sub(r"<[^>]+>", "", pre.group(1)))
+        else:
+            p = Extract()
+            try: p.feed(rest)
+            except Exception: pass
+            body = p.text()
+    else:
+        # ?source=1 shows the raw message: headers, a blank line, the body.
+        pre = re.search(r"(?is)<pre[^>]*>\s*(From .*?)</pre>", region)
+        if not pre:
+            return None
+        src = html.unescape(re.sub(r"<[^>]+>", "", pre.group(1))).replace("\r\n", "\n")
+        head, _, body = src.partition("\n\n")
+        hdr = {}
+        for line in re.split(r"\n(?![ \t])", head):          # unfold continuations
+            k, sep, v = line.partition(":")
+            if sep: hdr.setdefault(k.strip().lower(), " ".join(v.split()))
+        subject, sender, date = hdr.get("subject", ""), hdr.get("from", ""), hdr.get("date", "")
+        if not subject:
+            return None
+    author = re.sub(r"\s*<[^<>]*>?\s*$", "", sender).strip(' "') or sender
+    lst = re.match(r"\[([^\]]+)\]\s*", subject)
+    subject = subject[lst.end():] if lst else subject
+    d = re.search(r"([A-Z][a-z]{2})\s+(\d{1,2}),\s*(\d{4})", date)          # Wed Mar 1, 2000
+    if d: when = f"{d.group(1)} {d.group(2)}, {d.group(3)}"
+    else:
+        d = re.search(r"(\d{1,2})\s+([A-Z][a-z]{2})\s+(\d{4})", date)     # Wed, 1 Mar 2000
+        when = f"{d.group(2)} {int(d.group(1))}, {d.group(3)}" if d else ""
+    title = " — ".join(x for x in (subject, ", ".join(y for y in (author, when) if y)) if x)
+    lines = body.splitlines()
+    plain = [l for l in lines if not l.lstrip().startswith(">")]
+    if len(" ".join(plain).split()) < 5:
+        # Almost all of it is quoted: a forward, or a writer whose mail client
+        # quoted his own text (Wilf's sometimes did). Keep it, unquoted.
+        plain = [re.sub(r"^\s*(?:>\s?)+", "", l) for l in lines]
+    keep = [l.rstrip() for l in plain if not LIST_NOISE.match(l.strip())]
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip()
+    heads = [f"{lst.group(1)} mailing list" if lst else "mailing list", author]
+    return (unicodedata.normalize("NFKC", title)[:300], "\n".join(h for h in heads if h),
+            unicodedata.normalize("NFKC", body))
+
 def decode(b):
     for enc in ("utf-8", "cp1252", "latin-1"):
         try: return b.decode(enc)
@@ -114,10 +184,16 @@ def main():
         body = p.text()
         title = " ".join(html.unescape(p.title).split())[:300]
         if not title and p.headings: title = p.headings[0][:300]
+        headings = "\n".join(p.headings[:40])
+        if LIST_URL.match(url):
+            msg = list_message(txt)
+            if not msg:
+                continue        # a sign-in wall or cookie error, not a post
+            title, headings, body = msg
         conn.execute(
             "INSERT OR REPLACE INTO docs(url,host,path,ts,title,headings,text,nwords,nlinks,nimages,links,images)"
             " VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-            (url, host, path, ts, title, "\n".join(p.headings[:40]), body,
+            (url, host, path, ts, title, headings, body,
              len(body.split()), len(p.links), len(p.images),
              "\n".join(p.links[:400]), "\n".join(p.images[:200])))
         ok += 1

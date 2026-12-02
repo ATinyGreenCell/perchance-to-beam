@@ -85,10 +85,16 @@ export async function search(q, limit = 80) {
     const row = chunk.find(r => r[0] === did);
     if (!row) continue;
     if (phrase && !(row[2] + ' ' + row[6]).toLowerCase().includes(phrase.toLowerCase())) continue;
-    hits.push({ id: did, url: row[1], title: row[2], host: row[3], ts: row[4], words: row[5], snippet: row[6], score });
-    if (hits.length >= limit) break;
+    // A page titled with every word of the query is almost always the one
+    // being looked for, however long it is -- BM25's length penalty would
+    // otherwise bury a 6,000-word article under its own glossary entry.
+    const title = row[2].toLowerCase();
+    const titled = terms.every(t => title.includes(t)) ? 1.8 : 1;
+    hits.push({ id: did, url: row[1], title: row[2], host: row[3], ts: row[4], words: row[5], snippet: row[6],
+                score: score * titled });
   }
-  return { hits, meta, terms };
+  hits.sort((a, b) => b.score - a.score);
+  return { hits: hits.slice(0, limit), meta, terms };
 }
 
 export function highlight(text, terms) {
