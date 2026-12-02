@@ -94,7 +94,8 @@ Because an interrupted mirror should still be a readable archive, it fetches
 text and PDFs before images, and the canonical reference sites before the long
 tail of personal pages. The exception is Wilf Rigter's own sites and the BEAM
 mailing lists: they come first and whole, schematics included, because his
-articles are drawn as much as written.
+articles are drawn as much as written. So does the video of his lecture at
+the 2001 Western Canadian Robot Games.
 
 ### Rebuilding the index
 
@@ -119,9 +120,10 @@ hard link to the mirror's file, so it costs no disk.
 GitHub Pages serves a site of at most 1 GB, so the copies are split in two:
 
 - `archive/pub/` is committed, and is what the public site carries: Wilf
-  Rigter's sites and the mailing lists whole, the reference sites except their
-  videos, and the pages of everyone else's sites. It is capped at 750 MB, and
-  the finished mirror should need about 680 MB of it.
+  Rigter's sites and the mailing lists whole, the video of his 2001 lecture,
+  the reference sites except their other videos, and the pages of everyone
+  else's sites. It is capped at 800 MB, and the finished mirror should need
+  about 750 MB of it.
 - `archive/local/` is gitignored, and holds everything else: mostly the
   pictures, PDFs and videos from personal sites, about 3 GB in the end.
 
@@ -211,7 +213,7 @@ node tools/test/test_netlist.mjs    # 16 - solder joints -> netlist
 node tools/test/test_presets.mjs    # 57 - every classic circuit runs and behaves
 node tools/test/test_ui.mjs         # 24 - headless studio, real canvas pixels
 node tools/test/test_archive.mjs    # 35 - search quality, viewer link rewriting, copies
-python3 tools/test/test_copies.py   # 33 - address shortening, what goes where
+python3 tools/test/test_copies.py   # 41 - address shortening, what goes where
 tools/test/run_all.sh               # all of the above
 ```
 

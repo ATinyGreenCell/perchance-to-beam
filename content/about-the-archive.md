@@ -109,9 +109,10 @@ a link away from every page.
 
 GitHub Pages, which hosts this site, takes about a gigabyte, and the whole
 mirror is several times that. So the site carries its own copies of what
-matters most: Wilf Rigter's sites and the mailing lists whole, the reference
-sites, and the pages of everyone else's. Their pictures, PDFs and videos come
-from the Wayback Machine when you follow a link.
+matters most: Wilf Rigter's sites and the mailing lists whole, the video of
+his lecture at the 2001 Western Canadian Robot Games, the reference sites, and
+the pages of everyone else's. Their pictures, PDFs and videos come from the
+Wayback Machine when you follow a link.
 
 The whole archive is also a
 [download](https://github.com/ATinyGreenCell/perchance-to-beam/releases/latest)

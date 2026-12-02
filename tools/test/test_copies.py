@@ -58,6 +58,15 @@ ok("a script by its name", classify(b"var a = '<p>';", "", "site/menu.js") == "t
 mangled = mask_file(b"<html>joe@example.com</html>", classify(b"%PDF", "text/html"))[0]
 ok("magic beats a wrong type", mangled == b"<html>joe@example.com</html>")
 
+print("\n--- what goes on GitHub Pages")
+ok("Wilf's files whatever their size", B.for_pages(0, "video/quicktime", 70_000_000))
+ok("…short of what GitHub refuses", not B.for_pages(0, "video/quicktime", 100 * 2**20))
+ok("a reference site's PDF", B.for_pages(1, "application/pdf", 2_000_000))
+ok("…but not a big one", not B.for_pages(1, "application/pdf", 30_000_000))
+ok("…nor its videos", not B.for_pages(1, "video/x-ms-wmv", 300_000))
+ok("everyone else's pages", B.for_pages(2, "text/html", 50_000))
+ok("…but not their pictures", not B.for_pages(2, "image/jpeg", 50_000))
+
 print("\n--- building the copies")
 tmp = tempfile.mkdtemp(prefix="beam-copies-")
 try:
@@ -73,6 +82,9 @@ try:
                                         "image/gif", b"GIF89a\x00\x00"),
         "downloads.solarbotics.net/talk.mov": ("http://downloads.solarbotics.net/talk.mov",
                                                "downloads.solarbotics.net", "video/quicktime", b"\x00\x00\x00 ftypqt"),
+        "downloads.solarbotics.net/Videos/wcrg2001_lecture_WilfRigter.mov": (
+            "http://downloads.solarbotics.net/Videos/wcrg2001_lecture_WilfRigter.mov",
+            "downloads.solarbotics.net", "video/quicktime", b"\x00\x00\x00 ftypqt wilf"),
         "someone.solarbotics.net/index.html": ("http://someone.solarbotics.net/", "someone.solarbotics.net",
                                                "text/html", b"<html>my robots</html>"),
         "someone.solarbotics.net/bot.jpg": ("http://someone.solarbotics.net/bot.jpg", "someone.solarbotics.net",
@@ -104,6 +116,8 @@ try:
     ok("Wilf's page and pictures go to Pages", where["wilf.solarbotics.net/index.html"] == "pub"
        and where["wilf.solarbotics.net/nv.gif"] == "pub")
     ok("a reference site's video stays local", where["downloads.solarbotics.net/talk.mov"] == "local")
+    ok("…but Wilf's lecture goes to Pages",
+       where["downloads.solarbotics.net/Videos/wcrg2001_lecture_WilfRigter.mov"] == "pub")
     ok("everyone else's page goes to Pages, their pictures stay local",
        where["someone.solarbotics.net/index.html"] == "pub" and where["someone.solarbotics.net/bot.jpg"] == "local")
     pub_page = open(os.path.join(B.TREES["pub"], "wilf.solarbotics.net/index.html"), "rb").read()
@@ -111,12 +125,12 @@ try:
     a = os.stat(os.path.join(B.RAW, "someone.solarbotics.net/bot.jpg"))
     b = os.stat(os.path.join(B.TREES["local"], "someone.solarbotics.net/bot.jpg"))
     ok("an unchanged file is a link to the mirror's, not a copy", (a.st_ino, a.st_dev) == (b.st_ino, b.st_dev))
-    ok("the counts add up", summary["pages"]["files"] == 3 and summary["all"]["files"] == 5
+    ok("the counts add up", summary["pages"]["files"] == 4 and summary["all"]["files"] == 6
        and summary["masked"] == {"files": 1, "addresses": 1, "date": B.MASK_DATE}, str(summary))
     ok("no temporary files are left", not any(f.endswith(".part") for _, _, fs in os.walk(tmp) for f in fs))
 
     placed, counts, _ = run()
-    ok("a second run changes nothing", counts["kept"] == 5 and counts["linked"] + counts["masked"] == 0, str(counts))
+    ok("a second run changes nothing", counts["kept"] == 6 and counts["linked"] + counts["masked"] == 0, str(counts))
 
     time.sleep(0.01)
     src = os.path.join(B.RAW, "someone.solarbotics.net/bot.jpg")
@@ -124,7 +138,7 @@ try:
         f.write(b"\xff\xd8\xff\xe0\x00JFIF2")
     os.replace(src + ".part", src)          # as the mirror writes a file
     placed, counts, _ = run()
-    ok("a file the mirror fetched again is linked again", counts["linked"] == 1 and counts["kept"] == 4, str(counts))
+    ok("a file the mirror fetched again is linked again", counts["linked"] == 1 and counts["kept"] == 5, str(counts))
 
     cap = B.CAP
     B.CAP = 10

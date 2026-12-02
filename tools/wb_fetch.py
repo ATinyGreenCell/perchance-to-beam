@@ -28,10 +28,14 @@ RAW = os.path.join(ROOT, "archive", "raw")
 # Wilf Rigter's own sites and the BEAM mailing lists come first and whole,
 # pictures and all. His articles are drawn as much as written (the Nv neuron
 # diagrams that Nervous Neurons explains are GIFs), and the lists' file areas
-# held members' schematics. Everywhere else, words come before pictures.
+# held members' schematics. So does his lecture at the 2001 Western Canadian
+# Robot Games, on video and in sound. Everywhere else, words come before
+# pictures.
 WHOLE = """
 wilf.solarbotics.net
 http://www.geocities.com/wilf_nv/ http://geocities.com/wilf_nv/
+http://downloads.solarbotics.net/Videos/wcrg2001_lecture_WilfRigter.
+http://downloads.solarbotics.net/videos/wcrg2001_lecture_WilfRigter.
 groups.yahoo.com egroups.com www.egroups.com
 """.split()
 PRIORITY = WHOLE + """

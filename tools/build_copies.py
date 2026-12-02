@@ -13,9 +13,10 @@ with each email address shortened to the name before the @ (tools/unmail.py):
 GitHub Pages serves a site of at most 1 GB, and the whole mirror is several
 times that. So the published part is what matters most, in this order, up to
 CAP bytes:
-  1. Wilf Rigter's sites and the BEAM mailing lists, whole;
+  1. Wilf Rigter's sites and the BEAM mailing lists, whole, and the video
+     of his lecture at the 2001 Western Canadian Robot Games;
   2. the reference sites (BFTGU, EncycloBEAMia, the library...), all but
-     their videos;
+     their other videos;
   3. the pages of everyone else's sites. Their pictures, PDFs and videos
      are in the download; on the public site they come from the Wayback
      Machine.
@@ -44,9 +45,12 @@ SUMMARY = os.path.join(ROOT, "data", "archive", "copies.json")
 MASK_VERSION = 1
 # Mirrored files GitHub Pages carries. Its limit is 1 GB for the whole site;
 # the index, listings and pages take the rest, with room to spare.
-CAP = 750_000_000
-# No single file this big goes to Pages (Git warns at 50 MB).
+CAP = 800_000_000
+# Past this size a file stays off Pages (Git warns at 50 MB), unless it is
+# one of Wilf's: the video of his lecture is 70 MB.
 BIG = 20_000_000
+# GitHub refuses any file of 100 MiB or more.
+GIT_MAX = 100 * 2**20
 TIER_NAMES = ("Wilf Rigter and the mailing lists", "the reference sites", "everyone else")
 
 def tier(url, host):
@@ -56,10 +60,12 @@ def tier(url, host):
 def for_pages(t, ctype, size):
     """Does a file of this tier and type belong on the public site?"""
     c = (ctype or "").lower()
-    if size > BIG:
+    if size >= GIT_MAX:
         return False
     if t == 0:
         return True
+    if size > BIG:
+        return False
     if t == 1:
         return not c.startswith("video/")
     return "html" in c or (c.startswith("text/plain") and size <= 256_000)
