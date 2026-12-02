@@ -59,14 +59,20 @@ def site_files():
 def local_files():
     return walk("archive/local")
 
-def readme(parts, files, nbytes, date):
+def readme(parts, files, nbytes, date, done):
     names = "\n".join(f"  perchance-to-beam-part{i}.zip" for i in range(1, parts + 1))
-    return f"""Perchance To BEAM: the whole archive, to keep and to read offline
-=================================================================
+    what = (f"The whole archive: {files:,} files, {nbytes / 1e9:.1f} GB, packed {date}."
+            if done is None else
+            f"A snapshot, packed {date} when the mirror had fetched {done:.0%} of the archive:\n"
+            f"{files:,} files, {nbytes / 1e9:.1f} GB. Wilf Rigter's sites and the BEAM mailing "
+            f"lists are complete in it.")
+    return f"""Perchance To BEAM, to keep and to read offline
+==============================================
 
 The BEAM robotics web of the 1990s and 2000s as the Wayback Machine kept it,
-with Wilf Rigter's sites and the BEAM mailing lists whole, a searchable index,
-the compendium and the circuit studio. {files:,} files, {nbytes / 1e9:.1f} GB, packed {date}.
+with a searchable index, the compendium and the circuit studio.
+
+{what}
 
 To open it:
 
@@ -133,7 +139,8 @@ def sha256(path):
             h.update(chunk)
     return h.hexdigest()
 
-def build():
+def build(done=None):
+    """done: None for the finished mirror, else the share fetched so far."""
     tracked, local = site_files(), local_files()
     if "archive/local/full.json" not in local:
         sys.exit("package: archive/local/full.json is missing; run tools/build_copies.py first")
@@ -147,7 +154,7 @@ def build():
         serve = f.read()
     meta = json.dumps({"prefix": PREFIX, "parts": len(parts), "files": files,
                        "bytes": nbytes, "packed": date}, indent=1).encode()
-    extras = [("serve.py", serve), ("README.txt", readme(len(parts), files, nbytes, date).encode()),
+    extras = [("serve.py", serve), ("README.txt", readme(len(parts), files, nbytes, date, done).encode()),
               ("PACKAGE.json", meta)]
     paths = []
     for i, members in enumerate(parts, 1):
@@ -163,36 +170,46 @@ def build():
     return paths, dict(files=files, bytes=nbytes, date=date, parts=len(parts))
 
 def mirror_state():
-    """(finished, a stamp of what the mirror holds). Finished means nothing is
-    left in the queue; files that failed for want of a connection wait for the
-    mirror's next start, and aren't worth holding the download back for."""
+    """(finished, a stamp of what the mirror holds, the share of it done).
+    Finished means nothing is left in the queue; files that failed for want
+    of a connection wait for the mirror's next start, and aren't worth holding
+    the download back for."""
     conn = sqlite3.connect(f"file:{os.path.join(ROOT, 'data', 'archive.db')}?mode=ro", uri=True)
     pending = conn.execute("SELECT COUNT(*) FROM items WHERE state='pending'").fetchone()[0]
+    left, n = conn.execute("SELECT SUM(state IN ('pending','netfail')), COUNT(*) FROM items").fetchone()
     ok, total = conn.execute("SELECT COUNT(*), COALESCE(SUM(bytes),0) FROM items WHERE state='ok'").fetchone()
-    return pending == 0, f"{ok}:{total}"
+    return pending == 0, f"{ok}:{total}", 1 - (left or 0) / max(n, 1)
 
-def publish(paths, info, stamp):
+def publish(paths, info, stamp, finished, done):
     tag = f"archive-{info['date']}"
     existing = git("ls-remote", "--tags", "origin").split()
     n = 2
     while f"refs/tags/{tag}" in existing:
         tag = f"archive-{info['date']}-{n}"
         n += 1
-    notes = (f"The whole Perchance To BEAM archive, to keep and to read offline: "
-             f"{info['files']:,} files, {info['bytes'] / 1e9:.1f} GB, in {info['parts']} "
-             f"part{'s' if info['parts'] > 1 else ''}.\n\n"
+    size = (f"{info['files']:,} files, {info['bytes'] / 1e9:.1f} GB, in {info['parts']} "
+            f"part{'s' if info['parts'] > 1 else ''}")
+    lead = (f"The whole Perchance To BEAM archive, to keep and to read offline: {size}.\n\n"
+            if finished else
+            f"A snapshot of the Perchance To BEAM archive, to keep and to read offline: {size}. "
+            f"The mirror had fetched {done:.0%} of what the Wayback Machine holds when it was "
+            "packed: Wilf Rigter's sites and the BEAM mailing lists are complete in it, and the "
+            "reference sites nearly so. A release with the whole archive replaces it as the latest "
+            "once the mirror has finished.\n\n")
+    notes = (lead +
              "**To open it:** download every part into one folder, unzip "
              "`perchance-to-beam-part1.zip`, and run `python3 perchance-to-beam/serve.py` "
              "(on Windows, `py perchance-to-beam\\serve.py`). The first time, it unpacks the other "
              "parts. Then it opens the archive in your browser. README.txt in part 1 says more.\n\n"
-             "Wilf Rigter's sites, the BEAM mailing lists and the reference sites are complete in "
-             "it. So are the pictures, PDFs and videos from everyone else's sites, which the public "
-             "site leaves to the Wayback Machine. Email addresses in the archived pages are "
-             "shortened to the name before the @.\n")
+             + ("Wilf Rigter's sites, the BEAM mailing lists and the reference sites are complete "
+                "in it. So are the pictures, PDFs and videos from everyone else's sites, which the "
+                "public site leaves to the Wayback Machine. " if finished else "")
+             + "Email addresses in the archived pages are shortened to the name before the @.\n")
     notes_file = os.path.join(OUT, "NOTES.md")
     with open(notes_file, "w", encoding="utf-8") as f:
         f.write(notes)
-    title = f"The whole archive, {info['date']}"
+    title = (f"The whole archive, {info['date']}" if finished
+             else f"Snapshot, {info['date']} ({done:.0%} mirrored)")
     # A draft left by an upload that broke off is thrown away and made again.
     view = subprocess.run(["gh", "release", "view", tag, "--repo", REPO, "--json", "isDraft"],
                           cwd=ROOT, capture_output=True, text=True)
@@ -205,7 +222,7 @@ def publish(paths, info, stamp):
     subprocess.run(["gh", "release", "edit", tag, "--repo", REPO, "--draft=false", "--latest"],
                    cwd=ROOT, check=True)
     with open(STATE, "w", encoding="utf-8") as f:
-        json.dump({"tag": tag, "stamp": stamp, "finished": mirror_state()[0]}, f)
+        json.dump({"tag": tag, "stamp": stamp, "finished": finished}, f)
     print(f"  published https://github.com/{REPO}/releases/tag/{tag}")
 
 def main():
@@ -219,7 +236,7 @@ def main():
     a = ap.parse_args()
     OUT = os.path.abspath(a.out) if a.out else OUT
     PART_MAX = a.part_size or PART_MAX
-    finished, stamp = mirror_state()
+    finished, stamp, done = mirror_state()
     if a.if_finished or a.due:
         try:
             with open(STATE, encoding="utf-8") as f:
@@ -234,9 +251,9 @@ def main():
             return 1 if a.due else 0
         if a.due:
             return 0
-    paths, info = build()
+    paths, info = build(None if finished else done)
     if a.publish:
-        publish(paths, info, stamp)
+        publish(paths, info, stamp, finished, done)
     return 0
 
 if __name__ == "__main__":
