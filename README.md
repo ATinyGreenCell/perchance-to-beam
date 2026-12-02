@@ -87,7 +87,9 @@ resumes.
 
 Because an interrupted mirror should still be a readable archive, it fetches
 text and PDFs before images, and the canonical reference sites before the long
-tail of personal pages.
+tail of personal pages. The exception is Wilf Rigter's own sites and the BEAM
+mailing lists: they come first and whole, schematics included, because his
+articles are drawn as much as written.
 
 ### Rebuilding the index
 

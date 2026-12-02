@@ -24,10 +24,17 @@ RAW = os.path.join(ROOT, "archive", "raw")
 #
 # An entry is a host, or a URL prefix for one site on a shared host (GeoCities
 # hosted thousands of people; only one of them is Wilf).
-PRIORITY = """
+#
+# Wilf Rigter's own sites and the BEAM mailing lists come first and whole,
+# pictures and all. His articles are drawn as much as written (the Nv neuron
+# diagrams that Nervous Neurons explains are GIFs), and the lists' file areas
+# held members' schematics. Everywhere else, words come before pictures.
+WHOLE = """
 wilf.solarbotics.net
 http://www.geocities.com/wilf_nv/ http://geocities.com/wilf_nv/
 groups.yahoo.com egroups.com www.egroups.com
+""".split()
+PRIORITY = WHOLE + """
 bftgu.solarbotics.net encyclobeamia.solarbotics.net
 faq.solarbotics.net microcore.solarbotics.net library.solarbotics.net
 beam-online.com www.beam-online.com beam-wiki.org www.beam-wiki.org
@@ -45,6 +52,11 @@ def priority(url, host):
         if url.startswith(p):
             return i
     return PRIO.get(host, len(PRIORITY))
+
+def fetch_order(r):
+    """Queue order for an items row (url, host, ts, ts_alt, mime, digest, era)."""
+    p = priority(r[0], r[1])
+    return (p >= len(WHOLE), mime_rank(r[4]), p, 0 if r[6] == "heyday" else 1, r[0])
 
 def mime_rank(mime, ctype=None):
     """Words before pictures. A half-finished mirror of the prose is a
@@ -128,8 +140,7 @@ class Fetcher:
         if era:
             sql += " AND era=?"; args.append(era)
         rows = self.conn.execute(sql, args).fetchall()
-        rows.sort(key=lambda r: (mime_rank(r[4]), priority(r[0], r[1]),
-                                 0 if r[6] == "heyday" else 1, r[0]))
+        rows.sort(key=fetch_order)
         if limit: rows = rows[:limit]
         self.total = len(rows)
         for r in rows: self.q.put(r)
