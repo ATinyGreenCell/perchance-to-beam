@@ -1,0 +1,86 @@
+<html>
+
+<head>
+<title>HBS Solarengine Info</title>
+<meta name="GENERATOR" content="Microsoft FrontPage 3.0">
+</head>
+
+<body background="backm.gif">
+
+<p align="center"><font face="Arial" color="#FF0000"><big><big><big><big>HBS Solarengine
+Info</big></big></big></big></font></p>
+
+<p align="left"><font face="Arial" color="#000000">Information provided by <a
+href="mailto:dave@&#8230;">Dave</a> at <a href="http://www.solarbotics.com">Solarbotics</a></font></p>
+
+<p align="left">Well, the HBS we used for these controllers is no longer available. It was<br>
+the original Hallmark singing card chip, which we picked up in surplus. But<br>
+if you're still interested, here's the particulars as described by Mark Tilden:<br>
+<br>
+<br>
+&quot;The happy-birthday singer is a two bit wide by n words deep programable<br>
+sequencer with 4 commands: reset to start vector (00), decrease frequency<br>
+(01),increase frequency (10), and pause (11). The device starts out with a<br>
+2 word vector jump at the start of memory which locates 16 positions in<br>
+it's memory. This jump vector is readdressed whenever a (11) command is<br>
+found in the execution table. &quot;Happy Birthday&quot; is the first in this chain<br>
+and is at default (00-00). There are at least 6 songs already in the<br>
+device which can be found by reprogramming the jump vectors. The vector<br>
+locations seem to be at either 256 or 512 bit increments in a 4k or 8k<br>
+memory map. These songs include &quot;you light up my life&quot;, and xmas carols.<br>
+Reprogramming the singers is not simple in either process or technology,<br>
+and truth to tell I never completed my studies of the devices as it's a<br>
+bugger working with an already burned-in prom. The only details solaroller<br>
+builders need know are:</p>
+
+<p align="left">&nbsp;</p>
+
+<p align="left"><img src="HBS.gif" width="239" height="145" alt="HBS.jpg (17829 bytes)"></p>
+
+<p align="left">- Soldering a cap between the thin clock whisker and Vcc gives an<br>
+approximate ratio of 1sec period = .1uF.<br>
+<br>
+- Device operates from .98v to 5v with a significant current drain<br>
+happening around 3.1v (approx 3ma nominal). Device works optimally from<br>
+1.2v to 2.3v. A short of the power pins will reset the device but the<br>
+device has a power down mode between .3 and .98v where it will keep it's<br>
+internal count position without resetting. The input impedance of the<br>
+clock whisker is very high, and is obviously a direct link to the internal<br>
+resistor-cap junction of the internal oscillator. This pin has the classic<br>
+cap charge-discharge curve when probed. Resistors to this pin will also<br>
+work, but at a significant current increase for low power applications.<br>
+<br>
+- Operating current of the device at 1.5v is in the microamps with the<br>
+piezo removed.<br>
+<br>
+- The outputs are rail to rail drivers at about 2-3ma per transition. The<br>
+outputs are quadrature encoded, so they are always opposite polarity to<br>
+each other. They can be direct shorted for long periods without affecting<br>
+the device and handle positive and negative current spikes well.<br>
+<br>
+- The only way of destroying them under nominal conditions is to power them<br>
+up backwards. They die very quietly and then only way to test is by<br>
+reattaching the piezo xtal to hear if the oscillator has stopped. Another<br>
+fault is when the cap soldered to the whisker is not superglued down after<br>
+being attached. There is no cure for this as the whisker is usually lifted<br>
+right from the pcb. Replace the device with another one.&quot;<br>
+<br>
+<br>
+To turn the HBS into a controller for a dual-solarengined photovore, use<br>
+the following technique:<br>
+Tie each separate solarengine trigger switch to each of the HBS outputs,<br>
+you can get alternating motions going. Mark Tilden uses this technique in<br>
+his BEAMants, which are layed out with two motor output shafts as &quot;legs&quot;,<br>
+and a third &quot;dead leg&quot; to maintain balance. As the motors trigger, the<br>
+effect is that the BEAMant &quot;walks&quot; left-right-left-right on the motor<br>
+shafts. By adding a pair of hair-trigger switches to the front of the<br>
+beast, you can inhibit the trigger signal reaching the other-side motor.<br>
+So if it bumps into a wall on it's right side, the sensor inhibits any<br>
+further &quot;triggers&quot; to the left side motor, so it then pivots about it and<br>
+walks away from the obstacle. Just shorting the trigger lead to positive<br>
+will keep that circuit from triggering.</p>
+</body>
+</html>
+
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

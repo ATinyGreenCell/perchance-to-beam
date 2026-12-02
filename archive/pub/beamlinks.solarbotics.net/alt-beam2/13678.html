@@ -1,0 +1,286 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>13678 RE: Dummy Walker</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #13678</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter wilf.rigter@&#8230;
+<BR><B>Date:</B> Wed, 19 Apr 2000 10:17:11 -0700
+<BR><B>Subject:</B> RE: Dummy Walker
+<BR>
+<BR>
+<BR>
+	<BR>
+Hi Ben,<BR>
+<BR>
+nice progress report!<BR>
+<BR>
+My uCrawler turns very nicely towards a light source, with a bright light on<BR>
+one side it turns with a 18 inch radius small light difference cause slower<BR>
+turning.<BR>
+<BR>
+Turning should be easy with a 2 motor walker. If the walker has the front<BR>
+motor at 90 degrees (up down leg motion), it's only the rear legs impart<BR>
+forward motion and determine the direction. It is the vector of the center<BR>
+(midway point) of the horizontal stride that determine the direction. If the<BR>
+front motor is at 45 degree, it also contributes to the forward motion and<BR>
+can be used together with the rear legs to decrease turning radius as shown<BR>
+in the attached:<BR>
+<BR>
+<<TURN.GIF>> <BR>
+Reversing a Dummy Walker is a little tricky since the two pattern generators<BR>
+interact. It requires that the middle motor driver outputs are separated at<BR>
+the common point of the motors (use the 2 spare drivers) and then a<BR>
+conventional XOR reverser can be inserted at the inputs of the rear servo<BR>
+motor drivers. <BR>
+<BR>
+Also consider using and AC240/241/244 as a reversing motor driver. Only one<BR>
+buffer is active per motor connection but should provide the same<BR>
+performance with higher drive current available from the 74AC logic.<BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+> -----Original Message-----<BR>
+> From: Ben Hitchcock [SMTP:ben@&#8230;]<BR>
+> Sent: Wednesday, April 19, 2000 6:51 AM<BR>
+> To: beam<BR>
+> Subject: Dummy Walker<BR>
+> <BR>
+> Well,<BR>
+> <BR>
+> I've finally ironed out the bugs (I hope!) in the "getting stuck" detector<BR>
+> on my walker. Now when the walker gets stuck it will wait for a second or<BR>
+> two before spinning that motor the other way and starting the gait again.<BR>
+> <BR>
+> I tried putting a reversing circuit on it before I reached this solution.<BR>
+> This used up all the inverters, and was... interesting. When a motor<BR>
+> stalled, that motor would stop, and the other motor would swing over, it<BR>
+> would wait for a bit, then the first motor would turn. This had the<BR>
+> effect<BR>
+> of slooowwwly 'backing up' forever. If you stalled a motor when backing<BR>
+> up<BR>
+> the circuit wouldn't recover.<BR>
+> <BR>
+> This isn't to say that reversers can't be done. I'm sure that someone can<BR>
+> <BR>
+> come up with a better solution than mine - perhaps a touch switch that<BR>
+> makes<BR>
+> the robot back up for a set time, or something. To reverse the gait you<BR>
+> have to move the inverter from the top (that is pointing left), and put it<BR>
+> in between the other two inverters, pointing right. This means that you<BR>
+> have to do away with the pairing of the two servo motors being fed from<BR>
+> the<BR>
+> one set of drivers. In other words, you use eight driver gates instead of<BR>
+> six.<BR>
+> <BR>
+> <BR>
+> There are two circuits here:<BR>
+> dummy.gif:<BR>
+> This is my original dummy walker circuit. It is simply a walker circuit<BR>
+> for<BR>
+> dummies. I couldn't get my microcore circuit to work reliably (Probably<BR>
+> had<BR>
+> something to do with the modifications I did to it! I can't just leave a<BR>
+> circuit alone!) so I made this circuit instead. I could build this one<BR>
+> without any problems. This uses two servos, a 74HC14 and a 74HC245, a few<BR>
+> batteries and that's about it. It will walk reliably, except if a motor<BR>
+> stalls for some reason (Like walking on carpet). I regard this circuit as<BR>
+> doing pretty well for the response I get out compared to the number of<BR>
+> components.<BR>
+> <BR>
+> The second circuit is nsdummy.gif. This stands for Not So Dummy walker.<BR>
+> In<BR>
+> other words, it's a bit harder to put together. I don't think that this<BR>
+> is<BR>
+> the optimum solution, but it's the best I could come up with. And it<BR>
+> works!<BR>
+> I built the thing this afternoon, and it walks fine!<BR>
+> <BR>
+> I have to say that I've been bitten by the walker bug now. I've got an<BR>
+> 8-servo 4 legged walker half built sitting on my desk that I hope to<BR>
+> control<BR>
+> with a CPU that was designed at wollongong university. I've got a black<BR>
+> and<BR>
+> white analog camera that I'm going to mount on it as well. The leg design<BR>
+> is quite different to that of Richards quadrapod, although we will<BR>
+> probably<BR>
+> be able to share control circuitry because the servos still do much the<BR>
+> same<BR>
+> thing - forward, back, up, down.<BR>
+> <BR>
+> <BR>
+> Anyway I digress.<BR>
+> <BR>
+> When building the dummy walker about the only thing that can go wrong is<BR>
+> that you get the motor polarity around the wrong way. This means that<BR>
+> instead of oscillating like any sane walker does, the motor drives to the<BR>
+> endstop and tries to keep going. Turning the power off and reversing the<BR>
+> leads on the motors fixes this. Murphy must have been looking over my<BR>
+> shoulder today because both my motors did this. What's that, a 25% chance<BR>
+> of happening?<BR>
+> <BR>
+> You can have a look at a fuzzy picture I took about an hour ago at:<BR>
+> <A HREF="http://wollongong.apana.org.au/~ben/nsdummy.jpg">http://wollongong.apana.org.au/~ben/nsdummy.jpg</A>
+<BR>
+> <BR>
+> Although I put LDR's on the robot, and they change the center angle of the<BR>
+> front legs, I'm not convinced that the robot actually turns towards the<BR>
+> light. Has anyone gotten their walker to be light-seeking? If so, how do<BR>
+> you do it? Do you change the center position of the front or back legs?<BR>
+> By<BR>
+> how much?<BR>
+> <BR>
+> One more thing, when the circuit was breadboarded occasionally when I<BR>
+> stalled the front servo the rear one would go crazy, oscillating back and<BR>
+> forth and the front one wouldn't even move. I put this down to a high<BR>
+> reistance leak on that particular track because when the circuit was<BR>
+> freeformed the problem disappeared. Weird.<BR>
+> <BR>
+> Anyway,<BR>
+> <BR>
+> Questions, comments?<BR>
+> <BR>
+> Ben << File: dummy.gif >> << File: nsdummy.gif >> <BR>
+<BR>
+	<BR>
+	13679	Wed, 19 Apr 2000 10:50:22 -0700	RE: efficient launcher?	"'beam@&#8230;'" <beam@&#8230;>	Wilf Rigter <wilf.rigter@&#8230;>	Reminds me of the new NASA spacestation "arm" which can displace itself to<BR>
+any point of the structure. Since each end of the arm can be the fulcrum, it<BR>
+swings over in the direction of travel, fastens the far end, unfastens the<BR>
+rear end and then swings it forward. This is also the method used by<BR>
+construction cranes which pick themselves up by the "bootstraps" as the<BR>
+building rises. This idea could also be applied to a stair climbing bot: the<BR>
+trick is in controlling the center of gravity which in principle should<BR>
+lends itself to a BEAM solution. I envision a segmented caterpillar bot that<BR>
+can extend itself against the vertical part of the stair step like a ladder.<BR>
+Once the upper segment is over the top of the stair, it starts to curl up,<BR>
+rolling forwards over its "head" while tipping the next segment up and<BR>
+forwards. Once the last segment is hauled up on the stair, the bot again<BR>
+straightens itself out like a ladder and so on. <BR>
+<BR>
+regards<BR>
+<BR>
+wilf<BR>
+<BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Phillip A. Ryals [SMTP:phillip@&#8230;]<BR>
+> Sent: Wednesday, April 19, 2000 9:56 AM<BR>
+> To: beam@&#8230;<BR>
+> Subject: efficient launcher?<BR>
+> <BR>
+> I had this groovy idea, but I'm not sure if it can actually be done<BR>
+> efficiently. Maybe someone could give me some pointers?<BR>
+> <BR>
+> I was thinking that it would be cool to implement a grappling hook type<BR>
+> system to allow a robot to get over large obstacles. It would require<BR>
+> some type of winch system that retracts the line, and I think this has<BR>
+> already been done with 'window washers'. But what about a launcher? I<BR>
+> really don't think there's an efficient way to do it with a solenoid or<BR>
+> motor... I just don't think a beam cicuit could really launch anything<BR>
+> very far. I think it would need to be a system where a gear motor<BR>
+> wiches the hook onto a spring. Then, you would need some sort of quick<BR>
+> release to get the full force of the spring. I think a big problem<BR>
+> might be the friction of the line used. That might be overcome if the<BR>
+> hook had some weight though.<BR>
+> <BR>
+> <BR>
+> Is this all just wishful thinking? It sounds like a LOT of trouble to<BR>
+> go to, but I think the effect would be pretty cool. Set the bot in<BR>
+> front of a wall three times it's height, and watch the bot climb it.<BR>
+> <BR>
+> <BR>
+> Any ideas?<BR>
+> <BR>
+> <BR>
+> -phillip<BR>
+<BR>
+ <BR>
+	<BR>
+	13680	Wed, 19 Apr 2000 11:50:06 -0600	Re: Costings in Australia	beam@&#8230;	Dave Hrynkiw <beam@&#8230;>	At 10:09 AM 4/19/2000 , JVernonM@&#8230; wrote:<BR>
+>Well, perhaps you should find the suppliers being used by other Canadian<BR>
+>suppliers and kit sellers. They seem to operate just fine by calculating in<BR>
+>Canadian funds.<BR>
+<BR>
+Perhaps. The only other kit reseller we know personally is Craig, but we're <BR>
+(obviously) not intimate with each other's business dealings. All I know is <BR>
+what I've already stated: US funds are the currency of choice for <BR>
+international transactions, both resale and wholesale.<BR>
+<BR>
+Regards,<BR>
+Dave<BR>
+---------------------------------------------------------------<BR>
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_. Yes,<BR>
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<BR>
+2 vowels. Pronounciation? _SMITH_".<BR>
+<A HREF="http://www.solarbotics.com">http://www.solarbotics.com</A>
+ <BR>
+<BR>
+ <BR>
+	<BR>
+	13681	Wed, 19 Apr 2000 14:41:35 EDT	Re: efficient launcher?	beam@&#8230;	SkavenArmy@&#8230;	ok heres what ya do:<BR>
+get a small childs grappling hook or whatever youre going to use. make sure <BR>
+it fits inside some small pvs tubing. et a solenoid that fits also. cut a <BR>
+small hole in the tubing right in front of the solenoid. now attach a motor <BR>
+circuit that starts when the small lever is pulled by the string tightening. <BR>
+now put it all together , integrate the touchy feely thingy to a switch that <BR>
+at so high (like a pole) it would set offthe hook(at 45' of course!) and <BR>
+viola! now ...all we need are some circuitry<BR>
+<BR>
+<BR>
+jay z<BR>
+im prolly wron here<BR>
+<BR>
+ <BR>
+	<BR>
+	13682	Wed, 19 Apr 2000 15:10:13 EDT	new bot! Re: efficient launcher?	beam@&#8230;	BUDSCOTT@&#8230;	whoa, i just got a really great idea for the "odd bot" tutorial that i'm <BR>
+gonna do on my page. Here's the lowdown, i'm gonna make a small grappling <BR>
+hook out of some paper clips, then create some sort of grapling launcher that <BR>
+would launch out the grapling and pull the bot further along, that's just the <BR>
+basics, but i'll be working on it! thanks dude! <BR>
+<BR>
+-Spencer<BR>
+<BR>
+<<A HREF="http://www.botic.com/users/beamstop>">http://www.botic.com/users/beamstop></A>
+<BR>
+<BR>
+not a robot scientist<BR>
+not a college major<BR>
+not a grad student<BR>
+not a professor<BR>
+not a very organized person<BR>
+just Spencer (isn't that impressive enough?)<BR>
+<BR>
+ <BR>
+	<BR>
+	13683	Wed, 19 Apr 2000 15:17:00 -0700	RE: new bot! Re: efficient launcher?	<beam@&#8230;>	"Phillip A. Ryals" <phillip@&#8230;>	cool. Nice idea, to use paper clips. I've spent so much time looking at<BR>
+them (I work at an office supply) that I forgot them when this idea hit me.<BR>
+:)<BR>
+<BR>
+Let me know how it goes! I'll be working on my own version too.<BR>
+<BR>
+<BR>
+-phillip<BR>
+<BR>
+<BR>
+<BR>
+-----Original Message-----<BR>
+<BR>
+<BR>
+whoa, i just got a really great idea for the "odd bot" tutorial that i'm<BR>
+gonna do on my page. Here's the lowdown, i'm gonna make a small grappling<BR>
+hook out of some paper clips, then create some sort of grapling launcher<BR>
+that<BR>
+would launch out the grapling and pull the bot further along, that's just<BR>
+the<BR>
+basics, but i'll be working on it! thanks dude!<BR>
+<BR>
+-Spencer<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,204 @@
+<HTML>
+<HEAD>
+  <META NAME="GENERATOR" CONTENT="Adobe PageMill 3.0 Win">
+  <TITLE>Sony IR Decoder</TITLE>
+</HEAD>
+<BODY BACKGROUND="bkgrnd.jpg" TEXT="#00ff00" LINK="#00ff00" VLINK="#00ff00">
+
+<P><TABLE WIDTH="887" BORDER="0" CELLSPACING="0" CELLPADDING="0"
+HEIGHT="218">
+  <TR>
+    <TD WIDTH="50%" HEIGHT="217">
+    <P>&nbsp;<FONT SIZE="+2" FACE="Comic Sans MS">Sony IR Remote
+    Decoder IC</FONT></P>
+
+    <P><CENTER><A HREF="IRDecoder.pdf"><FONT SIZE="+1" FACE="Comic Sans MS">Download
+    PDF Data Sheet (28K)</FONT></A></CENTER></P>
+
+    <P><CENTER><A HREF="page34.html"><FONT SIZE="+1" FACE="Comic Sans MS">How
+    to Order a Sony IR Decoder IC</FONT></A></CENTER></TD>
+    <TD WIDTH="50%">
+    <P><CENTER>&nbsp;<IMG SRC="IRDecoder.gif" WIDTH="215" HEIGHT="186"
+    ALIGN="MIDDLE" BORDER="5" NATURALSIZEFLAG="0"></CENTER></TD>
+  </TR>
+</TABLE><B><FONT SIZE="+1">Features</FONT></B><BR>
+o Decodes Sony Remote Control used for TVs and VCRs<BR>
+o Converts IR Communication to a simple 8 bit serial ASCII byte<BR>
+o Simple Serial Interface<BR>
+o Compact 8 pin DIP package<BR>
+o Low Power<BR>
+o TTL and CMOS compatible<BR>
+o 5 volt supply</P>
+
+<P><B><FONT SIZE="+1">Description</FONT></B></P>
+
+<P>The Sony IR Decoder IC takes the serial stream of bits from
+an IR receiver module such as the sharp 58Y or Liteon LTM-97XX
+series and converts the 12 bit frames of data to straight 8 bit
+ASCII. The data is converted in a continuous mode, which means
+the host processor must synchronize with the start bits of the
+2400 baud, 8 bit, no parity frames being sent. The Sony IR Decoder
+is especially suitable for use with controller such as the Basic
+Stamp and Basic-X microcontroller modules but can also be used
+with any microcontroller or single board controller with a serial
+port capability.</P>
+
+<P>A Sony remote control outputs modulated infrared to communicate
+with a TV set. The IR receiver module demodulates the IR signal
+and outputs a 12 bit serial word representing the key hit on the
+remote. The Sony remote control signals have a 2 ms start bit.
+The Sony Decoder IC watches for the valid start bit and then measures
+the high time of the each bit of the 12 bit frame. A 700 us wide
+high portion is a &quot;0&quot; and a 1200us wide high portion
+is a &quot;1&quot;. Holding a remote control button down will
+cause a continuous stream of the same command word. The Sony Decoder
+IC will decode each frame and then send the converted byte to
+the ASCII serial out pin. To avoid false bytes from being output
+from the decoder, the IC assures that a valid start pulse (2-4
+ms low) occurred, that the generated code occurred twice in a
+row, and that the generated code is found in a look up table in
+ROM. These checks keep the decoder from outputting bad values
+and from triggering on noise like sunlight.</P>
+
+<P>The Sony IR Decoder IC will respond to the following keys codes
+from a Sony remote control:<BR>
+<TABLE WIDTH="378" BORDER="1" CELLSPACING="1" CELLPADDING="1">
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Sony Remote Key</TD> 
+    <TD WIDTH="50%">
+    &nbsp;Decoder Output</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;0</TD> 
+    <TD WIDTH="50%">
+    &nbsp;137</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;1</TD> 
+    <TD WIDTH="50%">
+    &nbsp;128</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;2</TD> 
+    <TD WIDTH="50%">
+    &nbsp;129</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;3</TD> 
+    <TD WIDTH="50%">
+    &nbsp;139</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;4</TD> 
+    <TD WIDTH="50%">
+    &nbsp;131</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;5</TD> 
+    <TD WIDTH="50%">
+    &nbsp;132</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;6</TD> 
+    <TD WIDTH="50%">
+    &nbsp;133</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;7</TD> 
+    <TD WIDTH="50%">
+    &nbsp;134</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;8</TD> 
+    <TD WIDTH="50%">
+    &nbsp;135</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;9</TD> 
+    <TD WIDTH="50%">
+    &nbsp;136</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Volume Up</TD> 
+    <TD WIDTH="50%">
+    &nbsp;146</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Volume Down</TD> 
+    <TD WIDTH="50%">
+    &nbsp;147</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Channel Up</TD> 
+    <TD WIDTH="50%">
+    &nbsp;144</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Channel Down</TD> 
+    <TD WIDTH="50%">
+    &nbsp;145</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Rewind</TD> 
+    <TD WIDTH="50%">
+    &nbsp;91</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Play</TD> 
+    <TD WIDTH="50%">
+    &nbsp;92</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Stop</TD> 
+    <TD WIDTH="50%">
+    &nbsp;88</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Pause</TD> 
+    <TD WIDTH="50%">
+    &nbsp;89</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Prev Chan</TD> 
+    <TD WIDTH="50%">
+    &nbsp;187</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;TV - VCR</TD> 
+    <TD WIDTH="50%">
+    &nbsp;106</TD> 
+  </TR>
+  <TR>
+    <TD WIDTH="50%">
+    &nbsp;Mute</TD> 
+    <TD WIDTH="50%">
+    &nbsp;148</TD> 
+  </TR>
+</TABLE><BR>
+<BR>
+Note: A universal remote set for Sony operation will also work
+with the Sony IR Decoder IC.
+
+</BODY>
+</HTML>

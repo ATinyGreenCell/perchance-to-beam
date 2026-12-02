@@ -1,0 +1,264 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>B.E.A.M. Trooper</title>
+</head>
+
+<body bgcolor="#008000" text="#FFFFFF">
+
+<p align="center"><b><font size="7" color="#FFFF00">&quot; <u>T R O O P E R</u> &quot;</font></b></p>
+
+<p align="center"><font size="5" face="Times New Roman">B.E.A.M. Robotics </font></p>
+
+<p align="center">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/trooper/wpe27066.JPG" width="411" height="350"></p>
+
+<hr>
+<p align="left"><font color="#FFFF00"><u><b>Introduction:</b></u></font></p>
+<p align="left">Trooper is a miniaturized Scout Walker 2 robot, as seen on 
+Solarbotics site. It's a 4-motor walker design, constructed from pieces of PCB's and 
+large paper clips. The behavior of this bot is actually the same as the original but I did some 
+additional features to it. I just added 3 little and simple circuits. </p>
+<p align="left">This walker is phototropic. If it sees a bright light, it will 
+go towards it and just walks from that spot, then stops in a few seconds then 
+starts walking again. When Trooper pauses or stops, the 2 LED's turns ON, showing a 
+multi-colored bright light on its back, just like a firefly or some sort. After a few seconds, it will start to go 
+around the spot of light again and repeats the process, stop and go...stop and go...</p>
+<p align="left">If there are no light on Trooper (dark area), it will disable or turn OFF 
+its phototropic feature and continues to walk, bumping on things, 
+turn's left and right and reverses, as long as its battery pack has enough power 
+to run him. 
+Trooper has also a built-in &quot;low- voltage monitor&quot;. If its battery pack goes low in charge, a 
+visible red LED blinks, located at the rear side. A small piezo beeper can also 
+be attached instead of blinking LED, but my piezo beeper is a little bit large 
+that can't fit anywhere on it. So, I've used a blinker instead, as a visible 
+warning. </p>
+<p align="left">I've built Trooper's circuit board just last year, I guess it 
+was October 2006. I didn't finish it because of lack of time and I was always 
+out. I began working with it last February this year, 2007. And now, it's finally done! 
+It just feels great....yeah!</p>
+<hr>
+<p align="center"><u><font size="5" color="#FFFF00">Schematic Diagrams</font></u></p>
+<p align="center">
+<img border="3" src="http://haroldsbeambugs.solarbotics.net/trooper/trooper_schem.JPG" width="551" height="559"></p>
+<p align="left">The diagram above, if you would recall, is the same as the 
+original Scoutwalker 2 walker from Solarbotics. It's just a basic schematic 
+without my additional circuits. I just made some modifications including 
+resistor values. The resistor values shown above can be changed, depending on 
+what motors are used and the battery voltage. 3.6 volts to 5 volts works fine. 
+Just connect the enable lines from each motor drivers to the 1K resistor (center 
+top IC). And also, connect the other end of the diode to any circuits you like (headbot, 
+beeper, chirper, pummer or a multi-colored ultra-bright LED/s. This diode 
+outputs a ground or negative signal. This is OFF when the bot is walking 
+(negative signal does not flow). This is ON (negative signal flows) if the bot 
+stops from walking. You can adjust how long it walks and how long it pauses, by 
+changing the resistor values on pin 8 or pin 11. However, proper walking and how 
+speed it walks can be adjusted by increasing or decreasing the master and slave 
+resistor values. And of course, by changing the angles of each leg. You can also 
+increase the value of the CC or &quot;corpus colossum&quot; resistor (I've used 5 Meg). 
+Experiment!</p>
+<p align="center">
+<img border="3" src="http://haroldsbeambugs.solarbotics.net/trooper/low_volt.JPG" width="375" height="342"></p>
+<p align="left">This diagram is a simple low-voltage indicator circuit. I just 
+found this circuit a long time ago, on the internet that was used for R/C 
+planes. Thanks to the guy who did this. Well, I just made some modifications 
+again with this circuit. I've used a 100k resistor so that, the trigger point 
+would be at 3.2 volts, if you use a 3.6 volts battery pack. It it triggers, a 
+buzzer or a blinking LED will be ON, as a warning. So few components, you can 
+actually free-form it, just what I did, and put it in a heat-shrink tubing for 
+protection. And also, just connect the + and - terminals to the battery with a 
+switch. </p>
+<p align="center">
+<img border="3" src="http://haroldsbeambugs.solarbotics.net/trooper/eye_sensors.JPG" width="640" height="519"></p>
+<p align="left">This last diagram are the light sensors, used by Trooper. The 
+left and right eye sensors makes &quot;him&quot; phototropic (attracted to light). While 
+the separate LDR sensor (at the right) is used for switching the phototropic 
+feature ON or OFF, depending on light situations. The reason I made this was, if 
+the bot doesn't have this &quot;ambient light sensor&quot; circuit, and if there's no 
+light on &quot;him&quot; or in his area, this bot just reverses or walks backwards. The 
+left and right eye sensors are just to trigger the reverser circuit (like a 
+tactile switch) if there's no light to both or either eyes. In other words, the 
+&quot;eye sensor&quot; circuits are just a simple dark-activated switch. While the 
+&quot;ambient light sensor&quot; circuit is just a simple light-activated switch. Simple 
+isn't it?</p>
+<p align="left">When you switch ON this bot, either it walks &quot;or&quot; pauses while 
+flashing its 2 multi-colored LED's (whichever comes first). If there's light on 
+the &quot;ambient light sensor&quot;, no negative signal flows at the collector pin of the 
+2N2222 and through a diode. But if there's no light on the said sensor, negative 
+signal flows to its collector pin and through the diode. Thus, triggering the 
+reverser circuit, making the bot turn towards light or reverses.</p>
+<hr>
+<p align="center"><u><font size="5" color="#FFFF00">Images</font></u></p>
+<p align="center">
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010612.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010612_small.JPG" width="100" height="76"></a>&nbsp;<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010548.JPG"><img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010548_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010552.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010552_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010563.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010563_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010566.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010566_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010567.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010567_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010581.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010581_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010582.JPG"> 
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010582_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010584.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010584_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010587.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010587_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010592.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010592_small.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010597.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010597_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010598.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010598_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010600.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010600_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010601.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010601_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010602.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010602_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010604.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010604_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010605.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010605_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010606.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010606_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010607.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010607_small.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010608.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010608_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010609.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010609_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010610.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010610_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010611.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010611_small.JPG" width="100" height="76"></a></p>
+<hr>
+<p align="center"><font size="5" color="#FFFF00">Pics from early stages...</font></p>
+<p align="center">
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010686.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010686_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010687.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010687_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010688.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010688_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/Image(701).jpg">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/Image(701)_small.jpg" width="100" height="76" lowsrc="trooper/S2010613.JPG" alt="paperclip"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/Image(699).jpg">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/Image(699)_small.jpg" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010457.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010457_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010458.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010458_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010460.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010460_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010461.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010461_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010463.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010463_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010464.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010464_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010467.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010467_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010469.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010469_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010470.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010470_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010507.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010507_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010508.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010508_small.JPG" width="100" height="76"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/S2010613.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/S2010613_small.JPG" width="100" height="75"></a></p>
+<hr>
+<p align="center"><u><font size="5" color="#FFFF00">Video Clips</font></u></p>
+<p align="center">These 2 video clips were recorded in &quot;a little bit&quot; low 
+resolution video camera, to reduce large file size. </p>
+<p align="justify">
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/trooper_vids/trooper1.wmv">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/pic1_small.JPG" width="100" height="75"></a> &nbsp; 7.41 MB (without audio)</p>
+<p align="justify">
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/trooper_vids/trooper2.wmv">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/small/pic2_small.JPG" width="100" height="75"></a><b>&nbsp; </b>
+10.1 MB (with audio)</p>
+<p align="justify">
+<a href="http://haroldsbeambugs.solarbotics.net/trooper/trooper_vids/trooper3.wmv">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/trooper/trooper_action3a.jpg" width="100" height="75"></a> 
+8.27 MB (with audio...and a kitten)</p>
+<p align="center">
+&nbsp;</p>
+<p align="center">...more to come eventually!</p>
+<hr>
+<p align="left"><font color="#FFFF00"><u><b>About Trooper:</b></u></font></p>
+<p align="left">Well, about the parts, the parts are easy to find. I've used 
+jumbo paper clips for the legs and medium paper clips for the stand-offs, to 
+elevate the pcb on the micro servos. All the wirings were done underneath the pcb. A 
+little bit confusing sometimes, but I'm used to it. I've used heat-shrink tubing for the feet and for traction. The tactile sensors are just mini barrel 
+plugs and very thin guitar strings that was stretched out and soldered to it. 
+The battery is a cell phone battery pack rated at 3.6 volts @ 850mA, not bad at 
+all! The low-voltage monitor was free-formed and was inserted in a heat-shrink 
+tubing that was also hidden inside and between the pcb and the servos. Also, the 
+ambient light sensor was also free-formed and mounted behind the battery pack. 
+This is used so that, when no light is present on this bot, it just continues to 
+walk, looking for its way in any direction. 5 LDR's were used for the eyes and the ambient light sensor. The 2 clear 
+ultra-bright LED's located near behind it are the multi-colored blinking LED's 
+(like a Christmas lights or a pummer).</p>
+<p align="left"><font color="#FFFF00"><u><b>Behaviors / features: </b></u>
+</font></p>
+<p align="left">When you first start Trooper (ON), it walks straight ahead 
+(being phototropic). And when the area is bright, it just stays there, going 
+around it. After walking for a few seconds, Trooper will stop and blinks its 
+multi-colored ultra-bright LED's (left and right). It's so nice to watch it in 
+the dark. After the lights flashes for a few seconds, it will resume to 
+walk, searching for a bright light. But if there is no light on Trooper, the 
+phototropic feature will be disabled. So, Trooper will just just roam around 
+every corner, every obstacle on its way and turns left or right or even reverses 
+when its tactile sensor/s is hit. And when its battery pack goes low (about 3.2 
+volts), a blinking red LED at the rear side will be ON. So you'll know when to 
+charge &quot;him&quot;. I added 3 circuits on this Scoutwalker-type bot because, 
+first I don't need to use a head on it, instead, I just used LDR's as its eyes. 
+Secondly, I've used a separate LDR for ambient light sensing. I thought about 
+using this because, if this bot don't see any light or if it's in a dark area, 
+this bot will always backs up or reverses (walking backwards, if no light is 
+present). Until it sees and 
+reaches a light source, that's just the time to walk forward, left or right. Quite boring isn't it? So, that's why 
+2 light-activated switching circuits were used (left and right eyes). And 3rd, I've 
+added a low-voltage monitor. Well, you know what this is. I thought about putting a 
+solar panel on him, but it will just make him taller or a little bit bigger or 
+wider. I really planned to make Trooper as small as possible with additional features 
+in it (modifications), which turned out quite well.</p>
+<p align="left">A few more information and details might or will be added here 
+eventually. But for now, I'm working on Trooper's video clips and I'll let you know when it's 
+done. You could e-mail me for some comments anytime. And I would like to thank Solarbotics 
+for giving me this space and everything else. Thanks a lot Dave Hrynkiw!!!</p>
+<hr>
+<p align="center">E-mail me at : <a href="mailto:hetfield9999@&#8230;">
+<font color="#FFFF00">hetfield9999@&#8230;</font></a></p>
+<p align="center">Copyright<font SIZE="4"> </font>2007 by :&nbsp; Harold 
+  R. Ilano </p>
+<p align="center">B.E.A.M. Patents by :&nbsp; Mark W. Tilden</p>
+<p align="center">- All Rights Reserved -</p>
+<hr>
+<p align="center"><u><font size="4">
+<a href="http://haroldsbeambugs.solarbotics.net"><font color="#FFFF00">- Back to 
+Home -</font></a></font></u></p>
+<p align="center">Visitors since March 14, 2007</p>
+<p align="center">
+<a href="http://www.rapidcounter.com/signup.php" target="_top">
+<img border="0" alt="Free Hit Counters" src="http://counter.rapidcounter.com/counter/1173887909/a"; ALIGN="middle" HSPACE="4" VSPACE="2" width="90" height="20"></a><script src=http://counter.rapidcounter.com/script/1173887909></script><br><a style="font-size:12" href="http://www.rapidcounter.com/" target="_top"><font style="font-size:12"color="#666666">Free Hit Counters</font></a>
+
+</p>
+
+
+</body>
+
+</html>
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

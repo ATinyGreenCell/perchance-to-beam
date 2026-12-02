@@ -1,0 +1,50 @@
+<HTML>
+<HEAD>
+  <META NAME="GENERATOR" CONTENT="Adobe PageMill 3.0 Win">
+  <TITLE>Sony Decoder - How it works</TITLE>
+</HEAD>
+<BODY TEXT="#00ff00" LINK="#00ff00" VLINK="#00ff00" BACKGROUND="bkgrnd.jpg">
+
+<P><TABLE WIDTH="955" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+  <TR>
+    <TD WIDTH="50%">
+    <P><CENTER>&nbsp;<B><FONT SIZE="+1" FACE="Comic Sans MS">How
+    the Sony Decoder Works</FONT></B></CENTER></P>
+
+    <P><CENTER><A HREF="page33.html"><FONT FACE="Comic Sans MS">More
+    on the Sony Decoder IC</FONT></A></CENTER></P>
+
+    <P><CENTER><A HREF="page33.html"><FONT FACE="Comic Sans MS"><IMG 
+    SRC="IRDecoder.gif" WIDTH="111" HEIGHT="96" ALIGN="BOTTOM" BORDER="0"
+    NATURALSIZEFLAG="0"></FONT></A></CENTER></TD>
+    <TD WIDTH="50%">
+    &nbsp;<B><FONT SIZE="+1" FACE="Comic Sans MS"><IMG SRC="SonyRemote_sm.gif"
+    WIDTH="566" HEIGHT="205" ALIGN="MIDDLE" BORDER="0" NATURALSIZEFLAG="3"></FONT></B></TD> 
+  </TR>
+</TABLE></P>
+
+<P><FONT FACE="Comic Sans MS">The Sony IR Decoder code is written
+in &quot;C&quot; and programmed into a PIC12C509 using a Parallax
+<BR>
+(www.parallaxinc.com) programmer. The Sony remote control signals
+are 12 bits long and have a 2 ms start bit. I use the PIC timer
+to measure the start pulse and then I time each of the high portions
+of the 12 bit frame. A 700 us wide high portion is a &quot;0&quot;
+and a 1200us wide high portion is a &quot;1&quot;. To reverse
+engineer the Sony remote signals, I used a Sharp IR receive module,
+powered it up and put a oscilliscope on the output lead. Holding
+a remote button will cause pulses to appear on the scope as long
+as you hold the button. I found for the Sony that some bit frames
+were always &quot;1&quot; or always &quot;0&quot; for TV and VCR,
+which allowed me to define an 8 bit value for each of the 12 bit
+Sony codes. Take a look at my code. I do a loop looking at each
+bit frame to determine if it is 700us or 1200us. I did three other
+important things to avoid false hits. There must be a valid start
+pulse (2-4 ms low), the generated code must be the same twice
+in a row, and the generated code must be one of the ones I've
+placed in a look up table in ROM. These checks keep the decoder
+from outputing bad values and from triggering on noise like sun
+light.</FONT>
+
+</BODY>
+</HTML>

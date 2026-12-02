@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>12701 [alt-beam] Re: SIMD1/LEDPump Problems</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #12701</CENTER></H2>
+<BR>
+<BR><B>To:</B> "'beam@&#8230;'" beam@&#8230;
+<BR><B>From:</B> Wilf Rigter Wilf.Rigter@&#8230;
+<BR><B>Date:</B> Wed, 29 Mar 2000 07:35:13 -0800
+<BR><B>Subject:</B> [alt-beam] Re: SIMD1/LEDPump Problems
+<BR>
+<BR>
+<BR>
+	The problem is the way you combined the LEDpump and the SIMD1. First, the<BR>
+SIMD1 is different from the D1 in a fundamental way. The D1 turns off<BR>
+everything connected to it while charging but the SIMD1 simply provides a<BR>
+logic output that must be used to disable other parts of the circuit ie the<BR>
+LEDpump during charging. I assume that you use a 2 stage Nv loop driving the<BR>
+voltage doubler so you can use a diode from the output of the detector stage<BR>
+to kill the oscillator just like the PNC circuit.<BR>
+<BR>
+The LEDpump is designed to operate LEDs from supplies below their normal<BR>
+turn-on voltage, so the blue LED is fine since it needs 5V to operate but<BR>
+you should put 2 or 3 red LEDs in series to avoid them turning on<BR>
+continuously. <BR>
+<BR>
+Lett me know if that helps<BR>
+<BR>
+wilf <BR>
+<BR>
+> -----Original Message-----<BR>
+> From: Dye, Roy [SMTP:rdye@&#8230;]<BR>
+> Sent: Wednesday, March 29, 2000 5:45 AM<BR>
+> To: beam@&#8230;<BR>
+> Subject: SIMD1/LEDPump Problems<BR>
+> <BR>
+> I am working with Wilf's SIMD1/LEDPump circuit and having a few problems.<BR>
+> I<BR>
+> was under the impression that this circuit charges all day and blinks a<BR>
+> LED<BR>
+> all night. However, my breadboarded circuit flashes the LED while it<BR>
+> charges and only lasts about a half hour in the dark (with about an hour<BR>
+> charge). I don't think it would make it all night.<BR>
+> <BR>
+> To get the LED to flash longer in the dark, I decided to replace the blue<BR>
+> LED with a high efficiency red LED. Now, the LED stays on steady when the<BR>
+> cap voltage is above 2.4v.<BR>
+> <BR>
+> I am using a high output solar cell 3766 (5.5V&30ma), a coin type 1F super<BR>
+> cap, and 1N4148 diodes for the SIMD1.<BR>
+> <BR>
+> I am not sure if these problems are due to my substitutions, or, I have<BR>
+> some<BR>
+> type of a wiring problem.<BR>
+> <BR>
+> Has anyone else built this circuit?<BR>
+> <BR>
+> Roy<BR>
+<BR>
+ <BR>
+	<BR>
+	12702	Wed, 29 Mar 2000 10:33:01 EST	[alt-beam] Re: SIMD1/LEDPump Problems	beam@&#8230;	JVernonM@&#8230;	In a message dated 3/29/00 8:55:35 AM Eastern Standard Time, <BR>
+rdye@&#8230; writes:<BR>
+<BR>
+> I am not sure if these problems are due to my substitutions, or, I have some<BR>
+> type of a wiring problem.<BR>
+You definitely have a wiring problem. What you have now has been termed a <BR>
+pochmark. The LED is simply working directly off of the solar cell with the <BR>
+cap acting as a delay buffer. Recheck your connections.<BR>
+<BR>
+See ya,<BR>
+Jim<BR>
+<A HREF="http://www.geocities.com/SoHo/Exhibit/8281/beamart.html">http://www.geocities.com/SoHo/Exhibit/8281/beamart.html</A>
+<BR>
+ICQ# 55657870<BR>
+<BR>
+ <BR>
+	<BR>
+	12703	Thu, 30 Mar 2000 04:25:44 +1200	[alt-beam] "Electric nerve" designs	beam@&#8230;	Justin <JAF60@&#8230;>	<BR>
+--Boundary_(ID_kYLrmqzUN1XvbDylcqB5LA)<BR>
+content-transfer-encoding: quoted-printable<BR>
+x-mime-autoconverted: from 8bit to quoted-printable by pneumatic-tube.sgi.com id IAA04629<BR>
+<BR>
+Unlike insect feelers (or your arm), which is sensitive to touch along<BR>
+the entire length, BEAM feelers tend to use the universal switch, thus<BR>
+require large amounts of force and movement to activate, even<BR>
+interfering with the robot motion, or else are more sensitive but can be<BR>
+triggered by momentum from the bot=92s own motion. I=92ve been playing with<BR>
+simple ways to enable a feeler to react to the faintest touch anywhere<BR>
+along the length - to act as a nerve, rather than as a switch activated<BR>
+by mechanical force, and while I suspect what I=92ve come up with may<BR>
+quite possibly be "old hat", I haven=92t seen them used elsewhere and they<BR>
+work well on the breadboard, so I thought I=92d share them. (And at least<BR>
+one of these is at the heart of a device I hope to enter in the<BR>
+Innovative Machines section of the Robot Games :-)<BR>
+As you can see, I=92ve provided a basic circuit for two "electric nerve"<BR>
+systems, but you=92ll really want to customise them to the application -<BR>
+the circuits here are more of a demonstration of principle and lacking<BR>
+some of the refinements I=92ve yet to finish developing :-)<BR>
+For a low-tech solution, I was quite surprised at how effective the<BR>
+ground trigger is - set it up right and the slightest contact with any<BR>
+object will trigger it, and leave a nice delay before the charge wears<BR>
+off. It seems to have the potential to be a genuinely universal nerve. I<BR>
+haven=92t tried it in a bot yet, but I suspect that construction and<BR>
+grounding issues will be very important if it=92s going to be reliable! =<BR>
+<BR>
+<BR>
+Another idea I haven=92t played with is detecting a minute change in<BR>
+capacitance of a feeler or section of the robot. As I don=92t know how you<BR>
+sense a change in capacitance, and can=92t be bothered finding out, I=92ll<BR>
+leave that one to you guys. I don=92t know what other people think, but I<BR>
+really don=92t like problems caused by the universal switch feelers, and<BR>
+would think an "electric nerve" solution is well worth pursuing.<BR>
+<BR>
+<BR>
+--Boundary_(ID_kYLrmqzUN1XvbDylcqB5LA)<BR>
+<BR>Attachment: <A HREF="images/12701a.gif">nerves.gif</A>
+<BR>
+<BR>
+--Boundary_(ID_kYLrmqzUN1XvbDylcqB5LA)--<BR>
+<BR>
+ <BR>
+	<BR>
+	12704	Thu, 30 Mar 2000 04:49:27 +1200	[alt-beam] Re: "Electric nerve" designs	beam@&#8230;	Justin <JAF60@&#8230;>	Forgot to mention - before adding the "Ground trigger" to an actual<BR>
+robot, with the exposed pin some order of static ZAP protection would<BR>
+probably be a good idea <g> (or perhaps an IC socket so you just<BR>
+quick-change the 240 after an "accident"=85 :-))<BR>
+Any suggestions?<BR>
+<BR>
+ <BR>
+	<BR>
+	12705	Wed, 29 Mar 2000 12:32:44 -0800	[alt-beam] Re: "Electric nerve" designs	<beam@&#8230;>	"Dennison Bertram" <dibst11+@&#8230;>	That looks like a pretty nice design, on your circuit where it say's, "to<BR>
+robot" how exactly does it connect to your control circuitry? What sort o=<BR>
+f<BR>
+output does it produce also? I'm looking at it, and I'm supposing that<BR>
+changes in the 'ground trigger' will alter the resistance across the<BR>
+transistor, anyway Looks nice! It does remind me of something called the<BR>
+"captiflector" which has been 'big news' or something like that. It<BR>
+basically detects objects and their proximity by measuring the changes in<BR>
+the capacitence of the air around it. Pretty cool, I really like your<BR>
+contact sensor though, that's a really neat implementation of a touch<BR>
+sensor.<BR>
+<BR>
+dennison<BR>
+<BR>
+<BR>
+Forgot to mention - before adding the "Ground trigger" to an actual<BR>
+robot, with the exposed pin some order of static ZAP protection would<BR>
+probably be a good idea <g> (or perhaps an IC socket so you just<BR>
+quick-change the 240 after an "accident"=85 :-))<BR>
+Any suggestions?<BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

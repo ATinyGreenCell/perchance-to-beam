@@ -1,0 +1,749 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Final//EN">
+<HTML>
+<HEAD><TITLE>09264 [alt-beam] cutting LEDs...Thanks</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<H2><CENTER>Alt-BEAM Archive</CENTER></H2>
+<H2><CENTER>Message #09264</CENTER></H2>
+<BR>
+<BR><B>To:</B> beam@&#8230;
+<BR><B>From:</B> Bumper314@&#8230;
+<BR><B>Date:</B> Sun, 16 Jan 2000 17:40:56 EST
+<BR><B>Subject:</B> [alt-beam] cutting LEDs...Thanks
+<BR>
+<BR>
+<BR>
+	<BR>
+Thank you all for the suggestions...I'll give them a try<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	9265	Mon, 17 Jan 2000 09:50:16 +1100 (EST)	[alt-beam] Re: Are these caps any good?	beam@&#8230; (mailing list)	Hitch Bencock <beh01@&#8230;>	Hi,<BR>
+<BR>
+<BR>
+----- Forwarded message from Thomas Pilgaard -----<BR>
+<BR>
+> I've found some large(r) caps in a danish webstore, and I'd like you to<BR>
+> comment on some questions I've got on their usability.<BR>
+<BR>
+> There's a 1F cap with the following specs:<BR>
+> 1) Distcharce at 5,5V at 1mA is 3000 secs<BR>
+> 2) Leakage is 315uA (I'm not sure how to translate so bare with me).<BR>
+<BR>
+A little bit high for a SE, but still quite useable.<BR>
+<BR>
+> 3) The specs says "Internal resistance (1khz) : 30" (don't know what to<BR>
+> make<BR>
+> of it)<BR>
+<BR>
+This is the most critical part of the spec for BEAM. This is the<BR>
+resistance in ohms of an imaginary resistor that is 'inside' the cap,<BR>
+limiting the maximum current that can be drawn. IN a photopopper, you<BR>
+need a good 'push' at hte start of the motor run. The lower the internal<BR>
+resistance, the better your robot. 30 Ohms is way too high for a popper.<BR>
+Anything less than about 5 Ohms will work well.<BR>
+<BR>
+> 4) Physical dimensions are Height : 8mm; Diameter : 21,5mm<BR>
+<BR>
+This sounds suspiciously like the Panasonic 'memory retention' cap. It<BR>
+looks like a little button. I bought one when I was starting out in BEAM,<BR>
+and it didn't turn a pager motor at all. <BR>
+<BR>
+Note that you can still use it for things like flashing LEDs, making LCD<BR>
+displays turn on, that sort of thing. But don't expect to make a motor<BR>
+turn.<BR>
+<BR>
+> The same points 1 throug 4 for a .047F cap are:<BR>
+> 1) 190 secs<BR>
+> 2) 69uA<BR>
+> 3) 120<BR>
+> 4) Height 7,5; 13,5<BR>
+<BR>
+Same goes for here as well. 120 Ohms is waaayyy too high for a motor<BR>
+driven bot. But it would be OK for a LED flasher.<BR>
+<BR>
+Hope this helps,<BR>
+Ben<BR>
+<BR>
+-- <BR>
+Nothing is foolproof to a sufficiently talented fool.<BR>
+<BR>
+ <BR>
+	<BR>
+	9266	Sun, 16 Jan 2000 17:53:34 EST	[alt-beam] Re: D1	beam@&#8230;	Bumper314@&#8230;	In a message dated 1/16/00 1:55:23 PM Mountain Standard Time, <BR>
+Wilf.Rigter@&#8230; writes:<BR>
+<BR>
+<BR>
+Phew Wilf...I really appreciate all this work. I am working on this right <BR>
+now. I was wondering how it would work with one of those skinny gold caps <BR>
+that are used on solar rollers. I know they dont have as high of an internal <BR>
+resistance right, so will it last as long? What about a blue LED with this <BR>
+circuit?<BR>
+<BR>
+Steve<BR>
+> This simple circuit combines two dynamite circuits. An even simpler SIMD1<BR>
+> and a LED charge pump/flasher.<BR>
+> Despite the LEDPUMP's apparent simplicity, it is a major improvements over<BR>
+> original the D1 and PUMMER circuits.<BR>
+> The SIMD1 is a very simple D1 type SE which charges during the day and <BR>
+turns<BR>
+> on a flashing LED at night. In addition to the solar cell and capacitor (or<BR>
+> NiCd), it uses just 1 diode for isolation to prevent discharging a fully<BR>
+> charged cap through the solar cell in the dark and another diode to hold<BR>
+> off a flasher/threshold detector which turns on at night. It just doesn't<BR>
+> get much simpler!<BR>
+> <BR>
+> The second part of the design shown is the simplest of all LEDPUMP versions<BR>
+> and is used to drive LEDs from a single 1.5V battery (SBolt notice) ie. <BR>
+for<BR>
+> the AQUAGUARD circuit, but works perfectly well from a solar charger and<BR>
+> supercap. In the attached circuit, I used a coin super cap charged to 2V <BR>
+to<BR>
+> flash a LED once a second for 8hrs and it's still going. To optimize<BR>
+> performance, you must use a premium high brightness high efficiency LED. <BR>
+The<BR>
+> simplicity of design was emphasized to make it easy to freeform the circuit<BR>
+> into jewelry etc.<BR>
+> <BR>
+> You can also use this design at much higher frequency (100kHz) to turn the<BR>
+> LED on continuously, I used 1M/100pf for the oscillator and 0.33 for the<BR>
+> chargepump cap. If you use a higher voltage solar cell and 5V super cap, <BR>
+the<BR>
+> single LED can be replaced with two LEDs in series. I have several other<BR>
+> versions which use one or two more components and are more efficient than<BR>
+> the basic LEDPUMP design shown. This includes replacing the diode in series<BR>
+> with the LED with a synchronous rectifier (2N3904 and 100K resistor) or<BR>
+> simply adding a 10K resistor in parallel with the diode to reduce the diode<BR>
+> forward voltage drop and precharge the cap to 0V before the active pulse to<BR>
+> increase brightness and efficiency.<BR>
+> <BR>
+> The basic LEDPUMP (LED, CAP, DIODE) design can be used with low voltage<BR>
+> microcontrollers, and other micropower applications etc to increase LED<BR>
+> driving voltage. Although it may not be obvious, since the LEDPUMP seems<BR>
+> like such a simple circuit, it is potentially my most important <BR>
+contribution<BR>
+> to date. Remember were you saw it first.<BR>
+> <BR>
+<BR>
+ <BR>
+	<BR>
+	9267	Sun, 16 Jan 2000 15:04:53 -0800	[alt-beam] Re: Lotus 1, by Sparky. New Beam Page	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	jester96beam@&#8230; wrote:<BR>
+> <BR>
+> Whenever I try to go to that page, my whole computer freezes!<BR>
+> It always has. It's the only page that my computer doesn't like.<BR>
+> Anyone have any idea why this may happen? Is there anything<BR>
+> 'different' about that page?<BR>
+<BR>
+Which page? If you're referring to Sparky's page ...<BR>
+<BR>
+<A HREF="http://www3.telus.net/rfws/beam/sparky/index.html">http://www3.telus.net/rfws/beam/sparky/index.html</A>
+<BR>
+<BR>
+it's written in standard HTML. Doesn't contain any code specific to a<BR>
+particular browser; doesn't contain any "advanced features".<BR>
+<BR>
+Which browser are you using (and which version number)?<BR>
+<BR>
+You might also try going to the following page and see what happens.<BR>
+It's written in the same style of HTML:<BR>
+<BR>
+<A HREF="http://www3.telus.net/rfws/bwi">http://www3.telus.net/rfws/bwi</A>
+<BR>
+<BR>
+I definitely want to hear about problems with my site(s) because I want<BR>
+them to be available to as many browsers as possible.<BR>
+<BR>
+If anyone else has a problem, let me know.<BR>
+<BR>
+Regards,<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	9268	Sun, 16 Jan 2000 18:11:44 EST	[alt-beam] Re: D1	beam@&#8230;	Bumper314@&#8230;	In a message dated 1/16/00 1:01:41 PM Mountain Standard Time, <BR>
+Wilf.Rigter@&#8230; writes:<BR>
+<BR>
+> "ALWAYS TERMINATE UNUSED CMOS INPUTS!"<BR>
+<BR>
+I would imagine that mean ground...but should I use a resistor?<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	9269	Sun, 16 Jan 2000 19:04:40 EST	[alt-beam] Re: D1	beam@&#8230;	Bumper314@&#8230;	even more questions...can you use 1n4148 diodes? is that cap on the output o=<BR>
+f=20<BR>
+the inverter 47=B5f or .47=B5f? I made this thing and the LED just stays on=20=<BR>
+all=20<BR>
+the time once there is enough voltage in the cap to turn it on...I am really=<BR>
+=20<BR>
+getting pissed here. You have made it as simple as possible, and im trying t=<BR>
+o=20<BR>
+get back into BEAM with all this simpe crap but i cant do jack. DAMN!!!!<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	9270	Sun, 16 Jan 2000 18:35:02 -0600	[alt-beam] Re: Interseting, additional idea. and include Solarbotics.BEAM/LEGO	beam@&#8230;	Richard Piotter <richfile@&#8230;>	I also know a lot of people love their LEDs, but not one of my robots<BR>
+has a single LED on it. LEDs are quite expensive, considering the whole<BR>
+picture. The resistor is another added, though not major expense. I<BR>
+realize they are a wonderful diagnostic tool and look cool, but they<BR>
+drain power as well. I think there might be a few people that'd<BR>
+appreciate them without LEDs. Maybe the person selling them could offer<BR>
+LEDs separately.<BR>
+<BR>
+I still am a little disapointed that we're just getting another versiuon<BR>
+of the hextile. Dave was supposedly planning on manufacturing hextiles.<BR>
+I realy don't have nearly as much use for these Triangular Single Nv/Nu<BR>
+Hextiles. I may end up just making a large number for myself, since I<BR>
+definitely DO NOT have the colateral for a large quantity of them if I<BR>
+make them myself.<BR>
+<BR>
+What I definitely was hoping for was a tiny board with 6 pins soldered<BR>
+to it to fit a DIP socket or solder straight to a PCB. Looks like the<BR>
+majority didn't like that, and the majority won. I suppose I might have<BR>
+to make my own Single Nv/Nu modules to my own liking.<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	9271	Sun, 16 Jan 2000 17:59:50 -0700	[alt-beam] Re: Interseting, additional idea. and include Solarbotics.RE:	beam@&#8230;	Dave Hrynkiw <dave@&#8230;>	At 05:35 PM 1/16/00 , Richard Piotter wrote:<BR>
+>I think there might be a few people that'd<BR>
+>appreciate them without LEDs. Maybe the person selling them could offer<BR>
+>LEDs separately.<BR>
+<BR>
+That is definitely an option, as you're correct - the LED's would add <BR>
+reasonable expense to the parts bag. But there simply isn't an easier, more <BR>
+effective way to watch the propagation happen than LED's right on the board.<BR>
+<BR>
+<BR>
+>What I definitely was hoping for was a tiny board with 6 pins soldered<BR>
+>to it to fit a DIP socket or solder straight to a PCB. Looks like the<BR>
+>majority didn't like that, and the majority won. I suppose I might have<BR>
+>to make my own Single Nv/Nu modules to my own liking.<BR>
+<BR>
+They do sound like a sexy idea, but I don't like the prospect of getting <BR>
+manufacturing quotes to get these manufactured with the single-gate SMT <BR>
+chips soldered on. And let's face it - there aren't many hobbiests who have <BR>
+the skill or the patience to construct enough of these boards in SMT to <BR>
+make it very popular.<BR>
+<BR>
+One step at a time.... <sigh><BR>
+<BR>
+-Dave<BR>
+<BR>
+---------------------------------------------------------------<BR>
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_. Yes,<BR>
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<BR>
+2 vowels. Pronounciation? _SMITH_".<BR>
+<A HREF="http://www.solarbotics.com">http://www.solarbotics.com</A>
+ <BR>
+<BR>
+ <BR>
+	<BR>
+	9272	Sun, 16 Jan 2000 19:59:07 EST	[alt-beam] Re: D1	beam@&#8230;	Meabadboy@&#8230;	In a message dated 1/16/2000 10:07:36 AM Eastern Standard Time, <BR>
+bshannon@&#8230; writes:<BR>
+<BR>
+<< Use the smart cap circuit from Vore-n-more. That will run anything, <BR>
+including<BR>
+whole photopoppers.<BR>
+>><BR>
+<BR>
+<BR>
+What is a smart cap?<BR>
+<BR>
+could you send a copy of this circuit you speek of??<BR>
+<BR>
+very intersted in this<BR>
+<BR>
+may work in an application i am exploring<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	9273	Sun, 16 Jan 2000 19:01:05 -0600	[alt-beam] Re: cutting LEDs	beam@&#8230;	Richard Piotter <richfile@&#8230;>	There is only a tiny point of light that actualy lights up. It also<BR>
+won't appear as bright cause the round end acts like a lens. You can<BR>
+either use a knife or tool to score a groove around the area you want<BR>
+removed and use a strong wire clipper to snap the end off, or use a<BR>
+cutting tool or grinding tool to remove the end, and then either polish<BR>
+the end, or you can use a dab of epoxy to fill the scratches and smooth<BR>
+the surface.<BR>
+<BR>
+Bumper314@&#8230; wrote:<BR>
+> <BR>
+> How do you cut an LED to make the lens completely flat and still shinny? I<BR>
+> keep trying but they just crack or are scratched so bad the light is barely<BR>
+> visible. Anyone know<BR>
+> <BR>
+> Steve<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<A HREF="http://www.utopiad.com/member/getPaid?refId=284400">http://www.utopiad.com/member/getPaid?refId=284400</A>
+<BR>
+<A HREF="http://www.itadsup.com/index.cgi?ref=richfiles">http://www.itadsup.com/index.cgi?ref=richfiles</A>
+<BR>
+<A HREF="http://www.desktophorizon.com/index.html?referrer=richfiles">http://www.desktophorizon.com/index.html?referrer=richfiles</A>
+<BR>
+<A HREF="http://www.gotoworld.com/getpaid/default.asp?rid=1040486426">http://www.gotoworld.com/getpaid/default.asp?rid=1040486426</A>
+<BR>
+<A HREF="http://www.dotad.com/Default.asp?ID=474867">http://www.dotad.com/Default.asp?ID=474867</A>
+<BR>
+<A HREF="http://www.moneyformail.com/home.asp?ref=richfiles">http://www.moneyformail.com/home.asp?ref=richfiles</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	9274	Sun, 16 Jan 2000 20:45:57 EST	[alt-beam] Re: Interseting, additional idea. and include Solarbotics.RE:	beam@&#8230;	Meabadboy@&#8230;	In a message dated 1/16/2000 7:36:33 PM Eastern Standard Time, <BR>
+richfile@&#8230; writes:<BR>
+<BR>
+<< What I definitely was hoping for was a tiny board with 6 pins soldered<BR>
+to it to fit a DIP socket or solder straight to a PCB. Looks like the<BR>
+majority didn't like that, and the majority won. I suppose I might have<BR>
+to make my own Single Nv/Nu modules to my own liking. >><BR>
+<BR>
+<BR>
+I also like the single NU/NV on a DIP package ~vs~ the hexshape or triangle <BR>
+shape ~ makes more sense to do it that way in my opinion ~ prototyping ~ <BR>
+adding/changing componet parts ~ etc. ~ all from a bread board ~ then.... <BR>
+when finished tweeking the design the selected parts can be sodered to the <BR>
+board and put onto the working BOT frame.<BR>
+With a package sim. to that of the basic stamp design it then can either be <BR>
+free formed to (ie cutting off or sodering to the pins for stability) or <BR>
+placed into a socket on a baord that holds additional componets/circuits <BR>
+<BR>
+That design I would buy<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	9275	Sun, 16 Jan 2000 20:36:24 -0600	[alt-beam] Re: Interseting, additional idea. and include Solarbotics.RE:BEAM/LEGO	beam@&#8230;	Richard Piotter <richfile@&#8230;>	It'd be nice to see the single Nv hextile actualy consist of the pattern<BR>
+for the DIP<BR>
+<BR>
+You simply cut the PCB around it and solder a pair of male header pins<BR>
+into through holes made into the board. Perfect solution to both the<BR>
+people looknig for a DIP and those wanting the little triangle hextile!!!<BR>
+<BR>
+<BR>
+Meabadboy@&#8230; wrote:<BR>
+> <BR>
+> In a message dated 1/16/2000 7:36:33 PM Eastern Standard Time,<BR>
+> richfile@&#8230; writes:<BR>
+> <BR>
+> << What I definitely was hoping for was a tiny board with 6 pins soldered<BR>
+> to it to fit a DIP socket or solder straight to a PCB. Looks like the<BR>
+> majority didn't like that, and the majority won. I suppose I might have<BR>
+> to make my own Single Nv/Nu modules to my own liking. >><BR>
+> <BR>
+> I also like the single NU/NV on a DIP package ~vs~ the hexshape or triangle<BR>
+> shape ~ makes more sense to do it that way in my opinion ~ prototyping ~<BR>
+> adding/changing componet parts ~ etc. ~ all from a bread board ~ then....<BR>
+> when finished tweeking the design the selected parts can be sodered to the<BR>
+> board and put onto the working BOT frame.<BR>
+> With a package sim. to that of the basic stamp design it then can either be<BR>
+> free formed to (ie cutting off or sodering to the pins for stability) or<BR>
+> placed into a socket on a baord that holds additional componets/circuits<BR>
+> <BR>
+> That design I would buy<BR>
+> <BR>
+> Steve<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<A HREF="http://www.utopiad.com/member/getPaid?refId=284400">http://www.utopiad.com/member/getPaid?refId=284400</A>
+<BR>
+<A HREF="http://www.itadsup.com/index.cgi?ref=richfiles">http://www.itadsup.com/index.cgi?ref=richfiles</A>
+<BR>
+<A HREF="http://www.desktophorizon.com/index.html?referrer=richfiles">http://www.desktophorizon.com/index.html?referrer=richfiles</A>
+<BR>
+<A HREF="http://www.gotoworld.com/getpaid/default.asp?rid=1040486426">http://www.gotoworld.com/getpaid/default.asp?rid=1040486426</A>
+<BR>
+<A HREF="http://www.dotad.com/Default.asp?ID=474867">http://www.dotad.com/Default.asp?ID=474867</A>
+<BR>
+<A HREF="http://www.moneyformail.com/home.asp?ref=richfiles">http://www.moneyformail.com/home.asp?ref=richfiles</A>
+<BR>
+<BR>
+ <BR>
+	<BR>
+	9276	Sun, 16 Jan 2000 20:37:42 -0800	[alt-beam] Re: Interseting, additional idea. and include Solarbotics.BEAM/LEGO	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	Richard Piotter wrote:<BR>
+> <BR>
+> ... LEDs are quite expensive, considering the whole picture.<BR>
+<BR>
+I don't know what the price is of those SMT LED's -- might be quite a<BR>
+bit less.<BR>
+<BR>
+> I realize they are a wonderful diagnostic tool and look cool,<BR>
+> but they drain power as well.<BR>
+<BR>
+For us non-electronic types, I would say "indispensible diagnostic tool.<BR>
+My one and only sample produces lots of light at 2 mA. Assuming the<BR>
+price isn't too significant, you can always cut a lead once you've<BR>
+debugged your system.<BR>
+<BR>
+> I still am a little disapointed that we're just getting<BR>
+> another versiuon of the hextile.<BR>
+<BR>
+Actually, there are now about 5 variations on the theme out there. Two<BR>
+of them might see the light of day, and possibly a third.<BR>
+<BR>
+> What I definitely was hoping for was a tiny board with 6 pins<BR>
+> soldered to it to fit a DIP socket or solder straight to a PCB.<BR>
+<BR>
+I think that's a possibility. As this thread continues, I notice the<BR>
+people who actually want to make something are changing their ideas in<BR>
+response to comments like yours. The DIP package has a lot going for it<BR>
+-- good on breadboards, good on pre-drilled proto-boards, good in<BR>
+sockets. I wouldn't count on soldering it directly to a PCB unless<BR>
+you've got a real steady hand. Those pins'll conduct enough heat to melt<BR>
+the solder on the tiny board.<BR>
+<BR>
+> Looks like the majority didn't like that, and the majority won.<BR>
+<BR>
+Pure economics, I'm afraid.<BR>
+<BR>
+Regards,<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	9277	Sun, 16 Jan 2000 20:37:49 -0800	[alt-beam] Re: D1	beam@&#8230;	Bruce Robinson <Bruce_Robinson@&#8230;>	Bumper314@&#8230; wrote:<BR>
+> <BR>
+> In a message dated 1/16/00 1:01:41 PM Mountain Standard Time,<BR>
+> Wilf.Rigter@&#8230; writes:<BR>
+> <BR>
+> > "ALWAYS TERMINATE UNUSED CMOS INPUTS!"<BR>
+> <BR>
+> I would imagine that mean ground...but should I use a resistor?<BR>
+<BR>
+Here you go, straight from Chapter 2 of the Motorola CMOS handbook:<BR>
+<BR>
+"When CMOS inputs are left open-circuited, the inputs may be biased at<BR>
+or near the typical CMOS switchpoint ... At this switchpoint, both the<BR>
+P-channel and N-channel transistors are conducting, causing excess<BR>
+current drain. Due to the high gain of the buffered devices, the device<BR>
+can go into oscillation from any noise in the system, resulting in even<BR>
+higher current drain."<BR>
+<BR>
+"For these reasons, all unused HC/HCT inputs should be connected either<BR>
+to Vcc or GND."<BR>
+<BR>
+In English, connect them to either ground or Vcc, it doesn't matter. No<BR>
+need for resistors -- it's only the INPUTS you are dealing with here.<BR>
+Leave the unused outputs open.<BR>
+<BR>
+Bruce<BR>
+<BR>
+ <BR>
+	<BR>
+	9278	Mon, 17 Jan 2000 00:27:22 EST	[alt-beam] Re: Interseting, additional idea..........................	beam@&#8230;	Meabadboy@&#8230;	In a message dated 1/16/2000 9:38:21 PM Eastern Standard Time, <BR>
+richfile@&#8230; writes:<BR>
+<BR>
+<< It'd be nice to see the single Nv hextile actualy consist of the pattern<BR>
+for the DIP<BR>
+<BR>
+You simply cut the PCB around it and solder a pair of male header pins<BR>
+into through holes made into the board. Perfect solution to both the<BR>
+people looknig for a DIP and those wanting the little triangle hextile!!! >><BR>
+<BR>
+Sounds like a viable solution to both types of intrests ~ but "SMALL" is <BR>
+definatly the key here if I understand what the whole theme of this is.<BR>
+<BR>
+When will you have any available for sale????<BR>
+<BR>
+LoL<BR>
+<BR>
+I am hooked on this idea.<BR>
+<BR>
+I do like the idea of the single unit approach ~ I have played a bit with <BR>
+this idea myself...<BR>
+<BR>
+Off topic here......... and just a thought I had hit me while reading all the <BR>
+information on your individule websites and also after I saw the TV show last <BR>
+night on the learning channel on this whole idea/approach to robotic control <BR>
+~ verry novel approach this is indeed ~ only one thought...............<BR>
+<BR>
+In his interview, he discussed the idea that with a microprocessor (or Robot <BR>
+brain) ~ if a portion of the circuit (he diminstrated this with dropping a <BR>
+set of keys on the circuit bord) was damaged the whole works was "ka-put" ~ I <BR>
+agree with this example having myself played with microprocessors ~ one <BR>
+glitch and its back to the @#$%# workbench ~ and his major point to this BEAM <BR>
+approach ~ however ~ in any living creature we are trying to mimic/copy ~ <BR>
+insect, reptile, etc...... that I have read about, there is a central point <BR>
+where all the information comes togeather and is "Processed" ~ or for a lack <BR>
+of better words a BRAIN ~ or in most robotics ~ a microprocessor ~ <BR>
+<BR>
+How if all we are dealing with here is the "nerves" of the creature are we to <BR>
+assemble a creature that can make judgement upon conditions other then just <BR>
+"Reflex"?<BR>
+<BR>
+I mean "Reflex" in terms of how the BEAM circuit reacts to the change of the <BR>
+RC time constant via sensors or the output of the previous NV/NU.<BR>
+<BR>
+As for the BRAIN or central processor of the creature ~ Has anyone looked at <BR>
+the possibility of useing AND/NAND gates as a make up for decision logic <BR>
+along with the RC timeing network of the inverter?<BR>
+<BR>
+Or replacing the inverter with a AND/NAND gate of the same type of <BR>
+construction.<BR>
+<BR>
+Maybe even X-OR/X-NOR circuits along this theme of RC timing?<BR>
+<BR>
+I havent had the time to play with a AND, NAND, XOR gate yet to see if it <BR>
+will exibit the same type of timing/reaction and operation/trigger on the <BR>
+rise of the RC charge as does the inverter commonly used in the NU/NV<BR>
+<BR>
+Just courious.<BR>
+<BR>
+I also wonder if this will work along with a GAL or PLA for more complex <BR>
+logic.<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	9279	Sun, 16 Jan 2000 22:46:21 PST	[alt-beam] Re: Interseting, additional idea. and include Solarbotics.BEAM/LEGO	beam@&#8230;	"Timothy Flytcher" <flytch@&#8230;>	>I suppose I might have<BR>
+>to make my own Single Nv/Nu modules to my own liking.<BR>
+>Richard<BR>
+<BR>
+This is a major point life for me... if I seek recognition for my work and <BR>
+get none am I less likely to enjoy my work??? If I am than I am doing it not <BR>
+for me but for others... Work that I do for others brings me only brief <BR>
+joy... work I do for myself bring great joy... even if I then give it to <BR>
+others...<BR>
+conclusion... Just do it... If it works for you, share... just don't be <BR>
+discouraged if public opinion falls the other way... We ,as humans, are just <BR>
+funny that way...<BR>
+Oh and me... I love the idea of simple versatile components that I can use <BR>
+in may ways...<BR>
+Timothy...<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	9280	Sun, 16 Jan 2000 22:50:03 PST	[alt-beam] Re: D1	beam@&#8230;	"Timothy Flytcher" <flytch@&#8230;>	Ooooh Bruce, .....Gold ... pure gold... Thank you very much...<BR>
+Timothy....<BR>
+<BR>
+>In English, connect them to either ground or Vcc, it doesn't matter. No<BR>
+>need for resistors -- it's only the INPUTS you are dealing with here.<BR>
+>Leave the unused outputs open.<BR>
+><BR>
+>Bruce<BR>
+<BR>
+______________________________________________________<BR>
+<BR>
+ <BR>
+	<BR>
+	9281	Mon, 17 Jan 2000 01:07:19 -0600	[alt-beam] Re: Interseting, additional idea..........................	beam@&#8230;	Richard Piotter <richfile@&#8230;>	<BR>
+--------------83A9F9FEAB2D14D158E69D98<BR>
+content-transfer-encoding: 7bit<BR>
+<BR>
+I'll answer two things here. I came up with a possible design for a<BR>
+combination Triangular Single Nv/Nu Configurable Hextile that can be<BR>
+trimmed and converted to a DIP type package. This DIP package is 8 pins<BR>
+with an SMT LED, or if you don't want a LED, you can trim it to a mere 6<BR>
+pins!!! I like the idea of having LEDs, but it's also nice to know they<BR>
+can be removed (ie. solar powerd bots and energy conservation).<BR>
+<BR>
+The file was drawn up my myself and is included as an attached GIF file.<BR>
+If you view it on a true scale screen, it SHOULD display it near 1x size<BR>
+I think. Easiest way is to take a ruler against your screen and measure<BR>
+against an on screen ruler. Worked for me!<BR>
+<BR>
+<BR>
+<BR>
+Next, someone mentioned using logic gates and BEAN technology together...<BR>
+<BR>
+If you look at my web page and look under Quadrapod, you'll find a link<BR>
+to a schematic. It uses an Nv loop to generate a drive sequence, but<BR>
+gates to translate 5 input signals (Stop, Forward, Reverse, Left, and<BR>
+Right) into changing pathways for the Nv processes, resulting in 9 types<BR>
+of gaits (Stoped, Forward, Reverse, Rotate Left, Rotate Right, Walk<BR>
+Forward & Left, Walk Forward & Right, Walk Reverse & Left, and Walk<BR>
+Reverse & Right).<BR>
+<BR>
+I intend to add more circuitry to accept manual commands or switch to<BR>
+autonomous command where it accepts commands from internal sensors. If I<BR>
+get lucky, I might get my hands on some cash and be able to actualy<BR>
+build it. Also, rather than use H-Bridge drivers, I'm using the output<BR>
+signals to drive a PWM generator to create 4 modes (Hold, Up Middle, and<BR>
+Down). This will give the robot the ability to keep an organized gait<BR>
+and even be able to level itself when stopped. Important since I have a<BR>
+tiny camera to go on it!<BR>
+<BR>
+And I sure wish I could play with some GAL or PLA. My college has a PLC<BR>
+class (sorta like GALs and PLAs with driver circuitry for driving thing<BR>
+like industrial motors and such, or it looks like that anyway).<BR>
+<BR>
+<BR>
+<BR>
+<BR>
+Meabadboy@&#8230; wrote:<BR>
+> <BR>
+> In a message dated 1/16/2000 9:38:21 PM Eastern Standard Time,<BR>
+> richfile@&#8230; writes:<BR>
+> <BR>
+> << It'd be nice to see the single Nv hextile actualy consist of the pattern<BR>
+> for the DIP<BR>
+> <BR>
+> You simply cut the PCB around it and solder a pair of male header pins<BR>
+> into through holes made into the board. Perfect solution to both the<BR>
+> people looknig for a DIP and those wanting the little triangle hextile!!! >><BR>
+> <BR>
+> Sounds like a viable solution to both types of intrests ~ but "SMALL" is<BR>
+> definatly the key here if I understand what the whole theme of this is.<BR>
+> <BR>
+> When will you have any available for sale????<BR>
+> <BR>
+> LoL<BR>
+> <BR>
+> I am hooked on this idea.<BR>
+> <BR>
+> I do like the idea of the single unit approach ~ I have played a bit with<BR>
+> this idea myself...<BR>
+> <BR>
+> Off topic here......... and just a thought I had hit me while reading all the<BR>
+> information on your individule websites and also after I saw the TV show last<BR>
+> night on the learning channel on this whole idea/approach to robotic control<BR>
+> ~ verry novel approach this is indeed ~ only one thought...............<BR>
+> <BR>
+> In his interview, he discussed the idea that with a microprocessor (or Robot<BR>
+> brain) ~ if a portion of the circuit (he diminstrated this with dropping a<BR>
+> set of keys on the circuit bord) was damaged the whole works was "ka-put" ~ I<BR>
+> agree with this example having myself played with microprocessors ~ one<BR>
+> glitch and its back to the @#$%# workbench ~ and his major point to this BEAM<BR>
+> approach ~ however ~ in any living creature we are trying to mimic/copy ~<BR>
+> insect, reptile, etc...... that I have read about, there is a central point<BR>
+> where all the information comes togeather and is "Processed" ~ or for a lack<BR>
+> of better words a BRAIN ~ or in most robotics ~ a microprocessor ~<BR>
+> <BR>
+> How if all we are dealing with here is the "nerves" of the creature are we to<BR>
+> assemble a creature that can make judgement upon conditions other then just<BR>
+> "Reflex"?<BR>
+> <BR>
+> I mean "Reflex" in terms of how the BEAM circuit reacts to the change of the<BR>
+> RC time constant via sensors or the output of the previous NV/NU.<BR>
+> <BR>
+> As for the BRAIN or central processor of the creature ~ Has anyone looked at<BR>
+> the possibility of useing AND/NAND gates as a make up for decision logic<BR>
+> along with the RC timeing network of the inverter?<BR>
+> <BR>
+> Or replacing the inverter with a AND/NAND gate of the same type of<BR>
+> construction.<BR>
+> <BR>
+> Maybe even X-OR/X-NOR circuits along this theme of RC timing?<BR>
+> <BR>
+> I havent had the time to play with a AND, NAND, XOR gate yet to see if it<BR>
+> will exibit the same type of timing/reaction and operation/trigger on the<BR>
+> rise of the RC charge as does the inverter commonly used in the NU/NV<BR>
+> <BR>
+> Just courious.<BR>
+> <BR>
+> I also wonder if this will work along with a GAL or PLA for more complex<BR>
+> logic.<BR>
+> <BR>
+> Steve<BR>
+<BR>
+-- <BR>
+<BR>
+<BR>
+Richard Piotter The Richfiles Robotics & TI web page:<BR>
+richfile@&#8230; <A HREF="http://richfiles.calc.org">http://richfiles.calc.org</A>
+<BR>
+<BR>
+-- Make Money by Simply Surfing the Net or responding to E-Mail!!!<BR>
+-- Click below!!!<BR>
+<BR>
+<A HREF="http://www.alladvantage.com/go.asp?refid=ATL147">http://www.alladvantage.com/go.asp?refid=ATL147</A>
+<BR>
+<A HREF="http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630">http://www.spedia.net/cgi-bin/dir/tz.cgi?run=show_svc&fl=8&vid=329630</A>
+<BR>
+<BR>
+--------------83A9F9FEAB2D14D158E69D98<BR>
+x-mac-type="47494666";<BR>
+x-mac-creator="474B4F4E";<BR>
+<BR>Attachment: <A HREF="images/09264a.gif">OneNv.gif</A>
+<BR>
+<BR>
+--------------83A9F9FEAB2D14D158E69D98--<BR>
+<BR>
+ <BR>
+	<BR>
+	9282	Mon, 17 Jan 2000 08:36:58 +0100	cutting LEDs	beam@&#8230;	Bumper314@&#8230; [mailto:Bumper314@&#8230;]	<BR>
+How do you cut an LED to make the lens completely flat and still shinny? I <BR>
+keep trying but they just crack or are scratched so bad the light is barely <BR>
+visible. Anyone know<BR>
+<BR>
+Steve<BR>
+<BR>
+ <BR>
+	<BR>
+	9283	Mon, 17 Jan 2000 00:05:18 -0700	[alt-beam] Re: Interseting, additional idea..........................	beam@&#8230;	Nathaniel Martin <nat@&#8230;>	I like the combination triangle and DIP approach... I'd buy some of these<BR>
+(any idea of a price?)<BR>
+<BR>
+<BR>
+BTW, I've got my servo motors in the mail, so I'm ready to start building<BR>
+my first walker!<BR>
+<BR>
+-Nathaniel<BR>
+<BR>
+<BR>
+>I'll answer two things here. I came up with a possible design for a<BR>
+>combination Triangular Single Nv/Nu Configurable Hextile that can be<BR>
+>trimmed and converted to a DIP type package. This DIP package is 8 pins<BR>
+>with an SMT LED, or if you don't want a LED, you can trim it to a mere 6<BR>
+>pins!!! I like the idea of having LEDs, but it's also nice to know they<BR>
+>can be removed (ie. solar powerd bots and energy conservation).<BR>
+><BR>
+>The file was drawn up my myself and is included as an attached GIF file.<BR>
+>If you view it on a true scale screen, it SHOULD display it near 1x size<BR>
+>I think. Easiest way is to take a ruler against your screen and measure<BR>
+>against an on screen ruler. Worked for me!<BR>
+><BR>
+><BR>
+<BR> <CENTER> <A HREF="index.html"> Home </A> </CENTER>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

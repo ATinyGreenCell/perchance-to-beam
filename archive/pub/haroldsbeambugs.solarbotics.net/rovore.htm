@@ -1,0 +1,533 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type"
+content="text/html; charset=iso-8859-1">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<title>Rovore</title>
+<meta name="Microsoft Theme" content="expeditn 011">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" background="exptextb.jpg" link="#993300" vlink="#666600" alink="#CC3300">
+
+<!--mstheme--><font face="Book Antiqua, Times New Roman, Times">
+
+<p align="center"><font color="#0000FF" size="7"><strong>
+<font face="Bermuda Solid">&quot; Rovore &quot;</font></strong></font></p>
+
+<p align="center"><font size="5" color="#000000">- the<strong style="font-weight: 400"> smart 
+Bicore Tank photovore </strong>-</font></p>
+
+<p align="center"><font size="4" color="#000000">(using only 1 DPDT relay to 
+switch from photophobic to phototropic)</font></p>
+
+<p align="center"><font color="#000000" size="4">started Aug.7, 2006</font></p>
+
+<p align="center">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/new/inverted.JPG" width="340" height="257"></p>
+
+<p align="center">&nbsp;</p>
+
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+
+<p align="center">&nbsp;</p>
+
+
+<p align="center"><font color="#0000FF" size="5"><strong><u>Introduction</u>:</strong></font></p>
+
+
+<p align="center">&nbsp;</p>
+
+<p><font color="#000000" size="4"><strong style="font-weight: 400">This bot is just a
+&quot;bicore tank&quot; with some add-on circuits to make it avoid light (full) 
+and seek light (hungry). Rovore's
+circuits are just
+simple to build, effective and tested by me.
+
+I've also did lots
+of experimentation on what kind of circuit to be used as a
+controller for this bot. My plan was just to build a simple way to make this bot photophobic first
+(full charge) and phototropic when it gets hungry (low batt.) and stops at the 
+brightest light to charge its batteries for several minutes and off it goes 
+again (fully charged) to get away from the light. I've used only 1 DPDT relay as the switching
+method for the bicore tank's photodiodes (eyes). I've also used large paper 
+clips for stand-offs, # 1 guitar strings for the tactile sensors, mini barrel 
+plugs for the tactile sensors and pieces of PCB as its body coverings, etc. Anyways, this bot 
+uses 5-volt relay switches on every add-on circuits and a 3.6 volts cell phone 
+battery (slim type). Ok let's go now to the next section.</strong></font></p>
+
+<p>&nbsp;</p>
+
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+
+<p align="center">&nbsp;</p>
+
+
+<p align="center"><font color="#0000FF" size="5"><strong><u>Rovore's behavior</u>:</strong></font></p>
+
+
+<p align="center">&nbsp;</p>
+
+<p><font color="#000000" size="4"><strong style="font-weight: 400">When fully charged,
+this bot is in photophobic mode (avoids light). This way, it
+continues roaming around in the darkness or shadows. This
+behavior may take a while until its batteries becomes weak or low
+in voltage. This low-voltage thing makes Rovore phototropic (seek and follow the 
+light source) and starts the beeper warning. When the light source is not bright enough, it won't stop there 
+(for charging its batteries) and still continues searching for the brightest 
+light (depending on the sensitivity settings on the dark-activated switch). As soon as it gets to the brightest light (high-wattage bulb or the sun), 
+it will stop there and starts to charge its batteries for a while, or until it 
+reaches 4 volts. Proper timing (capacitor) for the  Time Delay Circuit is required (we'll be discussing this in a short while). When this bot is 
+now fully charged, it starts or move again and avoids light, going to a 
+darker place and the cycle repeats. You can even add more sensors 
+for this bot, like putting heat sensors, so that when it gets to a hotter place, 
+it back-up and gets away from there or even a moisture/wet sensors. An ultrasonic sensor for obstacle avoidance 
+can also be used instead of tactile switches. </strong></font></p>
+
+<p>&nbsp;</p>
+
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">&nbsp;</p>
+
+<p align="center"><font size="5" color="#0000FF"><b><u>Circuit Operation</u>:</b></font></p>
+
+<p align="center">&nbsp;</p>
+<p align="left"><font color="#000000"><font size="4">Well, Rovore's circuit operation is just simple. 
+When you switch it ON (ex. when fully charged), the bot will get away from any 
+source of light. It will just roam around in dark corners or areas. This 
+behavior is called &quot;photophobic&quot; or afraid of light. But when the bot's 
+battery becomes low (about 3.6 volts),&nbsp; you'll hear a beeping sound as a warning, 
+and 
+now in &quot;phototropic&quot; mode or light-seeking. As soon as the bot reaches the 
+bright light (high-wattage light bulb or sun), it will stop automatically right 
+on that spot and begins charging its batteries by means of its solar panel on 
+top of it. This solar-battery charging will take a while of about an hour or 
+two, depending on the timer circuit, which uses a large capacitor value. When 
+that time has elapse, the bot could be fully charged. The full charging depends 
+on how bright and strong the light is, so if the light is not that bright and 
+the timer is done, the bot's battery could still be low or not enough, and the bot 
+will stay phototropic and searches  the light again. Anyway, you'll notice that 
+this bot still needs re-charging when you still hear the beeping sound.</font></p>
+<p align="left"><font size="4">The 1st circuit is basically a bicore tank. This 
+controls the movement of the bot including the left and right tactile sensors 
+and its eyes. </font></p>
+<p align="left"><font size="4">The 
+2nd circuit is the low-voltage alarm that triggers a relay switch whenever it 
+detects low in battery voltage set by the 10k trimpot. This trimpot will be set 
+according to what voltage you use for the battery and what voltage will be used 
+for the zener diode. For example, when you use a 4.8 volts battery for your bot, 
+and you want to set the trigger to 4 volts, use a 3.9 or even a 4.1 volts zener 
+diode. This way, when the battery reaches 3.9 or 4.1 volts, the low-voltage 
+alarm will trigger its relay (output), indicating low in voltage and it's now in 
+phototropic mode. This relay switching has a connection with the bot's LDR's or 
+photodiodes (left and right eyes) from the bicore tank. You can refer to the 
+whole schematic of this bot below afterwards. </font></p>
+<p align="left"><font size="4">The 3rd circuit is a 
+dark-activated relay. This means that when the bot detects a shadow or no light 
+on its sensor (LDR or photodiode), the bot will still run and active (moving). 
+This circuit is used to stop the bot from moving to conserve battery power when 
+in solar charging (phototropic). It will also turn OFF all the circuit except 
+the 4th circuit (timer). However, if the bot is in photophobic mode (afraid of 
+light), the bot could still move away from the light source and it will not stop, 
+even though the dark-activated relay is still at rest (normally-close). And when 
+the bot got away from the light, the dark-activated relay will be in 
+normally-open (ON), which releases its contact to solar charging (the bot is 
+active). At the same time, the Timer relay will have no voltage (positive) 
+connection anymore. Please refer to the whole schematic (wirings) to get my 
+point.</font></p>
+<p align="left"><font size="4">While the 4th circuit is just an automatic turn ON relay 
+timer. It is used when the bot needs more time to charge its battery. You can 
+change the time setting as short or as long as you want by changing the 
+capacitor value. This means that, the higher the value is, the longer the time 
+it will take for charging (the bot is at rest). this circuit is also used to 
+give a positive connection to the bot (like a power switch) to make the bot 
+active. Like what I've mentioned earlier, the relays of the the dark-activated 
+and timer circuits will swap, meaning the other is OFF and the other one is ON 
+and vice-versa.....well, something like that, whew!</font></p>
+<p align="left"><font size="4">Well,&nbsp; I guess the schematic diagrams are 
+easy to understand, right? If not, just let me know, but I'm sure anyone will 
+help. And by the way, I'm sure that Wilf has also more and better ideas to make 
+all of these as simple as possible. Wilf? :-D</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+<p align="left">&nbsp;</p>
+</font><font color="#FF0000">
+<p align="center"></font><b><font color="#FF0000" size="5">NEW!!!</font></b><font color="#000000" size="4">&nbsp; 
+ 
+</font><b><font color="#0000FF" size="4">ADDITIONAL INFORMATIONS:</font></b></p>
+<p align="center">&nbsp;</p>
+<p align="center"><font size="4" color="#000000">I will just show you how the 
+circuit works especially all the relay switching when the bot is in photophobic, 
+phototropic and while charging. Please notice the encircled objects in 
+green and the notes in red. Here we go...</font></p>
+<p align="center"><font size="4" color="#0000FF">(click to enlarge)</font></p>
+<p align="center">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/rovore_photophobic_mode.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/rovore_photophobic_mode.JPG" width="140" height="173"></a></p>
+<p align="center"><b>Photophobic mode</b></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+<p align="center">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/rovore_phototropic_mode.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/rovore_phototropic_mode.JPG" width="140" height="173"></a></p>
+<p align="center"><b>Phototropic mode</b></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+<p align="center">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/rovore_phototropic_charging.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/rovore_phototropic_charging.JPG" width="140" height="173"></a></p>
+<p align="center"><b>Charging mode</b></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+<p align="center">
+&nbsp;<a href="http://haroldsbeambugs.solarbotics.net/rovore/rovore_photophobic_mode_full_charged.JPG"><img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/rovore_photophobic_mode_full_charged.JPG" width="140" height="173"></a></p>
+<p align="center">
+<b>Fig. 1</b></p>
+<p align="center"><font color="#000000"><b>Full-charged / </b></font><b>(notice 
+the relays of the dark-activated circuit and the timer circuit)</b></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+<p align="center">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/rovore_photophobic_mode_full_charged2.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/rovore_photophobic_mode_full_charged2.JPG" width="140" height="173"></a></p>
+<p align="center">
+<b>Fig. 2</b></p>
+<p align="center"><b>Full-charged / (notice the relays of the dark-activated 
+circuit and the timer circuit)</b></p>
+<p align="left">&nbsp;</p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">&nbsp;</p>
+
+<p align="center"><b><font size="5" color="#0000FF"><u>Circuits used</u>:</font></b></p>
+
+<p align="center">&nbsp;</p>
+<p><font color="#000000" size="4">1.&nbsp; Bicore Tank - robot controller</font></p>
+<p><font size="4" color="#000000">2.&nbsp; Low-Voltage Alarm (simple ones may 
+also work) - use one &quot;DPDT&quot; 5-volts relay (to the output)</font></p>
+<p><font size="4" color="#000000">3.&nbsp; Dark-Activated Switch - use one &quot;SPDT&quot; 5-volts relay (to the output)</font></p>
+<p><font size="4" color="#000000">4.&nbsp; Automatic Turn-ON Relay switch&nbsp; - use one 
+&quot;SPDT&quot; 5-volts relay (to the output)</font></p>
+<p><font size="4" color="#000000">5.&nbsp; 3.6 volts cell 
+phone battery (900mA) - (4.1 volts fully charged)</font></p>
+<p><font size="4" color="#000000">6.&nbsp; One solar panel 
+(from solar garden light) - 3.5 to 4.2 volts output</font></p>
+<p><font color="#000000"><font size="4">7.&nbsp; Simple edge sensors</font></p>
+<p><font size="4">8.&nbsp; LM3909 flasher circuit - used as a beeper</font></p>
+<p>&nbsp;</p>
+</font><!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+<p>&nbsp;</p>
+
+<p align="center"><u><font size="5" color="#0000FF"><b>Schematic Diagrams</b></font></u></p>
+<p align="center">&nbsp;</p>
+<p align="center"><font size="4" color="#000000">1st Circuit</font></p>
+<p align="center"><font color="#000000">Bicore Tank</font></p>
+<p align="center">
+<font color="#000000">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/bicore_tank.gif" width="533" height="780"></font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center"><font size="4" color="#000000">2nd Circuit</font></p>
+<p align="center"><font color="#000000">Low-Voltage Alarm</font></p>
+<p align="center">
+<b><font color="#000000">&nbsp;
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/lo_volt_alarm.JPG" width="516" height="368"></font></b></p>
+<p align="center">
+&nbsp;</p>
+<p align="left">
+<b>
+<font color="#000000"><u>Here's how to calibrate this circuit</u>:</font></b></p>
+<p align="left">
+<font color="#000000">- use an LED or a buzzer first (example) as the output signal 
+connected to the relay</font></p>
+<p align="left">
+<font color="#000000">- apply a voltage source that's equal to the &quot;would be 
+battery&quot; trip voltage. Ex: Zener = 3.3 volts, while battery = 3.x volts</font></p>
+<p align="left">
+<font color="#000000">- adjust the 10k pot until the LED or the buzzer turns 
+ON</font></p>
+<p align="left">
+<font color="#000000">- remove the low voltage battery (3.x volts) and attach 
+the fresh or fully charged 4.8 or 5 volts to the circuit</font></p>
+<p align="left">
+<font color="#000000">- the LED or the buzzer should turn OFF</font></p>
+<p align="left">
+<font color="#000000">- the LED or buzzer will turn ON again to indicate &quot;low 
+power&quot;</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center"><font size="4" color="#000000">3rd Circuit</font></p>
+<p align="center"><font color="#000000">Dark-Activated Relay Switch</font></p>
+<p align="center">
+<font color="#000000">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/dark_activated_relay.JPG" width="353" height="330"></font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center"><font size="4" color="#000000">4th Circuit</font></p>
+<p align="center"><font color="#000000">Delayed Turn-ON Relay</font><font size="4" color="#000000">
+</font><font color="#000000">(Timer Switch)</font></p>
+<p align="center">
+<font color="#000000">&nbsp;&nbsp; 
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/delayed_turn_on.JPG" width="396" height="212"></font></p>
+<p align="center">
+<font color="#000000" size="4">The original circuit and its explanations can be 
+found <a href="http://www.uoguelph.ca/~antoon/circ/relay61.html">here</a>.</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">&nbsp;</p>
+
+<p align="center"><b><u><font size="5" color="#0000FF">Complete Schematic</font></u></b></p>
+<p align="center">
+&nbsp;</p>
+<p align="center">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/rovore_schematic.JPG">
+<font color="#000000">
+<img border="3" src="http://haroldsbeambugs.solarbotics.net/rovore/rovore_schematic.JPG" width="162" height="194"></font></a></p>
+<p align="center"><b><font color="#000000">click to enlarge</font></b></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center"><font color="#000000"><b>Here's a simple &quot;edge sensor&quot; circuit used by Rovore</b></p>
+<p align="center"><b>(tested and it works!!!)</b></p>
+<p align="center">
+&nbsp;<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/edge_sensor.JPG" width="619" height="392"></p>
+<p align="left">In this circuit, I've used tiny or small infrared LEDs and 
+photodiodes. Just attach the 2 red points with the 1N4148 diodes shown above to 
+pins 2 and 10 of the L293D bicore tank circuit. Just alter the two wirings if 
+necessary. And also, make sure that when you mount&nbsp; these pairs of sensors, 
+it must be faced down with a distance of about 1/4 inch or a little bit more 
+from the floor or surface. So when it detects a black surface or especially an 
+edge, the bot &quot;should&quot; and will avoid that edge (ex. a table or stair). You can 
+see some pics of it below.</p>
+<p align="left"><b>Note:&nbsp; </b>Make sure the polarities of the IR LEDs and 
+the photodiodes are correct, or else it won't work.</p>
+</font><!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center"><font color="#000000"><b>And here's a simple and common flasher using LM3909</b></p>
+<p align="center">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/3909_beeper.JPG" width="204" height="255"></p>
+<p align="center">I've used a piezo beeper instead of&nbsp; L.E.D., used to 
+indicate 
+if the battery is low (phototropic mode).</p>
+</font><!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+<p align="center">&nbsp;</p>
+
+<p align="center"><u><b><font size="5" color="#0000FF">PICS</font></b></u></p>
+<p align="center">&nbsp;</p>
+<p align="center">
+<font color="#000000">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/photodiode.JPG" width="493" height="372"></p>
+<p align="center">This is the phototransistor I've used as Rovore's eyes. I got this from a VCR. This 
+one is very efficient to use, I recommend it.</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">
+<font color="#000000">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/rv_mount2.JPG" width="504" height="380"></p>
+<p align="center">Yep, made of PCB's and some fine woods, etc. The wheels are 
+from an old car stereo (thank goodness there were 2 of these inside, whew!). </p>
+<p align="center"><b>Update :</b>&nbsp;&nbsp; I replaced these batteries with a 
+cell phone battery which is at 3.6 volts and 900mA, very light and slim type.</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">
+<font color="#000000">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/rv_mount.JPG" width="502" height="380"></p>
+<p align="center">Testing...1...2...3...</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">
+<font color="#000000">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/rovore1.jpg" width="503" height="504"></p>
+<p align="center">Partially assembled and spray painted.</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">
+<font color="#000000">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/front.JPG" width="503" height="383"></p>
+<p align="center">Another view.</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">
+<font color="#000000">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/rv2.JPG" width="505" height="381"></p>
+<p align="center">Drilled the PCB and inserted the small IR pairs for edge 
+detection.</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">
+<font color="#000000">
+<img height="333" src="http://haroldsbeambugs.solarbotics.net/rovore/rv_bottom.jpg" width="510"></p>
+<p align="center">The 3rd wheel is from a cassette player with a paper clip.</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">
+<font color="#000000">
+<img border="0" src="http://haroldsbeambugs.solarbotics.net/rovore/3rd_wheel.JPG" width="512" height="387"></p>
+<p align="center">Here it is...</p>
+</font><!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">&nbsp;</p>
+
+<p align="center"><b><font size="5" color="#0000FF"><u>More Pics</u></font></b></p>
+
+<font color="#000000">
+<p align="center">(Finished product but some modifications maybe added later on)</p>
+<p align="center">(click to enlarge)</p>
+<p align="center">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/side_angle.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/side_angle.JPG" width="166" height="123"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/back_angle.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/back_angle.JPG" width="166" height="123"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/back_top.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/back_top.JPG" width="166" height="123"></a> </font>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/rv_cell.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/rv_cell.JPG" width="166" height="123"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/rv_pick.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/rv_pick.JPG" width="166" height="123"></a></p>
+<p align="center">
+&nbsp;</p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+<p align="center">
+&nbsp;</p>
+<p align="center">
+<b><font size="5" color="#FF0000">New!</font><font size="5" color="#0000FF"> <u>Additional Pics</u></font></b></p>
+<p align="center">
+(just click to enlarge)</p>
+<p align="center">
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010554.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010554.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010552.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010552.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010553.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010553.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010555.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010555.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010556.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010556.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010561.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010561.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010560.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010560.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010578.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010578.JPG" width="100" height="75"></a></p>
+<p align="center">
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010562.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010562.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010580.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010580.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010563.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010563.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010564.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010564.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010565.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010565.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010566.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010566.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010568l.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010568l.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010569.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010569.JPG" width="100" height="75"></a></p>
+<p align="center">
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010570.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010570.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010571.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010571.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010573.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010573.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010575.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010575.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010576.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010576.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010559.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010559.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010577.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010577.JPG" width="100" height="75"></a>
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010477.JPG">
+<img border="2" src="http://haroldsbeambugs.solarbotics.net/rovore/new/S2010477.JPG" width="100" height="75"></a></p>
+<p align="left">
+&nbsp;</p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">&nbsp;</p>
+
+<p align="center"><u><font size="6" color="#0000FF"><b>Video Clips</b></font></u></p>
+<font color="#000000">
+<p align="center">&nbsp;</p>
+<p align="center"><font size="4">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/edge_sensing.wmv">
+Edge-sensing</a></font></p>
+<p align="center"><font size="4">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/tactiles.wmv">Avoiding 
+obstacles</a></font></p>
+<p align="center"><font size="4">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/photophobic.wmv">
+Photophobic mode</a></font></p>
+</font>
+<font color="#FF0000">
+<p align="center"></font><font color="#000000" size="4">
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/phototropic.wmv">
+Phototropic mode</a></font></p>
+<p align="center"><font size="4"><b><font color="#FF0000">New !</font></b>&nbsp;
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/fully_charged_video1.wmv">
+Fully-charged Rovore video 1</a></font></p>
+<p align="center"><font size="4"><b><font color="#FF0000">New !</font></b>&nbsp;
+<a href="http://haroldsbeambugs.solarbotics.net/rovore/fully_charged_video2.wmv">
+Fully-charged Rovore video 2</a></font></p>
+<p align="center">&nbsp;</p>
+<p align="center">The last 2 video clips of Rovore, shows that this bot has just 
+finished its charging through a 100 watts desk lamp after 2 hours and a few 
+minutes at 3.9 to 4 volts. After that amount of time, it moves again and avoids 
+the light source (which Rovore used to charge its battery pack), and goes 
+towards the dark place. This behavior is now in photophobic mode.</p>
+<p align="center"><b><u>Important notes</u></b>:</p>
+<p align="center">The solar panel's voltage <b>must</b> be 1 to 2 volts higher 
+than the bot's battery pack. The current of the solar panel can be as high as 
+you want, so the charging of the battery will be faster. It also depends on how 
+strong the light source would be. The timing capacitor from the timer circuit 
+can vary. It means that, if you want the bot to charge for a longer period of 
+time, use a larger capacitor value. Experiment and observe, to get good results. 
+And make sure, you take down notes or document your work every time. </p>
+<p align="center">'Hope you enjoy Rovore. See you again next time. Happy BEAMing 
+guys!</p>
+<p align="center">&nbsp;</p>
+<p align="center"><b>
+<font face="Book Antiqua" color="#0000FF" size="6">&#8592;</font><font size="6" color="#000000">
+<a href="http://haroldsbeambugs.solarbotics.net/Index.html">
+<font color="#0000FF">Back to main</font></a></font></b></p>
+<p align="center">&nbsp;</p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="left"><font color="#000000"><b><font size="4">Special thanks to :</font>
+</b>Dave H. from Solarbotics (for the web space), Wilf Rigter and Tony van Roon. 
+And also, to my best friend, Arvin Camp. And to those people I haven't mention, thank you so much! To my visitors here, 
+many thanks guys! I'll just see you all in the Yahoo group BEAM lists. ;-D</font></p>
+<!--msthemeseparator--><p align="center"><img src="exphorsa.gif"></p>
+
+<p align="center">&nbsp;</p>
+
+<p align="center"><font color="#000000">Copyright <font SIZE="4">©</font>
+<font size="3">2006 by <strong>Harold R. Ilano</strong>. All Rights Reserved.</font><font face="Courier New" size="5">
+</font></font></p>
+
+<p align="center"><b><font face="Courier New" size="5" color="#000000">Any 
+comment/s? question/s? suggestion/s? idea/s?</font></b></p>
+<p align="center"><font face="Tahoma" size="5" color="#000000">E-mail me :</font><font face="Tahoma" size="5" color="#0080FF"> 
+<a href="mailto:hetfield9999@&#8230;"><font color="#0000FF">hetfield9999@&#8230;</font></a></font></p>
+<p align="center" size="4" #66ff99><font size="4" color="#000000">BEAM Patents 
+by <b>Mark W. Tilden</b></font></p>
+
+<p align="center"><font color="#000000">Visitors since Sept. 22, 2006</font></p>
+
+<p align="center"><script src=http://counter.rapidcounter.com/script/1156255325></script>
+
+<a href="http://www.rapidcounter.com/signup.php" target="_top">
+<img border="0" alt="Counter" src="http://counter.rapidcounter.com/counter/1158938941/a"; ALIGN="middle" HSPACE="4" VSPACE="2" width="90" height="20"></a><script src=http://counter.rapidcounter.com/script/1158938941></script><br><a style="font-size:12" href="http://www.rapidcounter.com/" target="_top">
+<font style="font-size:12"color="#000000">Counter</font></a><font color="#000000">
+</font>
+
+<p>&nbsp;</p>
+<!--mstheme--></font>
+</body>
+</html>
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->
