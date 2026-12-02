@@ -10,7 +10,12 @@ Strategy: for every seed we run two CDX passes --
 Heyday wins when both exist. Post-heyday-only URLs pass through a squatter-spam
 filter, because many of these domains were later stuffed with SEO junk.
 
-Usage: wb_enumerate.py [--db DB] [--seeds FILE] [--from 1996] [--to 2010] [seed ...]
+Usage: wb_enumerate.py [--db DB] [--seeds FILE] [--from 1996] [--to 2010]
+                       [--gap 8] [seed ...]
+
+The CDX server is stricter than playback: a burst of queries gets the whole IP
+refused for a while, crawler included. Pause the mirror while this runs, and
+leave --gap alone unless you have measured otherwise.
 """
 import argparse, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -68,6 +73,8 @@ def main():
     ap.add_argument("--from", dest="frm", default="1996")
     ap.add_argument("--to", dest="to", default="2010")
     ap.add_argument("--no-late", action="store_true", help="skip the full-range pass")
+    ap.add_argument("--gap", type=float, default=8.0,
+                    help="minimum seconds between CDX queries")
     ap.add_argument("seed", nargs="*")
     a = ap.parse_args()
 
@@ -79,15 +86,24 @@ def main():
     if not seeds:
         print("no seeds"); return 1
 
+    W.LIMITER.rate, W.LIMITER.burst = 1.0 / max(a.gap, 0.1), 1
+    W.LIMITER.tokens = 1.0
     conn = W.db_open(a.db)
     cur = conn.cursor()
     grand = dict(new=0, spam=0, junk=0, dup=0, seen=0)
+    failed = []
 
     for seed in seeds:
         match = "prefix" if "/" in seed else "domain"
         t0 = time.time()
-        rows_h = fetch_range(seed, match, a.frm, a.to, "digest")
-        rows_l = [] if a.no_late else fetch_range(seed, match, None, None, "urlkey")
+        # One unreachable seed must not cost the rest of the list.
+        try:
+            rows_h = fetch_range(seed, match, a.frm, a.to, "digest")
+            rows_l = [] if a.no_late else fetch_range(seed, match, None, None, "urlkey")
+        except W.CdxError as e:
+            print(f"[{seed}] FAILED: {e}", flush=True)
+            failed.append(seed)
+            continue
         best = {}   # norm_url -> row dict (heyday, fattest capture)
         for r in rows_h:
             u = W.norm_url(r["original"])
@@ -136,6 +152,9 @@ def main():
     tot = cur.execute("SELECT COUNT(*) FROM items").fetchone()[0]
     pend = cur.execute("SELECT COUNT(*) FROM items WHERE state='pending'").fetchone()[0]
     print(f"\nTOTAL items={tot} pending={pend}  (new={grand['new']} spam_skip={grand['spam']} junk_skip={grand['junk']})")
+    if failed:
+        print(f"{len(failed)} seed(s) failed; re-run them: {' '.join(failed)}")
+        return 1
     return 0
 
 if __name__ == "__main__":

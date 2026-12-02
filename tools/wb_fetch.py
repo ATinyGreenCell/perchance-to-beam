@@ -18,11 +18,17 @@ RAW = os.path.join(ROOT, "archive", "raw")
 
 # Hosts whose content is the heart of the compendium -- fetched first.
 # The canon first. archive.org allows roughly two concurrent connections per
-# IP, which caps the whole mirror at a couple of items a second, so ORDER is
+# IP, which holds the mirror to about a third of an item a second, so ORDER is
 # the only lever that matters: whatever is at the front of this list is what
 # exists if the crawl is interrupted.
+#
+# An entry is a host, or a URL prefix for one site on a shared host (GeoCities
+# hosted thousands of people; only one of them is Wilf).
 PRIORITY = """
-wilf.solarbotics.net bftgu.solarbotics.net encyclobeamia.solarbotics.net
+wilf.solarbotics.net
+http://www.geocities.com/wilf_nv/ http://geocities.com/wilf_nv/
+groups.yahoo.com egroups.com www.egroups.com
+bftgu.solarbotics.net encyclobeamia.solarbotics.net
 faq.solarbotics.net microcore.solarbotics.net library.solarbotics.net
 beam-online.com www.beam-online.com beam-wiki.org www.beam-wiki.org
 tnewton.solarbotics.net solorb.com www.solorb.com
@@ -30,7 +36,15 @@ bestiary.solarbotics.net beam-online.solarbotics.net wiki.solarbotics.net
 chat.solarbotics.net sbdev.solarbotics.net beamlinks.solarbotics.net
 solarbotics.net www.solarbotics.net downloads.solarbotics.net
 """.split()
-PRIO = {h: i for i, h in enumerate(PRIORITY)}
+PRIO = {h: i for i, h in enumerate(PRIORITY) if not h.startswith("http")}
+PRIO_URL = [(p, i) for i, p in enumerate(PRIORITY) if p.startswith("http")]
+
+def priority(url, host):
+    """Place in PRIORITY by URL prefix, then by host; unlisted hosts last."""
+    for p, i in PRIO_URL:
+        if url.startswith(p):
+            return i
+    return PRIO.get(host, len(PRIORITY))
 
 def mime_rank(mime, ctype=None):
     """Words before pictures. A half-finished mirror of the prose is a
@@ -114,7 +128,7 @@ class Fetcher:
         if era:
             sql += " AND era=?"; args.append(era)
         rows = self.conn.execute(sql, args).fetchall()
-        rows.sort(key=lambda r: (mime_rank(r[4]), PRIO.get(r[1], 50),
+        rows.sort(key=lambda r: (mime_rank(r[4]), priority(r[0], r[1]),
                                  0 if r[6] == "heyday" else 1, r[0]))
         if limit: rows = rows[:limit]
         self.total = len(rows)
@@ -250,8 +264,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=os.path.join(ROOT, "data", "archive.db"))
     # Measured against web.archive.org: 1 connection succeeds 100% of the
-    # time, 2 gives the best throughput (~2 items/s), and 3 or more is
-    # refused outright. Do not raise these without re-measuring.
+    # time, 2 gives the best throughput, and 3 or more is refused outright.
+    # Sustained over hours, 2 workers average ~0.35 items/s (the rate cap
+    # below is a burst limit, not the bottleneck). Do not raise these
+    # without re-measuring.
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--rate", type=float, default=2.5)
     ap.add_argument("--limit", type=int, default=0)
