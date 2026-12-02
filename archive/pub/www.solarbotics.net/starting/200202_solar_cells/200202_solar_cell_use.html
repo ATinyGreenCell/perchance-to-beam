@@ -1,0 +1,250 @@
+<HTML>
+<HEAD>
+   <TITLE>Solar cells -- performance and use</TITLE>
+<script language="JavaScript" src="scripts/js_error.js"></script><meta name="keywords" content="BEAM robotics parts description">
+</HEAD>
+<BODY LINK="#000099" BACKGROUND="pix/runner.gif">
+<P><TABLE BORDER=0 WIDTH="100%">
+   <TR>
+      <TD VALIGN=top WIDTH="100%">
+         <P><FONT SIZE="+2"><B>Solar Cells<BR>
+         </B></FONT><FONT SIZE="-1">Shedding a little light on
+         photovoltaics -- 28 February, 2002</FONT><BR>
+         
+         <HR>
+         
+         <BR>
+         <TABLE BORDER=1 BGCOLOR="#CCCCCC" WIDTH="100%">
+            <TR BGCOLOR="#CCCCCC">
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200202_solar_cells.html"><FONT SIZE="-1">History
+                  and background</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200202_solar_cell_physics.html"><FONT SIZE="-1">Solar
+                  cell physics</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200202_solar_cell_types.html"><FONT SIZE="-1">Available
+                  types</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><FONT SIZE="-1">Performance and
+                  use</FONT></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+          <TABLE BORDER=1 WIDTH="100%">
+            <TR BGCOLOR="#CCCCCC">
+               <TD>
+                  <P><B><BR>
+                  Performance and use<BR>
+                  </B></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><BR>
+                  An important feature of solar cells is that the
+                  voltage of the cell does not depend on its size,
+                  and remains fairly constant with changing light
+                  intensity. However, the current in a device is
+                  almost directly proportional to light intensity and
+                  size<SUP>1</SUP>. Figure 6 shows example I / V
+                  curves for a single cell as a function of light
+                  input:</P>
+                  
+                  <CENTER><IMG SRC="pix/solarcell_i_v_curve.jpg" WIDTH=393 HEIGHT=226 ALIGN=bottom><BR>
+                  <FONT SIZE="-1"><B>Figure 6 -- Single-junction
+                  solar cell I/V curves (diagram courtesy
+                  </B></FONT><A HREF="http://acre.murdoch.edu.au/refiles/pv/text.html" TARGET="_blank"><FONT SIZE="-1"><B>ACRE</B></FONT></A><FONT SIZE="-1"><B>)</B></FONT></CENTER>
+                  
+                  <P>A solar cell's power output can be characterized
+                  by two numbers -- a maximum Open Circuit Voltage
+                  (<A HREF="http://encyclobeamia.solarbotics.net/articles/voc.html" TARGET="_blank">Voc</A>,
+                  measured at zero output <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>)
+                  and a Short Circuit <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">Current</A>
+                  (<A HREF="http://encyclobeamia.solarbotics.net/articles/isc.html" TARGET="_blank">Isc</A>,
+                  measured at zero output voltage). Remember that
+                  power can be computed via this equation:</P>
+                  
+                  <CENTER>P = I * V</CENTER>
+                  
+                  <P>So with one term at zero these conditions (V =
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/voc.html" TARGET="_blank">Voc</A>
+                  @ I = 0; V = 0 @ I = <A HREF="http://encyclobeamia.solarbotics.net/articles/isc.html" TARGET="_blank">Isc</A>)
+                  also represent zero power. As you might then
+                  expect, a combination of less than maximum
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  and voltage can be found that maximizes the power
+                  produced. This condition is called, not
+                  surprisingly, the "maximum power point". <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/solar_engine.html" TARGET="_blank">solar
+                  engine</A> designs attempt to stay at (or near)
+                  this point. The tricky part is building a design
+                  that can find the maximum power point regardless of
+                  lighting conditions<SUP>2</SUP>.</P>
+                  
+                  <P>Note that single junction silicon solar cells
+                  produce approximately 0.5 - 0.6 <A HREF="http://encyclobeamia.solarbotics.net/articles/voc.html" TARGET="_blank">Voc</A>,
+                  so they are usually connected together in <A HREF="http://encyclobeamia.solarbotics.net/articles/series.html" TARGET="_blank">series</A>
+                  to provide larger voltages. In some cases (like the
+                  Panasonic Sunceram cells), multiple cells are built
+                  onto a single substrate in order to yield the
+                  convenience of higher output voltage from a single
+                  package.</P>
+                  
+                  <P>Some more subtle properties of solar cells also
+                  need to be accounted for in their use. In
+                  particular, when connecting solar cells in series,
+                  care needs to be taken to give all cells roughly
+                  equal access to light -- the weakest solar cell in
+                  series (or one that is shaded) will determine the
+                  total current. Normally this is not an issue in
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>bots,
+                  and will only rear its ugly head if you spread
+                  solar cells around on the surface of your 'bot. In
+                  a pinch, reverse Schottky diodes can be wired
+                  across each cell to automatically bypass any cell
+                  that may get shaded.<SUP>3</SUP></P>
+                  
+                  <P>Similar issues can occur when wiring solar cells
+                  in parallel. In that case a shaded cell can act as
+                  a short circuit to the output of its more active
+                  neighbors. Here, a germanium diode in series with
+                  each separate cell can be used to mitigate
+                  problems, if 'bot geometry can't be adjusted to
+                  avoid them (although at the cost of a few tenths of
+                  a volt).</P>
+                  
+                  <P>A wide variety of cells are available for your
+                  purchase. Rather than repeating a large amount of
+                  solar cell selection and comparison information,
+                  the reader is directed to consult the <A HREF="http://library.solarbotics.net/pieces/parts_elect_semic.html#solar_cell" TARGET="_blank">solar
+                  cell section</A> of the <A HREF="http://library.solarbotics.net" TARGET="_blank">BEAM
+                  Reference Library</A>'s <A HREF="http://library.solarbotics.net/pieces" TARGET="_blank">BEAM
+                  Pieces</A> collection for help in deciding which
+                  cells to buy.</P>
+                  
+                  <P><TABLE BORDER=1 BGCOLOR="#666666" WIDTH="100%">
+                     <TR BGCOLOR="#999999">
+                        <TD>
+                           <CENTER><B>For more
+                           information</B></CENTER>
+                        </TD>
+                     </TR>
+                     <TR BGCOLOR="#CCCCCC">
+                        <TD>
+                           <P><BR>
+                           For more detailed information on the
+                           physics of solar cells, I'd recommend
+                           these sites (the sources of much of the
+                           information in this report):</P>
+                           
+                           <UL>
+                              <LI>Australian CRC for Renewable Energy
+                              -- <A HREF="http://acre.murdoch.edu.au/refiles/pv/text.html" TARGET="_blank">Solar
+                              Cell Principles and
+                              Applications</A><BR>
+                              <BR>
+                              </LI>
+                              
+                              <LI>"How Stuff Works" -- <A HREF="http://www.howstuffworks.com/solar-cell.htm" TARGET="_blank">How
+                              Solar Cells Work</A><BR>
+                              <BR>
+                              </LI>
+                              
+                              <LI>U.S. Dept. of Energy's <A HREF="http://www.eren.doe.gov/pv/pvmenu.cgi?site=pv&idx=1&body=aboutpv.html" TARGET="_blank">Photovoltaics
+                              Program</A><BR>
+                              <BR>
+                              </LI>
+                              
+                              <LI><A HREF="http://www.britannica.com/eb/article?eu=108545&tocid=45870&query=solar%2520cells" TARGET="_blank">Encyclopedia
+                              Britannica</A> (subscription now
+                              required)</LI>
+                           </UL>
+                           
+                           <P></P>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  
+                  <HR>
+                  
+                  <BR>
+                  <B><U>Notes:</U></B></P>
+                  
+                  <P><FONT SIZE="-1">1. One result of this is that
+                  while testing a circuit, you can simulate a solar
+                  cell with a current source.<BR>
+                  <BR>
+                  2. As a result, some solar engine designs are at
+                  their best in low-light conditions, while other
+                  designs only perform well in bright-light
+                  conditions.<BR>
+                  <BR>
+                  3. See a post to the list by Wilf </FONT><A HREF="http://groups.yahoo.com/group/beam/message/22676" TARGET="_blank"><FONT SIZE="-1">here</FONT></A><FONT SIZE="-1">.<BR>
+                  </FONT></P>
+               </TD>
+            </TR>
+         </TABLE>
+          <TABLE BORDER=1 BGCOLOR="#CCCCCC" WIDTH="100%">
+            <TR BGCOLOR="#CCCCCC">
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200202_solar_cells.html"><FONT SIZE="-1">History
+                  and background</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200202_solar_cell_physics.html"><FONT SIZE="-1">Solar
+                  cell physics</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200202_solar_cell_types.html"><FONT SIZE="-1">Available
+                  types</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><FONT SIZE="-1">Performance and
+                  use</FONT></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+      </TD>
+   </TR>
+   <TR>
+      <TD WIDTH="100%">
+         <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif"><TABLE BORDER=0 WIDTH="100%">
+            <TR>
+               <TD COLSPAN=2>
+                  <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">
+                  
+                  <HR>
+                  
+                  Material on this site is offered to the public
+                  under the </FONT><A HREF="http://www.opencontent.org/" TARGET="_blank"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Open
+                  Content License</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">.
+                  It may be redistributed or republished only under
+                  the terms of that license.<BR>
+                  </FONT></CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <CENTER><A HREF="../default.htm"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Home</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=middle>&nbsp;
+                  </FONT><A HREF="../legal.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Legalities</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=middle>&nbsp;<SCRIPT LANGUAGE=JavaScript src="scripts/hidden_mailto.js"></SCRIPT></FONT></CENTER>
+               </TD>
+               <TD>
+                  <P ALIGN=right><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Page
+                  author: Eric Seale<BR>
+                  This page was last updated on
+                  <SCRIPT LANGUAGE=JavaScript src="scripts/rev_date.js"></SCRIPT></FONT></P>
+               </TD>
+            </TR>
+         </TABLE>
+          </FONT></CENTER>
+      </TD>
+   </TR>
+</TABLE>
+</P>
+</BODY>
+</HTML>

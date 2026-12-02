@@ -1,0 +1,473 @@
+<HTML>
+<HEAD>
+   <TITLE>DC Motors -- principles of operation</TITLE>
+<script language="JavaScript" src="scripts/js_error.js"></script><meta name="keywords" content="BEAM robotics parts description"><script language="JavaScript"><!-- Hide from old browsers
+
+var pix = new Array("pix/dc_motor2_anim/dc_motor_1.gif", 
+                    "pix/dc_motor2_anim/dc_motor_2.gif", 
+                    "pix/dc_motor2_anim/dc_motor_3.gif", 
+                    "pix/dc_motor2_anim/dc_motor_4.gif", 
+                    "pix/dc_motor2_anim/dc_motor_5.gif", 
+                    "pix/dc_motor2_anim/dc_motor_6.gif");
+
+var pix3 = new Array("pix/dc_motor3_anim/dc_motor_1.gif", 
+                     "pix/dc_motor3_anim/dc_motor_2.gif", 
+                     "pix/dc_motor3_anim/dc_motor_3.gif", 
+                     "pix/dc_motor3_anim/dc_motor_4.gif");
+
+function doPreload() {
+	preloadImages(pix);
+	preloadImages(pix3);
+	}
+function preloadImages(the_images_array) {
+	for(loop = 0; loop < the_images_array.length; loop++) {
+		var an_image = new Image();
+		an_image.src = the_images_array[loop];
+		}
+}
+
+
+var ic = 1;
+var imgNum = 0;
+function imgPrev()
+{
+	if (imgNum > 0)	{imgNum--;}
+	else 					{imgNum = pix.length;}
+	
+	document.img.src = pix[imgNum];
+}
+
+function imgNext()
+{
+	imgNum++;
+	if (imgNum >= pix.length)	{imgNum=0;}
+		
+	document.img.src = pix[imgNum];
+}
+
+var the_timeout;
+function imgPlay() {
+	document.img.src = pix[imgNum];
+	imgNum++;
+	if (imgNum >= pix.length) {imgNum=0;}
+	the_timeout = setTimeout("imgPlay();", 1000);
+}
+
+function imgStop()
+{
+	clearTimeout(the_timeout);
+}
+
+
+var ic3 = 1;
+var imgNum3 = 0;
+function imgPrev3()
+{
+	if (imgNum3 > 0)	{imgNum3--;}
+	else 					{imgNum3 = pix3.length;}
+	
+	document.img3.src = pix3[imgNum3];
+}
+
+function imgNext3()
+{
+	imgNum3++;
+	if (imgNum3 >= pix3.length)	{imgNum3=0;}
+		
+	document.img3.src = pix3[imgNum3];
+}
+
+var the_timeout3;
+function imgPlay3() {
+	document.img3.src = pix3[imgNum3];
+	imgNum3++;
+	if (imgNum3 >= pix3.length) {imgNum3=0;}
+	the_timeout3 = setTimeout("imgPlay3();", 1000);
+}
+
+function imgStop3()
+{
+	clearTimeout(the_timeout3);
+}
+//--></SCRIPT>
+</HEAD>
+<BODY LINK="#000099" BACKGROUND="pix/runner.gif" onload="doPreload();">
+<P><TABLE BORDER=0 WIDTH="100%">
+   <TR>
+      <TD VALIGN=top WIDTH="100%">
+         <P><FONT SIZE="+2"><B>DC Motors<BR>
+         </B></FONT><FONT SIZE="-1">How they work, in 4 parts -- 12
+         November, 2001</FONT><BR>
+         
+         <HR>
+         
+         <TABLE BORDER=1 BGCOLOR="#CCCCCC" WIDTH="100%">
+            <TR BGCOLOR="#CCCCCC">
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor.html"><FONT SIZE="-1">History
+                  and background</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><FONT SIZE="-1">Principles of
+                  operation</FONT></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor3.html"><FONT SIZE="-1">DC
+                  motor behavior</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor4.html"><FONT SIZE="-1">Parameterizing
+                  performance</FONT></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+          <TABLE BORDER=1 WIDTH="100%">
+            <TR BGCOLOR="#CCCCCC">
+               <TD>
+                  <P><BR>
+                  <B>Principles of operation<BR>
+                  </B></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><BR>
+                  In any electric motor, operation is based on simple
+                  electromagnetism. A <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>-carrying
+                  conductor generates a magnetic field; when this is
+                  then placed in an external magnetic field, it will
+                  experience a force proportional to the <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  in the conductor, and to the strength of the
+                  external magnetic field. As you are well aware of
+                  from playing with magnets as a kid, opposite (North
+                  and South) polarities attract, while like
+                  polarities (North and North, South and South)
+                  repel. The internal configuration of a <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motor is designed to harness the magnetic
+                  interaction between a <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>-carrying
+                  conductor and an external magnetic field to
+                  generate rotational motion.</P>
+                  
+                  <P>Let's start by looking at a simple 2-pole
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  electric motor (here red represents a magnet or
+                  winding with a "North" polarization, while green
+                  represents a magnet or winding with a "South"
+                  polarization).</P>
+                  
+                  <CENTER><IMG SRC="pix/dc_motor_pieces.gif" WIDTH=204 HEIGHT=159 ALIGN=bottom></CENTER>
+                  
+                  <P>Every <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motor has six basic parts -- axle, rotor (a.k.a.,
+                  armature), stator, commutator, field magnet(s), and
+                  brushes. In most common DC motors (and all that
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>ers
+                  will see), the external magnetic field is produced
+                  by high-strength permanent magnets<SUP>1</SUP>. The
+                  stator is the stationary part of the motor -- this
+                  includes the motor casing, as well as two or more
+                  permanent magnet pole pieces. The rotor (together
+                  with the axle and attached commutator) rotate with
+                  respect to the stator. The rotor consists of
+                  windings (generally on a core), the windings being
+                  electrically connected to the commutator. The above
+                  diagram shows a common motor layout -- with the
+                  rotor inside the stator (field) magnets.</P>
+                  
+                  <P><TABLE BORDER=0>
+                     <TR>
+                        <TD>
+                           <P>The geometry of the brushes, commutator
+                           contacts, and rotor windings are such that
+                           when power is applied, the polarities of
+                           the energized winding and the stator
+                           magnet(s) are misaligned, and the rotor
+                           will rotate until it is almost aligned
+                           with the stator's field magnets. As the
+                           rotor reaches alignment, the brushes move
+                           to the next commutator contacts, and
+                           energize the next winding. Given our
+                           example two-pole motor, the rotation
+                           reverses the direction of <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                           through the rotor winding, leading to a
+                           "flip" of the rotor's magnetic field,
+                           driving it to continue rotating.</P>
+                           
+                           <P>In real life, though, <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                           motors will always have more than two
+                           poles (three is a very common number). In
+                           particular, this avoids "dead spots" in
+                           the commutator. You can imagine how with
+                           our example two-pole motor, if the rotor
+                           is exactly at the middle of its rotation
+                           (perfectly aligned with the field
+                           magnets), it will get "stuck" there.
+                           Meanwhile, with a two-pole motor, there is
+                           a moment where the commutator shorts out
+                           the power supply (i.e., both brushes touch
+                           both commutator contacts simultaneously).
+                           This would be bad for the power supply,
+                           waste energy, and damage motor components
+                           as well. Yet another disadvantage of such
+                           a simple motor is that it would exhibit a
+                           high amount of <A HREF="http://encyclobeamia.solarbotics.net/articles/torque.html" TARGET="_blank">torque</A>
+                           "ripple" (the amount of <A HREF="http://encyclobeamia.solarbotics.net/articles/torque.html" TARGET="_blank">torque</A>
+                           it could produce is cyclic with the
+                           position of the rotor).</P>
+                        </TD>
+                        <TD>
+                           <CENTER><IMG SRC="pix/dc_motor_1.gif" ALT="2-pole motor in action" WIDTH=202 HEIGHT=148 BORDER=0 ALIGN=middle name=img></CENTER>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+                  
+                  <P>So since most small <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motors are of a three-pole design, let's tinker
+                  with the workings of one via an interactive
+                  animation (JavaScript required):</P>
+                  
+                  <CENTER><TABLE BORDER=1 WIDTH=390>
+                     <TR>
+                        <TD WIDTH=210>
+                           <CENTER><IMG SRC="pix/dc_motor3_anim/dc_motor_1.gif" WIDTH=207 HEIGHT=153 BORDER=0 ALIGN=middle name=img3></CENTER>
+                        </TD>
+                        <TD ALIGN=center>
+                           <P><FORM ACTION="" METHOD=POST name=frm3>
+                              <CENTER><INPUT TYPE=button NAME=Button VALUE="Back" onclick="imgPrev3()">
+                              <INPUT TYPE=button NAME=Button VALUE="Next" onclick="imgNext3()"><BR>
+                              <INPUT TYPE=button NAME=Button VALUE="Stop" onclick="imgStop3()">
+                              <INPUT TYPE=button NAME=Button VALUE="Play" onclick="imgPlay3()"></CENTER>
+                           </FORM></P>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </CENTER>
+                  
+                  <P>You'll notice a few things from this -- namely,
+                  one pole is fully energized at a time (but two
+                  others are "partially" energized). As each brush
+                  transitions from one commutator contact to the
+                  next, one coil's field will rapidly collapse, as
+                  the next coil's field will rapidly charge up (this
+                  occurs within a few microsecond). We'll see more
+                  about the effects of this later, but in the
+                  meantime you can see that this is a direct result
+                  of the coil windings' series wiring:</P>
+                  
+                  <CENTER><IMG SRC="pix/dc_motor_wiring.gif" WIDTH=279 HEIGHT=247 ALIGN=bottom></CENTER>
+                  
+                  <P><TABLE BORDER=0 WIDTH="100%">
+                     <TR>
+                        <TD ALIGN=center VALIGN=top WIDTH=160>
+                           <P><IMG SRC="pix/mabuchi.gif" ALT="Mabuchi motor pix" WIDTH=150 HEIGHT=100 BORDER=0 ALIGN=left></P>
+                        </TD>
+                        <TD WIDTH=30>
+                           <P></P>
+                        </TD>
+                        <TD>
+                           <P>There's probably no better way to see
+                           how an average <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                           motor is put together, than by just
+                           opening one up. Unfortunately this is
+                           tedious work, as well as requiring the
+                           destruction of a perfectly good motor.</P>
+                           
+                           <P>Luckily for you, I've gone ahead and
+                           done this in your stead. The guts of a
+                           disassembled Mabuchi FF-030-PN motor (the
+                           <A HREF="http://www.solarbotics.com/order/default.asp?ACTION=CAT&CATID=8#tar42" TARGET="_blank">same
+                           model</A> that <A HREF="http://www.solarbotics.com" TARGET="_blank">Solarbotics</A>
+                           sells) are available for you to see
+                           <A HREF="pix/mabuchi_exploded.jpg" TARGET="_blank">here</A>
+                           (on 10 lines / cm graph paper). This is a
+                           basic 3-pole <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                           motor, with 2 brushes and three commutator
+                           contacts.</P>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+                  
+                  <P>The use of an iron core armature (as in the
+                  Mabuchi, above) is quite common, and has a number
+                  of advantages<SUP>2</SUP>. First off, the iron core
+                  provides a strong, rigid support for the windings
+                  -- a particularly important consideration for
+                  high-<A HREF="http://encyclobeamia.solarbotics.net/articles/torque.html" TARGET="_blank">torque</A>
+                  motors. The core also conducts heat away from the
+                  rotor windings, allowing the motor to be driven
+                  harder than might otherwise be the case. Iron core
+                  construction is also relatively inexpensive
+                  compared with other construction types.</P>
+                  
+                  <P>But iron core construction also has several
+                  disadvantages. The iron armature has a relatively
+                  high inertia which limits motor acceleration. This
+                  construction also results in high winding <A HREF="http://encyclobeamia.solarbotics.net/articles/inductance.html" TARGET="_blank">inductance</A>s
+                  which limit brush and commutator life.</P>
+                  
+                  <P>In small motors, an alternative design is often
+                  used which features a 'coreless' armature winding.
+                  This design depends upon the coil wire itself for
+                  structural integrity. As a result, the armature is
+                  hollow, and the permanent magnet can be mounted
+                  <B>inside</B> the rotor coil. Coreless <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motors have much lower armature <A HREF="http://encyclobeamia.solarbotics.net/articles/inductance.html" TARGET="_blank">inductance</A>
+                  than iron-core motors of comparable size, extending
+                  brush and commutator life.</P>
+                  
+                  <CENTER><IMG SRC="pix/micromoexplode.jpg" WIDTH=499 HEIGHT=119 ALIGN=bottom><BR>
+                  <FONT SIZE="-1">Diagram courtesy of
+                  </FONT><A HREF="http://www.micromo.com" TARGET="_blank"><FONT SIZE="-1">MicroMo
+                  </FONT></A></CENTER>
+                  
+                  <P>The coreless design also allows manufacturers to
+                  build smaller motors; meanwhile, due to the lack of
+                  iron in their rotors, coreless motors are somewhat
+                  prone to overheating. As a result, this design is
+                  generally used just in small, low-power motors.
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>ers
+                  will most often see coreless <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motors in the form of pager motors.</P>
+                  
+                  <P><TABLE BORDER=0 WIDTH="100%">
+                     <TR>
+                        <TD ALIGN=center VALIGN=top WIDTH=160>
+                           <P><IMG SRC="pix/pagermotor.gif" ALT="Pager motor" WIDTH=179 HEIGHT=99 BORDER=0 ALIGN=left></P>
+                        </TD>
+                        <TD WIDTH=30>
+                           <P></P>
+                        </TD>
+                        <TD>
+                           <P>Again, disassembling a coreless motor
+                           can be instructive -- in this case, my
+                           hapless victim was a cheap pager vibrator
+                           motor. The guts of this disassembled motor
+                           are available for you to see <A HREF="pix/pagermotor_exploded.jpg" TARGET="_blank">here</A>
+                           (on 10 lines / cm graph paper). This is
+                           (or more accurately, <B>was</B>) a 3-pole
+                           coreless DC motor.</P>
+                           
+                           <P>I disembowel 'em so you don't have
+                           to...</P>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  </P>
+                  
+                  <P>To get the best from <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motors in <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>bots,
+                  we'll need to take a closer look at <A HREF="200111_dcmotor3.html">DC
+                  motor behaviors</A> -- both obvious and not.</P>
+                  
+                  <P><TABLE BORDER=1 BGCOLOR="#666666" WIDTH="100%">
+                     <TR BGCOLOR="#999999">
+                        <TD>
+                           <CENTER><B>For more
+                           information</B></CENTER>
+                        </TD>
+                     </TR>
+                     <TR BGCOLOR="#CCCCCC">
+                        <TD>
+                           <P>You might also want to check out the
+                           "<A HREF="http://www.howstuffworks.com" TARGET="_blank">HowStuffWorks</A>"
+                           pages on <A HREF="http://www.howstuffworks.com/motor.htm" TARGET="_blank">electric
+                           motors</A>, as well as the <A HREF="http://e-www.motorola.com" TARGET="_blank">Motorola</A>
+                           page on <A HREF="http://e-www.motorola.com/motor/tutorial/dc.html" TARGET="_blank">DC
+                           motors</A>, and the <A HREF="http://www.micromo.com" TARGET="_blank">MicroMo</A>
+                           page on the <A HREF="http://www.micromo.com/03application_notes/tutorial1.asp" TARGET="_blank">development
+                           of electromotive force</A>.</P>
+                        </TD>
+                     </TR>
+                  </TABLE>
+                  
+                  <HR>
+                  
+                  <BR>
+                  <B><U>Notes:</U></B></P>
+                  
+                  <P><FONT SIZE="-1">1. Other (generally either very
+                  large, or fairly old) </FONT><A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank"><FONT SIZE="-1">DC</FONT></A><FONT SIZE="-1">
+                  motors use windings to produce the external field
+                  as well. By using permanent magnets, modern
+                  </FONT><A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank"><FONT SIZE="-1">DC</FONT></A><FONT SIZE="-1">
+                  motors are more efficient, have reduced internal
+                  heating, and use less power.</FONT></P>
+                  
+                  <P><FONT SIZE="-1">2. The following 3 paragraphs
+                  borrow fairly liberally from material on a number
+                  of pages of the </FONT><A HREF="http://www.micromo.com" TARGET="_blank"><FONT SIZE="-1">MicroMo</FONT></A><FONT SIZE="-1">
+                  web site. This is an excellent site, and goes into
+                  much greater detail on the ins and outs of coreless
+                  motor construction and performance. Particular
+                  attention should be given to their pages on
+                  </FONT><A HREF="http://www.micromo.com/03application_notes/tutorial2.asp"><FONT SIZE="-1">Motor
+                  Construction</FONT></A><FONT SIZE="-1">, and on the
+                  </FONT><A HREF="http://www.micromo.com/03application_notes/tutorial1.asp"><FONT SIZE="-1">Development
+                  of Electromotive
+                  Force</FONT></A><FONT SIZE="-1">.<BR>
+                  </FONT></P>
+               </TD>
+            </TR>
+         </TABLE>
+          <TABLE BORDER=1 BGCOLOR="#CCCCCC" WIDTH="100%">
+            <TR BGCOLOR="#CCCCCC">
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor.html"><FONT SIZE="-1">History
+                  and background</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><FONT SIZE="-1">Principles of
+                  operation</FONT></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor3.html"><FONT SIZE="-1">DC
+                  motor behavior</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor4.html"><FONT SIZE="-1">Parameterizing
+                  performance</FONT></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+      </TD>
+   </TR>
+   <TR>
+      <TD WIDTH="100%">
+         <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif"><TABLE BORDER=0 WIDTH="100%">
+            <TR>
+               <TD COLSPAN=2>
+                  <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">
+                  
+                  <HR>
+                  
+                  Material on this site is offered to the public
+                  under the </FONT><A HREF="http://www.opencontent.org/"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Open
+                  Content License</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">.
+                  It may be redistributed or republished only under
+                  the terms of that license.<BR>
+                  </FONT></CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <CENTER><A HREF="default.htm"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Home</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=middle>&nbsp;
+                  </FONT><A HREF="legal.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Legalities</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=middle>&nbsp;<SCRIPT LANGUAGE=JavaScript src="scripts/hidden_mailto.js"></SCRIPT></FONT></CENTER>
+               </TD>
+               <TD>
+                  <P ALIGN=right><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Page
+                  author: Eric Seale<BR>
+                  This page was last updated on
+                  <SCRIPT LANGUAGE=JavaScript src="scripts/rev_date.js"></SCRIPT></FONT></P>
+               </TD>
+            </TR>
+         </TABLE>
+          </FONT></CENTER>
+      </TD>
+   </TR>
+</TABLE>
+</P>
+</BODY>
+</HTML>

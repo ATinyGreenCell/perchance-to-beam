@@ -1,0 +1,320 @@
+<HTML>
+<HEAD>
+   <TITLE>DC Motors -- motor (mis)behavior</TITLE>
+<script language="JavaScript" src="scripts/js_error.js"></script><meta name="keywords" content="BEAM robotics parts description"><script language="JavaScript"><!-- Hide from old browsers
+
+var pix = new Array("pix/dc_motor2_anim/dc_motor_1.gif", 
+                    "pix/dc_motor2_anim/dc_motor_2.gif", 
+                    "pix/dc_motor2_anim/dc_motor_3.gif", 
+                    "pix/dc_motor2_anim/dc_motor_4.gif", 
+                    "pix/dc_motor2_anim/dc_motor_5.gif", 
+                    "pix/dc_motor2_anim/dc_motor_6.gif");
+
+var pix3 = new Array("pix/dc_motor3_anim/dc_motor_1.gif", 
+                     "pix/dc_motor3_anim/dc_motor_2.gif", 
+                     "pix/dc_motor3_anim/dc_motor_3.gif", 
+                     "pix/dc_motor3_anim/dc_motor_4.gif");
+
+function doPreload() {
+	preloadImages(pix);
+	preloadImages(pix3);
+	}
+function preloadImages(the_images_array) {
+	for(loop = 0; loop < the_images_array.length; loop++) {
+		var an_image = new Image();
+		an_image.src = the_images_array[loop];
+		}
+}
+
+
+var ic = 1;
+var imgNum = 0;
+function imgPrev()
+{
+	if (imgNum > 0)	{imgNum--;}
+	else 					{imgNum = pix.length;}
+	
+	document.img.src = pix[imgNum];
+}
+
+function imgNext()
+{
+	imgNum++;
+	if (imgNum >= pix.length)	{imgNum=0;}
+		
+	document.img.src = pix[imgNum];
+}
+
+var the_timeout;
+function imgPlay() {
+	document.img.src = pix[imgNum];
+	imgNum++;
+	if (imgNum >= pix.length) {imgNum=0;}
+	the_timeout = setTimeout("imgPlay();", 1000);
+}
+
+function imgStop()
+{
+	clearTimeout(the_timeout);
+}
+
+
+var ic3 = 1;
+var imgNum3 = 0;
+function imgPrev3()
+{
+	if (imgNum3 > 0)	{imgNum3--;}
+	else 					{imgNum3 = pix3.length;}
+	
+	document.img3.src = pix3[imgNum3];
+}
+
+function imgNext3()
+{
+	imgNum3++;
+	if (imgNum3 >= pix3.length)	{imgNum3=0;}
+		
+	document.img3.src = pix3[imgNum3];
+}
+
+var the_timeout3;
+function imgPlay3() {
+	document.img3.src = pix3[imgNum3];
+	imgNum3++;
+	if (imgNum3 >= pix3.length) {imgNum3=0;}
+	the_timeout3 = setTimeout("imgPlay3();", 1000);
+}
+
+function imgStop3()
+{
+	clearTimeout(the_timeout3);
+}
+//--></SCRIPT>
+</HEAD>
+<BODY LINK="#000099" BACKGROUND="pix/runner.gif">
+<P><TABLE BORDER=0 WIDTH="100%">
+   <TR>
+      <TD VALIGN=top WIDTH="100%">
+         <P><FONT SIZE="+2"><B>DC Motors<BR>
+         </B></FONT><FONT SIZE="-1">How they work, in 4 parts -- 12
+         November, 2001</FONT>
+         
+         <HR>
+         
+         <TABLE BORDER=1 BGCOLOR="#CCCCCC" WIDTH="100%">
+            <TR BGCOLOR="#CCCCCC">
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor.html"><FONT SIZE="-1">History
+                  and background</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor2.html"><FONT SIZE="-1">Principles
+                  of operation</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><FONT SIZE="-1">DC motor
+                  behavior</FONT></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor4.html"><FONT SIZE="-1">Parameterizing
+                  performance</FONT></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+          <TABLE BORDER=1 WIDTH="100%">
+            <TR BGCOLOR="#CCCCCC">
+               <TD>
+                  <P><BR>
+                  <B>DC motor behavior</B><BR>
+                  <FONT SIZE="-1">Obvious and non-obvious (but
+                  important to know) traits of DC motors<BR>
+                  </FONT></P>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <P><BR>
+                  At a simplistic level, using <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motors is pretty straightforward -- you put power
+                  in, and get rotary motion out. Life, of course, is
+                  never this simple -- there are a number of
+                  subtleties of <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motor behavior that should be accounted for in
+                  <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>bot
+                  design.</P>
+                  
+                  <P><B>High-speed output<BR>
+                  </B>This is the simplest trait to understand and
+                  treat -- most <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motors run at very high output speeds (generally
+                  thousands or tens of thousands of <A HREF="http://encyclobeamia.solarbotics.net/articles/rpm.html" TARGET="_blank">RPM</A>).
+                  While this is fine for some <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>bots
+                  (say, <A HREF="http://encyclobeamia.solarbotics.net/articles/photopopper.html" TARGET="_blank">photopoppers</A>
+                  or <A HREF="http://encyclobeamia.solarbotics.net/articles/solarroller.html" TARGET="_blank">solarrollers</A>),
+                  many <A HREF="http://encyclobeamia.solarbotics.net/articles/beam.html" TARGET="_blank">BEAM</A>bots
+                  (walkers, heads) require lower speeds -- you must
+                  put gears on your <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motor's output for these applications.</P>
+                  
+                  <P><B>Back EMF<BR>
+                  </B>Just as putting voltage across a wire in a
+                  magnetic field can generate motion, moving a wire
+                  through a magnetic field can generate voltage. This
+                  means that as a <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motor's rotor spins, it generates voltage -- the
+                  output voltage is known as back <A HREF="http://encyclobeamia.solarbotics.net/articles/emf.html" TARGET="_blank">EMF</A>.
+                  Because of back <A HREF="http://encyclobeamia.solarbotics.net/articles/emf.html" TARGET="_blank">EMF</A>,
+                  a spark is created at the commutator as a motor's
+                  brushes switch from contact to contact. Meanwhile,
+                  back <A HREF="http://encyclobeamia.solarbotics.net/articles/emf.html" TARGET="_blank">EMF</A>
+                  can damage sensitive circuits when a motor is
+                  stopped suddenly.</P>
+                  
+                  <P><B>Noise (ripple) on power lines<BR>
+                  </B>A number of things will cause a <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motor to put noise on its power lines: commutation
+                  noise (a function of brush / commutator design
+                  &amp; construction), roughness in bearings (via
+                  back <A HREF="http://encyclobeamia.solarbotics.net/articles/emf.html" TARGET="_blank">EMF</A>),
+                  and gearing roughness (via back <A HREF="http://encyclobeamia.solarbotics.net/articles/emf.html" TARGET="_blank">EMF</A>,
+                  if the motor is part of a gearmotor) are three big
+                  contributors.</P>
+                  
+                  <P>Even without these avoidable factors, any
+                  electric motor will put noise on its power lines by
+                  virtue of the fact that its <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  draw is not constant throughout its motion. Going
+                  back to our example two-pole motor, its <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  draw will be a function of the angle between its
+                  rotor coil and field magnets:</P>
+                  
+                  <CENTER><IMG SRC="pix/1_pole_current.gif" WIDTH=379 HEIGHT=83 ALIGN=bottom></CENTER>
+                  
+                  <P>Since most small <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motors have 3 coils, the coils' <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  curves will overlay each other:</P>
+                  
+                  <CENTER><IMG SRC="pix/3_pole_current.gif" WIDTH=377 HEIGHT=82 ALIGN=bottom></CENTER>
+                  
+                  <P>Added together, this ideal motor's <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  will then look something like this:</P>
+                  
+                  <CENTER><IMG SRC="pix/3_pole_current_total.gif" WIDTH=378 HEIGHT=82 ALIGN=bottom></CENTER>
+                  
+                  <P>Reality is a bit more complex than this, as even
+                  a high-quality motor will display a <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  transient at each commutation transition. Since
+                  each coil has <A HREF="http://encyclobeamia.solarbotics.net/articles/inductance.html" TARGET="_blank">inductance</A>
+                  (by definition) and some <A HREF="http://encyclobeamia.solarbotics.net/articles/capacitance.html" TARGET="_blank">capacitance</A>,
+                  there will be a surge of <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  as the commutator's brushes first touch a coil's
+                  contact, and another as the brushes leave the
+                  contact (here, there's a slight spark as the coil's
+                  magnetic field collapses).</P>
+                  
+                  <P>As a good example, consider an oscilloscope
+                  trace of the <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  through a Mabuchi FF-030PN motor supplied with 2 V
+                  (1ms per horizontal division, 0.05 mA per vertical
+                  division):</P>
+                  
+                  <CENTER><A HREF="pix/Mabuchi_2.007V.jpg" TARGET="_blank"><IMG SRC="pix/Mabuchi_2.007V_thumb.gif" ALT="Mabuchi current plot" WIDTH=165 HEIGHT=135 BORDER=0 ALIGN=bottom><IMG SRC="pix/zoom_vert.gif" WIDTH=15 HEIGHT=60 BORDER=0 ALIGN=bottom></A></CENTER>
+                  
+                  <P>In this case, the peak-to-peak <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  ripple is approximately 0.29 mA, while the average
+                  motor <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  is just under 31 mA. So under these conditions, the
+                  motor puts about less than 1% of <A HREF="http://encyclobeamia.solarbotics.net/articles/current.html" TARGET="_blank">current</A>
+                  ripple onto its power lines (and as you can see
+                  from the "clean" traces, it outputs essentially no
+                  high-frequency current noise). Note that since this
+                  is a 3-pole motor, and each coil is energized in
+                  both directions over the course of a rotor
+                  rotation, one revolution of the rotor will
+                  correspond to six of the above curves (here, 6 x
+                  2.4 ms = 0.0144 sec, corresponding to a motor
+                  rotation rate of just under 4200 RPM).</P>
+                  
+                  <P>Motor power ripple can wreak havoc in Nv nets by
+                  destabilizing them inadvertently. Fortunately, this
+                  can be mitigated by putting a small <A HREF="http://encyclobeamia.solarbotics.net/articles/capacitor.html" TARGET="_blank">capacitor</A>
+                  across the motor's power lines (you'll only be able
+                  to filter out "spikey" transients this way, though
+                  -- you'll always see curves like the ones above
+                  being imposed on your power). On the flip side of
+                  this coin, motor power ripple can be put to good
+                  use -- as was shown above, ripple frequency can be
+                  used to measure motor speed, and its destabilizing
+                  tendencies can be used to <A HREF="../bftgu/tutorials_nosensrevers.html">reverse
+                  a motor</A> without the need for discrete "back-up"
+                  sensors.</P>
+                  
+                  <P>To scope out what motor is best for a given BEAM
+                  application, we'll need to do some math -- let's
+                  move on to <A HREF="http://encyclobeamia.solarbotics.net/articles/dc.html" TARGET="_blank">DC</A>
+                  motor <A HREF="200111_dcmotor4.html">performance
+                  parameters</A>.<BR>
+                  </P>
+               </TD>
+            </TR>
+         </TABLE>
+          <TABLE BORDER=1 BGCOLOR="#CCCCCC" WIDTH="100%">
+            <TR BGCOLOR="#CCCCCC">
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor.html"><FONT SIZE="-1">History
+                  and background</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor2.html"><FONT SIZE="-1">Principles
+                  of operation</FONT></A></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><FONT SIZE="-1">DC motor
+                  behavior</FONT></CENTER>
+               </TD>
+               <TD WIDTH="25%">
+                  <CENTER><A HREF="200111_dcmotor4.html"><FONT SIZE="-1">Parameterizing
+                  performance</FONT></A></CENTER>
+               </TD>
+            </TR>
+         </TABLE>
+         </P>
+      </TD>
+   </TR>
+   <TR>
+      <TD WIDTH="100%">
+         <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif"><TABLE BORDER=0 WIDTH="100%">
+            <TR>
+               <TD COLSPAN=2>
+                  <CENTER><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">
+                  
+                  <HR>
+                  
+                  Material on this site is offered to the public
+                  under the </FONT><A HREF="http://www.opencontent.org/"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Open
+                  Content License</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">.
+                  It may be redistributed or republished only under
+                  the terms of that license.<BR>
+                  </FONT></CENTER>
+               </TD>
+            </TR>
+            <TR>
+               <TD>
+                  <CENTER><A HREF="default.htm"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Home</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=middle>&nbsp;
+                  </FONT><A HREF="legal.html"><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Legalities</FONT></A><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">&nbsp;<IMG SRC="pix/separator.gif" WIDTH=33 HEIGHT=15 ALIGN=middle>&nbsp;<SCRIPT LANGUAGE=JavaScript src="scripts/hidden_mailto.js"></SCRIPT></FONT></CENTER>
+               </TD>
+               <TD>
+                  <P ALIGN=right><FONT SIZE="-2" FACE="helvetica, arial, sans-serif">Page
+                  author: Eric Seale<BR>
+                  This page was last updated on
+                  <SCRIPT LANGUAGE=JavaScript src="scripts/rev_date.js"></SCRIPT></FONT></P>
+               </TD>
+            </TR>
+         </TABLE>
+          </FONT></CENTER>
+      </TD>
+   </TR>
+</TABLE>
+</P>
+</BODY>
+</HTML>
