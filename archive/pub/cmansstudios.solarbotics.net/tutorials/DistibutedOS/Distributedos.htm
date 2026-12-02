@@ -1,0 +1,279 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Mutual Exclusion in Distributed OS</title>
+</head>
+
+<body bgcolor="#CCFFFF">
+<p align="center"> <u><font size="6" face="Times New Roman, Times, serif"><b>Mutual 
+  Exclusion in Distributed Operating System</b></font></u></p>
+<p align="right"><b>Baskar, Senior Lecturer,</b></p>
+<p align="right"><b>Dept of IT, KCT.</b></p>
+<p><b>* what is Distributed Computing System?</b></p>
+<p><b>* why Distributed Computing System is gaining populatrity?</b></p>
+<p><b>* Comparison of Network OS and Distributed OS.</b></p>
+<p><b>* Various Distributed Computing System models.</b></p>
+<p><b>* How Mutual Exclusion is implemented in Distributed Comuting</b></p>
+<p><b>*Election Algorithms.</b></p>
+<p>&nbsp;</p>
+<p><b><font size="4">What is a Distributed Computing System?</font></b></p>
+<p><b>It is basically a collection of processors interconnected by a 
+communication network in which each processor has its own local memory and other 
+peripherals, and the communication between any two processors of the system 
+takes place by message passing over the communication network.</b></p>
+<p><img border="0" src="guna.h2.jpg" width="754" height="459"></p>
+<p></p>
+<p></p>
+<p><b>The operating systems commonly used for Distributed Computing Systems are 
+classified into two types</b></p>
+<p><b>&nbsp;&nbsp;&nbsp; * Network Operating Systems</b></p>
+<p><b>&nbsp;&nbsp;&nbsp; * Distributed Operating Systems</b></p>
+<p><b>A distributed computing system that uses a </b></p>
+<p><b>Network OS-&gt; Network system</b></p>
+<p><b>Distributed OS-&gt; Distributed system</b></p>
+<p>&nbsp;</p>
+<p><b><font size="4">What is a Distributed Operating system?</font></b></p>
+<p><b>A Distributed Operating System is one that looks to its users like an 
+ordinay centralized operating system but runs on multiple, independent CPUs.&nbsp; 
+The use of multiple processors should be invisible to the user.</b></p>
+<p><b>Examples are,</b></p>
+<p><b><font size="4">*Amoeba</font></b></p>
+<p><b>&nbsp;&nbsp;&nbsp; Developed at Vrije University and the Center for 
+Mathematics and Computer Science in Amsterdam.&nbsp; Till now they remain as 
+university research project.</b></p>
+<p><b><font size="4">*V-System</font></b></p>
+<p><b><font size="4">&nbsp;&nbsp;&nbsp; </font>Developed at Stanford University.&nbsp; 
+Till now they remain as university research project.</b></p>
+<p><b><font size="4">*Mach</font></b></p>
+<p><b>&nbsp;&nbsp;&nbsp; Developed at Carnegie-Mellon University.&nbsp; It is 
+commercially available.</b></p>
+<p><b><font size="4">*Chorus</font></b></p>
+<p><b>&nbsp;&nbsp;&nbsp; Developed at INRIA (Institute- National de Recherche en 
+Informatique et Automatique), a government funded laboratory in France.&nbsp; It 
+is commercially available.</b></p>
+<p><b>comparison of Network Operating System and Distributed Operating Systems</b></p>
+<p><img border="0" src="guna.h3.jpg" width="756" height="448"></p>
+<p><b>Why are Distributed Computing Systems gaining popularity?</b></p>
+<p><b>* Inherently distributed applications</b></p>
+<p><b>&nbsp;&nbsp; Computerized worldwide airline reservation system</b></p>
+<p><b>&nbsp; Computerized banking system</b></p>
+<p>&nbsp;</p>
+<p><b>* Information Sharing among distributed users</b></p>
+<p><b>&nbsp;&nbsp; A project can be performed by 2 or more users who are 
+geographically far off from each other but whose computers are a part of same 
+distributed computing system.</b></p>
+<p>&nbsp;</p>
+<p><b>* Resource Sharing</b></p>
+<p><b>&nbsp;&nbsp; Sharing of software and hardware resources can be done in a 
+very effective way among all the computers and the users of a single distributed 
+computing system.</b></p>
+<p><b>Contd...</b></p>
+<p><b>* More Cost effective</b></p>
+<p><b>&nbsp;&nbsp; A single unit of expensive peripherals devices such as high 
+speed storage devices, plotters can be shared among all the computers of the 
+same distributed computed computing system.</b></p>
+<p>&nbsp;</p>
+<p><b>* Shorter Response Time and Higher Throughput.</b></p>
+<p>&nbsp;</p>
+<p><b>* Higher Reliability.</b></p>
+<p>&nbsp;</p>
+<p><b>*Extensibility and incremental growth.</b></p>
+<p><b>&nbsp; Additional resources(both hardware and software) can be added 
+without significant disruption of the normal functioning to exted power and 
+functionality of a distributed computing system.</b></p>
+<p>&nbsp;</p>
+<p align="center"><b><font size="5">Distributed Computing System Models</font></b></p>
+<p><img border="0" src="guna.h4.jpg" width="760" height="469"></p>
+<p><b><font size="5">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</font></b></p>
+<p align="center"><font size="5"><b>Minicomputer model</b></font></p>
+<p><b>* Several interactive terminals are connected to each minicomputer</b></p>
+<p><b>* Each user is logged on to one specific minicomputer, with remote access 
+to other minicomputers</b></p>
+<p><b>*Early ARPnet is an example for this model.</b></p>
+<p><img border="0" src="guna.h5.jpg" width="762" height="519"></p>
+<p align="center"><b><font size="5"> Workstation Model</font></b></p>
+<p>&nbsp;</p>
+<p><b>* Several workstations are interconnected by a communication network.</b></p>
+<p><b>* Idle time of various workstations are utilized by interconnecting them 
+by a high speed LAN.</b></p>
+<p><b>*Sprite system is an example for this model.</b></p>
+<p><img border="0" src="guna.h6.jpg" width="761" height="480"></p>
+<p align="center"><b><font size="4">Workstation-Server Model</font></b></p>
+<p><b>* In addition to the workstations, there are specialized machines for 
+running server processes for managing and providing access to shared resources.</b></p>
+<p><b>* Only requests are sent to a server providing that type of service and 
+user's processes need not be migrated to the server machines.</b></p>
+<p><b>* Cheaper to use a few minicomputers equipped with large, fast disks that 
+are accessed over the network than a large number of diskful workstations.</b></p>
+<p><b>* Backup and hardware maintenance are easier to perform with a few large 
+  disks than with many small disks scattered all over a building (or) campus.</b></p>
+<p><b>* Users have the flexibility to use any workstation &amp; access the files in 
+the same manner irrespective of which workstation the user is currently logged 
+on.</b></p>
+<p><b>* V-System is an example for this model.</b></p>
+<p><img border="0" src="guna.h7.jpg" width="765" height="512"></p>
+<p align="center"><b><font size="4"> Processor-Pool Model</font></b></p>
+<p><b>* The entire processing power of the system is available for use by the 
+currently logged on users.</b></p>
+<p><b>* The processors in the pool have no terminals attached directly to them, 
+and the user access the system for terminals that are attached to the network.</b></p>
+<p><b>* It allows the better utilization of the available processing power.</b></p>
+<p><b>* System's services can be easily expanded without the need to install 
+anymore computers.</b></p>
+<p><b>* Not suitable for high performance interactive applications using 
+graphics due to slow speed of communication.</b></p>
+<p><b>* Amoeba and the Cambridge distributed computing system are examples for 
+this model.</b></p>
+<p>&nbsp;</p>
+<p align="center"><b><font size="4"> Hybrid Model</font></b></p>
+<p><b>* Combine the advantages of both the Workstation-server and Processor-pool 
+models.</b></p>
+<p><b>* Based on Workstation-server model with addition of pool of processors.</b></p>
+<p><b>* The processors in the pool can be allocated dynamically.</b></p>
+<p><b>* Gives guaranteed response to interactive jobs by processing on local 
+workstations.</b></p>
+<p><b>* More expensive to implement.</b></p>
+<p><b>*Workstation-Server Model is ideal for performing simple interactive tasks 
+such as editing jobs, sending electronic mails and executing small programs.</b></p>
+<p><b>* For groups of users whose jobs need massive computation, the 
+processor-pool model is suitable.</b></p>
+<p>&nbsp;</p>
+<p align="center"><b><font size="4"> Mutual Exclusion in Distributed Computing</font></b></p>
+<p><b>What is Mutual Exclusion?</b></p>
+<p><b>Given a shared resource accessed by multiple concurrent processes, at any 
+time only one process should access the resource.</b></p>
+<p><b>What is a critical section?</b></p>
+<p><b>* The sections of a program that need exclusive access to shared resources 
+are referred to a critical section.</b></p>
+<p>&nbsp;</p>
+<p align="center"><b> Centralized approach</b></p>
+<p><b>* One process is elected as the coordinator.</b></p>
+<p><b>* Each process should seek the permission of the coordinator for entering 
+into the critical section.</b></p>
+<p><b>* When a process exits from the critical region, it must notify the 
+coordinator.</b></p>
+<p><img border="0" src="guna.h8.jpg" width="757" height="433"></p>
+<p align="center"><b><font size="4">Distributed Approach</font></b></p>
+<p><b>*When a process wants to enter a critical section, it sends a request 
+message to all other processes.&nbsp; The message contains</b></p>
+<p><b>&nbsp;&nbsp;&nbsp; 1.&nbsp; The process identifier.</b></p>
+<p><b>&nbsp;&nbsp;&nbsp; 2.&nbsp; The name of the critical section.</b></p>
+<p><b>&nbsp;&nbsp;&nbsp; 3.&nbsp; A unique timestamp generated by the process.</b></p>
+<p>&nbsp;</p>
+<p><b>* On receiving&nbsp; a request message, a process either immediately sends 
+back a reply message to the sender or defers sending a reply based on the 
+following rules:</b></p>
+<p><b>* If the receiver process's own message has a lower timestamp, the 
+receiver queues the received request message and defers sending a reply message.</b></p>
+<p><b>* If the receiver process's is neither in the critical section nor is 
+waiting for its turn, it sends back a reply message.</b></p>
+<p><b>* A process that sends a request message enters the critical section as 
+soon as it received reply messages from all processes and sends reply messages 
+to all processes in its queue after coming out of the critical section.</b></p>
+<p><img border="0" src="guna.h9.jpg" width="757" height="500"></p>
+<p><img border="0" src="guna.h10.jpg" width="757" height="467"></p>
+<p align="center"><b> <font size="4">Disadvantages</font></b></p>
+<p><b>* In a system having 'n' processes, if one process fails then all the 
+requesting processes are made to wait indefinitely.</b></p>
+<p><b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This can be avoided by 
+modifying the algorithm in such a way that every process must send a reply, 
+either &quot;Permission denied&quot; or &quot;OK&quot; within a fixed time period.</b></p>
+<p><b>* Each process should know the identity of all the processes participating 
+in the mutual-exclusion algorithm.</b></p>
+<p><b>* The waiting time for entering in to the critical section may be large if 
+there are too many processes in the system.</b></p>
+<p><font size="4">If there are 'n' processes, the algorithm requires n-1 request 
+  messages and n-1 reply messages, giving a total of 2(n-1) message per critical 
+  section entry.</font></p>
+<p align="center"><font size="4"><b> Token-Passing Approach</b></font></p>
+<p><b>* A single token is circulated among the processes in the system organized 
+in a ring structure.</b></p>
+<p><b>* A token is a special type of message that entitles its holder to enter a 
+critical section.</b></p>
+<p><b>* When a process receives the token, it checks if it wants to enter a 
+critical section and acts as follows:</b></p>
+<p><b>-&gt; if it wants to enter a critical section, it keeps the token, enters the 
+critical section, and exits from, the critical section after finishing its work.&nbsp; 
+it then passes the token to its neighbor process.</b></p>
+<p><b>-&gt; if it does not want to enter a critical section, it just passes the 
+token along the ring to its neighbor process.</b></p>
+<p>&nbsp;</p>
+<p align="center"><b><font size="4">Handling of failures</font></b></p>
+<p><b>* Process failure:&nbsp; When a process fails a new logical ring must be 
+established by removing the failed process from the group.&nbsp; Detection of 
+failed process can be done by making a rule that a process receiving a token 
+from its neighbor must send an acknowledgement to it within a fixed time period.</b></p>
+<p><b>* Lost token:&nbsp; If the token is lost a new token has to be generated.</b></p>
+<p>-<b>&gt; One of the processes is designated as a </b></p>
+<p><b>&nbsp;&nbsp;&nbsp;&nbsp; &quot;monitor&quot; process which periodically circulates a
+</b></p>
+<p><b>&nbsp;&nbsp;&nbsp;&nbsp; &quot;Who has the token?&quot; message on the ring.</b></p>
+<p><b>-&gt; The process that has the token writes its identifier in a special field 
+of the message before passing it to its neighbor while all other processes 
+simply pass this message to their neighbor process.</b></p>
+<p><b>-&gt; When the message returns to the monitor process, it checks the special 
+field of the message.&nbsp; If there is no entry in this field, it concludes 
+that the token is lost and generates a new token.</b></p>
+<p>&nbsp;</p>
+<p align="center"><b><font size="4">Election Algorithms</font></b></p>
+<p><b>* Election algorithms are meant for electing a coordinator process from 
+among the currently running processes in such a manner that at any instance of 
+time there is a single coordinator for all processes in the system.</b></p>
+<p align="center"><b><font size="4"> Bully Algorithm</font></b></p>
+<p><b>* Assumed that every process knows the priority of every other process in 
+the system.</b></p>
+<p><b>* When a process sends a request message to the coordinator and if it does 
+not receive the reply within a fixed time period, it assumes that the 
+coordinator has failed.</b></p>
+<p><b>* It sends an election message to every process with a higher priority 
+number than itself.</b></p>
+<p><b>* It if does not receive any response with in a fixed time period (all 
+higher priority processes may be inactive), it assumes that among the currently 
+active processes it has the highest priority and it takes up the coordinator 
+role and informs the same to all lower priority processes.</b></p>
+<p><b>* If the process receives a response for its election message, this means 
+that some higher priority process is alive and that process will take over the 
+election activity.</b></p>
+<p><b>* This method requires that a failed process on recovery must initiate an 
+election.&nbsp; If the current coordinator's priority is higher than that of the 
+recovered process then the current coordinator will win the election else the 
+recovered process will take over the coordinator's role form the current 
+coordinator.</b></p>
+<p><b>* The active process having the highest priority number always wins the 
+election.</b></p>
+<p><img border="0" src="guna.h11.jpg" width="762" height="330"></p>
+<p align="center"><b><font size="4">Ring Algorithm</font></b></p>
+<p><b>* Assumed that all the processes in the system are organized in a local 
+ring and every process knows the structure of the ring.</b></p>
+<p><b>* Message are always passed only in one direction.</b></p>
+<p><b>* When a process sends a request message to the coordinator and if it does 
+not receive the reply within a fixed time period, it assumes that the 
+coordinator has failed.</b></p>
+<p><b>* It&nbsp; initiates the election process by sending an election message 
+to its successor which contains its priority number.</b></p>
+<p><b>* The successor appends its own priority number to the message and passes 
+it to the next active member in the ring.</b></p>
+<p><b>*&nbsp; After circulating the message from one active member to the next 
+the initiator process receives it at the end.</b></p>
+<p><b>* The message contains the priority of all the currently active processes.&nbsp; 
+The initiator process elects the process having the highest priority as the new 
+coordinator and circulates a coordinator message over the ring to inform all the 
+other active processes who the new coordinator is and that message is removed by 
+it after one round of circulation.</b></p>
+<p><b>* When a process (Pj) recovers after failure, it creates an inquiry 
+message containing its identity to its successor.</b></p>
+<p><b>* If the successor is not the current coordinator, it simply forwards the 
+enquiry message to its own successor.</b></p>
+<p><b>* When the coordinator process receives this message it sends a reply to 
+Pj informing that it is the current coordinator.</b></p>
+<p><b><font size="4">Reference</font></b></p>
+<p><b>* Pradeep K.Sinha,&quot; Distributed Operating System - Concepts and Design&quot;, 
+PHI, 1998.</b></p>
+<p><img border="0" src="guna.h12.jpg" width="768" height="434"></p>
+</body>
+</html>

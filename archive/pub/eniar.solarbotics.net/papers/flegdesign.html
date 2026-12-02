@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<!-- Created on Jun 11, 2003 4:33:26 PM -->
+
+<html>
+   <head>
+<style>
+a {color:#cc0000; text-decoration:none}
+a:hover {text-decoration:underline}
+a.menu {color:#000000; text-decoration:none}
+a.menu:hover {text-decoration:underline}
+</style>
+      <title>
+         eniar.solarbotics.net
+      </title>
+      <meta name="GENERATOR" content="Arachnophilia 5.2">
+      <meta name="FORMATTER" content="Arachnophilia 5.2">
+   </head>
+
+   <body padding="0" bgcolor="#333333" text="#000000" link="#0000ff" vlink="#0000ff" alink="#ff0000">
+<center>
+<table style="border: 2px solid #000000;padding:0; width:640; font-family:arial"" cellspacing="0" cellpadding="0" >
+<tr>
+<td>
+<table style="border: 0px solid #000000;padding:0; width:640" cellspacing="0" cellpadding="0">
+      <tr><td style="width:200px;  border: 2px solid #000000; background-color:#cc0000;">
+<img src="title.jpg"></td><td style="border: 2px solid #000000; background-color:#cc0000;padding:5"><span style="font-size:36; ">| eniar.solarbotics.net |<br></span><span style="font-size:14; font-family:arial; position:relative; top:-10; left:80"><center><br> on the creation of an autonomous,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; walking being</center></span></td>
+</tr></table></td>
+</tr>
+<tr>
+<td>
+<table style="border: 0px solid #000000;padding:0; width:640" cellspacing="0" cellpadding="0">
+<td style="border: 2px solid #000000; background-color:#cc0000; width:120; padding-top:10; vertical-align:top">
+<ul type="square" style="font-size:12px">
+<li><a class="menu" href="../index.html">Home</a><br><br>
+<li><a class="menu" href="../news.html">News</a><br><br>
+<li><a class="menu" href="../papers.html">Papers</a><br><br>
+<li><a class="menu" href="../sketches.html">Sketches</a><br><br>
+<li><a class="menu" href="../why.html">Why Robotics?</a><br><br>
+<li><a class="menu" href="../eniar.html">On the Name 'Eniar'</a><br><br>
+<li><a class="menu" href="../about.html">About the Author</a><br><br>
+<li><a class="menu" href="mailto:samthemagical@&#8230;">Contact Me</a><br><br>
+</ul></td>
+<td style="border: 2px solid #000000; background-color:#ffffff;padding:15;">
+
+<span style="font-size:20px"><b><i>***eniar.solarbotics.net/papers/front leg design</i></b></span>
+<br><br>
+<i> These pages are currently under construction, as is Eniar. Check back often for changes.</i><br><br>
+Goal: Unobstructed travel<br>
+#1 Obstacle: STAIRS<br>
+<br>
+(Note: This page is all about my fight for hope that the robot will have the ability to climb stairs.I do not explain any of the diagrams or math clearly, and if you cannot comprehend any of it, it's beacuse I'm crazy. Knowing this, if you still need help, feel free to email me, at samthemagical @&#8230; 
+(remove all spaces before sending to this address))
+<br><br>
+A normal stair is between 6 and 7 inches tall. So, the walkers step height should max out above 7 inches.<br>
+The leg, walking, would look like this:
+<br>
+<center>
+<img src="fleg1.gif">
+</center>
+<br>
+We add a couple lines, and do some trig to determine the step at a certain angle:
+<br>
+<center>
+<img src="fleg2.gif">
+
+<br>
+h = sinA[2lsin(T-90) + b]</center>
+<br><br>
+To make a stair step probable, the leg height (l) would need to be nearly six inches and the step angle (A) would need to be 45&#176; (This assumes, for asthetic reasons, making T=120&#176; and b = l). At 45&#176;, however, the walker would be on the verge of tipping over, and at six inches, the motors wouls barely be able to pull any weight. So, without some innovation, a small walker is unable to compete with stairs.<br>
+	That said, many walkers (including the B.I.O. Bug) implement a jagged edge on their shins, to catch on to obstacles.
+<br>
+<center>
+<img src="fleg3a.gif">
+</center>
+<br>
+So, all that is needed is to take this one step further, putting many feet per leg:
+<br>
+<center>
+<img src="fleg3b.gif">
+</center>
+<br>
+Then, making some additions to the earlier diagram:
+<br>
+<center>
+<img  src="fleg3.gif">
+
+<br>
+h<span style="font-size:9; position:relative; top:3">1</span> + h<span style="font-size:9; position:relative; top:3">2</span> = sinA[2l<span style="font-size:9; position:relative; top:3">f</span>sin(T-90) + b] + (l<span style="font-size:9; position:relative; top:3">f</span> - l<span style="font-size:9; position:relative; top:3">p</span>)cos(A+T-90)
+</center>
+<br><br>
+This equation, when the sum is 7", makes A = 30&#176;, l<span style="font-size:9; position:relative; top:3">f</span> = 5", and l<span style="font-size:9; position:relative; top:3">p</span> = 1.25" (Again assuming T=120&#176; and l<span style="font-size:9; position:relative; top:3">f</span>=b, as well as working with four evenly spaced feet per leg). These numbers are much more reasonable.
+Now what is needed is a tilt in the third dimension of the leg, to allow for easy climbing:
+<br>
+<center>
+<img  src="fleg4.gif">
+</center>
+<br>
+Putting the tip angle at 30&#176; gives L<span style="font-size:9; position:relative; top:3">t</span> = 6.28" from the motor. Now, 3"-5" is the best range, so a little shorter would be good. Testing 20&#176;, we get the total distance of 5.88", a good deal closer to the ideal. Trying once more at 15&#176; (the least acceptable for an easy ascent) we gat a total of 5.74", which is not much of a difference, so 20&#176; it is. The extra 10 degrees can be more than made up for by pushing the feet into a steeper angle. This puts the front legs to looking like this:
+<br>
+<center>
+<img src="flegf.gif" width="375"><br>
+<img src="flegf2.gif" width="175">
+</center>
+<br>
+A leg that needs only to tilt 30&#176; to ascend most stairs.
+<br><br>
+<b><i>Written a week later:</i></b>
+<br>
+<br><i>
+worries of angle<br>
+burst briefly, brightly - my brain<br>
+solutions appear</i><br><br>
+
+I continually worry about that 30&#176; angle; I think it might not step that high consistantly. I though tof a solution, though. I will add anoth foot ABOVE the bend in the leg, thus reducing the angle. PUtting a foot at the hight of the bend in the leg, 5 inches off the floor, gives a 26&#176; angle. We'll see if that cuts it.
+<br>I'll get a sketch of this on soon.<br><br>
+Things to think about: Can these go downstairs, as well?
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</center>
+   </body>
+</html>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,590 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="es-mx">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>CostaRica Beam_-_-_Circuits_-_-_Walkers_-_-_P5v2 Circuit Operation</title>
+</head>
+
+<body link="#FFFF00" vlink="#00FF00" alink="#FFFF00" text="#FFFFFF" bgcolor="#000000">
+
+<p align="center"><a href="../../Circuits_Main.htm">
+<img border="0" src="../../Circuits.png" width="229" height="106"></a></p>
+
+<p align="right"><b><font color="#FF00FF"><a href="../../Index.htm"><span lang="en-us"><font size="4">
+&lt;&lt;</font></span><font size="4">MAIN</font></a></font><font size="4"><font color="#FFFF00">&nbsp;&nbsp;&nbsp; </font><font color="#FF00FF">
+<a href="../../Circuits_Main.htm">
+<span lang="en-us">&lt;&lt;CIRCUITS</span></a>&nbsp;&nbsp;&nbsp;
+<a href="../Walkers_Main.htm">
+<span lang="en-us">&lt;&lt;</span>WALKERS</a></font></font></b></p>
+<table border="2" cellspacing="1" width="100%" bordercolorlight="#FFFF00" bordercolordark="#FFFF00">
+  <tr>
+    <td width="18%" align="center"><b><font size="4" color="#FF0000">
+    <a href="../SolarEngines_Main.htm"><font color="#FF9900">Solar 
+    Engines</font></a></font></b></td>
+    <td width="18%" align="center"><font size="4" color="#FF9900"><b>
+    <a href="../Pummers_Main.htm"><font color="#FF9900">Pummers</font></a></b></font></td>
+    <td width="19%" align="center"><b>
+    <font color="#FF0000" size="4"><a href="../Vores_Main.htm">
+    <font color="#FF9900">PhotoVores</font></a></font></b></td>
+    <td width="17%" align="center"><b><font size="4">
+    <a href="../Heads_Main.htm">
+    <font color="#FF9900">Heads</font></a></font></b></td>
+    <td width="16%" align="center"><b><font size="4">
+    <a href="../Walkers_Main.htm">
+    <font color="#FF9900">Walkers</font></a></font></b></td>
+    <td width="32%" align="center"><b><font size="4">
+    <a href="../Others_Main.htm">
+    <font color="#FF9900">Other</font></a></font></b></td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<table border="2" cellspacing="1" width="100%" bordercolorlight="#FF9900" bordercolordark="#FF9900">
+  <tr>
+    <td width="100%" align="center">
+    <p align="center"><b><font size="5" color="#FF0000">P5v2  </font></b>
+    <font size="5" color="#FF0000"><b>Circuit Operation</b></font></td>
+  </tr>
+  <tr>
+    <td width="100%" align="center">
+    <img border="0" src="P5v2.png" width="757" height="677"></td>
+  </tr>
+  <tr>
+    <td width="100%" align="center">
+    <div align="left">
+      <pre style="margin-top: -5; margin-bottom: -6">&nbsp;</pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">Here is a description of the P5v2-Walker circuit operation. 
+
+Understanding how this electronic circuit works should help</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">you with troubleshooting other bicore walkers as well.
+
+AN OVERVIEW OF THE P5v2 WALKER ELECTRONICS by Wilf Rigter - Feb 2001
+
+The P5 design uses only eight 74HC/AC240 chips which are all octal</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">inverting buffers. Each 74HC/AC240 chip has two groups of four </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">inverters each controlled by a tri-state enable pin (pin 1 and 19).</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman"> </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">The 74AC240 chips (U1-U5) are used as h-bridge style motordrivers </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">since they have almost double the drive current compared to 74HC240</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">chips. These motor driver chips are permanently enabled by grounding</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">control pins 1 and 19. The two groups each have four inputs connected</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">in common to a bicore output and the four outputs are connected in </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">common to one motor winding terminal. Since each bicore has two </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">complementary outputs the voltage across the motor winding causes the</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">motor to rotate back and forth.
+
+The 74HC240 chips U6 and U7 are each used to form a master-slave </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">bicore pair with reverser. The inverters used for the bicores are </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">permanently enabled by grounding pin 1. The inverters used for </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">reversing  are turned on or off with the tri-state enable pin 19. </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">Only 2 of the 4 tristate inverters are used conventionally for </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">reversing the phase of the slave bicores while the other two are </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">put to a novel use: one inverter is used to provide positive </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">feedback to the enable pin and the second spare inverter is used </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">to turn on a RED flashing LED when the reverser is active. The </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">flashing LED also provides diagnostic visual indication of the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">operation of the slave bicore. 
+
+The 74HC240 chip used for U8 provides a reverser and a slave bicore</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">for the waist motor as well as a monocore (aka High Low Oscillator) </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">photobridge comparator which controls the phasing of the front and </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">rear motors. 
+
+I) The photobridge comparator uses 2 inverters from U8 connected in  </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">series as an voltage controlled oscillator with complementary outputs </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">to generate three states :
+
+a. high/low outputs </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">b. low/high outputs</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">c. both outputs to oscillate.
+
+a. if the left PD gets more light than the right PD, the two inverter </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">complementary outputs are steady state dc. The inverter with the low </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman"> output reverses the left slave bicore and corresponding rear leg </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">causing the walker to turn left. </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman"> </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">b. if the right PD gets more light than the left PD, the two inverter </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">complementary outputs are steady state dc (opposite to a.) The inverter</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">with the low output &quot;reverses&quot; the right slave bicore causing the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">walker to turn right. 
+
+c. if both PD get equal light, the two inverter complementary outputs </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">are pulsing and neither of the slave bicores is reversed causing the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">walker to go straight. 
+
+II) Two master suspended bicores in U5 and 6 are coupled at their</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">inputs with a 7.2M phase sync resistor so that they will oscillate in </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">quadrature with their waveforms overlapping by 25%. These waveforms</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">are connected to the 74AC240 motor driver which control the front legs. 
+
+III) Two rear motor slave bicores use inverters from U5 an U6 with </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">timing components that delay the slave bicore output by about 25%. </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">These are connected to the front leg motor drivers (6 inverters for </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">each motor).
+
+IV) Two inverters in U6 and U7  are used for signal reversing and are</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">connected between the outputs of each of the master bicores (front legs)</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">and the slave bicores (rear legs) to control turning with enable signals </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">from the photo comparator circuit. When the light is balanced pin 19 of </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">U6 and U7 are both high, both reversers are turned off, the tristate </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">inverters are disabled and the walker moves straight.
+
+V) The waist slave bicore circuit in U8 uses 2 inverters to control the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">waist motor driver. 
+
+VI) The waist reverser uses two inverters in U8 and is connected between </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">one output of each of the U6 and U7 master bicores and the waist slave </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">bicore circuit inputs described in V). The waist motor phase reversal </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">occurs when one of two tactile switches is triggered by collision with </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">an obstacle. At that time the U8 tristate inverters are enabled. 
+
+VII) The power supply consists of a 6V NiCd battery and charger circuit </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">with a three position switch for on-off and charging. A 78L05 is included</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">for recharging a 900mAHr battery pack at 0.1C without removing it from </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">the walker.
+
+DETAILS OF OPERATION
+
+The Photo Comparator
+
+The photo comparator uses two photodiodes as a &quot;photo bridge&quot; to sense </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">when the light level on the left and right PDs is balanced or unbalanced. </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">Two optional resistors are connected in series with the PD to limit </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">current in bright light and prevent PD destruction in case of a wrong </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">connection during assembly and testing. The two photodiodes must be </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">connected reverse biased in series across the power supply with the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">midpoint acting as a voltage divider. It uses 2 inverters in U8 </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">connected in series as a High / Low / Oscillate (HLO) circuit to give </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">complimentary steady state outputs when the PDs are unbalanced.
+
+Both inverter outputs will oscillate when the light on the PDs is </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">balanced and the photo bridge midpoint voltage is near the switching </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">threshold of the first inverter input. A small cap (0.001uf) connected </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">from the output of the second inverter back to the midpoint of the PD </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">bridge provides positive feedback for oscillation and reduces frequency </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">and power consumption.  The ouputs of the HLO are connected through diodes </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">to discharge capacitors on the tristate enable (pin 19) of the reverser </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">circuits in U6 and U7.  The capacitors remain discharged as long as the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">HLO output is pulsing or steady state high. The value of the cap/resistor </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">on U6/7 pin 19 scan be adjusted if required to give a faster or slower </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">response to differential light change. 
+
+When the photo bridge is unbalanced, the midpoint voltage of the bridge </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">stops the HLO oscillation. One HLO output then goes low steady state and </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">a capacitor at the corresponding reverser tristate input (pin 19) </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">discharges through the parallel resistor until the threshold is reached </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">enabling the turning reverser. Note that one of the controlled inverters </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">outputs is connected through a resistor to pin 19 for positive feedback </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">to quickly discharge the cap when crossing the threshold to provide a </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">snap action in the reverser operation. A second inverter is used to </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">connect a red LED to one slave bicore ouput. </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman"> </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">The Master Bicores
+
+The master bicores generate the two sets of central pattern signals </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">which are phase locked in quadrature with synchronization coupling </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">resistor. Interestingly, this method of phase locking relies on the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">fact that normally both bicores are oscillating at nearly the same </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">frequency but with one slightly faster than the other. This faster </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">bicore will &quot;pull&quot; the frequency of the slower bicore and effectively </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">&quot;enslave&quot; that master bicore. However with perfectly matched components</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman"> and the two could switch roles and  while frequency locked, they would </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">wander back and forth in phase relationship!  
+
+The Reversers
+
+The reversers are sometimes called Mat Muxes and their function is to </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">control the phase inversion of pairs of signals. This is done by routing </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">the signals through one of two parallel paths: 
+
+a) inverted signal through a tristate inverter or
+
+b) non-inverted signal through a resistor when the tristate inverter is </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">disabled.
+
+For U6 and U7 the complementary outputs from the master bicore connects </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">to the reverser which when enabled by PD comparator is used to add 180 </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">degree phase shift to the signal from the master to the slave bicore </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">and subsequently, shifts the front and rear legs rotations phasing by </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">180 degrees. Note that the waist reverser in U8 uses one output each </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">from the two master bicores and when enabled by collision switches, </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">changes the phase angle of the waist rotation. 
+
+The Slave Bicores
+
+The slave bicores delay the phase angle of the front legs with respect </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">to the rear legs which are controlled by the master bicores. The </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">reversers between the master and slave bicores determine whether the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">front and rear legs (on opposite corners) are moving in the same or </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">opposite direction when the legs are on the ground. This causes the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">legs to both move forwards or backwards together or to rotate the body </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">of the walker slightly with each step of those legs until the light </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">level is balanced on the two PDs. 
+
+The operation of the reversers and the slave bicore is indicated with </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">flashing red LED when the reverser inverters are enabled. 
+
+The Motors and Legs
+
+Five motors are used to control rotation of each of the four legs and </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">the waist. The leg motors are mounted nearly vertically with an L </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">shaped reciprocating legs swinging in an arc front to rear. Only two </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">legs are pushing against the floor at one time. The reciprocating </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">waist motor is mounted horizontally raising one pair of legs in the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">air while the other pair of legs are lowered on the floor. Depending </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">on the phase angle of the waist motor, the legs are lowered on the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">floor on the front or the rear stroke of the legs and therefore </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">determines the forward and reverse direction. When a turning reverser </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">is active, one set of diagonal legs moves forward or backwards while </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">the other set rotates the walker clockwise or counter-clockwise around </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">it's center. The net effect of this is a sweeping turn motion. 
+
+The 74AC240 motor driver chips (U1-U5) can be used to control small </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">efficient gear motors such as converted hobby servos or camcorder/LCD </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">projector lens motors. Gear ratios of 40-100 provide the right </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">combination of torque and RPM. The maximum current at 6V should be </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">less than 150ma to avoid overheating the motor driver chips. If </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">desired the 74AC240s can be replaced with five higher current </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">h-bridges or five DPDT relays.
+
+The Power Supply
+
+The last part is the power supply which consists of a 6V NiCd battery</font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">pack and a charger circuit designed to be used with a wall type AC </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">adapter.  A switch is included to turn the walker on or off or to </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">connect the battery to the charger circuit. The 78L05 provides </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">constant current charging until the maximum float voltage is reached. </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">A red LED in in series with the 5V regulator ground reference raises the </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">output voltage to the 6.8V float voltage required for a 6V NiCd battery </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">and also indicates when the AC adapter power is ON. The 78L05 limits </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">the current to 100ma with thermal shutdown in case of an overload to </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">ground. This current is meant to charge a battery at a safe 0.1C rate </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">and therefore must be used with a 6V NiCd battery with at least 900mAhr </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">capacity.  Red LEDs have varying (1.6V-2.0V) forward voltage drops and </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">the red LED for this application should be efficient and selected for a </font></pre>
+    </div>
+    <div align="left">
+      <pre style="margin-top: -3; margin-bottom: -3"><font size="4" face="Times New Roman">1.8V drop to set the charge open circuit output voltage to 6.8V. 
+
+Enjoy, Wilf</font></pre>
+    </div>
+    </td>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<table border="2" cellspacing="1" width="100%" bordercolorlight="#FFFF00" bordercolordark="#FFFF00">
+  <tr>
+    <td width="18%" align="center"><b><font size="4" color="#FF0000">
+    <a href="../SolarEngines_Main.htm"><font color="#FF9900">Solar 
+    Engines</font></a></font></b></td>
+    <td width="18%" align="center"><font size="4" color="#FF9900"><b>
+    <a href="../Pummers_Main.htm"><font color="#FF9900">Pummers</font></a></b></font></td>
+    <td width="19%" align="center"><b>
+    <font color="#FF0000" size="4"><a href="../Vores_Main.htm">
+    <font color="#FF9900">PhotoVores</font></a></font></b></td>
+    <td width="17%" align="center"><b><font size="4">
+    <a href="../Heads_Main.htm">
+    <font color="#FF9900">Heads</font></a></font></b></td>
+    <td width="16%" align="center"><b><font size="4">
+    <a href="../Walkers_Main.htm">
+    <font color="#FF9900">Walkers</font></a></font></b></td>
+    <td width="32%" align="center"><b><font size="4">
+    <a href="../Others_Main.htm">
+    <font color="#FF9900">Other</font></a></font></b></td>
+  </tr>
+</table>
+
+<p align="left"><b><font color="#FF00FF"><a href="../../Index.htm"><span lang="en-us"><font size="4">
+&lt;&lt;</font></span><font size="4">MAIN</font></a></font><font size="4"><font color="#FFFF00">&nbsp;&nbsp;&nbsp; </font><font color="#FF00FF">
+<a href="../../Circuits_Main.htm">
+<span lang="en-us">&lt;&lt;CIRCUITS</span></a>&nbsp;&nbsp;&nbsp;
+<a href="../Walkers_Main.htm">
+<span lang="en-us">&lt;&lt;</span>WALKERS</a></font></font></b></p>
+
+</body>
+
+</html>

@@ -1,0 +1,239 @@
+<html>
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=iso-8859-1">
+		<title>Art Virus</title>
+		<meta name="keywords" content="artwork, electronics, electric, electric art, sculpture, robots, robotics, interactive art, british art, contempoary art, british contempoary art, english art, weird, art, bill bigge, art virus, vart, virus">
+		<meta name="content" content="Art Virus - Whats that growing on your desktop">
+		<csscriptdict>
+			<script><!--
+CSStopExecution = false;
+CSInit = new Array;
+function CSScriptInit() {
+if(typeof(skipPage) != "undefined") { if(skipPage) return; }
+idxArray = new Array;
+for(var i=0;i<CSInit.length;i++)
+	idxArray[i] = i;
+CSAction2(CSInit, idxArray);
+}
+CSAg = window.navigator.userAgent; CSBVers = parseInt(CSAg.charAt(CSAg.indexOf("/")+1),10);
+function IsIE() { return CSAg.indexOf("MSIE") > 0;}
+function CSIEStyl(s) { return document.all.tags("div")[s].style; }
+function CSNSStyl(s) { return CSFindElement(s,0); }
+function CSFindElement(n,ly) { if (CSBVers < 4) return document[n];
+	var curDoc = ly ? ly.document : document; var elem = curDoc[n];
+	if (!elem) { for (var i=0;i<curDoc.layers.length;i++) {
+		elem = CSFindElement(n,curDoc.layers[i]); if (elem) return elem; }}
+	return elem;
+}
+function CSClickReturn () {
+	var bAgent = window.navigator.userAgent; 
+	var bAppName = window.navigator.appName;
+	if ((bAppName.indexOf("Explorer") >= 0) && (bAgent.indexOf("Mozilla/3") >= 0) && (bAgent.indexOf("Mac") >= 0))
+		return true; // dont follow link
+	else return false; // dont follow link
+}
+function CSButtonReturn () {
+	var bAgent = window.navigator.userAgent; 
+	var bAppName = window.navigator.appName;
+	if ((bAppName.indexOf("Explorer") >= 0) && (bAgent.indexOf("Mozilla/3") >= 0) && (bAgent.indexOf("Mac") >= 0))
+		return false; // follow link
+	else return true; // follow link
+}
+CSIm = new Object();
+function CSIShow(n,i) {
+	if (document.images) {
+		if (CSIm[n]) {
+			var img = (!IsIE()) ? CSFindElement(n,0) : document[n];
+			if (img && typeof(CSIm[n][i].src) != "undefined") {img.src = CSIm[n][i].src;}
+			if(i != 0)
+				self.status = CSIm[n][3];
+			else
+				self.status = " ";
+			return true;
+		}
+	}
+	return false;
+}
+function CSILoad(action) {
+	im = action[1];
+	if (document.images) {
+		CSIm[im] = new Object();
+		for (var i=2;i<5;i++) {
+			if (action[i] != '') { CSIm[im][i-2] = new Image(); CSIm[im][i-2].src = action[i]; }
+			else CSIm[im][i-2] = 0;
+		}
+		CSIm[im][3] = action[5];
+	}
+}
+CSStopExecution = false;
+
+function CSAction(array) { 
+	return CSAction2(CSAct, array);
+}
+function CSAction2(fct, array) { 
+	var result;
+	for (var i=0;i<array.length;i++) {
+		if(CSStopExecution) return false; 
+		var actArray = fct[array[i]];
+		if(actArray == null) return false; 
+		var tempArray = new Array;
+		for(var j=1;j<actArray.length;j++) {
+			if((actArray[j] != null) && (typeof(actArray[j]) == "object") && (actArray[j].length == 2)) {
+				if(actArray[j][0] == "VAR") {
+					tempArray[j] = CSStateArray[actArray[j][1]];
+				}
+				else {
+					if(actArray[j][0] == "ACT") {
+						tempArray[j] = CSAction(new Array(new String(actArray[j][1])));
+					}
+				else
+					tempArray[j] = actArray[j];
+				}
+			}
+			else
+				tempArray[j] = actArray[j];
+		}			
+		result = actArray[0](tempArray);
+	}
+	return result;
+}
+CSAct = new Object;
+
+// --></script>
+		</csscriptdict>
+		<csactiondict>
+			<script><!--
+CSInit[CSInit.length] = new Array(CSILoad,/*CMP*/'Button7',/*URL*/'images/pic1x.jpg',/*URL*/'images/pic1_.jpg',/*URL*/'','');
+CSInit[CSInit.length] = new Array(CSILoad,/*CMP*/'Button8',/*URL*/'images/pic2x.jpg',/*URL*/'images/pic2_.jpg',/*URL*/'','');
+CSInit[CSInit.length] = new Array(CSILoad,/*CMP*/'Button9',/*URL*/'images/instructx.jpg',/*URL*/'images/instruct_.jpg',/*URL*/'','');
+CSInit[CSInit.length] = new Array(CSILoad,/*CMP*/'Button',/*URL*/'images/mouldx.jpg',/*URL*/'images/mould_.jpg',/*URL*/'','');
+CSInit[CSInit.length] = new Array(CSILoad,/*CMP*/'Button2',/*URL*/'images/fungusx.jpg',/*URL*/'images/fungus_.jpg',/*URL*/'','');
+CSInit[CSInit.length] = new Array(CSILoad,/*CMP*/'Button3',/*URL*/'images/mushroomsx.jpg',/*URL*/'images/mushrooms_.jpg',/*URL*/'','');
+CSInit[CSInit.length] = new Array(CSILoad,/*CMP*/'Button4',/*URL*/'images/licex.jpg',/*URL*/'images/lice_.jpg',/*URL*/'','');
+CSInit[CSInit.length] = new Array(CSILoad,/*CMP*/'Button5',/*URL*/'images/fliesx.jpg',/*URL*/'images/flies_.jpg',/*URL*/'','');
+CSInit[CSInit.length] = new Array(CSILoad,/*CMP*/'Button6',/*URL*/'images/spidersx.jpg',/*URL*/'images/spiders_.jpg',/*URL*/'','');
+
+// --></script>
+		</csactiondict>
+	</head>
+
+	<body bgcolor="white" background="wallpaper2.jpg" onload="CSScriptInit();">
+		<center>
+			<table border="0" cellpadding="0" cellspacing="10" width="540" bgcolor="white">
+				<tr>
+					<td width="35%"><a href="instructions.html"><font size="4" color="#cc0000">&lt;&lt; Previous Message</font></a></td>
+					<td>
+						<center>
+							<a href="myinbox.html"><font size="4" color="#cc0000">Back to my Inbox</font></a></center>
+					</td>
+					<td width="30%">
+						<div align="right">
+							<font size="4" color="#cc0000">Next Message &gt;&gt;</font></div>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3"><font size="4" color="#cc0000">
+						<hr>
+						</font></td>
+				</tr>
+				<tr>
+					<td width="35%">
+						<center>
+							SUBJECT
+							<p><font size="4">RE: results</font></center>
+					</td>
+					<td colspan="2">
+						<div align="right">
+							FROM: bill@&#8230;<br>
+							RECIEVED:<br>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<hr>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<div align="left">
+							Dear all,
+							<p>I used the instructions supplied by Hq and created the pictures below, adding three addidional constructions using the correspondence</p>
+							<p>bill</p>
+							<p>
+							<hr>
+							</p>
+						</div>
+						<center>
+							<p>
+							<table border="0" cellpadding="0" cellspacing="0" width="240">
+								<tr>
+									<td>
+										<center>
+											<csobj w="80" h="117" t="Button" ht="images/pic1_.jpg"><a href="images/avpic1.html" onmouseover="return CSIShow(/*CMP*/'Button7',1)" onmouseout="return CSIShow(/*CMP*/'Button7',0)" onclick="return CSButtonReturn()"><img src="images/pic1x.jpg" width="80" height="117" name="Button7" border="0"></a></csobj></center>
+									</td>
+									<td><csobj w="80" h="117" t="Button" ht="images/pic2_.jpg"><a href="images/avpic2.html" onmouseover="return CSIShow(/*CMP*/'Button8',1)" onmouseout="return CSIShow(/*CMP*/'Button8',0)" onclick="return CSButtonReturn()"><img src="images/pic2x.jpg" width="80" height="117" name="Button8" border="0"></a></csobj></td>
+									<td>
+										<center>
+											<csobj w="80" h="117" t="Button" ht="images/instruct_.jpg"><a href="images/instruct.html" onmouseover="return CSIShow(/*CMP*/'Button9',1)" onmouseout="return CSIShow(/*CMP*/'Button9',0)" onclick="return CSButtonReturn()"><img src="images/instructx.jpg" width="80" height="117" name="Button9" border="0"></a></csobj></center>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<center>
+											<csobj w="80" h="117" t="Button" ht="images/mould_.jpg"><a href="images/av1mould.html" onmouseover="return CSIShow(/*CMP*/'Button',1)" onmouseout="return CSIShow(/*CMP*/'Button',0)" onclick="return CSButtonReturn()"><img src="images/mouldx.jpg" width="80" height="117" name="Button" border="0"></a></csobj></center>
+									</td>
+									<td>
+										<center>
+											<csobj w="80" h="117" t="Button" ht="images/fungus_.jpg"><a href="images/av2fungus.html" onmouseover="return CSIShow(/*CMP*/'Button2',1)" onmouseout="return CSIShow(/*CMP*/'Button2',0)" onclick="return CSButtonReturn()"><img src="images/fungusx.jpg" width="80" height="117" name="Button2" border="0"></a></csobj></center>
+									</td>
+									<td>
+										<center>
+											<csobj w="80" h="117" t="Button" ht="images/mushrooms_.jpg"><a href="images/av3mushrooms.html" onmouseover="return CSIShow(/*CMP*/'Button3',1)" onmouseout="return CSIShow(/*CMP*/'Button3',0)" onclick="return CSButtonReturn()"><img src="images/mushroomsx.jpg" width="80" height="117" name="Button3" border="0"></a></csobj></center>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<center>
+											<csobj w="80" h="117" t="Button" ht="images/lice_.jpg"><a href="images/av4lice.html" onmouseover="return CSIShow(/*CMP*/'Button4',1)" onmouseout="return CSIShow(/*CMP*/'Button4',0)" onclick="return CSButtonReturn()"><img src="images/licex.jpg" width="80" height="117" name="Button4" border="0"></a></csobj></center>
+									</td>
+									<td>
+										<center>
+											<csobj w="80" h="117" t="Button" ht="images/flies_.jpg"><a href="images/av5flies.html" onmouseover="return CSIShow(/*CMP*/'Button5',1)" onmouseout="return CSIShow(/*CMP*/'Button5',0)" onclick="return CSButtonReturn()"><img src="images/fliesx.jpg" width="80" height="117" name="Button5" border="0"></a></csobj></center>
+									</td>
+									<td>
+										<center>
+											<csobj w="80" h="117" t="Button" ht="images/spiders_.jpg"><a href="images/av6spiders.html" onmouseover="return CSIShow(/*CMP*/'Button6',1)" onmouseout="return CSIShow(/*CMP*/'Button6',0)" onclick="return CSButtonReturn()"><img src="images/spidersx.jpg" width="80" height="117" name="Button6" border="0"></a></csobj></center>
+									</td>
+								</tr>
+							</table>
+						</center>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<hr>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2"><a href="sendtofriend.html">Send this e-mail to a friend</a></td>
+					<td width="30%">
+						<center>
+							<font size="4" color="#cc0000">Attachment</font></center>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2"></td>
+					<td width="30%">
+						<center>
+							(There are no attachments)</center>
+					</td>
+				</tr>
+			</table>
+		</center>
+	</body>
+
+</html>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

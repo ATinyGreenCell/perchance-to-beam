@@ -1,0 +1,137 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="es-mx">
+<meta name="GENERATOR" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>CostaRica Beam_-_-_Info_-_-_Millipede</title>
+</head>
+
+<body link="#FFFF00" vlink="#00FF00" alink="#FFFF00" text="#FFFFFF" bgcolor="#000000">
+
+<p align="center">
+<img border="0" src="../Info.png" width="150" height="68"></p>
+
+<p align="right"><b><font color="#FF00FF"><a href="../index.htm"><span lang="en-us"><font size="4">
+&lt;&lt;</font></span><font size="4">MAIN</font></a></font><font size="4"><font color="#FFFF00"> </font>
+<span lang="en-us"><font color="#FFFF00">&nbsp;&nbsp;&nbsp; </font><font color="#FF00FF">
+<a href="../Info_Main.htm">&lt;&lt;INFO</a></font></span></font></b></p>
+
+<hr color="#FF9900" size="5">
+
+<p align="center"><b><font size="6" color="#FF0000">The Millipede</font></b></p>
+
+<hr color="#FF9900" size="5">
+
+<p align="left">Me and a friend are both trying to build a millipede. Because of 
+obvious reasons, the millipede is NOT going to have 1000 feet!!! Instead, it's 
+going to have 16 pager motors as feet. It will also have 3 MicroMotors to ''bend'' 
+towards light, and a backup sensor.</p>
+
+<p align="left"><b><font color="#FF0000">FEATURES:</font></b></p>
+<table border="1" cellspacing="1" width="22%" height="119" bordercolorlight="#008080" bordercolordark="#008080">
+  <tr>
+    <td width="100%" height="18"><font color="#FFFF00">16 PagerMotors as feet</font></td>
+  </tr>
+  <tr>
+    <td width="100%" height="19"><font color="#FFFF00">3 MicroMotors to seek light</font></td>
+  </tr>
+  <tr>
+    <td width="100%" height="19"><font color="#FFFF00">PhotoTrophic</font></td>
+  </tr>
+  <tr>
+    <td width="100%" height="19"><font color="#FFFF00">Obstacle avoidance</font></td>
+  </tr>
+  <tr>
+    <td width="100%" height="19"><font color="#FFFF00">Looks </font>
+    <font color="#00FFFF">Cool!!!</font></td>
+  </tr>
+</table>
+<p align="left"><font color="#FF0000"><b>MECHANICS:</b></font></p>
+<p align="left">
+<img border="0" src="Millipede/Mechanics.png" width="496" height="296"></p>
+<p align="left">Millipede is divided in four segments. Each segment (except the 
+first one) is glued to a MicroMotor turned upside-down. The motor shaft is then 
+glued to the next segment. Each segment can rotate left/right and has 2 
+PagerMotors on each side. This way, the millipede should turn towards the most 
+lighted area. I've calculated that the waist motors should turn only 30<sup>o</sup>-45<sup>o&nbsp;
+</sup>every second or so. This means that I will need the motors to be 7-15 rpm. 
+Candidates for this job can be the <a href="Lego%20MicroMotor.htm">Lego 
+MicroMotor</a>, Solarbotics GM or BabyGM<span lang="en-us"> (unless I can get 
+som</span>e MU915L<span lang="en-us"> Escaps!!!)</span>. </p>
+<p align="left">Weigth was a major concern since the whole bot was impulsed by 
+pagermotors.&nbsp; The waist motors should weigth no more than 70g and the body 
+(including electronics) is about <span lang="en-us">&lt;100g.</span> Actually, it 
+seems that 16 pagermotors are more than enough to move the bot<span lang="en-us">!!!</span></p>
+<p align="left"><font color="#FF0000"><b>ELECTRONICS:</b></font></p>
+<p align="left">I made up this circuit, as this is my first ''big'' BEAM creation I have 
+no idea if it works properly. The upper 3 Ms are the Lego MicroMotors and the 
+lower Ms should be the 16 PagerMotors. On the right, you can see the MicroMotors 
+driver.</p>
+<p align="left">
+<img border="0" src="Millipede/Circuit.png" width="700" height="363"></p>
+<p align="left"><font color="#FF0000"><b>Here is the explanation:</b></font></p>
+<table border="2" cellspacing="1" width="100%" bordercolorlight="#808000" bordercolordark="#808000">
+  <tr>
+    <td width="7%" align="center"><b><font size="4" color="#00FF00">1</font></b></td>
+    <td width="93%">This is the voltage divider. It divides voltage depending on 
+    which side is more iluminated, then, the schmitt changes the signal from a 
+    wave to a straight pulse.</td>
+  </tr>
+  <tr>
+    <td width="7%" align="center"><b><font size="4" color="#00FF00">2</font></b></td>
+    <td width="93%">The (usual) Nv only works when the input receives a HIGH, 
+    and that is the job of the schmitts. If the first schmitt outputs a HIGH the 
+    the lower strip of Nvs will work, the upper strip should stay calm because 
+    the second schmitt inverts the signal to a LOW. Thanks Math!!!</td>
+  </tr>
+  <tr>
+    <td width="7%" align="center"><b><font size="4" color="#00FF00">3</font></b></td>
+    <td width="93%">I can now be sure that there won't be 2 pulses on a same 
+    motor, and that when the first motor turns left&nbsp; (or right) the next 
+    one will also turn that same way, and the next and the next.... Only the 
+    first motor is affected by light, the others follow (in a wave pattern) the 
+    one before themselves. Since the millipede is moving forward while all this 
+    happens, a nice wave should appear when the bot has locked his path towards 
+    the light source.</td>
+  </tr>
+  <tr>
+    <td width="7%" align="center"><b><font size="4" color="#00FF00">4</font></b></td>
+    <td width="93%">This is the backup switch. When the bot bumps into something 
+    like... Hmm....anything, the cap is discharged trough the right schmitt. The 
+    (now LOW) output of the schmitt will reverse the PagerMotors, thus, 
+    reversing the whole bot. </td>
+  </tr>
+  <tr>
+    <td width="7%" align="center"><b><font size="4" color="#00FF00">5</font></b></td>
+    <td width="93%">This is the PagerMotors driver. I took the 4 transistor 
+    circuit design and modified it to be used with only one input signal. I know 
+    I won't be able to drive the 16 motors with 2N390X transistors, I used them 
+    in the schematic only because I need to find more powerful ones. Probably FETs?</td>
+  </tr>
+  <tr>
+    <td width="7%" align="center"><b><font size="4" color="#00FF00">6</font></b></td>
+    <td width="93%">As an extra (Yupeee), when the bot reverses it also makes 
+    the ''spinal column'' think that light is fully comming only from one direction. 
+    Because of this, when the millipede reverses, it also turns to one side all 
+    the body.</td>
+  </tr>
+</table>
+<p align="left">I still need to order the components (Let's just say there are 
+not many 74**14s or 240s in Costa Rica), so the final version may be different 
+than the drawings. I'm also thinking about using the Baby GMs that Solarbotics 
+sell instead of the Lego MicroMotors. If you can help me with anything about the 
+schematic, just <a href="mailto:jacubilloro2000@&#8230;?subject=Millipede">
+email me</a>.</p>
+<hr color="#FF9900" size="5">
+
+<p align="left"><b><font color="#FF00FF"><a href="../index.htm"><span lang="en-us"><font size="4">
+&lt;&lt;</font></span><font size="4">MAIN</font></a></font><font size="4"><font color="#FFFF00"> </font>
+<span lang="en-us"><font color="#FFFF00">&nbsp;&nbsp;&nbsp; </font><font color="#FF00FF">
+<a href="../Info_Main.htm">&lt;&lt;INFO</a></font></span></font></b></p>
+
+</body>
+
+</html>
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

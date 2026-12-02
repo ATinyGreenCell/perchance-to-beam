@@ -1,0 +1,94 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Paul T. Barton">
+   <meta name="GENERATOR" content="Mozilla/4.75 [en] (Win98; U) [Netscape]">
+   <title>PIC_16LF84_BEAM_Walker</title>
+</head>
+<body text="#FFFFFF" bgcolor="#333333" link="#FFCC00" vlink="#FF6600" alink="#00CC00">
+<a NAME="pictop"></a><b><font size=+1>PIC-16LF84
+= BEAM Walker</font></b>
+<br>
+<hr ALIGN=LEFT SIZE=3 WIDTH="100%"><a href="firstone.html"><img SRC="fo.gif" ALT="My First One" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="number2.html"><img SRC="n2.gif" ALT="Two Motor Walker" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a><a href="schemat2.html"><img SRC="sc.gif" ALT="Schematic" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="number3.html"><img SRC="n3.gif" ALT="This one has a movie" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a><a href="bug3.mpg"><img SRC="movie.gif" ALT="1.37MB MPG Movie, 320x200 resolution, 15 seconds.." HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="number4.html"><img SRC="n4.gif" ALT="Nihon Mini Motor Bug" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="gears.html"><img SRC="gr.gif" ALT="The Gear Set" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a><a href="gearinst.html"><img SRC="de.gif" ALT="Gear Modifying Instructions." HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="bridgehd.html"><img SRC="bh.gif" ALT="Bridge Head" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="rca.html"><img SRC="rb.gif" ALT="CyberArm revisited" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="number5.html"><img SRC="bg.gif" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="symet01.html"><img SRC="sy.gif" ALT="Symet Page" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="flopper.html"><img SRC="fl.gif" ALT="Turbot Page" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a><a href="MVC-211W.MPG"><img SRC="movie.gif" ALT="1.37MB MPG file, first one." HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a><a href="MVC-214W.MPG"><img SRC="movie.gif" ALT="1.37MB MPG file, second one." HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="biggie.html"><img SRC="bi.gif" ALT="Biggie Page" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><a href="slider.html"><img SRC="sl.gif" ALT="Slider Page" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a><a href="whine4.wav"><img SRC="sound.gif" ALT="whine-whine-whine-WHINE-WAV file, 76K." HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br><img SRC="b16lf84.gif" ALT="PIC-16LF84 chip, emulates a microcore." HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60><a href="gp16lf84.jpg"><img SRC="sc.gif" ALT="Schematic - JPEG image 925 x 683 pixels." HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a><a href="gp16lf84.asm"><img SRC="source.gif" ALT="Source file for GP16LF84." HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a><a href="gp16lf84.hex"><img SRC="hex.gif" ALT="Hex File for programming into PIC-16LF84-04/P" HSPACE=1 VSPACE=1 BORDER=1 height=20 width=60></a>
+<br>
+<hr ALIGN=LEFT SIZE=3 WIDTH="100%"><b><font size=+1><a href="#picpix">Pictures</a></font></b>
+<hr ALIGN=LEFT SIZE=3 WIDTH="100%">
+<br><b><font color="#FFFF00"><font size=+1>Here is my first attempt to
+emulate a microcore with a PIC-16LF84/04-PC microcontroller.</font></font></b>
+<p>It has the following inputs:
+<blockquote>1 Feeler. [JP3]
+<br>4 Gearmotor rotation limit switches.
+<br>&nbsp;&nbsp;&nbsp; CW and CCW for each motor. Closes to GND. [JP1 &amp;
+JP2]
+<br>1 IR-Module sensor. (marked <b>S</b>28). [JP3]</blockquote>
+
+<p><br>It has the following outputs: [JP1 &amp; JP2, in schematic]
+<blockquote>4 motor driver signal outputs going to 74AC245 motor drivers.
+<br>4 LED's for state watching above 4 pins.
+<br>1 Pin &amp; LED to the 74AC245 enable line, LED out = '245 off.
+<br>1 piezo element or cell phone ear speaker. [JP3]
+<br>1 Pin to a BS250 P-ch FET, in the RC clock circuit. 0 = fast, 1 = slow.
+<br>&nbsp;&nbsp;&nbsp; Slow = ~37KHz, Fast = ~61KHz, measured at OSC2/CLKOUT
+pin.
+<br>1 Pin - OSC2/CLKOUT, may later go to an IR-LED driver.</blockquote>
+
+<p><br>It has the following features:
+<blockquote>PNC microcore, with pauses between steps.
+<br>Front feeler causes reversing, at a different gait.
+<br>&nbsp;&nbsp;&nbsp; Reversing:
+<br>&nbsp;&nbsp;&nbsp; Front only tips a little while rear moves a lot,
+for a pre-set # of cycles.
+<br>&nbsp;&nbsp;&nbsp; Goes, lip lop lip lop . . . (the sound it makes
+when moving in reverse).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Short cycles the front motor
+while the rear motor runs full time.
+<br>Fast forward upon sensing any IR, for a pre-set # of cycles, just after
+a quad "chirp".
+<br>Occasional pause &amp; flash lights mode. (hiccup 1)
+<br>Occasional longer pause between steps. (hiccup 2)
+<br>Piezo element for chirps.</blockquote>
+
+<hr ALIGN=LEFT SIZE=3 WIDTH="100%"><a NAME="picpix"></a>
+<br><a href="p2021a1.jpg"><img SRC="tp2021a1.jpg" ALT="Right Side View - JPEG image 1078 x 571 pixels." HSPACE=1 VSPACE=1 BORDER=1 height=100 width=189></a>
+<br>Here is the side view.&nbsp; Shows the feelers, currently without the
+grounding ring.&nbsp; Later will be installed a piece of guitar wire (the
+core of what you see) in a 1/4" circle surrounding the feeler about one
+inch out from it's base.&nbsp; This has been already tried and works successfully.&nbsp;
+The reason that it isn't there is, that the gearmotor limit switches needed
+to removed and relocated.
+<br><font color="#FF9900"><b>Leg wire ? Oh, yes it's coat-hanger, straightened
+out!</b> Back legs were stripped of it's coating, front legs not stripped
+yet. The back legs work great, pushing into the surface of whatever it
+is walking over.&nbsp; A slight ramp just ahead of the "pad" (the place
+where contact is made) helps to crawl over stuff. Front legs have this
+ramp in both directions for easier reversing.</font>
+<p><a href="p2022a1.jpg"><img SRC="tp2022a1.jpg" ALT="Left Front Angled View - JPEG image 1063 x 662 pixels." HSPACE=1 VSPACE=1 BORDER=1 height=100 width=161></a>
+<br>Here is a front angled view.&nbsp; Shows how steep the front motor
+is angled back.&nbsp; Steps kinda high.
+<p><a href="p2025a1.jpg"><img SRC="tp2025a1.jpg" ALT="Showing Limit Switches - JPEG image 402 x 357 pixels." HSPACE=1 VSPACE=1 BORDER=1 height=100 width=113></a>
+<br>This shows the limit switches on the bottom of each gearmotor.&nbsp;
+Some hot melt glue holds them in place.&nbsp; There's a small pin extending
+down from the spring assembly to just above the motor plate (see arc scratches
+in plate) that activates the switches.
+<hr ALIGN=LEFT SIZE=3 WIDTH="100%">
+<br><b><font size=+1>Paul T. Barton</font></b>
+<br><img SRC="email.gif" height=25 width=175>
+<br><b><font size=+1>This page updated: February/27/2002</font></b>
+<p><a href="#pictop">Top of page</a>
+<br>&nbsp;
+<br>&nbsp;
+</body>
+</html>

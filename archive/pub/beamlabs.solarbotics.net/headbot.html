@@ -1,0 +1,89 @@
+<html>
+<head>
+<title>BeamLabs - HeadBot</title>
+
+<LINK REL=stylesheet HREF="stylesheet.css" TYPE="text/css">
+
+<script language = javascript>
+function image_open(image_loc,img)
+{
+  HTML = "<html><style>body{margin:0px 0px 0px 0px}</style><body onBlur='top.close()'><img src='"+ image_loc +"' border=0 name=load_image onLoad='window.resizeTo(document.load_image.width+10,document.load_image.height+30)'></body></html>";
+  popupImage = window.open('','_blank','toolbar=no,scrollbars=no');
+  popupImage.document.open();
+  popupImage.document.write(HTML);
+  popupImage.document.close();
+  obj_img = document.getElementById(img);
+  obj_img.src= obj_img.src;
+}
+</script>
+
+</head>
+
+
+<body background="images/designRow6xCol5.jpg">
+
+<center><b>BEAM HeadBot</b></center>
+
+
+This robot is a Light Seeking Headbot. Basically all it is is a motor that turns the whole thing to face the brightest light source. It does this using the below circuit <i>As always, click for a bigger picture</i>:<p>
+
+<center>
+<a href="JavaScript:image_open('images/cdcircuit.jpg','img1')" border=0><img src="images/cdcircuit.jpg" border=0 width="200" id=img1></a></center><p>
+
+This circuit is called a Suspended Bicore. When using normal resistors it looks like below.<p>
+
+<center>
+<a href="JavaScript:image_open('images/suspendedbicore.jpg','img1')" border=0><img src="images/suspendedbicore.jpg" border=0 width="200" id=img1></a></center><p>
+
+It will oscilate the two outputs on and off as long as there is power. The larger the resistor the longer the pulse time. In the headbot circuit in place of the resistor is two Photo diodes back to back. Photo diodes change resistance depending on the light level, and being diodes they conduct electricity better one way than the other. So, depending on which way the current is traveling through the photo-diodes the more or less the resistance. This means that if the light level on the photo diodes is uneven the pulse to turn the motor toward the light will be longer than the one to turn the motor away from the light.<p>
+
+A side effect of this is that in dark conditions the photo diodes have higher resistance, so the pulses are longer, so even if it is trying to face the light, it can't because it keeps over shooting. A good thing about this is that in bright conditions the oscillations are shorter, so when it is looking directly ar bright light the pulses may be so fast the motor does not move, so the head looks like it is still.<p>
+
+My Headbot uses the 74AC240 Tri-state Octal Inverter chip. This basically means that it has eight inverters on one chip. The tri-state simply means that the output pins can have three states, high, low and not connected. In order to use the pins the enable pins (1 and 19) must be tied to ground. In most cases you need to do this, although in some walker circuits you can use them to make it back up etc. The pin-out diagram is below:<p>
+
+<center>
+<a href="JavaScript:image_open('images/74ac240.jpg','img1')" border=0><img src="images/74ac240.jpg" border=0 width="200" id=img1></a></center><p>
+
+The OE are the enable pins and the line going to each of the inverters is what enables the inverters. "O" is output and "I" are input.
+
+When we build the circuit we gang up the inverters to provide enough current to drive the motor. If we didn't do this you'd need a driver circuit. There are variations on the 74AC240, they are the 74HC240 and 74HCT240 these act in exactly the same way, but they arn't that powerful. So they wouldn't be able to drive a motor on their own.<p>
+
+There are two ways you can make the circuit, freeform or PCB. Freeforming is where you don't use a PCB. The free form layout is shown below.<p>
+
+<center>
+<a href="JavaScript:image_open('images/headfree.jpg','img1')" border=0><img src="images/headfree.jpg" border=0 width="200" id=img1></a></center><p>
+
+My HeadBot is based around a modified servo (the same one I used in the <a href=servohack.html>Servo Hack</a>. Two double AA battery holders are stuck to each side. They are positioned so that the servo output is in the center of the 'bot. This means that the CoG (Center of Gravity) is at the center, so it is less likely to fall over. On the output of the servo is the biggest wheel I got with it. The head tends to move around when it is searching for light, so I might stick some rubber feet on so is stays put.<p>
+
+<center>
+<a href="JavaScript:image_open('images/threequarter.jpg','img1')" border=0><img src="images/threequarter.jpg" border=0 width="200" id=img1></a></center><p>
+
+<center>
+<a href="JavaScript:image_open('images/headbotbottom.jpg','img1')" border=0><img src="images/headbotbottom.jpg" border=0 width="200" id=img1></a></center><p>
+
+In the picutre above you can see what I detailed above. Oh, and if your wondering, the googly eyes, remember what the A stands for in BEAM? Well, ok, they might not look that cool, but they let non-techie people know where the 'face' is. Also, it makes it look more like a head and gives it a bit of character ;).<p>
+
+The Photo-diodes are glued to the solid PP3 battery clip, then soldered to the PCB via a couple of white wires. The brains are all on a PCB. I would have prefered to free-form one but I didn't want to have to buy a DIL version of the 74AC240, but I could get free samples of the Surface Mount (SMT - Surface mount tehchnology) version, and since I'm still in school I could have a PCB made at school.<p>
+
+The PCB is about 25mm x 20mm so is pretty small. The capacitors are standard through the hole types soldered to the surface of the PCB. The capacitors are 0.47uF (labeled 474). It is then mounted on top of the servo and the wires soldered onto the surface.<p>
+
+<center>
+<a href="JavaScript:image_open('images/headpcb.jpg','img1')" border=0><img src="images/headpcb.jpg" border=0 width="200" id=img1></a></center><p>
+
+It tracks light fairly well and in dark conditions is swings round looking for more light. I could have added anti-dazzle resistors and dark resistors but I decided to keep the circuit as simple as possible.<p> 
+
+<center>
+<a href="JavaScript:image_open('images/headface.jpg','img1')" border=0><img src="images/headface.jpg" border=0 width="200" id=img1></a></center><p>
+
+In this picture you can see the main wiring, not the neatest but still not bad.<p>
+
+<center>
+<a href="JavaScript:image_open('images/headtrack.jpg','img1')" border=0><img src="images/headtrack.jpg" border=0 width="200" id=img1></a></center><p>
+
+Here you can see it tracking light pretty well, it is changing direction so fast it stays still!
+
+
+
+
+</body>
+</html>

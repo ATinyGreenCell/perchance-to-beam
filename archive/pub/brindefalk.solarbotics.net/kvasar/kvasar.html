@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<html>
+<head>
+<title>Kvasar</title>
+<meta name="generator" content="Namo WebEditor v3.0">
+</head>
+
+<body bgcolor="white" text="black" link="blue" vlink="purple" alink="red">
+
+<p align="center"><font face="Arial" size="6" color="#0080FF"><b><i>Kvasar dreammask</i></b></font></p>
+<p align="center"><font face="Arial" size="5" color="red">Project finished</font></p>
+<p align="center"><img src="fram.jpg" width="320" height="240" border="0"></p>
+<p><br>
+It has come to my attention that someone is selling these plans on Ebay. I am 
+NOT the seller. All information concerning this project can be found on these 
+pages free of charge. I would like if anyone who has seen or bought these plans 
+on Ebay could provide me with contact information for the seller. For the record, 
+the information and code on these pages are not in the public domain and is 
+copyrighted. Feel free to build your own device and improve on the design and 
+code, just do not charge money for it!!! <br></p>
+<p>If you have trouble finding the s4810/4826 you can use Sharp IS489 instead. 
+This part can be bought from <a href="http://www.digikey.com" target="_top">Digikey</a> 
+, part number is 425-1181-5-nd. If you use this sensor you also need <a href="kvfalt.zip">this</a> modified code for the PIC.</p>
+<p>Since it has been requested, I have added a english version of the source to the zipped source-package. Hack away...</p>
+<p><br>
+Kvasar is a lucid dream inducing device. I've long been interested in lucid 
+dreaming (clear, when you know you are dreaming, dreams) and one day when I 
+was surfing the net I came upon the website of the <a href="http://www.lucidity.com"
+ target="_top">Lucidity institute</a>. They offer a product called the <a href="http://www.lucidity.com/novadreamer.html"
+ target="_top">Novadreamer</a>, wich is pretty cool but hideously overpriced. 
+So I figured, why not make my own dreammask? I came up with this design with 
+a total material cost of about 15 euros, compared to a price of 250$ for the 
+novadreamer (they say that the money goes into research, so if you can afford 
+it, I guess it's a good way to support research into lucid dreaming). The heart 
+of the device is a <a href="http://www.microchip.com" target="_top">PIC16F84</a> 
+<a href="http://www.piclist.com" target="_top">microcontroller</a>, apart from 
+that there is only some discrete components and a <a href="http://www.hpk.co.jp/Eng/products/ssd/pdf/s4825_s4826_kpic1033e01.pdf"
+ target="_top">S4826</a> integrated photodetector. All problems I encountered 
+could be solved with some creative programming, done in the excellent language 
+<a href="http://www.voti.nl/jal/index.html" target="_top">JAL</a> by Wouter 
+van Ooijen. I used to do all my programming in assembler, but high level programming 
+is so much faster. Kvasar offers all the functions of the novadreamer, and then 
+some. If I ever feel up to it I might even write some companion software for 
+windows for keeping statistics.<br>
+Theory of operation is probably pretty similar to the novadreamer (I wouldn't 
+know, I've never seen one in real life...). An IR LED shines light on the eyelid 
+wich is detected by the photosensor. During REM sleep when most dreams take 
+place, there is a lot of eye movement, and when the device detects this it gives 
+a signal after an adjustable amount of time. You can set the number, intensity 
+and type (light/light and sound) of signal, the time between signals and the 
+time after eye-movement is detected that the signal is given. There is also 
+a dream-alarm function that can wake you after a set time after the signal is 
+given so that you can write down your dream. The device also saves the number 
+of signals given so you can see if you have to change the settings.<br>
+The dreammask use pulse-width modulation for the IR-LED so that you can still 
+use batteries that aren't completely fresh. This means that you should do a 
+calibration each time you use the device, but this only takes a couple of seconds 
+and is completely automatic, just push a button. The variable resistor needs 
+to be tuned to a proper level to give the IR-LED a good output, somewhere in 
+the 50-100 ohm range should do the trick. There is a test-mode so it shouldn't 
+be that hard to find a good setting. On a related note, the device will not 
+function properly if there are ambient (IR) lightsources! </p>
+<p>Close up of the sensors, S4810 on top, LED in the middle and IR-LED in bottom. 
+Placement of the sensor in respect to the IR-LED can be sensitive. I've found 
+that a vertical placement with a distance of about 1.0 cm between sensor and 
+LED works alright. On the right you can see the electronics, just small enough 
+to fit between the goggles. You might want to build it a little bigger, since 
+it can be a real pain to debug when you build it this compact.<br>
+<img src="sens.jpg" width="320" height="240" border="0"><img src="top.jpg" width="320"
+ height="240" border="0"> </p>
+<p>Here is the parts list if you want to make your own Kvasar: </p>
+<ul>
+    <p>Electrical components 
+</ul>
+<ul type="disc">
+    <li>1 * PIC16F84 
+    <li>1 * Socket for the PIC 
+    <li>1 * 2 AAA/R3 Battery holder 
+    <li>3 * Push buttons 
+    <li>1 * S4810 Photosensor 
+    <li>1 * Speaker (I used a cheap earphone) 
+    <li>2 * NPN transistors 
+    <li>3 * 3 mm LED 
+    <li>1 * 5 mm IR-LED 
+    <li>5 * 1k ohm resistor 
+    <li>3 * 150 ohm resistor 
+    <li>1 * 4.7k ohm resistor 
+    <li>5 * 1k ohm resistor 
+    <li>1 * 100 ohm variable resistor (the schematics says 1k since that was 
+    what I had, but it's not critical. A smaller value just makes it easier 
+    to tune it) 
+    <li>1 * switch 
+    <li>1 * 22 pF capacitor 
+    <li>Wire 
+    <li>Perf-board 
+    <p>Structural components 
+</ul>
+<ul type="disc">
+    <li>A mask of some kind, I used a sleep-mask of the kind you get on airplanes, 
+    but I guess you could sew your own... 
+    <li>Some way of mounting the sensor and LEDs in front of the eyes, I used 
+    cheap swimming googles 
+</ul>
+<p>The schematics<br>
+<img src="schem.png" width="520" height="462" border="0"> </p>
+<p>Here is the <a href="source.ZIP">source-code</a>, HEX, ASM and JAL files. 
+Note: program the PIC with RC-osc and the watchdog-timer enabled! </p>
+<p>And here is the <a href="man.txt">operating manual</a>, txt file </p>
+<p>If you need a primer on <a href="http://www.solarbotics.net/library/techniques/default.htm"
+ target="_top">basic electronic skills</a> I can highly recommend <a href="http://www.solarbotics.net"
+ target="_top">this site</a>. It's actually a site about a robotic design philosophy 
+that in my opinion is one of the best ways to learn about electronics. </p>
+<p>Here is the <a href="http://www.ek-p.de/electronics/mppp30/index.htm" target="_top">programmer</a> 
+I'm using (external link to <a href="http://www.ek-p.de/" target="_top">Ek projects</a>, 
+in german but not that hard to understand) </p>
+Or, if you have trouble reading german, or want another design, <a href="http://www.techfreakz.org/oldstuff/picb.html">here</a> is another programmer. It has fewer components, but requires a voltage regulator.
+<p>Feel free to <a href="mailto:brindefalk@&#8230;">mail me</a> if you have 
+any questions. </p>
+<p>This device is released as &quot;e-mailware&quot;. I'd really like to know 
+if you build it and how it works, so send me a mail! </p>
+</body>
+
+</html>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,150 @@
+<html>
+<head>
+<title>BeamLabs - Symet</title>
+
+<LINK REL=stylesheet HREF="stylesheet.css" TYPE="text/css">
+
+<script language = javascript>
+function image_open(image_loc,img)
+{
+  HTML = "<html><style>body{margin:0px 0px 0px 0px}</style><body onBlur='top.close()'><img src='"+ image_loc +"' border=0 name=load_image onLoad='window.resizeTo(document.load_image.width+10,document.load_image.height+30)'></body></html>";
+  popupImage = window.open('','_blank','toolbar=no,scrollbars=no');
+  popupImage.document.open();
+  popupImage.document.write(HTML);
+  popupImage.document.close();
+  obj_img = document.getElementById(img);
+  obj_img.src= obj_img.src;
+}
+</script>
+
+</head>
+
+
+<body background="images/designRow6xCol5.jpg">
+
+<center><b>Symet</b></center>
+
+This page is a simple tutorial and intoroduction to a simple BEAM robot. Click the photos for a bigger picture. (sorry, some of them are a bit blurry, but you can make out what is what)<p>
+
+The Symet is a simple solar powered robot that pops around on a motor. Three or four storage capacitors are placed around the body of the motor which allow the symet to scoot around, and when it hits something, it changes direction.<p>
+
+This happens because the motor shaft is below the capacitors, so at any one time only two capacitors are resting on the ground at once. Then when it hits something it will rock onto another capacitor and go in a new direction. This is the mechanics part of BEAM comes in. Because with only one motor and no sensors you can still build a robot that can navigate around obstacles!<p>
+
+At the heart of the Symet is the solar engine<p>
+
+
+<b>The Solar Engine</b><p>
+
+The electricity a solar cell generates is rarely enough to drive a motor, so we need to store the electricity then decide when to dump the current onto the motor. This circuit is called a solar engine. The circuit is shown below:<p>
+
+<center>
+<a href="JavaScript:image_open('images/fledcircuit.jpg','img1')" border=0><img src="images/fledcircuit.jpg" border=0 width="200" id=img1></a></center><p>
+
+This circuit works by charging the capacitors then using the Flashing LED (FLED) it decides when to power the motor. I won't go into how it works since this is outside the scope of this tutorial. There are many circuits that can do this, some more efficient than others. The FLED Solarengine is fairly efficient and unlike some other circuits it uses easily available parts.<p>
+
+The trigger voltage of the circuit depends on your motor and the FLED. A red FLED generally triggers at around 2.6V and a green one triggers at 3V. I suggest you buy both and experiment.<p>
+
+
+<b>The Components</b><p>
+
+Ok, now you need to gather your parts:<p>
+
+1x Solar cell - You could use the ones from calculators or you could buy one from one of the places listed at the end of the article. It should be able to generate at least 2.5V. Any less and it will take ages to charge.<p>
+
+3x 1000uF Capacitors - these will be used to store the energy and also to create a frame for your Symet. Voltage rating doesn't really matter here, since the circuit will trigger at about 2.4V. But remember, the larger voltage caps are generally bigger in physical size.<p>
+
+1x Motor - this should be a small flat pancake motor, the flatter the better, since it needs to be efficient. A way to test efficiency is to spin the motor and listen for the bumps. The quieter the bumps the more efficient the motor.<p>
+
+1x FLED - Any colour, this isn't really that critical<p>
+
+1x 2N3904 NPN Transistor - this is used to switch power to the motor, you could replace it with a similar transistor, but if you're unsure just stick to the 3904.<p>
+
+1x 2N3906 PNP Transistor - Used to trigger the solar engine. Same as above.<p>
+
+1-10K resistor - This is used to latch the circuit on to keep the motor going. You'll need to experiment with the values to see what value works best with your parts.<p>
+
+
+<b>The Tutorial</b><p>
+
+Ok, breadboard your parts to check they all work together. They do? Good, move onto the next bit. They don't? Go back and check the connections, then check your parts.<p>
+
+
+<b>Part 1 - The Body</b><p>
+
+The Symet consists of three capacitors placed around the motor body with a outer ring to help it tip over when it hits something. The most used method is to solder the "-" (with the stripe) of the capacitor to the motor body, making the motor negative. Then make a loop from the other "+" side giving you somewhere to connect the positive.<p>
+
+I suggest you get some blu-tak (brilliant stuff) and play about with the posotion of the capacitors, you'll also need to find something to use as a gripper or little wheel. I'm just using a little doo-dad I found in my bits drawer.<p>
+
+<center>
+<a href="JavaScript:image_open('images/body.jpg','img1')" border=0><img src="images/body.jpg" border=0 width="200" id=img1></a></center><p>
+
+That is mine. I have used some brass rod to make the ring and I have soldered the other side of the capacitors to the motor body.<p>
+
+You should experiment getting it to tip over and getting it to look cool. Maybe you could do a search on the net and look at other peoples Symets to see how they have made the body.<p>
+
+Next is the electronics.<p>
+
+
+<b>The Brains</b><p>
+
+We are going to free form our circuit, that means we don't have to use a PCB and it takes up less space.<p>
+
+Firstly we need to bend a few transistor legs. This is very hard to describe so I will be relying on the photos.<p>
+
+Bend the legs of the 04 like below.<p>
+
+<center>
+<a href="JavaScript:image_open('images/bent04.jpg','img1')" border=0><img src="images/bent04.jpg" border=0 width="200" id=img1></a></center><p>
+
+With the round bit facing down and the pins going right, the furthest back pin bends 90° up. The pin closest to you bends 90° toward you.<p>
+
+Now bend the 06 as below:<p>
+
+<center>
+<a href="JavaScript:image_open('images/bent06.jpg','img1')" border=0><img src="images/bent06.jpg" border=0 width="200" id=img1></a></center><p>
+
+Arrange it as before, the middle pin goes 90° up, and the pin closest to you goes 90° toward you.<p>
+
+Now we need to solder them together. We connect the two pins we didn't bend. First put a blob of solder on one of the legs and melt it while holding the other transistor leg over it. Remove your soldering iron et voila! It should look like below:<p>
+
+<center>
+<a href="JavaScript:image_open('images/step1.jpg','img1')" border=0><img src="images/step1.jpg" border=0 width="200" id=img1></a></center><p>
+
+Next we need to solder the resistor between the two legs sticking up in the air. This is easyer if you put a bit of solder on each transistor leg then melt it and place the resistor on it. This will hold the resistor but not strongly, so you'll have to add more solder on once it's in place.<p>
+
+<center>
+<a href="JavaScript:image_open('images/step2.jpg','img1')" border=0><img src="images/step2.jpg" border=0 width="200" id=img1></a></center><p>
+
+You can also clip the lead of the 04 once the resistor is in place.<p>
+
+<center>
+<a href="JavaScript:image_open('images/step3.jpg','img1')" border=0><img src="images/step3.jpg" border=0 width="200" id=img1></a></center><p>
+
+Now we need to solder the LED in place. Then negative (with the flat bit) goes onto the bent out leg of the 04 and the positive to the side of the resistor we didn't clip. You can now clip that leg. You will notice my LED is black. This is because some LEDs are sensitive to light and so the circuit may lockup and stop working. So you'll need to cover your FLED with some black tape.<p>
+
+Once you have the brains you can add it to the body.<p>
+
+<center>
+<a href="JavaScript:image_open('images/bodyncct.jpg','img1')" border=0><img src="images/bodyncct.jpg" border=0 width="200" id=img1></a></center><p>
+
+
+<b>Adding the two together</b><p>
+
+We need to attach the circuit to the body. You might want to glue it on, but the strength of the solder joints will probably be enough. The sticking out leg of the 04 should be soldered to the motor body, since this is the negative connection.<p>
+
+<center>
+<a href="JavaScript:image_open('images/connect1.jpg','img1')" border=0><img src="images/connect1.jpg" border=0 width="200" id=img1></a></center><p>
+
+Then the sticking out leg of the 06 should be soldered to the ring, since this is positive.<p>
+
+Now time to connect the motor. On side should go to the ring and the other to the 04 side of the resistor.<p>
+
+Now, stick the Solar Cell down (Blu-tak is good), the positive wire should go to the ring, and the negative gets soldered to the motor body. Put it under a light and it should pop along. If not check your connections for dodgy joints.<p>
+
+<center>
+<a href="JavaScript:image_open('images/complete.jpg','img1')" border=0><img src="images/complete.jpg" border=0 width="200" id=img1></a></center><p>
+
+There you go, a simple introduction to BEAM robotics<p>
+
+
+</body></html>

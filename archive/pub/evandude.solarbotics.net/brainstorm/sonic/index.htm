@@ -1,0 +1,156 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Language" content="en-us">
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>New Page 1</title>
+</head>
+
+<body background="../../pcbbackgrounddark.jpg" bgproperties="fixed">
+
+<p align="center"><b><font color="#FFFF00" size="6">Sonic Robot Communication
+Project</font></b></p>
+<p align="center"><font color="#FFFF00">Okay, here's a start: this is a circuit
+I drew up while I was sitting in a study hall at school, incredibly bored, just
+brainstorming!</font></p>
+<p align="center"><font color="#FFFF00">This circuit is a circuit to allow
+control of a robot's behavior with simple tones.&nbsp; This idea sprang off as a
+tangent from the BEAM ecosystem project floating around a while back.</font></p>
+<p align="center"><font color="#FFFF00">The intended use is for the robot to
+carry this circuit, and have the outputs go to enables on various pieces of
+circuitry.&nbsp; A hive or a master robot would carry the tone generator
+circuit, to control the slave robot's behavior.&nbsp; </font></p>
+<p align="center"><font color="#FFFF00">Such outputs could include circuits that
+maneuver the robot to search for food, or return to the hive, etc.</font></p>
+<p align="center"><font color="#FFFF00">Anyway, without further adieux....</font></p>
+<p align="center"><img border="0" src="sound_control_circuit.jpg" width="447" height="407"></p>
+<p align="center"><font color="#FFFF00">Obviously, this is not a full circuit
+diagram, just a block diagram to show the operation.&nbsp; Each one of these
+nodes is a simple thing to build; see below for the circuits for each node.</font></p>
+<p align="center"><font color="#FFFF00">A little explanation:</font></p>
+<p align="center"><font color="#FFFF00">The tone detect circuit output goes HIGH
+when a proper tone is detected, this will probably detect a certain sound
+frequency, so as to minimize accidental trips by environmental noise.</font></p>
+<p align="center"><font color="#FFFF00">The first neuron is an Nu neuron, which
+creates a delay, so the tone has to exist for a certain time before the circuit
+starts up.&nbsp; This synchronizes the robot with the sound, so it has time to
+stop moving, etc. and just pay attention to the commands.&nbsp; </font></p>
+<p align="center"><font color="#FFFF00">The next neuron outputs to the next four
+neurons that form the receiving circuit.&nbsp; It also outputs to the RESET
+inputs of the data latches, which resets their outputs, so they are clear to
+accept new data.&nbsp; Any circuits that should be stopped while the circuit is
+receiving (IE-motor drivers) should be turned off when this neuron's output is
+active.&nbsp; </font></p>
+<p align="center"><font color="#FFFF00">From there, it is just a string of Nv
+neurons, like a microcore, but not looped.&nbsp; As each neuron is ON, the
+output is ORed with the output from the tone decoder, and the output of the OR goes to a 1 bit data latch, so the momentary output is stored.&nbsp;
+Why an OR and not an AND? well, the Nv neurons are active LOW, and with the tone
+decoder output inverted, we want the output to be active only when BOTH the Nv
+and Tone decoder output are LOW, and OR is the only gate that satisfies this;
+AND gates rely on both inputs being HIGH to go active.&nbsp; With this
+combination, with a transmitter that has the same timing, you have a rather odd
+little serial data transmission system, with parallel outputs.&nbsp; </font></p>
+<p align="center"><font color="#FFFF00">As you can probably see, each of the
+four output stages is identical, and all just strung together; because of this,
+you can add or subtract stages very easily to get the desired number of
+outputs.&nbsp; (each pair of one Nv, &amp; gate, and Latch is one stage... add
+or remove as needed)<br>
+I just used 4 stages because with the Nu and 5 Nv neurons, it would use one full
+74HCT14 chip for the neurons themselves. </font></p>
+<p align="center"><font color="#FFFF00">You can probably use any 74**14 chip...
+IE-ALS, HC, HCT, etc.&nbsp; I just used an HCT, because that's what I had in my
+parts bin.&nbsp;</font></p>
+<p align="center"><font color="#FFFF00">Rather than throw all the circuitry in
+one huge image, I decided to show each node's circuitry individually; this makes
+it easier to follow, and it allows for changes to the node circuitry.</font></p>
+<p align="center"><font color="#FFFF00">Since radio shack where I live no longer
+has OR gate IC's, or acceptable latch IC's, I had to make these parts out of
+discrete components.&nbsp;</font></p>
+<hr>
+<p align="center"><font color="#FFFF00" size="4"><u><b>Not available yet:</b></u></font></p>
+<p align="center"><font color="#FFFF00" size="4">Tone decoder circuit</font></p>
+<p align="center"><font color="#FFFF00">This circuit will be built using an
+NE567 tone decoder IC... I have a book with acceptable circuits in it, but I
+haven't decided what frequency to use for the sound.&nbsp; First, I need to find
+out what kind of frequencies the speakers and microphones I have function best
+at.</font></p>
+<hr>
+<p align="center"><font color="#FFFF00" size="4"><b><u>Circuit #1:</u></b></font></p>
+<p align="center"><font color="#FFFF00" size="4"><b>Inverter</b></font></p>
+<p align="center"><img border="0" src="discrete_inverter.jpg" width="241" height="232"></p>
+<p align="center"><font color="#FFFF00">Status of this circuit: Tested, works.</font></p>
+<p align="center"><font color="#FFFF00">Here is the inverter used just after the
+tone decoder circuit.&nbsp; You could probably use one of the inverters from the
+74HCT14, if you have any that are unused.</font></p>
+<hr>
+<p align="center"><font color="#FFFF00" size="4"><b><u>Circuit #2:</u></b></font></p>
+<p align="center"><font color="#FFFF00" size="4"><b>Startup circuit</b></font></p>
+<p align="center"><img border="0" src="startup_circuit_v2.jpg" width="827" height="337"></p>
+<p align="center"><font color="#FFFF00">Status of this circuit: Tested, working</font></p>
+<p align="center"><font color="#FFFF00">Note that the input is active HIGH to
+take input from the tone decoder, but the output is active HIGH.&nbsp;&nbsp;</font></p>
+<p align="center"><font color="#FFFF00">This circuit was originally an Nu and an
+Nv.&nbsp; However, due to my lack of experience with them, my design failed...
+But I made this one up, and it works.&nbsp; It uses three Nu's.</font></p>
+<p align="center"><font color="#FFFF00">For those of you who like this sort of
+thing:</font></p>
+<p align="center"><img border="0" src="startup_circuit_logic.jpg" width="355" height="87"><br>
+<font color="#FFFF00">Each vertical line represents one second</font></p>
+<p align="center"><font color="#FFFF00">During second 4, the input goes high for
+only a second; probably a misfire from background noise.&nbsp; The output stays
+HIGH, or inactive.&nbsp; Only when the input has been high for about 2.5 seconds
+does the output change.&nbsp; It will stay LOW as long as the input is
+active.&nbsp; When the input is released, the output remains active for about
+3/4 of a second, then goes inactive again.&nbsp; I didn't put that feature in
+for any reason, but when I tried to cut the turnoff delay down, the output
+refused to stay on when the input was active, so, oh well.</font></p>
+<p align="center"><font color="#FFFF00">It's really not as complicated as it
+looks; it would take well to being free-formed, and it takes up one side of a
+74HCT14 chip, leaving the other side, with three inverters, left free.</font></p>
+<hr>
+<p align="center"><font color="#FFFF00" size="4"><b><u>Circuit #3:</u></b></font></p>
+<p align="center"><font color="#FFFF00" size="4"><b>Nv neuron</b></font></p>
+<p align="center"><img border="0" src="Nv.jpg" width="298" height="176"></p>
+<p align="center"><font color="#FFFF00">Status of this circuit: Untested, but
+known to work.</font></p>
+<hr>
+<p align="center"><font color="#FFFF00" size="4"><b><u>Circuit #4:</u></b></font></p>
+<p align="center"><font color="#FFFF00" size="4"><b>OR gate</b></font></p>
+<p align="center"><img border="0" src="discrete_OR.jpg" width="373" height="337"></p>
+<p align="center"><font color="#FFFF00">Status of this circuit: Tested, works.</font></p>
+<p align="center"><font color="#FFFF00">This is the discrete version of the OR
+gate.&nbsp; You could also use an OR gate from an IC, if you have one.</font></p>
+<hr>
+<p align="center"><font color="#FFFF00" size="4"><b><u>Circuit #5:</u></b></font></p>
+<p align="center"><font color="#FFFF00" size="4"><b>RS Latch</b></font></p>
+<p align="center"><img border="0" src="discrete_RS_latch.jpg" width="433" height="412"></p>
+<p align="center"><font color="#FFFF00">Status of this circuit: Tested, works!;</font><br>
+<font color="#FFFF00">(the on voltage across the LED is 1.85 volts, off is 1.5
+volts, I wasn't sure that that would be able to switch the transistor on and
+off, but it works)</font></p>
+<p align="center"><font color="#FFFF00">And, finally, here is the latch.&nbsp;
+Well, it's actually a Flip-Flop, if you want to get technical; but I have it set
+up as a Latch.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This type of latch is called an RS latch, for Reset/Set.&nbsp; when the SET line
+is pulled low, the right transistor turns and stays on, and vice versa for the
+RESET line.</font></p>
+<hr>
+<p align="center"><font color="#FFFF00">In case you're wondering, The LED is
+there not only to give a visual indication of when the latch is in the OFF
+state, but also to keep Vcc from being shorted directly to ground by the left
+transistor when the latch is OFF, which would be a very bad thing, unless you
+like exploding batteries and/or transistors.&nbsp; You can put another LED
+before the other 470 ohm resistor to give an indication of when the latch is ON,
+if you want...&nbsp;</font></p>
+<p align="center">&nbsp;</p>
+<p align="center"><font color="#FFFF00">If you need any help understanding this
+circuit, or want to contribute to the idea, or whatever, click on the CONTACT
+button on the menu and send me an email.</font></p>
+<p align="center"><font color="#FFFF00">thx,</font></p>
+
+<p align="center"><font color="#FFFF00">evandude</font></p>
+
+</body>
+
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <title>Take it learn it and bring your problems we will solve it...</title>
+</head>
+<body bgcolor="#FFFFFF">
+<b style="color: rgb(255, 204, 102);">Tutorials from custom members are welcomed 
+cmansstudios@&#8230; and will get their place over here.</b> 
+<hr> 
+<p><b><font size="4">Thursday, December 16, 2004</font></b></p>
+<p align="center"><b><font size="4">EXEC System Call Internals</font></b></p>
+<p><b><br>
+</b>Linux System offers exec() system call in 6 flavors for overwriting the 
+current process with a new process at no extra cost of new child process being 
+created.<br>
+They are,<br>
+execl,execv,execlp,execvp,execle,execve<br>
+<br>
+* Although wee have six of those flavors only one among them<br>
+int execve(const char *pathname,char *argv[],char *env[]);<br>
+is being implemented as a real system call at the kernel level. The remaining 
+five things form the library functions which pack their arguments in form that 
+execve() supports and make a call, the return values from the system call to 
+library functions are posted back.<br>
+<br>
+* The executable file formats supported by Linux are lot based on the vendors 
+issue. The common file format among the Linux Distribution vendors are<br>
+1.) ELF -- Executable Linkable File Format<br>
+2.) COFF -- Common Object File Format<br>
+* There is also a support for bash script files also in the BSD based versions.<br>
+* The kernel when it sees that first two characters of the file begins with '#!' 
+it assumes that it is a script.<br>
+* The file is not directly loaded, but instead passed to the interpreter for 
+processing.</p>
+<p align="right"><b>GunaSekaran. R</b></p>
+<hr> <span style="font-weight: bold;">Wednesday, December 15, 2004<br>
+</span>
+<div style="text-align: center;"><big><span style="font-weight: bold;">Linux
+and Threads</span></big>
+<br>
+</div>
+&nbsp;<br>
+Thread Basic Definition :<br>
+------------------------------- <br>
+* An independent sequence of events within same process. The same code of
+program run in different order of sequence &nbsp;&nbsp;&nbsp; with PC
+register holding different values.
+<br>
+* May run in parallel or giving an illusion to be parallel in
+unprocessed environment.
+<br>
+* All threads operate on the same data.
+<br>
+* Otherwise called as light-weight components, so no context switch
+latency.
+<br>
+* Two kinds of implementation,
+<br>
+&nbsp;&nbsp;&nbsp; 1.) Kernel Managed
+<br>
+&nbsp;&nbsp;&nbsp; 2.) Process Managed
+<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; * Kernel doesn't know
+<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; * managed with process by library
+routines and signals customized.
+<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; * mapped onto kernels uni-threads
+of kernel.
+<br>
+Linux Implementation :<br>
+----------------------------- <br>
+&nbsp;&nbsp;&nbsp; * Kernel doesn't brings any full support
+<br>
+&nbsp;&nbsp;&nbsp; * via POSIX Threads(PThread) library support is
+provided.
+<br>
+&nbsp;&nbsp;&nbsp; * So, process level management.
+<br>
+&nbsp;&nbsp;&nbsp; * But normally the block of a thread by a system
+call may block the whoole process/other threads.&nbsp;&nbsp; A little
+support &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; from
+kernel may avoid this.
+<br>
+Linux way of support :
+<br>
+* Clone/Fork System calls
+<br>
+* Clone only creates another task without copying address space&nbsp;
+as like fork does.
+<br>
+&nbsp; Until now no POSIX thread interface based on clone().
+<br>
+fork/clone internally differs in implementation by the way of calling.
+<br>
+<div style="text-align: right;"><span style="font-weight: bold;">GunaSekaran.
+R</span>
+<br>
+</div>
+<br>
+<hr> <left><b>Friday, December 10, 2004</b></left>
+<center>
+<h3>New on Redhat Fedora Core 3 Kernel-2.6.9-1.667</h3>
+</center>
+<div style="text-align: justify;">* 32-bit UID support is now in place.<br>
+GCC 3.4<br>
+Desktop Environments<br>
+	* GNOME 2.8<br>
+	* XFCE 4.0 (Light Weight Environment)<br>
+	* KDE 3.3<br>
+SELinux <br>
+	This includes a new "targeted" policy that monitors specific daemons
+with less intrusion than the <br>
+	strict policy in use before. This policy is enabled by default Indic
+language support<br>
+Firefox and Mozilla can be enabled with pango rendering support, which
+enables many text layout features, including the rendering of CTL
+(Complex Text Layout) such as Indic languages. To enable this, set the
+following environment variable when running Firefox or Mozilla:<br>
+	MOZ_ENABLE_PANGO=1<br>
+Kernel and e2fsprogs support for online growing of ext3 file systems<br>
+<br>
+Various desktop-related features, including, but not limited to:<br>
+	Remote desktops using VNC<br>
+	Printing improvements<br>
+	Evolution 2.0<br>
+<br>
+VMware WS 4.5.2 is known to work on Fedora Core 3 after the following
+workarounds are used:<br>
+	You must upgrade the kernel modules and configuration using the
+unofficial vmware-any-any-* toolkit available from:<br>
+	After vmware-config.pl is run and the VMware modules are loaded, the
+following command creates the /sys/class/* nodes needed for udev:<br>
+	cp -rp /dev/vm* /etc/udev/devices/<br>
+<br>
+Networking<br>
+==========<br>
+</div>
+<pre><br></pre>
+<div style="text-align: justify;">General changes<br>
+---------------<br>
+<br>
+If you have advanced network configuration needs, you should probably<br>
+consider using the network tools from ip-route2.<br>
+<br>
+Packet Filter / NAT<br>
+-------------------<br>
+The packet filtering and NAT code uses the same tools like the previous
+2.4.x<br>
+kernel series (iptables).  It still includes backwards-compatibility
+modules<br>
+for 2.2.x-style ipchains and 2.0.x-style ipfwadm.<br>
+<br>
+PPP<br>
+---<br>
+<br>
+The PPP driver has been restructured to support multilink and to<br>
+enable it to operate over diverse media layers.  If you use PPP,<br>
+upgrade pppd to at least 2.4.0.<br>
+<br>
+If you are not using devfs, you must have the device file /dev/ppp<br>
+which can be made by:<br>
+<br>
+mknod /dev/ppp c 108 0<br>
+<br>
+as root.<br>
+<br>
+If you use devfsd and build ppp support as modules, you will need<br>
+the following in your /etc/devfsd.conf file:<br>
+<br>
+LOOKUP	PPP	MODLOAD<br>
+<br>
+Isdn4k-utils<br>
+------------<br>
+<br>
+Due to changes in the length of the phone number field, isdn4k-utils<br>
+needs to be recompiled or (preferably) upgraded.<br>
+<br>
+NFS-utils<br>
+---------<br>
+</div>
+<pre><br></pre>
+<div style="text-align: left;">In 2.4 and earlier kernels, the nfs
+server needed to know about any<br>
+client that expected to be able to access files via NFS.  This<br>
+information would be given to the kernel by "mountd" when the client<br>
+mounted the filesystem, or by "exportfs" at system startup.  exportfs<br>
+would take information about active clients from /var/lib/nfs/rmtab.<br>
+<br>
+This approach is quite fragile as it depends on rmtab being correct<br>
+which is not always easy, particularly when trying to implement<br>
+fail-over.  Even when the system is working well, rmtab suffers from<br>
+getting lots of old entries that never get removed.<br>
+</div>
+<pre><br></pre>
+<div style="text-align: justify;">With 2.6 we have the option of having
+the kernel tell mountd when it<br>
+gets a request from an unknown host, and mountd can give appropriate<br>
+export information to the kernel.  This removes the dependency on<br>
+rmtab and means that the kernel only needs to know about currently<br>
+active clients.<br>
+<br>
+To enable this new functionality, you need to:<br>
+<br>
+mount -t nfsd nfsd /proc/fs/nfs<br>
+<br>
+before running exportfs or mountd.  It is recommended that all NFS<br>
+services be protected from the internet-at-large by a firewall where<br>
+that is possible.</div>
+<pre></pre>
+<div style="text-align: right;"><span style="font-weight: bold;">GunaSekaran.
+R</span><br>
+</div>
+</body>
+</html>
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

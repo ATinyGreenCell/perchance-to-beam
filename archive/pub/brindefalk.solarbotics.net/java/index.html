@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Parsimony</title>
+</head>
+
+<body bgcolor="#eeffff" link="#330066" vlink="#330066">
+
+<a name="top"></a>
+
+<center><big><b>Parsimony and Stepwise Addition - Constructing trees</b></big></center>
+
+<p>
+<center><a href="#top">What is this?</a> <a href="#applet">Java-applet</a> <a href="#links">Do you want to know more?</a> <a href="#ref">References</a></center><p>
+<b>Introduction</b><br>
+When comparing relationships between different organisms it is common to use a tree-structure to illustrate the relationships. But how do you make the threes? The basics are pretty simple, organisms (or whatever you are looking at, for example sequences etc.) should be grouped so that a certain criterion is met. There are several criterions one can choose to use, one of the simplest is parsimony. When using parsimony the best tree is the one with the lowest <i>length</i>. The length is measure of how many changes must take place to give the tree we are looking at, if all the groups in the tree have a common ancestor. We can as an example imagine the simplest possible tree:
+<p>
+TATA--------------TAGA
+<p>
+It is easy to understand that one change (at least) must have taken place to cause to two different sequences. so this tree has length=1. <br>
+Now we have a method to check how "good" our trees are, but how do you actually make the tree when thay are more complicated than our simple example? One way is to simply construct every possible tree and calculate the length, but this quickly becomes a time-consuming task even with fast computers. There are several methods one can use to speed up the process, these methods usualy proceed in two steps:<br>
+
+<ol>
+<li>Construct an initial tree (or possibly a number)</li>
+<li>Try to find the best tree by moving branches and subtrees</li>
+</ol>
+There are several methods one can use to build the initial tree, for example:
+<ul>
+<li>Star decomposition</li>
+<li>Stepwise addition</li>
+<li>Random tree</li>
+</ul>
+There are also a number of methods used for improving the initial tree, in order of least to most computational intense and time-consuming:
+<ul>
+<li>Nearest Neighbour Interchange, NNI</li>
+<li>Subtree Pruning and and Regrafting, SPR</li>
+<li>Tree bisection and reconnection, TBR</li>
+</ul>
+
+However, one must be aware that constructing trees is a so called 'NP-complete' problem, which means that there is no way to be sure that you have the best tree unless you check them all. The reason for this is the "greedy" nature of these algorithms. A usefull analogy is a climber on a mountain in fog. As long as he always climbs upwards, he will end up on a top, but there is no way to be sure that it is the <i>highest</i> top in the range!<p>
+This is a picture explaining the terminology used in this excersise. Notice that these two pictures are of the same tree!br>
+<img src="t1.gif" width="300" height="200" alt="A tree" border="0">
+<img src="t2.gif" width="300" height="200" alt="This is the same tree" border="0"><p>
+In this excercise we are going to look at how one can use stepwise addition to construct an initial tree.<p>
+<a href="#top">Back to top</a><p>
+<a name="applet"><b>Java-Applet</b></a><br>
+This is an illustrational Java-applet. Janne!!! Den här är uppenbarligen inte klar! Skall försöka få upp någonting så snart det går, vilket troligen inte blir förrän i natt, om ens då... C'est la vie...</a><p>
+
+<APPLET CODE="t2.class" WIDTH=500 HEIGHT=500>If you can read this your browser isn't Java-capable. Visit <a href="http://java.sun.com" name="Java at Sun">Java at Sun</a> </APPLET><p>
+<a href="t2.java" name="Source">Take a look at the source-code</a><p>
+<b>Method</b><br>
+When computing the tree-length automatically, you use an algorith that makes two passes. Only the first pass is necessary if you are only interested in the minimum length of the tree. The second step will also assign optimal reconstructions to the internal nodes. This is what we get:
+<ul>
+<li>First pass
+<ol>
+<li>Visit each terminal node and assign a state set. Set tree length to 0.</li>
+<li>Visit an internal node for which the state set has not yet been defined but for which the state sets of its two descendants have been defined. If there is a similarity between the two descendant-sets, let the set for the internal node be the similarity. If there is no similarity, let the set be either of the two descendant sets and increase the tree-length.</li>
+<li>If the internal node is the basal fork, go to step four, if not go back to step two and pick another internal node.</li>
+<li>If the state of the terminal root node is different to the internal node, increase tree length with one.</li>
+</ol>
+</li>
+<li>
+Second pass
+<ol>
+<li>Visit an internal node for which an optimal character matrix has not yet benn assigned, but for which this assigment has been done for its immediate ancestor. </li>
+<li>If the matrix of the ancestor is contained in the set assigned to the node in the first pass assign the matrix of the ancestor to the set. If not, assign any state from the first pass to the matrix. </li>
+<li>If all internal nodes have been visited stop. If not, return to step 1.</li>
+</ol>
+</li>
+</ul>
+
+
+
+<p>
+<a href="#top">Back to top</a><p>
+<b>Links and info</b><br>
+<a name="links">Some links if you wish to know more:</a><p>
+<a href="http://artedi.ebc.uu.se/course/bioinfo/Phylogeny/index.html" name="Phylogenetic Inference">Phylogenetic Inference</a>
+<p>
+<a href="#top">Back to top</a><p>
+<a name="ref"><b>References</b></a><br>
+<i>Tree selection criteria, Bioinformatics 10p, Tholleson M. Uppsala University</i>
+<p>
+
+<A HREF="http://www.anybrowser.org/campaign/"> <IMG SRC="anyb09.png" WIDTH="100" HEIGHT="30" ALT="Viewable With Any Browser" BORDER="0"></A><p>
+NBS Software<br>
+<A HREF="nbs.html"><IMG SRC="nblog2.gif" WIDTH=120 HEIGHT=30 BORDER=0 ALT="NBS" BORDER="0"></A>
+<BR>
+<br>
+</body>
+</html>
