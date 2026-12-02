@@ -70,6 +70,7 @@ archives.
 tools/mirror.sh start      # resumable; safe to stop and restart
 tools/mirror.sh status
 tools/mirror.sh stop
+tools/mirror.sh install    # run it as a service that also starts at boot (uninstall undoes it)
 ```
 
 Measurement showed the Internet Archive permits about **two concurrent
@@ -80,10 +81,14 @@ a file a second — roughly 30,000 a day — so it is a multi-day job. **Please 
 not raise the concurrency**, and pause the mirror (or run it with `--workers 1`)
 while anything else is querying archive.org, such as `wb_enumerate.py`.
 
-Where a systemd user manager is available, `start` runs the crawler as a
-transient user unit (`beam-mirror`), so it keeps going after the terminal that
-launched it closes. It does not survive a reboot: run `start` again and it
-resumes.
+Where a systemd user manager is available, `start` runs the crawler as a user
+unit (`beam-mirror`), so it keeps going after the terminal that launched it
+closes. On its own it doesn't survive a reboot: run `start` again and it
+resumes. `install` makes it a service that does. At boot it waits for the
+network, then carries on with the arguments `start` was last given. A crash
+is retried five minutes later, and `stop` keeps it stopped, across reboots
+too, until the next `start`. To start at boot before anyone logs in, it needs
+lingering (`loginctl enable-linger`).
 
 Because an interrupted mirror should still be a readable archive, it fetches
 text and PDFs before images, and the canonical reference sites before the long
