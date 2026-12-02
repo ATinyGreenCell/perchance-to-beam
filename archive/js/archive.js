@@ -57,7 +57,10 @@ export async function search(q, limit = 80) {
     // exact term, plus simple prefix expansion so "neuron" finds "neurons"
     const keys = shard[t] ? [t] : Object.keys(shard).filter(k => k.startsWith(t)).slice(0, 12);
     for (const k of keys) {
-      const [idf, flat] = shard[k];
+      // The index stores each term's document frequency rather than its idf,
+      // so that adding pages doesn't change every entry in it.
+      const [df, flat] = shard[k];
+      const idf = Math.log(1 + meta.ndocs / Math.max(df, 1));
       const weight = idf * (k === t ? 1 : 0.6);
       for (let i = 0; i < flat.length; i += 2) {
         const did = flat[i], tf = flat[i + 1];

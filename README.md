@@ -59,7 +59,10 @@ Wayback Machine faithfully archived. The filter keys on filename shape *combined
 with* the absence of any capture before 2010, so a real page from the heyday
 cannot be caught by it.
 
-What is left — 76,977 URLs across the BEAM web — is the mirror target.
+What is left is the mirror target: 76,977 URLs across the BEAM web, and
+90,209 since a second search on 1 December 2026, following the links inside
+the pages already mirrored, turned up 110 more sites and the BEAM mailing-list
+archives.
 
 ### Running the mirror
 
@@ -100,6 +103,32 @@ with no mirrored files present: the viewer then shows the Wayback Machine's own
 capture of the page instead of the local copy. To publish a subset,
 `git add -f archive/raw/<host>` and rebuild; `data/archive/published.json`
 tells the viewer which hosts this copy of the site carries.
+
+### Keeping the published site current
+
+```sh
+tools/refresh.sh run         # rebuild, check, commit the generated files, push
+tools/refresh.sh install     # ...every six hours, from a systemd user timer
+tools/refresh.sh status      # the timer, and what its last runs did
+tools/refresh.sh uninstall
+```
+
+A refresh runs the three builders above, re-exports the URL catalogue if a
+discovery run has added URLs, and checks the new index with
+`tools/check_index.mjs` (every file parses, the index hasn't shrunk, and the
+search page's own code finds things in it). Then it commits the generated files
+to `main` and pushes, and the site fills in as the mirror does.
+
+It publishes nothing else. It stands aside, and logs why in `data/refresh.log`,
+whenever `main` isn't checked out, another tracked file has uncommitted
+changes, or `main` has commits of yours that aren't on GitHub yet. It won't
+push a commit whose email isn't a GitHub no-reply address. A failed run shows
+a desktop notification.
+
+Each page keeps its number in the index from one build to the next, and the
+index stores document frequencies rather than idf weights, so a refresh adds
+to the index files instead of rewriting them. The repository's history grows
+by roughly what the mirror added, not by a fresh copy of the index each time.
 
 ## Layout
 

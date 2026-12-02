@@ -6,21 +6,21 @@ Produces:
   data/archive/published.json      hosts whose mirrored files are committed
   data/archive/h/<host>.json       url -> {path, ts, title, type, size}
   data/search/docs-<n>.json        document records for the search UI
-  data/search/idx/<aa>.json        inverted index, sharded by term prefix
-  archive/index.html               overview + host directory
-  archive/host.html                per-host listing (client side, from JSON)
-  archive/view.html                the page viewer
-  archive/search.html              full text search
+  data/search/idx/<aa>.json        inverted index, sharded by term prefix:
+                                   term -> [document frequency, postings]
+  data/search/lens.json, meta.json page lengths, and the index's totals
+
+which the hand-written pages in archive/ (index, host, view and search
+.html) read in the browser.
 
 The index is plain static JSON so the whole thing works on GitHub Pages with
 no backend: a query loads only the shards for the terms you typed.
 """
-import argparse, collections, glob, hashlib, html, json, math, os, re, sqlite3, subprocess, sys, unicodedata
+import argparse, collections, glob, json, os, re, sqlite3, subprocess, sys, unicodedata
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-OUTA = os.path.join(ROOT, "archive")
 
 STOP = set("""a an and are as at be been but by can could did do does for from had has have he
 her here him his how i if in into is it its just me more most my no not of on once one only or
@@ -106,6 +106,38 @@ def distinct_pages(rows):
         keep.extend(r for _, _, r in reps)
     return sorted(keep, key=lambda r: r[0])
 
+def previous_ids(folder):
+    """url -> page number, from the index this build is about to replace."""
+    ids = {}
+    for f in glob.glob(os.path.join(folder, "docs-*.json")):
+        try:
+            with open(f, encoding="utf-8") as fh:
+                for row in json.load(fh):
+                    ids[row[1]] = row[0]
+        except (OSError, ValueError, TypeError, IndexError, KeyError):
+            return {}           # unreadable: number everything afresh
+    return ids
+
+def number_pages(urls, prev):
+    """A number for each page that stays the same from one build to the next.
+
+    A page keeps the number it had in the index this build replaces, and a
+    new page takes the next unused one. A refresh then adds to the index
+    files instead of rewriting them all, so each push, and the repository's
+    history, grows by about what was actually added. A page that drops out
+    leaves its number unused; once those gaps add up to a fifth of the index,
+    everything is renumbered in URL order, once."""
+    nxt = max(prev.values(), default=-1) + 1
+    ids = []
+    for u in urls:
+        if u in prev:
+            ids.append(prev[u])
+        else:
+            ids.append(nxt); nxt += 1
+    if nxt - len(urls) > max(200, len(urls) // 5):
+        ids = list(range(len(urls)))
+    return ids
+
 def clear(pattern):
     """Remove the previous build's files, so none can outlive the documents
     they describe (a stale shard would point a query at the wrong page)."""
@@ -133,7 +165,6 @@ def main():
 
     os.makedirs(os.path.join(DATA, "archive", "h"), exist_ok=True)
     os.makedirs(os.path.join(DATA, "search", "idx"), exist_ok=True)
-    os.makedirs(OUTA, exist_ok=True)
 
     # ---------------- per-host URL index ----------------
     titles = dict(conn.execute("SELECT url, title FROM docs"))
@@ -171,25 +202,34 @@ def main():
     print(f"  mirrored files published for {'every' if pub is None else len(pub)} host(s)")
 
     # ---------------- search index ----------------
-    docs, postings = [], collections.defaultdict(list)
-    df = collections.Counter()
     rows = conn.execute("SELECT url,host,title,headings,text,nwords,ts FROM docs ORDER BY url").fetchall()
     unique = distinct_pages(rows)
     print(f"  {len(unique)} distinct pages among {len(rows)} extracted")
-    for i, (url, host, title, headings, text, nwords, ts) in enumerate(unique):
-        body = f"{title}\n{headings}\n{text}"
-        tf = collections.Counter(tokens(body))
+    pages = []
+    for url, host, title, headings, text, nwords, ts in unique:
+        tf = collections.Counter(tokens(f"{title}\n{headings}\n{text}"))
         if not tf: continue
-        did = len(docs)
-        docs.append([did, url, unmail(title) or url.rsplit("/", 1)[-1], host, ts or "",
-                     nwords or 0, snippet(text)])
         # title words count extra
         for w in tokens(f"{title} {title} {headings}"):
             tf[w] += 2
+        pages.append((url, host, title, text, nwords, ts, tf))
+    ids = number_pages([p[0] for p in pages], previous_ids(os.path.join(DATA, "search")))
+
+    # Postings go in page-number order, so a page added since the last build
+    # lands after the ones already there.
+    docs, postings = [], collections.defaultdict(list)
+    df = collections.Counter()
+    for did, (url, host, title, text, nwords, ts, tf) in sorted(zip(ids, pages), key=lambda x: x[0]):
+        docs.append([did, url, unmail(title) or url.rsplit("/", 1)[-1], host, ts or "",
+                     nwords or 0, snippet(text)])
         for w, c in tf.items():
             postings[w].append((did, min(c, 255)))
             df[w] += 1
 
+    # Each term carries its document frequency, not its idf: the search page
+    # works the idf out from the page count in meta.json. An idf stored here
+    # would change for every term whenever a page was added, and with it every
+    # shard file.
     ndocs = len(docs)
     shards = collections.defaultdict(dict)
     kept = 0
@@ -198,24 +238,30 @@ def main():
             continue
         plist.sort(key=lambda p: -p[1])
         plist = plist[:a.max_postings]
-        idf = math.log(1 + ndocs / max(df[term], 1))
-        shards[shard_for(term)][term] = [round(idf, 3), [x for p in plist for x in p]]
+        shards[shard_for(term)][term] = [df[term], [x for p in plist for x in p]]
         kept += 1
     clear(os.path.join(DATA, "search", "idx", "*.json"))
     clear(os.path.join(DATA, "search", "docs-*.json"))
     for name, obj in shards.items():
         with open(os.path.join(DATA, "search", "idx", f"{name}.json"), "w", encoding="utf-8") as f:
-            json.dump(obj, f, separators=(",", ":"))
+            json.dump(obj, f, separators=(",", ":"), sort_keys=True)
     CHUNK = 900
-    nchunks = max(1, (len(docs) + CHUNK - 1) // CHUNK)
+    slots = docs[-1][0] + 1 if docs else 0
+    nchunks = max(1, (slots + CHUNK - 1) // CHUNK)
+    by_chunk = collections.defaultdict(list)
+    for d in docs:
+        by_chunk[d[0] // CHUNK].append(d)
     for ci in range(nchunks):
         with open(os.path.join(DATA, "search", f"docs-{ci}.json"), "w", encoding="utf-8") as f:
-            json.dump(docs[ci * CHUNK:(ci + 1) * CHUNK], f, separators=(",", ":"))
-    # Document lengths, for BM25 normalisation. Without this a single
-    # 45,000-word page (Wilf Rigter's Altbeam, as it happens) wins every query,
-    # because it contains every term several times over.
-    lens = [d[5] or 1 for d in docs]
-    avg = sum(lens) / max(len(lens), 1)
+            json.dump(by_chunk[ci], f, separators=(",", ":"))
+    # Document lengths, for BM25 normalisation, by page number (0 for a number
+    # no page holds any more). Without this a single 45,000-word page (Wilf
+    # Rigter's Altbeam, as it happens) wins every query, because it contains
+    # every term several times over.
+    lens = [0] * slots
+    for d in docs:
+        lens[d[0]] = d[5] or 1
+    avg = sum(d[5] or 1 for d in docs) / max(len(docs), 1)
     with open(os.path.join(DATA, "search", "lens.json"), "w", encoding="utf-8") as f:
         json.dump(lens, f, separators=(",", ":"))
     with open(os.path.join(DATA, "search", "meta.json"), "w", encoding="utf-8") as f:

@@ -10,7 +10,7 @@ reproduce, and large). Only the first belongs in version control.
   catalogue.py import      <- rebuilds items table in a fresh clone
   catalogue.py stats
 """
-import argparse, gzip, json, os, sqlite3, sys
+import argparse, gzip, io, json, os, sqlite3, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wb_lib as W
 
@@ -18,14 +18,36 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = os.path.join(ROOT, "data", "catalogue.jsonl.gz")
 FIELDS = ["url", "host", "ts", "ts_alt", "mime", "digest", "length", "era", "seed"]
 
-def do_export(db, path):
+def committed_urls(path):
+    urls = set()
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            o = json.loads(line)
+            if "url" in o: urls.add(o["url"])
+    return urls
+
+def do_export(db, path, if_new_urls=False):
     conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    if if_new_urls and os.path.exists(path):
+        # The fetcher sometimes settles on a different capture of a URL than
+        # the one catalogued, which changes its row; that alone isn't worth
+        # another 3 MB of repository history. New URLs, from a discovery
+        # run, are.
+        have = {r[0] for r in conn.execute("SELECT url FROM items")}
+        if have == committed_urls(path):
+            print(f"catalogue unchanged: {len(have):,} URLs")
+            return 0
     n = 0
-    with gzip.open(path, "wt", encoding="utf-8", compresslevel=9) as f:
+    # mtime=0 and no file name in the gzip header, so that the same rows
+    # always make the same bytes
+    with open(path + ".part", "wb") as raw, \
+         gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=9, mtime=0) as gz, \
+         io.TextIOWrapper(gz, encoding="utf-8") as f:
         f.write(json.dumps({"_meta": "BEAM archive catalogue", "fields": FIELDS}) + "\n")
         for row in conn.execute(f"SELECT {','.join(FIELDS)} FROM items ORDER BY host, url"):
             f.write(json.dumps(dict(zip(FIELDS, row)), separators=(",", ":")) + "\n")
             n += 1
+    os.replace(path + ".part", path)
     print(f"exported {n:,} catalogue rows -> {path} ({os.path.getsize(path)/1e6:.1f} MB)")
 
 def do_import(db, path):
@@ -61,7 +83,9 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["export", "import", "stats"])
     ap.add_argument("--db", default=os.path.join(ROOT, "data", "archive.db"))
     ap.add_argument("--file", default=CAT)
+    ap.add_argument("--if-new-urls", action="store_true",
+                    help="export only if URLs were added or removed since the last export")
     a = ap.parse_args()
-    sys.exit(do_export(a.db, a.file) if a.cmd == "export"
+    sys.exit(do_export(a.db, a.file, a.if_new_urls) if a.cmd == "export"
              else do_import(a.db, a.file) if a.cmd == "import"
              else do_stats(a.db))
