@@ -134,6 +134,29 @@ async function indexFor(urls) {
 }
 
 const WAYBACK = (ts, url) => `https://web.archive.org/web/${ts || '2004'}/${url}`;
+/** The original bytes of a capture, without the Wayback Machine's frame. */
+export const waybackFile = (ts, url) => `https://web.archive.org/web/${ts || '2004'}id_/${url}`;
+/** A capture made to sit in an iframe (Wayback's if_ mode). */
+export const waybackFramed = (ts, url) => `https://web.archive.org/web/${ts || '2004'}if_/${url}`;
+
+/* ----------------------------------------------------- what is served here */
+// The raw mirror is gitignored, so a published copy of the site normally
+// carries the index but none of the mirrored files; `git add -f
+// archive/raw/<host>` publishes a host, and the build lists those in
+// published.json. Served locally, whatever has been mirrored is on disk.
+const LOCAL = location.protocol === 'file:' ||
+  ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+let pubHosts;   // undefined: not loaded yet; null: every mirrored file is served
+export async function loadPublished() {
+  if (pubHosts === undefined) {
+    const p = LOCAL ? { hosts: null } : await getJSON('archive/published.json');
+    pubHosts = p ? (p.hosts ?? null) : [];
+  }
+  return pubHosts;
+}
+/** After loadPublished(): is the mirrored file at this path served here? */
+export const served = path =>
+  pubHosts === null || (pubHosts || []).includes(String(path).split('/')[0]);
 
 /** Rewrite an archived document so it can be read in place.
  *  Anything we hold locally points at our copy; anything we do not points at
@@ -153,6 +176,7 @@ export async function prepareDocument(rawText, originalUrl, selfPath) {
     }
   }
   const idx = await indexFor(found);
+  await loadPublished();
   let local = 0, remote = 0;
   for (const [tag, attr] of attrs) {
     for (const node of doc.querySelectorAll(`${tag}[${attr}]`)) {
@@ -161,7 +185,7 @@ export async function prepareDocument(rawText, originalUrl, selfPath) {
       delete node.dataset.beamAbs;
       const hit = idx.get(normalise(abs));
       const isPage = tag === 'a' || tag === 'area' || tag === 'frame' || tag === 'iframe';
-      if (hit) {
+      if (hit && served(hit.p)) {
         local++;
         node.setAttribute(attr, isPage && /html|^$/.test(hit.c)
           ? `view.html?u=${encodeURIComponent(abs)}`

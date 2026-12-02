@@ -96,8 +96,10 @@ python3 tools/build_site.py       # content/*.md -> the compendium
 
 The raw mirror is gitignored by default (it runs to 1–2 GB complete). The
 **search index is committed**, so the published site is fully searchable even
-with no mirrored files present — every result links to the Wayback original.
-To publish a subset, `git add -f archive/raw/<host>`.
+with no mirrored files present: the viewer then shows the Wayback Machine's own
+capture of the page instead of the local copy. To publish a subset,
+`git add -f archive/raw/<host>` and rebuild; `data/archive/published.json`
+tells the viewer which hosts this copy of the site carries.
 
 ## Layout
 
@@ -124,7 +126,7 @@ node tools/test/test_creature.mjs   #  7 - circuit <-> world integration
 node tools/test/test_netlist.mjs    # 16 - solder joints -> netlist
 node tools/test/test_presets.mjs    # 57 - every classic circuit runs and behaves
 node tools/test/test_ui.mjs         # 24 - headless studio, real canvas pixels
-node tools/test/test_archive.mjs    # 22 - search quality, viewer link rewriting
+node tools/test/test_archive.mjs    # 28 - search quality, viewer link rewriting
 tools/test/run_all.sh               # all of the above
 ```
 

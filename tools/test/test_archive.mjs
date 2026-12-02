@@ -105,5 +105,49 @@ console.log('\n--- lookup resolves a URL to its mirrored file');
   ok('lookup normalises :80', !!(await A.lookup(withPort)));
 }
 
+console.log('\n--- a published copy links only to the mirrored files it carries');
+{
+  // The raw mirror is gitignored, so the public site usually has none of it.
+  // Load the client as a deployed copy sees it: not localhost, and with
+  // published.json saying which hosts' files were committed.
+  const realFetch = globalThis.fetch;
+  let publishedHosts = [];
+  globalThis.fetch = async u => /archive\/published\.json$/.test(String(u))
+    ? { ok: true, status: 200, json: async () => ({ hosts: publishedHosts }) }
+    : realFetch(u);
+  globalThis.location = new JSDOM('', { url: 'https://example.github.io/perchance-to-beam/archive/view.html' }).window.location;
+
+  const hostsData = await A.hostsIndex();
+  let page = null;
+  for (const h of hostsData.hosts) {
+    const d = await A.hostItems(h.host);
+    page = d.items.find(i => /html/.test(i.c) && i.n);
+    if (page) break;
+  }
+  const raw = fs.readFileSync(path.join(ROOT, 'archive', 'raw', page.p));
+  let text; try { text = new TextDecoder('utf-8', { fatal: true }).decode(raw); }
+  catch { text = new TextDecoder('windows-1252').decode(raw); }
+
+  const none = await import('../../archive/js/archive.js?published=none');
+  await none.loadPublished();
+  ok('with no host published, the page is not served', !none.served(page.p), page.p);
+  const res = await none.prepareDocument(text, page.u, '/archive/view.html');
+  ok('…and nothing in it points at a mirrored file', res.local === 0 && !/"raw\//.test(res.html),
+     `${res.remote} links go to the Wayback Machine`);
+  ok("the viewer frames the capture in Wayback's if_ mode",
+     none.waybackFramed(page.t, page.u) === `https://web.archive.org/web/${page.t}if_/${page.u}`);
+  ok('listings fetch files through id_ (original bytes)',
+     none.waybackFile(page.t, page.u) === `https://web.archive.org/web/${page.t}id_/${page.u}`);
+
+  publishedHosts = [page.p.split('/')[0]];
+  const some = await import('../../archive/js/archive.js?published=one');
+  await some.loadPublished();
+  ok('a published host is served', some.served(page.p), publishedHosts[0]);
+  ok('…and other hosts still are not', !some.served('not-a-published-host.example/index.html'));
+
+  globalThis.fetch = realFetch;
+  globalThis.location = dom.window.location;
+}
+
 console.log(`\n${'='.repeat(58)}\n  ${pass} passed, ${fail} failed\n${'='.repeat(58)}`);
 process.exit(fail?1:0);

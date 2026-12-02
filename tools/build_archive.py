@@ -3,6 +3,7 @@
 
 Produces:
   data/archive/hosts.json          one row per host, with counts
+  data/archive/published.json      hosts whose mirrored files are committed
   data/archive/h/<host>.json       url -> {path, ts, title, type, size}
   data/search/docs-<n>.json        document records for the search UI
   data/search/idx/<aa>.json        inverted index, sharded by term prefix
@@ -14,7 +15,7 @@ Produces:
 The index is plain static JSON so the whole thing works on GitHub Pages with
 no backend: a query loads only the shards for the terms you typed.
 """
-import argparse, json, math, os, re, sqlite3, sys, unicodedata, collections, html
+import argparse, json, math, os, re, sqlite3, subprocess, sys, unicodedata, collections, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -46,9 +47,30 @@ def shard_for(term):
     b = b if b.isalnum() else "_"
     return f"{a}{b}"
 
+# Pages of the era signed off with their author's address, and list posts
+# open with it. The published index should not be a harvesting ground for
+# them, so a snippet keeps the name and drops the domain: bushbo@xtdl.com
+# becomes bushbo@… (the archived page itself is left exactly as it was).
+EMAIL = re.compile(r"([A-Za-z0-9._%+-]+)@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
+
+def unmail(s):
+    return EMAIL.sub(lambda m: m.group(1) + "@\u2026", s or "")
+
 def snippet(text, n=240):
-    s = " ".join(text.split())
+    s = unmail(" ".join(text.split()))
     return s[:n] + ("…" if len(s) > n else "")
+
+def published_hosts():
+    """Hosts whose mirrored files are committed, and so served by the public
+    site. The raw mirror is gitignored; `git add -f archive/raw/<host>`
+    publishes one. Outside a git checkout, assume everything mirrored is
+    served (None)."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "ls-files", "--", "archive/raw"],
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return sorted({p.split("/")[2] for p in out.splitlines() if p.count("/") >= 3})
 
 def main():
     ap = argparse.ArgumentParser()
@@ -69,7 +91,7 @@ def main():
         "WHERE state IN ('ok','dup') AND path IS NOT NULL").fetchall()
     for url, host, path, ts, ctype, nbytes, state in rows:
         hosts[host].append(dict(u=url, p=path, t=ts, c=(ctype or ""),
-                                b=nbytes or 0, n=titles.get(url, "")))
+                                b=nbytes or 0, n=unmail(titles.get(url, ""))))
     host_rows = []
     for host, items in sorted(hosts.items()):
         items.sort(key=lambda d: d["u"])
@@ -91,6 +113,10 @@ def main():
         json.dump({"hosts": host_rows, "states": pend,
                    "catalogued": total_catalogued, "allHosts": all_hosts}, f, separators=(",", ":"))
     print(f"  {len(host_rows)} hosts indexed, {len(rows)} files")
+    pub = published_hosts()
+    with open(os.path.join(DATA, "archive", "published.json"), "w", encoding="utf-8") as f:
+        json.dump({"hosts": pub}, f, separators=(",", ":"))
+    print(f"  mirrored files published for {'every' if pub is None else len(pub)} host(s)")
 
     # ---------------- search index ----------------
     docs, postings = [], collections.defaultdict(list)
@@ -101,7 +127,7 @@ def main():
         tf = collections.Counter(tokens(body))
         if not tf: continue
         did = len(docs)
-        docs.append([did, url, title or url.rsplit("/", 1)[-1], host, ts or "",
+        docs.append([did, url, unmail(title) or url.rsplit("/", 1)[-1], host, ts or "",
                      nwords or 0, snippet(text)])
         # title words count extra
         for w in tokens(f"{title} {title} {headings}"):

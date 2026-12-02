@@ -52,7 +52,7 @@
   <p class="muted" id="foot" style="margin-top:.8rem"></p>
 </main>
 <script type="module">
-import { lookup, prepareDocument, fmtTs } from './js/archive.js';
+import { lookup, prepareDocument, fmtTs, loadPublished, served, waybackFramed } from './js/archive.js';
 try { const t = localStorage.getItem('beam-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 const url = new URLSearchParams(location.search).get('u') || '';
 const prov = document.getElementById('prov');
@@ -68,32 +68,35 @@ else {
     frame.remove();
   } else {
     document.title = (it.n || url) + ' — Perchance To BEAM';
-    let res = { html: '', local: 0, remote: 0 };
-    try {
-      const r = await fetch(`raw/${it.p}`);
-      if (!r.ok) throw new Error('not in this copy of the mirror');
-      const buf = await r.arrayBuffer();
-      let text;
-      try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
-      catch { text = new TextDecoder('windows-1252').decode(buf); }
-      res = await prepareDocument(text, url, location.pathname);
-      frame.srcdoc = res.html;
-    } catch (e) {
-      // The search index ships with the site; the raw mirror is optional
-      // because it is large. If the file is not here, say so plainly and
-      // hand the reader straight to the Wayback original.
-      frame.remove();
-      foot.innerHTML = `This copy of the site carries the search index but not the
-        mirrored files (${e.message}). <a href="${wb(it.t)}" target="_blank" rel="noopener">Read it at
-        the Wayback Machine \u2192</a> &nbsp;\u00b7&nbsp; or run <code>tools/mirror.sh start</code>
-        to build the local mirror.`;
+    let res = null;
+    await loadPublished();
+    if (served(it.p)) {
+      try {
+        const r = await fetch(`raw/${it.p}`);
+        if (r.ok) {
+          const buf = await r.arrayBuffer();
+          let text;
+          try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+          catch { text = new TextDecoder('windows-1252').decode(buf); }
+          res = await prepareDocument(text, url, location.pathname);
+          frame.srcdoc = res.html;
+        }
+      } catch (e) { /* fall back to the Wayback capture below */ }
     }
     prov.innerHTML = `
       <span><b>${(it.n || 'untitled').replace(/[<>&]/g,'')}</b></span>
       <span>captured <b>${fmtTs(it.t)}</b></span>
       <span style="word-break:break-all">${url.replace(/[<>&]/g,'')}</span>
       <span style="margin-left:auto"><a href="${wb(it.t)}" target="_blank" rel="noopener">Wayback original ↗</a></span>`;
-    foot.textContent = `${res.local} link${res.local===1?'':'s'} on this page resolve inside the mirror; ${res.remote} point back out to the Wayback Machine. Scripts are stripped; the layout is the original.`;
+    if (res) {
+      foot.textContent = `${res.local} link${res.local===1?'':'s'} on this page resolve inside the mirror; ${res.remote} point back out to the Wayback Machine. Scripts are stripped; the layout is the original.`;
+    } else {
+      // No mirrored copy on this site (the raw mirror is large, and gitignored
+      // by default): show the capture itself, served by the Wayback Machine.
+      frame.src = waybackFramed(it.t, url);
+      foot.innerHTML = `Shown from the Wayback Machine's capture of ${fmtTs(it.t)}; links inside it carry on
+        through the Wayback Machine. <a href="${wb(it.t)}" target="_blank" rel="noopener">Open it there \u2197</a>`;
+    }
   }
 }
 </script>
