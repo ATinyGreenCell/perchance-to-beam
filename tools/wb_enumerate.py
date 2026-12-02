@@ -17,7 +17,7 @@ The CDX server is stricter than playback: a burst of queries gets the whole IP
 refused for a while, crawler included. Pause the mirror while this runs, and
 leave --gap alone unless you have measured otherwise.
 """
-import argparse, json, os, re, sys, time
+import argparse, json, os, re, sys, time, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wb_lib as W
 
@@ -44,6 +44,22 @@ def is_spam(url):
 
 def is_junk(url):
     return bool(JUNK_URL.search(url)) or bool(WIKI_JUNK.search(url))
+
+def in_seed(url, seed):
+    """Does this URL belong to the seed? The CDX server canonicalises away a
+    trailing slash, so the prefix group/beam/ also matches group/beamrobotics
+    and group/beAmerica. A seed ending in / means that directory, not every
+    path that happens to start with the same letters."""
+    if not seed.endswith("/"):
+        return True
+    s = urllib.parse.urlsplit(url if "://" in url else "http://" + url)
+    host = s.netloc.lower()
+    if host.endswith(":80"): host = host[:-3]
+    if host.startswith("www."): host = host[4:]
+    want = seed.lower()
+    if want.startswith("www."): want = want[4:]
+    got = host + (s.path or "/").lower()
+    return got.startswith(want) or got + "/" == want
 
 def fetch_range(seed, match, frm, to, collapse, limit=150000, depth=0):
     """CDX query with automatic range-splitting when results look truncated."""
@@ -104,6 +120,10 @@ def main():
             print(f"[{seed}] FAILED: {e}", flush=True)
             failed.append(seed)
             continue
+        n_rows = len(rows_h) + len(rows_l)
+        rows_h = [r for r in rows_h if in_seed(r["original"], seed)]
+        rows_l = [r for r in rows_l if in_seed(r["original"], seed)]
+        outside = n_rows - len(rows_h) - len(rows_l)
         best = {}   # norm_url -> row dict (heyday, fattest capture)
         for r in rows_h:
             u = W.norm_url(r["original"])
@@ -147,7 +167,7 @@ def main():
         for k in stats: grand[k] = grand.get(k, 0) + stats[k]
         print(f"[{seed}] heyday_rows={len(rows_h)} late_rows={len(rows_l)} "
               f"-> new={stats['new']} already={stats['seen']} spam_skip={stats['spam']} "
-              f"junk_skip={stats['junk']}  ({time.time()-t0:.0f}s)", flush=True)
+              f"junk_skip={stats['junk']} outside_seed={outside}  ({time.time()-t0:.0f}s)", flush=True)
 
     tot = cur.execute("SELECT COUNT(*) FROM items").fetchone()[0]
     pend = cur.execute("SELECT COUNT(*) FROM items WHERE state='pending'").fetchone()[0]
