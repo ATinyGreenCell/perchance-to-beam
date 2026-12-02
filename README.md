@@ -102,6 +102,7 @@ the 2001 Western Canadian Robot Games.
 ```sh
 python3 tools/extract.py          # mirrored HTML -> text, titles, links (--rebuild after changing it)
 python3 tools/build_copies.py     # -> the copies the site serves, email addresses shortened
+python3 tools/build_access.py     # -> modern copies of recordings no browser plays (needs ffmpeg)
 python3 tools/build_archive.py    # -> host index + BM25 search index
 python3 tools/build_site.py       # content/*.md -> the compendium
 ```
@@ -131,6 +132,22 @@ Each host's listing marks the files in `archive/pub`. On the public site, a
 link to any other file goes to the Wayback Machine. A full copy of the site
 (one with `archive/local/full.json`) serves every file itself.
 
+A few recordings are in formats no browser plays any more: Wilf Rigter's 2001
+lecture is QuickTime's Sorenson Video with QCELP sound, or Windows Media 8.
+`tools/build_access.py` makes a modern copy of each, H.264 and AAC by ffmpeg,
+in `archive/access/`, and records what it is, how it was made and which
+originals it stands for in `data/archive/access.json`. The originals stay as
+captured. Wherever a page or listing links to one of them, the viewer plays
+the copy, says it is one, and links the originals. A copy is made once, and
+again only if its recipe changes, because each new encoding would add its
+whole size to the repository's history.
+
+Solarbotics' server ran Windows, which ignores case in addresses, so its
+pages link to files under spellings the Wayback Machine didn't capture
+(`/BIOBugs/` for `/biobugs/`). When a link into a `*.solarbotics.net` site
+misses, the viewer tries it again ignoring case. Elsewhere case mattered, so
+it doesn't.
+
 ### Reading the whole archive on your own computer
 
 ```sh
@@ -139,7 +156,8 @@ python3 tools/serve.py       # http://localhost:8000/, answering this computer o
 
 This serves the site with both halves of the copies. It never serves the raw
 mirror, the crawl database or the logs. A file it doesn't have, it fetches
-from the Wayback Machine.
+from the Wayback Machine. It answers range requests, so a video can be
+played from any point.
 
 ### The download
 
@@ -163,12 +181,13 @@ tools/refresh.sh status      # the timer, and what its last runs did
 tools/refresh.sh uninstall
 ```
 
-A refresh runs the four builders above, re-exports the URL catalogue if a
+A refresh runs the five builders above, re-exports the URL catalogue if a
 discovery run has added URLs, and checks the result with
 `tools/check_index.mjs`. The check makes sure every file parses, the index
 hasn't shrunk, and the search page's own code finds things in it. It also
 makes sure no email address is left whole in the index, every file the
-listings mark is in `archive/pub`, and the site stays under 950 MB. Then the
+listings mark is in `archive/pub`, every modern copy they name is in
+`archive/access`, and the site stays under 950 MB. Then the
 refresh commits the generated files, the new copies among them, to `main` and
 pushes, and the site fills in as the mirror does. Once the mirror has
 finished, a refresh also starts packing the download in a unit of its own,
@@ -197,6 +216,7 @@ archive/                browser, search, viewer
   raw/                  the mirror, exactly as captured (gitignored, never published)
   pub/                  the copies GitHub Pages serves, addresses shortened
   local/                the rest of the copies (gitignored; serve.py, the download)
+  access/               modern copies of recordings no browser plays (build_access.py)
 content/                compendium sources, Markdown + front matter
 data/                   archive.db, search index, host index
 tools/                  crawler, extractor, builders, tests
@@ -212,13 +232,15 @@ node tools/test/test_creature.mjs   #  7 - circuit <-> world integration
 node tools/test/test_netlist.mjs    # 16 - solder joints -> netlist
 node tools/test/test_presets.mjs    # 57 - every classic circuit runs and behaves
 node tools/test/test_ui.mjs         # 24 - headless studio, real canvas pixels
-node tools/test/test_archive.mjs    # 35 - search quality, viewer link rewriting, copies
+node tools/test/test_archive.mjs    # 52 - search, viewer links, copies, case, the player
 python3 tools/test/test_copies.py   # 41 - address shortening, what goes where
+python3 tools/test/test_access.py   # 11 - modern copies: made once, described, dropped
 tools/test/run_all.sh               # all of the above
 ```
 
 The UI and archive suites need `jsdom` and `canvas`; set `BEAM_TEST_MODULES` to
-a `node_modules` directory containing them, or they skip cleanly.
+a `node_modules` directory containing them, or they skip cleanly. The
+modern-copy suite needs ffmpeg, and skips without it.
 
 ## Publishing
 

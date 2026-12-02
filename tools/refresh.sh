@@ -24,7 +24,7 @@ LOG="$ROOT/data/refresh.log"
 UNIT=beam-refresh
 UNITDIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 # Everything the build writes. Nothing outside this list is ever committed.
-GEN=(data/search data/archive data/catalogue.jsonl.gz data/pages.json index.html compendium archive/pub)
+GEN=(data/search data/archive data/catalogue.jsonl.gz data/pages.json index.html compendium archive/pub archive/access)
 export GIT_TERMINAL_PROMPT=0     # fail, rather than wait for a password nobody will type
 
 say() { printf '%s %s\n' "$(date '+%F %T')" "$*" | tee -a "$LOG"; }
@@ -84,6 +84,7 @@ run() {
   say "refresh: building from the mirror"
   if ! { python3 -I tools/extract.py &&
          python3 -I tools/build_copies.py &&
+         python3 -I tools/build_access.py &&
          python3 -I tools/build_archive.py &&
          python3 -I tools/build_site.py &&
          python3 -I tools/catalogue.py export --if-new-urls; } 2>&1 | indent; then

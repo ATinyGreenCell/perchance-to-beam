@@ -160,21 +160,101 @@ console.log('\n--- the copies shorten email addresses');
   const hostsData = await A.hostsIndex();
   let checked = 0, whole = 0, shortened = 0;
   const ADDR = /[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})/g;
+  // not GeoCities' banner names, such as M@MotorCity-Track3356.jpg
+  const FILE = /\.(png|gif|jpe?g|jpe|bmp|tiff?|ico|pcx|s?html?|php|aspx?|jsp|cgi|css|js|txt|pdf|zip|t?gz|exe|doc|wav|mid|mp3|mov|avi|mpe?g|swf)$/i;
+  const personal = m => !/(yahoogroups|egroups|onelist)\.com$/i.test(m[1]) && !FILE.test(m[1]);
   for (const h of hostsData.hosts.slice(0, 40)) {
     const d = await A.hostItems(h.host);
     for (const it of d.items.filter(i => i.s && /html/.test(i.c)).slice(0, 60)) {
       const raw = path.join(ROOT, 'archive', 'raw', it.p);
       if (!fs.existsSync(raw)) continue;
       const a = fs.readFileSync(raw, 'latin1'), b = fs.readFileSync(path.join(ROOT, 'archive', 'pub', it.p), 'latin1');
-      const had = [...a.matchAll(ADDR)].filter(m => !/(yahoogroups|egroups|onelist)\.com$/i.test(m[1])).length;
+      const had = [...a.matchAll(ADDR)].filter(personal).length;
       if (!had) continue;
       checked++;
-      whole += [...b.matchAll(ADDR)].filter(m => !/(yahoogroups|egroups|onelist)\.com$/i.test(m[1])).length;
+      whole += [...b.matchAll(ADDR)].filter(personal).length;
       shortened += (b.match(/@&#8230;/g) || []).length;
     }
   }
   ok('pages with addresses were found to check', checked > 0, `${checked} pages`);
   ok('no address is whole in their copies', whole === 0, `${shortened} shortened`);
+}
+
+console.log("\n--- addresses ignore case where Solarbotics' server did");
+{
+  // Solarbotics' server ran Windows, so /BIOBugs/ and /biobugs/ were one
+  // folder. Elsewhere (the BEAM wiki, GeoCities) case mattered.
+  const hostsData = await A.hostsIndex();
+  const flip = u => u.replace(/^(https?:\/\/[^/]+)(.*)$/, (m, h, p) =>
+    h + [...p].map(ch => ch === ch.toLowerCase() ? ch.toUpperCase() : ch.toLowerCase()).join(''));
+  const pick = async re => {
+    for (const h of hostsData.hosts.filter(h => re.test(h.host))) {
+      const d = await A.hostItems(h.host);
+      const all = new Set(d.items.map(i => i.u.toLowerCase()));
+      const it = d.items.find(i => /[a-z]/.test(i.u.replace(/^https?:\/\/[^/]+/, '')) && i.s && !i.a
+        && d.items.filter(j => j.u.toLowerCase() === i.u.toLowerCase()).length === 1);
+      if (it && all.has(it.u.toLowerCase())) return it;
+    }
+    return null;
+  };
+  const sb = await pick(/(^|\.)solarbotics\.net$/);
+  const other = await pick(/^(www\.)?(beam-wiki\.org|geocities\.com)$/);
+  ok('a Solarbotics file and one from elsewhere to try', !!sb && !!other, `${sb && sb.u} / ${other && other.u}`);
+  const linkTo = async u => {
+    const res = await A.prepareDocument(`<html><body><a href="${u}">x</a><img src="${u}"></body></html>`,
+                                        'http://www.solarbotics.net/index.html', '/archive/view.html');
+    return res;
+  };
+  const r1 = await linkTo(flip(sb.u));
+  ok('on Solarbotics, a link in other case finds the file', r1.local === 2 && r1.remote === 0,
+     `${flip(sb.u)}: ${r1.local} local, ${r1.remote} out`);
+  ok('…and its page link names the address as captured',
+     !/html/.test(sb.c) || r1.html.includes(`view.html?u=${encodeURIComponent(sb.u)}`));
+  const r2 = await linkTo(flip(other.u));
+  ok('elsewhere, it still goes to the Wayback Machine', r2.local === 0 && r2.remote === 2,
+     `${flip(other.u)}: ${r2.local} local, ${r2.remote} out`);
+  ok('lookup finds a Solarbotics address in other case', (await A.lookup(flip(sb.u)))?.u === sb.u);
+  ok('…but not one from elsewhere', (await A.lookup(flip(other.u))) === null);
+}
+
+console.log('\n--- a recording no browser plays opens its modern copy');
+{
+  const access = await A.accessCopies();
+  const copy = access && access.copies[0];
+  ok('access.json lists a modern copy', !!copy, copy ? `${copy.file}, ${copy.bytes} bytes` : 'none');
+  if (copy) {
+    const file = path.join(ROOT, 'archive', copy.file);
+    ok('…and archive/' + copy.file + ' is there, whole', fs.existsSync(file) && fs.statSync(file).size === copy.bytes);
+    const orig = await A.lookup(copy.stands_for[0]);
+    ok('its originals are marked in their listing', !!orig && orig.a === copy.file, copy.stands_for[0]);
+    const page = copy.stands_for.map(u => `<a href="${u}">a</a>`).join('') +
+      (copy.also || []).map(u => `<a href="${u}">b</a>`).join('') +
+      `<a href="${copy.stands_for[2].replace('/videos/', '/Videos/')}">c</a>` +
+      `<embed src="${copy.stands_for[0]}">`;
+    const res = await A.prepareDocument(`<html><body>${page}</body></html>`,
+      'http://chat.solarbotics.net/library/videos/default.htm', '/archive/view.html');
+    const doc = new dom.window.DOMParser().parseFromString(res.html, 'text/html');
+    const hrefs = [...doc.querySelectorAll('a')].map(a => a.getAttribute('href'));
+    const player = u => `view.html?u=${encodeURIComponent(u)}`;
+    ok('links to each original open the player', copy.stands_for.every((u, i) => hrefs[i] === player(u)),
+       hrefs.slice(0, 3).join(' '));
+    ok('…as do links to the addresses Solarbotics also gave it', (copy.also || []).every((u, i) =>
+       hrefs[copy.stands_for.length + i] === player(copy.source)));
+    ok('…and a link spelling its folder otherwise', hrefs.at(-1) === player(copy.stands_for[2]));
+    ok('an embedded original is left as a file', /^(pub|local)\//.test(doc.querySelector('embed').getAttribute('src')));
+    const m = await A.modernCopy(orig);
+    ok('the viewer finds the copy and every original', !!m && m.originals.length === copy.stands_for.length);
+    const box = new dom.window.DOMParser().parseFromString(A.playerHtml(m), 'text/html');
+    const video = box.querySelector('video');
+    ok('the player plays the copy', !!video && video.getAttribute('src') === copy.file && video.hasAttribute('controls'));
+    ok('…says it is a modern copy, and how it was made',
+       /modern copy/.test(box.body.textContent) && box.body.textContent.includes(copy.how));
+    const links = [...box.querySelectorAll('li a')];
+    ok('…and links each original, as captured', links.length === copy.stands_for.length &&
+       links.every((a, i) => a.getAttribute('href') === (m.originals[i].s ? 'pub/' : 'local/') + m.originals[i].p
+                           || a.getAttribute('href').startsWith('https://web.archive.org/')),
+       links.map(a => a.textContent).join(' · '));
+  }
 }
 
 console.log(`\n${'='.repeat(58)}\n  ${pass} passed, ${fail} failed\n${'='.repeat(58)}`);

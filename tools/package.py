@@ -37,7 +37,7 @@ def git(*args):
 
 # What the build writes, taken from disk so a package made before the commit
 # still has the newest copies and index.
-GENERATED = ["archive/pub", "data/search", "data/archive", "compendium"]
+GENERATED = ["archive/pub", "archive/access", "data/search", "data/archive", "compendium"]
 
 def walk(top):
     out = []

@@ -154,6 +154,16 @@ def main():
 
     # ---------------- per-host URL index ----------------
     titles = dict(conn.execute("SELECT url, title FROM docs"))
+    # a: a modern copy that plays in a browser stands in for this recording
+    # (tools/build_access.py); the viewer plays it and links the original.
+    modern = {}
+    try:
+        with open(os.path.join(DATA, "archive", "access.json"), encoding="utf-8") as f:
+            for c in json.load(f)["copies"]:
+                for u in c["stands_for"]:
+                    modern[u] = c["file"]
+    except (OSError, ValueError, KeyError):
+        pass
     hosts = collections.defaultdict(list)
     rows = conn.execute(
         "SELECT url, host, path, ts, ctype, bytes, state FROM items "
@@ -172,6 +182,8 @@ def main():
                     n=unmail(titles.get(url, "")))
         if on_pages[path]:
             item["s"] = 1
+        if url in modern:
+            item["a"] = modern[url]
         hosts[host].append(item)
     host_rows = []
     for host, items in sorted(hosts.items()):

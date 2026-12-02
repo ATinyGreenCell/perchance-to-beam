@@ -62,7 +62,7 @@ original URL, capture timestamp, content digest, SHA-256 of what we received —
 lives in a database alongside the files, so the mirror can always be checked
 against the source.
 
-Two details worth recording:
+Three details worth recording:
 
 **Era preference.** For each URL the crawler takes every distinct version
 captured between 1996 and 2010 and keeps the largest, which is a good proxy for
@@ -73,6 +73,14 @@ it fall back to a later one.
 pages, so the same content appears under dozens of hostnames. The crawler
 de-duplicates globally by the archive's own content digest, which collapses that
 automatically while keeping every URL resolvable to the right file.
+
+**Capital letters.** Solarbotics' server ran Windows, which ignores case in an
+address, so `/BIOBugs/` and `/biobugs/` were one folder there, and its pages
+link to files under whichever spelling their author typed. The Wayback Machine
+captured each file under one spelling. Where a link into a Solarbotics site
+misses, the viewer tries it again ignoring case, as the server did. Elsewhere
+case mattered (on the BEAM wiki, `/wiki/skins/` held the stylesheets and
+`/wiki/Skins/` was a page), so it doesn't.
 
 ## Being a good guest
 
@@ -110,9 +118,16 @@ a link away from every page.
 GitHub Pages, which hosts this site, takes about a gigabyte, and the whole
 mirror is several times that. So the site carries its own copies of what
 matters most: Wilf Rigter's sites and the mailing lists whole, the video of
-his lecture at the 2001 Western Canadian Robot Games, the reference sites, and
-the pages of everyone else's. Their pictures, PDFs and videos come from the
-Wayback Machine when you follow a link.
+[his lecture at the 2001 Western Canadian Robot Games](../../archive/view.html?u=http%3A%2F%2Fdownloads.solarbotics.net%2FVideos%2Fwcrg2001_lecture_WilfRigter.mov), the reference
+sites, and the pages of everyone else's. Their pictures, PDFs and videos come
+from the Wayback Machine when you follow a link.
+
+Nothing plays that lecture's files any more: one is QuickTime's Sorenson
+Video with QCELP sound, the other Windows Media 8. So beside them the site
+keeps a modern copy, re-encoded in 2026 as H.264 video with AAC sound so that
+it plays in a browser, and says so wherever it plays it. The originals are a
+click away, exactly as captured. It is the one thing in the archive that the
+Wayback Machine didn't capture.
 
 The whole archive is also a
 [download](https://github.com/ATinyGreenCell/perchance-to-beam/releases/latest)

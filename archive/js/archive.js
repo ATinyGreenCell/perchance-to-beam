@@ -5,7 +5,7 @@
    shards for the words you actually typed.
    =========================================================================== */
 const DATA = '../data/';
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const qs = k => new URLSearchParams(location.search).get(k);
 
@@ -130,18 +130,34 @@ const normalise = u => {
   } catch { return u; }
 };
 
+/* Solarbotics' server ran Windows, which ignores the case of letters in an
+   address, and its pages link to files under any spelling: /BIOBugs/ and
+   /biobugs/, /PDF/ and /pdf/ were one folder there. The Wayback Machine
+   captured each file under one spelling, so where an exact address misses
+   on those sites, it is tried again ignoring case. Elsewhere case mattered
+   (on the BEAM wiki, /wiki/skins/ held the stylesheets and /wiki/Skins/ was
+   a page), and a miss stays a miss. */
+const CASELESS = /(^|\.)solarbotics\.net$/i;
+const caseless = n => { try { return CASELESS.test(new URL(n).hostname); } catch { return false; } };
+/** The one of several captures differing only in case to use: ours, if any. */
+const better = (had, it) => (!had || (!had.s && it.s) ? it : had);
+
 /** Load the index for every host an archived page refers to, so links can be
  *  resolved to local copies where we have them. */
 async function indexFor(urls) {
   const hosts = new Set();
   for (const u of urls) { try { hosts.add(new URL(u).host.toLowerCase().replace(/:80$/, '')); } catch {} }
-  const map = new Map();
+  const exact = new Map(), folded = new Map();
   for (const h of hosts) {
     const data = await hostItems(h);
     if (!data) continue;
-    for (const it of data.items) map.set(normalise(it.u), it);
+    for (const it of data.items) {
+      const n = normalise(it.u);
+      exact.set(n, it);
+      if (CASELESS.test(h)) folded.set(n.toLowerCase(), better(folded.get(n.toLowerCase()), it));
+    }
   }
-  return map;
+  return { get: n => exact.get(n) || (caseless(n) ? folded.get(n.toLowerCase()) : undefined) };
 }
 
 const WAYBACK = (ts, url) => `https://web.archive.org/web/${ts || '2004'}/${url}`;
@@ -170,6 +186,60 @@ export const served = it => !!it && (!!it.s || full === true);
 /** Where it does, relative to archive/. */
 export const fileUrl = it => (it.s ? 'pub/' : 'local/') + it.p;
 
+/* ---------------------------------------------------------- modern copies */
+// A few recordings are in formats no browser plays any more. For those,
+// tools/build_access.py made a copy that does, kept beside the originals; a
+// listing marks each original with a, the copy's path relative to archive/.
+// The viewer plays the copy and links the originals.
+export async function accessCopies() { return getJSON('archive/access.json'); }
+
+/** Other addresses a page may link a recording by, which the mirror has no
+ *  capture of (Solarbotics' front page linked the lecture from its FTP
+ *  folder): address -> the original the copy was made from. */
+async function alsoKnownAs() {
+  const data = await accessCopies(), map = new Map();
+  for (const c of (data && data.copies) || [])
+    for (const u of c.also || []) map.set(normalise(u).toLowerCase(), c.source);
+  return map;
+}
+
+/** The modern copy that stands in for a listed recording, and its originals. */
+export async function modernCopy(it) {
+  if (!it || !it.a) return null;
+  const data = await accessCopies();
+  const copy = data && data.copies.find(c => c.file === it.a);
+  if (!copy) return null;
+  const originals = [];
+  for (const u of copy.stands_for) {
+    const o = await lookup(u);
+    if (o) originals.push(o);
+  }
+  return { copy, originals };
+}
+
+const KINDS = { 'video/quicktime': 'QuickTime video', 'video/x-ms-wmv': 'Windows Media video',
+                'audio/x-ms-wma': 'Windows Media, sound only' };
+/** The player for a modern copy (after loadCopies()), saying what it is. */
+export function playerHtml({ copy, originals }) {
+  const links = originals.map(o => {
+    const ext = ((o.u.match(/\.([a-z0-9]{2,4})$/i) || [])[1] || '').toUpperCase();
+    const href = served(o) ? fileUrl(o) : waybackFile(o.t, o.u);
+    return `<li><a href="${esc(href)}"${served(o) ? ' download' : ' target="_blank" rel="noopener"'}>` +
+      `${esc(KINDS[o.c] || o.c)}${ext ? ' (' + ext + ')' : ''}</a>` +
+      `<span>${fmtBytes(o.b)}, captured ${fmtTs(o.t)}</span></li>`;
+  }).join('');
+  return `<figure class="player">
+  <video controls preload="metadata" src="${esc(copy.file)}"></video>
+  <figcaption>
+    <p>${esc(copy.about)}</p>
+    <p><b>This is a modern copy</b>, made on ${esc(copy.made)} so that it plays in a browser.
+       ${esc(copy.how)} Nothing else is changed.</p>
+    <p>The originals, exactly as captured. No browser plays them now, but VLC does:</p>
+    <ul>${links}</ul>
+  </figcaption>
+</figure>`;
+}
+
 /** Rewrite an archived document so it can be read in place.
  *  Anything we hold locally points at our copy; anything we do not points at
  *  the Wayback Machine, so a dead link still goes somewhere useful. */
@@ -188,6 +258,7 @@ export async function prepareDocument(rawText, originalUrl, selfPath) {
     }
   }
   const idx = await indexFor(found);
+  const aka = await alsoKnownAs();
   await loadCopies();
   let local = 0, remote = 0;
   for (const [tag, attr] of attrs) {
@@ -195,12 +266,20 @@ export async function prepareDocument(rawText, originalUrl, selfPath) {
       const abs = node.dataset.beamAbs;
       if (!abs) continue;
       delete node.dataset.beamAbs;
-      const hit = idx.get(normalise(abs));
+      const n = normalise(abs);
+      const hit = idx.get(n);
       const isPage = tag === 'a' || tag === 'area' || tag === 'frame' || tag === 'iframe';
-      if (hit && served(hit)) {
+      const isLink = tag === 'a' || tag === 'area';
+      const recording = isLink && ((hit && hit.a) ? hit.u : aka.get(n.toLowerCase()));
+      if (recording) {
+        // one no browser plays: open the player for its modern copy
+        local++;
+        node.setAttribute(attr, `view.html?u=${encodeURIComponent(recording)}`);
+        node.setAttribute('target', '_top');
+      } else if (hit && served(hit)) {
         local++;
         node.setAttribute(attr, isPage && /html|^$/.test(hit.c)
-          ? `view.html?u=${encodeURIComponent(abs)}`
+          ? `view.html?u=${encodeURIComponent(hit.u)}`
           : fileUrl(hit));
         if (isPage) node.setAttribute('target', '_top');
       } else {
@@ -224,5 +303,7 @@ export async function lookup(url) {
   try { h = new URL(n).host; } catch { return null; }
   const data = await hostItems(h);
   if (!data) return null;
-  return data.items.find(it => normalise(it.u) === n) || null;
+  const hit = data.items.find(it => normalise(it.u) === n);
+  if (hit || !caseless(n)) return hit || null;
+  return data.items.filter(it => normalise(it.u).toLowerCase() === n.toLowerCase()).reduce(better, null);
 }

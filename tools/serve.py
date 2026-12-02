@@ -16,7 +16,7 @@ In the repository: python3 tools/serve.py, after tools/build_copies.py.
   --port N        the port to listen on (default 8000, or the next free one)
   --no-browser    don't open a browser
 """
-import argparse, glob, http.server, json, os, posixpath, socketserver, sys, threading
+import argparse, glob, http.server, json, os, posixpath, re, socketserver, sys, threading
 import urllib.parse, webbrowser, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +32,8 @@ PACKAGE = os.path.join(ROOT, "PACKAGE.json")    # written into the download by t
 
 TYPES = {".html": "text/html", ".htm": "text/html", ".js": "text/javascript",
          ".mjs": "text/javascript", ".json": "application/json", ".css": "text/css",
-         ".svg": "image/svg+xml", ".txt": "text/plain", ".md": "text/plain"}
+         ".svg": "image/svg+xml", ".txt": "text/plain", ".md": "text/plain",
+         ".mp4": "video/mp4", ".m4a": "audio/mp4"}
 
 # --------------------------------------------------------------- the download
 def unpack_parts():
@@ -116,6 +117,20 @@ def archived_path(urlpath):
             return os.path.join(ROOT, *tree.strip("/").split("/"), *rel.split("/")), rel
     return None
 
+class _Slice:
+    """The part of a file a range request asked for."""
+    def __init__(self, f, start, length):
+        f.seek(start)
+        self.f, self.left = f, length
+    def read(self, n=-1):
+        if self.left <= 0:
+            return b""
+        data = self.f.read(self.left if n is None or n < 0 else min(n, self.left))
+        self.left -= len(data)
+        return data
+    def close(self):
+        self.f.close()
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=ROOT, **kw)
@@ -142,7 +157,34 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.send_header("Content-Length", "0")
                 self.end_headers()
                 return None
+        # A video player seeks by asking for part of the file.
+        m = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", "").strip())
+        if m and (m.group(1) or m.group(2)):
+            path = self.translate_path(self.path)
+            if os.path.isfile(path):
+                return self._send_range(path, m.group(1), m.group(2))
         return super().send_head()
+
+    def _send_range(self, path, first, last):
+        size = os.path.getsize(path)
+        if first:
+            start, end = int(first), min(int(last) if last else size - 1, size - 1)
+        else:                               # bytes=-N: the last N bytes
+            start, end = max(0, size - int(last)), size - 1
+        if start > end:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+        f = open(path, "rb")
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(path))
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.send_header("Accept-Ranges", "bytes")
+        self.end_headers()
+        return _Slice(f, start, end - start + 1)
 
     def guess_type(self, path):
         ext = os.path.splitext(path)[1].lower()

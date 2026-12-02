@@ -71,11 +71,14 @@ if (!data) {
   const render = (list) => {
     files.innerHTML = list.slice(0, 2500).map(it => {
       const isPage = /html/.test(it.c) || it.c === '';
-      const href = isPage ? `view.html?u=${encodeURIComponent(it.u)}`
+      // a recording with a modern copy (it.a) opens in the viewer's player
+      const inViewer = isPage || !!it.a;
+      const href = inViewer ? `view.html?u=${encodeURIComponent(it.u)}`
         : served(it) ? fileUrl(it) : waybackFile(it.t, it.u);
       const name = it.u.replace(/^https?:\/\/[^/]+/, '') || '/';
-      return `<a class="filerow" href="${href}"${isPage?'':' target="_blank" rel="noopener"'}>
-        <span>${it.n ? `<b style="color:var(--copper-br);font-weight:500">${it.n.replace(/[<>&]/g,'')}</b><br>` : ''}${name.replace(/[<>&]/g,'')}</span>
+      const label = it.a ? '▶ plays here, from a modern copy' : it.n;
+      return `<a class="filerow" href="${href}"${inViewer?'':' target="_blank" rel="noopener"'}>
+        <span>${label ? `<b style="color:var(--copper-br);font-weight:500">${label.replace(/[<>&]/g,'')}</b><br>` : ''}${name.replace(/[<>&]/g,'')}</span>
         <i>${fmtTs(it.t)}</i><i>${fmtBytes(it.b)}</i></a>`;
     }).join('') + (list.length > 2500 ? `<p class="muted">…and ${list.length-2500} more.</p>` : '');
   };

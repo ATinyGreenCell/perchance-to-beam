@@ -36,6 +36,14 @@
   .provenance b{color:var(--amber);font-weight:500}
   .viewer{width:100%;height:calc(100vh - 16rem);min-height:28rem;border:1px solid var(--line-str);border-radius:10px;background:#fff}
   .muted{color:var(--text-faint);font-size:.85rem}
+  .player{margin:0}
+  .player video{display:block;width:min(100%,960px,calc((100vh - 15rem) * 4 / 3));aspect-ratio:4/3;background:#000;border:1px solid var(--line-str);border-radius:10px}
+  .player figcaption{max-width:44rem;margin-top:1rem;font-size:.92rem;color:var(--text-dim);line-height:1.55}
+  .player figcaption p{margin:0 0 .6rem}
+  .player figcaption b{color:var(--text);font-weight:600}
+  .player ul{margin:.2rem 0 0;padding-left:1.2rem}
+  .player li{margin:.2rem 0}
+  .player li span{font-family:var(--f-mono);font-size:.72rem;color:var(--text-faint);margin-left:.6rem}
 </style>
 </head><body>
 <header class="site-head"><div class="site-head__in">
@@ -52,7 +60,8 @@
   <p class="muted" id="foot" style="margin-top:.8rem"></p>
 </main>
 <script type="module">
-import { lookup, prepareDocument, fmtTs, loadCopies, served, fileUrl, waybackFramed } from './js/archive.js';
+import { lookup, prepareDocument, fmtTs, loadCopies, served, fileUrl, waybackFramed,
+         modernCopy, playerHtml, esc } from './js/archive.js';
 try { const t = localStorage.getItem('beam-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 const url = new URLSearchParams(location.search).get('u') || '';
 const prov = document.getElementById('prov');
@@ -62,10 +71,24 @@ const wb = ts => `https://web.archive.org/web/${ts || '2004'}/${url}`;
 if (!url) { prov.textContent = 'No page requested.'; }
 else {
   const it = await lookup(url);
+  const modern = it && it.a ? await modernCopy(it) : null;
   if (!it) {
     prov.innerHTML = `<span>Not in this mirror yet.</span>`;
     foot.innerHTML = `<a href="${wb()}" target="_blank" rel="noopener">Open it at the Wayback Machine →</a>`;
     frame.remove();
+  } else if (modern) {
+    // A recording no browser plays any more: play its modern copy instead,
+    // and say so, with the originals a click away.
+    document.title = modern.copy.title + ' — Perchance To BEAM';
+    await loadCopies();
+    prov.innerHTML = `
+      <span><b>${esc(modern.copy.title)}</b></span>
+      <span>captured <b>${fmtTs(it.t)}</b></span>
+      <span style="word-break:break-all">${esc(url)}</span>
+      <span style="margin-left:auto"><a href="${wb(it.t)}" target="_blank" rel="noopener">Wayback original ↗</a></span>`;
+    const box = document.createElement('div');
+    box.innerHTML = playerHtml(modern);
+    frame.replaceWith(box.firstElementChild);
   } else {
     document.title = (it.n || url) + ' — Perchance To BEAM';
     let res = null;
