@@ -34,23 +34,29 @@ COPIES = [
     dict(
         file="wcrg2001_lecture_WilfRigter.mp4",
         title="Wilf Rigter's lecture at the 2001 Western Canadian Robot Games",
-        about="A lecture on BEAM circuit design, 83 minutes long, filmed at one frame a second.",
+        about="A lecture on BEAM circuit design, 83 minutes long. Its picture survives only at one "
+              "frame a second, as Solarbotics published it; its sound is whole.",
         # The QuickTime file is the master, edited in Adobe Premiere in June
         # 2001. Its picture is crisper than the Windows Media file's, and its
         # sound is whole where the Windows Media file's, at 20 kbps, has
         # gaps above 5 kHz.
         source=LECTURE.format("Videos", "mov"),
         how="H.264 video and AAC sound, re-encoded with ffmpeg from the QuickTime original, "
-            "which is Sorenson Video 1 with QCELP sound: 320 by 240 at one frame a second, as it "
-            "was. The Windows Media file holds the same lecture, with less detail in picture and sound.",
+            "which is Sorenson Video 1 with QCELP sound, at 320 by 240 as it was. So that the picture "
+            "doesn't jump once a second, each frame dissolves into the next, which shows nothing "
+            "the original frames don't hold. The Windows Media file holds the same lecture, with "
+            "less detail in picture and sound.",
         stands_for=[LECTURE.format("Videos", "mov"), LECTURE.format("Videos", "wmv"),
                     LECTURE.format("videos", "wma")],
         # Solarbotics' front page linked the same three files (70, 47 and 5.3
         # MB, as there) from its FTP folder, which the catalogue has no
         # capture of.
         also=[f"http://www.solarbotics.net/ftp/wcrg2001_lecture_WilfRigter.{x}" for x in ("mov", "wmv", "wma")],
+        # A dissolve, not motion interpolation: with a second between real
+        # frames, interpolation warps faces and hands.
         ffmpeg=["-map", "0:v:0", "-map", "0:a:0",
-                "-c:v", "libx264", "-preset", "veryslow", "-crf", "28", "-g", "60",
+                "-vf", "framerate=fps=24:interp_start=0:interp_end=255:scene=100",
+                "-c:v", "libx264", "-preset", "veryslow", "-crf", "28", "-g", "240",
                 "-pix_fmt", "yuv420p", "-profile:v", "high",
                 "-c:a", "aac", "-b:a", "32k", "-ac", "1",
                 "-movflags", "+faststart"],

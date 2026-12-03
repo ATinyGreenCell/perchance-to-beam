@@ -125,9 +125,12 @@ from the Wayback Machine when you follow a link.
 Nothing plays that lecture's files any more: one is QuickTime's Sorenson
 Video with QCELP sound, the other Windows Media 8. So beside them the site
 keeps a modern copy, re-encoded in 2026 as H.264 video with AAC sound so that
-it plays in a browser, and says so wherever it plays it. The originals are a
-click away, exactly as captured. It is the one thing in the archive that the
-Wayback Machine didn't capture.
+it plays in a browser, and says so wherever it plays it. The picture survives
+only at one frame a second, as Solarbotics published it, so rather than jump
+once a second the copy dissolves each frame into the next. That shows nothing
+the frames themselves don't. The originals are a click away, exactly as
+captured. The copy is the one thing in the archive that the Wayback Machine
+didn't capture.
 
 The whole archive is also a
 [download](https://github.com/ATinyGreenCell/perchance-to-beam/releases/latest)

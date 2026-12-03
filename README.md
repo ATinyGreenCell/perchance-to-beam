@@ -135,12 +135,15 @@ link to any other file goes to the Wayback Machine. A full copy of the site
 A few recordings are in formats no browser plays any more: Wilf Rigter's 2001
 lecture is QuickTime's Sorenson Video with QCELP sound, or Windows Media 8.
 `tools/build_access.py` makes a modern copy of each, H.264 and AAC by ffmpeg,
-in `archive/access/`, and records what it is, how it was made and which
-originals it stands for in `data/archive/access.json`. The originals stay as
-captured. Wherever a page or listing links to one of them, the viewer plays
-the copy, says it is one, and links the originals. A copy is made once, and
-again only if its recipe changes, because each new encoding would add its
-whole size to the repository's history.
+in `archive/access/`. The lecture's picture survives only at one frame a
+second, so its copy dissolves each frame into the next rather than jumping;
+motion interpolation, tried too, warped faces and hands. The builder records
+what each copy is, how it was made and which originals it stands for in
+`data/archive/access.json`. The originals stay as captured. Wherever a page or
+listing links to one of them, the viewer plays the copy, says it is one, and
+links the originals. A copy is made once, and again only if its recipe
+changes, because each new encoding would add its whole size to the
+repository's history.
 
 Solarbotics' server ran Windows, which ignores case in addresses, so its
 pages link to files under spellings the Wayback Machine didn't capture
