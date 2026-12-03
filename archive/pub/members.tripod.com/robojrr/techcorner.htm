@@ -1,0 +1,382 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>Gary's Tech Corner</title>
+<bgsound src="rightnow.mid" loop="-1">
+<meta name="Microsoft Theme" content="neon 011">
+</head>
+
+<body
+background="_themes/neon/neobkgnd.gif"
+bgcolor="#000000" text="#FFFFFF" link="#FFFF66" vlink="#CCCC33" alink="#FFFF00"><!--mstheme--><font face="Verdana, Arial, Helvetica">
+<div align="left">
+
+<!--mstheme--></font><table border="0" cellpadding="0" width="811" height="7" cellspacing="0">
+  <tr>
+    <td width="811" height="7"><!--mstheme--><font face="Verdana, Arial, Helvetica"><p align="center"><img
+    src="bottons/tech3.gif" alt="tech3.gif (4533 bytes)" WIDTH="600" HEIGHT="60"></p>
+    <p align="center"><!--webbot bot="ImageMap" startspan
+    rectangle=" (6,8) (132, 50)  frankenstein.htm" src="bottons/prev.gif"
+    alt="Back to Frank N. Stein, The Project" WIDTH="140" HEIGHT="60" border="0" --><MAP NAME="FrontPageMap"><AREA SHAPE="RECT" COORDS="6, 8, 132, 50" HREF="frankenstein.htm"></MAP><a href="_vti_bin/shtml.exe/techcorner.htm/map"><img src="bottons/prev.gif" alt="Back to Frank N. Stein, The Project" width="140" height="60" border="0" ismap usemap="#FrontPageMap"></a><!--webbot
+    bot="ImageMap" i-checksum="7537" endspan --><!--webbot bot="ImageMap" startspan
+    rectangle=" (9,10) (132, 51)  index.htm" src="bottons/home_cmp_neon000_hbtn.gif"
+    alt="Back to TRCY Homepage" WIDTH="140" HEIGHT="60" border="0" --><MAP NAME="FrontPageMap1"><AREA SHAPE="RECT" COORDS="9, 10, 132, 51" HREF="index.htm"></MAP><a href="_vti_bin/shtml.exe/techcorner.htm/map1"><img src="bottons/home_cmp_neon000_hbtn.gif" alt="Back to TRCY Homepage" width="140" height="60" border="0" ismap usemap="#FrontPageMap1"></a><!--webbot
+    bot="ImageMap" i-checksum="57690" endspan --><!--webbot bot="ImageMap" startspan
+    rectangle=" (10,8) (132, 53)  motortech.htm" src="bottons/next.gif" alt="On to Motor Tech"
+    WIDTH="140" HEIGHT="60" border="0" --><MAP NAME="FrontPageMap2"><AREA SHAPE="RECT" COORDS="10, 8, 132, 53" HREF="motortech.htm"></MAP><a href="_vti_bin/shtml.exe/techcorner.htm/map2"><img src="bottons/next.gif" alt="On to Motor Tech" width="140" height="60" border="0" ismap usemap="#FrontPageMap2"></a><!--webbot bot="ImageMap" i-checksum="27749"
+    endspan --></p>
+    <p align="center"><font color="#FFFF00">Gary's Tech Corner has tutorials written by fellow
+    member <a href="http://profiles.yahoo.com/KE6GHS">KE6GHS</a>.&nbsp; </font></p>
+    <p align="center"><big><font color="#FFFF00">Titles include:</font></Big><br>
+    &quot;Ultrasonic Ranging for Under $3.00&quot;<br>
+    &quot;Cheap Speech For Your Robot With No Microprocessor&quot; <br>
+    &quot;Robot Vision:First in a series&quot;<br>
+    &quot;Robotics Vision:Second of a series&quot;</p>
+    <p align="center"><font color="#FF0000"><small>More are soon to follow, older tutorials
+    may be placed in zip files for downloading.&nbsp; </small></font></p>
+    <p align="center"><a href="mailto:salvage1@&#8230;">Gary Croll</a>&nbsp; <font size="3">Riverside
+    County Chapter of the Robotics Society of Southern California (RSSC)</font></p>
+    <p>&nbsp;</p>
+    <!--msthemeseparator--><p align="center"><img src="_themes/neon/neoarule.gif" width="300" height="10"></p>
+    <b><p align="center"></B><big><big><font color="#FFFF00">Ultrasonic Ranging For Under
+    $3.00</font></Big></Big><!--mstheme--></font></td>
+  </tr>
+</table><!--mstheme--><font face="Verdana, Arial, Helvetica">
+</div>
+
+<p><small>By now, We&#146;re all familiar with the Polaroid 6500 ultrasonic ranging
+system. It&#146;s small, easy to interface, and provides ranging data from 6 inches to 35
+feet. It&#146;s a very nice unit, unfortunately, it also has a nice price tag. At almost <font
+color="#FFFF00">$50.00</font> a pop, implementing a number of these on your robot becomes
+an expensive proposition. There is a better way!</small></p>
+
+<p><small>I figured it was entirely possible that Polaroid used this exact same module in
+one of their many camera models, but which one? </small></p>
+
+<p><small>Enter the Polaroid model 660 camera. Found at local thrift stores, swap meets,
+and garage sales for as little as <font color="#FFFF00">$2.49</font> and never more than
+$5.00, I have picked up 3 in the last 6 months. It is easily recognized because of the
+flash unit that folds down to cover the camera lens. You may not even realize it&#146;s a
+sensor model because the flash covers it.</small></p>
+
+<p><small><font color="#FFFF00">Within 2 minutes</font>, using nothing more than a butter
+knife, you can disassemble the camera completely. The camera is designed with an outer
+case that simply snaps over the inner housing. Both the flash unit and ultrasonics are
+easily removed and are connected with a mylar ribbon cable.</small></p>
+
+<p><em><font color="#00FFFF"><small>I chose to remove the connectors on both units and
+solder wires directly to the boards.</small></font></em></p>
+
+<p><small>One pin number on this ultrasonic module differs from the &quot;standard&quot;
+6500, other than that, they are identical.</small></p>
+<div align="left">
+
+<!--mstheme--></font><table border="0" cellpadding="0" width="777" height="18" cellspacing="0">
+  <tr>
+    <td width="149" height="18"><!--mstheme--><font face="Verdana, Arial, Helvetica"><small><font
+    color="#00FFFF">Pin 1</font> ground<br>
+    <font color="#00FFFF">Pin 2</font> blnk<br>
+    <font color="#00FFFF">Pin 3</font> binh<br>
+    <font color="#00FFFF">Pin 4 </font>init<br>
+    <font color="#00FFFF">Pin 5</font> ---<br>
+    <font color="#00FFFF">Pin 6 </font>osc<br>
+    <font color="#00FFFF">Pin 7</font> echo<br>
+    <font color="#00FFFF">Pin 8</font> vcc (6 volts)</small><!--mstheme--></font></td>
+    <td width="718" height="18"><!--mstheme--><font face="Verdana, Arial, Helvetica"><small>Don&#146;t throw
+    away the flash unit! This is the healthiest strobe I have ever found on a camera. This
+    monster pulls 2 amps on power-up and immediately after a flash, then settles down to about
+    100ma. For safety sake, I decided to discharge the HV cap with a screwdriver before
+    unsoldering the connector. I now have a SERIOUSLY damaged screwdriver to renew my respect
+    for proper HV handling techniques.</small><!--mstheme--></font></td>
+  </tr>
+</table><!--mstheme--><font face="Verdana, Arial, Helvetica">
+</div><div align="left">
+
+<!--mstheme--></font><table border="0" cellpadding="0" width="745" height="18" cellspacing="0">
+  <tr>
+    <td width="252" height="18"><!--mstheme--><font face="Verdana, Arial, Helvetica"><small><font
+    color="#00FFFF">Pin 1-4</font> nc<br>
+    <font color="#00FFFF">Pin 5</font> trigger input (take low)<br>
+    <font color="#00FFFF">Pin 6</font> ground<br>
+    <font color="#00FFFF">Pin 7</font> vcc (6 volts)</small><!--mstheme--></font></td>
+    <td width="583" height="18"><!--mstheme--><font face="Verdana, Arial, Helvetica"><em><font
+    color="#FFFF00"><small>Good luck on your search for this little treasure!</small></font></em><!--mstheme--></font></td>
+  </tr>
+</table><!--mstheme--><font face="Verdana, Arial, Helvetica">
+</div>
+
+<p>&nbsp;</p>
+
+<!--msthemeseparator--><p align="center"><img src="_themes/neon/neoarule.gif" width="300" height="10"></p>
+<b>
+
+<p align="center"></B><big><font color="#FFFF00"><big>Cheap Speech For Your Robot With No
+Microprocessor</Big></font></Big></p>
+
+<p><small>Those of you who know me know I'm incredibly cheap. I shop thrift stores,
+swapmeets, and garage sales, looking for parts for my robots. Every once in a while I
+strike gold and this was one of those times.</small></p>
+
+<p><small>While I was rummaging through the shelves of my favorite thrift store, I found
+it. An educational toy shaped like a small computer with an LCD display and a plug-in
+cartridge labeled VOICE! It was called The Learning Window and was made by V-Tech
+Educational Electronics back in the mid 80's. For less than $5.00 I took a chance.</small></p>
+
+<p><small>The toy worked and sounded pretty good so it was time to go to work. The voice
+module was only about 2 inches square and came apart easily. Inside was an SPO256-012
+speech chip, SPR128A ROM, a TA7368 audio amp, and a 74LS367 hex bus driver.</small></p>
+
+<p><small>By removing the edge connector I had solder pads to wire to. The pinouts were
+easy to follow and are listed below. By merely placing an address across A1 through A8 and
+applying power, it would speak a word or phrase. Oh, did I forget to mention it not only
+speaks numbers and letters, but words and phrases as well.</small></p>
+
+<p><small>If you want to interface to a microprocessor, strobe the ALD line low with a
+valid address on A1 through A8. The LRQ line goes high while the unit is speaking and can
+be used as a busy signal back to the micro.</small></p>
+
+<p><small>Another way to use this module is to tie pin 19 on the SPO256 low. This is the
+Strobe Enable pin and tying it low puts the chip in a unique mode. In this mode, the chip
+will speak with any low to high transition on the address bus.</small></p>
+
+<p><small>By wiring a simple diode matrix to produce an address, you can generate
+unlimited speech with simple switch closures and no computer. The on-board amp easily
+drives an 8 ohm speaker with sufficient volume for most applications.</small></p>
+
+<p><font color="#FFFF00"><small>The pinouts on the edge connector are detailed below:</small></font></p>
+
+<p><small><font color="#00FFFF">1. </font>SBY 13. Pin 14 of 74LS367<br>
+<font color="#00FFFF">2. </font>ALD 14. A8<br>
+<font color="#00FFFF">3.</font> pin 15 of 74LS367 15. A7<br>
+<font color="#00FFFF">4.</font> A4 16. A6<br>
+<font color="#00FFFF">5.</font> A3 17. A5<br>
+<font color="#00FFFF">6. </font>pin 9 of 74LS367 18. VCC 5 volts (will run on 6)<br>
+<font color="#00FFFF">7.</font> A2 19. VCC 5 volts (will run on 6)<br>
+<font color="#00FFFF">8. </font>A1 20. Pin 7 of 74LS367<br>
+<font color="#00FFFF">9.</font> audio out (8 ohms) 21. Pin 5 of 74LS367<br>
+<font color="#00FFFF">10.</font> gnd 22. Pin 3 of 74LS367<br>
+<font color="#00FFFF">11.</font> gnd 23. gnd<br>
+<font color="#00FFFF">12.</font> pin 11 of 74LS367 24. Gnd</small></p>
+
+<p><font color="#FFFF00"><small>Some samples are given below with A1-A8 given left to
+right.</small></font></p>
+
+<p><small>L L H L L L H L What is it?<br>
+L L L L L L L H You are right!<br>
+H L H H H H L L Found me!<br>
+L L L H L H H L Follow you<br>
+H L H H L H L L What is the answer?<br>
+H H L H L H L L Too high!<br>
+H L L H L H H L Please choose an activity<br>
+H H L L H H L L Three<br>
+L H H L H H L L Six<br>
+H L L H H H L L Nine<br>
+H H L H H H L L Eleven<br>
+L L L L L L L L A<br>
+H L L L L L L L B<br>
+L H L L L L L L C<br>
+L L H L L L L L D</small></p>
+
+<p><small>These toys are fairly easy to find at garage sales, swapmeets, and thrift
+stores. You may even find one buried in your kid's closet.</small></p>
+
+<p><small>I used an 8-position dipswitch with pull-up resistors to figure out the truth
+table. I've given you some addresses to get you started, but I don't want to give you all
+of them. That would spoil all the fun of figuring out everything this little module is
+capable of saying.</small></p>
+
+<p>&nbsp;</p>
+
+<!--msthemeseparator--><p align="center"><img src="_themes/neon/neoarule.gif" width="300" height="10"></p>
+<font size="4">
+
+<p align="center"></font><font size="6" color="#FFFF00">Robotics Vision:</font><font
+size="3"></p>
+
+<p align="center"></font><font size="5" color="#FFFF00">First of a series</font></p>
+
+<p align="center"><font color="#00FFFF">By: Gary Croll</font></p>
+
+<p><small>So you've finished your robot, or so you thought, but what about adding vision?
+A few years ago this would have been a daunting task, but a flood of recent imaging
+devices on the surplus market has changed all that. </small></p>
+
+<p><small>During the next few months, we will be examining different ways to add vision to
+your &quot;bot&quot; without breaking the family budget. Everything from simple remote
+viewing, to image recognition will be explored.</small></p>
+
+<p><small>Our first method is one you may already be familiar with, the TYCO VIDEO CAM.
+This little item hit the retail market about 2 years ago and was aimed at kids around 12
+years old. It is a B&amp;W video camera, which runs on 6 AA cells and must be plugged into
+a VCR in order to record.</small></p>
+
+<p><small>The timing for this product was bad as Christmas buying was off and the bottom
+had fallen out of the camcorder market. Most people were not excited about the prospect of
+paying $120.00 for a B&amp;W video camera that was not portable because it still had to be
+cabled to the family VCR. At the time, full feature camcorders could be purchased for as
+little as $299.95. While this was bad for Tyco, it is great for us. They began slashing
+the price and thousands of cameras suddenly became very affordable for the hobbyist.</small></p>
+
+<p><small>Toys-R-Us is probably the easiest place to find this camera today and at last
+check it was only $29.95. What do you get for your money? You get a single board camera in
+a large ugly case, a cheap tripod, and a set of cables.</small></p>
+
+<p><small>The case is easily disassembled with a screwdriver revealing the single board
+camera and lens hiding inside. There are 4 wires coming from the camera to a Molex
+connector. The actual camera is in a black plastic housing about 2&quot; square with the
+lens attached to the front. There is a nice lip on each side of the case that can be used
+for mounting. The lip is easily drilled and can be mounted using stand-offs.</small></p>
+
+<p><small>The camera is a single chip design using a VLSI Vision CMOS imager which can
+produce composite video directly. The chip used is the VV5400C001EB, which is no longer
+being produced. However, the more recent VV5402 is very similar and has the same pinout. A
+full data sheet for the VV5402 is available from the VVL website in PDF format.</small></p>
+
+<p><small>The video output quality is fairly good. It is not as sensitive to low light
+levels as a CCD camera, but works well under normal lighting conditions. It's also quite
+sensitive to IR, but once again, not as much as a CCD camera.</small></p>
+
+<p><small>Camera specifications are as follows:</small></p>
+
+<p><small>20 x 243 pixels in NTSC mode<br>
+Pixel size is 12um square<br>
+Min. illumination 0.5 lux<br>
+S/N ratio 52dB<br>
+Exposure control automatic to 146000:1<br>
+Gain control automatic to +20dB<br>
+Power supply +5vdc internally regulated<br>
+Power consumption less than 300 mw<br>
+Usable temperature range 0 deg. C to +40 deg. C<br>
+</small><font color="#FFFF00">Application notes: The module has 4 leads and the color code
+is as follows:</font><small><br>
+Green +6 to +12vdc input<br>
+Yellow video output (normal NTSC composite)<br>
+Black (2) ground for power and video<br>
+The module has NO REVERSE POLARITY PROTECTION,<br>
+so be careful!<br>
+The output video is un-terminated and needs to work into a <br>
+75 ohm load to provide the proper level of 1 volt P/P<br>
+Changing logic levels on the control pins can alter some operations of the camera.<br>
+<font color="#00FFFF">-SIN</font> on pin 17, resets the video logic<br>
+<font color="#00FFFF">-RESETB</font> on pin 29, resets the entire camera<br>
+<font color="#00FFFF">-AEC </font>on pin 21, high = automatic exposure control on, low =
+off<br>
+<font color="#00FFFF">-AGC </font>on pin 22, high = automatic gain control on, low = off<br>
+<font color="#00FFFF">-AGC LIN</font> on pin 19, high = linear output, and low = gamma
+corrected<br>
+<font color="#00FFFF">-BKLIT</font> on pin 28, high = backlight on, and low = off<br>
+<font color="#00FFFF">-ODD</font> on pin 37, goes high during odd fields and low during
+even fields</small></p>
+
+<p><small>The chip for this camera was developed by <a
+href="http://www.vvl.co.uk/camera/text/medium/cd27031c.pdf">VLSI Vision Ltd. of Edinburgh,
+UK</a> and their website provided much of the data for this article. They can be found at:</small></p>
+
+<p><small>Also providing information for this article is Dan Mathias, owner of <a
+href="http://members.aol.com/fuboco/">Future-Bot Components</a>. </small></p>
+
+<p><small>Dan sells several interesting imaging devices; one I will be reviewing in my
+article on using a DRAM as a camera. If you want to add a camera to your robot at low cost
+and with little hassle, this is definitely one way to do it.</small></p>
+
+<p>&nbsp;</p>
+
+<!--msthemeseparator--><p align="center"><img src="_themes/neon/neoarule.gif" width="300" height="10"></p>
+<font size="4">
+
+<p align="center"></font><font size="6" color="#FFFF00">Robotics Vision:</font><font
+size="3"></p>
+
+<p align="center"></font><font size="5" color="#FFFF00">Second of a series</font></p>
+
+<p align="center"><font color="#00FFFF">By: Gary Croll</font></p>
+
+<p><small>In part one of this series we looked at a fairly cheap and easy way to add a
+video camera to your &quot;bot&quot;. The second method we will explore is more
+complicated but yields a high level of versatility. In this article we will take a look at
+a DRAM camera, how to build it, and what to do with it. </small></p>
+<font size="3">
+
+<p></font><font color="#FFFF00" size="4">History:</font></p>
+
+<p><small>Back in the early 80's, most video cameras were still using some incarnation of
+the vidicon tube. What chip cameras did exist, were expensive and certainly out of reach
+for most hobbyists. It was around this time that a small company in Boise Idaho developed
+the OpticRam. This was basically a 64K DRAM with a clear quartz window that exploited the
+well known light sensitive nature of the chip. The company, Micron Technology,
+mass-produced the chip and even incorporated it into a camera of it's own design called
+the Micron Eye.</small></p>
+
+<p><small>I had heard stories about using memory chips as an imaging device and had even
+found veiled references to it in publications and on the net, but it was not until I found
+a Micron Eye in a thrift shop that I began to seriously investigate this technology.</small></p>
+
+<p><small>I began corresponding with Mike Sharpes at Micron Technologies. While the
+company no longer makes imaging devices, Mike was a member of the original design team and
+offered up a wealth of information about the technology. </small></p>
+
+<p><small>The September and October 83 issues of Byte Magazine contain an in depth article
+on building a camera based on Micron's OpticRam. Technology guru, Steve Ciarcia, provides
+not only a highly detailed description of the technology involved, but complete schematics
+and software listings as well. This fine article is included in his Circuit Cellar Inc.
+series as well and may be easier to find than the original Byte articles.</small></p>
+<font size="3">
+
+<p></font><font color="#FFFF00" size="4">How it works:</font></p>
+
+<p><small>A memory chip is made up of thousands, or even millions of memory cells in
+silicon. There is an optical sensitivity to these cells such that a charged cell, (logic
+1), will bleed off the charge when exposed to light. How fast the charge depletes, is
+proportional to the intensity of the light hitting it. Therefore, if we were to focus an
+image on the cell array, place a charge on each cell, and then go back and check the
+status of each cell, we could develop an image. </small></p>
+
+<p><font color="#FFFF00"><small>I quote here from Steve's article:</small></font></p>
+
+<p><small>&quot;The problem, however, is that they were designed only as memory devices
+and not optical arrays. To my knowledge, none of the 64K-bit dynamic RAMS on the market
+are configured as an orthogonal array laid out 256 elements long by 256 wide. In fact,
+most have 4 or 8 sections of 16K or 8K bits, and many include redundant sections that can
+be wired in to replace bad sections on the chip. The bit addresses don't proceed linearly
+through the chip either; one bit may be in the upper left corner and the next bit in the
+lower right corner.&quot;</small></p>
+
+<p><small>Micron got around these problems by using a chip with only 2 sections and linear
+bit addressing. Owing to the optical sensitivity of silicon, the spectral range is very
+good, extending from IR to UV.</small></p>
+
+<p><small>Even though Micron Technologies no longer makes their OpticRam, a company called
+Future-Bot Components is supplying a very similar unit. This is a quad 64 x 256 bit
+optical array in a 16-pin ceramic dip package. Their part number is OPTO64 and runs $20.00
+each in single quanity. They also have a 32 x 32 version, (OPTO1) at $16.00.</small></p>
+
+<p><small>Mike Sharpes, at Micron Technologies, was kind enough to send me full
+documentation on the Micron Eye, as well as software for IBM and Apple. The Eye produces
+serial data at 9600 baud and can be read by an XT or an Apple II+. The software not only
+allows you to see the image on your computer, but provides image recognition with a
+pass/fail output as well.</small></p>
+
+<p><small>While the current design contains about 30 small scale TTL chips, I'm convinced
+the principal is simple enough to update into an inexpensive image recognition system.
+Even if you have no need for image recognition on your bot, the versatility of this chip
+could be exploited in a collision avoidance scheme as a wide angle receiver providing
+signal strength, as well as bearing information. I will update you on my progress in this
+regard.</small></p>
+
+<p><small>A big thanks to: Mike Sharpes, Steve Ciarcia, and <a
+href="http://www.futurebots.com/">Future-Bot Components</a> for their help on this
+article.</small></p>
+
+<p>&nbsp;</p>
+
+<!--msthemeseparator--><p align="center"><img src="_themes/neon/neoarule.gif" width="300" height="10"></p>
+
+<p align="center"><a href="mailto:salvage1@&#8230;">Gary Croll</a>&nbsp; <font size="3">Riverside
+County Chapter of the Robotics Society of Southern California (RSSC)</font></p>
+
+<!--mstheme--></font></BODY>
+</html>
+
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->
