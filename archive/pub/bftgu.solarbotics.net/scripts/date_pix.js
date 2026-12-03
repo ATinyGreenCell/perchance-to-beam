@@ -1,0 +1,1 @@
+<!-- Beginvar revdate = new Date(document.lastModified);var today = new Date();var delta = (today.getTime() - revdate.getTime());var deltaSecs = delta/1000.0;var deltaDays = deltaSecs/86400.0;if (deltaDays < 10.0)     document.write('<IMG SRC="pix/blue_star.gif" WIDTH=8 HEIGHT=8 ALIGN=bottom>');// End -->

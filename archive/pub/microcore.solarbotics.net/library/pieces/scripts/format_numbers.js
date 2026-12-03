@@ -1,0 +1,1 @@
+<!-- Hide from old browsersfunction formatFloatPt(num, digits) {var power = Math.pow(10, digits);if(isNaN(num)) num = "0";var num2 = Math.round(power*num)/power;return (num2);}// --End Hiding Here -->

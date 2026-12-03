@@ -1,0 +1,1 @@
+<!-- This script and many more are available free online at --><!-- The JavaScript Source!! http://javascript.internet.com --><!-- Beginif (window != top) top.location.href = location.href;// End -->

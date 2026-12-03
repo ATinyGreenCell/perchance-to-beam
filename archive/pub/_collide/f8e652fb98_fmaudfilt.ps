@@ -1,0 +1,512 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Title: fmaudfilt
+%%Creator: Xcircuit v1.7
+%%CreationDate: Tue Nov  3 00:49:29 1998
+%%Pages: 1
+%%BoundingBox: 68 68 458 607
+%%DocumentNeededResources: font Helvetica 
+%%EndComments
+%%BeginProlog
+%
+%  PostScript prolog for output from xcircuit
+%  Version: 1.7
+%
+%  Electrical circuit (and otherwise general) drawing program
+%
+%  Written by Tim Edwards 8/5/93--8/8/97  (tim@...)
+%  The Johns Hopkins University
+%
+%%BeginResource: procset XCIRCproc 1.7 1
+% supporting definitions --- these are the primary xcircuit types.
+
+/XCIRCsave save def
+/topmat matrix currentmatrix def
+
+/fontslant { /slant exch def [1 0 slant 1 0 0] 
+    exch findfont exch makefont dup length dict /ndict exch def
+    { 1 index /FID ne { ndict 3 1 roll put } { pop pop } ifelse } forall
+    ndict definefont pop} def
+/cf { dup type /realtype eq {40 mul /fscale exch def} if dup /xfont exch def
+   findfont fscale scalefont setfont } def
+/Ss { gsave 0.67 dup scale gsave mty neg rmoveto
+   glevel 1 add /glevel exch def } def
+/ss { gsave 0.67 dup scale gsave mty 0.5 mul rmoveto
+   glevel 1 add /glevel exch def } def
+/ns { currentpoint transform   % preserve x position!
+   glevel {grestore} repeat /glevel 0 def
+   itransform pop currentpoint pop sub 0 rmoveto } def
+/ul { showflag 1 eq { gsave 
+   currentpoint topmat setmatrix 0 0 moveto 2 index stringwidth pop (_)
+   false charpath flattenpath pathbbox grestore exch pop 1 index
+   sub setlinewidth exch pop currentpoint 3 -1 roll add moveto 0
+   rlineto stroke moveto } if } def
+/ol { showflag 1 eq { gsave gsave
+   currentpoint topmat setmatrix 2 index stringwidth pop 3 index
+   true charpath flattenpath pathbbox grestore exch pop
+   exch pop topmat setmatrix (_) true charpath pathbbox grestore
+   exch pop 1 index sub setlinewidth exch pop currentpoint
+   exch 4 1 roll exch sub add moveto pop 0 rlineto stroke
+   moveto } if } def
+/bs { gsave true charpath flattenpath pathbbox pop exch pop sub
+   grestore 0 rmoveto } def
+/textx { dup 2 mul 1 add copy 0 exch
+   { exch exec exch stringwidth pop add } repeat neg ns } def
+/mty { 0 topmat setmatrix (A) true charpath flattenpath pathbbox exch
+   pop exch sub exch pop neg grestore } def
+/texty { gsave 2 copy pop exec mty } def
+/tcenter { textx grestore 0.5 mul 0 rmoveto } def
+/tright  { textx grestore 0 rmoveto } def
+/tmiddle { texty 0.5 mul rmoveto } def
+/ttop    { texty rmoveto } def
+/tshow { { exec show } repeat ns } def
+
+/label { gsave translate 0 0 moveto rotate /just exch def
+      /glevel 0 def /showflag 0 def
+      just 1 and 0 gt {gsave just 2 and 0 gt {tright}{tcenter} ifelse} if
+      just 4 and 0 gt {just 8 and 0 gt {ttop}{tmiddle}   ifelse} if
+      /showflag 1 def tshow grestore } def
+
+/begingate { gsave translate 0 0 moveto dup 0 lt {neg 1 sub -1 1 scale} if
+        rotate dup scale } bind def
+/endgate { grestore } bind def
+
+/tmpa [1 0 0 1 0 0] def
+/gar {8 8 true tmpa {<c0 c0 00 00 0c 0c 00 00>} imagemask} bind
+{8 8 true tmpa {<30 70 60 02 03 07 06 20>} imagemask} bind
+{8 8 true tmpa {<0c 1e 1e 0c c0 e1 e1 c0>} imagemask} bind
+{8 8 true tmpa {<0f 0f 0f 0f f0 f0 f0 f0>} imagemask} bind
+{8 8 true tmpa {<3f f3 e1 e1 f3 3f 1e 1e>} imagemask} bind
+{8 8 true tmpa {<df cf 8f 9f fd fc f8 f9>} imagemask} bind
+{8 8 true tmpa {<ff 3f 3f ff ff f3 f3 ff>} imagemask} bind 7 array astore def
+/ppaint { gsave tmpa pathbbox clip transform neg exch neg 4 2 roll transform
+  neg 4 -1 roll 2 copy gt {exch} if 8 div ceiling 8 mul 4 2 roll neg 2 copy
+  gt {exch} if 8 div ceiling 8 mul 3 -1 roll -8 5 -1 roll
+  [1 0 0 1 0 0] setmatrix { 3 index exch 5 exch put dup -8 3 index { 3 index
+  exch 4 exch put 3 index exec } for } for pop pop pop pop grestore } bind def
+/setstyles {
+  currentlinewidth mul setlinewidth /style exch def
+  style 1 and 0 gt not {closepath} if
+  style 2 and 0 gt {currentlinewidth 4 mul dup 2 array astore 0 setdash} if 
+  style 4 and 0 gt {0.5 currentlinewidth 4 mul 2 array astore 0 setdash} if 
+  style dup 256 ge exch 480 lt and { gsave 1 setgray eofill grestore } if
+  style 16 and 0 gt { gsave style 224 and -5 bitshift dup 7 lt
+	{gar exch get ppaint} { pop eofill } ifelse grestore } if
+  style 8 and 0 gt { newpath } { stroke } ifelse grestore } def
+/scb { gsave setrgbcolor } bind def  /sce { grestore } bind def
+
+/polygon { gsave /num exch def moveto num 1 sub {lineto} repeat setstyles } def
+/xcarc   { gsave newpath arc setstyles } def
+/elb { matrix currentmatrix 7 -1 roll 7 -1 roll translate 5 1 roll 4 -1 roll
+	3 index div 1 scale } def
+/ele { 0 4 1 roll 0 4 1 roll } bind def
+/ellipse { gsave elb newpath ele arc setmatrix setstyles } def
+/pellip  { elb ele arc setmatrix } def
+/nellip  { elb ele arcn setmatrix } def
+/spline  { gsave moveto curveto setstyles } def
+/polyc   { {lineto} repeat } bind def
+/beginpath { gsave moveto } bind def
+/endpath { setstyles } bind def
+/bop	 { 1 setlinecap 0 setlinejoin 6 setmiterlimit 0 setgray } def
+/inchscale  {0.375 mul dup scale} def
+/cmscale    {0.35433071 mul dup scale} def
+
+%%EndResource
+%%EndProlog
+
+% XCircuit output starts here.
+
+/inductor {
+% -14 -64 29 112 bbox
+begingate
+1  1.00 20 -28 20 -44 0 -48 0 -24 spline
+1  1.00 -20 -20 -20 -32 0 -28 0 -24 spline
+1  1.00 20 32 20 16 0 12 0 36 spline
+1  1.00 20 12 20 -4 0 -8 0 16 spline
+1  1.00 20 -8 20 -24 0 -28 0 -4 spline
+1  1.00 -20 20 -20 8 0 12 0 16 spline
+1  1.00 -20 0 -20 -12 0 -8 0 -4 spline
+1  1.00 0 -48 0 -64 2 polygon
+1  1.00 0 36 0 48 2 polygon
+endgate
+} def
+
+/polarized {
+% -32 -64 64 128 bbox
+begingate
+1  1.00 0 -64 0 -6 2 polygon
+1  1.00 0 64 0 6 2 polygon
+1  1.00 -32 6 32 6 2 polygon
+1  1.00 0 -80 74 66.00 114.00 xcarc
+endgate
+} def
+
+/dot {
+% -10 -10 20 20 bbox
+begingate
+248  1.00 0 0 6 0.00 360.00 xcarc
+endgate
+} def
+
+/gnd {
+% -32 -60 64 68 bbox
+begingate
+1  1.00 0 0 0 -32 2 polygon
+1  1.00 -32 -32 32 -32 2 polygon
+1  1.00 -18 -46 18 -46 2 polygon
+1  1.00 -4 -60 4 -60 2 polygon
+endgate
+} def
+
+/circle {
+% -6 -12 28 24 bbox
+begingate
+1  1.00 16 0 6 0.00 360.00 xcarc
+1  1.00 0 0 10 0 2 polygon
+endgate
+} def
+
+/opamp {
+% -80 -80 160 160 bbox
+begingate
+0  1.00 -80 -80 -80 80 80 0 3 polygon
+(-) {/Symbol 1.000 cf} 1 5 0 -61 50 label
+(+) {/Symbol 1.000 cf} 1 5 0 -61 -46 label
+endgate
+} def
+
+/resistor {
+% -14 -64 28 128 bbox
+begingate
+1  1.00 0 64 0 36 2 polygon
+1  1.00 0 -64 0 -36 2 polygon
+1  1.00 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
+endgate
+} def
+
+%%Page: 1 1
+/pgsave save def bop
+% 1103 879 offsets
+0.6000 inchscale
+2.6000 setlinewidth
+
+1.00 90 1103 655 inductor
+1.00 270 1103 511 polarized
+1.00 0 1183 575 dot
+1.00 0 575 767 gnd
+1.00 0 719 511 polarized
+1.00 0 719 575 dot
+1.00 90 895 687 circle
+1.00 270 895 559 circle
+1  1.00 895 655 895 687 2 polygon
+1  1.00 895 559 895 591 2 polygon
+1.00 0 879 623 opamp
+1.00 270 879 351 polarized
+1.00 270 879 799 resistor
+1  1.00 959 623 991 623 991 799 943 799 4 polygon
+1  1.00 815 799 719 799 2 polygon
+1  1.00 799 671 767 671 767 799 3 polygon
+1.00 0 719 447 gnd
+1  1.00 575 767 575 799 591 799 3 polygon
+1.00 270 655 799 resistor
+1.00 270 655 575 resistor
+1.00 270 527 575 resistor
+1  1.00 719 575 799 575 2 polygon
+1  1.00 991 623 991 351 943 351 3 polygon
+1  1.00 815 351 591 351 591 575 3 polygon
+1.00 0 591 575 dot
+1.00 0 767 799 dot
+1.00 0 991 623 dot
+1.00 0 1295 767 gnd
+1.00 0 1439 511 polarized
+1.00 0 1439 575 dot
+1.00 0 1599 623 opamp
+1.00 270 1599 351 polarized
+1.00 270 1599 799 resistor
+1  1.00 1679 623 1711 623 1711 799 1663 799 4 polygon
+1  1.00 1535 799 1439 799 2 polygon
+1  1.00 1519 671 1487 671 1487 799 3 polygon
+1.00 0 1439 447 gnd
+1  1.00 1295 767 1295 799 1311 799 3 polygon
+1.00 270 1375 799 resistor
+1.00 270 1375 575 resistor
+1.00 270 1247 575 resistor
+1  1.00 1439 575 1519 575 2 polygon
+1  1.00 1711 623 1711 351 1663 351 3 polygon
+1  1.00 1535 351 1311 351 1311 575 3 polygon
+1.00 0 1311 575 dot
+1.00 0 1487 799 dot
+1.00 0 1711 623 dot
+1  1.00 1055 655 991 655 2 polygon
+1  1.00 1039 511 991 511 2 polygon
+1  1.00 1167 655 1183 655 1183 511 1167 511 4 polygon
+1.00 0 991 511 dot
+1.00 0 991 655 dot
+(10K) {/Helvetica 1.000 cf} 1 0 0 1343 607 label
+(10K) {/Helvetica 1.000 cf} 1 0 0 495 607 label
+(10K) {/Helvetica 1.000 cf} 1 0 0 623 607 label
+(10K) {/Helvetica 1.000 cf} 1 0 0 1215 607 label
+(18K) {/Helvetica 1.000 cf} 1 0 0 639 831 label
+(22K) {/Helvetica 1.000 cf} 1 0 0 847 831 label
+(15K) {/Helvetica 1.000 cf} 1 0 0 1343 831 label
+(2.2K) {/Helvetica 1.000 cf} 1 0 0 1567 831 label
+(0.0015uF) {/Helvetica 1.000 cf} 1 0 0 735 463 label
+(0.0015uF) {/Helvetica 1.000 cf} 1 0 0 1455 463 label
+(0.0015uF) {/Helvetica 1.000 cf} 1 0 0 1519 399 label
+(0.0015uF) {/Helvetica 1.000 cf} 1 0 0 799 399 label
+(+12V) {/Helvetica 1.000 cf} 1 0 0 879 719 label
+(-12V) {/Helvetica 1.000 cf} 1 0 0 879 495 label
+(10mH) {/Helvetica 1.000 cf} 1 0 0 1055 687 label
+1.00 180 463 575 circle
+1.00 0 1743 623 circle
+1  1.00 1743 623 1711 623 2 polygon
+(5532) {/Helvetica 1.000 cf} 1 0 0 1535 607 label
+(5532) {/Helvetica 1.000 cf} 1 0 0 815 607 label
+(2) {/Helvetica 1.000 cf} 1 0 0 767 639 label
+(3) {/Helvetica 1.000 cf} 1 0 0 767 543 label
+(1) {/Helvetica 1.000 cf} 1 0 0 959 639 label
+(8) {/Helvetica 1.000 cf} 1 0 0 911 655 label
+(4) {/Helvetica 1.000 cf} 1 0 0 911 575 label
+(6) {/Helvetica 1.000 cf} 1 0 0 1487 639 label
+(5) {/Helvetica 1.000 cf} 1 0 0 1487 543 label
+(7) {/Helvetica 1.000 cf} 1 0 0 1679 639 label
+(From) {/Helvetica 1.000 cf} 1 0 0 335 591 label
+(Limiter) {/Helvetica 1.000 cf} 1 0 0 319 543 label
+(To) {/Helvetica 1.000 cf} 1 0 0 1775 623 label
+(Multiplexer) {/Helvetica 1.000 cf} 1 0 0 1743 575 label
+1.00 90 1103 1247 inductor
+1.00 270 1103 1103 polarized
+1.00 0 1183 1167 dot
+1.00 0 575 1359 gnd
+1.00 0 719 1103 polarized
+1.00 0 719 1167 dot
+1.00 90 895 1279 circle
+1.00 270 895 1151 circle
+1  1.00 895 1247 895 1279 2 polygon
+1  1.00 895 1151 895 1183 2 polygon
+1.00 0 879 1215 opamp
+1.00 270 879 943 polarized
+1.00 270 879 1391 resistor
+1  1.00 959 1215 991 1215 991 1391 943 1391 4 polygon
+1  1.00 815 1391 719 1391 2 polygon
+1  1.00 799 1263 767 1263 767 1391 3 polygon
+1.00 0 719 1039 gnd
+1  1.00 575 1359 575 1391 591 1391 3 polygon
+1.00 270 655 1391 resistor
+1.00 270 655 1167 resistor
+1.00 270 527 1167 resistor
+1  1.00 719 1167 799 1167 2 polygon
+1  1.00 991 1215 991 943 943 943 3 polygon
+1  1.00 815 943 591 943 591 1167 3 polygon
+1.00 0 591 1167 dot
+1.00 0 767 1391 dot
+1.00 0 991 1215 dot
+1.00 0 1295 1359 gnd
+1.00 0 1439 1103 polarized
+1.00 0 1439 1167 dot
+1.00 0 1599 1215 opamp
+1.00 270 1599 943 polarized
+1.00 270 1599 1391 resistor
+1  1.00 1679 1215 1711 1215 1711 1391 1663 1391 4 polygon
+1  1.00 1535 1391 1439 1391 2 polygon
+1  1.00 1519 1263 1487 1263 1487 1391 3 polygon
+1.00 0 1439 1039 gnd
+1  1.00 1295 1359 1295 1391 1311 1391 3 polygon
+1.00 270 1375 1391 resistor
+1.00 270 1375 1167 resistor
+1.00 270 1247 1167 resistor
+1  1.00 1439 1167 1519 1167 2 polygon
+1  1.00 1711 1215 1711 943 1663 943 3 polygon
+1  1.00 1535 943 1311 943 1311 1167 3 polygon
+1.00 0 1311 1167 dot
+1.00 0 1487 1391 dot
+1.00 0 1711 1215 dot
+1  1.00 1055 1247 991 1247 2 polygon
+1  1.00 1039 1103 991 1103 2 polygon
+1  1.00 1167 1247 1183 1247 1183 1103 1167 1103 4 polygon
+1.00 0 991 1103 dot
+1.00 0 991 1247 dot
+(10K) {/Helvetica 1.000 cf} 1 0 0 1343 1199 label
+(10K) {/Helvetica 1.000 cf} 1 0 0 495 1199 label
+(10K) {/Helvetica 1.000 cf} 1 0 0 623 1199 label
+(10K) {/Helvetica 1.000 cf} 1 0 0 1215 1199 label
+(18K) {/Helvetica 1.000 cf} 1 0 0 639 1423 label
+(22K) {/Helvetica 1.000 cf} 1 0 0 847 1423 label
+(15K) {/Helvetica 1.000 cf} 1 0 0 1343 1423 label
+(2.2K) {/Helvetica 1.000 cf} 1 0 0 1567 1423 label
+(0.0015uF) {/Helvetica 1.000 cf} 1 0 0 735 1055 label
+(0.0015uF) {/Helvetica 1.000 cf} 1 0 0 1455 1055 label
+(0.0015uF) {/Helvetica 1.000 cf} 1 0 0 1503 991 label
+(0.0015uF) {/Helvetica 1.000 cf} 1 0 0 799 991 label
+(+12V) {/Helvetica 1.000 cf} 1 0 0 879 1311 label
+(-12V) {/Helvetica 1.000 cf} 1 0 0 879 1087 label
+(10mH) {/Helvetica 1.000 cf} 1 0 0 1055 1279 label
+1.00 180 463 1167 circle
+1.00 0 1743 1215 circle
+1  1.00 1743 1215 1711 1215 2 polygon
+(5532) {/Helvetica 1.000 cf} 1 0 0 1535 1199 label
+(5532) {/Helvetica 1.000 cf} 1 0 0 815 1199 label
+(2) {/Helvetica 1.000 cf} 1 0 0 767 1231 label
+(3) {/Helvetica 1.000 cf} 1 0 0 767 1135 label
+(1) {/Helvetica 1.000 cf} 1 0 0 959 1231 label
+(8) {/Helvetica 1.000 cf} 1 0 0 911 1247 label
+(4) {/Helvetica 1.000 cf} 1 0 0 911 1167 label
+(6) {/Helvetica 1.000 cf} 1 0 0 1487 1231 label
+(5) {/Helvetica 1.000 cf} 1 0 0 1487 1135 label
+(7) {/Helvetica 1.000 cf} 1 0 0 1679 1231 label
+(From) {/Helvetica 1.000 cf} 1 0 0 335 1183 label
+(Limiter) {/Helvetica 1.000 cf} 1 0 0 319 1135 label
+(To) {/Helvetica 1.000 cf} 1 0 0 1775 1215 label
+(Multiplexer) {/Helvetica 1.000 cf} 1 0 0 1743 1167 label
+(U8A) {/Helvetica 1.000 cf} 1 0 0 783 1311 label
+(U8B) {/Helvetica 1.000 cf} 1 0 0 1583 1279 label
+(U9A) {/Helvetica 1.000 cf} 1 0 0 783 719 label
+(U9B) {/Helvetica 1.000 cf} 1 0 0 1583 687 label
+(L) {/Helvetica 1.000 cf} 1 0 0 1791 1119 label
+(L) {/Helvetica 1.000 cf} 1 0 0 351 1087 label
+(R) {/Helvetica 1.000 cf} 1 0 0 1791 527 label
+(R) {/Helvetica 1.000 cf} 1 0 0 351 495 label
+(FM Stereo Generator) {/Helvetica 1.000 cf} 1 0 0 927 1647 label
+(Audio Low Pass / Notch Filter) {/Helvetica 1.000 cf} 1 0 0 847 1599 label
+(c  G. Forrest Cook 1998) {/Helvetica 1.000 cf} 1 0 0 911 1551 label
+(http://www.solorb.com/elect) {/Helvetica 1.000 cf} 1 0 0 815 1503 label
+1  1.00 922 1562 22 0.00 360.00 xcarc
+(Page 3 of 4) {/Helvetica 1.000 cf} 1 0 0 1023 1439 label
+1.00 180 463 1807 circle
+1.00 90 511 1807 inductor
+1.00 0 1663 2191 dot
+1.00 270 1567 2191 resistor
+1.00 0 575 1743 polarized
+1.00 0 575 1679 gnd
+1.00 0 1663 2127 polarized
+1.00 0 1663 2063 gnd
+1.00 0 1663 2191 circle
+1  1.00 1631 2191 1663 2191 2 polygon
+1.00 0 575 1807 dot
+1.00 0 1215 1999 dot
+1.00 270 1119 1999 resistor
+1.00 0 1215 1935 polarized
+1.00 0 1215 1871 gnd
+1.00 0 1215 1999 circle
+1  1.00 1183 1999 1215 1999 2 polygon
+1.00 0 1455 2095 dot
+1.00 270 1359 2095 resistor
+1.00 0 1455 2031 polarized
+1.00 0 1455 1967 gnd
+1.00 0 1455 2095 circle
+1  1.00 1423 2095 1455 2095 2 polygon
+1.00 0 1007 1903 dot
+1.00 270 911 1903 resistor
+1.00 0 1007 1839 polarized
+1.00 0 1007 1775 gnd
+1.00 0 1007 1903 circle
+1  1.00 975 1903 1007 1903 2 polygon
+1.00 0 767 1807 dot
+1.00 270 671 1807 resistor
+1.00 0 767 1743 polarized
+1.00 0 767 1679 gnd
+1.00 0 767 1807 circle
+1  1.00 735 1807 767 1807 2 polygon
+1  1.00 607 1807 575 1807 2 polygon
+1  1.00 575 1807 575 1903 847 1903 847 1999 1055 1999 1055 2095 1295 2095 
+1295 2191 1503 2191 9 polygon
+1.00 0 847 1903 dot
+1.00 0 1055 1999 dot
+1.00 0 1295 2095 dot
+1.00 180 463 2239 circle
+1.00 90 511 2239 inductor
+1.00 0 1663 2623 dot
+1.00 270 1567 2623 resistor
+1.00 0 575 2175 polarized
+1.00 0 575 2111 gnd
+1.00 0 1663 2559 polarized
+1.00 0 1663 2495 gnd
+1.00 0 1663 2623 circle
+1  1.00 1631 2623 1663 2623 2 polygon
+1.00 0 575 2239 dot
+1.00 0 1215 2431 dot
+1.00 270 1119 2431 resistor
+1.00 0 1215 2367 polarized
+1.00 0 1215 2303 gnd
+1.00 0 1215 2431 circle
+1  1.00 1183 2431 1215 2431 2 polygon
+1.00 0 1455 2527 dot
+1.00 270 1359 2527 resistor
+1.00 0 1455 2463 polarized
+1.00 0 1455 2399 gnd
+1.00 0 1455 2527 circle
+1  1.00 1423 2527 1455 2527 2 polygon
+1.00 0 1007 2335 dot
+1.00 270 911 2335 resistor
+1.00 0 1007 2271 polarized
+1.00 0 1007 2207 gnd
+1.00 0 1007 2335 circle
+1  1.00 975 2335 1007 2335 2 polygon
+1.00 0 767 2239 dot
+1.00 270 671 2239 resistor
+1.00 0 767 2175 polarized
+1.00 0 767 2111 gnd
+1.00 0 767 2239 circle
+1  1.00 735 2239 767 2239 2 polygon
+1  1.00 607 2239 575 2239 2 polygon
+1  1.00 575 2239 575 2335 847 2335 847 2431 1055 2431 1055 2527 1295 2527 
+1295 2623 1503 2623 9 polygon
+1.00 0 847 2335 dot
+1.00 0 1055 2431 dot
+1.00 0 1295 2527 dot
+1.00 180 463 2031 circle
+1.00 0 479 2031 gnd
+1  1.00 479 2031 463 2031 2 polygon
+(+12V) {/Helvetica 1.000 cf} 1 0 0 351 2255 label
+(-12V) {/Helvetica 1.000 cf} 1 0 0 351 1823 label
+(Common) {/Helvetica 1.000 cf} 1 0 0 335 2063 label
+(Supply) {/Helvetica 1.000 cf} 1 0 0 351 2191 label
+(Supply) {/Helvetica 1.000 cf} 1 0 0 351 1759 label
+(10uH) {/Helvetica 1.000 cf} 1 0 0 463 2271 label
+(10uH) {/Helvetica 1.000 cf} 1 0 0 463 1839 label
+(0.001uF) {/Helvetica 1.000 cf} 1 0 270 623 2191 label
+(0.001uF) {/Helvetica 1.000 cf} 1 0 270 623 1759 label
+(10) {/Helvetica 1.000 cf} 1 0 0 655 1839 label
+(10) {/Helvetica 1.000 cf} 1 0 0 895 1935 label
+(10) {/Helvetica 1.000 cf} 1 0 0 655 2271 label
+(10) {/Helvetica 1.000 cf} 1 0 0 895 2367 label
+(10) {/Helvetica 1.000 cf} 1 0 0 1103 2463 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 815 2207 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 1055 2303 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 815 1775 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 1055 1871 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 1263 2399 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 1503 2495 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 1711 2591 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 1711 2159 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 1503 2063 label
+(0.1uF) {/Helvetica 1.000 cf} 1 0 270 1263 1967 label
+(10) {/Helvetica 1.000 cf} 1 0 0 1103 2031 label
+(10) {/Helvetica 1.000 cf} 1 0 0 1343 2127 label
+(10) {/Helvetica 1.000 cf} 1 0 0 1551 2223 label
+(10) {/Helvetica 1.000 cf} 1 0 0 1343 2559 label
+(10) {/Helvetica 1.000 cf} 1 0 0 1551 2655 label
+(Power Supply) {/Helvetica 1.000 cf} 1 0 0 607 2591 label
+(Signal Isolation) {/Helvetica 1.000 cf} 1 0 0 607 2543 label
+(Circuitry) {/Helvetica 1.000 cf} 1 0 0 607 2495 label
+(U1,2,3,4) {/Helvetica 1.000 cf} 1 0 0 735 2271 label
+(U1,2) {/Helvetica 1.000 cf} 1 0 0 751 1839 label
+(U5,8,9) {/Helvetica 1.000 cf} 1 0 0 975 1935 label
+(U5,8,9) {/Helvetica 1.000 cf} 1 0 0 975 2367 label
+(U6,7) {/Helvetica 1.000 cf} 1 0 0 1183 2031 label
+(U6,7) {/Helvetica 1.000 cf} 1 0 0 1199 2463 label
+(U10,12) {/Helvetica 1.000 cf} 1 0 0 1423 2127 label
+(U10,12) {/Helvetica 1.000 cf} 1 0 0 1423 2559 label
+(0.0068uF *) {/Helvetica 1.000 cf} 1 0 0 1023 1023 label
+(0.0068uF *) {/Helvetica 1.000 cf} 1 0 0 1023 431 label
+(* trim for) {/Helvetica 1.000 cf} 1 0 0 1055 959 label
+(19Khz notch) {/Helvetica 1.000 cf} 1 0 0 1055 911 label
+(U11) {/Helvetica 1.000 cf} 1 0 0 1663 2655 label
+(U11) {/Helvetica 1.000 cf} 1 0 0 1663 2223 label
+(Rev C) {/Helvetica 1.000 cf} 1 0 0 1359 1647 label
+(+/- 0.75V peak) {/Helvetica 1.000 cf} 1 0 0 1727 1263 label
+(+/- 0.75V peak) {/Helvetica 1.000 cf} 1 0 0 1727 655 label
+pgsave restore showpage
+
+%%Trailer
+XCIRCsave restore
+%%EOF

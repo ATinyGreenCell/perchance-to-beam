@@ -1,0 +1,1 @@
+<!-- Beginuser = "conan.librarian";site = "mindspring.com";document.write('<a href=\"mailto:' + user + '@' + site + '\?subject=Library Links' + location.pathname + '">Conan the Librarian</A>');// End -->
