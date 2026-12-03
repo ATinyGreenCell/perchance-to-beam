@@ -1,0 +1,177 @@
+<html>
+<HEAD>
+<TITLE> Alf: The Robotic Matchbox car
+</TITLE>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<table width="100%" border="0">
+  <tr bgcolor="#000099"> 
+    <td colspan="8" height="34"> 
+      <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3">
+        Alf: The Robotic Matchbox car</font></h2>
+    </td>
+  </tr>
+</table>
+
+<CENTER>
+  <br>
+  <br>
+</CENTER>
+<P>
+&nbsp
+<IMG SRC="alf1.jpg">
+</P>
+<TABLE WIDTH="100%" COLSPAN="2" bgcolor="CCCCFF">
+  <TR>
+    <TD WIDTH="420" HEIGHT="17" colspan = "8"><CENTER>Other Pictures
+    </center></TD>
+  </TR>
+  <TR>
+    <TD WIDTH="*" HEIGHT="17"><A HREF="schematic.html">Schematic</A>
+    </TD>
+    <TD WIDTH="*" HEIGHT="17"><A HREF="top.html">Top view</A>
+    </TD>
+    <TD WIDTH="*" HEIGHT="17"><A HREF="front.html">Front view</A>
+    </TD>
+    <TD WIDTH="*" HEIGHT="17"><A HREF="led.html">LED sensors</A>
+    </TD>
+    <TD WIDTH="*" HEIGHT="17"><A HREF="bones.html">Bare bones</A>
+    </TD>
+    <TD WIDTH="*" HEIGHT="17"><A HREF="full.html">Full Circuit</A>
+    </TD>
+    <TD WIDTH="*" HEIGHT="17"><A HREF="installed.html">Circuit installed</A>
+    </TD>
+    <TD WIDTH="*" HEIGHT="17"><A HREF="trail.html">Tracks made</A>
+    </TD>
+  </TR>
+</TABLE>
+<HR>
+<BR>
+
+Alf is a much-modified Alfa Romeo matchbox car that is solar powered.  He has two motors that drive the rear left and front right wheels - so when only one motor is on, the car will turn slowly in the direction you want.  He also has two light sensors so that he will (hopefully!) always head towards light.  The circuit was designed by me and is similar to the SunEater II circuit designed by Stephen Bolt.<BR><BR>
+<B>
+Specifications:<BR><BR>
+</B>
+<B>
+Voltages:<BR></B>
+Switch-on: 2.4 Volts<BR>
+Switch-off: 1.4 Volts<br>
+<BR>
+<B>
+Dimensions:<BR></B>
+	83 (length) x 28 (height) x 35 (width) mm.<BR><BR>
+<B>
+Solar Cells:<BR></B>
+	One 35 x 14 mm Sanyo 4 Cell amorphous array mounted on the rear spoiler 	facing forward and upward.<BR>
+
+	One 25 x 10 mm Sumoncle 4 Cell amorphous array mounted below the rear 		spoiler on the boot of the car facing rearward.<BR><BR>
+<B>
+Capacitor:<BR></B>
+	One Panasonic 1 Farad capacitor<BR><BR>
+<B>
+Motors:<BR></B>
+	Two namiki pager motors, with extra padding on the shaft, rubbing against the 		two drive wheels<BR><BR>
+<B>
+Electronic components:<BR></B>
+	1 x 74HC04 hex inverter chip<BR>
+	2 x Yellow Rectangular LED used as a sensor<BR>
+	2 x BC327 PNP transistors<BR>
+	3 x BC548B NPN transistors<BR>
+	6 x 1N914 silicon diodes<BR>
+	3 x 47 K resistors<BR>
+	1 x 56 K resistor<BR>
+	1 x 1K resistor<BR>
+	1 x 2.2M resistor<BR>
+	1 x 100 nF capacitor<BR><BR><BR>
+
+
+
+<B>
+Performance:<BR></B>
+	Alf takes about 18 minutes to charge up in 10 O'clock morning sunlight, but when he fires he moves about 2 metres.  Usually he travels almost straight forward in the initial  50 cm and then starts turning as the voltage dies and there is less power to the motors.  The light seeking performance is average, because the light source must be below 45 degrees for him to see it.  But when Alf does see the light, he heads towards it like a heat seeking missile!  It's quite a sight to watch him take off from the edge of my table, change course by 45 degrees towards the desk lamp, and then slam into the lamp base.<BR>
+I clocked the half-metre at 1.49 seconds - and by then alf is going pretty fast.  After a few trials, I estimate that the top speed reached is about 55 cm/s - quite fast when there's a solid lamp base dead ahead!
+<BR><BR>
+<B>
+Construction and development:</B><BR>
+Alf started off as being a white Audi.  I had trouble mounting the motors and eventually scrapped the audi and bought the Alfa Romeo you see now.  The wheels were originally mounted directly on the shaft of the motor, but this introduced problems with ground clearance, and it also didn't provide enough torque to even move the car when powered by a 1 F capacitor and with the body shell on.<BR><BR>
+
+Using the Alfa Romeo gave me a bit more room to play with, and also provided a very easy way of mounting the motors and circuitry.  The motors are your standard namiki pager motor, with a bit of insulation pushed onto the shaft.  There is also a layer of rubber spaghetti insulation around this to provide more grip and to change the gear ratio.  The motors are mounted on one side by a heavily modified fuse holder, with the shaft pulled towards the wheel by a modified spring assembly that wraps around the motor.  So the fuse holder locates the motor, the spring pushes it towards the wheel, and the shaft touching the wheel pushes back.  All in all it results in a very adjustable setup - if you want to change the motor then it takes longer to unsolder the wires than to remove the motor itself!  <BR><BR>
+
+The circuit went through many iterations before this solution was arrived at.  The final comparator stage was the same as the original, but the voltage sensing part went through about ten different modifications before the final solution was arrived at.<BR><BR>
+
+I started off using a green LED as a voltage sensor, driving the base of a transistor.  This was pretty inefficient and I had trouble setting the turn-off voltage.  I went through a couple of changes before scrapping this idea.  <BR><BR>
+
+I then turned to Stephen Bolt's SUNEATER II circuit for inspiration, and modified his circuit so that I could use inverters instead of inverting AND gates.  Of course, not using AND gates made things pretty interesting...<BR><BR>
+
+I couldn't get the circuit to latch on.  It would sit there, and the motors would tick away 5 times a second, but never actually switch on fully.  I tried using capacitors to latch the circuit, but then I had a problem that they wouldn't turn off.  The ticking from the pulse generator would keep the capacitor charged, so the motors would stay on and only stop when there was absolutely no more voltage in the main storage cap.<BR><BR>
+
+I first tried to get the circuit to turn on at a preset level.  I was using a small red LED instead of the three diodes you see coming out of the pulse generator, but these little things are finicky.  I would set the voltage at 2.25 volts, and try to get the latch to work, come back and it would turn on at 2.9 volts.  Using 3 normal diodes solved this problem.
+<BR><BR>
+After a lot of mucking around, trying various combinations, I eventually settled on  the design you see now, with two diodes doing the latching.  I tried resistors, a diode and a resistor, more capacitors than you can poke a stick at, and eventually gave up and just used two more diodes.  I tried to be clever but I just couldn't get anything else to work.<BR><BR>
+
+I also tried to improve the motor driver circuit by putting a 68 Ohm resistor between the base of the PNP and the collector of the NPN.  I thought this would improve motor life slightly - but after some experiments I found that it shortened the run-length by 50%!<BR>
+Once again the SUNEATER circuit shows how good it is.<BR><BR>
+
+To calibrate the two LED sensors, I put a power supply onto the car, and held it up to the light.  Covering one LED made the opposite motor spin.  With both LED's lit, I found something interesting - both motors were on.  If you have a look at the circuit, only one motor can ever be on at any one time - but both motors were spinning!  what's more, slowly covering one LED made the motor on that side slow down!  I had a look on the oscilloscope, and found that something was making the circuit do some pulse width modulation to the motors.  Changing the amount of light getting to the LEDs was changing the duty cycle of the motors, with a complete cycle happening about ten times a second.  This was totally unexpected, but a very good result, because now the car would actually move quickly, instead of just slowly skidding along until the other motor fired.  I still don't know why it does this, perhaps it has something to do with motor noise going back into the circuit, with some capacitance on the LED's?  I don't know.  The pulse width modulation stops when you touch the wiper pin on the balance pot with a finger.  *shrug*  I don't know why it does it, but it sure works well!<BR><BR>
+
+Now the car is calibrated so that when you hold 10 cm from a 60 W lamp, there is a ten degree arc that the car can be pointed where both motors spin.  When you point it further away - say at 45 degrees, only the outside wheel spins.  This makes the car point towards the light.<BR><BR>
+
+Because the light sensors are hidden behind the lower air scoop, any light higher than 45 degrees doesn't really get seen by the sensors.  So this car will only “see” light that is close to the horizon.  I had to hide the sensors because this way they get a shadow cast over the one that is further away - if they weren't hidden then they wouldn't work.<BR><BR>
+
+I started off with one solar panel mounted on the rear spoiler, but this didn't work too well even in direct sunlight, so I added another smaller solar panel on the boot of the car to boost the voltage slightly.   This panel doesn't do much in the way of adding charge, but it adds a bit more voltage so the car fires a lot more often.  I could mount this panel facing the sun, but that wouldn't look good - so I went for the inefficient option.<BR><BR>
+
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form method=GET  action="http://www.google.com/search" name=f>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" width="10%"><font color="#CCFFFF" face="Arial,
+Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" width="10%">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td width ="*%"> <center><font color="#00FFFF">Last modified <!--
+#BeginDate
+format:Am1 -->June 13, 2002<!-- #EndDate --> </font></center> </td>
+    <td nowrap width="10%"> 
+      <input type="hidden" value="wollongong.apana.org.au" name=as_sitesearch>
+      <input type=text value="" name=as_q size=25>
+      <input type=submit name=btnG value="Google Search">
+     </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+ 
+</body>
+</html>

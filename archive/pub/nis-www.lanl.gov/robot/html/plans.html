@@ -1,0 +1,65 @@
+<HTML>
+<HEAD>
+  <META NAME="GENERATOR" CONTENT="Adobe PageMill 2.0 Mac">
+  <TITLE>Plans for building your own solaroller</TITLE>
+</HEAD>
+<BODY>
+
+<H1>Plans for building your own solaroller</H1>
+
+<P>The following is an ascii schematic of a solar-engine, the heart of many
+solar-powered robots. The idea is that available solar cells do not supply
+enough power to overcome friction in a typical robot design. So the power
+is stored until enough is available and then used to operate a small motor.
+The result is a continuously operating (well, as long as there is light)
+drive system. When coupled with a clever design, it can produce robotic
+&quot;plankton&quot; which display emergent behavior. A more detailed set
+of plans is available in the <A HREF="guide.html">complete guide</A> to
+the 1995 Games.</P>
+
+<PRE>
+
+          |-------------------O-------------O-----------------|
+          |                   |             |                 |
+          |               |-------|         |                 |
+          |               &lt;  mot. &gt;         |               + |
+          |               |-------|         |                ---     design
+          p      2.2k-10k     |           + |              -------   circuit
+           n|--O---/\/\/------O           ----- &gt;2200uF      ---    &gt;2v solar
+          P    |              |           ----- capacitor  -------      cell.
+          |    |              N           - |                ---
+          |----|------------|p              |              -------
+               |              n             |               - |
+              /-/             |             |                 |
+               ^ Zener        |             |                 |
+               | mc4742       |             |                 |
+               |--------------O-------------O-----------------|
+
+
+Legend:
+               |                      |
+collector-     P                      N                      |
+base-      -|n     PNP trans.     -|p      NPN trans.    ----O----  wire join.
+emitter-       p                      n
+               |                      |</PRE>
+
+<P>Essentially it's a modified SCR design with supercritical feedback. The
+zener starts clamping at vcc-.7v and will eventually trigger the PNP, triggering
+the NPN, and will lock so long as the motor is moving. The beauty of this
+design is it's incredibly high impedance until tripped. For transistors,
+3904s and 3906s are typical, but for higher power designs, the NPN must
+be replaced with something like cascaded 2n2222s, or high gain power transistors,
+like TIP 31s. The zener should be rated to trip at 2 volts below your solar-cell
+voltage rating to get maximum power.</P>
+
+<P>This circuit is called the BEAM solarengine. I developed it for the Robot
+Olympics, used to build a solaroller device which covers a 1 meter distance
+in pure sunlight using only a cell 2-1/2&quot; by 1/2&quot;. I promote it
+in my BEAM robotics package because of it's simplicity and cheapness of
+parts.</P>
+
+<P><A HREF="mailto:mwtilden@&#8230;">mwtilden@&#8230;</A> <HR ALIGN=LEFT>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

@@ -1,0 +1,237 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML><HEAD> 
+<SCRIPT language="JavaScript">
+<!--
+
+function getUrlSubstring (startsWith, endsWith) {
+startPosition = locationString.indexOf(startsWith)
+ if (startPosition != -1) {
+  endPosition = locationString.indexOf(endsWith, startPosition)
+  returnString = locationString.substring(startPosition, endPosition)
+  } 
+ else { 
+  returnString = ""
+  }
+return returnString
+}
+
+function checkQuery () {
+	if (location.search.indexOf ('scriptFramed') == -1) {
+		return "?scriptFramed";
+	} else {
+		return "";
+	}
+}
+
+function writeFrameset(locationString, macNumber) {
+if (macNumber != "") {
+ macNumber = "/" + macNumber
+ }
+
+var frameQuery = checkQuery();
+ 
+document.clear()
+document.open()
+document.write ('<frameset cols="153,679*" frameborder="NO" border="0" framespacing="0" rows="*"> ')
+document.write ('<frame name="leftFrame" scrolling="NO" noresize src="../../../../sidebar.html">')
+document.write ('<frameset rows="20,411*" frameborder="NO" border="0" framespacing="0" cols="*"> ')
+document.write ('<frame name="topFrame" scrolling="NO" noresize src="../../../../header.html" >')
+document.write ('<frame name="mainFrame" src="'+ frameQuery +'">')
+document.write ('<\/FRAMESET>')
+document.write ('<\/FRAMESET>')
+  
+
+
+
+document.write ('<\/HTML>')
+}
+
+function frameIt () {
+if (location.href.indexOf("mairs.org") != -1) {
+ var l = location
+locationString = l.protocol + "//" + l.hostname + ":" + l.port + l.pathname;
+macNumber = ""
+macNumber = getUrlSubstring("@@", "/")
+writeFrameset(locationString, macNumber)
+}
+}
+var isNs4 = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) == 4)
+if ((parent == self && isNs4 == false) || (parent == self && isNs4 == true && window.innerWidth != 0)) {
+frameIt()
+}
+
+//-->
+</script>  
+  <TITLE>The Microcore - Convergence</TITLE>   
+<META NAME="Author" CONTENT="andrew miller">   
+<META NAME="GENERATOR" CONTENT="Mozilla/3.0Gold (Win95; I) [Netscape]">
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF">
+<div align="left"><i><b><font face="Verdana, Arial, Helvetica, sans-serif" size="5" color="#000000">Convergence</font><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"> 
+  </font> </b> </i> <b><font face="Verdana, Arial, Helvetica, sans-serif" size="3" color="#000000">Or 
+  the Subtle art of falling over.....</font> </b> </div>
+<HR WIDTH="100%" align="left">
+<DT>
+  <div align="left"><i><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">Well 
+    this is where we try and make your pile of wire and batteries walk. This is 
+    kind of the counter intuitive part of the whole thing. Most people are of 
+    the misunderstanding that in order for a Robot to remain on its feet it has 
+    to be balanced at all times. This is the train of thought that leads to so 
+    damn many 6 leg walkers, three legs is a stable platform from which to move 
+    your other three. although this is in some cases successful, it makes for 
+    a robot that doesn't adapt well. Walking should be thought of as controlled 
+    falling. Static balance is not the key, rather its Dynamic Imbalance.....</font></b></i></div>
+</DT>
+<HR WIDTH="100%" align="left">
+<TR> 
+  <TD>
+    <div align="left"><i><b><font color="#000000" face="Verdana, Arial, Helvetica, sans-serif" size="2">Methods 
+      of adjustment...</font> </b> </i> </div>
+    <DD>
+      <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">There 
+        are several ways to make your walker stumble around right............</font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">All 
+        of which are in some way related to the center of gravity of your bug....</font></div>
+    </DD>
+    <DD> 
+      <div align="left">
+        <p><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">None 
+          is more important then the others nor is it possible to make it walk 
+          without adjusting all of them......</font></p>
+        <p><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">1: 
+          NV Time value</font></p>
+      </div>
+    </DD>
+    <DD> 
+      <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">You'll 
+        note that in its raw state the Nv is just an RC time value (but remember 
+        it is not a constant, it adjusts itself </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">according 
+        to load). So at a base level you can change the Duration of Rotation of 
+        each of the motors. One </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">MegOhm 
+        is the default value, it is just a good starting point. You can adjust 
+        the values as big as 20 MegOhm or as </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">low 
+        as a few KOhms. By changing the duration of the leg's movement you change 
+        where it stops. If you think of </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">the 
+        Walker as a first class lever and the feet as fulcrums you'll see that 
+        the position of the leg when it stops is </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">crucial 
+        to which direction it tips.</font></div>
+    </DD>
+    <DD>&nbsp;</DD>
+    <DD> 
+      <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">2: 
+        Weight Redistribution</font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">This 
+        one is kinda Obvious, by moving the components from front to back you 
+        change the Center of gravity. The </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">Batteries 
+        are a good candidate for this since they are invariably the heaviest thing 
+        on the bug.</font></div>
+    </DD>
+    <DD>&nbsp;</DD>
+    <DD> 
+      <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">3: 
+        Leg Shape</font></div>
+    </DD>
+    <DD> 
+      <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">This 
+        is the thing most likely to change dramatically. By bending the legs back 
+        and forth you change the fulcrum </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">point 
+        and thus the balance. Remember that contact point is more critical than 
+        leg shape (refer to the <A HREF="legs.html">Leg</A> </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"><A HREF="legs.html">Mechanics 
+        </A>Section).</font></div>
+    </DD>
+    <DD>&nbsp;</DD>
+  </TD>
+</TR>
+<TR> 
+  <TD>
+    <div align="left">
+      <p>&nbsp;</p>
+      <p><i><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">Baby 
+        Steps: </font> </b> </i> </p>
+      <UL>
+        <font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">All 
+        Parents take great joy in watching there children take their first steps... 
+        Joy Is not usually the emotion that Robotisists feel.... More like &quot;why 
+        the hell ain't it working&quot; frustration.... Patience.</font> 
+      </UL>
+    </div>
+  </TD>
+</TR>
+<TR> 
+  <TD> 
+    <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"></font><i><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">What 
+      It should be achieving:</font> </b> </i> 
+      <UL>
+      </UL>
+    </div>
+    <UL>
+      <DT> 
+        <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">The 
+          easiest way to get an idea about what the legs should be doing is to 
+          step through the motions manually ….. <br>
+          <br>
+          </font></div>
+      </DT>
+      <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">This 
+        is where that compliance thing comes in. If you can’t move the legs manually 
+        then the motors are not gonna provide an appropriate feedback to the MicroCore… 
+        </font> 
+        <UL>
+        </UL>
+        <font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"><br>
+        By twisting the front leg CW approx. 45 deg. off center and the back leg 
+        approx. 30 deg CW you have what we’ll call start position. The Walker 
+        should now be balanced with it’s front left foot in the air and be just 
+        on the verge of tipping forward onto it. This is where the dynamic imbalance 
+        thing comes in, the bot Literally falls over onto its front foot.</font> 
+        <br>
+        <br>
+        <UL>
+        </UL>
+        <font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">You 
+        should be able to tell if its at the tip point by giving it’s butt a little 
+        tap, it should tip to the front foot and stay tipped. If it doesn’t, try 
+        moving the battery front or back in order to find the balance point (leg 
+        configuration will come later). The next step (literally) may or may not 
+        be obvious (depending on how late you’ve stayed up to get to this point). 
+        By moving the back legs CCW you will move the fulcrum back thus making 
+        the front tip down and the rear right foot raise off the ground. Keep 
+        rotating it until you have moved 60 deg. or so, the front two feet and 
+        the back left one should be flat on the ground and the rear right will 
+        be just off the ground towards the front of the walker. The walker has 
+        just completed a half a cycle (two NV processes) Now by moving the front 
+        leg CCW 90 degs you will provide lift and drive with the front left foot 
+        and raise the front right in the air just to the tipping point. Now its 
+        time for the rear to produce the drive forward that tips the walker forward 
+        and raise the rear left foot while stepping. This is done by rotating 
+        the rear CW 60 deg. <br>
+        <br>
+        TADAA! One walking cycle and a full loop around the MicroCore…. Now go 
+        through that a few times manually with the power off and familiarize yourself 
+        with what it should be achieving. You may have to move the battery around 
+        and change the legs a little, but remember that Symmetry is VERY important. 
+        In order for both sides to be doing the same thing, you have to have the 
+        feet contacting in the same place with respect to the body (how the leg 
+        gets there isn’t as important) - see <A HREF="legs.html">leg mechanics</A> 
+        . <br>
+        <br>
+        </font> 
+        <UL>
+        </UL>
+      </div>
+      <DT> 
+        <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000">The 
+          body should also sit flat when all feet are down and the legs are straight 
+          out. If the body leans, then one leg is shorter than the others and 
+          your bug will limp (so would you if one leg was shorter than the other…).</font></div>
+      </DT>
+    </UL>
+  </TD>
+</TR>
+<div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"></font><i><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#000000"><img src=sitestats.007.gif width=1 height=1> 
+  </font> </b> </i> </div>
+</BODY></HTML>

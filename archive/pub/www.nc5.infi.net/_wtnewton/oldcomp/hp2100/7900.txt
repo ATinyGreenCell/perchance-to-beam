@@ -1,0 +1,468 @@
+;------------ support for 13210A/7900 drive ---------------------
+;last mod 4/1/03 (comments fixed 6/28/03)
+;
+; contains 7900-specific versions of what's in the IDE word.
+; Note: 110xxx 111xxx commands and R/W-IDE not supported.
+;
+OCTAL "Support for the 7900 disk drive, slots 16/17" $PRINT CRLF
+"Loading !DP7900" $PRINT CRLF
+CREATE !DP7900
+* slot assignment...
+DC     EQU 16                  configured for 13210A in slots 16/17
+CC     EQU 17                  note.. change CW1 too
+* zero page locations....
+CMDVE  EQU 240                 command, >IDE
+STAVE  EQU 241                 status, <IDE
+W1WVE  EQU 242                 W-IDE
+R1WVE  EQU 243                 R-IDE
+W1KVE  EQU 244                 W-1K
+R1KVE  EQU 245                 R-1K
+SEEKV  EQU 246                 seek, sets seek adr to 250,251
+BOOTV  EQU 247                 copy bootrom, puts bootrom code at 77700
+BLKAL  EQU 250                 block address low
+BLKAH  EQU 251                 block address high
+DRIVE  EQU 252                 drive number 0-3
+PLATT  EQU 253                 0 for removeable, 1 for fixed
+NBLKS  EQU 254                 number of blocks
+LDADR  EQU 255                 load address
+RNADR  EQU 256                 run address
+DRTYP  EQU 257                 0 for IDE, 1 for 7900, >1 for others
+* ------- for non-dms use...
+LDFBV  EQU 260                 load-from-block vector, seek first
+* -------
+* note.... drive/platter numbers not cleared on reset (otherwise
+* it causes usability problems like not staying where you want!)
+* cleared upon loading disk.ipl then assumed valid.
+* set vectors to 7900 subs...
+       LDA ACMD                get address of command code
+       STA CMDVE               save in command vector
+       LDA ASTA                same for status
+       STA STAVE
+       LDA AW1W                write 1 word (not supported)
+       STA W1WVE
+       LDA AR1W                read 1 word (not supported)
+       STA R1WVE
+       LDA AW1K                write 1K
+       STA W1KVE
+       LDA AR1K                read 1K
+       STA R1KVE
+       LDA ASEEK               seek
+       STA SEEKV
+       LDA ABOOT               copy bootrom code
+       STA BOOTV
+       CLA,INA
+       STA DRTYP               set drive type to 1
+*---- non-dms...
+       LDA ALDFB               load from current block
+       STA LDFBV
+*----
+       JMP END                 back to hpiplos with vectors set
+* Perform command in A...
+ACMD   DEF *+1
+CMD    NOP
+       STA 1                   save raw command
+       AND C377                isolate low 8 bits
+       STA PARM                store in parm var
+       LDA 1                   get raw command
+       AND C1774               isolate top 8 bits, command
+       CPA SB1                 check command
+       JMP SB1C                 and jump to appropriate code
+       CPA SB2
+       JMP SB2C
+       JMP CMD,I               command not recognized, do nothing
+* set block 1 lsb
+SB1C   LDA BLADR               get block address
+       AND C1774               zero low byte
+       IOR PARM                combine with specified low-address
+       STA BLADR               store back
+       JMP CMD,I               return from sub
+* set block 2 nsb
+SB2C   LDA BLADR               get block address
+       AND C377                zero high byte
+       LDB PARM                get parm in B
+       BLF,BLF                 move to high byte of B
+       IOR 1                   combine
+       STA BLADR               store back
+       JMP CMD,I               return from sub
+* end of CMD subroutine
+* status sub...
+ASTA   DEF *+1
+STA    NOP
+       CLC DC
+       CLC CC
+       LDA STCMD
+       IOR DRIVE
+       OTA CC
+       STC CC,C
+       SFS DC
+       JMP *-1
+       LIA DC
+       JMP STA,I
+* not supported...
+AR1W   DEF *+1
+R1W    NOP
+       JMP R1W,I            R-IDE is a nop
+AW1W   DEF *+1
+W1W    NOP
+       JMP W1W,I            W-IDE is a nop
+* read 1KW into memory, address in A
+AR1K   DEF *+1
+R1K    NOP
+       IOR CB15             set bit 15
+       STA CW2              store read address in CW2
+       JSB LSEEK            seek to block address
+       CLC DC               clear control on data
+       CLC CC                and command channels
+       LDA CW1              get dma control word 1
+       OTA 6                send to dma channel
+       CLC 2                prepare for cw2
+       LDA CW2              get cw2, address
+       OTA 2                send to dma channel
+       STC 2                prepare for cw3
+       LDA CW3              get cw3, -length
+       OTA 2                send to dma channel
+       LDA RDCMD            get read command
+       IOR DRIVE            combine w/ drive number
+       OTA CC               send to disk command channel
+       STC DC,C             prepare data channel for read
+       STC 6,C              activate dma
+       STC CC,C             activate read
+       SFS CC               done?
+       JMP *-1              no, wait
+       CLF 6                clear dma flag
+       CLC CC               clear command, data controls
+       CLC DC
+       ISZ BLADR            increment block address
+       NOP                  in case it wraps but that'd be impossible on a 7900
+       JMP R1K,I            exit sub
+* write 1KW to disk, address in A
+AW1K   DEF *+1
+W1K    NOP
+       STA CW2              save address in CW2
+       JSB LSEEK            seek to logical block address
+       CLC DC               clear control data channel
+       CLC CC               clear control command channel
+       LDA CW1W             get dma cw1 for writes
+       OTA 6                output to dma chan
+       CLC 2                prepare for cw2
+       LDA CW2              get cw2, start address
+       OTA 2                output to dma
+       STC 2                prepare for cw3
+       LDA CW3              get cw3, -length
+       OTA 2                output to dma
+       STC DC
+       STF DC               enable dma to data channel transfer
+       STC 6,C              activate dma
+       LDA WRCMD            get write command
+       IOR DRIVE            combine w/ drive number
+       OTA CC               output to command channel
+       STC CC,C             initiate write
+       SFS CC               complete?
+       JMP *-1              no, wait
+       CLF 6                clear dma flag
+       CLC CC               clear command, data controls
+       CLC DC
+       ISZ BLADR            increment block address
+       NOP                  in case it wraps but that'd be impossible on a 7900
+       JMP W1K,I            exit subroutine
+* seek sub.. converts block address into cyl/head/sect
+* and performs seek operation
+LSEEK  NOP
+* each cylinder contains 48 sectors, 24 on the top
+* and 24 on the bottom. Head is indicated by bit 8
+* of HDSEC, bits 0-4 are sector, 0-23. Each 1K logical
+* sector = 8 real sectors. Bit 9 is platter. Formulas...
+* Cylinder = int(BlockAddress / 6)
+* HeadSector = (BlockAddress MOD 6) * 8
+* If HeadSector >= 24 Then
+*   HeadSector = HeadSector - 24
+*   Set bit 8 to indicate head 1
+       LDA BLADR
+       CLB
+       DIV
+       DEF C6
+       STA CYLNO            cyl=block / 6
+       LDA 1                get remainder
+       MPY
+       DEF C8
+       STA HDSEC            hdsec = block mod 6 * 8
+       ADA CM24             A = hdsec - 24
+       SSA                  skip if sign clear (hdsec>=24)
+       JMP SETPL            jump to set platter
+       IOR CB8              set bit 8
+       STA HDSEC            hdsec = hdsec - 24 with bit 8 set
+SETPL  LDA HDSEC
+       LDB PLATT            get platter flag
+       SZB                  skip if removeable
+       IOR CB9              set bit 9 if fixed
+       STA HDSEC
+       CLC DC               seek....
+       CLC CC
+       LDA CYLNO            get cylinder
+       OTA DC  
+       STC DC,C             output to data channel
+       LDA SKCMD            get seek command
+       IOR DRIVE            combine w/ drive number
+       OTA CC               output to command channel
+       STC CC,C             initiate seek
+       SFS DC               first address word accepted?
+       JMP *-1              no, wait
+       LDA HDSEC            get head/sector
+       OTA DC
+       STC DC,C             output to data channel
+       SFS CC               seek complete?
+       JMP *-1              no, wait
+*       JSB STA              call status sub
+*       SLA                  skip if any-error clear
+*       JMP SERR             hard error if seek error
+* check for errors manually if needed.. the sim wants to
+* return status 13 sometimes when nothing seems to be wrong
+       JMP LSEEK,I          exit subroutine
+*
+*SERR   HLT 55               halt on seek error
+ERR    HLT 33               halt on other error
+C6     OCT 6
+C8     DEC 8
+CM24   DEC -24
+C377   OCT 377
+C1774  OCT 177400
+CB15   OCT 100000
+CB8    OCT 000400
+CB9    OCT 001000
+SB1    OCT 101000              sets low 8 bits of block address
+SB2    OCT 102000              sets next 8 bits of block address
+* SB3 and SB4 not needed.. only 1218 1KW block sectors available..
+* RDB and WRB not supported
+PARM   OCT 0                   command parm here
+BLADR  OCT 0                   block address (logical 1K sector)
+HDSEC  OCT 0                   formatted head/sector
+CYLNO  OCT 0                   cylinder number
+STCMD  OCT 000000              status command
+WRCMD  OCT 010000              write command
+RDCMD  OCT 020000              read command
+SKCMD  OCT 030000              seek command
+CW1    OCT 120016              dma cw1 for read, note slot 16
+CW1W   OCT 100016              dma cw1 for write, note slot 16
+CW2    OCT 0                   set to dma adr
+CW3    OCT -2000               dma -len for 1KW
+* seek, sets BLADR to BLKAL (loc 250), equivalent to 101xxx >IDE etc
+ASEEK  DEF *+1
+SEEKC  NOP
+       LDA BLKAL
+       STA BLADR
+       JMP SEEKC,I
+ABOOT  DEF *+1
+BOOT   NOP
+       LDA BOOTC
+       STA TMP1
+       LDA DEST
+       STA TMP2
+BOOTL  LDA TMP1,I
+       STA TMP2,I
+       ISZ TMP2
+       LDA TMP1
+       CPA BOOTE
+       JMP BOOT,I             exit sub
+       ISZ TMP1
+       JMP BOOTL
+DEST   OCT 77700
+BOOTC  DEF *+1              custom 7900 bootrom...
+* configured for slots 16/17, source in 7900_m.hpa
+* switches: bit 0 set for removeable platter (drive 0 only)
+* IRQ and DMS must be disabled!
+* ADR = 077700
+       OCT 106716
+       OCT 106717
+       OCT 002400
+       OCT 102616
+       OCT 103716
+       OCT 063746
+       OCT 102617
+       OCT 103717
+       OCT 102316
+       OCT 027710
+       OCT 002400
+       OCT 106501
+       OCT 004010
+       OCT 033744
+       OCT 102616
+       OCT 103716
+       OCT 102317
+       OCT 027720
+       OCT 106716
+       OCT 106717
+       OCT 063747
+       OCT 102606
+       OCT 106702
+       OCT 063750
+       OCT 102602
+       OCT 102702
+       OCT 063751
+       OCT 102602
+       OCT 063745
+       OCT 102617
+       OCT 103716
+       OCT 103706
+       OCT 103717
+       OCT 102317
+       OCT 027741
+       OCT 117752
+       OCT 001000
+       OCT 020000
+       OCT 030000
+       OCT 120016
+       OCT 102011
+       OCT 164000
+       OCT 002055
+BOOTE  DEF *-1
+*----- non-dms....
+* load from block, seek first
+ALDFB  DEF *+1
+       NOP
+       LDA BLADR
+       STA BLKAL              tell the boot code where to boot from
+       LDA LDFBC
+       STA TMP1
+       LDA LDEST
+       STA TMP2
+LDFBL  LDA TMP1,I
+       STA TMP2,I
+       ISZ TMP2
+       LDA TMP1
+       CPA LDFBE
+       JMP LDEST,I
+       ISZ TMP1
+       JMP LDFBL
+LDEST  OCT 77000
+LDFBC  DEF *+1
+* 7900 binary loader code, slots 16/17, source in loadbin.hpa
+* entry: IRQ/DMS off, parms in locations... (octal)
+* 250 - block address (high block not supported)
+* 252 - drive number
+* 253 - platter 0=removeable
+* 254 - number of blocks to load
+* 255 - load address
+* 256 - run address
+* ADR = 077000
+       OCT 060250
+       OCT 073142
+       OCT 060252
+       OCT 073143
+       OCT 060253
+       OCT 073144
+       OCT 060255
+       OCT 033132
+       OCT 073137
+       OCT 060256
+       OCT 073145
+       OCT 060254
+       OCT 003004
+       OCT 073136
+       OCT 017055
+       OCT 106716
+       OCT 106717
+       OCT 063122
+       OCT 102606
+       OCT 106702
+       OCT 063137
+       OCT 102602
+       OCT 102702
+       OCT 063123
+       OCT 102602
+       OCT 063124
+       OCT 033143
+       OCT 102617
+       OCT 103716
+       OCT 103706
+       OCT 103717
+       OCT 102317
+       OCT 027037
+       OCT 037136
+       OCT 027045
+       OCT 103106
+       OCT 127145
+       OCT 017047
+       OCT 027016
+       OCT 000000
+       OCT 063137
+       OCT 043135
+       OCT 073137
+       OCT 037142
+       OCT 127047
+       OCT 000000
+       OCT 063142
+       OCT 006400
+       OCT 100400
+       OCT 077127
+       OCT 073140
+       OCT 060001
+       OCT 100200
+       OCT 077130
+       OCT 073141
+       OCT 043131
+       OCT 002020
+       OCT 027074
+       OCT 033133
+       OCT 073141
+       OCT 063141
+       OCT 067144
+       OCT 006002
+       OCT 033134
+       OCT 073141
+       OCT 106716
+       OCT 106717
+       OCT 063140
+       OCT 102616
+       OCT 063125
+       OCT 033143
+       OCT 103716
+       OCT 102617
+       OCT 103717
+       OCT 102316
+       OCT 027112
+       OCT 063141
+       OCT 102616
+       OCT 103716
+       OCT 102317
+       OCT 027117
+       OCT 127055
+       OCT 120016
+       OCT 176000
+       OCT 020000
+       OCT 030000
+       OCT 000003
+       OCT 000006
+       OCT 000010
+       OCT 177750
+       OCT 100000
+       OCT 000400
+       OCT 001000
+       OCT 002000
+LDFBE  DEF *-1
+*-------
+END
+; boot a 7900... set PLATTER to 1 for removeable
+"Loading DPBOOT" $PRINT CRLF
+DEFINE DPBOOT
+DEC END  ;dummy call will patch with call to BOOT
+CREATE BRCOPY /KEEP
+ JSB BOOTV,I
+END
+DEFINE BOOT
+252 #0 PUT ;drive 0 only unless new BR code supports
+253 GET ;push PLATTER variable contents
+DUP IFNZ DROP 1 ENDIF ;make stack 1 if non-zero
+;modify if using bootrom with different sr settings
+!DP7900 BRCOPY ;init 7900 drivers, copy bootrom code
+S>SR ;put platter selection in switches
+-IRQ -DMS 77700 RUN ;boot, not quite clean but close
+END
+; extend DPBOOT around BRCOPY and BOOT...
+"BOOT" $DEFADR DUP DEC GET
+"DPBOOT" $DEFADR DEC SWAP PUT
+"DPBOOT" $DEFADR INC SWAP PUT
+;
+252 0 PUT 253 0 PUT ;zero drive/platter variables
+;in case further ipl's don't...
+;--- end of 13210A/7900 driver code
+"Done" $PRINT CONSOLE

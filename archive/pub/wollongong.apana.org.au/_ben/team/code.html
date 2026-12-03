@@ -1,0 +1,976 @@
+<html>
+<HEAD>
+<title>Team Robots: Code</title>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<CENTER>
+  <table width="100%" border="0">
+    <tr bgcolor="#000099"> 
+      <td colspan="8" height="34"> 
+        <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3"> 
+          Team robots: code</font></h2>
+      </td>
+    </tr>
+  </table>
+  <center>
+    <br>
+    <br>
+  </center>
+  <center>
+  </center>
+  <FONT SIZE="+3"> </font> 
+</CENTER>
+<pre>
+/***************************************************************
+ *
+ *                    --- final.c ---
+ *
+ * This is the final framework template.
+ * 
+ *    Version 1.17    Last modified 02/11/00
+ * 
+ * The code given here is intended as both a framework to develop
+ * other modules, and as the final candidate for release.  As modules
+ * near competion, the code will be added into this framework and 
+ * integrated into the next release.
+ *
+ *
+ * Copyright Intelec 2000, All rights reserved.
+ *
+ *
+ * Completion status:
+ * 
+ * Motor: 		1.00 		9/8/2000
+ * Behaviour:		1.16		30/10/2000
+ * Litter: 		1.13 		30/10/2000
+ * Comms:		1.13		30/10/2000
+ *
+ ***************************************************************/
+
+
+/* --- Include statements for the standard libraries --- */
+#include <80c196kc.h>
+#include <intrpt.h>
+#include <stdlib.h>
+#include <serial.h>
+
+
+/* --- Defines for all modules --- */
+/* go in the local static variables section */
+
+
+/* --- Function Prototypes for all modules ---*/
+
+/* Behaviour */
+void behaviourInit();
+void behaviourMain();
+
+/* Communications */
+void communicationsInit();
+void communicationsMain();
+
+/* Litter Collection */
+void litterInit();
+void litterMain();
+
+/* Motor Control */
+void motorInit();
+void motorMain();
+void init_hso(void);
+
+
+/* --- Globals, to be accessed by everyone ---*/
+#define bool unsigned char
+#define true 1
+#define false 0
+/* Behaviour */
+unsigned long q=0;
+/* Communications */
+bool cmiTXLED1 = false;
+bool cmiTXLED2 = false;
+bool cmiTXLED3 = false;
+bool cmiTXLED4 = false;
+bool cmiTXLED5 = false;
+unsigned char cmoOtherPacket = 0;
+bool cmoBeaconDetected = false;
+bool cmoBeaconCandidateDetected = false;
+unsigned char cmoFrontBackDetect = 0;
+bool cmoOwnPacketDetected = 0;
+
+/* Litter Collection */
+bool ltoGotRubbishLeft = false;
+bool ltoGotRubbishRight = false;
+bool ltoGotRubbishCapture = false;
+bool ltoHitWallLeft = false;
+bool ltoHitWallRight = false;
+unsigned int ltoCumulativeDetects = 0;
+
+
+/* Motor Control */
+char mciSpeed1 = 0;
+char mciSpeed2 = 0;
+bool mciCrashStop = false;
+
+char mcoActualSpeed1 = 0;
+char mcoActualSpeed2 = 0;
+/* --- Local static variables --- */
+/* declare near actual module */
+
+
+/************  Main Program  *******************/
+main()
+{
+/* initialise all variables */
+
+	behaviourInit();
+	communicationsInit();
+	litterInit();
+	motorInit();
+	
+   while(1)
+   {
+
+	/* Now call all our functions' main parts in a tight loop */
+
+		behaviourMain();
+		communicationsMain();
+		litterMain();
+		motorMain();
+		
+		while(check_bit(ioport2,7))  /* If the motor disable switch is pressed */
+		{
+			set_bit( ioport1, 2 ); /* Disable the motor driver */
+			clr_bit( ioport1, 0 ); /* Disable the left LED */
+			clr_bit( ioport1, 1 ); /* Disable the right LED */	
+			mcoActualSpeed1 = 0;	/* So that we ramp properly */
+			mcoActualSpeed2 = 0;	/* So that we ramp properly */
+		}
+   }
+}
+
+
+/***************************************************************
+ *                                                             *
+ *                    Behaviour Module                         *
+ *                                                             *
+ **************************************************************/
+ 
+/* Defines for behaviour */
+#define bhSearchForwardSpeed 50
+#define bhSearchBackwardSpeed -20
+
+/* Local static variables for behaviour */
+unsigned int bhreversedelay1 = 0;
+unsigned int bhreversedelay2 = 0;
+unsigned int bhHuntDelay1 = 0;
+unsigned int bhHuntDelay2 = 0;
+unsigned int bhLastTurnedRight = 0;
+unsigned int bhBeaconTimeout = 0;
+unsigned int bhSearchSpeed1 = bhSearchForwardSpeed;
+unsigned int bhSearchSpeed2 = bhSearchBackwardSpeed;
+unsigned int bhHuntTimer = 0;
+
+void behaviourInit()
+{
+	q=0;
+	
+	mciSpeed1 = 110;
+	mciSpeed2 = 110;
+	
+	bhreversedelay1 = 0;
+	bhreversedelay2 = 0;
+	bhHuntDelay1 = 0;
+	bhHuntDelay2 = 0;
+}
+
+void behaviourMain()
+{	
+	
+/* Turn away from rubbish */
+	if( ltoGotRubbishLeft && (!bhHuntDelay2))
+	{
+		if(bhreversedelay1 == 0)
+		{
+			if(bhHuntDelay1 == 0)
+				bhHuntDelay1 = 30; 
+
+			if((bhHuntDelay1 < 30) && ((timer1 % 1000) < 30))
+				bhHuntDelay1 += 1; 
+			mciSpeed1 = 70;
+			mciSpeed2 = 20;
+		}
+	}
+	if( ltoGotRubbishRight  && (!bhHuntDelay1))
+	{
+		if(bhreversedelay2 == 0)
+		{
+			if(bhHuntDelay2 == 0)
+				bhHuntDelay2 = 30; 
+			if((bhHuntDelay2 < 30) && ((timer1 % 1000) < 30))
+				bhHuntDelay2 += 1; 
+			mciSpeed1 = 20;
+			mciSpeed2 = 70;			
+		}
+	}
+/* Turn towards rubbish when bouncing along a wall */
+
+
+	if(cmoBeaconDetected)
+	{
+		bhBeaconTimeout = 46;
+		bhHuntDelay1 = 0;
+		bhHuntDelay2 = 0;
+
+	}
+
+/* Turn away from a wall */
+	if(ltoHitWallLeft == true) 
+	{
+		bhHuntTimer = 0;
+		ltoGotRubbishCapture = false;
+		bhBeaconTimeout = 0;
+		mciSpeed1 = -110;
+		bhreversedelay1 = 50;
+		mciSpeed2 = -110;
+		bhreversedelay2 = 50 + timer1 % 50;
+	}
+		
+	if(ltoHitWallRight == true)
+	{	
+		bhHuntTimer = 0;
+		ltoGotRubbishCapture = false;
+		bhBeaconTimeout = 0;
+		mciSpeed2 = -110;	
+		bhreversedelay2 = 50;
+		mciSpeed1 = -110;
+		bhreversedelay1 = 50 + timer1 % 50;
+	}
+	
+	if((timer1 % 1000) < 10)
+	{
+		mciSpeed1 = 90;
+		mciSpeed2 = 90;
+
+		if(bhHuntDelay1 > 20)
+		{
+			mciSpeed1 = 70;    /*Turn away from rubbish and walls */
+			mciSpeed2 = 30;
+			bhHuntDelay1 --; 
+		} else
+		if(bhHuntDelay1 > 0)
+		{
+			mciSpeed1 = -30;   /*Turn towards rubbish and walls */
+			mciSpeed2 = 40;
+			bhHuntDelay1 --; 
+		}
+
+
+		if(bhHuntDelay2 > 20)
+		{
+			mciSpeed2 = 70;    /*Turn away from rubbish and walls */
+			mciSpeed1 = 30;
+			bhHuntDelay2 --; 
+		} else
+		if(bhHuntDelay2 > 0)
+		{
+			mciSpeed2 = -30;   /*Turn towards rubbish and walls */
+			mciSpeed1 = 40;
+			bhHuntDelay2 --; 
+		}
+		
+		if(bhBeaconTimeout > 0)
+		{
+			mciSpeed1 = 110;
+			mciSpeed2 = 110;	
+/*			bhHuntDelay1 = 0;
+			bhHuntDelay2 = 0;  */
+		}
+		
+		if(bhLastTurnedRight)
+		{
+			bhSearchSpeed1 = bhSearchBackwardSpeed;
+			bhSearchSpeed2 = bhSearchForwardSpeed;
+		} else
+		{
+			bhSearchSpeed1 = bhSearchForwardSpeed;
+			bhSearchSpeed2 = bhSearchBackwardSpeed;
+		}
+		if(bhHuntTimer > 0)
+		{
+			bhHuntTimer++;
+			if(bhHuntTimer > 20)
+			{
+				ltoGotRubbishCapture = true;
+				bhHuntTimer --;
+				printf("Y");
+			}
+		}
+		if(bhreversedelay1 > 0) 
+		{ 
+			mciSpeed1 = -110;
+			bhreversedelay1 --;
+		}
+		
+		if(bhreversedelay2 > 0) 
+		{ 
+			mciSpeed2 = -110;
+			bhreversedelay2 --;
+		}
+	}
+
+	if(bhBeaconTimeout > 42)
+	{
+		mciSpeed1 = 110;
+		mciSpeed2 = 110;	
+		bhHuntDelay1 = 0;
+		bhHuntDelay2 = 0; 
+	} else
+	if(bhBeaconTimeout > 30)
+	{
+		mciSpeed1 = bhSearchSpeed1;
+		mciSpeed2 = bhSearchSpeed2;	
+		if(cmoBeaconDetected)
+		{
+			bhBeaconTimeout = 35;
+		}
+
+		bhHuntDelay1 = 0;
+		bhHuntDelay2 = 0; 
+	} else
+	if(bhBeaconTimeout > 10)
+	{
+		mciSpeed1 = bhSearchSpeed2;
+		mciSpeed2 = bhSearchSpeed1;	
+		bhHuntDelay1 = 0;
+		bhHuntDelay2 = 0; 
+		if(cmoBeaconDetected)
+		{
+			bhBeaconTimeout = 37;
+			bhLastTurnedRight = !bhLastTurnedRight;
+		}
+	} else
+	if(bhBeaconTimeout > 0)
+	{
+		mciSpeed1 = bhSearchSpeed1;
+		mciSpeed2 = bhSearchSpeed2;	
+		bhHuntDelay1 = 0;
+		bhHuntDelay2 = 0; 
+		if(cmoBeaconDetected)
+		{
+			bhBeaconTimeout = 47;
+			bhLastTurnedRight = !bhLastTurnedRight;
+		}
+	}
+
+	if(bhreversedelay1 > 0) 
+	{ 
+		ltoGotRubbishCapture = false;
+		mciSpeed1 = -110;
+	}
+	
+	if(bhreversedelay2 > 0) 
+	{ 
+		ltoGotRubbishCapture = false;
+		mciSpeed2 = -110;
+	}
+	
+
+}
+
+
+/***************************************************************
+ *                                                             *
+ *                    Communications                           *
+ *                                                             *
+ **************************************************************/
+ 
+/* Defines for communications */
+#define TXLED1 0
+#define TXLED2 1
+#define TXLED3 5
+#define TXLED4 6
+#define TXLED5 7
+
+#define RXFRONT 0x80
+#define RXBACK 0x40
+#define RXBOTH 0xC0
+
+/* Local static variables for communications */
+
+int cmNumDetects = 0;
+int cmTotalDetects = 0;
+unsigned int cmLastDetect = 0;
+unsigned int cmDetectPeriod = 0;
+void communicationsInit()
+{
+	clr_bit(ioport1, TXLED1);
+	clr_bit(ioport1, TXLED2);
+	clr_bit(ioport1, TXLED3);
+	clr_bit(ioport1, TXLED4);
+	clr_bit(ioport1, TXLED5);
+}
+
+void communicationsMain()
+{
+/*	putch('a'); */
+	if(cmiTXLED1)
+		clr_bit(ioport1, TXLED1);
+	else
+		set_bit(ioport1, TXLED1);
+		
+	if(cmiTXLED2)
+		clr_bit(ioport1, TXLED2);
+	else
+		set_bit(ioport1, TXLED2);
+		
+	if(cmiTXLED3)
+		clr_bit(ioport1, TXLED3); 
+	else
+		set_bit(ioport1, TXLED3);
+		
+	if(cmiTXLED4)
+		clr_bit(ioport1, TXLED4);
+	else
+		set_bit(ioport1, TXLED4);
+		
+	if(cmiTXLED5)
+		clr_bit(ioport1, TXLED5);
+	else
+		set_bit(ioport1, TXLED5);
+		
+			
+	cmDetectPeriod = timer1 - cmLastDetect;
+
+	if(!(ioport0 & RXFRONT))
+	{
+		cmiTXLED4 = 1;
+		cmiTXLED5 = 1;
+		cmTotalDetects++;
+		if(cmNumDetects == 0)
+		{
+			if(cmDetectPeriod > 18000)
+				cmLastDetect = timer1;
+			if((cmDetectPeriod > 32000) && (cmDetectPeriod < 38000) && (ltoCumulativeDetects < 2))
+			{
+				cmoBeaconCandidateDetected = 2;
+			}
+		}
+		
+		cmNumDetects++;
+	} else 
+	{
+		cmiTXLED4 = 0;
+		cmiTXLED5 = 0;
+		if(cmDetectPeriod > 60000)
+		{
+			cmLastDetect = timer1 + 15000;
+		}
+		
+		if(cmNumDetects > 0)
+		{
+			cmNumDetects--;
+		}
+	}
+
+	if((cmNumDetects > 10) && (timer1 > 2000))
+	{
+		cmoOwnPacketDetected = true; 
+		cmNumDetects = 0;
+	}
+	if(cmNumDetects > 80)
+	{
+/*		cmoBeaconCandidateDetected = 0;  */
+		cmoBeaconDetected = false;
+	}
+/*	if(cmoOwnPacketDetected != 0)
+		printf("o");*/
+				
+}
+
+/***************************************************************
+ *                                                             *
+ *                    Litter Collection                        *
+ *                                                             *
+ **************************************************************/
+ 
+/* Defines for litter collection */
+#define BUMPSW_LEFT 0x08
+#define BUMPSW_RIGHT 0x04
+
+/* Local static variables for litter collection */
+unsigned int ltOldTimer1 = 0;
+char ltFireLeft = 0;
+char ltFireRight = 1;
+
+void litterInit()
+{
+
+}
+
+void litterMain()
+{	
+/* Flash a LED occasionally */
+	if(ltOldTimer1 > timer1)
+	{
+		if(!cmoOwnPacketDetected) 
+		{
+			ltFireLeft = !ltFireLeft;
+			ltFireRight = !ltFireRight;
+			if(ltoCumulativeDetects > 0)
+				ltoCumulativeDetects --;
+		}
+		cmoBeaconDetected = false;
+		if(cmoBeaconCandidateDetected > 0)
+		{
+			if(cmTotalDetects == 0) {
+				cmoBeaconDetected = true;
+				printf("b");
+			}
+			cmoBeaconCandidateDetected -= 1;
+		}
+		if(bhBeaconTimeout > 0)
+			bhBeaconTimeout -= 1;
+		cmiTXLED1 = ltFireLeft ;
+		cmiTXLED2 = ltFireRight;
+		if((cmoOwnPacketDetected > 0) && (ltoCumulativeDetects < 6))
+			ltoCumulativeDetects ++;
+		cmoOwnPacketDetected = false;
+		ltoGotRubbishLeft = false;
+		ltoGotRubbishRight = false;
+		cmNumDetects = 0;
+		if(cmTotalDetects > 0)
+		{
+			cmTotalDetects = 0;
+		}
+	}
+
+/* Set the litter collection states */
+
+/* Set the hit wall states */
+	ltoHitWallLeft = !(ioport2 & BUMPSW_LEFT);
+	ltoHitWallRight = !(ioport2 & BUMPSW_RIGHT);
+
+/* Set the port states so that the switches work next time*/ 
+	ioport2 |= BUMPSW_LEFT;
+	ioport2 |= BUMPSW_RIGHT;
+
+/* See if there's litter nearby */
+	if(cmoOwnPacketDetected && (timer1 > 30000))
+	{
+		if(ltFireLeft && (!ltoGotRubbishRight))
+		{
+			ltoGotRubbishLeft = cmoOwnPacketDetected;
+		/*	printf("L");	
+			cmiTXLED1 = false; */
+		}
+		if(cmiTXLED3)
+		{
+			ltoGotRubbishCapture = cmoOwnPacketDetected;
+			printf("C");
+			cmiTXLED3 = false;
+		}
+		if(ltFireRight && (!ltoGotRubbishLeft))
+		{
+			ltoGotRubbishRight = cmoOwnPacketDetected;
+		/*	cmiTXLED2 = false;
+			printf("R");	*/
+		}
+
+	}
+
+
+
+	ltOldTimer1 = timer1;
+}
+
+
+/***************************************************************
+ *                                                             *
+ *                    Motor Control                            *
+ *                                                             *
+ **************************************************************/
+ 
+/* Defines for motor control */
+#define MotorConst	15000
+#define MaxStep		10
+
+#define MIN_FREQ        65000            /* minimum step frequency */
+
+#define LH_BWD     set_bit(ioport1, 3)    /* set direction LH motor */
+#define RH_BWD     clr_bit(ioport1, 4)    /* set direction RH motor */
+#define LH_FWD     clr_bit(ioport1, 3)    /* set direction LH motor */
+#define RH_FWD     set_bit(ioport1, 4)    /* set direction RH motor */
+#define LH_HALF    set_bit(ioport2, 5)    /* enable half stepping LH motor */
+#define RH_HALF    set_bit(ioport2, 6)    /* enable half stepping RH motor */
+#define LH_FULL    clr_bit(ioport2, 5)    /* enable full stepping LH motor */
+#define RH_FULL    clr_bit(ioport2, 6)    /* enable full stepping RH motor */
+#define DISABLE_MOTORS	set_bit( ioport1, 2 ); /* Disable the motor driver */
+#define ENABLE_MOTORS	clr_bit( ioport1, 2 ); /* Enable the motor driver */
+
+
+
+
+/* Local static variables for motor controller */
+
+unsigned int period1;
+unsigned int period2;
+
+unsigned int mcnext1;
+unsigned int mcnext2;
+
+int mcNextPin = 0;
+
+bool state1;
+bool state2;
+
+void motorInit()
+{
+
+	mciSpeed1 = 0;
+	mciSpeed2 = 0;
+	
+	mcoActualSpeed1 = 0;
+	mcoActualSpeed2 = 0;
+	
+	mcnext1 = 20000;
+	mcnext2 = 20000;
+	state1 = 0;
+	state2 = 0;
+
+	LH_HALF;   /* enable half stepping LH motor */
+	RH_HALF;   /* enable half stepping RH motor */
+	
+	clr_bit( ioport1, 2 ); /* Enable the motor driver */
+	
+	init_hso();
+}
+
+void motorMain()
+{
+	if((timer1 % 400) <= 30)   /*Do ramping functions every now and again */
+	{
+		if(mciSpeed1 < mcoActualSpeed1)
+			mcoActualSpeed1 --;
+		else if(mciSpeed1 > mcoActualSpeed1)
+			mcoActualSpeed1 ++;
+
+		if((mcoActualSpeed1 != 0) && (mcoActualSpeed1 != mciSpeed1))
+			period1 = abs(MIN_FREQ / mcoActualSpeed1 * 2);
+				
+
+		if(mciSpeed2 < mcoActualSpeed2)
+			mcoActualSpeed2 --;
+		else if(mciSpeed2 > mcoActualSpeed2)
+			mcoActualSpeed2 ++;
+			
+		if((mcoActualSpeed2 != 0) && (mcoActualSpeed2 != mciSpeed2))
+			period2 = abs(MIN_FREQ / mcoActualSpeed2 * 2);
+			
+		if(mcoActualSpeed1>0)
+			{LH_FWD;}
+		else
+			{LH_BWD;}
+
+      	if(mcoActualSpeed2>0)
+			{RH_FWD;}
+        else	
+			{RH_BWD;}
+			
+		if((mcoActualSpeed1 == 0) && (mcoActualSpeed2 == 0))
+			{DISABLE_MOTORS;}
+		else
+			{ENABLE_MOTORS;}
+
+	}
+	
+	if(!(ios0 & 0x80))   /* If the holding register in the cam is empty */
+	{
+		if(mcNextPin > period1) {  /* Put a motor 1 event into the cam */
+			if(state1)
+				hso_command = 0x20;		
+			else
+				hso_command = 0x00;		
+			mcnext1 += period1;
+			state1 = !state1;
+        	hso_time = mcnext1;
+        	
+        	mcNextPin -= period1;
+
+		} else
+		{  							/* Put a motor 2 event into the cam */
+			if(state2)
+				hso_command = 0x21;		
+			else
+				hso_command = 0x01;		
+			mcnext2 += period2;
+			state2 = !state2;
+        	hso_time = mcnext2;
+
+        	mcNextPin += period2;
+        	
+		}
+	}
+}
+
+
+void init_hso(void){
+
+		ioc2 = 0x00; 			
+        int_mask = 0x00;		
+
+}<FONT SIZE="+1"><BR></font>
+<hr>
+;********************************** Beacon code ***************************
+; Written 20/7/99
+; Ben Hitchcock
+;**************************************************************************
+
+
+.include "1200def.inc"
+
+;***** Pin definitions
+
+.equ	Spare1	=6			 ;Spare
+.equ	RedLED	=5		 	;Red LED is PD5
+.equ	Spare2	=4			 ;Spare
+.equ IRLED = 3    ;IR LED is PD3
+.equ Spare3 = 2   ;Spare
+.equ Spare4 = 1   ;Spare
+.equ Spare5 = 0   ;Spare
+
+.equ Spare6 = 0   ;Spare
+
+
+;***** Global register variables
+
+.def	BitCnt	=R16			    ;bit counter
+.def	StatusByte	=R21			;box status byte
+
+.def	TxByte	=R18		    	;Data to be transmitted
+.def	RxByte	=R19	    		;Received data
+.def SBits =R20        ;storage for the status of the strobe lines.
+
+
+;***** Global Masks
+
+.equ GrnButMask = 0x40  ; Mask for Bit 6
+.equ SrvStrbMask = 0x20 ; Mask for Bit 5
+.equ SrvDataMask = 0x10 ; Mask for Bit 4
+.equ BoxDataMask = 0x04 ; Mask for Bit 2
+.equ RedButMask  = 0x01 ; Mask for Bit 0
+
+.equ ButtonStateMask = 0x0F ; Mask for the button state in the status byte.
+
+
+.cseg
+.org 0
+;*INTERRUPT JUMP TABLE
+
+		rjmp   reset  ;Reset
+ 	reti          ;IRQ handle
+		reti          ;Timer0
+		reti	      ;Analog Comp
+
+;***** Program Execution Starts Here
+
+;***** Test program
+
+
+reset:		
+; Set the data direction for the input/output pins.
+
+  cbi	DDRD,Spare1	   ;Set spare as input
+  cbi	DDRD,Spare2	   ;Set spare as input
+  cbi	DDRD,Spare3	   ;Set spare as input
+  cbi	DDRD,Spare4	   ;Set spare as input
+  cbi	DDRD,Spare5	   ;Set spare as input
+  sbi	DDRD,RedLED	   ;Set Red LED as output
+  sbi DDRD, IRLED    ;Set IR LED as output
+
+  cbi DDRB,0    ;Set spare as input
+  cbi DDRB,1   ;Set spare as input
+  cbi DDRB,2   ;Set spare as input
+  cbi DDRB,3   ;Set spare as input
+  cbi DDRB,4   ;Set spare as input
+  cbi	DDRB,5	   ;Set spare as input
+  cbi DDRB,6    ;Set spare as input
+  cbi DDRB,7    ;Set spare as input
+
+
+; Turn off LEDs, turn on pull-ups for buttons, turn off pull-ups for data lines
+
+  sbi PORTD,RedLED   ;Turn the Red LED off
+  sbi PORTD,IRLED    ;Turn the IR LED off
+  cbi PORTD,Spare1   ;Turn off Spare pull-up
+  cbi PORTD,Spare2   ;Turn off Spare pull-up
+  cbi PORTD,Spare3   ;Turn off Spare pull-up
+  cbi PORTD,Spare4   ;Turn off Spare pull-up
+  cbi PORTD,Spare5   ;Turn off Spare pull-up
+
+
+.equ     OLC =   100               ; outer loop count for delay routine
+.equ     ILC =   250             ; inner loop count for delay routine
+.equ     IRLC =   123            ; Infra Red Loop Counter (210 cycles)
+.equ     BeaconILC =   200             ; inner loop count for beacon
+.equ     BeaconOLC =   1            ; outer Loop Counter for beacon
+
+        ldi     r16, $01        ; initially enable just the lowest bit
+LOOP:
+         rcall  SetRedLED        ;Set the output LED
+         rcall  Delay            ;Wait for a bit
+         rcall  ClearRedLED      ;Clear the Red LED
+         rcall SetBeacon         ;Set the beacon on
+         ldi     r22, 50         ; Space between IR flashes
+         rcall DL1               ; Delay for a bit
+         rcall SetBeacon         ;Set the beacon again
+         rcall Delay             ; Delay for a bit
+         sbic  ACSR, ACO         ; Low battery routine
+         rcall SetRedLED         ; Set the red LED
+         rcall Delay             ; Delay for a bit
+         rcall ClearRedLED       ; Clear the Red LED
+         rcall Delay             ; Delay for a bit
+         rcall Delay             ; Delay for a bit
+         rcall Delay             ; Delay for a bit
+         rcall Delay             ; Delay for a bit
+         rcall Delay             ; Delay for a bit
+         rcall Delay             ; Delay for a bit
+         rcall Delay             ; Delay for a bit
+         rcall Delay             ; Delay for a bit
+         rjmp  LOOP              ; Start again
+         
+SetRedLED:
+         CBI   PortD, RedLED  ;Set the red LED
+         ret;
+         
+ClearRedLED:
+         SBI   PortD, RedLED  ;Clear the red LED
+         ret;
+
+SetIRLED:
+         SBI   PortD, IRLED  ;Set the IR LED
+         ret;
+         
+ClearIRLED:
+         CBI   PortD, IRLED  ;Clear the IR LED
+         ret;
+
+SetBeacon:
+         ldi   r25, beaconOLC ;BeaconOuterLoopCounter
+BeaconDL1:    ldi     r26, BeaconILC
+BeaconDL2:    rcall   SetIRLED           ; Set the IR LED
+         rcall    IRDelay
+         rcall    ClearIRLED           ; Clear the IR LED
+         rcall    IRDelay
+         dec     r26
+         brne    BeaconDL2                             
+         dec     R25
+         brne    beaconDL1
+         ret                           
+
+         
+        
+StartDelay:        
+
+        ldi     r17, 5          ; wait 0.5 sec
+LP1:    rcall   DELAY
+        dec     r17
+        brne    LP1
+
+        rol     r16             ; rotate the bit
+        cpi     r16, $00        ; if all bits not set
+        brne    LOOP            ;   ... continue
+        inc     r16             ; else set just the lowest bit
+        rjmp    LOOP            ; loop forever
+
+DELAY:  ldi     r22, OLC        ; delay for 1/10th second
+DL1:    ldi     r23, ILC
+DL2:    rcall   DUMMY           ; waste 7 cycles
+        dec     r23
+        brne    DL2                             
+        dec     R22
+        brne    DL1
+DUMMY:  ret                           
+
+IRDELAY:
+         ldi   r24, IRLC      ; Delay for 210 cycles (38 kHz)     1
+IRDL1:   dec   r24            ; Do (r24 -= 1) ...                 1
+         brne  IRDL1          ; ...while r24 > 0                  1/2
+         ret                  ; Return to calling line.           <FONT SIZE="+1"></font></pre>
+<FONT SIZE="+1">
+<HR>
+</font> 
+<p><FONT SIZE="+1"> <BR>
+  This is the code used by the robots. The top section is the code for the robots 
+  (written in C, using the hitech assembler) and the bottom section is the code 
+  for the beacon (written in assembler, assembled and programmed using my own 
+  MacAVRpa application).</font></p>
+<p><FONT SIZE="+1">With the code for the robots, we decided that it would be silly 
+  to have a situation arise whereby the robot locked up in an infinite loop, so 
+  we made sure that the only loop in the whole program was the main loop. There 
+  are four main sections to the code: Behaviour, Litter collection, Communications 
+  and Motor Control. Each section was developed independantly and the whole idea 
+  was that we could just swap modules in and out without affecting the rest of 
+  the program. This part, at least, was a success.</font><FONT SIZE="+1"><br>
+  <br>
+  <br>
+  <A HREF="index.html"><IMG BORDER="0" SRC="../back.gif" width="40" height="40">Back 
+  to index</A> </font></p>
+
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form method=GET  action="http://www.google.com/search" name=f>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" width="10%"><font color="#CCFFFF" face="Arial,
+Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" width="10%">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td width ="*%"> <center><font color="#00FFFF">Last modified <!--
+#BeginDate
+format:Am1 -->June 13, 2002<!-- #EndDate --> </font></center> </td>
+    <td nowrap width="10%"> 
+      <input type="hidden" value="wollongong.apana.org.au" name=as_sitesearch>
+      <input type=text value="" name=as_q size=25>
+      <input type=submit name=btnG value="Google Search">
+     </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+ 
+<p>&nbsp; </p>
+</body>
+</html>
+
+

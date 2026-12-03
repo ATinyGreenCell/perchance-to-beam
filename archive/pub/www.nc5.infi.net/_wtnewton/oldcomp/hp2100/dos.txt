@@ -1,0 +1,1247 @@
+OCTAL "*** DOS ***" $PRINT CRLF "Skipping comments" $PRINT CRLF
+; dos.ipl - requires disk.ipl and appropriate driver.ipl
+; last mod 4/14/03  Note! Incomplete! FSINIT, allocation and
+; free space management is in place and working, no directory
+; management or file system yet.
+;
+; This dos has file lengths at least up to 99,999,999 bytes
+; (the biggest number that can be displayed by simple methods)
+; Single-block length limits file size to under 128MB.
+;
+; Disk layout...
+; Blocks 0-5 - Bootext program for drives that use it
+; Block 6 not used
+; Block 7 - Drive-specific geometry information...
+;  Offset 0 - octal 44120 "HP"   magic word that marks valid sys
+;  Offset 1 - Last Block Address, high word   (total blocks - 1)
+;  Offset 2 - Last Block Address, low word
+;  Offset 3 - First high block containing unused blocks
+;  Offset 4 - Start of Free-Space, high word  (Free-Space = unused
+;  Offset 5 - Start of Free-Space, low word    space at end of disk)
+;  Offset 6 - Size of Free-Space, high word   (true size, accounts
+;  Offset 7 - Size of Free-Space, low word     for fat usage)
+;  Offset 8 (10 octal) - Blocks used, high word  (starts at 0, counts)
+;  Offset 9 (11 octal) - Blocks used, low word    file/dir usage)
+;  Offset 10 (12 octal) - Total Blocks free, high word (starts out same
+;  Offset 11 (13 octal) - Total Blocks free, low word   as Size-of-Free)
+;  Offset 12 (14 octal) - Blocks used by OS   (recorded by FSINIT)
+; 
+; Blocks 8-38 (10 to 46 octal) 31K boot binary starting at 2
+; Block 39 (47 octal)          Root Directory
+; Blocks 40-43 (50-53 octal)   File Allocation Tables
+; Free space begins at block 44 (54 octal)
+;
+; Each additional 64MW section of disk (increment of high block word)
+; contains its own 4-block FAT at offset 0-3, the rest is free. This
+; helps avoid waste when using a linear allocation method.
+;
+; Under this file system there are 8 types of directory entries
+; specified by the bottom 3 bits of the entry type entry:
+;
+;  0 - end of directory (stop looking) 
+;  1 - deleted file, can be reused for new files
+;  2 - link to another directory block in BLA high/low
+;  3 - subdirectory entry, BLA high/low and filename valid
+;  4 - system - any HP program below 77000, load and run addresses
+;  5 - overlay - binary that loads above end of dictionary (no run)
+;  6 - abs binary - a binary encoded in ABS format (gonna want to..)
+;  7 - general file - any other file including IPL, text, data, etc
+;
+; ABS could be a general file but 3 bits allowed one more and it
+; is the kind of thing that determines handling. One way to support
+; is to use existing technology to load into the alt map then do
+; some kind of remap trick, leaving high code that unmaps things
+; when done using the ABS program.
+;
+; Directory Layout.. each entry is 20 words long, up to 51 entries
+; in a directory block, if more needed the 52nd entry is a link to
+; another directory block. No link limit. Octal offsets in ()
+;
+; Offset 0 - Entry type in bits 0-2:
+;            0=end of dir, 1=deleted, 2=link, 3=subdir 4=system
+;            5=overlay, 6=abs binary, 7=any other type of file
+;            Bits 3-15 can specify attributes if needed
+; Offset 1 - Block Address (low word)
+; Offset 2 - Block Address (high word)
+; Offset 3 - Number of Blocks allocated (and binary load size)
+; Offset 4 - Load Address - if 0 then not a binary/overlay file
+; Offset 5 - Run Address - if non-0 then runs via binloader
+; Offset 6 - Byte Length (high word)    Exact filesize, from 0
+; Offset 7 - Byte Length (low word)      to #blocks * 2048
+; Offset 8 (10) - Byte Offset (high word) Last read/write position,
+; Offset 9 (11) - Byte Offset (low word)   to the letter
+; Offsets 10-19 (12-23) - 16 character filename
+;
+; File allocation details... Each bit in the FAT corresponds with
+; a 1K block, the 4 fats provide 65536 bits to allocate the entire
+; 64KW segment with 1K resolution. Note! What I call a FAT is not
+; the same as in some modern doses - my FAT is a table of bits,
+; not indexes or anything more complicated than a simple bitmap.
+; To request room for a file (or dir block or any other thing that
+; must not be overwritten and must not contain in-use data), a dos
+; function calls GETBLOCKS passing the number of blocks and a
+; memory address to use for a 1K buffer. GETBLOCKS pushes a
+; high,low pointer to the free space, or 0,0 if no room exists.
+; GETBLOCKS accesses the FAT but does not alter it. A companion
+; function SETBLOCKS actually marks the space as used or free,
+; to be called after initializing the new file, or deleting a
+; file. Things like tracking free space in numerical form is
+; the responsibility of SETBLOCKS, things like DIR access the
+; free space variables and assume they are correct. GETBLOCKS
+; and SETBLOCKS determines practically the entire allocation
+; algorithm, replace these words and you have a new allocator.
+; Except for FSINIT which has to be programmed to provide whatever
+; initial conditions are needed, the rest of the dos commands need
+; not know anything about FATs or anything else to do with allocation
+; provided the block 7 variables are maintained valid by whatever
+; allocator is employed. Note.. the allocator can only deal with
+; the answer to "where can I put a file this big", nothing about
+; the directory or file layout can be changed or everything breaks.
+;
+; First-fit allocation method... find the first free extent big
+; enough to hold the requested number of blocks. For speed on
+; very large drives, 64MW segments that are deemed "full" are
+; not looked at.
+;
+; Linear allocation method... if enough room in current segment,
+; return Start of Free, else return block 4 of the next segment.
+;
+; This IPL contains both definitions and a variable (GBMETHOD)
+; allows choosing one over another on-the-fly. For testing....
+; typically you'd have one or another allocator, another IPL
+; or minor editing of this one.
+;
+;MARKCON 777 ;hide all this stuff to avoid word clutter
+;when I'm done testing..
+;
+; GETBLOCKS - search for free space
+; return pointer to space (does not mark used)
+; Usage: #blocks bufferadress GETBLOCKS
+; pushes high,low pointer to free space, or 0,0 if no room
+; Block 0,7 offset 2/3 determines where to stop looking.
+; Block 0,7 offset 4 determines high address to start search.
+; Last mod 4/11/03
+;
+; This code more-or-less allocates in 16KW chunks due to the
+; way it restarts the search after failing to find enough space.
+; I plan to fix at some point.... also the bit-loop code could
+; be made faster by skipping all-zero fat entries.
+;
+; Named to allow selection, rename GETBLOCKS if no select stuff
+"Loading FFGETBLOCKS" $PRINT CRLF
+CREATE FFGETBLOCKS
+* zero page locations....
+R1KVE  EQU 245                 R-1K, address in A
+SEEKV  EQU 246                 seek, sets seek adr to 250,251
+BLKAL  EQU 250                 block address low
+BLKAH  EQU 251                 block address high
+* Entry...
+       JSB ZSPOP,I             get buffer address
+       STA BUFAD               save it
+       ADA C1777               add 1777 to it
+       STA LBUFF               save to trigger end-of-buffer
+       JSB ZSPOP,I             get number of blocks to find
+       STA NBLKS               save it
+       LDA GEOBL               get geo block
+       STA BLKAL
+       CLA
+       STA BLKAH
+       JSB SEEKV,I             seek to geo block
+       LDA BUFAD
+       JSB R1KVE,I             read into buffer
+       LDB BUFAD               start at offset 0
+       LDA 1,I                 get ID code
+       CPA MAGIC               = correct code?
+       RSS                     yes! valid hpiplos file system
+       HLT 22                  no... halt before doing damage!
+       INB                     bump to offset 1
+       LDA 1,I
+       STA LASTH               save last block high
+       INB                     bump to offset 2
+       LDA 1,I
+       STA LASTL               save last block low
+       INB                     bump to offset 3
+       LDA 1,I
+       STA FFREE               save first-free high-block
+* if it searches through a segment and finds the segment has
+* no room then first free is incremented on disk to make the
+* next time faster, can skip space that is used up.
+       STA BLKAH               start search at first free high
+* segment loop...
+SELOO  LDB BLKAH               get high block in B
+       CLA                     clear A
+       SZB,RSS                 skip if B<>0, in extended segment
+       LDA IFAT                get first fat block# if not extended
+       STA FFAT                init first fat
+       STA CFAT                init current fat
+       ADA C3                  add 3
+       STA LFAT                init last fat block
+* segment 0 has fat at 50-53 oct, segments 1+ have fat at 0-3
+* LBUFF initially initialized to buffer+1777
+* fat loop...
+FALOO  LDA CFAT
+       STA BLKAL
+       JSB SEEKV,I             seek to fat to search
+       LDA BUFAD
+       STA CWOFS               start at beginning of buffer
+       JSB R1KVE,I             load into buffer
+* determine if not a full fat
+       LDA LASTH               get geo last high
+       CPA BLKAH               equal to current block high?
+       RSS                     yes, skip to code
+       JMP FELOO               no, leave eob = buffer+1777
+* last fat = first fat + lastblock / 16384 (right-shift 14 bits)
+       LDA LASTL               get lastblock
+       CLB
+       LSR 16                  shift right 14 places
+       ADA FFAT                add to firstfat
+       STA LFAT                save as lastfat
+* if current fat = last fat then
+* last buffer = buffer + lastblock / 16
+       CPA CFAT                compare last fat to current fat
+       RSS                     if equal skip to code
+       JMP FELOO               if not leave things the way they are
+       LDA LASTL               get geo last low block
+       CLB
+       LSR 4                   divide by 16 to get last word
+       ADA BUFAD               add to buffer address
+       STA LBUFF               new buffer end
+* everything set to search one fat block (16384 1K blocks)
+* fat entry loop...
+FELOO  LDA CWOFS,I             get current fat entry (16 1K blocks)
+       CPA FULLF               full?
+       JMP NXTFE               yes, jump to next fat entry
+* free block found, determine if it meets the requirements
+* if big enough then jump out of this loop
+* set CBIT to first 0 bit, and DO NOT DISTURB CFAT/CWOFS,
+* these must remain pointing to first free bit to allow
+* pointer to be calculated - might have to cross fats during
+* the search! (or be limited to 16MW... 64MW better so just do it)
+* find first 0 bit...
+       CLB
+       STB CBIT                cbit=0 (leave cur fat entry in A)
+FCBIT  SLA,RSS                 skip if LSB of A=1
+       JMP CBITD               if LSB of A=0 then done
+       RAR                     rotate fat entry right
+       ISZ CBIT                increment CBIT
+       JMP FCBIT               try to find again (it's there!)
+CBITD  STA TMP1                starting rotation
+       CLA,INA
+       STA BLKSF               blocks found = 1
+       CPA NBLKS               if all that's needed
+       JMP FOUND                then good enough, found 1 0 bit
+       LDA CBIT                cbit set, get it
+       STA SBIT                store in search bit
+       LDA CWOFS               get current word offset
+       STA SOFS                store in search offset
+       LDA CFAT                get current fat
+       STA SFAT                store in search fat
+       LDA LBUFF               get current last-buffer
+       STA SLB                 store in search last buffer
+* bitloop...
+       LDA TMP1                restore starting rotation
+BLOOP  LDB SBIT
+       CPB C17                 SBIT = 1111 ?
+       JMP CLSB                yes, clear SBIT and next word
+       ISZ SBIT                no, increment SBIT
+       RAR                     rotate fat entry right
+       JMP SCHKB               and check bit
+CLSB   CLA
+       STA SBIT                clear search bit
+       LDA SOFS                get search offset
+       CPA SLB                 equal to search last buffer?
+       JMP SNXTF               yes, next fat
+       ISZ SOFS                increment search offset
+       JMP L1A                 check that bit
+SNXTS  LDA BLKAH               next segment, get current blockH
+       CPA LASTH               equal to last segment?
+       JMP FSERR               yes, exit with error
+       ISZ BLKAH               increment high block address
+       JMP SELOO               next segment
+SNXTF  LDA SFAT                next fat, get current search fat
+       CPA LFAT                equal to last fat?
+       JMP SNXTS               yes, no room in this segment, start over
+       ISZ SFAT                increment search fat
+       LDA SFAT
+       STA BLKAL
+       JSB SEEKV,I             seek to next fat block
+       LDA BUFAD
+       STA SOFS                init offset to buffer start
+       JSB R1KVE,I             read in new fat block
+* have to recalc Search Last Buffer...
+* if current fat = last fat then
+* last buffer = buffer + lastblock / 16
+       LDA SFAT
+       CPA LFAT                compare last fat to current fat
+       RSS                     if equal skip to code
+       JMP L1A                 if not leave things the way they are
+       LDA LASTL               get geo last low block
+       CLB
+       LSR 4                   divide by 16 to get last word
+       ADA BUFAD               add to buffer address
+       STA SLB                 new buffer end
+L1A    LDA SOFS,I              get new fat entry
+* finally check bit 0...
+SCHKB  SLA                     skip if bit is 0
+       JMP SFAIL               if 1 then search failed
+       ISZ BLKSF               increment blocks found
+       LDB BLKSF               get blocks found so far
+       CPB NBLKS               equal to blocks requested?
+       JMP FOUND               cool! found space for file
+       JMP BLOOP               not yet, keep checking bits
+* search failed... not enough blocks free there
+* restart search for next free block, already in buffer
+SFAIL  LDA SFAT
+       STA CFAT
+       LDA SOFS
+       STA CWOFS
+       LDA SLB
+       STA LBUFF
+* drop through to check next fat entry
+* note... simplistic method.. might miss a few blocks...
+NXTFE  LDA CWOFS               get current word offset
+       CPA LBUFF               equal to last buffer location?
+       JMP NXTFA               yes, next fat block
+       ISZ CWOFS               no, increment offset
+       JMP FELOO               loop to check next word
+NXTFA  LDA CFAT                get current fat
+       CPA LFAT                equal to last fat?
+       JMP NXTHB               yes, next segment of disk
+       ISZ CFAT                no, increment current fat
+       JMP FALOO               loop to process next fat block
+NXTHB  LDA BLKAH               get current high block
+       CPA LASTH               equal to last block?
+       JMP FSERR               yes, we are out of disk space!
+       ISZ BLKAH               no, increment current high block
+       JMP SELOO               loop to process next 64MW of disk
+* success! push high,low pointer to block...
+FOUND  LDA BLKAH
+       JSB ZSPSH,I             that was easy but..
+* low = (cfat-ffat)*16384 + (cwofs-bufad)*16 + cbit
+       LDA CFAT
+       LDB FFAT
+       CMB,INB
+       ADA 1
+       CLB
+       LSL 16
+       STA TMP1
+       LDA CWOFS
+       LDB BUFAD
+       CMB,INB
+       ADA 1
+       CLB
+       LSL 4
+       ADA TMP1
+       ADA CBIT
+       JSB ZSPSH,I
+       JMP ZNXT,I
+* no room found, return 0,0...
+FSERR  CLA
+       JSB ZSPSH,I
+       JSB ZSPSH,I
+       JMP ZNXT,I
+*
+NBLKS  OCT 0                   number of blocks to find
+BUFAD  OCT 0                   memory adr to use for 1K buffer
+FFREE  OCT 0                   first free high block address
+LASTH  OCT 0                   last available high block address
+LASTL  OCT 0                   last available low block address
+GEOBL  OCT 7                   geometry block
+IFAT   OCT 50                  first fat block on segment 0
+FFAT   OCT 0                   current first fat block
+LFAT   OCT 0                   current last fat block
+CFAT   OCT 0                   current fat
+CBIT   OCT 0                   current fat bit
+MAGIC  OCT 44120               magic word
+CWOFS  OCT 0                   current word offset
+LBUFF  OCT 0                   last buffer location
+C1777  OCT 1777
+C3     OCT 3
+C17    OCT 17                  1111
+FULLF  OCT 177777              a full fat entry
+SBIT   OCT 0                   separate vars for search
+SOFS   OCT 0                   to avoid disturbing the current vars
+SFAT   OCT 0
+SLB    OCT 0
+BLKSF  OCT 0                   blocks found
+*
+END
+;
+; Linear Allocator version of GETBLOCKS
+; Usage: #blocks bufferadress GETBLOCKS
+; pushes high,low pointer to free space, or 0,0 if no room
+; Last mod: 4/12/03
+;
+"Loading LAGETBLOCKS" $PRINT CRLF
+DEFINE LAGETBLOCKS
+#0 7 SBLA DUP R-1K ;read geometry block
+; Offset 0 - octal 44120 "HP"   magic word that marks valid sys
+; Offset 1 - Last Block Address, high word   (total blocks - 1)
+; Offset 2 - Last Block Address, low word
+; Offset 4 - Start of Free-Space, high word  (Free-Space = unused
+; Offset 5 - Start of Free-Space, low word    space at end of disk)
+;bomb if not a hpiplos disk...
+DUP GET 44120 SUB IFNZ
+ "Error!" $PRINT 2 RUN
+ELSE
+ OVER S>Z  ;save number of blocks
+;amount of space left in segment = 65536 - FS low, if #blocks
+;is greater then must start at FS-hi + 1, 4 to skip fat blocks
+ DUP 5 ADD GET 2CPL ;calc space left
+ ROT ;stack now = address, #blocks, space left in segment
+; if space left >77777 and #blocks not then adjust....
+ DUP IF<0 OVER IF<0 ELSE 77777 AND ENDIF ENDIF
+ SWAP SUB ;stack now = address, space left - blocks needed
+ IF<0  ;if no room in segment
+;stack contains just address
+  DUP #1 ADD GET ;push last block high
+  OVER 4 ADD GET INC ;push start of free high + 1
+  DUP S>Z ;save value
+  SUB IF<0 ;if last block high - start of free high + 1 < 0 then error..
+   DROP ;address
+   Z>S DROP ;temp var
+   #0 #0  ;return error code
+  ELSE
+   DROP ;address
+   Z>S ;push start of free high + 1
+   4   ;offset 4 to skip that segment's FAT blocks
+  ENDIF
+  Z>S DROP ;#blocks
+ ELSE  ;there is room in segment, return Start-of-Free as-is
+  DUP 4 ADD GET   ;push start of free high
+  OVER 5 ADD GET  ;push start of free low
+  ROT SWAP ;stack = high, low, address
+  ;if SOfree high < LB high then not last segment, return vals
+  ;otherwise make sure enough room...
+  ROT ;stack = low,high,address
+  OVER OVER INC GET ;stack = low,high,address,high,LB high
+  SUB ;stack = low, high, address, high - LBhigh
+  IF<0 DROP SWAP Z>S DROP  ;ok, tidy up, stack now = high,low
+  ELSE ;otherwise have to verify size of last segment...
+   ROT ;stack = high, low, address    #blocks on Z
+   OVER ;push low
+   Z>S  ;push #blocks (remove from Z)
+   ADD DEC ;stack = high, low, address, last low block needed
+   OVER 2 ADD GET ;push lastblock low
+; if space last low >77777 and last low block needed not then adjust....
+   DUP IF<0 OVER IF<0 ELSE 77777 AND ENDIF ENDIF
+   SWAP SUB ;replace with lastblock - last needed
+   IF<0 ;if <0 then out of disk space
+    DROP DROP DROP ;all values from stack
+    #0 #0  ;return out-of-space error code
+   ELSE  ;everything is cool!
+    DROP ;drop address and return Start of Free
+   ENDIF
+  ENDIF
+ ENDIF
+ENDIF
+END
+;
+; For testing.. a way to change instantly... the GBMETHOD var
+; contains 0 to use linear allocator, or non-0 to use first-fit.
+; Note.. to load/use one allocator or another then delete
+; the next three lines, delete the allocator not being used,
+; edit the create/define name of the remaining to GETBLOCKS.
+;
+"Loading GBMETHOD and GETBLOCKS" $PRINT CRLF
+VARIABLE GBMETHOD
+DEFINE GETBLOCKS
+GBMETHOD GET IFZ LAGETBLOCKS ELSE FFGETBLOCKS ENDIF END
+;
+"Array CDINFO" $PRINT CRLF
+VARIABLE CDINFO 14  ;current directory information...
+; offset 0 - location of first dir block, high word
+; offset 1 - location of first dir block, low word
+; offset 2-3 - presently not used, may need
+; offset 4-11 - 8 words, 16 char directory name
+;initial values...
+CDINFO #0 PUT CDINFO INC 47 PUT ;point to root dir
+71040 42151 67564 51157 ;"RootDir"
+20040 20040 20040 20040 ;pad with spaces
+DEFINE TEMP ;temp definition for initializing name..
+4 13 +DO CDINFO INDEX ADD SWAP PUT +LOOP END
+TEMP ;run temp def
+"TEMP" $DEFADR 4 SUB #0 PUT ;make temp def goaway
+;
+; RB1K and WB1K - read/write block #0 to current BLA
+;
+"Loading RB1K and WB1K" $PRINT CRLF
+DEFINE RB1K
+@BLK GET R-1K END
+DEFINE WB1K
+@BLK GET W-1K END
+;
+; PBLA - push current block high,low
+; Note... last SBLA not necessarily current position!
+;
+"Loading PBLA" $PRINT CRLF
+DEFINE PBLA
+251 GET 250 GET END
+;
+; SETBLOCKS - sets disk blocks as used or free, usage...
+; #blocks blockH blockL #0 buffadr SETBLOCKS - sets blocks to free
+; #blocks blockH blockL #1 buffadr SETBLOCKS - sets blocks to used
+; Last mod: 4/13/03
+;
+; When run, sets/clears the FAT bits of the specified block range
+; and updates variables in the geometry block. If the last block
+; in the range to set equals or exceeds the current Start-of-Free
+; then that variable is made equal to last block used + 1. If a
+; 64MW segment is crossed then new Start-of-Free low = 4 to skip
+; the fat blocks at the beginning of extended segments. Likewise,
+; in a request to free a number of blocks, if the last block equals
+; start of free - 1 (- 4 more if crossing a segment) then it is
+; known that it is the last file, and Start-of-Free can be lowered
+; so that a linear allocator can reclaim the space. Thus the
+; Start-of-Free is always a valid place to put a file, provided
+; it fits in the remainder of the 64MW segment.
+;
+; Blocks Used is also maintained, this variable begins at 0 and
+; SETBLOCKS simply adds or subtracts the number of blocks being
+; committed or freed. Not used for allocation purposes but to
+; provide a record of the total number of blocks used by files
+; and directories. Does not include boot, FAT or root dir blocks.
+;
+; Total blocks free = (Last Block+1) - blocks used - OS blocks
+; Free Space available =
+;   (Last Block+1) - Start-of-Free - (Last Block high * 4)
+; These items are updated with each call to SETBLOCKS to spare
+; things like DIR from doing 32-bit math, can simply display
+; the appropriate number.
+;
+"Loading SETBLOCKS" $PRINT CRLF
+CREATE SETBLOCKS
+* zero page locations....
+W1KVE  EQU 244                 W-1K, address in A
+R1KVE  EQU 245                 R-1K, address in A
+SEEKV  EQU 246                 seek, sets seek adr to 250,251
+BLKAL  EQU 250                 block address low
+BLKAH  EQU 251                 block address high
+* entry...
+       JSB ZSPOP,I             get buffer address
+       STA BUFF
+       ADA C1777
+       STA BUFFE               init buffer end
+       JSB ZSPOP,I             get set/free flag
+       STA FLAG
+       JSB ZSPOP,I             get block low
+       STA BLKLO
+       JSB ZSPOP,I             get block high
+       STA BLKAH               save to zero page
+       STA BLKHI               and for later
+       JSB ZSPOP,I             get number of blocks
+       STA BLKS
+       CMA,INA
+       STA CBLKS               store in comp form too
+       CLA                     fats start at 0 on extended segs
+       LDB BLKAH
+       SZB,RSS                 skip if high block <> 0
+       LDA FATBL               fats start at 50 on 1st segment
+       STA SFAT                init starting FAT
+* starting fat = blklo / 16384           (0-3)
+* word offset = remainder of above / 16  (0-1023)
+* bit offset = remainder of above        (0-15)
+       CLB
+       LDA BLKLO
+       DIV
+       DEF C16K             start fat = blklo/16384
+       ADA SFAT             add in first fat block #
+       STA CFAT             save as current fat
+       LDA 1                get remainder
+       CLB
+       DIV
+       DEF C16              word offset = remainder/16
+       ADA BUFF             add in buffer address
+       STA FEPTR            save as fat entry pointer
+* start at block CFAT, offset FEPTR, bit B
+* fill BLKS bits with FLAG (0 to clear, 1 to set)
+* The method chosen was bit-by-bit. This could be made more efficient
+* by calculating the number of consecutive 177777 or 0 words and writing
+* them quickly (if present) and filling the remaining bits around them,
+* but that's more code, more opportunity to get it wrong.
+* prime bitmask...
+       CMB,INB              -bit number in B
+       LDA BIT0M            get 1111111111111110
+       SZB,RSS              skip if B <> 0
+       JMP STBM             if B=0 jump to store A in BTMSK
+LP     RAL                  rotate bitmask
+       ISZ 1                next bit
+       JMP LP               loop until done
+STBM   STA BTMSK            save starting bitmask
+* loops...
+FATLP  LDA CFAT
+       STA BLKAL
+       JSB SEEKV,I          seek to fat block
+       LDA BUFF
+       JSB R1KVE,I          read 1K words into buffer
+WRDLP  LDA FEPTR,I          get 16 fat bits
+BITLP  AND BTMSK            zero bit
+       LDB FLAG             get flag
+       SZB,RSS              skip if flag set
+       JMP NXTBT            next bit if flag clear
+       LDB BTMSK
+       CMB                  B=complement bitmask
+       IOR 1                set bit
+NXTBT  ISZ CBLKS            increment bit count, skip if done
+       RSS                  not done, skip to rotate mask
+       JMP BDONE            done, save final and continue
+       LDB BTMSK
+       RBL
+       STB BTMSK            rotate mask left
+       CPB BIT0M            = bit 0 mask?
+       JMP NXTWD            yes, next word
+       JMP BITLP            not done, keep setting bits
+* next word in current fat table...
+NXTWD  STA FEPTR,I          save last bits 
+       LDA FEPTR
+       CPA BUFFE            at buffer end?
+       JMP NXTFA            yes, next FAT
+       INA
+       STA FEPTR            no, inc pointer
+       JMP WRDLP            next fat entry
+* next fat table...
+NXTFA  JSB SEEKV,I          reseek to current FAT
+       LDA BUFF
+       STA FEPTR            set buffer pointer to beginning
+       JSB W1KVE,I          write buffer
+       ISZ CFAT             increment current FAT
+       JMP FATLP            read next fat and keep looping
+* done!
+BDONE  STA FEPTR,I          save final bits
+       JSB SEEKV,I          reseek for write (on next from last read???)
+       LDA BUFF             start of buffer
+       JSB W1KVE,I          write FAT bits
+*
+* update geometry block (0,7) variables... 
+*  Offset 3 - First high block containing unused blocks
+*  Offset 4 - Start of Free-Space, high word  (Free-Space = unused
+*  Offset 5 - Start of Free-Space, low word    space at end of disk)
+*  Offset 6 - Size of Free-Space, high word   (true size, accounts
+*  Offset 7 - Size of Free-Space, low word     for fat usage)
+*  Offset 8 (10 octal) - Blocks used, high word  (starts at 0, counts)
+*  Offset 9 (11 octal) - Blocks used, low word    file/dir usage)
+*  Offset 10 (12 octal) - Total Blocks free, high word (starts out same
+*  Offset 11 (13 octal) - Total Blocks free, low word   as Size-of-Free)
+* strategy... First high w/ unused will be made = Start of Free high (for now)
+* If FLAG <> 0 then
+*   32-bit add BLKS to Blocks used
+*   32-bit subtract BLKS from Total Blocks free
+*   if BLKHI/BLKLO + BLKS > Start of Free-Space then
+*      Start of Free-Space = BLKHI/BLKLO + BLKS
+*      If Start of Free-Space low = 0 then
+*         Start of Free-Space low = 4 to skip fat blocks
+*      FF search start = Start of Free-Space high
+*      32 bit subtract BLKS from Size of Free-Space
+* If FLAG = 0 then
+*   32-bit subtract BLKS from Blocks used
+*   32-bit add BLKS to Total Blocks free
+*   if BLKHI/BLKLO + BLKS = Start of Free (last file) then
+*      Start of Free-Space = BLKHI/BLKLO
+*      32 bit add BLKS to Size of Free-Space
+* 
+* Some of the computations (like Size of Free-Space and Total Blocks used/free)
+* are not vital but help make things like DIR easier by sparing it the math.
+* More efficient to do it once in ML than do it every time needed in IPL...
+       CLA
+       STA BLKAH
+       LDA C7
+       STA BLKAL
+       JSB SEEKV,I               seek to block 0,7 geometry
+       LDA BUFF
+       JSB R1KVE,I               load into buffer
+       LDA FLAG
+       SZA,RSS          if flag <> 0 then skip to use blocks
+       JMP FREEB        if flag = 0 then jump to free blocks
+* 32-bit add BLKS to Blocks Used
+* blocks used at BUFF + 8/9 decimal
+       LDB BUFF
+       ADB C8
+       LDA 1,I
+       STA OP1HI         get Blocks Used high
+       INB
+       LDA 1,I
+       STA OP1LO         get Blocks Used low
+       LDA BLKS
+       STA OP2LO         get number of blocks to add
+       CLA
+       STA OP2HI
+       JSB ADD32         add
+       STA TMP4          save low result temporarily
+       STB 0             save high result in A
+       LDB BUFF
+       ADB C8
+       STA 1,I           put back Blocks Used high
+       INB
+       LDA TMP4
+       STA 1,I           put back Blocks Used low
+* 32-bit subtract BLKS from Total Blocks Free
+* Total Blocks Free at offsets 10/11 decimal
+       INB               point to offset 10 (already at 9)
+       LDA 1,I
+       STA OP1HI         get Total Blocks Free high
+       INB
+       LDA 1,I
+       STA OP1LO         get Total Blocks Free low
+       CLA
+       STA OP2HI
+       LDA BLKS
+       STA OP2LO         get blocks
+       JSB NEG32         2's complement blocks to turn into subtract
+       JSB ADD32         subtract blocks from blocks free
+       STA TMP4          save low result temporarily
+       STB 0             save high result in A
+       LDB BUFF
+       ADB C10           repoint back to offset 10
+       STA 1,I           write back blocks free high
+       INB
+       LDA TMP4
+       STA 1,I           write back blocks free low
+* rearranged a bit...
+* If Start of Free - (BLKHI/BLKLO + BLKS) < 0 then
+*    Start of Free-Space = BLKHI/BLKLO + BLKS
+*    If Start of Free-Space low = 0 then
+*       Start of Free-Space low = 4 to skip fat blocks
+*    FF search start = Start of Free-Space high
+*    32 bit subtract BLKS from Size of Free-Space
+* Start of Free = offset 4 high 5 low
+       LDA BLKHI
+       STA OP1HI
+       LDA BLKLO
+       STA OP1LO
+       CLA
+       STA OP2HI
+       LDA BLKS
+       STA OP2LO
+       JSB ADD32          compute BLKHI/BLKLO + BLKS
+       STA TMP3           save result low in TMP3
+       STB TMP4           save result high in TMP4
+       STA OP2LO
+       STB OP2HI
+       JSB NEG32          put -result in OP2
+       LDB BUFF
+       ADB C4
+       LDA 1,I
+       STA OP1HI          get Start of Free high
+       INB
+       LDA 1,I
+       STA OP1LO          get Start of Free low
+       JSB ADD32          compute Start of Free - (BLKHI/BLKLO + BLKS)
+* if bit 15 of high (B) set then Start of Free must be increased
+* otherwise it can remain as is
+       SSB,RSS            skip if bit 15 of B set
+       JMP UPDAT          exit and update if no change needed
+       LDB BUFF
+       ADB C4
+       LDA TMP4           get new start of free high
+       STA 1,I            save it
+       INB
+       LDA TMP3           get new start of free low
+       SZA,RSS            skip if A <> 0
+       LDA C4             if A = 0 then bump to 4 to skip fats
+       STA 1,I            save it
+* no need to check 1-3, situation should never occur
+* FF search start (offset 3) = Start of Free-Space high (offset 4)
+       LDB BUFF
+       ADB C4
+       LDA 1,I            get Start of Free-Space high
+       ADB CON1           decrement B
+       STA 1,I            update FF search start
+* 32 bit subtract BLKS from Size of Free-Space (offsets 6/7)
+       LDB BUFF
+       ADB C6
+       LDA 1,I
+       STA OP1HI
+       INB
+       LDA 1,I
+       STA OP1LO
+       CLA
+       STA OP2HI
+       LDA BLKS
+       STA OP2LO
+       JSB NEG32
+       JSB ADD32         subtract BLKS from Size of Free
+       STA TMP4          save low result to temp
+       STB 0             save high result to A
+       LDB BUFF
+       ADB C6
+       STA 1,I           write back Size of Free high
+       INB
+       LDA TMP4
+       STA 1,I           write back Size of Free low
+       JMP UPDAT         done with allocate case
+* free blocks...
+* If FLAG = 0 then
+*   32-bit subtract BLKS from Blocks used
+*   32-bit add BLKS to Total Blocks free
+*   if BLKHI/BLKLO + BLKS = Start of Free (last file) then
+*      Start of Free-Space = BLKHI/BLKLO
+*      32 bit add BLKS to Size of Free-Space
+*
+* 32-bit subtract BLKS from Blocks used (offsets 8/9 hi/lo)
+FREEB  LDB BUFF
+       ADB C8
+       LDA 1,I
+       STA OP1HI
+       INB
+       LDA 1,I
+       STA OP1LO
+       CLA
+       STA OP2HI
+       LDA BLKS
+       STA OP2LO
+       JSB NEG32
+       JSB ADD32
+       STA TMP4
+       STB 0
+       LDB BUFF
+       ADB C8
+       STA 1,I
+       INB
+       LDA TMP4
+       STA 1,I
+* 32-bit add BLKS to Total Blocks free (offsets 10/11 hi/lo)
+       INB                 point to offset 10 (already at 9)
+       LDA 1,I
+       STA OP1HI
+       INB
+       LDA 1,I
+       STA OP1LO
+       JSB NEG32         negate blocks again to restore BLKS
+       JSB ADD32
+       STA TMP4
+       STB 0
+       LDB BUFF
+       ADB C10
+       STA 1,I           write back result low
+       INB
+       LDA TMP4
+       STA 1,I           write back result high
+*   if BLKHI/BLKLO + BLKS = Start of Free (last file) then
+*      Start of Free-Space = BLKHI/BLKLO
+*      32 bit add BLKS to Size of Free-Space
+* BLKS already in OP2
+* if computed start after file low = 0 then make 4 to skip fat
+*  Offset 4 - Start of Free-Space, high word  (Free-Space = unused
+*  Offset 5 - Start of Free-Space, low word    space at end of disk)
+*  Offset 6 - Size of Free-Space, high word   (true size, accounts
+*  Offset 7 - Size of Free-Space, low word     for fat usage)
+       LDA BLKHI
+       STA OP1HI
+       LDA BLKLO
+       STA OP1LO
+       JSB ADD32        compute BLKHI/BLKLO + BLKS
+       SZA,RSS          skip if low result not zero
+       LDA C4           skip fat
+       STA TMP4         save low result to temp
+       STB 0            save high result to A
+       LDB BUFF
+       ADB C4           point to Start of Free Space high
+       CPA 1,I          compare, skip if not equal
+       RSS              skip if equal
+       JMP UPDAT        no change needed, update and exit
+       INB              point to Start of Free Space low (offset 5)
+       LDA TMP4         get low result from temp
+       CPA 1,I          compare, skip if not equal
+       RSS              skip if equal
+       JMP UPDAT        no change, update and exit
+* BLKS still in OP2  B->offset 5
+* Start of Free-Space = BLKHI/BLKLO
+       ADB CON1         decrement B
+       LDA BLKHI
+       STA 1,I
+       INB
+       LDA BLKLO
+       STA 1,I
+* 32 bit add BLKS to Size of Free-Space  B->offset 5
+       INB                 point to Size of Free high (offset 6)
+       LDA 1,I
+       STA OP1HI
+       INB
+       LDA 1,I
+       STA OP1LO
+       JSB ADD32
+       STA TMP4
+       STB 0
+       LDB BUFF
+       ADB C6
+       STA 1,I             write back high result
+       INB
+       LDA TMP4
+       STA 1,I             write back low result
+* now we can see why I wanted to reduce the amount of 32-bit math needed!!!
+* inevitable in the free-blocks calculations but imagine if all file ops needed..
+UPDAT  JSB SEEKV,I          reseek back to block 0,7
+       LDA BUFF
+       JSB W1KVE,I          write buffer
+       JMP ZNXT,I           done! exit
+* math subs...
+* 32 bit add... compute OP1 + OP2
+* OP1HI OP1LO OP2HI OP2LO hold operands
+* result low left in A, high in B
+ADD32  NOP
+       CLE
+       CLO
+       LDA OP1LO
+       ADA OP2LO
+       LDB OP1HI
+       SEZ
+       INB
+       ADB OP2HI
+       JMP ADD32,I
+* 2's complement OP2 - for doing subtractions
+NEG32  NOP
+       CLE
+       CLO
+       LDA OP2LO
+       LDB OP2HI
+       CMA,INA
+       CMB,SEZ
+       INB
+       STA OP2LO
+       STB OP2HI
+       JMP NEG32,I
+* variables...
+BLKS   OCT 0          number of blocks to process
+CBLKS  OCT 0          complementary blocks to process
+FLAG   OCT 0          1 = mark used, 0 = mark free
+BUFF   OCT 0          memory buffer
+BUFFE  OCT 0          mem buffer end
+BLKLO  OCT 0          low block of file
+BLKHI  OCT 0          high block of file
+C1777  OCT 1777       start + 1777
+C16K   DEC 16384
+C16    DEC 16
+C10    DEC 10
+C8     DEC 8
+C7     DEC 7
+C6     DEC 6
+C4     DEC 4
+C3     DEC 3
+FATBL  OCT 50         location of 1st fat block on 1st seg
+SFAT   OCT 0          init to 50 or zero dep. on if 1st seg
+CFAT   OCT 0          fat being worked on
+FEPTR  OCT 0          addr of fat entry
+BTMSK  OCT 0          bit mask to isolate
+BIT0M  OCT 177776     mask for bit 0
+OP1HI  OCT 0          used by math subs...
+OP1LO  OCT 0
+OP2HI  OCT 0
+OP2LO  OCT 0
+END
+;
+; Double precision math words...
+; n1high n1low n2high n2low DADD pushes high,low of n1 + n2 
+; high low D2CPL pushes high,low of cmp(high/low)+1 (2's complement)
+; These must be right after SETBLOCKS, they "borrow" subroutines/vars
+;
+"Loading DADD and D2CPL" $PRINT CRLF
+CREATE DADD /KEEP
+ JSB ZSPOP,I            pop n2low
+ STA OP2LO
+ JSB ZSPOP,I            pop n2high
+ STA OP2HI
+ JSB ZSPOP,I            pop n1low
+ STA OP1LO
+ JSB ZSPOP,I            pop n1high
+ STA OP1HI
+ JSB ADD32              call add sub
+ STA TMP4               save low result in tmp
+ STB 0                  save high result in A
+ JSB ZSPSH,I            push result high
+ LDA TMP4
+ JSB ZSPSH,I            push result low
+END
+CREATE D2CPL /KEEP
+ JSB ZSPOP,I            pop low
+ STA OP2LO
+ JSB ZSPOP,I            pop high
+ STA OP2HI
+ JSB NEG32              call negate sub
+ LDA OP2HI
+ JSB ZSPSH,I            push high
+ LDA OP2LO
+ JSB ZSPSH,I            push low
+END
+;
+; n1 n2 DMUL - pushes high,low of n1(16)*n2(16)
+; n1high n1low n2 DDIV - pushes result, remainder of n1(32)/n2(16)
+;
+"Loading DMUL and DDIV" $PRINT CRLF
+CREATE DMUL
+ JSB ZSPOP,I               get n2
+ STA TMP4                  put in tmp4
+ JSB ZSPOP,I               get n1 in A
+ MPY
+ DEF TMP4                  multiply n1 by n2
+ STA TMP4                  save low word in tmp4
+ LDA 1                     put high word in A
+ JSB ZSPSH,I               push high word
+ LDA TMP4                  get low word
+ JSB ZSPSH,I               push low word
+END
+CREATE DDIV /KEEP
+ JSB ZSPOP,I               get n2
+ STA TMP4                  put n2 in tmp4
+ JSB ZSPOP,I               get low word of n1
+ STA TMP3                  put n1low in tmp3
+ JSB ZSPOP,I               get high word of n1
+ STA 1                     put n1high in B
+ LDA TMP3                  put n1low in A
+ DIV
+ DEF TMP4                  divide n1 by n2
+ STB TMP4                  store remainder in tmp4
+ JSB ZSPSH,I               push result
+ LDA TMP4                  get remainder
+ JSB ZSPSH,I               push remainder
+END
+;
+; DB10K - divide big number by 10000
+; high low DB10K pushes result, remainder
+;
+"Loading DB10K" $PRINT CRLF
+CREATE DB10K
+ JSB ZSPOP,I
+ STA HIGH
+ JSB ZSPOP,I
+ STA 1
+ LDA HIGH
+ DIV
+ DEF C10K
+ STB HIGH
+ JSB ZSPSH,I
+ LDA HIGH
+ JSB ZSPSH,I
+ JMP ZNXT,I
+HIGH OCT 0
+C10K DEC 10000
+END
+;
+; BNU$ - convert big number on stack to decimal string on X
+; high low BNU$ $PRINT
+;
+"Loading BNU$" $PRINT CRLF
+DEFINE BNU$
+RADIX DECIMAL S>Z
+DB10K            ;divide number by 10000
+SWAP DUP IFZ DROP ""
+ELSE $STR ENDIF
+$STR $CAT
+Z>S 10 SUB IFZ OCTAL ENDIF
+END
+;----------------------------------------
+;
+; Constants to improve editability and readability
+; Location of buffers...
+"Constants BUFF and BUF2" $PRINT CRLF
+CONSTANT BUFF 73700
+CONSTANT BUF2 75700
+;
+; Allocator Helpers.. take some of the sting out of the raw syntax...
+; #blocks bufferadress GETBLOCKS
+; #blocks blockH blockL #0 buffadr SETBLOCKS
+; #blocks blockH blockL #1 buffadr SETBLOCKS
+;
+"Loading FINDBLOCKS USEBLOCKS FREEBLOCKS" $PRINT CRLF
+;
+; #blocks FINDBLOCKS - pushes location or prints error message
+; and restarts HP-IPL/OS before something drastic happens.
+;
+DEFINE FINDBLOCKS
+BUFF GETBLOCKS
+DUP IFZ OVER IFZ "Out of disk space!" 2 RUN
+ENDIF ENDIF END
+;
+; #blocks highBLA lowBLA USEBLOCKS - marks blocks as being in-use
+; Warning: Do Not Use on blocks already in use!
+;
+DEFINE USEBLOCKS
+#1 BUFF SETBLOCKS END
+;
+; #blocks highBLA lowBLA FREEBLOCKS - makes blocks free
+; Warning: Do Not Use on blocks already free!
+;
+DEFINE FREEBLOCKS
+#0 BUFF SETBLOCKS END
+;
+; Directory Helpers
+; DEARRAY provides space for directory entry (24 words to allow expansion/error)
+VARIABLE DEARRAY 30
+;
+; "Filename" FINDDIRENTRY - searches for directory entry, if found
+; pushes highBLA lowBLA Offset. If not found pushes -1 (177777).
+;
+
+;
+; "Filename" READDIR searches for file and if found pushes 1 and
+; and places info in DEARRAY, otherwise pushes 0 and leaves
+; DEARRAY unchanged. Uses CDINFO to determine directory to search from.  
+;
+
+;
+; "Filename" WRITEDIR writes DEARRAY to first available dir-entry
+; slot (creates a new directory block if needed)
+; If successful pushes 1 and writes new entry
+; If unsuccessful (file already exists) pushes 0 - DEARRAY will be
+; invalid (other file's details) caller should print error and exit
+;
+
+; File access/update variables...
+; Offset 0 - Dir entry offset or <0 if no file open
+; Offset 1 - Directory block address high
+; Offset 2 - Directory block address low
+VARIABLE INPUTFILE 3
+INPUTFILE -1 PUT
+VARIABLE OUTPUTFILE 3
+OUTPUTFILE -1 PUT
+
+
+
+
+
+
+;--------------------------------------------------------------------
+;GLOBAL ;visible past here
+
+; The visible core dos...
+; FSINIT - writes an empty file system
+; "File" DSKGEN - writes system to a 31 block disk file
+; "File" MAKEBOOT - copies specified file to boot area (31 blocks)
+; "File" #blocks FCREATE - creates file, prompts to delete if exists
+; "File" "Newname" FRENAME - renames a file
+; "File" "Newfile" FCOPY - copies a file
+; "File" #blocks FEXTEND - changes #blocks allocated to file
+; "File" FDELETE - deletes file, no action if file doesn't exist
+; DIR - lists files on disk
+; "Dirname" MKDIR - makes a new directory under the current
+;   (creates a .. entry that points to parent directory)
+; "Dirname" RMDIR - removes a directory, must be empty
+; "Dirname" CHDIR - changes to directory, must be visible (no paths)
+; CHROOT - changes to root directory from anywhere
+; "File" >FILE - redirects MS output to a file, starting at beginning
+; "File" >>FILE - redirects MS output to a file, starting at end
+; "File" <FILE - redirects file contents to MS input, starting at beginning
+; "File" <<FILE - redirects file to MS input, starting at last read position
+;  (with above, up to one read and one write file can be open)
+; "File" <>FILE - redirects MS output/input to/from the same file
+;  (uses one buffer, only one file can be open)
+; high low SETRP - set read byte position - next MS file input reads from here
+; high low SETWP - set write byte position - next MS file out writes here
+; FCLOSE - closes all files (opening another file automatically closes previous)
+; "File" PFBLKS - pushes #blocks in file, or zero if file doesn't exist
+; "File" PFSIZE - pushes byte size high,low - error if file doesn't exist
+; "File" PFLOC - pushes block address high,low - error if doesn't exist
+; "File" FLOAD - loads an overlay or IPL, or loads and runs system
+; "File" FSHOW - displays a file
+; "File" startadr endadr BINSAVE - saves area of memory to an overlay file
+; "Word" DSAVE - saves definition to file, same name as word (FLOAD to reload)
+;
+; Non-resident utilities...
+; "SQUEEZE" FLOAD - packs files to reduce fragmentation, increasing free space
+; "IMPORT" FLOAD - runs an import utility for copying PC files to disk
+; "EXPORT" FLOAD - runs an export utility for copying disk files to the PC
+; other "big stuff".
+;
+; FSINIT - initialize new file system
+; Last mod: 4/11/03
+;
+"Loading FSINIT" $PRINT CRLF
+DEFINE FSINIT
+"Create new file system? (Y/N) " $PRINT CHRIN CRLF
+131 SUB IFZ
+ "Select... wipes all files!" $PRINT CRLF
+ "A - 7900" $PRINT CRLF
+ "B - IDE 64 MW" $PRINT CRLF      ;a few basic size selections
+ "C - IDE  1 GW" $PRINT CRLF
+ "D - IDE 16 GW" $PRINT CRLF
+ ">" $PRINT CHRIN CRLF
+ CASE
+;calculations... lastblk = size - 1 and
+;FS-size = size - 54 - (4 * lastblk hi)
+;note... size itself is not recorded, disk software usually needs
+;to know "last block" rather than size hence recorded in -1 format.
+;lastblk  low  hi FS-low FS-hi
+ = 101   2301  #0  2226  #0
+ = 102 177777  #0 177724 #0
+ = 103 177777  17 177630 17
+ = 104 177777 377 175730 377
+ DEFAULT #0 #0
+ ENDCASE
+ DUP IFZ OVER IFZ ELSE
+  S>Z ;transfer FS-hi to Z
+  S>Z ;transfer FS-lo to Z
+  ;stack = size low, size high (top)
+  "Initializing..." $PRINT
+  #0 7 SBLA ;seek to geometry block...
+; Block 7 - Drive-specific geometry information...
+;  Offset 0 - octal 44120 "HP"   magic word that marks valid sys
+;  Offset 1 - Last Block Address, high word   (total blocks - 1)
+;  Offset 2 - Last Block Address, low word
+;  Offset 3 - First high block containing unused blocks
+;  Offset 4 - Start of Free-Space, high word  (Free-Space = unused
+;  Offset 5 - Start of Free-Space, low word    space at end of disk)
+;  Offset 6 - Size of Free-Space, high word   (true size, accounts
+;  Offset 7 - Size of Free-Space, low word     for fat usage)
+;  Offset 8 (10 octal) - Blocks used, high word  (starts at 0, counts)
+;  Offset 9 (11 octal) - Blocks used, low word    file/dir usage)
+;  Offset 10 (12 octal) - Total Blocks free, high word (starts out same
+;  Offset 11 (13 octal) - Total Blocks free, low word   as Size-of-Free)
+;  Offset 12 (14 octal) - Blocks used by OS   (recorded by FSINIT)
+  #0 ZEROBLOCK 44120 #0 #0 BPUT ;magic word
+;stack = lastblock low, lastblock high
+  OVER OVER ;dup size variables
+  #1 #0 BPUT 2 #0 BPUT ;write to offsets 1/2
+;high-block to search from offset 3 = 0
+  #0 4 #0 BPUT 54 5 #0 BPUT  ;initialize free-space to 0,54 octal
+;calculate OS usage = 54 octal + (4 * lasthighblock)
+  DUP ;get last high block
+  4 MUL ; multiply by 4
+  54 ADD ; add 54 octal
+  14 #0 BPUT ;write to offset 12
+  Z>S ;push FS-lo
+  Z>S ;push FS-hi
+  DUP 6 #0 BPUT ;write FS-hi to offset 6
+  12 #0 BPUT ;and offset 10 dec
+  DUP 7 #0 BPUT ;write FS-lo to offset 7
+  13 #0 BPUT ;and offset 11 dec
+; blocks used, offset 12/13 dec remain 0
+  WB1K ;write geometry block
+  #0 47 SBLA ;seek to root directory
+  #0 ZEROBLOCK WB1K ;empty directory
+  51 53 +DO #0 INDEX SBLA WB1K +LOOP ;empty fats
+  177777 #0 #0 BPUT 177777 #1 #0 BPUT 7777 2 #0 BPUT
+  #0 50 SBLA WB1K ;write 1st fat
+  DUP IFNZ ;if more than 64MW
+   DUP #1 SWAP +DO ;init fats in each segment...
+;extra fats occupy blocks 0-3 of each additional segment
+    #0 3 +DO #0 INDEX #0 BPUT +LOOP INDEX #1 3
+    +DO DUP INDEX SBLA WB1K +LOOP DROP
+    177777 #0 #0 BPUT 177777 #1 #0 BPUT 7777 2 #0 BPUT
+    INDEX #0 SBLA WB1K
+   +LOOP
+  ENDIF
+  CRLF "Done, status = " $PRINT <IDE PNUM
+ ENDIF ENDIF DROP DROP
+ENDIF
+END
+
+;---- temp test stuff --------
+;
+; size low-block DUMPBLOCK  - for debugging
+;
+DEFINE DUMPBLOCK
+#0 SWAP SBLA @BLK GET DUP R-1K OVER OVER ADD DUMP DROP END
+;
+; CHALLOC - changes allocation method
+; (alternates between First-Fit and Linear)
+; (assumes both loaded and switching via GBMETHOD in place)
+; (equiv. to GBMETHOD n PUT but more convenient)
+;
+DEFINE CHALLOC
+GBMETHOD DUP GET IFZ #1 "First-Fit"
+ELSE #0 "Linear" ENDIF PUT
+"Switching to " $PRINT $PRINT
+END
+;
+;
+SETCON 0
+"Done" $PRINT CONSOLE

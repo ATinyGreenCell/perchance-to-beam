@@ -1,0 +1,292 @@
+;----- support for IDE drive interface -----
+;last mod 5/4/03 (comments fixed 6/28/03)
+;
+OCTAL "Support for the IDE disk interface in slot 23" $PRINT CRLF
+"Loading !IDE" $PRINT CRLF     ;note autostarting for default
+CREATE !IDE
+* slot assignment...
+IDE    EQU 23                  configured for IDE interface in slot 23
+* zero page locations....
+CMDVE  EQU 240                 command, >IDE
+STAVE  EQU 241                 status, <IDE
+W1WVE  EQU 242                 W-IDE
+R1WVE  EQU 243                 R-IDE
+W1KVE  EQU 244                 W-1K
+R1KVE  EQU 245                 R-1K
+SEEKV  EQU 246                 seek, sets seek adr to 250,251
+BOOTV  EQU 247                 copy bootrom, puts bootrom code at 77700
+BLKAL  EQU 250                 block address low
+BLKAH  EQU 251                 block address high
+DRIVE  EQU 252                 drive number 0-3
+PLATT  EQU 253                 0 for removeable, 1 for fixed
+NBLKS  EQU 254                 number of blocks
+LDADR  EQU 255                 load address
+RNADR  EQU 256                 run address
+DRTYP  EQU 257                 0 for IDE, 1 for 7900, >1 for others
+* ------- for non-dms use...
+LDFBV  EQU 260                 load-from-block vector, seek first
+* -------
+* set vectors to IDE subs...
+       LDA ACMD                get address of command code
+       STA CMDVE               save in command vector
+       LDA ASTA                same for status
+       STA STAVE
+       LDA AW1W                write 1 word
+       STA W1WVE
+       LDA AR1W                read 1 word
+       STA R1WVE
+       LDA AW1K                write 1K
+       STA W1KVE
+       LDA AR1K                read 1K
+       STA R1KVE
+       LDA ASEEK               seek to block
+       STA SEEKV
+       LDA ABOOT               copy boot code
+       STA BOOTV
+       CLA
+       STA DRTYP               set drive type to 0
+*---- non-dms...
+       LDA ALDFB               load from current block
+       STA LDFBV
+*----
+       JMP END                 back to hpiplos with vectors set
+* Send IDE Command from A...
+ACMD   DEF *+1
+CMD    NOP                     these are subroutines
+       OTA IDE
+       STC IDE,C
+       SFS IDE
+       JMP *-1
+       JMP CMD,I
+* Get Status into A...
+ASTA   DEF *+1
+STA    NOP
+       LIA IDE
+       JMP STA,I
+* Write 1 word from A...
+AW1W   DEF *+1
+W1W    NOP
+       OTA IDE
+       STC IDE,C
+       SFS IDE
+       JMP *-1
+       JMP W1W,I
+*  Read 1 word into A...
+AR1W   DEF *+1
+R1W    NOP
+       STC IDE,C
+       SFS IDE
+       JMP *-1
+       LIA IDE
+       JMP R1W,I
+* Write 1K words from address in A...
+AW1K   DEF *+1
+W1K    NOP
+       STA ADDR                save address
+       LDA 1KLEN
+       STA WCNT                init counter
+W1KL   LDA ADDR,I              get one word
+       JSB W1W                 write one word
+       ISZ ADDR                bump address
+       ISZ WCNT                bump counter
+       JMP W1KL                loop until counter = 0
+       JMP W1K,I
+ADDR   OCT 0                   Address
+1KLEN  OCT -2000               Complement of length
+WCNT   OCT 0                   counter
+* Read 1K words into address in A...
+AR1K   DEF *+1
+R1K    NOP
+       STA ADDR                save address
+       LDA 1KLEN
+       STA WCNT                init counter
+R1KL   JSB R1W                 read one word
+       STA ADDR,I              save it
+       ISZ ADDR                inc addr
+       ISZ WCNT                inc counter
+       JMP R1KL                loop until done
+       JMP R1K,I
+* seek
+* this avoids complicated 101xxx >IDE etc commands, instead set
+* 250 to sector low, 251 to sector high, and call this vector (246)
+ASEEK  DEF *+1
+SEEKC  NOP
+       LDA CLRCM               get 100000
+       JSB CMDVE,I             send to the controller to reset any error
+       LDA BLKAL
+       AND C377
+       IOR SB1
+       JSB CMDVE,I
+       LDA BLKAL
+       AND C1774
+       ALF,ALF
+       IOR SB2
+       JSB CMDVE,I
+       LDA BLKAH
+       AND C377
+       IOR SB3
+       JSB CMDVE,I
+       LDA BLKAH
+       AND C1774
+       ALF,ALF
+       IOR SB4
+       JSB CMDVE,I
+       JMP SEEKC,I
+C377   OCT 000377
+C1774  OCT 177400
+SB1    OCT 101000
+SB2    OCT 102000
+SB3    OCT 103000
+SB4    OCT 104000
+CLRCM  OCT 100000
+*
+* copy bootrom code to 77700 and return
+*
+ABOOT  DEF *+1
+BOOT   NOP
+       LDA BOOTC
+       STA TMP1
+       LDA DEST
+       STA TMP2
+BOOTL  LDA TMP1,I
+       STA TMP2,I
+       ISZ TMP2
+       LDA TMP1
+       CPA BOOTE
+       JMP BOOT,I             exit sub
+       ISZ TMP1
+       JMP BOOTL
+DEST   OCT 77700
+BOOTC  DEF *+1             stock IDE bootrom...
+* configured for slot 23, source in ideboot.hpa
+* ADR = 077700
+       OCT 063734
+       OCT 017717
+       OCT 063735
+       OCT 017717
+       OCT 063740
+       OCT 073733
+       OCT 063736
+       OCT 017717
+       OCT 067737
+       OCT 017725
+       OCT 170001
+       OCT 006004
+       OCT 037733
+       OCT 027711
+       OCT 127737
+       OCT 000000
+       OCT 102623
+       OCT 103723
+       OCT 102323
+       OCT 027722
+       OCT 127717
+       OCT 000000
+       OCT 103723
+       OCT 102323
+       OCT 027727
+       OCT 102523
+       OCT 127725
+       OCT 000000
+       OCT 100000
+       OCT 101010
+       OCT 110037
+       OCT 000002
+       OCT 102000
+BOOTE  DEF *-1
+*---- non-dms....
+* load from block
+* can be called as a sub, but never returns
+* note! seek must already be set!
+ALDFB  DEF *+1
+       NOP
+       LDA LDFBC
+       STA TMP1
+       LDA LDEST
+       STA TMP2
+LDFBL  LDA TMP1,I
+       STA TMP2,I
+       ISZ TMP2
+       LDA TMP1
+       CPA LDFBE
+       JMP LDEST,I
+       ISZ TMP1
+       JMP LDFBL
+LDEST  OCT 77000
+LDFBC  DEF *+1             custom loader code...
+* configured for slot 23, source in idebin.hpa
+* entry: seek must already be set
+* number of blocks to load in 254
+* load address in 255
+* run address in 256
+* ADR = 077000
+       OCT 060255
+       OCT 073043
+       OCT 060256
+       OCT 073044
+       OCT 060254
+       OCT 001727
+       OCT 001020
+       OCT 003004
+       OCT 073042
+       OCT 060254
+       OCT 033041
+       OCT 017023
+       OCT 067043
+       OCT 017031
+       OCT 170001
+       OCT 006004
+       OCT 037042
+       OCT 027015
+       OCT 127044
+       OCT 000000
+       OCT 102623
+       OCT 103723
+       OCT 102323
+       OCT 027026
+       OCT 127023
+       OCT 000000
+       OCT 103723
+       OCT 102323
+       OCT 027033
+       OCT 102523
+       OCT 127031
+       OCT 100000
+       OCT 101010
+       OCT 110000
+LDFBE  DEF *-1
+*----
+END
+;
+; W-IDE and R-IDE supported only on a real IDE interface
+; For testing only
+;
+"Loading W-IDE" $PRINT CRLF
+CREATE W-IDE /KEEP
+       JSB ZSPOP,I                pop word to write
+       JSB W1WVE,I
+END
+"Loading R-IDE" $PRINT CRLF
+CREATE R-IDE /KEEP
+       JSB R1WVE,I
+       JSB ZSPSH,I                push word that was read
+END
+;
+; IDEBOOT - make sure IDE is current, then boot system from block 8
+;
+"Loading IDEBOOT" $PRINT CRLF
+DEFINE IDEBOOT
+DEC END ;dummy, will be replaced by call to BOOT
+CREATE BRCOPY /KEEP
+ JSB BOOTV,I
+END
+DEFINE BOOT
+!IDE BRCOPY -IRQ -DMS 77700 RUN
+END
+;extend IDEBOOT around BRCOPY and BOOT...
+"BOOT" $DEFADR DUP DEC GET
+"IDEBOOT" $DEFADR DEC SWAP PUT
+"IDEBOOT" $DEFADR INC SWAP PUT
+;
+;--- end of IDE driver code
+"Done" $PRINT CONSOLE

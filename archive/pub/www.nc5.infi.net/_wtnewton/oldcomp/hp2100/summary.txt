@@ -1,0 +1,561 @@
+
+Summary of words from HP-IPL/OS 0.56
+
+Base version...
+
+EXECUTE - pops stack and executes from address contained there
+AND - pops stack twice, does bit-wise AND and pushes result
+OR - pops stack twice, does OR and pushes result
+XOR - pops stack twice, does XOR and pushes result
+ADD - pops stack twice, adds the two and pushes result
+SUB - subtracts 1st pop from 2nd pop and pushes res. (3 2 SUB pushes 1)
+MUL - pops two items from stack, multiplies and pushes results
+DIV - divides 2nd pop by 1st pop and pushes res. (6 2 DIV pushes 3)
+INC - pops stack, adds one and pushes results
+DEC - pops stack, subtracts one and pushes results
+ROL - pops stack, rotates left, pushes results
+ROR - pops stack, rotates right, pushes results
+ASL - pops stack, shifts left (lsb 0), pushes results
+ASR - pops stack, shifts right (msb 0), pushes results
+NOT - pops stack, reverses 1's and 0's and pushes results
+2CPL - pops stack, does 2's compliment and pushes results
+DUP - pops stack and pushes twice, duplicating the top entry
+DROP - pops stack to nothing
+OVER - duplicates stack over current (1 2 OVER yields 1 2 1 on stack)
+ROT - swaps two items over current (1 2 3 ROT yields 2 1 3)
+SWAP - swaps the top two stack items
+GET - pops stack, gets memory there and pushes data
+PUT - a b PUT writes b to location a
+DO - pushes address of next instruction on return stack - starts a loop
+LOOP - pops return stack and jumps there - loop forever
+PNUM - pops stack and prints as a number
+CRLF - prints a new-line to the console
+DECIMAL - sets number-radix to 10 with leading zeros suppressed
+OCTAL - sets radix to 8, displays numbers as 6 digits
+BINARY - sets radix to 2, displays numbers as 16 digits
+SP>S - pushes stack pointer to stack (pushes 1st unused pos. BEFORE the push)
+SB>S - pushes stack base to stack
+XP>S, XB>S, YP>S, YB>S, ZP>S, ZB>S - pointer/base for X/Y/Z stacks
++DO - pops startval and endval and sets up a loop
+INDEX - pushes current DO index
++LOOP - adds one to index and if <> endval repeats loop
+DMPS - dumps the stack
+DEFINE name - starts a new word definition
+END - terminates a definition
+PCHR - pops stack and prints as a single character
+PWRD - pops stack and prints as a double-character
+$PRINT - prints string on the X stack
+IFNZ - pops stack, if not zero continues else jumps to corresponding ELSE/ENDIF
+IFZ - pops stack, if zero continues else jumps to ELSE or ENDIF
+IF<0 - pops stack, if less than zero continues else jumps to ELSE or ENDIF
+ELSE - when run jumps to corresponding ENDIF
+ENDIF - terminates an IFZ/IFNZ/IF<0/ELSE block
+CASE - pops stack and searches for matching condition
+= < > <= >= <>  - condition markers, must be followed by literal number
+DEFAULT - optional default condition marker for when no matches
+ENDCASE - terminates a case structure
+UNTIL - pops stack, if zero continues DO loop
+WHILE - pops stack, if not zero continues DO loop
+S>X - pops (system) stack and pushes to X stack
+X>S - pops X stack and pushes to system stack
+S>Y, S>Z, Y>S and Z>S provide same for Y and Z stacks
+X>>Y, X>>Z, Y>>X, Z>>X - string moves
+RUN - pops stack and runs machine code there
+S>SR - pops stack and writes to Switch Register
+SR>S - reads Switch Register and pushes to stack
+$CPY - string copy from X to Y (leaving on X)
+$DUP - duplicates string on X
+$SWAP - swaps 2 strings on X
+$DROP - removes string from X
+$IN - inputs string up to CR and pushes (without CR) to the X stack
+$GET - n $GET gets byte# n from string on X and pushes to system stack
+$PUT - n b $PUT puts b into byte# n of string on X
+$LEN - pushes true character length of string on X to S
+$CREATE - n b $CREATE creates a string on X containing n bytes of b
+$ADR - pushes address of first element of string on X
+$XTEST - prints error message and restarts if value on stack is below XB
+$STR - pops stack and converts to a string on X
+CHRIN - inputs one character and pushes to stack
+RND - pushes random number to S
+$APPEND - pops stack and appends character to string on X
+$HEAD - removes 1st char from string on X and pushes to stack
+$TAIL - removes last char from string on X and pushes to stack
+$IN - inputs string up to but not including return to string on X
+$VAL - pops string on X and pushes value to stack (0 if not a number)
+$CAT - combines two strings on X into one string
+<>CON - resets I/O to console
+CONSOLE - like <>CON but also sets MS to papertape
+>PTP - redirects output to papertape punch
+<PTR - redirects input from papertape reader
+MSBIN - reads byte from mass-storage and pushes to stack
+MSWIN - reads word from mass-storage and pushes to stack
+MSBOUT - pops stack and writes byte from mass-storage
+MSWOUT - pops stack and writes word to mass-storage
+MS$OUT - pops and writes string from X to mass storage
+MS$IN - inputs string from mass storage using redirected $IN
+MSCRLF - sends a CRLF sequence to mass storage output
+MSPAPER - sets mass storage vectors to paper-tape
+MS_SAVE - saves current MS byte vectors
+MS_RESTORE - restores previously saved MS byte vectors
+INBLOCK - pops and sets mass storage input to specified block
+OUTBLOCK - pops and sets mass storage output to specified block
+BPUT - block word put - word offset block BPUT
+BGET - block word get - offset block BGET (word on stack)
+ZEROBLOCK - pops stack and writes 1K word zeros to that block
+GETIP - pushes value of input byte pointer
+SETIP - pops and sets input byte pointer
+GETOP - pushes value of output byte pointer
+SETOP - pops and sets output byte pointer
+>MS - directs PCHR/PNUM/PWRD/PSTR output to mass storage
+<MS - directs CHRIN/$IN/console input from mass storage
+EOD - pushes current end-of-dictionary
+RADIX - pushes current radix number
+VARIABLE - defines a variable, usage: VARIABLE Name [size]
+CONSTANT - defines a constant, usage: CONSTANT Name Value
+TOKEN - if another token in buffer returns in @TL,@TB1,@TB2
+        and pushes 0, otherwise pushes non-zero
+SDIC - searches dictionary for token in @TL,@TB1,@TB2 and
+       pushes address twice if found, else pushes 0
+HEADER$ - pops stack and pushes string containing header name + " "
+WORDS - lists defined words, prints EOD and free space
+ALLOCATE - pops and allocates specified number of blocks
+$DEFADR - pops string and pushes word address of definition
++IRQ - turns on interrupts
+-IRQ - turns off interrupts
++AUTO - turns on autostart of words beginning with !
+-AUTO - turns off autostart
+
+Used by defining words... (variable constant create etc)
+
+ADDCODE - pops stack, writes to mem spec'd by @DIPTR, increments @DIPTR
+ADDHEADER - finds end, adds definition header spec'd by @TL/@TB1/@TB2,
+  saves fix info (len, initial address) to Z, sets @DIPTR to where
+  the ENSEC or *+1 code should go
+ADDHEADER$ - pops string containing definition name, sets @TL/@TB1/@TB2
+  and runs ADDHEADER
+ADDMLVAR - adds definition body containing *+1 and machine code that
+  pushes the contents of an internal location, used by VARIABLE/CONSTANT
+FIXLINKS - pops initial address and len from Z and completes definition
+
+Constants and addresses...
+
+#0 - pushes a 0
+#1 - pushes a 1
+@DIC - pushes location w/ start of dictionary
+@USR - pushes location w/ start of user dictionary
+@BLK - pushes location w/ start of block memory
+@END - pushes location w/ end of block memory
+@TB, @TL1, @TL2 - addresses of TOKEN/SDIC variables
+@ENSEC, @RTSEC - addresses of Enter/Return Secondary
+@LITERAL - address of threaded literal push
+@STRING - address of threaded string push
+@CLH - address of Console Literal handler (SDIC returns for literals)
+@ANVAL - address of Ascii Number Value (SDIC sets for literals)
+@DIPTR - address of zero-page variable for use as a code pointer
+
+The base 8K version does not auto-enable interrupts, interrupt-using
+options in 16K+ builds (extra.ipl loaded) typically RENAME +IRQ !IRQ
+to enable interrupts all the time. "+IRQ" $DEFADR 3 SUB 20511 PUT
+at the console does the same thing if you want interrupts in 8K.
+
+Configured for TTY Console in slot 11, PTR in slot 12, PTP in slot 13.
+Change locations 355, 357, 356 and restart to change configuration.
+
+----------------------------------------------------------------------
+
+Extra definitions in the extra.ipl file...
+
+$EQUAL - pops string and compares to next, if equal pushes 1 else 0
+From To $SLICE - pushes a substring of a string
+$TRIM - removes leading and trailing spaces from string
+CONFIG - allows setting of reader and punch channels
+n PDEF - pops stack and prints definition there if it can
+EXPLAIN - lists definition, use at console only
+from to ABSOUT - outputs range on stack to mass-storage in ABS format,
+ does not terminate to permit multiple ranges to be saved in one file
+PTZERO - writes 20 zeros to papertape if leader needed
+SYSGEN - writes link, variables, HP-IPL/OS and dictionary to ABS
+from to DUMP - dumps range in binary and text format
+MARKCON n - compiles a context marker with value n (named ~)
+GLOBAL - compiles a global marker (named ~~)
+SETCON n - makes defs following the matching ~ marker visible
+SETCON 0 - hides all contexts
+FORGET [name] - forgets last thing or everything after specified def
+ERASE - erases all user definitions (and itself)
+"defname" n STASH - decompiles defname to block n, ends with CONSOLE
+n FETCH - pops stack and loads definition from that block
+HIDEDUPS name - hides duplicate definitions by naming " "
+RENAME name newname - renames a definition
+DELETE name - "deletes" definition by naming " "
+WHEREIS defname - prints word address and span of definition
+VERSION - allows the sign-on string to be changed
+UNDELETE - finds and allows restoring of deleted definitions
+from to MKLDR - encodes an area of memory and writes IPL to MS out
+
+----------------------------------------------------------------------
+
+Octapus support...
+
+OCT-D - run OCTAPUS-D
+ODHELP - display control keys and run octapus
+ODSETUP - set up octapus channels
+SYSALL - writes hpiplos and octapus to MS output in abs format
+
+Oct34/Oct70.ipl require the ABSOUT, PTZERO definitions from
+the extra.ipl file, oct17.ipl includes those definitions on-board.
+
+----------------------------------------------------------------------
+
+Contained in the create.ipl file...
+
+CREATE DefName [/L|/K] - creates a low-level assembly definition
+If /L or /LARGE specified uses all available block memory for symbols
+If /K or /KEEP specified keeps the previous symbols
+
+"Mostly" HPASM compatible.. no labels or math in EQU except for
+the form *+/-something. Takes care of adding the header, end your
+code with END to assemble a JMP ZNXT,I instruction. If you need
+to exit early (say if data at the end) use JMP ZNXT,I or JMP END.
+All constants interpreted as octal regardless of if xxxB specified
+or not, exceptions are DEC and the number for ASC which are decimal.
+Multiple OCT/DEC values are not supported. Supports extended
+multi-word instructions as op-codes only, add the parameters
+seperately using OCT or DEF. Several popular z.p. locations are
+pre-defined, view create.ipl towards the end. Other locations can
+be defined using EQU, get values from the hpiplos1.lst file.
+Note.. z.p. locations are generally safe and won't move but
+locations outside of z.p. often change with every new version.
+Make sure comments are spaced well away from instructions to
+avoid parsing as data.
+
+----------------------------------------------------------------------
+
+Contained in the debug.ipl file... (requires CREATE)
+
+DEBUG - turns on the debugger, press C to turn it off.
+S runs the "instruction" being displayed, D dumps the stack,
+T dumps the return stack, E examines memory, R displays registers
+(default after entry), ? displays a brief help screen.
+
+----------------------------------------------------------------------
+
+BACI support in the baci.ipl file... (requires CREATE)
+
+!BACI - initializes BACI interface (autostarts)
+MSBACI - sets mass-storage IO to BACI interface
+>BACI - sets print output to go to BACI interface
+<BACI - sets input to come from BACI interface
+BACICON - switches console to BACI interface
+TTYCON - switches console to TTY interface
+
+----------------------------------------------------------------------
+
+DMS support in the dms.ipl file... (requires CREATE)
+
+!DMS - initialises DMS (autostarts)
+-DMS - disables DMS
+SDMA - sets DCPC ports A,B (DMA) to system map
+UDMA - sets DMA to user map
+adr UJUMP - jumps to address in user map
+adr SJUMP - jumps to address in system map
+page dmspage SPAGE - sets page (0-37) to dmspage (0-???)
+srcadr destadr wordcnt C>ACOPY - copies current map to alternate map
+srcadr destadr wordcnt A>CCOPY - copies alternate map to current map
+n USPACE - sets user space to 32KW block n (1st user block = 0)
+DMSTATUS - pushes value of DMS status register
+ABSLOAD - uses DMS to load ABS file from MS input into alternate map
+addr MSUSER - redirects MS in/out to the alternate map
+UPTR - psuedo-variable containing MSUSER pointer
+GOUSER - copies hpiplos to alt, turns off irq/auto and UJUMPs to 2
+GOSYSTEM - copies hpiplos to alt, turns on auto and SJUMPs to 2
+SYSEXIT - use in user map to plant a UJP 2 at location 40
+
+----------------------------------------------------------------------
+
+Magnetic Tape support in the magtape.ipl file...
+(requires CREATE and DMS)
+
+MTINIT - initializes mag-tape drive
+MTREAD - pops length then address and performs DMA read from mag-tape
+MTWRITE - pops length then address and performs DMA write to mag-tape
+(example 24000 400 MTWRITE to write 400 words from mem at 24000)
+GAP - writes inter-record gap
+GAPMARK - writes gap and file mark to separate tape files
+FS1R - forward space one record
+BS1R - back space one record
+FS1F - forward space one file
+BS1F - back space one file
+RWLP - rewind to load point
+RWOL - rewind to off-line
+MTSTATUS - pushes mag-tape status word
+MTWAIT - waits for MT to finish last command
+?MTERROR - prints MT error if error condition
+MTSCAN - lists mag-tape contents
+MTGEN - writes system to magtape
+
+Configured for 13181 controller in slots 14/15.
+
+----------------------------------------------------------------------
+
+Extra magtape support in the mtextra.ipl file... (requires MAGTAPE)
+
+These words define something like a Tape Operating System that
+allows magtape files to have descriptive names and records the
+lengths and load addresses (if binary) to allow easy loading.
+MTGEN and the HP-IPL/OS base was modified to place the version
+up front for easy retrieval, the data file format uses a header
+record based on the first few words of the system file format
+to permit the same code to display both HP-IPL/OS versions and
+data filenames. The "ID" record format is... (# in octal u.o.n.)
+
+  0 - 15400 (magic # 1)
+  1 - load address or 0 if text
+  2 - length of data record(s)
+  3 - number of data record(s), usually 1
+  4 - 6412 (magic # 2)
+  5 to 16 - 20(dec) character "filename"
+  17 - not used
+
+The data record(s) follow the ID record after a gap. Presently
+only one data record is used (for 2 records total) but you can
+write functions that process multiple data records if needed.
+
+IDREC - 16(dec) word array variable for storing ID records.
+MTDIR - displays magtape "directory", listing versions of HP-IPL/OS
+  builds and filenames of 2-record "files", or number of records
+  if either magic number is missing from the first record.
+DLTF - deletes last tape file after confirming.
+file# MTSEEK - skip to the specified file.
+#words MTDUMP - for debugging, reads specified number of words from
+  the next record (MTSEEK first) into blocks and shows using DUMP.
+file# MTBOOT - boots a HP-IPL/OS system magtape file.
+"Filename" startadr recordlen #records MMTID - make ID record and gap.
+"Filename" startadr endadr MTSAVE - save an area of memory to magtape.
+file# MTLOAD - "loads" the specified file, if system then boots, if
+  binary loads into memory, if text copies to the alternate map then
+  redirects into the console to load IPL files.
+"Filename" ByteLen MS2MT - copies MS input to magtape file.
+  Note.. length in bytes must be exact!
+file# MT2MS - copies magtape file to MS output
+"Filename" block# #words B2MT - write block memory to magtape file.
+file# block# MT2B - read magtape file into block(s)
+file# MTSHOW - read magtape file into alt. map and display as text.
+"DefName" D2MT - writes high-level definition to magtape file.
+
+----------------------------------------------------------------------
+
+TBG support in the tbg.ipl file... (requires CREATE)
+
++IRQ renamed to !IRQ to autostart-enable interrupts
++TBG - turns the time-base generator on
+-TBG - turns the tbg off
+>TBG - pops stack and loads value into the tbg
+       1 for 1ms, 2 for 10ms, 3 for 100ms etc
+TBGZERO - zeros the tbg counter (locations 473 low, 474 high)
+!100MS - zeros/starts the TBG with 100ms count (autostarts)
+T>>S - pushes timer low, then pushes timer high
+TIME>>S - pushes 10ths, seconds, minutes then hours
+PTIME - prints elapsed time since last reset
+
+Tbg.ipl uses RENAME from extra.ipl to rename +IRQ to !IRQ when
+loading to ensure interrupts are enabled.
+
+Configured for TBG in slot 10. 
+
+----------------------------------------------------------------------
+
+12555 XY Display support in the xydisp.ipl file... (requires CREATE)
+
+address length +XYDISPLAY - show a display list
+-XYDISPLAY - turn off the display
+DLRESET - zero the display list to start a new graphic.
+  Known bug - when the display list is short (or zero) the
+  clock will stop and the processor slows. After longer than
+  10 or so entries things smooth out.
+@DLBASE - variable containing the address of the display list
+@DLP - variable containing the (relative) display list pointer,
+  normally indicates display list length
+@DLD - variable containing default intensity (default=2)
+@DLI - variable containing current intensity (default=2)
+  Intensity = how many DL entries per plotted pixel. With M-series
+  machines this can (probably) be set to 1. The 12555 is not fully
+  compatible with E/F series machines, set @DLD and @DLI to 2.
+@BLANK - indicates if XY display has blanking, set to 0 if not
+@X and @Y - variables for X and Y coordinates
+n PEN - set intensity to n
+PEN-  - set intensity to 0 (no plot, useful for moving the pen)
+PEN+  - set intensity to default
+x y PLOT - plot pixel x,y and set the @X/@Y variables.
+x y UNPLOT - remove (all) pixel(s) x,y
+"dir" n DRAW - draw a line from the current @X/@Y n pixels long.
+  "dir" can be "N" "S" "E" "W" "NE" "SE" "NW" or "SW". Does not
+  plot the 1st pixel to avoid double-plotting junctions, use PLOT
+  to start it off. Example 30 30 PLOT "E" 20 DRAW "N" 20 DRAW etc.
+@FROM and @TO - variables specifying from-to addresses for XYMOVE
+x y XYMOVE - add x and y to memory from @FROM to @TO (caution!)
+PEN++ - performs PEN+ and plots current @X/@Y (used by $XYPRINT)
+@FSIZE - controls $XYPRINT "font" size, specifies base size of
+  segments. Each letter is @FSIZE * 2 wide/tall with @FSIZE
+  pixels to the left and below.
+"STRING" $XYPRINT - prints text to the XY display at @X/@Y
+XYHOME - positions @X/@Y to print text starting at the top left
+XYCRLF - moves to the next line
+x y seg OCTAGON - draws an octagon, seg specifies segment size
+ROCKS - an XY display demo
+
+Configured for XY display in slot 20.
+
+----------------------------------------------------------------------
+
+Useful locations in octal...
+
+300 - buffer pointer for CONIN, TOKEN
+301-305 - stack pointers for S,R,X,Y and Z
+315 - @TL - token length - length of word found by TOKEN
+316 - @TB1 - token buffer 1 - 1st 2 chars of word
+317 - @TB2 - token buffer 2 - next 2 chars of word
+321 - link to NEXT - JMP 321,I to return to HPIPLOS
+323 - link to SPUSH - JSB 323,I to push A to sys stack
+324 - link to SPOP - JSB 324,I to pop sys stack to A
+325-334 - similar links to push,pop for R,X,Y and Z
+337 - link to CHROT(*) - JSB 337,I outputs A to console
+340 - link to CRLF - JSB 340,I prints crlf to console
+341 - link to CHRIN(*) - JSB 341,I to get char from console to A
+(* can be changed to change console to a different device)
+342 - link to PTWD - JSB 342,I to print A as 2 characters
+343 - link to PBFL - A=w.length, B=addr, JSB 343,I to print "string"
+(not a HPIPLOS string, but for printing ML messages)
+344 - link to PTRIN - JSB 344,I to get byte from PT to A
+345 - link to PTROT - JSB 345,I to write byte in A to PT
+346 - ZIN vector - normally points to CHRIN for input
+347 - ZOUT vector - normally points to CHROT for output
+(all user input/output goes thru ZIN/ZOUT - redirectable to
+console or papertape using <>CON, <PTR and >PTP definitions)
+350 - ZMINP or MS input vector - default PTR
+351 - ZMOUT or MS output vector - default PTP
+355 - TTY channel             \
+356 - PTP (punch) channel      > must restart to take effect
+357 - PTR (reader) channel    /
+410 - holds the current number radix for reading, don't write
+to since tables and everything needs to be changed to change radix.
+435 - holds value for end of input buffer (614)
+436 - holds value for start of input buffer (500, note previous
+location 477 must contain a space for proper operation)
+437 - holds start of system stack (620)
+440 - holds end of system stack (777)
+441 - holds start of return stack (1000)
+442 - holds end of return stack (1177)
+443 - holds start of X stack (1200)
+444 - holds end of X stack (1377)
+445 - holds start of Y stack (1400)
+446 - holds end of Y stack (1577)
+447 - holds start of Z stack (1600)
+450 - holds end of Z stack (1777)
+451 - @DIC - holds start of dictionary (4000)
+452 - @USR - holds start of user dictionary
+453 - @BLK - holds the end of dictionary space+1
+454 - @END - holds the end of hpiplos memory
+460 - prompt copied to 464 on startup (default "? ")
+461 - global interrupt enable, set/reset by !IRQ/-IRQ
+462 - IENAV - interrupt enable vector, JSB IENAV,I instead of STF 0
+463 - contains the address of the sign-on message (starting w/crlf)
+464 - current prompt
+465 - if non-zero autostarting is enabled
+471 - holds address of CHRIN subroutine
+472 - holds address of CHROT subroutine
+473 - timer low (tbg option)
+474 - timer high (tbg option)
+475 - link to interrupt save sub (ISAVE) JSB ISAVE,I to save state
+476 - link to interrupt restore sub (IREST) JSB IREST,I to restore
+
+HPIPLOS string format...
+
+addr   highbyte  lowbyte
+1200      H        E      "HELLO" is first string on X
+1201      L        L
+1202      O        ?
+1203               5      character length = 5
+1204               4      word length for easy copying
+
+Memory map including Octapus-D... (32K version, numbers in octal)
+
+2-3          Jump to 2000
+10-17        contain JSB dummy,I links to avoid interrupt errors
+40-77        various irq/etc stuff added by some options
+100-177      Reserved for the user
+200-277      Reserved for future options (can be used for now)
+300-477      Zero page constants, links, variables
+500-615      HP-IPL/OS input buffer
+620-777      System stack
+1000-1177    Return stack
+1200-1377    X stack
+1400-1577    Y stack
+1600-1777    Z stack
+2000-3777    Core HP-IPL/OS code
+4000-???     Dictionary
+@BLK-@END(*) Up to 16 1K-word memory blocks
+70000-73777  OCTAPUS-D, its setup and help, some room left
+74000-77777  Room for dos boot code etc
+
+(*) the @END location determines last block location, default 67777
+@BLK determines 1st block location, set by ALLOCATE
+
+----------------------------------------------------------------------
+
+Thread Details
+--------------
+
+HP-IPL/OS uses an indirect-threaded interpreter that implements
+a system stack (S), return stack (R) and 3 auxillary stacks
+(X Y and Z). Word Address (WA) is the address HP-IPL/OS interprets
+to run a word, it contains the Code Address which points to actual
+machine code. If pointed to the ENSEC code, the current WA+1 is pushed
+to the return stack and the code following it is interpreted until
+RTSEC is encountered which pops the return stack, returning execution
+to the previous thread which called the "high-level" definition.
+Low level definitions generally have the next address in the WA
+location (DEF *+1), the machine code executes until an indirect
+jump to the NEXT code (JMP ZNXT,I) is executed.
+
+Definition names are encoded to save space, only the first four
+characters and the length are significant. Don't use names like
+TEMP1 and TEMP2 together, to HP-IPL/OS they are equal.
+
+Low-level definitions are encoded in the dictionary like...
+
+           length   <--- prev. link (or beginning of dictionary)
+           first 2 characters of name
+           next 2 characters of name
+           link to next definition >---.
+WA ------> code address >----------.   |
+           1st ML instruction <----'   |
+           remaining ML instructions   |
+           JMP ZNXT,I to return        |
+           (optional data)             |
+           next length or 0   <--------'
+
+High-level definitions (beginning with ENSEC) are encoded like..
+(using the example DEFINE TEST[cr]"HELLO " $PRINT 7 PNUM END)
+
+           4      length   <---- link from prev. definition
+           "TE"   first 2 characters
+           "ST"   next 2 characters
+      .--< link to next definition
+WA----|--> address of ENSEC
+      |    address of the string push code
+      |    4      length in 16-bit words
+      |    "HE"
+      |    "LL"
+      |    "O "
+      |    6      character length of the string
+      |    address of $PRINT
+      |    address of literal push code
+      |    7
+      |    address of PNUM
+      |    address of RTSEC
+      `--> next length or 0
+
+----------------------------------------------------------------------
+
+These docs last updated 3/15/03 6/29/03
+Terry Newton <wtnewton@...>

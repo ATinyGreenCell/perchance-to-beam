@@ -1,0 +1,191 @@
+<html>
+<HEAD>
+<title>INFO: testing transistors</title>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<table width="100%" border="0">
+  <tr bgcolor="#000099"> 
+    <td colspan="8" height="34"> 
+      <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3"> 
+        INFO: testing transistors</font></h2>
+    </td>
+  </tr>
+</table>
+<center>
+  <br>
+  <br>
+</center>
+<p>&nbsp; 
+<P>&nbsp;
+
+</P>
+<FONT="arial">
+<FONT SIZE="+2"> Compiled 14/1/99 Ben Hitchcock </FONT> <FONT SIZE="+1"> <BR>
+Quite a lot of the time, we need to know whether or not a transistor is working. 
+I do a lot of "filching" of components from equipment that isn't used anymore, 
+and the part numbers are usually either unreadable or don't exist in my databooks. 
+So how do you tell whether or not a transistor is working? You will need the following:<BR>
+<BR>
+1 multimeter that has a diode test function.<BR>
+<BR>
+1 9V battery<BR>
+1 1K resistor<BR>
+1 LED<BR>
+Some hookup wire.<BR>
+Now for the first part - determining whether the transistor is NPN or PNP. Grab 
+your multimeter, and set it to diode test. Now test all the different combinations 
+of legs that the transistor has:<BR>
+If you label the three legs leg 1, leg 2 and leg 3, then you test the continuity 
+of:<BR>
+1 to 2<BR>
+2 to 1<BR>
+1 to 3<BR>
+3 to 1<BR>
+2 to 3<BR>
+3 to 2.<BR>
+<BR>
+If the transistor is working, then you will have gotten a value of about 0.5 - 
+0.7 volts for two of the six tests. The rest of the tests should have said that 
+there is infinite resistance between the legs tested. If you get more than two 
+positive results, or you get less than 2 positive results, then the transistor 
+is fried.<BR>
+<BR>
+What's more, the two tests that return a positive result will have a common leg. 
+ie: if you test a BC548 transistor, you will get a result for testing legs 2 to 
+1, and also 2 to 3.<BR>
+<BR>
+The common leg is the base of the transistor. Always.<BR>
+<BR>
+If the common leg conducts with the positive lead of the multimeter connected 
+to it, then it is a NPN variety. Always.<BR>
+<BR>
+If the common leg conducts with the negative lead of the multimeter connected 
+to it, then it is a PNP variety. Always.<BR>
+<BR>
+So for our BC548, the common leg is leg 2, and since the red probe was on Leg 
+2 when it conducted, then it is an NPN transistor.<BR>
+<BR>
+So how do you figure out which legs are the collector and emitter? This is a bit 
+trickier, but still not that difficult. You will need the rest of the components 
+mentioned earlier. You need to build this circuit:<BR>
+<BR>
+<IMG SRC="fig16.gif"> <BR>
+What we have here is a simple continuity tester - a 9V battery, a resistor, a 
+LED, and two terminals, all in series. Short out the + and - terminals, and the 
+LED will light up.<BR>
+<BR>
+Before we go much further, I just thought you might like to know that transistors 
+DO work backwards - that is, if you mix up the collector and emitter of a transistor, 
+then they will work. Not very well, maybe, but they will work.<BR>
+<BR>
+The way we figure out which is the collector and emitter goes like this:<BR>
+<BR>
+<BR>
+For the NPN transistor:<BR>
+Connect the + terminal to one of the 2 mystery legs on our transistor, and connect 
+the - terminal to the other mystery leg.<BR>
+Now connect your multimeter so that the black probe touches the 0 volt rail, and 
+the Red probe touches the </font><FONT SIZE="+1">base. You should see the LED 
+light up. Note how bright it is. <BR>
+<BR>
+Now take the transistor out of the circuit, and change the connections to the 
++ and - terminals on our circuit, so that both the mystery legs get a turn at 
+being the one connected to the 0 volt rail.<BR>
+<BR>
+Again, touch the black probe of the multimeter to the 0 volt rail, and the red 
+probe to the base of the transistor. Again, note how bright the LED is. <BR>
+<BR>
+The emitter is the leg that, when connected to the zero volt rail, makes the LED 
+glow the brightest. And, since we only have three legs, the collector must be 
+the one left over!<BR>
+<BR>
+<BR>
+For the PNP transistor:<BR>
+Connect the + terminal to one of the 2 mystery legs on our transistor, and connect 
+the - terminal to the other mystery leg.<BR>
+<BR>
+Now connect your multimeter so that the red probe touches the + terminal of our 
+circuit, and the black probe touches the base. You should see the LED light up. 
+Note how bright it is.<BR>
+<BR>
+Now take the transistor out of the circuit, and change the connections to the 
++ and - terminals on our circuit, so that both the mystery legs get a turn at 
+being the one connected to the 0 volt rail.<BR>
+<BR>
+Again, touch the red probe of the multimeter to the + terminal of our circuit, 
+and the black probe to the base of the transistor. Again, note how bright the 
+LED is. <BR>
+<BR>
+The collector is the leg that, when connected to the zero volt rail, makes the 
+LED glow the brightest. And, since we only have three legs, the emitter must be 
+the one left over!<BR>
+<BR>
+<BR>
+Note the differences between the two testing procedures. Just remember that (in 
+drawings) the emitter is the side with the arrow on it, and when the transistor 
+is in the right way, the current follows the direction of the arrow. <BR>
+<BR>
+Sometimes, with small signal high gain transistors it is difficult to figure out 
+which way round makes the LED the brightest. You could add a resistor between 
+the multimeter and the base leg, or set your multimeter to Ohms instead of diode 
+test, or add another LED in parallel with the first one, or by changing the resistor 
+value. I leave this circuit permanently set up on a breadboard so I can just plug 
+the transistor in, check the brightness, and then turn the transistor around. 
+This lets me identify all the transistors that I have tried. <BR>
+<BR>
+<A HREF="index.html"><IMG BORDER="0" SRC="back.gif">Back to home</A> 
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form method=GET  action="http://www.google.com/search" name=f>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" width="10%"><font color="#CCFFFF" face="Arial,
+Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" width="10%">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td width ="*%"> <center><font color="#00FFFF">Last modified <!--
+#BeginDate
+format:Am1 -->June 13, 2002<!-- #EndDate --> </font></center> </td>
+    <td nowrap width="10%"> 
+      <input type="hidden" value="wollongong.apana.org.au" name=as_sitesearch>
+      <input type=text value="" name=as_q size=25>
+      <input type=submit name=btnG value="Google Search">
+     </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+ 
+</body>
+</html>

@@ -1,0 +1,410 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>1999 Picutres</title>
+<meta name="GENERATOR" content="Microsoft FrontPage 3.0">
+
+
+<script LANGUAGE="JavaScript" FPTYPE="dynamicanimation">
+<!--
+  // If you want to change this script, you must also make the following
+  // changes so that FrontPage will not overwrite your new script.
+  // In the script tag, change type="dynamicanimation" to type="mydynamicanimation"
+  // In the first script statement, change "dynamicanimation" to "mydynamicanimation"
+  // Throughout the HTML content, change dynamicanimation= to mydynamicanimation=
+  // Change function dynAnimation to function mydynAnimation
+  // In the body tag, change onload="dynAnimation()" to onload="mydynAnimation()"
+  dynamicanimAttr = "dynamicanimation"
+  animateElements = new Array()
+  currentElement = 0
+  speed = 0
+  stepsZoom = 8
+  stepsWord = 8
+  stepsFly = 12
+  stepsSpiral = 16
+  steps = stepsZoom
+  step = 0
+  outString = ""
+  function dynAnimation()
+  {
+    var ms = navigator.appVersion.indexOf("MSIE")
+    ie4 = (ms>0) && (parseInt(navigator.appVersion.substring(ms+5, ms+6)) >= 4)
+    if(!ie4)
+    {
+      if((navigator.appName == "Netscape") &&
+         (parseInt(navigator.appVersion.substring(0, 1)) >= 4))
+      {
+        for (index=document.layers.length-1; index >= 0; index--)
+        {
+            layer=document.layers[index]
+            if (layer.left==10000)
+                layer.left=0
+        }
+      }
+      return
+    }
+    for (index=document.all.length-1; index >= document.body.sourceIndex; index--)
+    {
+      el = document.all[index]
+      animation = el.getAttribute(dynamicanimAttr, false)
+      if(null != animation)
+      {
+        if(animation == "dropWord" || animation == "flyTopRightWord" || animation == "flyBottomRightWord")
+        {
+          ih = el.innerHTML
+          outString = ""
+          i1 = 0
+          iend = ih.length
+          while(true)
+          {
+            i2 = startWord(ih, i1)
+            if(i2 == -1)
+              i2 = iend
+            outWord(ih, i1, i2, false, "")
+            if(i2 == iend)
+              break
+            i1 = i2
+            i2 = endWord(ih, i1)
+            if(i2 == -1)
+              i2 = iend
+            outWord(ih, i1, i2, true, animation)
+            if(i2 == iend)
+              break
+            i1 = i2
+          }
+          document.all[index].innerHTML = outString
+          document.all[index].style.posLeft = 0
+          document.all[index].setAttribute(dynamicanimAttr, null)
+        }
+        if(animation == "zoomIn" || animation == "zoomOut")
+        {
+          ih = el.innerHTML
+          outString = "<SPAN " + dynamicanimAttr + "=\"" + animation + "\" style=\"position: relative; left: 10000;\">"
+          outString += ih
+          outString += "</SPAN>"
+          document.all[index].innerHTML = outString
+          document.all[index].style.posLeft = 0
+          document.all[index].setAttribute(dynamicanimAttr, null)
+        }
+      }
+    }
+    i = 0
+    for (index=document.body.sourceIndex; index < document.all.length; index++)
+    {
+      el = document.all[index]
+      animation = el.getAttribute(dynamicanimAttr, false)
+      if (null != animation)
+      {
+        if(animation == "flyLeft")
+        {
+          el.style.posLeft = 10000-offsetLeft(el)-el.offsetWidth
+          el.style.posTop = 0
+        }
+        else if(animation == "flyRight")
+        {
+          el.style.posLeft = 10000-offsetLeft(el)+document.body.offsetWidth
+          el.style.posTop = 0
+        }
+        else if(animation == "flyTop" || animation == "dropWord")
+        {
+          el.style.posLeft = 0
+          el.style.posTop = document.body.scrollTop-offsetTop(el)-el.offsetHeight
+        }
+        else if(animation == "flyBottom")
+        {
+          el.style.posLeft = 0
+          el.style.posTop = document.body.scrollTop-offsetTop(el)+document.body.offsetHeight
+        }
+        else if(animation == "flyTopLeft")
+        {
+          el.style.posLeft = 10000-offsetLeft(el)-el.offsetWidth
+          el.style.posTop = document.body.scrollTop-offsetTop(el)-el.offsetHeight
+        }
+        else if(animation == "flyTopRight" || animation == "flyTopRightWord")
+        {
+          el.style.posLeft = 10000-offsetLeft(el)+document.body.offsetWidth
+          el.style.posTop = document.body.scrollTop-offsetTop(el)-el.offsetHeight
+        }
+        else if(animation == "flyBottomLeft")
+        {
+          el.style.posLeft = 10000-offsetLeft(el)-el.offsetWidth
+          el.style.posTop = document.body.scrollTop-offsetTop(el)+document.body.offsetHeight
+        }
+        else if(animation == "flyBottomRight" || animation == "flyBottomRightWord")
+        {
+          el.style.posLeft = 10000-offsetLeft(el)+document.body.offsetWidth
+          el.style.posTop = document.body.scrollTop-offsetTop(el)+document.body.offsetHeight
+        }
+        else if(animation == "spiral")
+        {
+          el.style.posLeft = 10000-offsetLeft(el)-el.offsetWidth
+          el.style.posTop = document.body.scrollTop-offsetTop(el)-el.offsetHeight
+        }
+        else if(animation == "zoomIn")
+        {
+          el.style.posLeft = 10000
+          el.style.posTop = 0
+        }
+        else if(animation == "zoomOut")
+        {
+          el.style.posLeft = 10000
+          el.style.posTop = 0
+        }
+        else
+        {
+          el.style.posLeft = 10000-offsetLeft(el)-el.offsetWidth
+          el.style.posTop = 0
+        }
+        el.initLeft = el.style.posLeft
+        el.initTop = el.style.posTop
+        animateElements[i++] = el
+      }
+    }
+    window.setTimeout("animate();", speed)
+  }
+  function offsetLeft(el)
+  {
+    x = el.offsetLeft
+    for (e = el.offsetParent; e; e = e.offsetParent)
+      x += e.offsetLeft;
+    return x
+  } 
+  function offsetTop(el)
+  {
+    y = el.offsetTop
+    for (e = el.offsetParent; e; e = e.offsetParent)
+      y += e.offsetTop;
+    return y
+  } 
+  function startWord(ih, i)
+  {
+    for(tag = false; i < ih.length; i++)
+    {
+      c = ih.charAt(i)
+      if(c == '<')
+        tag = true
+      if(!tag)
+        return i
+      if(c == '>')
+        tag = false
+    }
+    return -1
+  }
+  function endWord(ih, i)
+  {
+    nonSpace = false
+    space = false
+    while(i < ih.length)
+    {
+      c = ih.charAt(i)
+      if(c != ' ')
+        nonSpace = true
+      if(nonSpace && c == ' ')
+        space = true
+      if(c == '<')
+        return i
+      if(space && c != ' ')
+        return i
+      i++
+    }
+    return -1
+  }
+  function outWord(ih, i1, i2, dyn, anim)
+  {
+    if(dyn)
+      outString += "<SPAN " + dynamicanimAttr + "=\"" + anim + "\" style=\"position: relative; left: 10000;\">"
+    outString += ih.substring(i1, i2)
+    if(dyn)
+      outString += "</SPAN>"
+  }
+  function animate()
+  {
+    el = animateElements[currentElement]
+    animation = el.getAttribute(dynamicanimAttr, false)
+    step++
+    if(animation == "spiral")
+    {
+      steps = stepsSpiral
+      v = step/steps
+      rf = 1.0 - v
+      t = v * 2.0*Math.PI
+      rx = Math.max(Math.abs(el.initLeft), 200)
+      ry = Math.max(Math.abs(el.initTop),  200)
+      el.style.posLeft = Math.ceil(-rf*Math.cos(t)*rx)
+      el.style.posTop  = Math.ceil(-rf*Math.sin(t)*ry)
+    }
+    else if(animation == "zoomIn")
+    {
+      steps = stepsZoom
+      el.style.fontSize = Math.ceil(50+50*step/steps) + "%"
+      el.style.posLeft = 0
+    }
+    else if(animation == "zoomOut")
+    {
+      steps = stepsZoom
+      el.style.fontSize = Math.ceil(100+200*(steps-step)/steps) + "%"
+      el.style.posLeft = 0
+    }
+    else
+    {
+      steps = stepsFly
+      if(animation == "dropWord" || animation == "flyTopRightWord" || animation == "flyBottomRightWord")
+        steps = stepsWord
+      dl = el.initLeft / steps
+      dt = el.initTop  / steps
+      el.style.posLeft = el.style.posLeft - dl
+      el.style.posTop = el.style.posTop - dt
+    }
+    if (step >= steps) 
+    {
+      el.style.posLeft = 0
+      el.style.posTop = 0
+      currentElement++
+      step = 0
+    }
+    if(currentElement < animateElements.length)
+      window.setTimeout("animate();", speed)
+  }
+//-->
+</script><!--mstheme--><link rel="stylesheet" type="text/css" href="../_themes/greenwcrgf/gree1010.css"><meta name="Microsoft Theme" content="greenwcrgf 1010, default">
+<meta name="Microsoft Border" content="tlb, default">
+</head>
+
+<body onload="dynAnimation()"><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td>
+
+<table border="0" width="600" cellspacing="0" cellpadding="0" height="75">
+  <tr>
+    <td width="598" colspan="2" height="75"><img src="_derived/archive-99pictures.htm_cmp_greenwcrgf010_bnr.gif" width="600" height="75" border="0" alt="1999 Pictures"></td>
+  </tr>
+  <tr>
+    <td width="86" background="../_borders/side.gif" height="14">
+      <p align="center">&nbsp;</p>
+    </td>
+    <td width="510" bgcolor="#ACCDA7">
+      <p align="left"></p>
+    </td>
+  </tr>
+</table>
+
+</td></tr><!--msnavigation--></table><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td valign="top" width="1%">
+
+<table border="0" width="1" height="103%" background="../_borders/side.gif" cellspacing="0"
+cellpadding="0">
+  <tr>
+    <td width="90" valign="top" height="103%" nowrap><p align="center"> <a href="../"><img src="../_derived/home_cmp_greenwcrgf010_gbtn.gif" width="77" height="18" border="0" alt="Home"></a><br><a href="../_borders/toppage2.htm"><img src="../_borders/_derived/toppage2.htm_cmp_greenwcrgf010_gbtn.gif" width="77" height="18" border="0" alt="About WCRG"></a><br><a href="../Event_Rules/2002-events.htm"><img src="../Event_Rules/_derived/2002-events.htm_cmp_greenwcrgf010_gbtn.gif" width="77" height="18" border="0" alt="Events"></a><br><a href="../2002-registration.htm"><img src="../_derived/2002-registration.htm_cmp_greenwcrgf010_gbtn.gif" width="77" height="18" border="0" alt="Registration"></a><br><a href="../resources/resources.htm"><img src="../resources/_derived/resources.htm_cmp_greenwcrgf010_gbtn.gif" width="77" height="18" border="0" alt="Resources"></a><br><a href="../sponsors.htm"><img src="../_derived/sponsors.htm_cmp_greenwcrgf010_gbtn.gif" width="77" height="18" border="0" alt="Sponsors"></a><br><a href="../committee.htm"><img src="../_derived/committee.htm_cmp_greenwcrgf010_gbtn.gif" width="77" height="18" border="0" alt="Committee"></a><br><a href="../archives.htm"><img src="../_derived/archives.htm_cmp_greenwcrgf010_gbtn.gif" width="77" height="18" border="0" alt="Archives"></a><br><a href="../wcrs/index.htm"><img src="../wcrs/_derived/index.htm_cmp_greenwcrgf010_gbtn.gif" width="77" height="18" border="0" alt="WCR Society"></a>
+      </p>
+    <p align="center"><script language="JavaScript"><!--
+MSFPhover = 
+  (((navigator.appName == "Netscape") && 
+  (parseInt(navigator.appVersion) >= 3 )) || 
+  ((navigator.appName == "Microsoft Internet Explorer") && 
+  (parseInt(navigator.appVersion) >= 4 ))); 
+function MSFPpreload(img) 
+{
+  var a=new Image(); a.src=img; return a; 
+}
+// --></script><script language="JavaScript"><!--
+if(MSFPhover) { MSFPnav1n=MSFPpreload("_derived/sponsors99.htm_cmp_greenwcrgf010_vbtn.gif"); MSFPnav1h=MSFPpreload("_derived/sponsors99.htm_cmp_greenwcrgf010_vbtn_a.gif"); }
+// --></script><a href="sponsors99.htm" language="JavaScript" onmouseover="if(MSFPhover) document['MSFPnav1'].src=MSFPnav1h.src" onmouseout="if(MSFPhover) document['MSFPnav1'].src=MSFPnav1n.src"><img src="_derived/sponsors99.htm_cmp_greenwcrgf010_vbtn.gif" width="90" height="19" border="0" alt="Sponsors" name="MSFPnav1"></a><br><img src="_derived/archive-99pictures.htm_cmp_greenwcrgf010_vbtn_p.gif" width="90" height="19" border="0" alt="1999 Pictures">
+      </p>
+    <p align="center">
+      </p>
+    <p align="center"><font size="1"><font face="Arial">Out East? Visit:</font><br>
+    </font><a href="http://www.robotgames.ca" target="_blank"><img border="0" src="../Event_Rules/images/ecrgbutton-sm.gif" width="80" height="62"></a><br>
+      </p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+    <p align="center">&nbsp;</p>
+  </tr>
+</table>
+</td><td valign="top" width="24"></td><!--msnavigation--><td valign="top">
+
+<p align="center" dynamicanimation="spiral" style="position: relative !important; left: 10000 !important"><big><big><strong>Photo
+Gallery</strong></big></big></p>
+
+<p align="center"><big><big><strong>Western Canadian Robot Games at SAIT</strong></big></big></p>
+
+<p align="center"><big><big><strong>Saturday&nbsp; May 8, 1999</strong></big></big></p>
+
+<p align="center">(Click on the photograph for a larger image)</p>
+
+<p>&nbsp;</p>
+<div align="center"><center>
+
+<table border="1" width="67%">
+  <tr>
+    <td width="15%" align="center"><a href="1999_gif/image2.gif"><img src="1999_gif/small%20versions/image2.gif" alt="image2.gif (57637 bytes)" WIDTH="130" HEIGHT="83"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image3.gif"><img src="1999_gif/small%20versions/image3.gif" alt="image3.gif (52609 bytes)" WIDTH="130" HEIGHT="87"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image4.gif"><img src="1999_gif/small%20versions/image4.gif" alt="image4.gif (52687 bytes)" WIDTH="130" HEIGHT="86"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image7.gif"><img src="1999_gif/small%20versions/image7.gif" alt="image7.gif (66577 bytes)" WIDTH="130" HEIGHT="85"></a></td>
+    <td width="43%" align="center"><a href="1999_gif/image8.gif"><img src="1999_gif/small%20versions/image8.gif" alt="image8.gif (56762 bytes)" WIDTH="130" HEIGHT="85"></a></td>
+  </tr>
+  <tr>
+    <td width="15%" align="center"><a href="1999_gif/image9.gif"><img src="1999_gif/small%20versions/image9.gif" alt="image9.gif (59273 bytes)" WIDTH="130" HEIGHT="86"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image10.gif"><img src="1999_gif/small%20versions/image10.gif" alt="image10.gif (43374 bytes)" WIDTH="130" HEIGHT="88"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image11.gif"><img src="1999_gif/small%20versions/image11.gif" alt="image11.gif (66166 bytes)" WIDTH="130" HEIGHT="88"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image12.gif"><img src="1999_gif/small%20versions/image12.gif" alt="image12.gif (72803 bytes)" WIDTH="130" HEIGHT="87"></a></td>
+    <td width="43%" align="center"><a href="1999_gif/image13.gif"><img src="1999_gif/small%20versions/image13.gif" alt="image13.gif (71135 bytes)" WIDTH="130" HEIGHT="84"></a></td>
+  </tr>
+  <tr>
+    <td width="15%" align="center"><a href="1999_gif/image14.gif"><img src="1999_gif/small%20versions/image14.gif" alt="image14.gif (72971 bytes)" WIDTH="130" HEIGHT="89"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image15.gif"><img src="1999_gif/small%20versions/image15.gif" alt="image15.gif (64860 bytes)" WIDTH="130" HEIGHT="89"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image17.gif"><img src="1999_gif/small%20versions/image17.gif" alt="image17.gif (73125 bytes)" WIDTH="130" HEIGHT="89"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image18.gif"><img src="1999_gif/small%20versions/image18.gif" alt="image18.gif (66092 bytes)" WIDTH="130" HEIGHT="89"></a></td>
+    <td width="43%" align="center"><a href="1999_gif/image19.gif"><img src="1999_gif/small%20versions/image19.gif" alt="image19.gif (67795 bytes)" WIDTH="130" HEIGHT="89"></a></td>
+  </tr>
+  <tr>
+    <td width="15%" align="center">&nbsp;</td>
+    <td width="14%" align="center"><a href="1999_gif/image16.gif"><img src="1999_gif/small%20versions/image16.gif" alt="image16.gif (78348 bytes)" WIDTH="130" HEIGHT="189"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image20.gif"><img src="1999_gif/small%20versions/image20.gif" alt="image20.gif (70912 bytes)" WIDTH="130" HEIGHT="189"></a></td>
+    <td width="14%" align="center"><a href="1999_gif/image6.gif"><img src="1999_gif/small%20versions/image6.gif" alt="image6.gif (56157 bytes)" WIDTH="130" HEIGHT="189"></a></td>
+    <td width="43%" align="center">&nbsp;</td>
+  </tr>
+</table>
+</center></div>&nbsp;
+<!--msnavigation--></td></tr><!--msnavigation--></table><!--msnavigation--><table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td>
+
+<p align="center"><font face="Tahoma" size="1"><em>&nbsp;</em><script language="JavaScript"><!--
+if(MSFPhover) { MSFPnav2n=MSFPpreload("../_derived/back_cmp_greenwcrgf010_back.gif"); MSFPnav2h=MSFPpreload("../_derived/back_cmp_greenwcrgf010_back_a.gif"); }
+// --></script><a href="sponsors99.htm" language="JavaScript" onmouseover="if(MSFPhover) document['MSFPnav2'].src=MSFPnav2h.src" onmouseout="if(MSFPhover) document['MSFPnav2'].src=MSFPnav2n.src"><img src="../_derived/back_cmp_greenwcrgf010_back.gif" width="0" height="0" border="0" alt="Back" align="middle" name="MSFPnav2"></a> <script language="JavaScript"><!--
+if(MSFPhover) { MSFPnav3n=MSFPpreload("../_derived/up_cmp_greenwcrgf010_up.gif"); MSFPnav3h=MSFPpreload("../_derived/up_cmp_greenwcrgf010_up_a.gif"); }
+// --></script><a href="archive-1999.htm" language="JavaScript" onmouseover="if(MSFPhover) document['MSFPnav3'].src=MSFPnav3h.src" onmouseout="if(MSFPhover) document['MSFPnav3'].src=MSFPnav3n.src"><img src="../_derived/up_cmp_greenwcrgf010_up.gif" width="0" height="0" border="0" alt="Up" align="middle" name="MSFPnav3"></a></font></p>
+<table border="0" width="100%" height="1" cellspacing="3" cellpadding="3">
+  <tr>
+    <td width="55%" height="1" rowspan="2" align="center"><b><font face="Tahoma" size="1">Sponsored chiefly by:<br>
+      <img border="0" src="../sponsors/altainnov_new-sm.gif" width="130" height="54">
+      </font>
+      </b></td>
+    <td width="58%" height="23" align="center"><font face="Tahoma" size="1">For more information please email
+    <a href="mailto:info@&#8230;">
+      info@&#8230;</a></font></td>
+    <td width="48%" height="1" rowspan="2" align="center"><font face="Tahoma" size="1">Website hosted by:</font><a href="http://www.solarbotics.com" target="_blank"><font face="Tahoma" size="3"><br>
+      <b>Solarbotics Ltd.<br>
+      </b></font></a><i><font face="Tahoma" size="1">(for all your BEAM needs)</font></i></td>
+  </tr>
+  <tr>
+    <td width="58%" height="1" align="center"><font face="Tahoma" size="1">Last updated on January 21, 2002</font></td>
+  </tr>
+</table>
+
+</td></tr><!--msnavigation--></table></body>
+</html>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

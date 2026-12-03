@@ -1,0 +1,946 @@
+
+HPIPLOS Change Log
+------------------
+
+Version 0.56e-h (7/1/03)
+
+Added experimental low-level disk commands, no changes to
+DMS/magtape builds and before. 0.56e adds 7900 disk support,
+0.56f adds IDE support, 0.56g is demo build with IDE as default,
+0.56h (on simulated magtape) has 7900 drivers as default.
+
+Version 0.56a (3/16/03)
+
+Modified GOUSER/GOSYSTEM prompt-changing in DMS and Demo builds
+so that 2 SJUMP from user mode works as expected.
+
+Version 0.56 (3/15/03)
+
+Kernal mods...
+Added global interrupt enable vector IENAV at location 462. (all oct)
+Location 461 contains global interrupt enable flag, modified !IRQ to
+set and -IRQ to clear. IENAV code enables irq's only if set.
+Location 460 contains the default prompt, copied to 464 on startup.
+Modified DEFINE to restore the default prompt when done.
+Added default IRQ vectors to locations 6 thru 25, HLT to 4,5.
+
+IPL mods...
+Added IENAV symbol to CREATE.
+Modified tbg.ipl defs to JSB IENAV,I rather than STF 0.
+Modified GOUSER/GOSYSTEM to change prompt to # when in alt-page.
+Modified MTREAD/MTWRITE to CLF 6 when done.
+Modified -XYDISPLAY to CLF 7 also.
+Modified MTGEN to print a dot every 1K to avoid appearing hung.
+MTGEN SYSALL now save all of low mem to catch all irq vectors.
+
+--------------------------------
+
+0.55 Tweeks (12/6/02)
+
+MTDIR now correctly displays filename of file number 1.
+D2MT now correctly terminates output with CONSOLE.
+MTRESTORE now displays wait when it might take awhile.
+MTSHOW forward skip works again.
+1DCA/1DSU 1D-automaton demo fixed, enhanced 1DSU.
+
+Tweeked builds can be distinguished by having v0.55b at the
+end and the build type in the middle of the version string.
+
+
+Version 0.55 (12/1/02)
+
+Note... from now on end IPL files with CONSOLE rather
+than <>CON. If you load an old IPL ending with <>CON from MT
+or other memory sources MS won't be restored after loading
+until the next restart.
+
+Kernal changes - moved version string to location immediately
+after 2000 to make easier to find and display. Moved CONSOLE
+from extra package into base dictionary, does <>CON MSPAPER.
+Modified internal CNSOL subroutine so that it sets MS to paper
+on powerup or if a define error occurs. Basically, HP-IPL/OS now
+defaults to papertape MS, no more sillyness. Define your own
+!startup word, redefine CONSOLE etc if you need MS to default to
+something besides paper but I don't see much point since anything
+using MS for anything besides paper does its own MSBACI or whatever
+before calling MS in/out functions. Leaving MS in a non-paper state
+is what causes problems! I'd much rather always restart in a known
+state then change it if I want, than have the first buggy load file
+cause the system to malfunction and give me a 0 byte file.. grr...
+
+If anyone needs I can make a simple IPL file that modifies CONSOLE
+and other locations and adds back !MSR to make MS "sticky" again but
+a sticky MS has a bad tendency to gum up the works right when you
+really need it. I recommend devising custom solutions for different
+situations rather than relying on persistent MS vectors.
+
+IPL changes - MTGEN modified to write 2000 area first, no longer
+saves blocks, mods for MSUSER changes. Minor change to MTSCAN,
+took the MTINIT out of the DO loop. Commented out the risky and
+redundant !MSR from extra.ipl, needed only if MS needs to default
+to something besides papertape. MSUSER (DMS) changed so it doesn't
+leave pointer on the stack, affected definitions changed.
+Added UPTR psuedo-variable to contain the MSUSER pointer.
+Went through all IPL's changing <>CON at the ends to CONSOLE.
+Also changed in error-recovery areas of CREATE and other places
+where resetting MS is desirable.
+
+New words in the mtextra.ipl file...
+
+MTDIR - displays directory of magtape volume
+file# MTSEEK - skips to specified file
+file# MTBOOT - boots specified file (must be bootable)
+file# MTLOAD - boots, loads bin into memory or text into console
+file# block# MT2B - copies magtape file to block(s)
+file# MT2MS - copies magtape file to MS output
+"Filename" ByteLength MS2MT - copies MS input to magtape file
+"Filename" FromAdr ToAdr MTSAVE - saves memory to bin file
+"Filename" block# WordLength B2MT - copies block(s) to magtape file
+"Defname" D2MT - saves definition to magtape file (filename=Defname)
+HELP - quick help for new users
+
+New words in the mtbackup.ipl file...
+
+MTBACKUP - copies an entire tape to MS output in SIMH format.
+MTRESTORE - copies a SIMH format tape file to magtape, select
+new Volume or Add to the existing volume.
+
+--------------------------------
+
+Version 0.54 included several experimental MT versions.
+
+--------------------------------
+
+0.53C/D/E (11/16/02)
+
+"Fixed" magtape MTSTATUS word, needs testing w/ real hardware.
+Magtape commands now work under simulation. Dropped extra CRLF
+from MTSCAN (now that I can see what it does!). Altered version
+letter suffixes for affected binaries.
+
+0.53 (11/13/02)
+
+CASE now supports nesting. No limit other than available memory.
+
+Added definitions to extra...
+$EQUAL - pops string and compares to next, if equal pushes 1 else 0
+From To $SLICE - pushes a substring of a string
+$TRIM - removes leading and trailing spaces from string
+
+Removed above defs from other packages that defined them.
+
+--------------------------------
+
+0.52B and 0.52C involved MAZE tweeks.
+
+0.52A (10/12/02)
+
+Minor commenting changes in various files. Only code change was
+to xydisp.ipl - replaced xy demos with ROCKS, tweeked a couple
+$XYPRINT characters. Updated the hpos_all.abs binary.
+
+0.52 (10/9/02)
+
+Changed CBOOT kernal code so that prompt is rewritten,
+avoiding confusion if define is interrupted. Modified CONIN code
+so that it does not output prompts during redirected loads.
+Modified all .IPL files to include extra CRLF's since they now
+have control of text output (except when loading via create,
+that still displays address prompts as it should).
+
+Fixed CREATE bug.. was leaving a value on the stack. Oops.
+
+XYDISP mods/additions...
+
+Added @BLANK variable, default is enabled. Enter @BLANK 0 PUT
+if you have a non-blanking scope, PLOT will add an extra point
+at 0,0 which on round scopes can be positioned just off-screen.
+
+@FROM/@TO/XYMOVE - @FROM contains address to start at, @TO
+contains the last address, X Y XYMOVE adds X and Y to all
+values in-between @FROM and @TO. Be careful!!!
+
+PEN++ - set intensity to default and plot @X/@Y, used by $XYPRINT.
+
+"String" $XYPRINT - prints string on XY display. The variable
+@FSIZE determines the "font size", or more accurately the pixel
+length of one segment, with letters sized to be 2x2 segments
+separated by 1 segment before the letter body. The variables
+@X and @Y determine the coordinates of the lower left corner
+of the inter-character space.
+
+XYHOME positions @X and @Y to start $XYPRINT text at the
+upper left of the screen. XYCRLF positions to the next line.
+
+--------------------------------
+
+0.51 (9/28/02)
+
+Machine-coded EOD definition to rid of pesky side effects.
+Rearranged definitions so that block and variable support
+can be dropped if not needed and added a configurator to
+internal.ipl for better 8K/octapus support.
+Added 8kextra, cylons, and bacisave.ipl files.
+Added hpos_all.abs build that includes all options and demos.
+
+--------------------------------
+
+0.50 (9/22/02)
+
+Many organizational changes... now the HPASM source is
+the base 8K build and options are loaded in as needed.
+Dropped +ADB/-ADB, no longer needed. Also dropped
+PNEXT (always returns the same soon-memorized number)
+and RESTART (2 RUN works just as well). If you want
+to add back...
+
+  OCTAL DEFINE PNEXT
+  321 GET PNUM END
+  OCTAL DEFINE RESTART
+  2 RUN END
+
+No major changes to the code itself but many definitions
+that were internal are now in IPL/CREATE form.
+
+Added definitions...
+
+(extra) MKLDR - writes IPL equivalent of memory to MS output
+(dms) GOUSER - copies hpiplos to user map and runs there
+(dms) SYSEXIT - plants a "go back to user" jump at 40 in sys map
+(dms) GOSYSTEM - copies hpiplos to system map and runs there
+
+--------------------------------
+
+0.49 (9/8/02)
+
+Modified autostart code to use an "enable" flag.
+Fixed $DEFADR bug.
+
+Added definitions...
++AUTO    enable autostarting
+-AUTO    disable autostarting
++ADB     enable autostarting of DMS and BACI
+-ADB     disable autostarting of DMS and BACI
+MTGEN    DMS-based version of MTGEN, uses no blocks
+
+--------------------------------
+
+0.48C (9/4/02)
+
+Fixed bug in MS_RESTORE and extra MTGEN definitions
+
+0.48D/E binaries contain experimental TBG and DMS-based MTGEN
+definitions, PTIME should print elapsed processor time since
+restart but hours is displayed as negative, haven't fixed yet.
+The raw timer count is stored at locations 474 and 475.
+
+0.48 (9/2/02)
+
+Added definitions...
+
+CREATE defname     assembles low-level definitions
+addr MSUSER        redirect MS in/out to the alternate map
+ (does not pop addr, leaves pointing to next word)
+MS_SAVE            saves current MS byte vectors
+MS_RESTORE         restores previously saved MS byte vectors
+"defname" $DEFADR  pushes word address of definition
+WHEREIS defname    prints word address and span of definition
+VERSION            allows version string to be changed
+UNDELETE           finds and allows restoring of deleted definitions
+!IRQ               turns on interrupts
+-IRQ               turns off interrupts
+
+Removed SAVE/LOAD and MTGEN definitions.
+Removed "dead wood", reused 320 for dummy int vector,
+added default vectors at locations 10-17, modified SYSGEN
+and SYSALL to save 10-17 as part of binary.
+Modified WORDS for wider display.
+Locations 475 (ISAVE) and 476 (IREST) point to state save and
+restore subroutines. X/Y not saved so if you change them save
+them yourself.
+
+CREATE (in addition to now being integral without the ~ ~~ markers)
+now supports all HP instructions listed in the 21MX E-series T.R.H.
+however multi-word instructions must be manually coded, for example
+STX followed by DEF XSAVE on the next line. Supports only octal
+constants in instructions, the trailing "B" if present is ignored
+for quasi-hpasm compatibility. Multi-switches like ,Z,I are not
+supported but should not pose a problem, the Z/C bit is determined
+by the target address and does not need to be specified unless
+you're doing something weird. Blank/comment lines must begin with
+the * character, comments after instructions must be spaced far
+enough over to avoid interpreting as data.
+
+--------------------------------
+
+0.47B (8/2/02)
+
+Definitions beginning with ! autostart, put 177777 in SR to disable.
+Fixed PTWD subroutine so that it doesn't send high bits thru ZCOUT.
+CONIN (console in) code now ignores nulls.
+Modified BACI receive code to look more like "book" code.
+Modified BACI transmit code to set text-was-printed flag (cosmetic).
+BACI init code now enables character echo.
+Added "USER TRAP" to all DMS words that shouldn't run in user mode.
+Renamed !DMS to DMS in source to prevent inadvertent execution
+(the dmsbaci.abs build has !BACI and !DMS for autostarting)
+
+Added definitions...
+
+BACICON - switches console to BACI interface
+TTYCON - switches console to TTY interface
+ABSLOAD - loads ABS file from MS input into alternate map
+
+0.46A (7/26/02)
+
+Added DMS (dynamic memory system) definitions...
+
+!DMS - initialises DMS
+-DMS - disables DMS
+SDMA - sets DCPC ports A,B (DMA) to system map
+UDMA - sets DMA to user map
+adr UJUMP - jumps to address in user map
+adr SJUMP - jumps to address in system map
+page dmspage SPAGE - sets page (0-37) to dmspage (0-???)
+srcadr destadr wordcnt C>ACOPY - copies current map to alternate map
+srcadr destadr wordcnt A>CCOPY - copies alternate map to current map
+n USPACE - sets user space to 32KW block n (1st user block = 0)
+DMSTATUS - pushes value of DMS status register
+
+0.45 (6/23/02)
+
+Added CASE and supporting definitions...
+
+CASE     pops stack and searches for matching condition
+= n      tests for equal to n
+< n      tests for less than n
+> n      tests for greater than n
+<= n     tests for less than or equal to n
+>= n     tests for greater than or equal to n
+<> n     tests for not equal to n
+DEFAULT  optional target if no conditions match
+ENDCASE  terminates the case structure
+
+n can be a literal, a variable or a constant.
+Note.. CASE structures cannot be nested.
+
+Example:
+
+DEFINE CASETEST
+"ENTER NUMBER: " $PRINT $IN $VAL
+CASE
+ = 0 "IT'S ZERO" $PRINT
+ = 1 "IT'S ONE" $PRINT
+ DEFAULT "IT'S NOT ZERO OR ONE" $PRINT
+ENDCASE
+
+------------------
+
+0.44 (5/12/02)
+
+Removed extra instruction from GAPMARK.
+Modified ALLOCATE to allocate from @END down.
+Modified OCTAPUS, ODHELP, ODSETUP and SYSALL to
+ work with the 70000 version of octapus.
+Removed ENTERCODE.
+
+Added commands...
+
+BPUT - n dim block BPUT
+BGET - dim block BGET (n on stack)
+HIDEDUPS name - renames dup defs to " "
+RENAME name newname - renames a definition
+DELETE name - renames definition to " "
+
+Modified MTGEN to use new MT commands...
+
+MTWAIT - waits for tape ready
+?MTERROR - prints error if error condition
+MTSCAN - prints list of tape contents.
+
+Fixed DEFINE so that it exits if no name given.
+
+Increased size of input buffer to 76 chars (not counting CR)
+by moving system stack to 620 octal. SS capacity now 112 words.
+This fixes that end-of-line bug and other bugs relating to
+input buffer overflow. (was overwriting stack with CR)
+
+------------------
+
+0.43 (4/22/02)
+
+Wrote a better WORDS, displays free dictionary space also.
+Removed original WORDS.
+Used MKHPASM to move entire contents of "all.ipl" into
+the HPASM source code. Now they're unforgettable...
+
+------------------
+
+0.42 (4/20/02)
+
+Added extra definitions...
+
+MARKCON n - compiles a context marker (named ~)
+GLOBAL - compiles a global marker (named ~~)
+SETCON n - makes defs following matching ~ marker visible
+SETCON 0 - hides all contexts
+FORGET [name] - forgets last thing or everything after specified
+ERASE - erases all user definitions (and itself until moved to hpasm)
+n ZEROBLOCK - pops stack and writes 1K word zeros to that block
+ENTERCODE DEFNAME - prompts for octal to add to primitive definition
+CONSOLE - alias for <>CON, also resets MS to paper-tape
+"DEFNAME" n STASH - decompiles DEFNAME to block n, ends with CONSOLE
+n FETCH - loads definition from block n
+
+Modified VARIABLE so you can use comments afterwards.
+Modified HEADER$ so that it does not output extra spaces when
+definition name is less than 4 characters. EXPLAIN looks better.
+
+Removed old FORGET command.
+Fixed duplicate NOT FOUND bug in DEFINE.
+
+------------------
+
+0.41 (4/15/02)
+
+Ouch!!! fixed bad bug in FIXLINKS "extra" definition.
+(had the effect of causing major problems if you FORGET
+something then DEFINE again.. no final 0 to terminate)
+
+------------------
+
+0.40 (4/15/02)
+
+Now a 32K version - blocks begin at 30000 and extend
+to 67777, all 16 blocks are preallocated. If you need
+a 16K build, change @END contents to 3777 (or 33777
+if Octapus is used) and change @BLK contents to
+[@END] + 1 - (#blocks desired * 2000 octal).
+Make sure you don't get too close to the EOD value.
+Mag-tape operation in 16K is only barely possible,
+it takes at least 7 blocks (7K) to do a SYSGEN
+to memory (MTGEN must be modified). 16K isn't
+nearly enough to SYSALL to memory, that takes
+at least 9 blocks (9K). Practically speaking,
+mag-tape is best left for 32K, however a PT-based
+system with Octapus is plenty practical.
+
+Fixed channel number in MTSTATUS, now 15B.
+Added MSCRLF definition.
+
+------------------
+
+0.39 (not posted)
+
+Renamed definitions...
+
+PSTR to $PRINT
+MSOUT to MSBOUT
+MSINP to MSBIN
+MSWINP to MSWIN
+
+Altered comments and all extra/sample source to match.
+
+Modified MSWOUT so that it doesn't send high-byte bits
+to the MS out vector, could potentially cause problems.
+However MSBOUT will still happily output 16 bit data
+thru the vector should you provide it. With the existing
+code this doesn't matter, but if say the MS out vector
+were pointing to a true 16-bit IO device then you would
+use MSBOUT to output the 16 bit data (why these were
+originally named MSOUT etc... however seeing as I know
+of no true 16-bit IO devices, MSBOUT better describes it)
+
+Added zero-page DIPTR variable for use by definer helpers
+Added @DIPTR definition to allow high-level definitions to
+access the pointer, particularly the new definer helpers.
+
+Added "extra" definitions to help defining definitions...
+
+ADDHEADER - adds header to end of dictionary, name defined
+by TL/TB1/TB2. Sets DIPTR variable to entry point, pushes
+length and initial address to the Z stack.
+
+ADDCODE - pops value to compile from stack and writes
+to location specified by DIPTR, increments DIPTR.
+
+FIXLINKS - pops initial address and length from the Z stack,
+writes length to initial address, writes contents of DIPTR
+to initial address + 3.
+
+ADDHEADER$ - pops string, sets TL/TB1/TB2 and runs ADDHEADER.
+For fooling around with creating defs at the console but
+can be useful from a definition too if you know the name
+you wish to define. Normally when defining TOKEN would be
+used to parse for the name afterwards and set TL/TB1/TB2.
+
+To create an empty definition named "TEST"...
+
+"TEST" ADDHEADER$
+@ENSEC ADDCODE
+@RTSEC ADDCODE
+FIXLINKS
+
+Modified existing VARIABLE/CONSTANT to make use of new
+helpers.. needs to output machine code but there is a
+gotcha in that plan - page boundaries! Sounds unlikely
+but the very first time I tried I encountered one.
+Solution.. output NOPs to pad if near the boundary.
+I put the freaky stuff in an ADDMLVAR definition that
+VARIABLE and CONSTANT call. Now they output machine code.
+The created defs require 2 more words, no free lunch.
+
+Renamed IBLK to INBLOCK and OBLK to OUTBLOCK.
+Fixed all occurences in all extra source code.
+
+Recoded machine variables (the @ definitions) in
+machine code, everything seemed to get zippier.
+
+------------------
+
+0.38 4/11/02
+
+Fixed MTSTATUS definition (oops..)
+Renamed !BACI definition to BACI to prevent possible
+conflict with proposed auto-start scheme - potentially
+have to CONFIG first, or board may not be present, so
+it can't autostart by default.
+
+------------------
+
+0.37 4/10/02
+
+Reversed MTWRITE/MTREAD - now specify like 24000 1000 MTWRITE
+to write 1000 words from memory at 24000.
+Added MTSTATUS definition - returns mag-tape status.
+Added !BACI definition for initializing BACI, removed calls
+to init process from other BACI words.
+
+Modifications to "extra" definitions - named VAR to VARIABLE
+and CONST to CONSTANT. Added MTGEN definition to generate
+a bootable tape containing HPIPLOS, dictionary and Octapus.
+Shortened VARIABLE/CONSTANT "help" to keep combined binary
+under 16K. This time, they were too wordy anyway.
+
+------------------
+
+0.36 4/8/02
+
+Fixed bug in MS$IN
+
+------------------
+
+0.35 4/7/02
+
+Now a 16K version.. memory was getting tight.
+Default start of blocks=24000, End of memory=37777
+
+Added EOD definition to hpasm source, removed DICEND
+from the extra source and modified other definitions
+accordingly.
+
+Modified SAVE to use EOD to minimise amount
+of data saved. Modified DEFINE to use EOD.
+
+Added MT definitions... (hardcoded to channels 14/15)
+#words address MTREAD - DMA mag-tape read
+#words address MTWRITE - DMA mag-tape write
+MTINIT - initialize mag-tape drive
+GAP - write inter-record gap
+GAPMARK - write gap and file mark
+FS1R - forward space one record
+BS1R - back space one record
+FS1F - forward space one file
+BS1F - back space one file
+RWLP - rewind to load point
+RWOL - rewind to off line
+
+------------------
+
+0.34 4/6/02
+
+Enhanced DEBUG definition.. now displays the name of the word at
+IR, and displays XP/YP/ZP rather than WA/CA. Doesn't show literal
+and string pushes but at least I sanitized the garbage. DEBUG now
+checks before it hooks.. you can insert a DEBUG within your
+program to initiate tracing at a certain point.
+
+Modified DMPS definition.. simplified, all threaded now.
+No longer waste words with redundant empty stack message.
+Removed DMPM definition in favor of the much better DUMP.
+
+Fixed BACI-init bug.. I hope.
+
+Added constants to make defining code more readable...
+@ANVAL - address of Ascii Number VALue (SDIC sets)
+@CLH - address of console literal handler
+
+Added/modified definitions to "ALL" extensions file...
+
+DICEND - pushes the current end of dictionary
+VAR NAME [n] - defines global NAME variable, optional n=#words
+CONST NAME value - defines global NAME constant
+SYSALL - now uses DICEND instead of requesting end from user
+RND2 - now uses variable @SEED rather than hard-coded memory
+CONFIG - now patches BACI channels too
+
+Note: like all defining/token parsing words, VAR and CONST
+must not be used from inside a definition. Define your global
+variables and constants outside of DEFINE/END, before they
+are used. Example usage...
+
+VAR V1
+OCTAL DEFINE TEST
+ "PUTTING 123456 INTO V1" PSTR CRLF
+ V1 123456 PUT
+ "V1 IS NOW " PSTR V1 GET PNUM
+END
+
+Extra bonus behaviors.. if you specify length too, then
+you can define multiple vars or var/define on the same
+line.. OCTAL VAR V1 1 VAR V2 2 DEFINE TEST ..otherwise
+terminate VAR declarations with a return.
+
+CONST compiles Enter-Secondary address if given a
+recognised definition for value.. CONST @DUMP DUMP
+
+------------------
+
+0.33 4/2/02
+
+Slightly modified so ZCOUT/ZCHIN can be used as console vectors..
+theoretically if pointed to BACI subs (possibly after BACI has
+been initialised but maybe not?) ALL console IO should go thru
+the BACI serial interface, totally replacing the TTY.
+
+Fixed bug in $VAL - wasn't totally popping string.
+
+Modified extra source.. SYSGEN/SYSALL now writes 20 zeros to
+terminate ABS file.
+
+------------------
+
+0.32 4/1/02
+
+Changed literal 0's and 1's to #0 and #1, same with address
+pushes that are now constants. Saved 41 words for 104 words
+added to provide the constants, plus another 30 something
+words in the extra definitions at the moment.
+
+Fixed bug in MS$IN
+Tweeked extra defs - PDEF now can list headerless threads
+
+Added words... (for testing, hard-coded to channel 22)
+MSBACI - init and set mass-storage IO to BACI interface
+>BACI - init and set print output to go to BACI interface
+<BACI - init and set input to come from BACI interface
+
+------------------
+
+0.31 3/31/02
+
+Rewrote MS$IN to be mass-storage-specific.. after inputing
+string up to CR it skips the next byte, assumed to be LF.
+The console oriented $IN (not modified) does not skip LF.
+
+Added definitions...
+>MS - direct PCHR/PNUM/PWRD/PSTR output to mass storage
+<MS - direct CHRIN/$IN/console input from mass storage
+RADIX - pushes current radix number
+TOKEN - calls internal TOKEN function
+SDIC - calls internal SDIC function
+#0 - pushes a 0
+#1 - pushes a 1
+@DIC - pushes location w/ start of dictionary
+@USR - pushes location w/ start of user dictionary
+@BLK - pushes location w/ start of block memory
+@END - pushes location w/ end of block memory
+@TB, @TL1, @TL2 - locations of TOKEN/SDIC variables
+@ENSEC, @RTSEC, @STRING, @LITERAL - for readability
+
+Modifications to experimental "extra" definitions...
+
+HEADER$ - prints header preceeding a given address
+PDEF - prints definition at a given address (replaces $LDEF)
+EXPLAIN - seems to work now...
+DUMP - switches to octal before dumping
+SYSGEN/SYSALL - now writes double 0's at end
+Replaced 0 and 1 w/ #0 and #1 throughout extra source
+
+------------------
+
+0.30 3/30/02
+
+Named S>>MS and MS>>S to MSWOUT and MSWINP to match MSOUT
+and MSINP.. so the basic MS operators are..
+
+MSOUT - pop stack and write byte to MS
+MSINP - read byte from MS and push to stack
+MSWOUT - pop stack and write high then low bytes to MS
+MSWINP - input high then low bytes from MS and push to stack
+
+Removed ORG 12000 at the beginning of user defs.
+Modified SAVE to not require papertape (fully directable now)
+Fixed potential bug in LOAD.. was requiring even # leader zeros.
+
+Added words...
+MS$OUT - pops and writes string from X to mass storage
+MS$IN - inputs string from mass storage using redirected $IN
+MSPAPER - sets mass storage vectors to paper-tape
+ALLOCATE - pops and allocates specified number of blocks
+IBLK - pops and sets mass storage input to specified block
+OBLK - pops and sets mass storage output to specified block
+GETIP - pushes value of input byte pointer
+SETIP - pops and sets input byte pointer
+GETOP - pushes value of output byte pointer
+SETOP - pops and sets output byte pointer
+
+More neat definitions like EXPLAIN, DUMP ABSOUT SYSGEN
+and OCTAPUS/ODHELP/ODSETUP are included in the "all.txt"
+source file. Starting with this release, also supplying a
+combined binary containing the core HP-IPL/OS and dictionary,
+the extra definitions and the 74000 version of octapus and
+its help display, renamed OCTAPUS-D. Channels will be set
+up for my sim, CONFIG/ODSETUP for yours.
+
+------------------
+
+0.29 3/21/02
+
+Bug-fixes etc...
+Removed toggling comment from CONIN code - problematic.
+Changed comment character to a single ";" char to comment
+to the end of line. Comments ignored within strings.
+Comment-handling code added to SDIC and "DEFINE".
+Fixed weirdness at the end of the console input line.
+Modified leader-skip in LOAD so that it won't hang
+if the device is not present.
+
+------------------
+
+0.28 3/19/02
+
+Made single instruction change to CIN code so it'll redirect.
+Added CNSOL subroutine called by CBOOT SDERR and <>CON word.
+Moved debugger into "DEBUG" definition.. lots of space now.
+Fixed subtle bug in $STR, was missing an instruction.
+Added PTPOT (papertape punch out) and PTRIN (papertape reader in)
+subroutines with ZPTPO and ZPTRI zero-page links.
+Added ZMINP, ZMOUT vectors for mass-storage in/out, defaults to
+PTPOT, PTRIN (papertape) subroutines.
+Added TTYCH, PTPCH, PTRCH channel number locations in page 0
+Added PIOCH subroutine - patch IO channels (called by CBOOT)
+Added page 0 locations for DTOP, DUSER, DLIM to specify
+dictionary memory, ENDOM to mark the end of HPIPLOS memory,
+moved user dictionary start to 12000 for lots of mod room.
+Modified CIN to ignore linefeeds. Lines must be separated by CR
+(dec.13) in input (just as with terminal). Dos (CRLF) source can
+be directly loaded from papertape, Unix-format source (LF only)
+must be converted to either CR or CRLF format before loading.
+When entering source via redirection, include <>CON at the
+end and make sure there's a trailing CRLF. Works!
+Modified CIN to allow commenting, (this is a comment)
+
+Added words...
+<>CON - resets I/O to console
+>PTP - redirects output to papertape punch
+<PTR - redirects input from papertape reader
+CONFIG - allows setting of reader and punch channels
+MS>S - reads one byte from mass-storage
+MS>>S - reads two bytes as word from mass-storage
+S>MS - writes one byte from mass-storage
+S>>MS - writes two bytes as word to mass-storage
+PTZERO - writes 20 zeros to papertape if leader needed
+SAVE - saves user dictionary and memory to "BIN FILE"
+LOAD - loads "BIN FILE" into memory
+
+[naming bug.. S>MS, MS>S were actually named MSOUT, MSINP]
+
+Save/Load format.. " BIN" must appear on a word boundry
+within 16 words of the first non-zero byte. The next
+CRLF marks the beginning of the binary. For each block
+there are start and end address words followed by that
+many words followed by a checksum - simple addition
+of all words written. At the end of all blocks a zero
+word marks the end of file. This was very easy to program
+in pure hpiplos and practically worked first time around,
+a very exciting moment! The SAVE definition saves from
+start of user dictionary to defined top of memory, and
+memory from 100 to 277. For now...
+
+------------------
+
+0.27 3/16/02
+
+Machine-coded $XTEST function so other machine code can use
+its guts, also for speed. Now tests both low and high bounds.
+Hopefully fixed serial backspace behavior. Changed SNGSP to TCON5.
+Edited here and there, shorted debug help to make room for code.
+Changed FORGET prompt. Unknown chars represented by "x".
+
+Added...
+$HEAD - pops 1st character from string and pushes to stack
+$TAIL - pops last char from string and pushes to stack
+$APPEND - pops stack and appends to string
+$CAT - combine two strings into one string
+$IN - inputs from console/device to string until return
+$VAL - pops string and pushes its value
+
+HP-IPL/OS 8K V0.27
+? WORDS
+DO   LOOP +DO  INDEX +LOOX IFNZ IFZ  IF<0 ENDIX ELSE UNTIX
+WHILX EXECXXX AND  OR   XOR  ADD  SUB  INC  DEC  NOT  2CPL DUP  DROP
+OVER ROT  SWAP GET  PUT  PNUM CRLF DECIXXX OCTAX BINAXX SP>S SB>S
+XP>S XB>S YP>S YB>S ZP>S ZB>S DMPS DMPM END  DEFIXX DEBUX PCHR PWRD
+PSTR S>X  X>S  S>Y  Y>S  S>Z  Z>S  S>SR SR>S MUL  DIV  ASL  ASR
+ROL  ROR  WORDX PNEXX RUN  X>>Y X>>Z Y>>X Z>>X $SWAX $CPY $DUP
+$DROX $LEN $ADR $XTEXX $PUT $GET $CREXXX FORGXX CHRIX RND  RESTXXX
+$STR $HEAX $APPXXX $TAIX $IN  $CAT $VAL
+EOD=007513
+
+------------------
+
+0.26 3/13/02
+
+Added...
+$STR - pops stack and converts to string on X
+
+Fixed IFx/ELSE/ENDIF nesting bug
+SDERR reports what was not found (first 4 chars)
+PCHR, PWRD, CRLF now go thru ZOUT for redirection
+PSTR from 0.25 removed, named $OUT to PSTR [we don't need an
+ "un-directable" print (too much to explain) and PCHR, PWRD,
+ PNUM, PSTR (like it was) is consistent and easy to remember]
+EXEC moved to core ("EXECUTE" calls) to make dictionary-swap
+possible without reassembling HP-IPL/OS. Faster too.
+NZLOOP renamed to WHILE, ZLOOP renamed to UNTIL
+Simplified PNUM, now just $STR PSTR 40 PCHR
+
+------------------
+
+0.25 - 3/11/02
+
+String format on stack is now totally different and better.
+In addition to overall word-count of the "package" (group of
+things that can be moved about without disturbing contents),
+there is now a character count for unlimited binary content.
+
+Removed but coming back when I write: $CAT and $IN
+
+Not in yet but could really use: $APPEND
+
+Modified but work about the same: $LEN, anything that
+pushed strings, FORGET now confirms before removing,
+PSTR now directs to console and calls the new
+redirectable $OUT (char vector in ZOUT), CHRIN is
+now redirectable (ZIN), $IN will be too when I make it,
+PNEXT now actually prints the info text.
+
+Modified and nothing like old ones: $PUT and $GET - now $PUT
+takes an element number and byte to write, $GET takes element
+number and replaces with byte from string. Like mem put/get
+except operates on string on X and works with bytes.
+
+New words...
+n b $CREATE - create a string on X with n bytes of b
+$ADR - pushes address of first location of string on X
+$XTEST - idiot checks to make sure not below XB (not foolproof)
+$OUT - outputs (and removes) the string on X to device
+$DUP - duplicate string on X
+RESTART - restart HP-IPL/OS
+
+I think that's about it.. EOD=7052, after $IN, $CAT, $APPEND are
+added back in it will have grown somewhat but it will do more.
+------------------
+
+0.24 - 3/3/02
+
+Added definitions for...
+$GET - "pops" one char from the beginning of a string on X to S.
+       Adjusts string length accordingly, if no more characters
+       then returns 0 and removes empty string.
+$PUT - "pushes" one char from S to the beginning of a string
+       on X. String must exist, use 0 S>X to create empty string.
+$LEN - returns the true character length of string on X
+       without affecting contents. There must be enough room
+       on both X and Y for a copy of the string being examined.
+RND  - pushes random number to the stack. Well sort-of random..
+
+EOD=6770
+------------------
+
+0.23 - 3/2/02
+
+Fixed $IN bug. String input is harder than I expected!
+NEXT at 2552, End of Dictionary at 6622.
+------------------
+
+0.22 - 3/2/02
+
+Strings with spaces can now be entered at the console.
+Fixed bug regarding isolated quote: " " " " ok now,
+" " " is a detected error (pushes the first space).
+
+Added words...
+DIV - divides - 6 3 DIV leaves 2 on the stack
+ASL - arithmetic shift left (multiply by 2)
+ASR - arithmetic shift right (divide by 2)
+ROL - rotate left, bit 15 goes to 0
+ROR - rotate right, bit 0 goes to 15
+FORGET - forgets the last thing defined
+CHRIN - inputs one char and pushes to the system stack
+$IN - inputs string and pushes to the X stack
+
+End of Dictionary at 6601, NEXT at 2553 (octal)
+------------------
+
+0.21 - 3/1/02
+
+New version numbering to reflect pre-1.0 status.
+Distributed copy of source converted to uppercase.
+
+Totally rewrote the string functions, gone are
+the T1/T2, replaced by Y and Z stacks. Deleted old
+string definitions, replaced with 16bit (S>X,S>Y,S>Z,
+X>S,Y>S,Z>S) and string (X>>Y,X>>Z,Y>>X,Z>>X) transfers
+and basic string functions ($CAT,$CPY,$SWAP,$DROP)
+Note $CAT used to be called SPLICE and $SWAP was STRSWAP,
+trying to establish conventions like $ for string defs
+and >> for string transfers.
+
+Added push-pointer and push-base functions for X/Y/Z,
+useful for accessing the X/Y/Z stacks as arrays.
+
+When the system is at the prompt, the start of the
+dictionary is moved past flow-control definitions
+that would crash at the prompt. Call to code to do
+this is inserted in the outer interpreter to ensure.
+Code to set to the true beginning of dictionary added
+to the DEFINE and WORDS definitions.
+
+WORDS now prints ? instead of . for extra characters.
+
+Can multiply now with MUL but no DIV/MOD yet, coming...
+
+Reorganised memory to fill up holes, dictionary
+now starts at 4000 octal but might need to bump that
+up if the engine grows too much. Refer to source
+for exact particulars. Debug now starts right after
+the engine rather than its own ORG.
+
+Edited dictionary code so that things can be moved
+around without breaking (or seriously distorting)
+the link chain. Arrange at will but watch page
+boundries and machine code (threads don't care).
+
+Present dictionary....
+HP-IPL/OS 8K V0.21
+? WORDS
+DO   LOOP +DO  INDE? +LOO? IFNZ IFZ  IF<0 ENDI? ELSE ZLOO?
+NZLO?? EXEC??? AND  OR   XOR  ADD  SUB  INC  DEC  NOT  2CPL DUP  DROP
+OVER ROT  SWAP GET  PUT  PNUM CRLF DECI??? OCTA? BINA?? SP>S SB>S
+XP>S XB>S YP>S YB>S ZP>S ZB>S DMPS DMPM END  DEFI?? DEBU? PCHR PWRD
+PSTR S>X  X>S  S>Y  Y>S  S>Z  Z>S  S>SR SR>S MUL  WORD? PNEX? RUN
+X>>Y X>>Z Y>>X Z>>X $SWA? $CAT $CPY $DRO?
+EOD=006253
+----------------------------------------------------------

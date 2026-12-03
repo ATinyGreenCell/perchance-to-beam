@@ -1,0 +1,128 @@
+<html>
+<HEAD>
+<title>Seaplane: Schematic</title>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<table width="100%" border="0">
+  <tr bgcolor="#000099"> 
+    <td colspan="8" height="34"> 
+      <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3"> 
+        Seaplane: Schematic</font></h2>
+    </td>
+  </tr>
+</table>
+<center>
+  <br>
+  <br>
+</center>
+<IMG SRC="schematic.gif"> <FONT SIZE="+1"> <BR>
+<HR>
+<BR>
+This is the circuit used for the Seaplane. It is almost exactly the same as the 
+FRED solar engine, which is a derivation of the basic FLED SE. The FLED SE has 
+a number of problems, one of which is that it doesn't work well in low light. 
+With the addition of two components, the circuit kicks nicely in just about any 
+reasonable light level which is a huge improvement over the venerable FLED design.<BR>
+<BR>
+Here's how it works: I'll start with the NPN transistor (Q2).<BR>
+<BR>
+This is the motor driver transistor for the solar engine. When this turns on, 
+the motor turns on. When it is off, the motor is off. Pretty simple, eh?<BR>
+<BR>
+Allright, let's go to the PNP transistor (Q1).<BR>
+This is a bit trickier.<BR>
+This is the latch that turns the motor driver transistor on. When Q1 is on, current 
+flows through it into the base of Q2, turning it on and as we saw before, when 
+Q2 turns on it also makes the motor spin.<BR>
+<BR>
+So how does this latch transistor turn on?<BR>
+Here we come to the FLED. Ignore the 4.7 uF cap for now. When there is 2.2 volts 
+across the FLED, it sucks a bit of current as it lights up the LED inside it. 
+It is this current that turns Q1 on. So the FLED flashes - it turns Q1 on a little 
+bit, which turns Q2 on, and then the collector (motor side) of Q2 goes low, making 
+a voltage across the motor which makes the motor spin.<BR>
+<BR>
+You will also notice a 3.3 K resistor between the collector of Q2 and the base 
+of Q1. As we just saw, when the motor driver transistor turns on, it pulls the 
+collector low... and as the 3.3 K resistor is connected to the base of Q1 as well, 
+it pulls the base of Q1 low. This turns on Q1 harder, which turns on Q2 harder, 
+which turns on Q1 even more....<BR>
+You see what's happening? Both transistors give each other so much base current 
+that they saturate (turn on fully). This is a good thing, because we want the 
+motor driver transistor to turn on as hard as it can, so that we get the maximum 
+power out of it.<BR>
+<BR>
+So why the 0.22 uF cap and the 33 k resistor? I'm glad you asked. (You DID ask, 
+didn't you?)<BR>
+This is to reduce power wastage. Since we are only interested in a brief pulse 
+when the FLED turns on, we can couple the FLED to the base of Q1 via a capacitor. 
+This only lets a brief 'spike' through, before the cap charges up and no more 
+current is drawn. Some FLED designs have a flaw in that in low light, the FLED 
+sucks more current than the solar panel can provide (but it's not quite enough 
+to turn on Q1) so the poor little robot 'locks up' and reaches equilibrium at 
+a point just below switch-on. The Capacitor only lets the first little bit of 
+the 'flash' through, then charges up and doesn't let any more current through. 
+So a lot less power wasted.<BR>
+<BR>
+The 33k resistor is to supply the FLED now that we have a capacitor between power 
+(in this case the 3.3k resistor) and the FLED. Without the resistor, the FLED 
+would never fire because it would never have any voltage across it. The higher 
+this resistor, the less power is wasted. But it can't be too high, or the FLED 
+won't fire! 33 K is about right for this application. <BR>
+<BR>
+<A HREF="index.html"><IMG BORDER="0" SRC="back.gif">Back to index</A> 
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form method=GET  action="http://www.google.com/search" name=f>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" width="10%"><font color="#CCFFFF" face="Arial,
+Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" width="10%">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td width ="*%"> <center><font color="#00FFFF">Last modified <!--
+#BeginDate
+format:Am1 -->June 13, 2002<!-- #EndDate --> </font></center> </td>
+    <td nowrap width="10%"> 
+      <input type="hidden" value="wollongong.apana.org.au" name=as_sitesearch>
+      <input type=text value="" name=as_q size=25>
+      <input type=submit name=btnG value="Google Search">
+     </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+
+</body>
+</html>

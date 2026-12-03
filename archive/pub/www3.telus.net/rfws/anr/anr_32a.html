@@ -1,0 +1,201 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Analog Neuron Research - Startup circuits - Discussion</TITLE>
+ <META NAME="Author" CONTENT="Webmaster">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="The application of BEAM neurons to robotics.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <!-------------------------------------- Logos -------------------------------------->
+ <TR ALIGN="center">
+  <TD ALIGN="center" WIDTH="17%" HEIGHT="80">
+    <!-- IMG SRC="anr_x_logo.gif" ALIGN="top" WIDTH="139" HEIGHT="69" ALT="ANR Logo" -->
+  </TD>
+  <TD  WIDTH="3%"></TD>
+  <TD ALIGN="center" WIDTH="80%">
+    <A NAME="top"><H1 ALIGN="center"><!-- Analog Neuron Research --></H1></A>
+    </TD>
+ </TR>
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" COLSPAN="3">
+   <!-------------------------------------- Title --------------------------------------->
+   <H2 ALIGN="center">PNC-Free Hexcore analysis</H2>
+   <!-------------------------------- Introductory text --------------------------------->
+   <P>
+   <H3>Background</H3>
+   The problem condition with this circuit appears to occur when the second neuron is
+   active at startup. In this case, neurons #2, #4, and #6 will be on. After the delay
+   period, the three impulses will shift to neurons #1, #3, and #5. In theory, the low
+   output signal from neuron #1 should immediately deactivate neurons #3 and #5, creating
+   a single-impulse condition. 
+   <P>
+     <IMG SRC="anr_x_32-4_st.gif" ALIGN="center" WIDTH="620" HEIGHT="340" HSPACE="30"
+          ALT="PNC-free hexcore.">
+   <P>
+   <BR CLEAR="left">
+   <P>
+
+   <H3>Theory for Circuit Failure</H3>
+   Consider the case where neurons #2, #4, and #6 come on first at startup, which seems
+   to be where the problem lies. After the usual delay interval, these neurons time out,
+   and neurons #1, #3, and #5 become active. In practice, it is highly unlikely that all
+   three neurons will time out at precisely the same time. More likely, one neuron will
+   time out first, activating the neuron following it, which in turn deactivates the next
+   neuron, which activates the neuron following <EM>it</EM>, and so on. In any event
+   this process is very fast; with a 6 volt supply it takes less than 25 nanoseconds
+   from the time the input voltage changes until the output voltage has changed state. To
+   put this in perspective, a beam of light will travel completely around the planet 7-1/2
+   times in one second. The same beam of light will travel the width of your house
+   or apartment in 25 nanoseconds.
+   <P>
+   As soon as neuron #1 is activated following the initial delay, it pulls down the
+   voltage levels at all the other inverter inputs, thus switching them off. Remember
+   that neurons #3 and #5 are the only other ones that are active at the moment anyway.
+   Once again, the pulldown does not happen instantly. It takes about 4 nanoseconds for
+   the diodes we're using to respond to a voltage reversal.
+   <P>
+   As these neurons #3 and #5 are turned off, their rising outputs will attempt to
+   activate neurons #4 and #6. However, in theory the inputs for these two neurons
+   are already pulled down by neuron #1 and so they should not fire.
+   <P>
+   But what happens if for some reason neuron #6 didn't get pulled down right away by
+   neuron #1? If that were the case, when neuron #5 got pulled down, its rising output
+   would trigger neuron #6, making it become active. In the next instant, neuron #6
+   would deactivate neuron #1, and there would be no signal left to pull down neuron #6,
+   or any of the other neurons. Once again, the rising output from neuron #1 would 
+   initiate the ripple effect, causing neurons #2 and #4 to become active.
+   <P>
+   In other words, neurons #2, #4, and #6 would be on for the normal delay interval. Then
+   neurons #1, #3, and #5 would switch on for an instant and immediately turn off again, 
+   restoring the impulses to neurons #2, #4, and #6. Once again, these would remain on
+   for the normal delay period. In a bright room, it would appear as though the even
+   numbered neurons were always on, and the odd numbered neurons were always off.
+   <P>
+   But how likely is this to happen? Let's look at the timing. Let us assume that
+   neurons #4 and #6 time out normally at approximately the same time (or perhaps #4
+   is a little faster). It takes 25 ns for the output of neuron #1 to change in
+   response to neuron #6 timing out. It takes another 4 ns for the diode to pull down
+   the input to neuron #5, or a total of 29 ns after the start of the sequence.
+   However, neuron #5 became active at about the same time as neuron #1, so it was
+   already active by the time the pulldown signal reached it through the diode.
+   This causes a rising output at neuron #5, which attempts to activate neuron #6 again;
+   however, by this time, the pulldown signal ought to have reached neuron #6 as
+   well, preventing it from  responding to the signal from neuron #5.
+   <P>
+   But let's say there was a very small, extra resistance in series with the diode to
+   neuron #6, just enough to delay the pulldown signal. How big would this delay have
+   to be? Neuron #5 receives the pulldown signal 29 ns after the sequence starts. After
+   another 25 ns (54 ns after the start of sequence), the output of neuron #5 rises. And
+   about half way through the propogation delay, or about 12 ns, neuron #6 will reach
+   its threshold and go active; that's 66 ns into the sequence.
+   <P>
+   We said, however, that the pulldown signal reaches neuron #6 after only 29 ns, so in
+   order for that neuron to fire, there has to be an <EM>extra</EM> 37 ns delay in the
+   pulldown circuit to neuron #6.
+   With the 0.22 uF capacitors shown in the digrams, that would require a resistance of
+   about 0.17 ohms, not very much! However, the copper used in leads and hookup wire is
+   a very good conductor. It would take 2 extra metres of 24 gauge wire in the pulldown
+   circuit to #6 neuron to provide that much resistance. It almost looks like the theory
+   isn't going to hold up.
+   <P>
+   There is one more point to consider, however. The 25 ns propagation delay is a
+   guaranteed maximum. It could be considerably less, perhaps half as much. That means
+   only an extra metre of wire would be required. Still a lot!
+   <P>
+
+   <H3>Testing the Theory</H3>
+   When I built the circuit on the breadboard, I had not done the calculations to support
+   the theory. They were done after the fact to see if theory fit the facts. Ironically, I
+   could <EM>not</EM> get the circuit to start up improperly, even by switching around
+   components, and even introducing radical changes to the delay times. About half the time
+   the circuit would start with neuron #1 on, which is the desired state. The rest of the
+   time, the even-numbered neurons would be active, but after the first delay period,
+   neuron #1 would switch on and the single impulse would circulate around the loop. In
+   spite of dozens of startup attempts, I could not get the circuit to "misfire".
+   <P>
+   With only a concept to explain the situation, I introduced a "small" resistor into\
+   the pulldown circuit for neuron #6, about 100 kilohms. I immediately began to reproduce
+   the behaviour Thomas first observed. I reduced the resistance to 10 k, then to 1000
+   ohms, and each time observed the unreliable behaviour. Then, in order to restore the
+   circuit to its "well-behaved" condition, I simply shorted out the extra delay resistor
+   with a piece of hookup wire. The circuit would not start up properly!
+   <P>
+   Keeping in mind the principle, "change only one thing at a time", I completely restored
+   the circuit, removing the extra resistor and the jumpers used to hook it up, and putting
+   the diode into its original mounting holes. The circuit returned to its reliable state.
+   <P>
+   I found this situation to be very consistent. Each time I added a delay resistor,
+   however small, the circuit would become unreliable. When I removed the resistor, the
+   circuit was consistently reliable. But simply shorting out the resistor didn't work.
+   Eventually, I gave up using a resistor. When I hooked up the diode directly to neuron
+   #6, the circuit worked. When I connected the diode in series with 75 mm of 24 guage
+   hookup wire, the circuit became unreliable. It appeared that I was onto something.
+   Apparently, the resistance of that extra piece of wire was enough to create the
+   unreliable condition.
+   <P>
+   At this point I did the calculations in the preceding section, and found to my 
+   surprise that 75 mm of wire wasn't enough to cause the problem. What was going on
+   here? It finally occured to me to test the resistance of the breadboard connections
+   themselves, and I discovered a resistance through a pair of connectors of 0.1 to 0.2
+   ohms. That would be enough to satisfy the numerical calculations.
+   <P>
+   I can now make this circuit suppress all unwanted impulses with complete reliability,
+   or I can make it fail approximately half the time, simply by adding or removing an
+   extra jumper wire between the diode and neuron #6. The circuit behaviour is very
+   consistent.
+   This is not enough to comletely prove the theory, however. To be certain, a useful
+   test would be to build the circuit on perfboard and solder all connections. A solder
+   connection ought to have much lower resistance than breadboard connections; it may
+   well be that Thomas' first circuit is useful after all.
+   <P>
+
+   <H3>Final Thoughts</H3>
+   It occurred to me that if the resistance offered by a pair of perfboard connections
+   was just enough to make the circuit unreliable, then by putting several jumpers in
+   parallel, the extra resistance could be reduced to the point where the circuit would
+   once again become reliable. I tried this, and found that two jumpers in parallel was
+   not enough to eliminate the problem, but that three jumpers in parallel caused the
+   circuit to behave properly. This fits the concept <EM>and</EM> the numerical
+   calculations very nicely.
+   <P>
+   Is it really necessary in this type of impulse suppression circuit, to connect diodes
+   from <EM>all</EM> the other neurons to neuron #1? I suspect not. I don't think the
+   diode between neurons #1 and #2 is necessary; they can't both be on at the same time,
+   so why try to suppress an impulse that can't be there. I have tried this on my
+   breadboard circuit, and it works as expected. The circuit is reliable when the 
+   pulldown diode is connected directly to neuron #6, and unreliable when an extra
+   jumper is inserted into the circuit. The pulldown connection to neuron #2 isn't
+   needed, and has no effect on the circuit performance.
+   <P>
+   I suspect the original circuit will work with good solder connections, but I will not
+   be entirely surprised if I'm proven wrong. There may be
+   problems on a printed circuit board if a long, thin trace connects the pulldown diode
+   to the last neuron in the loop. Varying internal resistance in the capacitors and the
+   diodes may cause problems -- identical components from the same manufacturer would be
+   in order. Finally, the inverters on a single chip are probably as consistent as can
+   be achieved. If two chips are used, say for a very large loop, there may be sufficient
+   variation in response times to cause problems with this circuit.
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR NOSHADE>
+   <DIV ALIGN="center">
+    <A HREF="anr_32.html">[Back]</A>
+   </DIV>
+   <HR NOSHADE>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"> &copy; 2000 by Bruce N. Robinson.</TD>
+     <TD ALIGN="right" WIDTH="50%">Last updated 2000-07-23.</TD>
+    </TR>
+   </TABLE>
+   <!----------------------------------------------------------------------------------->
+  </TD>
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

@@ -1,0 +1,1426 @@
+<html>
+<head>
+<title>Summation Neuron</title>
+
+<meta name="generator" content="Created Using Yahoo! PageBuilder 2.60.18">
+<meta name="author" content="Clifford Boerema Jr">
+<meta name="keywords" content="BEAM, Neuromorphics, Neuron, Ns, Sumation, Spiking robot, droidmakr, droid">
+</head>
+<body background="NrnBk.gif" bgcolor="#FFFFFF" link="#0000FF" vlink="#800080" text="#000000"
+>
+
+<table border=0 cellspacing=0 cellpadding=0 width=758 align="center">
+<tr valign="top" align="left">
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=7></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=6></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=37></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=13></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=3></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=10></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=9></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=23></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=31></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=13></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=8></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=14></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=12></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=20></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=21></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=10></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=57></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=11></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=32></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=28></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=49></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=24></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=4></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=7></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=7></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=16></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=30></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=8></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=7></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=10></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=6></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=10></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=4></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=3></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=3></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=3></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=23></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=5></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=3></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=4></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=4></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=19></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=2></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=3></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=4></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+	<td><img src="http://www.geocities.com/clipart/pbi/c.gif" height=1 width=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=2 height=56></td>
+	<td align="center" colspan=57 rowspan=1 width=586><b><i><u><font face="Garamond" size="+4"><span style="font-size:48">- A Summation Neuron -</span></font></b></i></u></td>
+	<td colspan=68 height=56></td>
+</tr>
+<tr valign="top">
+	<td colspan=93 rowspan=1 width=659><font face="Helvetica" size="+1"><span style="font-size:18">This is an introduction to a circuit that I call a </span></font><b><u><font face="Helvetica" size="+1"><span style="font-size:18">Summation Neuron</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18"> or </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">N</span></font></b><b><font face="Helvetica" size="-1"><span style="font-size:12">s</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. I have been experimenting with it off and on for quite a while now. My hope was to be able to construct a circuit that would behave and respond as much like a biological neuron as my abilities and understanding would make possible. </span></font></td>
+	<td colspan=34 height=84></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=12></td>
+</tr>
+<tr valign="top">
+	<td colspan=96 rowspan=1 width=662><font face="Helvetica" size="+1"><span style="font-size:18">This is a multi-input spiking neuron. It produces a series of pulses, the number and frequency of which is related to the quantity and type of signals arriving at its inputs, and at which inputs they are received. It is modeled after biological neurons, and based on concepts and designs that have been developed by various researchers in the field of neuromorphics</span></font><font face="Helvetica" size="-2"><span style="font-size:10">.</span></font></td>
+	<td colspan=31 height=113></td>
+</tr>
+<tr valign="top">
+	<td colspan=22 height=18></td>
+	<td align="center" colspan=29 rowspan=1 width=451><font color="#FF0000" face="Helvetica" size="-1"><span style="font-size:12">(See: &quot;</span></font><b><font color="#FF0000" face="Helvetica" size="-1"><span style="font-size:12">Credit to who credit is due&quot;</span></font></b><font color="#FF0000" face="Helvetica" size="-1"><span style="font-size:12"> at the end of this article)</span></font></td>
+	<td colspan=76 height=18></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=93 rowspan=1 width=659><font face="Helvetica" size="+1"><span style="font-size:18">Of course professional researchers have access to materials, equipment and techniques that you and I do not, so it has been adapted to fall in line with the type of parts, tools and skills available to the average hobby robotics enthusiast. </span></font></td>
+	<td colspan=34 height=63></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=83 rowspan=1 width=649><font face="Helvetica" size="+1"><span style="font-size:18">As a whole, this circuit may be in violation of the K.I.S.S. (Keep It Simple Stupid) principle of most BEAM circuits, but I hope that its potential usefulness will, out weigh its involved structure. If I'm wrong, oh well, I'm learning a great deal from experimenting with it, and having a good time.</span></font></td>
+	<td colspan=44 height=94></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=108 rowspan=1 width=677><font face="Helvetica" size="+1"><span style="font-size:18">I have chosen to break the circuit down into several segments, so as to make it simpler to understand. This should also make it easier for you to make use of any part you like and set aside the rest if you will. </span></font></td>
+	<td colspan=19 height=67></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=9></td>
+</tr>
+<tr valign="top">
+	<td colspan=95 rowspan=1 width=661><font face="Helvetica" size="+1"><span style="font-size:18">I have also decided; as best my knowledge permits, to give the various segments of the circuit the names of their biological counter parts. I have done the same with the terms used to describe the different functions, responses and behaviors of the various parts and the Ns as a whole.</span></font></td>
+	<td colspan=32 height=87></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=12></td>
+</tr>
+<tr valign="top">
+	<td colspan=19 height=24></td>
+	<td colspan=37 rowspan=1 width=486><font face="Helvetica" size="+1"><span style="font-size:18">The main divisions of the circuit in order of discussion are:</span></font></td>
+	<td colspan=71 height=24></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=17 height=24></td>
+	<td align="center" colspan=41 rowspan=1 width=517><font face="Helvetica" size="+1"><span style="font-size:18">1) </span></font><b><i><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Synapse</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> &nbsp; 2)</span></font><b><i><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Dendrite</span></font></b></i></u><b><i><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18"> &nbsp; </span></font></b></i><font face="Helvetica" size="+1"><span style="font-size:18">3)</span></font><b><i><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Soma</span></font></b></i></u><b><i><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18"> &nbsp;&nbsp; </span></font></b></i><font face="Helvetica" size="+1"><span style="font-size:18">4) </span></font><b><i><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Axon Hillock</span></font></b></i></u><b><i><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18"> &nbsp;&nbsp; </span></font></b></i><font face="Helvetica" size="+1"><span style="font-size:18">5)</span></font><b><i><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Axon</span></font></b></i></u></td>
+	<td colspan=69 height=24></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=10></td>
+</tr>
+<tr valign="top">
+	<td colspan=111 rowspan=1 width=681><font face="Helvetica" size="+1"><span style="font-size:18">But before we look at the circuitry, there is one characteristic of the Ns that is not normally found in BEAM neurons. I'm referring to the incorporation of what in a biological neuron is called the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Resting Potential</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">.</span></font></td>
+	<td colspan=16 height=66></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=10 height=56></td>
+	<td align="center" colspan=52 rowspan=1 width=597><b><i><u><font face="Garamond" size="+4"><span style="font-size:48">- I'm Just Resting -</span></font></b></i></u></td>
+	<td colspan=65 height=56></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=95 rowspan=1 width=661><font face="Helvetica" size="+1"><span style="font-size:18">The </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Resting Potential</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> (</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">) is the normal voltage potential within a neuron when there has been no </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">perturbation</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">; that is to say, no signals have been received at any of its inputs. </span></font></td>
+	<td colspan=32 height=66></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=7></td>
+</tr>
+<tr valign="top">
+	<td colspan=96 rowspan=1 width=662><font face="Helvetica" size="+1"><span style="font-size:18">In the summation neuron, this is simulated by a charge held by the capacitors in the circuit. High value resistors are connected between each capacitor and the source of the resting potential. </span></font></td>
+	<td colspan=31 height=68></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=100 rowspan=1 width=666><font face="Helvetica" size="+1"><span style="font-size:18">This provides a pathway for bleeding off any positive or negative (Relative to the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">)&nbsp; potentials that have been produced by signals received at the neuron's various inputs, and held by the capacitors. Thus the tendency will always be for the neuron to return to a resting state. In this way, older signals will carry a lower weight, that is have less influence, as time passes than more recent ones. </span></font></td>
+	<td colspan=27 height=111></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=99 rowspan=1 width=665><font face="Helvetica" size="+1"><span style="font-size:18">The </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> should be set somewhere between the upper and lower thresholds of the schmitt inverter used to build the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Axon Hillock</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. From what I've learned, to make the circuit behave as much like its biological counter part as possible, the resting potential should normally be set just under 40% of the way between the positive going and negative going thresholds. Using a 74HTC14 with a 5.5 volt power source would mean setting the resting potential at about 1.22 volts.</span></font></td>
+	<td colspan=28 height=131></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=89 rowspan=1 width=655><font face="Helvetica" size="+1"><span style="font-size:18">The level of the resting potential can be set by something as simple as a pair of resistors arranged as a voltage divider, or as involved as an active regulator circuit that can adjust the resting potential according some set of criteria. </span></font></td>
+	<td colspan=38 height=72></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=93 rowspan=1 width=659><font face="Helvetica" size="+1"><span style="font-size:18">Actually, the ability to adjust the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> is quite useful in solving a particular problem that arises from using logic inverters to build circuits that model a neuron's behaviors and responses .</span></font></td>
+	<td colspan=34 height=67></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=92 rowspan=1 width=658><font face="Helvetica" size="+1"><span style="font-size:18">Most of the attempts to model biological neurons that I have found use operational amplifiers and/or voltage comparators and have an adjustable trigger threshold. However this is not readily available when using inverters like those commonly used to build most BEAM circuits. Fortunately, the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> provides us with an option that produces a similar type of effect.</span></font></td>
+	<td colspan=35 height=105></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=9></td>
+</tr>
+<tr valign="top">
+	<td colspan=96 rowspan=1 width=662><font face="Helvetica" size="+1"><span style="font-size:18">Adjusting the resting potential of the circuit can make the axon hillock circuit more or less likely to fire. This effect is very much like having an adjustable trigger threshold. </span></font></td>
+	<td colspan=31 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=97 rowspan=1 width=663><font face="Helvetica" size="+1"><span style="font-size:18">Raising the resting potential so that it is closer to the trigger level (the inverter's positive going threshold) is equivalent to lowering the neuron's trigger threshold. Since there is less of a difference between the resting level and the trigger level, less of an increase in signal(s) is required for the neuron to fire. It will therefore fire sooner and at a higher frequency. </span></font></td>
+	<td colspan=30 height=108></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=92 rowspan=1 width=658><font face="Helvetica" size="+1"><span style="font-size:18">This can be useful in making the robot's sensory neurons more sensitive, that is, more likely to detect a small increase in sensory input in an unknown environment. Motor neurons would likewise respond faster. You might think of this as a state of heightened alertness, which could be useful when danger is detected, readying the robot to deal with conditions requiring a fight or flight response.</span></font></td>
+	<td colspan=35 height=106></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=12></td>
+</tr>
+<tr valign="top">
+	<td colspan=97 rowspan=1 width=663><font face="Helvetica" size="+1"><span style="font-size:18">On the other hand, if the resting potential is adjusted downward, away from the trigger threshold, the neuron becomes less sensitive. That is, it would take a stronger signal, or a greater weight of pulses (a higher frequency, or a longer series of pulses), or the signal arriving at an input that is closer to the output of the dendrite (D-out) to make the neuron to fire. This could be thought of putting the robot in a more passive or restful state.</span></font></td>
+	<td colspan=30 height=130></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=18 height=56></td>
+	<td align="center" colspan=37 rowspan=1 width=498><b><i><u><font face="Garamond" size="+4"><span style="font-size:48">- Three Of A Kind -</span></font></b></i></u></td>
+	<td colspan=72 height=56></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=14></td>
+</tr>
+<tr valign="top">
+	<td colspan=86 rowspan=1 width=652><font face="Helvetica" size="+1"><span style="font-size:18">Now I can begin to describe the individual segments of the summation neurons.</span></font></td>
+	<td colspan=41 height=24></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=6 height=130></td>
+	<td colspan=77 rowspan=1 width=643><font face="Helvetica" size="+1"><span style="font-size:18">I'll start with the input gating part of the circuitry. In biological neurons this is called a synapse or synaptic connection. Presented here are three circuit variations that determine the kind of influence an incoming signal will have on the output of the neuron. They are so simple it almost seems improper to refer to them as a separate part of the circuit, but since there are three types, I think that it will be clearer if I do so. </span></font></td>
+	<td colspan=44 height=130></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=11></td>
+</tr>
+<tr valign="top">
+	<td colspan=11 height=24></td>
+	<td colspan=18 rowspan=1 width=172><font face="Helvetica" size="+1"><span style="font-size:18">The three types are:</span></font></td>
+	<td colspan=98 height=24></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=15 height=36></td>
+	<td colspan=49 rowspan=2 width=582><b><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Excitatory</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18"> = (</span></font><b><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">EXC</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18">) = Allows a positive going pulse or potential to enter a </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Dendrite</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> input, thus making the neuron more likely to fire.</span></font></td>
+	<td colspan=63 height=36></td>
+</tr>
+<tr valign="top">
+	<td colspan=15 height=6></td>
+	<td colspan=7 height=6></td>
+	<td colspan=52 rowspan=3 width=121><font color="#FF0000" size="-2"><span style="font-size:10">Click on Thumb Nail Image to View Full size image.</span></font></td>
+	<td colspan=4 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=71 height=1></td>
+	<td colspan=4 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=15 height=20></td>
+	<td colspan=50 rowspan=3 width=584><b><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Inhibitory</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18"> = (</span></font><b><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Inh</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18">) = Allows a negative going pulse or potential to enter a </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Dendrite</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> input, thus making the neuron less likely to fire.</span></font></td>
+	<td colspan=6 height=20></td>
+	<td colspan=4 height=20></td>
+</tr>
+<tr valign="top">
+	<td colspan=15 height=1></td>
+	<td colspan=62 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=15 height=22></td>
+	<td colspan=3 height=22></td>
+	<td colspan=56 rowspan=3 width=130 align="center" valign="middle"><a href="Synps.gif"><img height=87 width=130 src="Synps.gif" border=0 ></a></td>
+	<td colspan=3 height=22></td>
+</tr>
+<tr valign="top">
+	<td colspan=68 height=1></td>
+	<td colspan=3 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=13 height=64></td>
+	<td colspan=52 rowspan=4 width=586><b><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Resting Potential</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18"> = (</span></font><b><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18">) = Ties a </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Dendrite</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> input to the resting potential source through a CMOS Bilateral Switch (1/4 of a CD1406). It is activated by an excitatory signal at the</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18"> Ri</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> input. I have come across this concept in several of the papers on neuromorphics and so have included it here as one of the available options. </span></font></td>
+	<td colspan=3 height=64></td>
+	<td colspan=3 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=13 height=12></td>
+	<td colspan=3 height=12></td>
+	<td colspan=29 rowspan=2 width=40><b><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 1 </span></font></b></td>
+	<td colspan=5 height=12></td>
+	<td colspan=12 rowspan=1 width=42><b><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 2</span></font></b></td>
+	<td colspan=2 height=12></td>
+	<td colspan=10 rowspan=1 width=46><b><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10"> Figure 3</span></font></b></td>
+	<td colspan=1 height=12></td>
+</tr>
+<tr valign="top">
+	<td colspan=13 height=1></td>
+	<td colspan=3 height=1></td>
+	<td colspan=30 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=13 height=28></td>
+	<td colspan=62 height=28></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=71 rowspan=1 width=629><font face="Helvetica" size="+1"><span style="font-size:18">The polarity of the first two synapse' (whether it is inhibitory or excitatory) is established by the polarity of the diodes, shown in black in the schematics. <br>Any common type diode </span></font><u><font face="Helvetica" size="+1"><span style="font-size:18">should</span></font></u><font face="Helvetica" size="+1"><span style="font-size:18"> work for this. </span></font><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">(See Note at the end of artical)</span></font></td>
+	<td colspan=56 height=65></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=83 rowspan=1 width=649><font face="Helvetica" size="+1"><span style="font-size:18">The resistors provide current limiting and should be at least 1K. The value used can have an effect on how much influence an incoming signal will have on the output of the neuron, and can be changed to fine tune the effect as desired. Increasing the value of the resistor will reduce the amount of influence an&nbsp; incoming signal will have on the neuron.</span></font></td>
+	<td colspan=44 height=110></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=90 rowspan=1 width=656><font face="Helvetica" size="+1"><span style="font-size:18">The incoming signal can come from something as simple as a pot or photo diode, but will usually be made up of the pulse(s) coming from another neuron, or some other circuit. The amount of influence, the potential that results from an incoming signal will have, is referred to as the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">weight</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> it carries and is determined by several factors. These include the level of the signal itself, its point of input, the frequency and number of pulses if applicable and how long it has been since it arrived. </span></font></td>
+	<td colspan=37 height=151></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=88 rowspan=1 width=654><font face="Helvetica" size="+1"><span style="font-size:18">The Blue diodes (again, any common type) in the diagrams provide a means of implementing an input disable. In biological neurons this is called </span></font><b><u><font face="Helvetica" size="+1"><span style="font-size:18">Pre-synaptic Inhibition</span></font></b></u><b><font face="Helvetica" size="+1"><span style="font-size:18"> (PSI).</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> I used the abbreviation </span></font><b><u><font face="Helvetica" size="+1"><span style="font-size:18">Si</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18"> for </span></font><b><u><font face="Helvetica" size="+1"><span style="font-size:18">Synapse inhibit.</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18"> Note that the polarity of the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">S</span></font></b><b><font face="Helvetica" size="-1"><span style="font-size:12">i </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">diodes (gray) are opposite that of the main diodes (Black). This is one of the reasons for including the current limiting resistor.</span></font></td>
+	<td colspan=39 height=108></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=89 rowspan=1 width=655><font face="Helvetica" size="+1"><span style="font-size:18">To disable an </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">inhibitory </span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">synapse, the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">S</span></font></b><b><font face="Helvetica" size="-1"><span style="font-size:12">i </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">input must be pulled high. On the other hand, to disable an </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Excitatory</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> or </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Resting</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> synapse, its </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">S</span></font></b><b><font face="Helvetica" size="-1"><span style="font-size:12">i </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">input must be pulled low. </span></font></td>
+	<td colspan=38 height=46></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=89 rowspan=1 width=655><font face="Helvetica" size="+1"><span style="font-size:18">Another reason for the current limiting resistor is so that any individual input of the dendrite can receive signals from several of the various synapse' at the same time. The resulting potential on the capacitor will be an average of all of them combined together.</span></font></td>
+	<td colspan=38 height=88></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=87 rowspan=1 width=653><font face="Helvetica" size="+1"><span style="font-size:18">For instance, if a dendrite input receives signals from an </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Exc-synapse</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> and an </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Inh-synapse</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> at the same time, and the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Inh-synapse</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> has a resistor that is twice the value of the resistor in the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Exc-synapse</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">, the resulting effect on that input will be 2/3 of the effect of the Exc-synapse alone. </span></font></td>
+	<td colspan=40 height=90></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=85 rowspan=1 width=651><font face="Helvetica" size="+1"><span style="font-size:18">On the other hand, if two </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Exc-synapse'</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> , having equal size resistors the resulting input will have twice the effect of having only one </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Exc-synapse</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">, innervating, or applying signal to, the input. </span></font></td>
+	<td colspan=42 height=67></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=93 rowspan=1 width=659><font face="Helvetica" size="+1"><span style="font-size:18">So the value of the resistor in the synapse can be changed to alter how the neuron is going to respond to the signal the synapse is delivering to it.</span></font></td>
+	<td colspan=34 height=46></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=14></td>
+</tr>
+<tr valign="top">
+	<td colspan=20 height=56></td>
+	<td align="center" colspan=29 rowspan=1 width=431><b><i><u><font face="Garamond" size="+4"><span style="font-size:48">- Need Input -</span></font></b></i></u></td>
+	<td colspan=78 height=56></td>
+</tr>
+<tr valign="top">
+	<td colspan=73 height=11></td>
+	<td colspan=51 rowspan=2 width=121><font color="#FF0000" size="-2"><span style="font-size:10">Click on Thumb Nail Image to View Full size image.</span></font></td>
+	<td colspan=3 height=11></td>
+</tr>
+<tr valign="top">
+	<td colspan=63 rowspan=3 width=612><font face="Helvetica" size="+1"><span style="font-size:18">Next, let's look at the dendrite portion of the neuron. This is basically a resistor</span></font><b><font face="Helvetica" size="+2"><span style="font-size:24">/</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">capacitor network, that has several weighted inputs for collecting the signals from other neurons, sensors or control circuits. The resulting potentials are then passed to the next part of the circuit, which is the soma.</span></font></td>
+	<td colspan=10 height=16></td>
+	<td colspan=3 height=16></td>
+</tr>
+<tr valign="top">
+	<td colspan=1 height=78></td>
+	<td colspan=62 rowspan=1 width=145 align="center" valign="middle"><a href="Dndrt.gif"><img height=78 width=145 src="Dndrt.gif" border=0 ></a></td>
+	<td colspan=1 height=78></td>
+</tr>
+<tr valign="top">
+	<td colspan=39 height=1></td>
+	<td align="center" colspan=13 rowspan=3 width=43><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 4</span></font></td>
+	<td colspan=12 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=102 height=5></td>
+	<td colspan=12 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=88 rowspan=2 width=654><font face="Helvetica" size="+1"><span style="font-size:18">The dendrite circuit has four primary inputs labeled In-1 through In-4. It also has a fifth input, that is marked D-In. D-in allows for the creation of longer dendrites by adding more input stages to the circuit.</span></font></td>
+	<td colspan=14 height=8></td>
+	<td colspan=12 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=39 height=59></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=7></td>
+</tr>
+<tr valign="top">
+	<td colspan=3 height=130></td>
+	<td colspan=85 rowspan=1 width=651><font face="Helvetica" size="+1"><span style="font-size:18">The basic dendrite circuit has four 1Meg resistors (R1 - R4) and four 1uf capacitors (C1 - C4) that act as individual integrators for each input. The capacitors collect and store the incoming signals. The 10 Meg resistors (R13 - R16) provide the pathway for the resting potential for each of the capacitors. The other 1 Meg resistors (R9 - R12) along with the 2.2 Meg resistors (R5 - R8) are arranged in a manner </span></font><u><font face="Helvetica" size="+1"><span style="font-size:18">similar</span></font></u><font face="Helvetica" size="+1"><span style="font-size:18"> to an R2R network. </span></font></td>
+	<td colspan=39 height=130></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=86 rowspan=1 width=652><font face="Helvetica" size="+1"><span style="font-size:18">An R2R resistor network is sometimes used as a simple digital to analog converter. The inputs would be connected to a latch, which would be used to hold a binary number. A logic 1 (high) on an input line would result in an increased voltage at the output. A logic 0 (low) on an input line would not increase the output potential. </span></font></td>
+	<td colspan=41 height=106></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=85 rowspan=1 width=651><font face="Helvetica" size="+1"><span style="font-size:18">Input #1 has approximately twice the effect on the output potential as input #2, and input #2 has twice the effect of input #3 etc. The resulting output would be a voltage proportional to the binary number on the input latch.</span></font></td>
+	<td colspan=42 height=63></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=9></td>
+</tr>
+<tr valign="top">
+	<td colspan=86 rowspan=1 width=652><font face="Helvetica" size="+1"><span style="font-size:18">The papers on silicon dendrites that I have read do not give a lot of information about component values in the circuits, used by the professional researchers. They would probably be impractical for hobbyist anyway. But it seemed to me that the dendrite circuits looked very similar to the R2R arrangement, so I figured I would try these relationships in value in my design as a starting point. Fortunately it seems to work pretty well.</span></font></td>
+	<td colspan=41 height=128></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=82 rowspan=1 width=648><font face="Helvetica" size="+1"><span style="font-size:18">The result is that the initial effect of an incoming pulse, on In-1 has a greater effect on the potential at the output (</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">D-out</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">), than a comparable pulse on In-4. This is similar to the way the dendrites of a biological neuron function. It is not a perfect copy by any means, but I think it will be close enough to use as a starting point.</span></font></td>
+	<td colspan=45 height=109></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=3 height=64></td>
+	<td colspan=96 rowspan=1 width=662><font face="Helvetica" size="+1"><span style="font-size:18">Of course this R2R network is not receiving input from a latch, but from the circuit's capacitors instead. And the charge on the capacitor will vary with time and depend on the frequency and number of pulses being received.</span></font></td>
+	<td colspan=28 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=95 rowspan=1 width=661><font face="Helvetica" size="+1"><span style="font-size:18">An excitatory (high going) pulse at an input will increase the potential held by that input's capacitor. The result will be a greater potential at D-out. The higher the frequency, and/or the greater the number of pulses received at an input, the larger the increase in the potential on the capacitor.</span></font></td>
+	<td colspan=32 height=87></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=92 rowspan=1 width=658><font face="Helvetica" size="+1"><span style="font-size:18">If the incoming signal is made up of inhibitory (low going) pulses, the potential that appears on the output will be decreased accordingly. </span></font></td>
+	<td colspan=35 height=43></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=88 rowspan=1 width=654><font face="Helvetica" size="+1"><span style="font-size:18">If no signals are coming into the dendrite, the potential on the capacitors will begin to move toward the resting potential, and thus so will the potential that appears on D-out.</span></font></td>
+	<td colspan=39 height=66></td>
+</tr>
+<tr valign="top">
+	<td colspan=89 rowspan=1 width=655><font face="Helvetica" size="+1"><span style="font-size:18">If the signal on the input is from a </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Rp-synapse</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> any charge on that inputs capacitor will move more quickly, toward the neuron's resting potential. If the stored potential is higher than the resting potential, it will be pulled down toward the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. If it is lower, it will be pulled up toward the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. How much closer to the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> the potential on the capacitor will move, depends on how many times and at what frequency the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Rp-synapse</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> is being activated.</span></font></td>
+	<td colspan=38 height=131></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=91 rowspan=1 width=657><font face="Helvetica" size="+1"><span style="font-size:18">Also, if an inhibitory and an excitatory synapse were be connected in parallel. It would then be possible to select whether inhibitory potential; excitatory potential, or no potential at all, would be allowed to pass from a sensor attached to one of the dendrite's inputs.</span></font></td>
+	<td colspan=36 height=85></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=10 height=31></td>
+	<td colspan=21 rowspan=1 width=203><b><i><u><font face="Garamond" size="+2"><span style="font-size:24">Need More Input</span></font></b></i></u></td>
+	<td colspan=96 height=31></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=68 rowspan=1 width=623><font face="Helvetica" size="+1"><span style="font-size:18">As stated earlier, the &quot;D-in&quot; input allows longer dendrites to be constructed. You can add extra input stages, or even another complete dendrite circuit. </span></font></td>
+	<td colspan=59 height=44></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=1 height=85></td>
+	<td colspan=90 rowspan=1 width=656><font face="Helvetica" size="+1"><span style="font-size:18">It is also possible to connect the output of one complete dendrite to any of the primary inputs (1-in through 4-in) of another. Thus creating a root like structure that may be useful for processing complex interactions between different sensory input.</span></font></td>
+	<td colspan=36 height=85></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=97 rowspan=1 width=663><font face="Helvetica" size="+1"><span style="font-size:18">Normally a synapse is not necessary to do this, but one may be used if it is desired for a special purpose. For example, if it is desirable to be able to disable the input from an attached dendrite, a </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Rp-Synapse</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> could be used. The additional dendrite would be connected to the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> input of the synapse.</span></font></td>
+	<td colspan=30 height=89></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=3 height=68></td>
+	<td colspan=93 rowspan=1 width=659><font face="Helvetica" size="+1"><span style="font-size:18">Theoretically, quite large and complex dendrite root structures could be created using these methods. But remember that the farther an input's potential has to travel to reach the soma, the weaker its influence will be.</span></font></td>
+	<td colspan=31 height=68></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=11></td>
+</tr>
+<tr valign="top">
+	<td colspan=5 height=92></td>
+	<td colspan=86 rowspan=1 width=652><font face="Helvetica" size="+1"><span style="font-size:18">If the dendrite is too large, and therefore an input is to far away from the soma, any signals received at that input could become almost inconsequential. However, my experiments seem to imply that the dendrites would have to be very large for this to be a problem.</span></font></td>
+	<td colspan=36 height=92></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=16 height=56></td>
+	<td align="center" colspan=42 rowspan=1 width=519><b><i><u><font face="Garamond" size="+4"><span style="font-size:48">-I Need Soma That -</span></font></b></i></u></td>
+	<td colspan=69 height=56></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=78 height=7></td>
+	<td colspan=48 rowspan=2 width=121><font color="#FF0000" size="-2"><span style="font-size:10">Click on Thumb Nail Image to View Full size image.</span></font></td>
+	<td colspan=1 height=7></td>
+</tr>
+<tr valign="top">
+	<td colspan=4 height=20></td>
+	<td colspan=65 rowspan=2 width=621><font face="Helvetica" size="+1"><span style="font-size:18">Next in line is the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Soma.</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> This is the final point of summation in the neuron. It uses a 1uf capacitors, two 1 Meg (input) resistors, a 2.2 Meg (output) resistor and a 10 Meg (rest) resistor.</span></font></td>
+	<td colspan=9 height=20></td>
+	<td colspan=1 height=20></td>
+</tr>
+<tr valign="top">
+	<td colspan=4 height=46></td>
+	<td colspan=3 height=46></td>
+	<td colspan=54 rowspan=3 width=127 align="center" valign="middle"><a href="Sma.gif"><img height=139 width=127 src="Sma.gif" border=0 ></a></td>
+	<td colspan=1 height=46></td>
+</tr>
+<tr valign="top">
+	<td colspan=72 height=5></td>
+	<td colspan=1 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=72 rowspan=3 width=631><font face="Helvetica" size="+1"><span style="font-size:18">The potential from the dendrite is tied to the soma's primary input (D-in). It passes through resistor R17 (1Meg) to the soma's capacitor (C5). The capacitor is also tied to the resting potential through resistor R18 (10 Meg). The potential that is accumulated on C5 then passes through resistor R20 (2.2 Meg) and out to the axon. </span></font></td>
+	<td colspan=1 height=88></td>
+</tr>
+<tr valign="top">
+	<td colspan=37 height=16></td>
+	<td align="center" colspan=8 rowspan=1 width=39><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 5</span></font></td>
+	<td colspan=10 height=16></td>
+</tr>
+<tr valign="top">
+	<td colspan=55 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=95 rowspan=1 width=661><font face="Helvetica" size="+1"><span style="font-size:18">There is also a synaptic input to the soma. Why you ask? Because; in biological neurons, some synaptic connections are made directly to the soma. Signals that enter the soma, rather than through a dendrite are usually inhibitory, but excitatory input is not unheard of.</span></font></td>
+	<td colspan=32 height=88></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=91 rowspan=1 width=657><font face="Helvetica" size="+1"><span style="font-size:18">Signals that enter here also pass through a 1meg resistor (R19). As with the dendrite input, the synapse' resistor can be used to influence how much effect a signal entering here will have. </span></font></td>
+	<td colspan=36 height=65></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=104 rowspan=1 width=670><font face="Helvetica" size="+1"><span style="font-size:18">Since a signal that enters the synaptic input of the soma is routed more directly to its capacitor, it will carry more weight than the signals that are collected by the dendrite. This makes the </span></font><b><i><font face="Helvetica" size="+1"><span style="font-size:18">Soma's</span></font></b></i><font face="Helvetica" size="+1"><span style="font-size:18"> synaptic input perfect input for use when making cross connections with another neuron to prevent simultaneous triggering of both. A very useful thing when the outputs of the two neurons are being used to control a leg motor or something similar. </span></font></td>
+	<td colspan=23 height=128></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=11></td>
+</tr>
+<tr valign="top">
+	<td colspan=24 height=56></td>
+	<td align="center" colspan=23 rowspan=1 width=390><b><i><u><font face="Garamond" size="+4"><span style="font-size:48">- I Just Nu It -</span></font></b></i></u></td>
+	<td colspan=80 height=56></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=71 rowspan=4 width=629><font face="Helvetica" size="+1"><span style="font-size:18">Up to this point the summation neuron has been pretty much a passive device. The </span></font><b><i><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Axon-Hillock</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">,is where things start getting active. This is the point in the circuit where the output pulses of the neuron are actually produced. </span></font></td>
+	<td colspan=56 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=6 height=27></td>
+	<td colspan=48 rowspan=1 width=121><font color="#FF0000" size="-2"><span style="font-size:10">Click on Thumb Nail Image to View Full size image.</span></font></td>
+	<td colspan=2 height=27></td>
+</tr>
+<tr valign="top">
+	<td colspan=56 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=4 height=39></td>
+	<td colspan=51 rowspan=4 width=124 align="center" valign="middle"><a href="AxnHlck.gif"><img height=98 width=124 src="AxnHlck.gif" border=0 ></a></td>
+	<td colspan=1 height=39></td>
+</tr>
+<tr valign="top">
+	<td colspan=75 height=4></td>
+	<td colspan=1 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=74 rowspan=1 width=633><font face="Helvetica" size="+1"><span style="font-size:18">Biological neurons have one output that produces a series of one type of pulse. These pulses travel along the axon and branch out to other neurons from there.</span></font></td>
+	<td colspan=1 height=49></td>
+	<td colspan=1 height=49></td>
+</tr>
+<tr valign="top">
+	<td colspan=73 rowspan=4 width=632><font face="Helvetica" size="+1"><span style="font-size:18">The type of synapse used at the point that a connection is made to these other neurons will determine whether the effect a pulse will have at any particular connection will be excitatory or inhibitory. </span></font></td>
+	<td colspan=2 height=6></td>
+	<td colspan=1 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=54 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=39 height=16></td>
+	<td align="center" colspan=7 rowspan=1 width=39><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 6</span></font></td>
+	<td colspan=8 height=16></td>
+</tr>
+<tr valign="top">
+	<td colspan=54 height=47></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=95 rowspan=1 width=661><font face="Helvetica" size="+1"><span style="font-size:18">Now if the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Axon-Hillock</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> circuit had only one type of output, it would require the use of extra inverters in some of the synaptic circuits. Thankfully we don't have to worry about that. In fact there are two equal but opposite outputs that are available with this design.</span></font></td>
+	<td colspan=32 height=88></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=93 rowspan=1 width=659><font face="Helvetica" size="+1"><span style="font-size:18">Figure 6 shows a stand-alone </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Axon-Hillock</span></font></b></i></u><b><font face="Helvetica" size="+1"><span style="font-size:18">,</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> circuit that has both inhibitory and excitatory outputs. This is a side benefit of the design and it eliminates the need for using inverting in the synaptic circuit portions.</span></font></td>
+	<td colspan=34 height=71></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=90 rowspan=1 width=656><font face="Helvetica" size="+1"><span style="font-size:18">The </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">inhibitory</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> output produces low going pulses at the same time that the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">excitatory</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> output produces high going pulses. These outputs, are the ones that will be used in the majority of BEAM applications.</span></font></td>
+	<td colspan=37 height=66></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=84 rowspan=1 width=650><font face="Helvetica" size="+1"><span style="font-size:18">There is also an output shown in Blue and marked </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Spike</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">. It is tied to the point where all the key components are connected together. It is here that the neuron's </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Action Potential</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> can be directly viewed with an oscilloscope.</span></font></td>
+	<td colspan=43 height=68></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=78 height=4></td>
+	<td colspan=48 rowspan=2 width=121><font color="#FF0000" size="-2"><span style="font-size:10">Click on Thumb Nail Image to View Full size image.</span></font></td>
+	<td colspan=1 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=73 rowspan=2 width=632><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Action Potential</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> is the term used when referring to the pulses produced by the Axon-Hillock and Axons of biological neurons. Since I wanted this circuit to behave as much like its biological counterpart as possible, I tried to make the pulse created at the spike point of this circuit look as much like the action potential of a biological neuron as I could.</span></font></td>
+	<td colspan=5 height=23></td>
+	<td colspan=1 height=23></td>
+</tr>
+<tr valign="top">
+	<td colspan=3 height=82></td>
+	<td colspan=50 rowspan=5 width=123 align="center" valign="middle"><a href="Bio_AP.gif"><img height=119 width=123 src="Bio_AP.gif" border=0 ></a></td>
+	<td colspan=1 height=82></td>
+</tr>
+<tr valign="top">
+	<td colspan=76 height=2></td>
+	<td colspan=1 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=14 height=23></td>
+	<td colspan=47 rowspan=1 width=573><font face="Helvetica" size="+1"><span style="font-size:18">Figure 7 is an illustration of the action potential of a biological neuron. </span></font></td>
+	<td colspan=15 height=23></td>
+	<td colspan=1 height=23></td>
+</tr>
+<tr valign="top">
+	<td colspan=76 height=3></td>
+	<td colspan=1 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=14 height=9></td>
+	<td colspan=43 rowspan=3 width=551><font face="Helvetica" size="+1"><span style="font-size:18">Figure 8 shows the waveform produced by the summation Neuron.</span></font></td>
+	<td colspan=19 height=9></td>
+	<td colspan=1 height=9></td>
+</tr>
+<tr valign="top">
+	<td colspan=14 height=1></td>
+	<td colspan=70 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=14 height=13></td>
+	<td colspan=50 height=13></td>
+	<td colspan=13 rowspan=1 width=49><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 7</span></font></td>
+	<td colspan=7 height=13></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=30 height=1></td>
+	<td colspan=9 rowspan=2 width=170><font face="Helvetica" size="+1"><span style="font-size:18"> What do you think ?</span></font></td>
+	<td colspan=88 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=30 height=22></td>
+	<td colspan=39 height=22></td>
+	<td colspan=48 rowspan=3 width=121><font color="#FF0000" size="-2"><span style="font-size:10">Click on Thumb Nail Image to View Full size image.</span></font></td>
+	<td colspan=1 height=22></td>
+</tr>
+<tr valign="top">
+	<td colspan=78 height=4></td>
+	<td colspan=1 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=72 rowspan=2 width=631><font face="Helvetica" size="+1"><span style="font-size:18">You'll note that the width of the action potential created by the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Ns</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> is about 100 times the width of the action potential of the biological neuron. This seemed to be a good compromise between nature and BEAM. If you would prefer to have the action potential width be closer to either, I would recommend changing the capacitors' values rather than the resistors' values. Capacitor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C7</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> should be about half the value of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">.</span></font></td>
+	<td colspan=6 height=1></td>
+	<td colspan=1 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=3 height=125></td>
+	<td colspan=51 rowspan=2 width=124 align="center" valign="middle"><a href="BEAM_AP.gif"><img height=133 width=124 src="BEAM_AP.gif" border=0 ></a></td>
+	<td colspan=1 height=125></td>
+</tr>
+<tr valign="top">
+	<td colspan=71 rowspan=4 width=629><font face="Helvetica" size="+1"><span style="font-size:18">Not only are there fewer components to change my experimentation show that the over all shape of the wave form is less effected this way.</span></font></td>
+	<td colspan=4 height=8></td>
+	<td colspan=1 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=56 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=36 height=13></td>
+	<td colspan=11 rowspan=1 width=42><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 8</span></font></td>
+	<td colspan=9 height=13></td>
+</tr>
+<tr valign="top">
+	<td colspan=56 height=21></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=10></td>
+</tr>
+<tr valign="top">
+	<td colspan=3 height=31></td>
+	<td colspan=30 rowspan=1 width=218><b><i><u><font face="Garamond" size="+2"><span style="font-size:24">Back to the Action</span></font></b></i></u></td>
+	<td colspan=94 height=31></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=4 height=44></td>
+	<td colspan=89 rowspan=1 width=655><font face="Helvetica" size="+1"><span style="font-size:18">The potential coming in from the soma passes through </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">D1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> bypassing resistor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R22 </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">(2.2meg)</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">, </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">and begins to charge capacitor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> (.022uf). </span></font></td>
+	<td colspan=34 height=44></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=102 rowspan=1 width=668><font face="Helvetica" size="+1"><span style="font-size:18">When the charge on </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> reaches the positive going threshold of inverter </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">, the output of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> will go low. The low on the output of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> becomes the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Inhibitory output</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> of the circuit.</span></font></td>
+	<td colspan=25 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=92 rowspan=1 width=658><font face="Helvetica" size="+1"><span style="font-size:18">The output of inverter </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> is also fed to the input of inverter </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I2</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> causing </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I2's </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">output of to go high. This high output on </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I2 </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">becomes the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Excitatory output</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> of the circuit. </span></font></td>
+	<td colspan=35 height=46></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=90 rowspan=1 width=656><font face="Helvetica" size="+1"><span style="font-size:18">The high on the output of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I2</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> by-passes </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R23</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> through </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">D3</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> to reach </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C7</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C7</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> (.01uf) then allows a high pulse to pass through to </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> where it drives the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Action Potential</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> sharply higher. </span></font></td>
+	<td colspan=37 height=65></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=95 rowspan=1 width=661><font face="Helvetica" size="+1"><span style="font-size:18">While this is happening, the low on the output of inverter I1 also passes through feedback diode </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">D2</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> and resistor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R22</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> (2meg) to the spike junction where it begins to discharge </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. During the discharge period, the potential from the soma is prevented from reaching </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6 </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">due to the low at the point where </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">D1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">, </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">D2 </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">and</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18"> R22 </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">are tied together. This is similar to what in biological neurons is called the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Absolute Refractory Period</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> (</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">ARP</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">). When the charge on </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> drops below the low going threshold of inverter </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">, the output of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> returns to a high state. </span></font></td>
+	<td colspan=32 height=148></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=95 rowspan=1 width=661><font face="Helvetica" size="+1"><span style="font-size:18">This causes the output of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I2</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> to go low. This time the output of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I2</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> passes through </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R23</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> before reaching </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C7</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. In the schematic R23 is shown as being 10 meg, but I'm still&nbsp; experimenting with values between 2meg and 10meg. This results in a reduced low pulse passing through </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C7</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> to </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> driving the charge on </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> lower than the resting potential. While the charge on the capacitor remains below the </span></font><b><i><font face="Helvetica" size="+1"><span style="font-size:18">Resting</span></font></b></i><font face="Helvetica" size="+1"><span style="font-size:18"> </span></font><b><i><font face="Helvetica" size="+1"><span style="font-size:18">Potential</span></font></b></i><font face="Helvetica" size="+1"><span style="font-size:18"> it will take a higher level of input from the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Soma</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> to produce a pulse as quickly as it would if the charge on </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> was at the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Rp</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. This is quite similar to the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Relative Refractory Period</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> (</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">RFP</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">) in biological neurons. </span></font></td>
+	<td colspan=32 height=170></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=91 rowspan=1 width=657><font face="Helvetica" size="+1"><span style="font-size:18">If&nbsp; the Soma is not feeding excitatory or inhibitory potential to the </span></font><b><i><font face="Helvetica" size="+1"><span style="font-size:18">Axon-Hillock</span></font></b></i><font face="Helvetica" size="+1"><span style="font-size:18">, resistor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R21</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> (10meg) will allow the charge on </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> to return to the resting potential.</span></font></td>
+	<td colspan=36 height=47></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=93 rowspan=1 width=659><b><font face="Helvetica" size="+1"><span style="font-size:18">D2</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> and the values of</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18"> R22</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> and </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6,</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> with some interaction with </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C7</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">, fix the width of the pulses produced by the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Axon Hillock</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. With the values listed, and using a </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">74HCT14</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> as the inverter chip, the width of the pulses is just under 100 milliseconds wide.</span></font></td>
+	<td colspan=34 height=84></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=91 rowspan=1 width=657><b><font face="Helvetica" size="+1"><span style="font-size:18">D1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">, the value of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">, and the potential coming from the soma determine the number and frequency of the pulses that will be produced. </span></font></td>
+	<td colspan=36 height=47></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=88 rowspan=1 width=654><font face="Helvetica" size="+1"><span style="font-size:18">In experimenting with both the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">74</span></font></b><b><u><font face="Helvetica" size="+1"><span style="font-size:18">HC</span></font></b></u><b><font face="Helvetica" size="+1"><span style="font-size:18">14</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> and the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">74</span></font></b><b><u><font face="Helvetica" size="+1"><span style="font-size:18">HCT</span></font></b></u><b><font face="Helvetica" size="+1"><span style="font-size:18">14</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> I have found that the thresholds of the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">74</span></font></b><b><u><font face="Helvetica" size="+1"><span style="font-size:18">HCT</span></font></b></u><b><font face="Helvetica" size="+1"><span style="font-size:18">14</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> let the circuit respond to smaller changes in the incoming signals and therefore produces better over all results. </span></font></td>
+	<td colspan=39 height=65></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=93 rowspan=1 width=659><font face="Helvetica" size="+1"><span style="font-size:18">The use of a variable frequency with fixed width pulses, to encode information, is called </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Pulse Frequency Coding</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> (</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">PFC</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">). It is a form of </span></font></td>
+	<td colspan=34 height=45></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=97 rowspan=1 width=663><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Pulse Width Modulation</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> and so can also be used to control the speed of motors, the brightness of LEDs or produce sound. </span></font></td>
+	<td colspan=30 height=45></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=21 height=55></td>
+	<td colspan=27 rowspan=1 width=405><b><i><u><font face="Garamond" size="+4"><span style="font-size:48">- And Finally... ? -</span></font></b></i></u></td>
+	<td colspan=79 height=55></td>
+</tr>
+<tr valign="top">
+	<td colspan=91 rowspan=1 width=657><font face="Helvetica" size="+1"><span style="font-size:18">Last but not least, we come to the axon. It may not be needed for many applications, but it makes an excellent tapped delay line for use in the sequencing of actions and behaviors. In biological neurons it carries signals from the axon of one neuron to the dendrite or soma of other neurons, or to muscles, and/or glands.</span></font></td>
+	<td colspan=36 height=90></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=87 rowspan=1 width=653><font face="Helvetica" size="+1"><span style="font-size:18">It does not act like piece of wire though. In fact what happens is more like the fuse on a firecracker. An ignition at the beginning of the fuse causes the chemicals at that point to begin to burn. They in turn ignite the chemicals that are adjacent to them and then die out. The process continues on down the length of the fuse. When this process reaches the firecracker's body, it ignites the chemicals therein and, BOOM!</span></font></td>
+	<td colspan=40 height=127></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=91 rowspan=1 width=657><font face="Helvetica" size="+1"><span style="font-size:18">A similar thing happens to the pulse created at the Axon-Hillock. As it rises, and falls, it causes a duplicate pulse to begin to rise and fall next to it. This process is repeated again and again as the pulse propagates down the length of the axon until it reaches a neuron, gland or muscle and then </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">... </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">Well, you get the picture.</span></font></td>
+	<td colspan=36 height=87></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=91 rowspan=1 width=657><font face="Helvetica" size="+1"><span style="font-size:18">In the axon of the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Summation Neuron</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">, individual pulse circuits are interconnected end to end in a chain. This chain can be as long or short as need dictates. Also, other chains can be tapped off anywhere along the main chain if useful.</span></font></td>
+	<td colspan=36 height=86></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=97 rowspan=1 width=663><font face="Helvetica" size="+1"><span style="font-size:18">One possible use for this might be to produce the appropriate sequencing needed for a multi-legged robot. Especially in robots which have two or more motors in each leg.</span></font></td>
+	<td colspan=30 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=91 rowspan=1 width=657><font face="Helvetica" size="+1"><span style="font-size:18">Originally I planned on using a chain of </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">nervous neurons</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> (</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Nv's</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">). However, some recent posts to the BEAM group convinced me that there was another way to do this. Figure 9 shows a modification of the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Axon Hillock </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">circuit. </span></font></td>
+	<td colspan=36 height=70></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=9></td>
+</tr>
+<tr valign="top">
+	<td colspan=2 height=1></td>
+	<td colspan=32 rowspan=4 width=239><b><i><u><font face="Garamond" size="+2"><span style="font-size:24">On The Chain Gang</span></font></b></i></u></td>
+	<td colspan=93 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=2 height=27></td>
+	<td colspan=19 height=27></td>
+	<td colspan=60 rowspan=1 width=121><font color="#FF0000" size="-2"><span style="font-size:10">Click on Thumb Nail Image to View Full size image.</span></font></td>
+	<td colspan=14 height=27></td>
+</tr>
+<tr valign="top">
+	<td colspan=2 height=1></td>
+	<td colspan=93 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=2 height=2></td>
+	<td colspan=12 height=2></td>
+	<td colspan=80 rowspan=3 width=264 align="center" valign="middle"><a href="AxnChn.gif"><img height=94 width=264 src="AxnChn.gif" border=0 ></a></td>
+	<td colspan=1 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=46 height=1></td>
+	<td colspan=1 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=44 rowspan=2 width=484><font face="Helvetica" size="+1"><span style="font-size:18">D1 allows only positive potential to enter. Unlike in the stand-alone </span></font><b><u><font face="Helvetica" size="+1"><span style="font-size:18">Axon Hillock</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18">, the potential coming in from the soma does not have to bypass anything. Instead it is connected directly to, and begins to charge capacitor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> (.022uf).&nbsp; </span></font></td>
+	<td colspan=2 height=91></td>
+	<td colspan=1 height=91></td>
+</tr>
+<tr valign="top">
+	<td colspan=22 height=14></td>
+	<td align="center" colspan=27 rowspan=2 width=39><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 9</span></font></td>
+	<td colspan=34 height=14></td>
+</tr>
+<tr valign="top">
+	<td colspan=66 height=2></td>
+	<td colspan=34 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=106 rowspan=1 width=675><font face="Helvetica" size="+1"><span style="font-size:18">As with the </span></font><b><u><font face="Helvetica" size="+1"><span style="font-size:18">Axon Hillock</span></font></b></u><font face="Helvetica" size="+1"><span style="font-size:18">, when the charge on </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> reaches the positive going threshold of inverter </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">, the output of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> will go low. This low on the output of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> becomes the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Inhibitory output</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> of the circuit.</span></font></td>
+	<td colspan=21 height=65></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=2></td>
+</tr>
+<tr valign="top">
+	<td colspan=101 rowspan=1 width=667><font face="Helvetica" size="+1"><span style="font-size:18">The low on the output of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> also pulls </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I2</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">'s input low which causes </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I2</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">'s output to go high. This of course becomes the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Excitatory output</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">. The excitatory output also passes through resistor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R24 </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">on to the next stage. </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R24</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> determines the pulse width. The schematic shows it as being 10 meg but I am experimenting with values down to 5meg. </span></font></td>
+	<td colspan=26 height=105></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=98 rowspan=1 width=664><b><font face="Helvetica" size="+1"><span style="font-size:18">D1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> of the next stage allows only the high state from the output to enter. This begins charging capacitor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">, and the&nbsp; process starts all over in that stage.</span></font></td>
+	<td colspan=29 height=43></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=1 height=126></td>
+	<td colspan=97 rowspan=1 width=663><font face="Helvetica" size="+1"><span style="font-size:18">When the charge on </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> of this next stage reaches the positive going threshold of its </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> inverter, the resulting low on inhibitory output of that stage is also passes back to the previous axon stage as shown in </span></font><font color="#0000FF" face="Helvetica" size="+1"><span style="font-size:18">Blue</span></font><font face="Helvetica" size="+1"><span style="font-size:18">. It enters through the previous stage's reset input and then passes through feedback diode </span></font><b><font color="#0000FF" face="Helvetica" size="+1"><span style="font-size:18">D4</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. This immediately discharges capacitor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> and resets that stage. The process is repeated stage by stage to the end of the chain.</span></font></td>
+	<td colspan=29 height=126></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=96 rowspan=1 width=662><font face="Helvetica" size="+1"><span style="font-size:18">The rest of the circuit functions just as it does in the axon hillock. In fact the last stage is reset in the same manner as the axon hillock. The components shown in </span></font><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Red (</span></font><b><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">D1</span></font></b><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">, </span></font><b><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">D2</span></font></b><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18"> and </span></font><b><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">R22</span></font></b><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">)</span></font><font face="Helvetica" size="+1"><span style="font-size:18"> perform the same function that they do in the stand-alone </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Axon Hillock</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. </span></font></td>
+	<td colspan=31 height=84></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=14></td>
+</tr>
+<tr valign="top">
+	<td colspan=9 height=31></td>
+	<td colspan=19 rowspan=1 width=170><b><i><u><font face="Garamond" size="+2"><span style="font-size:24">Branching out</span></font></b></i></u></td>
+	<td colspan=99 height=31></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=12></td>
+</tr>
+<tr valign="top">
+	<td colspan=96 rowspan=1 width=662><font face="Helvetica" size="+1"><span style="font-size:18">The axon of a biological neuron can branch out and travel to several different neurons. This can be done with the axon portion of the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Ns</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> as well. There is a small problem that has to be dealt with though.</span></font></td>
+	<td colspan=31 height=65></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=103 rowspan=1 width=669><font face="Helvetica" size="+1"><span style="font-size:18">The problem is that with two or more chains branching off of the output of a particular stage, you end up with two or more reset signals to deal with. This is a problem due to the issue of component tolerances. </span></font></td>
+	<td colspan=24 height=65></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=105 rowspan=1 width=672><font face="Helvetica" size="+1"><span style="font-size:18">What can happen is that one of the branches may reset the prior stage before another has been triggered, and the branch that has not been triggered will not produce pulses. The answer to this problem turns out to be quite simple.</span></font></td>
+	<td colspan=22 height=63></td>
+</tr>
+<tr valign="top">
+	<td colspan=77 height=6></td>
+	<td colspan=48 rowspan=2 width=121><font color="#FF0000" size="-2"><span style="font-size:10">Click on Thumb Nail Image to View Full size image.</span></font></td>
+	<td colspan=2 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=76 rowspan=5 width=635><font face="Helvetica" size="+1"><span style="font-size:18">As shown in figure 10, the inhibitory output of the first stage of the branches is not used to reset the previous stage. Instead, a special reset arrangement is used (Shown in red). The low states, present on the excitatory output when the axons have not been triggered, are passed through the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">D4</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> diodes to the input of inverter </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I3</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. Resistor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R25</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> (1meg) is also connected between the input of I3 and the positive side of the power supply. </span></font></td>
+	<td colspan=1 height=21></td>
+	<td colspan=2 height=21></td>
+</tr>
+<tr valign="top">
+	<td colspan=51 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=3 height=84></td>
+	<td colspan=47 rowspan=1 width=118 align="center" valign="middle"><a href="AxnTr.gif"><img height=84 width=118 src="AxnTr.gif" border=0 ></a></td>
+	<td colspan=1 height=84></td>
+</tr>
+<tr valign="top">
+	<td colspan=31 height=16></td>
+	<td colspan=14 rowspan=1 width=53><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 10</span></font></td>
+	<td colspan=6 height=16></td>
+</tr>
+<tr valign="top">
+	<td colspan=51 height=9></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=7></td>
+</tr>
+<tr valign="top">
+	<td colspan=100 rowspan=1 width=666><font face="Helvetica" size="+1"><span style="font-size:18">When the excitatory output of the first stage of </span></font><u><font face="Helvetica" size="+1"><span style="font-size:18">each</span></font></u><font face="Helvetica" size="+1"><span style="font-size:18"> of the connected branches goes high, the input of </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">I3</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> will no longer be held low. Resistor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R25</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> can then pull the input high. This causes the output of I3 to go low. This low passes through </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">D5</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> and discharges </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C6 </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">of the stage being branched from, thus resetting that stage.</span></font></td>
+	<td colspan=27 height=84></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=95 rowspan=1 width=661><font face="Helvetica" size="+1"><span style="font-size:18">Well that about covers the main circuit design and concepts that I'm working with. It is an interesting project but since it may be more involved than some people may want to deal with, I thought I'd include a little bit simpler version of the circuit.</span></font></td>
+	<td colspan=32 height=67></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=13></td>
+</tr>
+<tr valign="top">
+	<td colspan=12 height=55></td>
+	<td align="center" colspan=38 rowspan=1 width=498><b><i><u><font face="Garamond" size="+4"><span style="font-size:48">-Give Us A K.I.S.S.-</span></font></b></i></u></td>
+	<td colspan=77 height=55></td>
+</tr>
+<tr valign="top">
+	<td colspan=32 height=16></td>
+	<td align="center" colspan=6 rowspan=1 width=124><font face="Helvetica" size="-2"><span style="font-size:10">Keep It Simple Stupid</span></font></td>
+	<td colspan=89 height=16></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=66 rowspan=1 width=620><font face="Helvetica" size="+1"><span style="font-size:18">Figure 11 shows the schematic of the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Sim-Sum Neuron</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> (</span></font><b><u><font face="Helvetica" size="+1"><span style="font-size:18">S</span></font></b></u><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">sn</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">). The components shown in </span></font><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">RED</span></font><font face="Helvetica" size="+1"><span style="font-size:18">  will make the circuit behave a little bit more like a biological neuron, but can be left out to make&nbsp; the circuit even simpler.</span></font></td>
+	<td colspan=61 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=78 height=6></td>
+	<td colspan=48 rowspan=2 width=121><font color="#FF0000" size="-2"><span style="font-size:10">Click on Thumb Nail Image to View Full size image.</span></font></td>
+	<td colspan=1 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=67 rowspan=4 width=621><font face="Helvetica" size="+1"><span style="font-size:18">The </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Ssn</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> is a variation of Wilf's </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Nutron</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> - </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">majority logic neuron</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18">. The main difference is the use of feed back from the output of the inverter. It causes the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Ssn </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">to produce a series of pulses as with the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Summation Neuron</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> rather than a steady low output when triggered as with the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Nutron</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">.</span></font></td>
+	<td colspan=11 height=21></td>
+	<td colspan=1 height=21></td>
+</tr>
+<tr valign="top">
+	<td colspan=3 height=63></td>
+	<td colspan=56 rowspan=1 width=132 align="center" valign="middle"><a href="SSN.gif"><img height=63 width=132 src="SSN.gif" border=0 ></a></td>
+	<td colspan=1 height=63></td>
+</tr>
+<tr valign="top">
+	<td colspan=60 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=18 height=1></td>
+	<td colspan=37 rowspan=3 width=97><font color="#0000FF" face="Helvetica" size="-2"><span style="font-size:10">Figure 11 Figure 12</span></font></td>
+	<td colspan=5 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=85 height=4></td>
+	<td colspan=5 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=85 rowspan=2 width=651><font face="Helvetica" size="+1"><span style="font-size:18">The dendrite and soma of the Sim-Sum are combined into one and use only one capacitor (</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">) for the summing (or integration) of the signals which arrive at the inputs. The value of the capacitor shown is 1uf, but could be larger or smaller to serve your purpose. </span></font></td>
+	<td colspan=5 height=9></td>
+</tr>
+<tr valign="top">
+	<td colspan=42 height=78></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=92 rowspan=1 width=658><font face="Helvetica" size="+1"><span style="font-size:18">The input labeled </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">In -5 </span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">represents the fact that you can add, as many inputs to the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Ssn</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> as you need. The schematic also shows the inputs marked In-1 through In-5 as having 1Meg resistors (</span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R1-R5</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">). </span></font></td>
+	<td colspan=35 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=104 rowspan=1 width=670><font face="Helvetica" size="+1"><span style="font-size:18">Identical signals on these inputs will have an equal effect on the potential that </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> holds. If you want an input to have a greater or lesser effect than another input, the resistor values can be altered. A higher resistance would cause signals entering at that input to have a smaller effect and a smaller resistance would result in a signal having a larger effect.</span></font></td>
+	<td colspan=23 height=107></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=91 rowspan=1 width=657><font face="Helvetica" size="+1"><span style="font-size:18">The Resting Potential can also be incorporated by tying </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R6</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> (10 Meg) between capacitor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C1.</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> This allows the capacitor to return to the resting potential if there are no pulses being received at any of the inputs. </span></font></td>
+	<td colspan=36 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=87 rowspan=1 width=653><font face="Helvetica" size="+1"><span style="font-size:18">Any charge that does collect on </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">C1</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> passes through resistor </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">R7</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> (2.2 meg) and out to the </span></font><b><i><u><font face="Helvetica" size="+1"><span style="font-size:18">Axon-Hillock</span></font></b></i></u><font face="Helvetica" size="+1"><span style="font-size:18"> segment of the circuit.</span></font></td>
+	<td colspan=40 height=42></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=29></td>
+</tr>
+<tr valign="top">
+	<td colspan=110 rowspan=1 width=679><font face="Helvetica" size="+1"><span style="font-size:18">The </span></font><b><i><font face="Helvetica" size="+1"><span style="font-size:18">Axon-Hillock</span></font></b></i><font face="Helvetica" size="+1"><span style="font-size:18"> circuitry functions more or less just as it does in the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Summation Neuron</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. Depending on whether or not you use or leave out the components shown in </span></font><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">Red</span></font><font face="Helvetica" size="+1"><span style="font-size:18"> of course. </span></font></td>
+	<td colspan=17 height=65></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=92 rowspan=1 width=658><font face="Helvetica" size="+1"><span style="font-size:18">As shown in figure 12, </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Nv'</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">s, shown in </span></font><font color="#0000FF" face="Helvetica" size="+1"><span style="font-size:18">Blue</span></font><font face="Helvetica" size="+1"><span style="font-size:18">, can be used for the axon. Branching can also be done and actually is much simpler with </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Nv'</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">s then it is with the axon portion of the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Summation Neuron</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18">. Just attach the input of the first </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Nv</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> of the branch, to the output of the Nv at the point the where a branch is desired. The inverters shown in </span></font><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">RED</span></font><font face="Helvetica" size="+1"><span style="font-size:18">, can be used to provide excitatory output if needed.</span></font></td>
+	<td colspan=35 height=108></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=5></td>
+</tr>
+<tr valign="top">
+	<td colspan=93 rowspan=1 width=659><font face="Helvetica" size="+1"><span style="font-size:18">The </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Sim-Sum Neuron</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> works okay, but the </span></font><b><font face="Helvetica" size="+1"><span style="font-size:18">Summation Neuron</span></font></b><font face="Helvetica" size="+1"><span style="font-size:18"> will behave more, though not exactly by any means, like a biological neuron. I'm still experimenting with it, and I haven't decided if the extra complexity is worth it yet. But personally, I tend to think it will be.</span></font></td>
+	<td colspan=34 height=85></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=10></td>
+</tr>
+<tr valign="top">
+	<td colspan=25 height=56></td>
+	<td colspan=16 rowspan=1 width=336><b><i><u><font face="Garamond" size="+4"><span style="font-size:48">In Conclusion</span></font></b></i></u></td>
+	<td colspan=86 height=56></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=10></td>
+</tr>
+<tr valign="top">
+	<td colspan=90 rowspan=1 width=656><font face="Helvetica" size="+1"><span style="font-size:18">Let me say that in no way do I consider the summation neuron a finished work. In fact I will be continuing to experiment with different values for the various capacitors and resistors, and circuit arrangements, as well as possible different types of inhibitory and excitatory input methods. </span></font></td>
+	<td colspan=37 height=85></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=7></td>
+</tr>
+<tr valign="top">
+	<td colspan=94 rowspan=1 width=660><font face="Helvetica" size="+1"><span style="font-size:18">I also plan to experiment with the effect of feedback to the dendrites from the circuit's own excitatory and inhibitory outputs as well as from various stages of the axon.</span></font></td>
+	<td colspan=33 height=63></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=104 rowspan=1 width=670><font face="Helvetica" size="+1"><span style="font-size:18">I hope to try using variations of the axon hillock with an assortment of sensors in an attempt to create receptor neurons with behavior similar to their biological counterparts.</span></font></td>
+	<td colspan=23 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=95 rowspan=1 width=661><font face="Helvetica" size="+1"><span style="font-size:18">I Intend to write some follow up articles sharing the data I collect while testing the summation neuron along with a few more images of the action potential produced by it, as observed with an oscilloscope. </span></font></td>
+	<td colspan=32 height=68></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=96 rowspan=1 width=662><font face="Helvetica" size="+1"><span style="font-size:18">Amongst other thing I plan for these articles to&nbsp; compare my collected data with the characteristics of biological neurons and give examples of useful modifications and applications for the Summation Neuron as well as its parts. </span></font></td>
+	<td colspan=31 height=63></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=36 height=10></td>
+	<td colspan=6 rowspan=8 width=201 align="center" valign="middle"><a href="http://www.bachfaq.org/sdg.html"><img height=121 width=201 src="SDG1.gif" border=0 ></a></td>
+	<td colspan=85 height=10></td>
+</tr>
+<tr valign="top">
+	<td colspan=11 height=24></td>
+	<td colspan=15 rowspan=1 width=120><font face="Helvetica" size="+1"><span style="font-size:18">Wish me luck.</span></font></td>
+	<td colspan=10 height=24></td>
+	<td colspan=85 height=24></td>
+</tr>
+<tr valign="top">
+	<td colspan=36 height=6></td>
+	<td colspan=85 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=23 height=24></td>
+	<td colspan=5 rowspan=1 width=78><font face="Helvetica" size="+1"><span style="font-size:18">So long,</span></font></td>
+	<td colspan=8 height=24></td>
+	<td colspan=85 height=24></td>
+</tr>
+<tr valign="top">
+	<td colspan=36 height=8></td>
+	<td colspan=85 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=27 height=24></td>
+	<td colspan=8 rowspan=1 width=95><font face="Helvetica" size="+1"><span style="font-size:18">Droidmakr</span></font></td>
+	<td colspan=1 height=24></td>
+	<td colspan=85 height=24></td>
+</tr>
+<tr valign="top">
+	<td colspan=36 height=4></td>
+	<td colspan=85 height=4></td>
+</tr>
+<tr valign="top">
+	<td colspan=36 height=21></td>
+	<td colspan=1 height=21></td>
+	<td colspan=20 rowspan=2 width=135><font face="Helvetica" size="+1"><span style="font-size:18">Nov - 4 - 2000</span></font></td>
+	<td colspan=64 height=21></td>
+</tr>
+<tr valign="top">
+	<td colspan=43 height=3></td>
+	<td colspan=64 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=5 height=64></td>
+	<td colspan=78 rowspan=1 width=644><b><i><u><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">NOTE:</span></font></b></i></u><i><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18">  </span></font></i><font color="#FF0000" face="Helvetica" size="+1"><span style="font-size:18"> In a recent post to the BEAM eGroup, Wilf suggested that some diodes (e.g., 1N4148) may not work well with the HCT family. If the circuit does not function properly for you, try changing the diodes with a different type. </span></font></td>
+	<td colspan=44 height=64></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=2 height=31></td>
+	<td colspan=35 rowspan=1 width=327><b><i><u><font face="Helvetica" size="+2"><span style="font-size:24">Credit to who credit is due:</span></font></b></i></u></td>
+	<td colspan=90 height=31></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=6></td>
+</tr>
+<tr valign="top">
+	<td colspan=8 height=18></td>
+	<td colspan=37 rowspan=1 width=480><font face="Helvetica" size="-1"><span style="font-size:12">The design and configuration of the circuit are an adaptation of the work of several men.</span></font></td>
+	<td colspan=82 height=18></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=3></td>
+</tr>
+<tr valign="top">
+	<td colspan=5 height=17></td>
+	<td colspan=42 rowspan=1 width=496><font face="Helvetica" size="-1"><span style="font-size:12">The layout of the Axon Hillock and axon are based on the work of </span></font><a href="http://citeseer.nj.nec.com/163659.html"><b><font face="Helvetica" size="-1"><span style="font-size:12">Carver Mead</span></font></b></a><font face="Helvetica" size="-1"><span style="font-size:12">,</span></font></td>
+	<td colspan=80 height=17></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=5 height=18></td>
+	<td colspan=47 rowspan=1 width=554><font face="Helvetica" size="-1"><span style="font-size:12">The layout of the dendrite is based on the work of </span></font><a href="http://www.eecis.udel.edu/~elias/postscript_papers.html"><b><font face="Helvetica" size="-1"><span style="font-size:12">John G Elias</span></font></b></a><a href="http://www.eecis.udel.edu/~elias/postscript_papers.html"><font face="Helvetica" size="-1"><span style="font-size:12">, </span></font></a><a href="http://www.eecis.udel.edu/~elias/postscript_papers.html"><b><font face="Helvetica" size="-1"><span style="font-size:12">W. Westerman</span></font></b></a><a href="http://www.eecis.udel.edu/~elias/postscript_papers.html"><font face="Helvetica" size="-1"><span style="font-size:12">, </span></font></a><a href="http://www.eecis.udel.edu/~elias/postscript_papers.html"><b><font face="Helvetica" size="-1"><span style="font-size:12">D.P. Northmore</span></font></b></a></td>
+	<td colspan=75 height=18></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=13></td>
+</tr>
+<tr valign="top">
+	<td colspan=5 height=18></td>
+	<td colspan=49 rowspan=1 width=563><font face="Helvetica" size="-1"><span style="font-size:12">The techniques used to adapt the work mentioned above are based on the work of </span></font><b><font face="Helvetica" size="-1"><span style="font-size:12">Mark Tilden</span></font></b><font face="Helvetica" size="-1"><span style="font-size:12">. </span></font></td>
+	<td colspan=73 height=18></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=10></td>
+</tr>
+<tr valign="top">
+	<td colspan=5 height=36></td>
+	<td colspan=55 rowspan=1 width=588><font face="Helvetica" size="-1"><span style="font-size:12">I have borrowed heavily from the work of these people, and I am grateful to them for sharing so much of their work on the Internet. </span></font></td>
+	<td colspan=67 height=36></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=10></td>
+</tr>
+<tr valign="top">
+	<td colspan=4 height=33></td>
+	<td colspan=76 rowspan=1 width=638><font face="Helvetica" size="-1"><span style="font-size:12">The book &quot;</span></font><b><i><u><font face="Helvetica" size="-1"><span style="font-size:12">The Brains Of Men And Machines&quot;</span></font></b></i></u><font face="Helvetica" size="-1"><span style="font-size:12"> by </span></font><b><font face="Helvetica" size="-1"><span style="font-size:12">Ernest W. Kent</span></font></b><font face="Helvetica" size="-1"><span style="font-size:12">, published by McGraw Hill in 1981 was the original inspiration for building a neuron circuit was. </span></font></td>
+	<td colspan=47 height=33></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=8></td>
+</tr>
+<tr valign="top">
+	<td colspan=4 height=18></td>
+	<td colspan=100 rowspan=1 width=666><font face="Helvetica" size="-1"><span style="font-size:12">The book &quot;</span></font><b><i><u><font face="Helvetica" size="-1"><span style="font-size:12">Brains, Behavior And&nbsp; Robotics&quot;</span></font></b></i></u><font face="Helvetica" size="-1"><span style="font-size:12">; By </span></font><b><font face="Helvetica" size="-1"><span style="font-size:12">James S. Albus</span></font></b><font face="Helvetica" size="-1"><span style="font-size:12">, published by McGraw Hill in 1981 </span></font></td>
+	<td colspan=23 height=18></td>
+</tr>
+<tr valign="top">
+	<td colspan=6 height=38></td>
+	<td colspan=75 rowspan=1 width=637><font face="Helvetica" size="-1"><span style="font-size:12">was also influential in my desire to build a robot that is controlled by a circuit that functions in a manner similar to a biological nervous system.</span></font></td>
+	<td colspan=46 height=38></td>
+</tr>
+<tr valign="top">
+	<td colspan=127 height=1></td>
+</tr>
+<tr valign="top">
+	<td colspan=7 height=17></td>
+	<td colspan=33 rowspan=1 width=393><font face="Helvetica" size="-1"><span style="font-size:12">Both of these books are still listed on Amazon .com if you'er interested.</span></font></td>
+	<td colspan=87 height=17></td>
+</tr>
+</table>
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --></object></layer></div></span></style></noscript></table></script></applet><script language="JavaScript" src="http://us.i1.yimg.com/us.yimg.com/i/mc/mc.js"></script><script language="JavaScript" src="http://geocities.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.geocities.yahoo.com/visit.gif?us1198708267" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001074&t=1198708267&f=us-w86" ALT=1 WIDTH=1 HEIGHT=1>

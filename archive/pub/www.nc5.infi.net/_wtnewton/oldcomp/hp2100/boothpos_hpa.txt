@@ -1,0 +1,224 @@
+* 3-22-03 INITIAL CODE
+* 3-24-03 Boots...
+* 3-30-03 Fixed self-write function
+*
+* 13210/7900 bootext that boots HP-IPL/OS
+* Configured for slots 16/17
+*
+* The boot loader loads 2011-16010 (octal) from cylinder 0
+* and JSB's to location 2055, starting execution at 2056.
+* After being started by the boot-rom this code relocates the
+* first 256 words of itself to 76011 and runs from there to
+* load in HP-IPL/OS (or any 31K binary starting at 2) from disk.
+* The binary is loaded to the range of 2-76001 from the 8K mark
+* on the disk.. cylinder 1 head 0 sector 16 on a 7900.
+*
+* This code contains a routine that writes this bootext to
+* cylinder 0, run from 2011.
+* A separate utility or HP-IPL/OS itself is required to write
+* the 2-76001 boot image to cyl 1 sect 16 and on.
+* 
+* Much of this code was copied from the 13210A-90003 manual.
+*
+DC         EQU 16B
+CC         EQU 17B
+           ORG 2011B
+           JMP WBEXT             ENTRY TO LAY BOOTEXT TO DISK
+           JMP KLOOP             ENTRY TO RUN UP HIGH AND BOOT
+CW1A       OCT 120016            DMA PROGRAM CONTROL WORD (DC=16)
+CW2B       OCT 100002            DMA STARTING ADDRESS
+CW3A       OCT 176000            DMA LENGTH -1024 DEC
+RDCMD      OCT 020000            READ COMMAND
+SKCMD      OCT 030000            SEEK COMMAND
+STCMD      OCT 000000            STATUS CHECK COMMAND
+CYLNO      OCT 000001            CYLINDER NUMBER
+HDSEC      OCT 000020            HEAD/SECTOR = 16 DEC, 1020 FOR FIXED
+* HDSEC bits 8,9 = head, bits 0-4 = sector
+DN         OCT 0                 DRIVE NUMBER
+C1000      OCT 1000              MASK FOR BIT 9
+C400       OCT 400               MASK FOR BIT 8
+C3         OCT 3                 MASK FOR BITS 0,1
+CSLEN      OCT 177741            COMPLEMENTARY "SECTOR" LENGTH = -31
+SESIZ      OCT 2000              "SECTOR" SIZE = 1KW
+RSINC      DEC 8                 NUMBER OF REAL SECTORS IN A "SECTOR"
+* note.. real disk sectors = 128 words.. hpiplos sectors = 1K
+* will dma in 1K at a time, bumping start adr by CSSIZ and sector by RSINC
+WRAP1      OCT 30                WRAP HDSEC 30 TO 400
+WRAP2      OCT 430               WRAP HDSEC 430 TO 0 AND INC CYLNO
+WRAPM      OCT 437               100011111 HEAD/SECTOR MASK (IGNORE B9)
+*
+ADR1       OCT 2011              LOADED ADDRESS
+ADR2       OCT 76011             DESTINATION ADDRESS
+CCSIZ      OCT 177400            COMP. COPY SIZE - 256 WORDS
+BADR       OCT 76012             ADDRESS TO JUMP TO BOOT
+*
+RLOOP      LDA ADR1,I            GET LOCATION
+           STA ADR2,I            STORE UP HIGH
+           ISZ ADR1              BUMP
+           ISZ ADR2              POINTERS
+           ISZ CCSIZ             MORE TO COPY?
+           JMP RLOOP             NO. COPY MORE
+           JMP BADR,I            START RUNNING UP HIGH
+*
+           ORG 2055B
+           NOP                   BOOT-ROM JSB ENTRY
+           JMP RLOOP             RELOCATE TO 76011
+*
+KLOOP      JSB SEEK              MOVE HEAD TO DESIRED CYLINDER
+           CLC DC                INSURE CONTROL SIGNALS ARE RESET ON
+           CLC CC                DATA AND COMMAND CHANNELS
+           LDA CW1A              GET FIRST DMA CONTROL WORD
+           OTA 6                 OUTPUT TO DMA CHANNEL
+           CLC 2                 PREPARE DMA FOR DMA CONTROL WORD 2
+           LDA CW2B              GET DMA CONTROL WORD 2
+           OTA 2                 OUTPUT TO DMA CHANNEL
+           STC 2                 PREPARE DMA FOR DMA CONTROL WORD 3
+           LDA CW3A              GET DMA CONTROL WORD 3
+           OTA 2                 OUTPUT TO DMA CHANNEL
+           LDA RDCMD             GET INTERFACE READ COMMAND WORD
+           IOR DN                OR WITH DRIVE NUMBER
+           OTA CC                OUTPUT TO COMMAND CHANNEL
+           STC DC,C              PREPARE DATA CHANNEL FOR READ OPERATION
+           STC 6,C               ACTIVATE DMA
+           STC CC,C              INITIATE READ OPERATION
+           SFS CC                IS READ OPERATION COMPLETE
+           JMP *-1               NO. WAIT.
+*           CLF 6
+*           CLC DC
+*           CLC CC
+*           JSB WASTE
+*           JSB STATS             CHECK STATUS
+* tired of fooling with it.. plagued by status 13's - data/cyl error
+           ISZ CSLEN             YES. CHECK FOR NEXT SECTOR.
+           JMP NXTSE             MORE. JUMP TO NEXT SECTOR.
+           CLF 6                 DMA OFF
+           JMP *+1,I             FAR JUMP TO LOC. 2
+           OCT 2
+*           HLT 44B
+WASTE      NOP
+           JMP *+1               ensure drive signals toggle...
+           JMP *+1               I'm reaching....
+           JMP *+1               I'm reaching....
+           JMP WASTE,I
+NXTSE      JSB INCSE             CALL SUB TO SET UP FOR NEXT SECTOR
+           JMP KLOOP             LOOP TO LOAD NEXT SECTOR
+*
+INCSE      NOP                   SUB ENTRY
+           LDA CW2B              GET DMA ADDRESS
+           ADA SESIZ             ADD 2000, 1K "SECTOR"
+           STA CW2B              WRITE IT BACK
+           LDA HDSEC             GET HEAD/SECTOR
+           ADA RSINC             ADD 8 TO GET TO NEXT "SECTOR"
+           STA HDSEC             WRITE IT BACK
+           AND WRAPM
+           CPA WRAP1             CHECK FOR WRAP TO ODD HEAD
+           JMP WRODD             YES. JUMP
+           CPA WRAP2             CHECK FOR WRAP TO NEXT CYLINDER
+           JMP WRCYL             YES. JUMP
+           JMP INCSE,I           RETURN
+WRODD      LDA HDSEC             WRAP ODD - GET HEAD/SECTOR
+           AND C1000             KEEP BIT 9, REST 0
+           IOR C400              MAKE x400
+           STA HDSEC             WRITE IT BACK
+           JMP INCSE,I           RETURN
+WRCYL      LDA HDSEC             WRAP CYLINDER - GET HEAD/SECTOR
+           AND C1000             KEEP BIT 9, REST 0
+           STA HDSEC             WRITE IT BACK
+           ISZ CYLNO             INCREMENT CYLINDER
+           JMP INCSE,I           RETURN
+*
+SEEK       NOP                   SUBROUTINE ENTRY
+           CLC DC                RESET CONTROL SIGNALS
+           CLC CC
+           LDA CYLNO             GET CYLINDER ADDRESS
+           OTA DC
+           STC DC,C              OUTPUT CYL ADDR TO DATA CHANNEL
+           LDA SKCMD             GET SEEK COMMAND WORD
+           IOR DN                COMBINE WITH DRIVE NUMBER
+           OTA CC                OUTPUT SEEK COMMAND TO COMMAND CHANNEL
+           STC CC,C              INITIATE SEEK COMMAND
+           SFS DC                FIRST ADDRESS WORD ACCEPTED?
+           JMP *-1               NO. WAIT.
+           LDA HDSEC             YES GET HEAD/SECTOR ADDRESS WORD
+           OTA DC
+           STC DC,C              OUTPUT HEAD/SECTOR ADDRESS TO DATA CHANNEL
+           SFS CC                SEEK OPERATION COMPLETE?
+           JMP *-1               NO. WAIT.
+*           JSB STATS             YES. GO CHECK STATUS
+           JMP SEEK,I            RETURN
+*
+*STATS      NOP
+*           CLC DC
+*           CLC CC
+*           LDA STCMD             GET STATUS CHECK COMMAND WORD
+*           IOR DN                COMBINE WITH DRIVE NUMBER
+*           OTA CC                OUTPUT TO COMMAND CHANNEL
+*           STC CC,C              INITIATE STATUS CHECK COMMAND
+*           SFS DC                IS STATUS WORD READY?
+*           JMP *-1               NO. WAIT.
+*           LIA DC                LOAD STATUS WORD
+*           SLA                   IS ANY ERROR BIT SET?
+*           JMP ERR               YES. ERROR.
+*           JMP STATS,I           RETURN
+*
+*ERR        HLT 55B               ERROR - HALT WITH CODE 55
+*
+* INITIALIZATION CODE - WRITE BOOTEXT TO CYLINDER 0
+* SR BITS 0,1 = DRIVE NUMBER
+* SR BIT 9 = SET FOR FIXED PLATTER
+*
+CW1W       OCT 100016            DMA CONTROL WORD FOR WRITE, SLOT 16
+CW2        OCT 002011            START ADDRESS (WRITE)
+CW3        OCT 164000            -6144 IN OCTAL
+WRCMD      OCT 010000            WRITE COMMAND WORD
+HDSE2      OCT 000000
+WBEXT      CLC 0                 TURN OFF INTERRUPTS IN CASE ON
+           LIA 1
+           AND C3
+           STA DN                SET DRIVE NUMBER
+           LIA 1
+           AND C1000
+           STA HDSE2             SET BIT 9 IF FIXED PLATTER
+           LDA HDSEC
+           IOR HDSE2
+           STA HDSEC             SET BIT 9 IN HDSEC TOO IF FIXED
+           CLC DC                RESET CONTROL SIGNALS
+           CLC CC
+           CLA                   CLEAR A
+           OTA DC                CYLINDER = 0
+           STC DC,C              OUTPUT CYL ADDR TO DATA CHANNEL
+           LDA SKCMD             GET SEEK COMMAND WORD
+           IOR DN                COMBINE WITH DRIVE NUMBER
+           OTA CC                OUTPUT SEEK COMMAND TO COMMAND CHANNEL
+           STC CC,C              INITIATE SEEK COMMAND
+           SFS DC                FIRST ADDRESS WORD ACCEPTED?
+           JMP *-1               NO. WAIT.
+           LDA HDSE2             HDSEC = 0 OR 1000 FOR FIXED
+           OTA DC                
+           STC DC,C              OUTPUT HEAD/SECTOR ADDRESS TO DATA CHANNEL
+           SFS CC                SEEK OPERATION COMPLETE?
+           JMP *-1               NO. WAIT.
+           CLC DC
+           CLC CC
+           LDA CW1W              GET FIRST DMA CONTROL WORD
+           OTA 6                 OUTPUT TO DMA CHANNEL
+           CLC 2                 PREPARE FOR CONTROL WORD 2
+           LDA CW2               GET WRITE START ADDRESS
+           OTA 2                 OUTPUT TO DMA CHANNEL
+           STC 2                 PREPARE FOR CONTROL WORD 3
+           LDA CW3               GET COMP. LENGTH
+           OTA 2                 OUTPUT TO DMA CHANNE:
+           STC DC
+           STF DC                ENABLE DMA TO DATA CHANNEL DATA TRANSFER
+           STC 6,C               ACTIVATE DMA
+           LDA WRCMD             GET INTERFACE WRITE COMMAND
+           IOR DN
+           OTA CC                OUTPUT COMMAND TO COMMAND CHANNEL
+           STC CC,C              INITIATE WRITE OPERATION
+           SFS CC                IS WRITE COMPLETE?
+           JMP *-1               NO. WAIT.
+           CLF 6                 DMA OFF
+*           JSB STATS             CHECK STATUS
+           HLT 77B               HALT WITH CODE 77 - SUCCESS
+           ASC 8, 4/1/03 WTN     
+* END OF SOURCE

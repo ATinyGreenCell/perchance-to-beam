@@ -1,0 +1,234 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Robots - Hider Design</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Hider likes to bask in the light but is easily 
+    frightened. It will run and hide whenever it hears a loud noise.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <TABLE BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH="100%"><TR ALIGN="center">
+     <TD ALIGN="left" VALIGN="top" WIDTH="10%"></TD>
+     <TD ALIGN="left" VALIGN="top" WIDTH="80%">
+       <H2 ALIGN="center">Hider - Design</H2>
+     </TD>
+     <TD ALIGN="right" VALIGN="top" WIDTH="10%">
+         <IMG SRC="m_hidr_x_logo.gif" ALIGN="center" WIDTH="75" HEIGHT="50" BORDER="0">
+     </TD>
+   </TR></TABLE>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [Design]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+   Before I could design a hiding robot I had to figure out exactly what hiding means 
+   from a robot's point of view. I concluded that hiding breaks down into 5 activities ...
+   <OL>
+    <LI>Look for a place to hide.
+    <LI>Run toward it.
+    <LI>Enter the hiding place and then turn around to face the threat.
+    <LI>Wait until the threat has gone.
+    <LI>Emerge from hiding.
+   </OL>
+   This is easy to do with a chain of traditional BEAM Nv neurons. Each neuron activates 
+   one of the 5 activities in turn. Once the sequence is complete the robot can return to 
+   its "normal" behaviour, whatever that might be. However, answering one question led to 
+   several more questions [and possible answers] ...
+   <UL>
+    <LI>What is Hider hiding from? [A loud noise.]
+    <LI>What makes a good place to hide? [Somewhere dark].
+    <LI>Are there any hazards to worry about? [Obstacles, stairwells].
+    <LI>What does Hider do when it isn't hiding? [Looks for a sunny place to relax].
+   </UL>
+   These all required subordinate circuits, which fortunately existed within the BEAM 
+   community. Wilf Rigter's BEAMSonic circuit provided simple noise detection. 
+   Several light- and dark-seeking head circuits could be adapted to wheeled <EM>or</EM> 
+   walking robots. The fundamental obstacle avoidance circuit has been around as long 
+   as BEAM robotics has. And I had already been experimenting with IR surface detection, 
+   something that could be easily turned into an edge detector. So all the bits and 
+   pieces were there -- they just needed to be brought together into one unit.
+   <P>
+   One thing I observed with my pervious robots is that a robot that has to be rescued 
+   all the time gets boring in a hurry. So Hider needed to have a resting condition 
+   where it would just stop and wait. In fact it seemed like a good idea for Hider to 
+   <EM>look</EM> for a good place to rest when it wasn't busy hiding. The need for 
+   obstacle avoidance was essential -- I wanted a robot that could be more or less left 
+   alone.
+   <P>
+   I used a wheeled design for simplicity. The work required to get a capable walker to 
+   experiment with was more than I wanted to take on. My goal was to try out a higher 
+   level of control with several sensors, not build an all-terrain robot.
+   <P>
+   With the basic design parameters worked out, I made a block diagram of Hider's overall 
+   control structure -- the final version is shown below. The diagram shows the 5 circuit 
+   modules with their connections identified by lettered and numbered circles. Each module 
+   has a functional definition which states its purpose and its inputs and outputs. The 
+   circuit diagrams in the following chapters use the same identifiers so you can see how 
+   everything fits together. If you want to see what a funtional definition looks like, or 
+   if you want to copy or modify Hider's design, you can find the definitions 
+   <A HREF="m_hidr_01a.html">here</A>.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_01-01.gif" ALIGN="center" WIDTH="600" HEIGHT="500" BORDER="1"
+         HSPACE="10" ALT="Hider - block diagram.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+   I recently posted a revised circuit for the obstacle detection module, which has an 
+   extra connection to the spinal cord. You can see the revised block diagram on the 
+   <A HREF="m_hidr_09.html#design">update page</A>.
+
+   <P>
+   <H4>Physical Design</H4>
+
+   Hider has two wheels, each driven by a gearmotor. For balance I use a wide slippery skid 
+   on the back. This is perfect for Hider's carpeted environment but a caster would be 
+   better for a hard-floored environment. For a robot this size, a battery pack is 
+   the only logical power source. Direct solar power is simply not practical for a compact 
+   robot weighing nearly a kilogram.
+   <P>
+   While I expected to make a lot of changes as I built the robot, I still made an overall 
+   plan of the physical robot first. I collected all the major pieces I planned to use and 
+   then thought about how they might all fit together. The batteries had to be low but 
+   easily accessible. The circuit boards had to be removable for analysis and alteration. 
+   A rough component count for each circuit confirmed that each one could fit on one or 
+   two Radio Shack generic PCB's (part # 276-150) so I included those in my rough design.
+   I also thought about what I might want to attach to the frame and made sure there plenty 
+   of mounting holes to accommodate attachments.
+
+   <P>
+   <H4>Mechanical</H4>
+
+   <P>
+   <TABLE BORDER=0 CELLPADDING=4 CELLSPACING=0><TR ALIGN="left">
+     <TD ALIGN="left" VALIGN="top" WIDTH=280>
+
+     <IMG SRC="m_hidr_x_01-02.jpg" ALIGN="left" WIDTH="347" HEIGHT="268" BORDER="1"
+         HSPACE="10" VSPACE="10" ALT="Hider - top view of frame and motors.">
+     <BR CLEAR="left">
+     <P>
+     <IMG SRC="m_hidr_x_01-03.jpg" ALIGN="left" WIDTH="347" HEIGHT="164" BORDER="1"
+         HSPACE="10" VSPACE="10" ALT="Hider - side view of frame and wheel.">
+     <BR CLEAR="left">
+     <P>
+     <IMG SRC="m_hidr_x_01-04.jpg" ALIGN="left" WIDTH="347" HEIGHT="280" BORDER="1"
+         HSPACE="10" VSPACE="10" ALT="Hider - bottom view of frame and battery pack.">
+     <BR CLEAR="left">
+     </TD>
+     <TD ALIGN="left" VALIGN="middle">
+
+   The upper image shows a top view of Hider's innards, with the two motors mounted in the 
+   aluminum frame. The centre shaft is held stationary in two bushings. Pairs of 
+   equal-sized gears drive the wheels which rotate freely on the shaft. The frame is 100 
+   mm (4") long, made from aluminum plate salvaged from an old hard drive housing.The back 
+   of the frame (to the right) consists of a simple circuit board with several power supply 
+   connectors for the various circuit modules. The front of the frame is a circuit 
+   board containing the contact switches and edge detectors.
+   <P>
+   The center image shows a side view of the frame resting on top of the battery holder. 
+   Just to the left of the black battery pack is the rear skid made from white HDPE. A 
+   small piece of keystock is fastened to it to balance the robot. To the left of the 
+   frame is one of the wheels, shown from the back side. The driven gear is soldered to the 
+   wheel hub. The wheel is held on the central shaft by a simple O-ring, with the 
+   gear toward the body where it meshes with the drive gear (mounted on the shaft of the 
+   left motor.)
+   <P> 
+   The bottom image shows a bottom view of hider, with the battery pack clearly visible. 
+   The rear skid (to the right in this view) runs the full width of the robot so it 
+   can slide over deep carpet without digging in. On the left of the sensor circuit board 
+   are a pair of daughter boards with the IR LED's (yellow) clearly visible. Directly 
+   behind them on the other side of the daughter boards are the IR PD's (dark blue). By 
+   placing the sender and receiver on opposite sides of the circuit board, I was able to 
+   prevent leakage of IR light between the two devices. The gears on the ends of the motors 
+   are clearly visible.
+   </TR></TABLE>
+
+   <P>
+   <H4>Design Method</H4>
+
+   I created an overall plan for Hider. I tested most of the circuits before beginning so 
+   I had a rough component count and an idea of how much circuit board space would be 
+   required. I then played around on paper with mechancial layouts. When it looked like 
+   Hider would work, I built a simple motorized platform -- motors and wheels -- and 
+   tested it with a switch panel tethered to the robot. This let me pile on the 
+   components and test the motors and wheels for power and traction. Before building any 
+   circuits I made a block diagram so I could see how the circuits would fit together. 
+   I rebuilt each circuit on the breadboard and used a tether to actually operate the 
+   robot with the remote circuit. This let me fine-tune everything before I put it on a 
+   circuit board. Sometimes 
+   things didn't work as expected and I had to change the circuits. My plans and 
+   notes were always in pencil so I could keep them up to date as I went. This method 
+   of having a flexible plan is the secret for Hider's success. It isn't a perfect robot, 
+   but it sure is interesting.
+
+   <P>
+   <DIV ALIGN="right">
+    <A HREF="m_hidr_01a.html">[Functional Definitions]</A>
+    <P>
+    <A HREF="m_hidr_00.html">[&lt;= Prev]</A>
+    <A HREF="m_hidr_02.html">[Next =&gt;]</A>
+   </DIV>
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [Design]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 - 2003 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2003-11-23.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

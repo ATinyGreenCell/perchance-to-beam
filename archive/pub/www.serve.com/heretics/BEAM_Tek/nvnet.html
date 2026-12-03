@@ -1,0 +1,1485 @@
+<HTML>
+<HEAD>
+   <TITLE>BEAM Robotics Tek - Nervous Networks</TITLE>
+   <META NAME="Author" CONTENT="Brian O. Bush">
+   <META NAME="Description" CONTENT="The BEAM Tek Nervous Network page">
+   <META NAME="KeyWords" CONTENT="BEAM Robotics, Nv networks, robotics, robot, solar energy, survival machines">
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#AA1111" VLINK="#111133">
+<BLOCKQUOTE>
+
+
+
+<center>
+<FONT COLOR="#ee1100"><font SIZE=+2>B E A M - R o b o t i c s - T e k</font></font><br>
+<font size=2>Biology - Electronics - Aesthetics - Mechanics</font>
+
+<p>
+<font size=2>
+<a HREF="main.html">Main</a> |
+<a HREF="electro.html"><b>Electonics</b></a> |
+<a HREF="FAQ.html">FAQ's</a> |
+<a HREF="defs.html">Definitions</a> |
+<a HREF="oscillate.html">Solar engine</a> |
+<FONT COLOR="#ee1100"><b>Nervous Networks</b></font> |
+<a HREF="advnvnet.html">Advanced Nervous Networks</a> |
+<A HREF="motors.html">Motor drivers</A> |
+<a HREF="miscellaneous.html">Miscellaneous</a> |
+<a HREF="links.html">Links</a>
+</font>
+
+</center>
+<hr size="1">
+
+<H2>Nervous Networks</h2>
+<blockquote>
+<br>
+
+<h2>Contents</h2>
+<p>
+<a name="NvFAQ">
+<P>
+<ul>
+<li><a HREF="nvnet.html">[1.0]</a> Introduction to Nervous Networks
+<li><a HREF="nvnet.html">[1.1]</a> Debugging a Nervous Network
+<li><a HREF="nvnet.html">[1.2]</a> Solarizing an Nv Walker
+<li><a HREF="nvnet.html">[1.3]</a> Sensors and Nv Networks
+</ul>
+
+
+
+<a name="NvIntro">
+<H3>[1.0] Introduction to Nervous Networks</H3>
+
+
+
+<P>This document is the Nervous Network FAQ (frequently asked question) list
+for those who are seeking knowledge on building, debugging or modifying
+a MicroCore Nervous Network or other nervous network configurations. 
+Please, see the plans for building a two-motor
+<a HREF="http://www.golden.net/~amiller/Microcore.htm">MicroCore</a> walker 
+by Andrew Miller and other introductory reading material can be found at the 
+FAQ on <a HREF="FAQ.html">Nervous Networks</a>.</P>
+
+
+<h3>Feedback to a Nervous Neuron</h3>
+
+<b>Q:</b> When a MicroCore gets feedback from a motor's load,
+from what I understand, if the motor experiences increased load, this draws
+more current from the available power supply and lowers its voltage. This
+causes a change in the MicroCore's time constants. My questions are: does
+an increased load cause the time constant to shorten (the Nv loop speeds
+up) or lengthen? Does this affect all Nv's in the loop or just the one
+driving the motor with the increased load (Multi-process situation)? <BR>
+<BR>
+<b>A:</b> In the standard <a HREF="http://www.golden.net/~amiller/">Miller configuration</a>, yes. 
+If you want individual
+attenuation (as in the walkman design by Tilden), then a 4.7k Ohm resistor
+placed across the buffers will give you the second order effects of individual
+temporal adaptation. The idea is to load the output driver of a Nv cell so
+that the signal passed on to the next cell is shortened. These traveling
+effects result in the more exotic adaptive behaviors associated with advanced
+Nv designs. <BR>
+
+<HR size="1"><BR>
+<b>Q:</b> How do I create large Nv Networks (<i>i.e.</i>, larger than four Neurons):
+<BR>
+<BR>
+<b>A:</b> Simply, keep going output to input and change to the next
+chip when you run out. <BR>
+</P>
+
+<PRE>
+o -&gt; o -&gt; o -&gt; o -&gt; o -&gt; o -&gt; o -&gt; back to the first Nv Neuron
+</PRE>
+
+(Tilden) As some may be finding out now, homogeneous Nv
+systems loose phase competency at large integration scales. That is,
+adding an active head or other form of controller to a walking body and
+keeping it competent is not as trivial as it sounds, and the problem gets
+worse the more diversity levels one adds.
+
+<P>
+<HR size="1"><b>Q:</b> The pulses in my Nv Net are too short. How
+can I increase the pulse width? Do I increase the value of the resistors,
+capacitors, or both? <BR>
+<BR>
+<b>A:</b> In short the delay, <i>t</i> approximately equals <i>R*C</i>.
+If you want your delay to be longer than the current delay, you can increase
+your capacitance or the resistance. There's no need to increase both. <BR>
+<B>Tip:</B> Keep the capacitors constant and vary the resistor values.
+<BR>
+<BR>
+
+<HR size="1">
+<h3>Motor Configuration</h3>
+
+
+<P><b>Q:</b> I don't know if I got the motor polarities right, how should I check
+it for errors? </P>
+
+<P><b>A:</b> Motor polarities are based upon the motors, the gears,
+and orientation in the final robot configuration, so don't sweat the phasing
+until you've got the design crudely walking, then you can just swap two
+wires if it's moving backwards. What you can say is that the process propagation
+is counterclockwise around the loop. It is confusing, that's why if you
+read 
+&quot;<a HREF="http://www.webconn.com/~mwd/beam/living_machines.pdf">Living Machines</a>&quot;, 
+you'll see why Tilden came up with a symbol lexicon which makes it easier to understand: </P>
+
+<PRE>
+        o               - reset neuron
+        |
+        v
+        o--00--o        - forward motor
+        |^    ^|
+        | \  / |
+        |  \/  |        - process flow path
+        |  /\  |
+        | /  \ |
+        v/    \v
+        o--00--o        - rear motor
+
+</PRE>
+
+<P>where o is a neuron, and 00 is a motor. Graphically, it's a lot easier
+to deal with. <BR>
+
+
+
+
+<HR size="1">
+
+<h3>Microcore Frequency</h3>
+
+
+<P><b>Q:</b> What is a general rule of thumb (if there is one) for the
+frequency of the microcore? </P>
+
+<P><b>A:</b> The approximate time for the propagation can be calculated from the
+standard formula:
+<p>
+<center>
+<i>T</i> = <i>R</i> * <i>C</i>
+</center>
+<p>
+Where:
+<p>
+<blockquote>
+<i>T</i> is in seconds<br>
+<i>R</i> is resistance in Ohms<br>
+<i>C</i> is capacitance in farads<br>
+</blockquote>
+<p>
+
+Thus,<br>
+<blockquote>
+<i>T</i> = (1,000,000 ohms) * (0.000 000 22 farads)<br>
+<i>T</i> = 0.22 seconds delay at each Nv, <br>
+</blockquote>
+
+<p>
+Therefore, for the entire Nv network propagation time is,<br>
+<blockquote>
+<i>T</i> * 4 (the number of Nv neurons in a microcore) = 0.88 seconds<br>
+This is should be close to what you are observing.
+</blockquote>
+
+
+
+
+<HR size="1"></P>
+<h3>Manufacturing Tolerances Problem</h3>
+
+<P><B>Q:</B> I've interfaced the motors with the 74ALS245's and
+they are running and oscillating but the problem is that the motors oscillate
+more one way than the other does. Does anyone have any suggestion as to how
+to make the oscillations even so that the motor shaft will not rotate?
+<BR>
+<BR>
+<B>A:</B> Sounds like you're running into the manufacturing tolerances
+problem, where the resistors are +/- 5% and the caps are +50%/-20% (I think
+that's what it is). Only way to tune it is by swapping out caps/resistors
+(or measuring them before you put them in) until they're about right. But
+honestly - in almost all walkers, a little left/right bias doesn't adversely
+affect the walking gait. It's a minor problem at best. <BR>
+
+<HR size="1"><BR>
+
+<h3>MicroCore configuration with a hex-inverter</h3>
+
+<B>Q:</B> The Nv circuits I've built have always powered up fully
+populated with processes. I have to this point used another inverter to
+automatically kill the unwanted process, and leave the loop with only one process.
+This leaves me with one free inverter. Am I doing something I don't
+need to? <BR>
+<BR>
+<B>A:</B> No, just a different approach. If you hold one neuron HIGH,
+it eats the other pulses that come around. If you hold one neuron LOW,
+it eats and destroys the running pulses. <BR>
+
+<HR size="1"><BR>
+<h3>Power Isolation</h3>
+
+<B>Q:</B> Should the power to the 74HC14 be isolated in some way? </P>
+
+<P><B>A:</B> Yes, always use decoupling capacitors on all ICs. 
+I use 10-20 µF for low fequency work, 0.1 µF
+high frequency stuff. (thanks to Richard Weait)<BR>
+
+<HR size="1"><BR>
+<h3>More on Power Isolation</h3>
+
+<B>Q:</B> How much isolation is too much for the uCore (driving servos with
+H-bridge)? I isolated the pwr supply line feeding logic circuits (ie. 7414/74139)
+with a 10uF cap and a diode to prevent the motor drive from sucking
+power from the logic circuits and a 10uF cap across the motor supply.
+
+<P><B>A:</B> That sounds more than adequate. Using 10uF caps across Vcc & Gnd of 
+each chip more than enough to stabilize power in your circuit. 
+I only use diodes in that arrangement in solar applications to assure
+adequate "brain" power while the driver dumps most of the power.
+
+<pre>
+ *-------------*--------------*------>| -------*-----------> + to logic
+ |             |              | +              |
+ o motor       =10uF        bat                = 10uF
+ | driver      |              |                |
+ *-------------*--------------*----------------*-----------> gnd
+</pre>
+
+Or, you <i>may</i> be experiencing problems with sending a logic signal to a driver
+running at higher voltage. I'd go the other way, and use a bigger diode that will
+handle the power demand, like the following:
+
+<pre>
+ *-------------*-----|<-------*----------------*-----------> + to logic
+ |             |              | +              |
+ o motor       =10uF        bat                = 10uF
+ | driver      |              |                |
+ *-------------*--------------*----------------*-----------> gnd
+</pre>
+
+<br>
+<HR size="1">
+<h3>Anatomy of a Nervous Neuron</h3>
+
+A nervous neuron is composed of a schmitt inverter (or an inverter driver), <b>U1</b>, a capacitor, <b>C1</b>, 
+on the inverter input and the input is tied to ground through a resistor, <b>R1</b>. The
+range of <b>R1</b> is in the MegaOhms, <i>e.g.</i>, 1-5 MegaOhms; and the capacitor's
+range of <b>C1</b> (monolithic only) is 0.<i>x</i> µF, <i>e.g.</i>, 0.1-0.3 µF. 
+
+<ul>
+<i>Note: it has been said that
+one can use higher values of capacitors (tantalum-polarized) as long as 
+the positive lead is the one connected to the output of a gate. This 
+rather deflates the myth that only small capacitors and large resistors 
+work properly ("otherwise you would blow out the output protection 
+diodes on the chip".)  What this means, practically, is that you can 
+make Nv circuits that use 'reasonable' values for resistors and might 
+not have to worry quite so much about the stray conductance caused by 
+solder flux and the like.  (I have yet to try this...)
+</i>
+</ul>
+
+
+The values of <b>R1</b> and <b>C1</b> determine the propagation
+of pulses throughout the nervous network.
+<PRE>
+             (bias here)
+In>------||------*----|&gt;o---------o Out
+         <b>C1</b>      |    <b>U1</b>
+                 |
+                 \
+                 / <b>R1</b>
+                 \
+                 /
+                 |
+                Gnd
+</PRE>
+
+Theory of operation (thinking in terms of negative logic):
+
+<UL>
+<LI> resting state (initial) is a low input with a high output.
+<li> upon a low-to-high transition that occurs at the input, the output of <b>U1</b>
+goes low until <b>C1</b> changes through <b>R1</b> (time ~ <b>R1</b> * <b>C1</b>).
+<li> once <b>C1</b> has charged through <b>R1</b> the output switches high
+</ul>
+
+The nervous neuron's propagation properties can be changed (pulse width shortened or lengthened) by 
+sensors (connected at the "* bias here" depicted above). 
+Note: when wired in loops, nervous neurons will sustain 
+the pulse without degradation.
+<p>
+
+<br>
+<HR size="1">
+<h3>MicroCore - the most common form of nervous network loops</h3>
+
+The most common kind of nervous network is often called the "MicroCore" and 
+consists of four Nv neurons wired in a loop.
+Shown below with motor hookups
+
+(contributed by <a href="mailto:wtnewton@&#8230;">Terry Newton's</a> site on
+<a HREF="http://www.nc5.infi.net/~wtnewton/otherwld/robot2.html">nervous net based 
+walking robots</a>):
+
+<pre>
+      .------------o              o--------.
+      |    .-----> 1 -----------> 2 --.    |    o = motor drivers
+      |+   |                          |   +|
+    Rear   | .------------------------'  Front
+    Motor  `-|------------------------.  Motor  
+      |-     |                        |   -|
+      |      `---> 3 -----------> 4 --'    |
+      `------------o              o--------'
+</pre>
+
+As a pulse travels around the loop it makes each the motor outs go low one at a time, 
+producing out-of-phase motions in the motors:
+<pre>
+                    1      2      3      4
+     rear motor    CCW    off    CW     off
+     front motor   off    CCW    off    CW
+</pre>
+
+The following table contains a list of parts you will need for the MicroCore.
+<p>
+<center>
+<TABLE BORDER=1 >
+<TR>
+<TD><B>Quantity</B></TD>
+<TD><center><B>Item</B></center></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1><center>1</center></FONT></B></TD>
+<TD><I><FONT SIZE=-1>2-6 volt power supply or solar cells</FONT></I></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1><center>1</center></FONT></B></TD>
+<TD><I><FONT SIZE=-1>74HC14 Schmitt Trigger Hex-Inverter</FONT></I></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1><center>4</center></FONT></B></TD>
+<TD><I><FONT SIZE=-1>0.22 µF monolithic capacitors</FONT></I></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1><center>4</center></FONT></B></TD>
+<TD><I><FONT SIZE=-1>1-2.2 MegaOhm resistors</FONT></I></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1><center>4</center></FONT></B></TD>
+<TD><I><FONT SIZE=-1>Low-power LEDs for testing</FONT></I></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1><center>2</center></FONT></B></TD>
+<TD><I><FONT SIZE=-1>High-efficiency motors (with gearheads)</FONT></I></TD>
+</TR>
+
+</table>
+</center>
+
+
+<p>
+The best set of instructions on constructing such a device (in conjunction with the info
+on this page) is Andrew Miller's site at 
+<a HREF="http://www.golden.net/~amiller/Microcore.htm">http://www.golden.net/~amiller/Microcore.htm</a>
+
+<br>
+<HR size="1">
+<h3>Pulse Neutralization Circuits</h3>
+
+<P><b>Q:</b> Is there a way to make a device to automatically stabilize
+the loop to one process whenever it is activated? </P>
+
+<P><b>A:</b> Here's a start-up timer that is a Pulse Neutralizing
+Circuit (PNC): </P>
+
+<PRE>
+Vcc----/\/\/\----*----|&gt;o----|&gt;|-----O
+         <b>R1</b>      |    <b>U1</b>      <b>D1</b>     Out
+                 |
+                 = <b>C1</b>
+                 |
+                 |
+                Gnd
+</PRE>
+
+<P>Choose <b>R1</b> and <b>C1</b> for a long time constant, with respect to the MicroCore.
+For example: if you used 0.22µF caps and 1.0M resistors in your MicroCore,
+try a 2.2 µF cap for <b>C1</b>, and a 1.0M resistor for <b>R1</b>. <b>U1</b> is an unused gate
+on your 74<i>x</i>14. <b>D1</b> is a small-signal diode (1N914, 1N4148, both work
+fine). If you consider this entire block to be your auto-PNC, just hook
+the output of the PNC to the input of any one of your MicroCore inverters.
+Theory of operation: </P>
+
+<UL>
+<LI> power turns on; <b>C1</b> is low, and starts to charge slowly, due to <b>R1</b>'s
+relatively high value. </LI>
+
+<LI> <b>U1</b> inverts the 'low' at <b>C1</b> to allow <b>D1</b> to conduct. </LI>
+
+<LI> current from <b>U1</b> overrides MicroCore input and 'kills' processes as
+they enter the PNC's process. </LI>
+
+<LI> <b>C1</b> charges to above the threshold voltage of <b>U1</b>. </LI>
+
+<LI> <b>U1</b> output goes low; <b>D1</b> stops conducting. </LI>
+
+<LI> <b>D1</b> (appears to) disconnect from MicroCore. </LI>
+</UL>
+
+For solar applications, see the <a HREF="nvnet.html">slow oscillator PNC</a> to control Nv networks.
+
+
+
+
+
+
+
+
+
+<p>
+<hr size ="1">
+<br>
+
+<b>Q:</b> How do I
+interface a nervous net based walker (with the right gait characteristics) to a higher level 
+processing so as to make use of its walking abilities as part of a larger 
+system which is not necessarily a nervous net?
+<P>
+<b>A:</b>   There are many ways to direct a walker with the Nv-net. 
+A partial list of sensors to include: touch, light, heat, 
+IR, magnetic flux and sound. All of these will work at the 
+Nv-net level, and can be subsumed nicely. For higher level interfacing, see 
+<a HREF="advnvnet.html">digital interfacing</a> to nervous networks.
+
+<p>
+<hr size ="1">
+<br>
+
+<p>
+<b>Q:</b> 
+I've been playing with a MicroCore using the 7404 hex inverter. 
+Most people suggest the schmitt trigger 7414 hex inverter. 
+Why?
+
+<P>
+<b>A:</b> Schmitt required.  The hysteresis of the Schmitt trigger gets rid of
+unwanted transitions (and oscillations) when the input (at an individual
+gate) is in the 'linear region'. If you took a Vin vs Vout for an 7404, 
+you'd trace just about the same path going from low to high and back again.  
+If you did the
+same thing for the 7414, you'd find that the output changes at a different
+point going from low to high than from high to low -- it would draw a
+hysteresis curve that has a rhombus in the middle whose center is about the
+average of the turn-on and turn-off points.
+
+Also, the Schmitt turns slow-going analog signals into snappy
+quick-rise-time digital signals.  This tends to make the behavior of the
+next nervous neuron slightly more predictable.
+
+
+
+<p>
+<hr size ="1">
+<br>
+
+
+<p>
+<b>Q:</b>  I have read up on Tilden's Nervous Net.  It's a novel idea.
+But it doesn't parallel nature as much as one might expect. 
+
+<P>
+
+<b>A:</b>  (contributed by Tilden) A point still under debate.  In biology there are many autonomous pulse
+circuits called Central Pattern Generators (CPGs) that have similar Nv
+behavior, but only at the cost of complexity.   It requires three Nu
+integrators to make one Nv neuron equivalent (two feed-forward excitatory,
+one feedback inhibitory).  I like to think that Nv systems "cut to the
+chase" in making systems that mimic biological controls at some sort of
+higher level, but it's difficult to say.
+
+On the other hand, it could be just something new, pertinent only to
+machine life.  Having taken quite a bit of flack from biologists, this is
+the track I officially take.
+
+
+
+<p>
+<hr size ="1">
+<br>
+
+
+
+
+
+<a name="NvDebugging">
+<H3>[1.1] Debugging a Nervous Network</H3>
+
+<b>Q:</b> My nervous network goes one cycle, and then to the
+null state. Does anyone know what is the deal? I have been debugging this
+circuit for hours, and I have yet to figure it out. Does anyone have any
+clue on how to get this working?</P>
+
+<P><B>A:</B></P>
+
+<UL>
+<LI> Maybe the LEDs are drawing too much current. Try increasing the resistor
+values on the LEDs. </LI>
+<p>
+<LI> Sounds like you have a leak. The MicroCore responds to resistances
+in the MegaOhms so if there is a leak to ground in the hundreds of ohms
+the process flow will shut itself down. Solder flux is bad for this, so
+try cleaning it real well. The MicroCore can be a tricky thing for tracking
+shorts, but you can follow the leak with a multimeter check the outputs
+in null state they should all be positive. If you find one neuron that
+is 0.5V or so above or below the rest he's probably your trouble maker. </LI>
+<p>
+<LI> Make sure that you put a wire from the last Nv to the first again to
+get it to keep cycling</LI>
+<p>
+<LI> You might have a ground connection at one of your nodes (WATCH which
+light blinks last - it'll be the one) that's &quot;eating&quot; all the
+processes. </LI>
+<p>
+<LI> Is enough current available to drive the motors? If not, you might
+want to stack the 74<i>x</i>245s. This problem can cause momentary operation, like a 
+cycle or two of the network and then dying.</li>
+<p>
+<li> Is your power isolated? If not your IC might be getting into unstable states. 
+You should put a capacitor (10-20 µF) from the Ground pin to Vcc pin. Mind 
+you still must connect the pins to Vcc and Ground as usual.</li>
+
+
+</UL>
+
+<br>
+<HR size="1">
+<BR>
+
+<b>Q:</b> I have wired it three times and all three time I get the
+same thing. All four LED's all stay on all the time. If I connect one Nv
+to a Process Neutralization Circuit they all go dead until I connect it
+to a Process Initiator. Could it be that the capacitors I am using (ceramic
+disks out of my scrap box) are too small and it is just ticking away really
+fast? <BR>
+<BR>
+<b>A:</b> Yes, that's exactly it. Make sure you're using caps in the
+range of 0.1µF - 0.22µF. The ceramics are probably in the nanofarad range,
+causing it to go way too fast! This gives the appearance that all of the LEDs are
+on, when they are actually being switched on and off very fast.<BR>
+<BR>
+
+
+<br>
+<HR size="1">
+<BR>
+
+<b>Q:</b> 
+When my MicroCore starts up it is fully populated with pulses, but in a few seconds they
+have all died out, except for one. In a few seconds the whole MicroCore dies out.
+<br>
+<br>
+
+<b>A:</b> 
+Sounds like a simple "Leak" to ground. The MicroCore is sensitive to
+resistances in the MegaOhms; so as a result things such as solder flux can
+cause a slightly conductive path on your circuitry. Somewhere in the 
+vicinity of your neuron that "stays on" you have some flux gumming up the works.
+Clean it real well with Flux cleaner or Acetone for common solder. However, if you can, 
+buy some solder with water soluble or "organic" flux, like Kester #31 or 
+Hydo-X by Multicore.
+
+
+<p>
+<hr size ="1">
+<br>
+<br>
+
+
+
+
+
+
+<a name="NvSolar">
+<H3>[1.2] Solarizing an Nv Walker</H3>
+
+<P><B>Which IC version should I use?</b><BR>
+Some facts on chip specs: <BR>
+<BR>
+</P>
+
+
+
+<center>
+<TABLE BORDER=1 >
+<TR>
+<TD><B>Description</B></TD>
+<TD><B>AC</B></TD>
+<TD><B>HC</B></TD>
+<TD><B>C</B></TD>
+<TD><B>Unit</B></TD>
+<TD><B>Best</B></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1>power supply voltage</FONT></B></TD>
+<TD><I><FONT SIZE=-1>2-6</FONT></I></TD>
+<TD><I><FONT SIZE=-1>2-6</FONT></I></TD>
+<TD><I><FONT SIZE=-1>3-15</FONT></I></TD>
+<TD><I><FONT SIZE=-1>V</FONT></I></TD>
+<TD><I><FONT SIZE=-1>?</FONT></I></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1>quiescent current</FONT></B></TD>
+<TD><I><FONT SIZE=-1>20?</FONT></I></TD>
+<TD><I><FONT SIZE=-1>20</FONT></I></TD>
+<TD><I><FONT SIZE=-1>20</FONT></I></TD>
+<TD><I><FONT SIZE=-1>uA</FONT></I></TD>
+<TD><I><FONT SIZE=-1>tie</FONT></I></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1>output current</FONT></B></TD>
+<TD><I><FONT SIZE=-1>24?</FONT></I></TD>
+<TD><I><FONT SIZE=-1>25</FONT></I></TD>
+<TD><I><FONT SIZE=-1>15</FONT></I></TD>
+<TD><I><FONT SIZE=-1>mA</FONT></I></TD>
+<TD><I><FONT SIZE=-1>HC</FONT></I></TD>
+</TR>
+
+<TR>
+<TD><B><FONT SIZE=-1>propagation delay</FONT></B></TD>
+<TD><I><FONT SIZE=-1>?</FONT></I></TD>
+<TD><I><FONT SIZE=-1>22</FONT></I></TD>
+<TD><I><FONT SIZE=-1>220</FONT></I></TD>
+<TD><I><FONT SIZE=-1>nS</FONT></I></TD>
+<TD><I><FONT SIZE=-1>HC</FONT></I></TD>
+</TR>
+</TABLE>
+
+</center>
+
+
+
+<P>
+What does it all mean? Go with the HC version for all of your low voltage
+designs. If you have to work at 12V, obviously use the C version. So many
+solar designs can make use of the 2.0 to 3.0 Volt range, the HC looks to
+be the overall winner. However, if you need more current output with the 
+low voltage operation like the HC, AC looks great (still testing though-could someone
+verify my values for AC versions-it is a little hard reading those chip specs).
+<p>
+<b>What about HCT?</b> 
+Both HC and HCT are CMOS, but HCT is backward-compatible with TTL.  HCT
+also works generally from TTL-level inputs and outputs, and only with a
+5V supply voltage (plus or minus some), but HC has a wider supply-
+voltage range, and works with CMOS (<i>i.e.</i>, rail-to-rail) levels on input
+and output.
+<p>
+In plain English, HCT generally works from 5V only, and a valid input is
+close to 0V for low, and ~2.4V-5.0V for high, whereas HC works over a
+wider range, doesn't like inputs or outputs to be ill-defined (floating
+anywhere in the middle) and prefers close to 0V for low and Vdd for
+high.
+<p>
+<b>What are the AC devices, such as the 74AC14?</b> AC/ACT is Advanced CMOS Logic. 
+The ACL family of devices is manufactured in 1-µ CMOS and 
+is a reliable, low-power logic family with 24-mA output drive. 
+AC devices offer CMOS-compatible inputs and ACT devices offer TTL-compatible inputs. 
+<i>[editor's note: Still experimenting with AC flavors]</i>
+
+<a name="oscillator">
+<h3>A simple oscillator PNC to control an Nv network</h3>
+<i>(contributed by Richard Weait, <a href="mailto: crs0274@&#8230;">
+crs0274@&#8230;</a>)</i><br>
+In solar powered walkers, you may not be able to sustain continuous walking.
+So, the following describes a PNC that oscillates between charging (in which
+the Nv network is halted, and the motor drivers disabled) and walking.
+<p>
+Since you've usually got an extra inverter left on the chip (74<i>x</i>14) after
+making a 4 Nv network, you turn these into a long duration timer (simple
+logic circuit - any decent electronics book can show you how).
+After the timer expires, it dumps the signal through a diode to a neuron of
+your choice, and away it goes! A simple low-power oscillator is shown below:</P>
+
+<PRE>
+         <b>R1</b>     <b>D1</b>
+    ----/\/\/--|&lt;|-|
+    |              |
+    |    <b>R2</b>     <b>D2</b> |
+    *---/\/\/--|&gt;|-*
+    |              |
+    |    <b>U1</b>        |          <b>D3</b>
+    *---|&gt;o--------*---------|&gt;|---o <i>out 1</i> (to Nv Net)
+    |              |
+    |              |
+    = <b>C1</b>           ----------------o <i>out 2</i> (to pin 19 of 74<i>x</i>245)
+    |
+   Gnd
+
+where:
+  <b>U1</b>      a spare inverter from a 74x14
+  <b>D1-D3</b>   are small signal diodes (1N914, 1N4148 work fine)
+  <b>R1</b>      determines the discharge time of C1
+  <b>R2</b>      determines the charge time of C1
+  <b>C1</b>      an electrolytic capacitor with a value 10 µF
+</PRE>
+
+Choose the resistor values, <b>R1</b> and <b>R2</b> to get your charge time and 
+discharge time of <b>C1</b>. The two upper diodes, <b>D1</b> and <b>D2</b>, 
+keep the resistors from interfering with each other. 
+
+
+Theory of operation: (feel free to correct me if this is a bit off) <br>
+<br>
+<ul>
+<li> power on, <b>C1</b> begins to charge slowly through <b>R2</b> and <b>D2</b>, because of R2's relatively 
+high resistance. (R2 determines the OFF time for the Nv net)
+<li> <b>U1</b> inverts the low at <b>C1</b> thus the output goes high allowing 
+<b>D3</b> to conduct.
+<LI> current from <b>U1</b> overrides MicroCore input and 'kills' processes as
+they enter the PNC's process.
+<li> at the same time, <i>out 2</i> provides the 74<i>x</i>245 the high input to 
+pin 19 (/OE) isolating the circuit.
+<li> <b>C1</b> is now charged and has a relatively high input to <b>U1</b>.
+<li> <b>U1</b> now inverts the high at <b>C1</b>, which outputs a low, <b>D3</b> stops conducting, enabling
+the Nv network to run freely, and <b>D3</b> (appears to) disconnect from the Nv network.
+<li> at the same time, <b>U1</b>'s low output also enables the 74<i>x</i>245 (pin 19) 
+and thus allows the motors to operate.
+<li> while <b>U1</b> is outputting a low, the input is at high and <b>C1</b> 
+slowly discharges through <b>R1</b> and <b>D1</b> (<b>R1</b> determines
+ON time for the Nv net).
+<li> and repeat (back to second bullet above: <b>U1</b> inverts low at <b>C1</b>...)
+</ul>
+<br>
+Of course, this circuit is a combo type-1 and type-2 circuit. When there's enough
+power stored to run the circuitry (type-1 stage), it activates the timer
+(type-2 stage).<br>
+
+
+<p>
+Options:
+<p>
+As mentioned by <a href="mailto:vsim@&#8230;">AA van Zoelen</a>, 
+the drawback of the above design 
+is that you are stuck with the fixed time delays set by the two resistors.
+In full sunlight the timing can be much shorter than in the shadow. 
+To overcome this you can add a photodiode between the resistor and 
+diode (or infront the <b>R</b> or after the <b>D</b>).
+If you do this by both <b>R</b> and <b>D</b>,
+then you have an oscillator that will change its timing depending on
+the amount of light.
+
+<pre>
+        r      pd    d
++----/\/\/\---|>|---|>|----+
+
+r  = resistor
+pd = photodiode
+d = diode
+</pre>
+
+
+<br>
+<HR size="1">
+<BR>
+
+
+<B>Q:</B> Does a solar Nv walker use the store/dump idea of
+the other Solar Engine BEAM robots or do they run continuously. </P>
+
+<P><b>A:</b> Some <I>can</I> run continuously, but they're usually
+wired to have a dormant stage even if there is more than ample light. This
+lets the walker have an extra &quot;boost&quot; occasionally - something
+useful if a leg is stuck and needs some extra <i>oomph</i> to move it out. </P>
+
+<br>
+<HR size="1">
+<BR>
+
+<P><b>Q:</b> If they do Store and Dump is the MicroCore self stabilizing,
+that is does the walker takes a couple &quot;learning steps&quot; and then
+walk from there. </P>
+
+<P><b>A:</b> No, that's it. So far, the solar walkers have been simple
+2 motor devices (for power efficiency, less motors the more efficient). These
+usually require a simple 1-process pulse running through the net, so it's
+really quite easy to inject the single pulse using a PNC oscillator and
+let it run. <BR>
+
+
+<p>
+<hr size ="1">
+<br>
+<br>
+
+
+
+
+
+<a name="NvSensors">
+<H3>[1.3] Sensors and Nv Networks</H3>
+
+<BR>
+<P><b>Q:</b> In &quot;<a HREF="http://www.webconn.com/~mwd/beam/living_machines.pdf">Living Machines</a>&quot;, 
+what is the reference "Nu neurons" referring to? I don't believe they are Nv nets, for they are mentioned separately. 
+So what is the distinction?</P>
+
+<P><b>A:</b>  The basic distinction is in what they are doing. You are right in assuming they are higher 
+function neurons that effect the behavior of the base Nv network. A practical difference is that Nv 
+and <a HREF="defs.html">Nu neurons</a> are laid out a bit different-basically swap the resistor 
+and the capacitor so you have 
+resistors running between output and input and capacitors tied to ground. Along with the original topology 
+it gives you an integrator and a differentiator. Combinations of the two give higher function 
+(but are a bitch to tweek).
+<p>
+Mark's early machines, such as Lobster, had Nu Nets Controlling Nv Nets. 
+The damn thing kept falling over. Thus, Mark had 
+to back track to more simple designs such as Walkman (which by
+the way was the genius of the True "MicroCore") in order to understand
+the behaviors that make everything possible. Fact is Nv net tech at its basic 
+level very simple, but at the <b>behavioral</b> level it's much more complex.
+<p>
+A semantic difference is that "living machines" was written two and a half years (2½) ago
+and definitions have since then been redefined. The idea of calling MicroCore tech a "neural" net 
+has been dropped since we managed to show that "Nervous net tech" is all that is needed when
+describing these things.
+<p>
+
+We've found using terms like "Master" and "Slave" more accurately reflect
+the separations in Nv tech.
+<p>
+
+<b>Q:</b> &quot;<a HREF="http://www.webconn.com/~mwd/beam/living_machines.pdf">Living Machines</a>&quot; talks about slaving an Nu with an Nv.  Lobster has sensors
+that are processed by a neural layer that gives secondary stimuli to the Nv
+net.  How do I connect an Nu to an Nv neuron and what is that circuit?
+<p>
+<b>A:</b> Below in figures 1 and 2 you will see the circuit and brief explanation of 
+operation/use of both flavors of Nu (Nu+ and Nu-).
+<p>
+
+<blockquote>
+
+<hr size ="1">
+
+<b>Figure 1: Nu+</b><p>
+
+<pre> 
+  ^    ^            <b>U1</b> - Schmitt inverter ('HC14) Do Not Substitute!
+  |    |               (Well, not unless you know why you want to.)
+  |    |            <b>C1</b> - 10 uF  (for starters)
+  \    |            <b>R1</b> - 1 M    (raise value for longer activation)
+  / <b>R1</b> |            <b>R2</b> - 100 k  (lower value for greater sensitivity)
+  \    = <b>C1</b>         <b>SW</b> - normally open switch (whisker)
+  /    |            
+  |    |    <b>U1</b>            
+  o----o---|>o----> to NV (or whatever)  
+  |    |            
+  :|<b>SW</b> |            Test results (with Low Current LED Vcc to <b>U1</b> out)
+  |    -            (all timings counted with loud cool music playing, 
+  \    ^ <b>D1</b>          and not measured; do your own testing)
+  /    |            
+  \ <b>R2</b> |            2.5 seconds to activate when <b>SW</b> closes
+  /    |            15 momentary 'touches' to activate
+  |    |            8 to 10 seconds to recover
+  V    V            
+
+                  change <b>R1</b> 2.2 M
+                         <b>R2</b> 10 k
+
+                  2 momentary touches to activate or 'just about now'
+                  15 to 28 seconds to recover
+</pre>
+
+<center>
+<b>Symbology</b><br>
+<img SRC="Nu+.gif"><br>
+</center>
+
+<hr size ="1">
+
+
+<b>Figure 2: Nu-</b>
+
+
+<pre>
+  ^    ^            <b>U1</b> - Schmitt inverter (74HC14) Do Not Substitute!
+  |    |                      (Well, not until you know what you're doing)
+  |    |            <b>C1</b> - 10 uF  (for starters)
+  \    -            <b>R1</b> - 1 M    (raise value for longer activation)
+  / <b>R2</b> ^ <b>D1</b>         <b>R2</b> - 100 k  (lower value for greater sensitivity)
+  \    |            <b>SW</b> - normally open switch (whisker)
+  /    |            <i>Note resistor changes!</i>
+  |    |    <b>U1</b>            
+  :|<b>SW</b> |
+  |    |
+  o----o---|>o----> to NV (or whatever)
+  |    |            
+  |    |            Test results (with Low Current LED Vcc to <b>U1</b> out)
+  |    |            (all timings counted with loud cool music playing, 
+  \    = <b>C1</b>          and not measured; do your own testing)
+  /    |            
+  \ <b>R1</b> |            2 seconds to activate when <b>SW</b> closes
+  /    |            12 momentary 'touches' to activate
+  |    |            12 to 15 seconds to recover
+  V    V       
+</pre>
+
+<center>
+<b>Symbology</b><br>
+<img SRC="Nu-.gif"><br>
+</center>
+
+<hr size ="1">
+
+Note that the timings change from Figure 1 to Figure 2.
+<p>
+
+<b>D1</b> discharges <b>C1</b> (to V(diode-forward)) when Vcc drops.  This is 
+important if Vcc for this circuit segment is being switched by 
+other circuits, or if <b>R1</b> is very high value.  If you are not using 
+<b>D1</b> replace it with an open circuit. (a short to Vcc at <b>U1</b>(in) will 
+affect your recovery time :-) )
+<p>
+
+<b>Why an Nu?</b>  It pre-processes the input from your sensors.  Let's 
+presume that you've got a whisker to activate reverse on your 'bot. 
+Nu lets you ignore activations that are too short (like if you bump 
+the table and the whisker triggers once) and gives a minimum reverse 
+time once triggered.  
+<p>
+
+Things to keep in mind when you are changing the values in an Nu:
+<ul>
+<li> <b>R1</b> and <b>R2</b> voltage divider must allow state change at input of <b>U1</b>
+<li> <b>R1</b> >> <b>R2</b> gives faster triggering <i>and</i> longer activation
+<li> <b>R1</b>, <b>C1</b> and <b>U1</b> <i>hysteresis</i> determine minimum activated time
+<li> <b>C1</b> increases trigger time <i>and</i> activation time
+<li> <b>U1</b> output must not be overloaded
+</ul>
+<p>
+
+Note on ASCII circuit conventions: The "^" and "V" are approximations of the 
+arrowhead symbols sometimes used to represent Vcc and Vee, or "power" and "ground."
+<b>Vcc</b> is "power" is "positive" is the "up arrow." <b>Vee</b> is "return" is 
+"negative" is (in this case) "ground" is the "down arrow." Someday maybe, 
+I will convert most if not all of the circuits shown on this site. However, don't hold
+me to that, there is too much building to be doing.
+
+</blockquote>
+
+
+<br>
+<HR size="1">
+<br>
+
+Use the PNC (pulse neutralization circuit) from the patent, or a pulse
+initialization circuit if you have designed with the default state as no
+pulses. These two circuits limit the number of processes in the following
+manner: The pulse neutralization circuit is driven by an integrative neuron
+that has a relatively long (at least in comparison to the MicroCore loop)
+time delay. When the power first hits the circuit, the output of this neuron
+(which isn't your usual, everyday, MicroCore differentiating neuron) is
+immediately and reliably such that the pulse neutralization circuit is
+in process-eating mode. Thus, even though the MicroCore has powered up
+saturated, the pulses fail to get past the neutralization circuit. Finally,
+the integrative neuron saturates and its output drops. The last process
+to enter the neutralization circuit is then released, thus permitting one
+and only one process in the MicroCore. I am not sure how one designs a
+nervous neural loop such that its default state is no processes, so perhaps
+someone can write me about that. However, given that such a beast is possible,
+once again you'd probably have an integrative neuron, this time with a
+relatively short delay controlling the pulse initialization circuit. Since
+the integrative neuron is only going to saturate once (<i>i.e.</i>, when its capacitor
+is completely charged. what is there to discharge it?) then the initialization
+circuit would generate only one process. I seem to remember a diagram that
+showed a diode or three that I didn't initially understand -- someone then
+told me that it was a way of reliably discharging the integrative neuron's
+capacitor once the power had been turned off. <BR>
+<BR>
+
+<br>
+<HR size="1">
+<BR>
+
+<b>Q:</b> How do you modify a nervous net so that you
+can make a 2 motor, 4 legged creature turn if the bump sensor contacts
+something?
+<br>
+<p>
+
+
+<b>A:</b> You'll find that the two motor variation is a 
+great introduction to MicroCore building, and leg-geometry tuning.  
+It is not the most agile design, though.  They tend initially to be 
+inclined to turn one way or the other, and you can tune the design to 
+stabilize it.  Reverse is no problem, but choosing a turn left / turn 
+right might be best left for a subsequent design.  
+<p>
+On the other hand, Andrew Miller has a robot with an unusual and effective 
+method of turning: the front motor can spin right around.  So when it runs in 
+to something, a timer (Nv) keeps the front motor spinning in one direction for several 
+revolutions.  The robot turns almost "on a dime."
+<br>
+<p>
+
+
+<br>
+<HR size="1">
+<BR>
+
+
+<b>Q:</b> Could you make a solar powered walking robot phototropic
+by adding some photoresistors or small solar cells to the front of the
+robot, and then connecting them to the MicroCore somehow? How does that
+affect the feedback from the motors to the MicroCore? <BR>
+<BR>
+<b>A:</b> Yes, but one has their choice of two basic principles: resistive
+and photovoltaic. If you remember the diagram for a nervous neuron, there
+is an input capacitor and a resistor tied (nominally) to ground. I say
+(nominally) because it is possible to tie it to Vcc, or even have two resistors
+with the actual input to the gate (<i>i.e.</i>, just AFTER the capacitor) be the
+center of a voltage divider. So, what can you do? If you were, for example,
+thinking of using an IR detector or a cadmium-sulfide (CdS) cell, you could
+put that in parallel to the normal resistor, in series with it, or even
+connect it to Vcc. If your sensor ends up lowering the resistance to ground,
+then processes going through the neuron do so with less delay (and possibly
+shorter pulse-width.) Fortunately, the contrary is true (more resistance
+-&gt; longer delay.) Connecting it to Vcc has other effects that you'd
+basically have to work out (no light, some light, awful dam bright). If
+you have a resistance to Vcc that is pretty much the same as the resistance
+to ground, you end up with what Tilden calls a latch - if a process comes
+in, it potentially changes the output of the neuron and then the neuron
+stays in that state. Well, forever (or until your sensor changes or the
+battery dies) As far as photovoltaic sensors are concerned, well, they
+are obviously not just resistors. To be truthful, I've only thought about
+their electronics a little bit. Now, the really cool part is this: say
+you've put two photoresistors onto your MicroCore on the &quot;front&quot;
+two nervous neurons. Just what, exactly, happens then? It may seem that
+it would be as easy as &quot;well this process ought to be shorter so this
+leg doesn't swing as far and the opposite side does so it turns toward
+the nervous neuron that has the sensor with the light,&quot; but it is
+much more complicated than that. The controls are not obvious, then you
+get into complexity and chaos theory and I'm certainly not capable of discussing
+that subject. <BR>
+<BR>
+The circuitry to <b>extend</b> the process duration for a given Nv: </P>
+
+<PRE>           
+           __switch(sensor)      Diode    10M or so
++ve--------||------------o-------|&gt;|-------/\/\---&gt;input of NV
+                         |
+                         = Cap 1-1000 µF
+                         |
+grnd---------------------o
+</PRE>
+
+<P>Because the Nv input draws so little current the discharge on the large
+cap will keep the process up and running for much longer than usual. In
+fact by repeating the diode and resistor for each Nv you can affect a whole
+MicroCore. You can actually use another MicroCore Nv to act like the switch.
+This basic principle has been used to change the gate and reversing some
+walkers. If you want to <b>shorten</b> the process duration, just change the
+polarity and flip the around the diode. <BR>
+<BR>
+
+
+<p>
+If you want to introduce a process to a Null MicroCore via a Photodiode
+try the following circuit:
+
+<pre>
+                          _________ 1381E Voltage trigger (Digi-key)
+   Photo Diode  1M Trim   |       |
++ve---|<----------/\/\----2       1------||---->|---input of NV
+                   |      |       |     .01µF  Diode
+                   |       ---3---
+                   |          |
+        0.1µF Cap ---         |
+                  ---         |
+                   |          |
+grnd --------------*----------*
+</pre>
+
+by playing with the trim pot, you can adjust the light level at which the
+voltage trigger fires.<br>
+<br>
+<br>
+<p>
+
+Below shows a method of attaching a touch sensor to speed up a process
+traveling through an Nv neuron: </P>
+
+<PRE>
+              from
+              last----||----*----|&gt;o---------O
+              neuron  <b>C1</b>    |    <b>U1</b>         Out
+                            |
+                             &gt;
+                            &lt;
+                             &gt; <b>Rt</b>
+                            &lt;
+                            |
+                           Gnd
+
+where <b>Rt</b> would be a serial combination of resistors <b>R1</b> and <b>R2</b>, depicted
+below:
+                |
+                |     
+            <b>R1</b>   &gt;  
+               &lt;   
+                 &gt;  
+               &lt;   
+                |
+                *------
+                |     |
+            <b>R2</b>   &gt;    |
+               &lt;      |
+                 &gt;    :| <b>SW1</b> - N.O. Switch-touch sensor
+               &lt;      |
+                |     |
+                *------
+                |
+                |
+               Gnd
+
+   
+   <b>R1</b> = 1 MegaOhm
+   <b>R2</b> = 1.5 MegaOhm
+   <b>SW1</b> open <b>Rt</b> = 2.5 MegaOhm, closed <b>Rt</b> = 1 MegaOhm
+  
+</PRE>
+
+<P>If the sensor ends up lowering the resistance of <b>Rt</b>, then processes
+going through this Nv neuron do so with less delay; If the sensor ends
+up increasing the overall resistance of <b>Rt</b>, this creates a longer delay
+for processes traveling through this neuron. </P>
+
+<br>
+<HR size="1">
+<BR>
+
+
+<b>Q:</b> What do the plus or minus symbols 
+next to the tactile sensors do to the processes within the MicroCore
+(in reference to Tilden's Paper <i>Living Machines</i>, Figure 5--the 
+VBug 1.5 "Walkman" Complete Neural "MicroCore" Structure) ?
+<p>
+<b>A:</b> Where there is a <b>-</b> they change the time delay across that neuron downward ("Inhibitive"),
+where there is a <b>+</b>, they extend the delay ("Excitatory").  They do not create or destroy
+pulses (or processes), only change their propagation properties.
+<p>
+
+<br>
+<HR size="1">
+<BR>
+
+
+<b>Q:</b> How do I change the length of a process? <BR>
+<p>
+<b>A:</b> There are several ways of modifying the length of a pulse
+through an Nv Net. One way to change the length of a pulse is to change
+the values of the resistor and capacitor that determine the time delay.
+Making the resistor bigger increases the time length by charging the capacitor
+slower, and making the resistor smaller makes the capacitor charge faster,
+decreasing the time length. <BR>
+
+This methodology could be used as sensory perception, within the Nv Net,
+by attaching tactile sensors to the Nv neurons and have them modify the
+resistance, thus modifying the length of the pulse when the tactile sensor
+is triggered. This is great for making your robot adaptable to surrounding
+terrain.
+<br>
+<br> 
+<b>Note:</b> that these tactile sensors are attached directly before
+the inverter of the Nv Neuron. <BR>
+
+
+<br>
+<HR size="1">
+<BR>
+
+<b>Q:</b> Tilden's patent has a robot in it that uses a multiplexer
+as a way of controlling the gait of the robot. What is a multiplexer and
+how does it change the gait of the robot? <BR>
+<BR>
+<b>A:</b> A multiplexer is an electronic switch. In <i>Living Machines</i>, the multiplexer is
+symbolized as: <br><center><img SRC="mux.gif"></center><br>
+and is used to make
+the robot go backwards. This is facilitated by reversing the connection of the motor(s) 
+to the MicroCore, this is where the multiplexer comes into use, by serving as an
+electronic DPDT (double pull, double throw) switch.  <BR>
+
+<br>
+<HR size="1">
+<BR>
+<b>Q:</b> The 74HC244 is configured as a reversing multiplexer,
+and a multiplexer is a sort of DPDT switch. So, when the sensor connected
+to the front of Walkman hits a wall, it makes the 74HC244 act like an electronic
+switch somehow. This reverses the polarity of the &quot;waist&quot; motor
+and makes the bug go backwards. How long does it go backwards like this
+or does it have another switch on the back end that makes it go forward
+again? More importantly, how is the 74HC244 configured to make it act like
+a switch? <BR>
+<BR>
+<b>A:</b> Since the 74HC244 is a buffer, it has a pair of directional
+enable lines. Simply use an RC circuit that quick-charges thru a diode
+on activation (from the touch sensor), which switches the MUX on, then stays
+on until the RC drains down to a voltage where it goes back into default
+mode (forward). <BR>
+<BR>
+A somewhat more detailed circuit follows: </P>
+
+<PRE>
+       Vcc
+        |
+        |
+        :| N.O. switch (press to reverse)
+        |
+        |             <b>U1</b>
+        o-----o------|&gt;o-----o To reverse enable of 74<i>x</i>244
+        |     |
+        /     |
+        \ <b>R1</b>  = <b>C1</b>
+        /     |
+        \     |
+        |     |
+       Gnd   Gnd
+</PRE>
+
+<P>Choose <b>R1</b> and <b>C1</b> for the reverse time you want. Add optional <b>R2</b> from
+switch (such as this <a HREF="sensor1.jpg">touch sensor</a>) to Vcc to reduce sensitivity. The inverter 'digital-izes' the
+analog signal from the RC timer/switch.
+<p>
+You will find, below, the 74<i>x</i>244 info as found 
+the <a HREF="http://www.xs4all.nl/~falstaff">"Great Internet IC Masturbator"</a>.
+
+<pre>
+
+
+   74244 - Dual 4-bit 3-state noninverting buffer/line driver. 
+
+        +---+--+---+
+   /1OE |1  +--+ 20| VCC
+    1A1 |2       19| /2OE
+    2Y4 |3       18| 1Y1
+    1A2 |4       17| 2A4
+    2Y3 |5  74   16| 1Y2
+    1A3 |6  244  15| 2A3
+    2Y2 |7       14| 1Y3
+    1A4 |8       13| 2A2
+    2Y1 |9       12| 1Y4
+    GND |10      11| 2A1
+        +----------+
+
+</pre>
+
+
+Now <b>how to hook the 74<i>x</i>244 up as a multiplexer</b>:
+<p>
+Pins 1 and 19 are enable pins, and when pin 1 (/1OE) is
+enabled, all of the pins with 1 as a prefix are enabled. Same is true for
+pin 19 (/2OE). Note that pins with an "A" in them are the inputs, and the
+"Y" is the output.  So during normal operation, pin 1 is enabled, 
+and when reversing, pin 19 is enabled.
+<p>
+Using the timer circuit from above, with the resistor, <b>R1</b> being varied to determine the
+reverse time. Now connect the output from the circuit above (where it says <b>To reverse enable of 74<i>x</i>244</b>)
+to pin 1 of the 74<i>x</i>244 and to the Base (p) of a (general-purpose NPN transistor) 
+2N3904 though a 2.2K Ohm resistor, with the 
+collector (<b>N</b>) being connected to pin 19 of the 74<i>x</i>244. Place a 20k resistor 
+from pin 19 to +ve, and the emitter (n) of the 2N3904 to ground.
+<p>
+See circuit below:
+
+<pre>
+
+
+ |------------------------------------------o----------< in from NV
+ |                                          |
+ |                                          \	
+ |       +---+  +---+                       / 2.2K Ohm
+ o--/1OE |1  +--+ 20| VCC                   \
+     1A1 |2       19| /2OE--------|         p
+     2Y4 |3       18| 1Y1         o-------<b>N</b>   n---------grnd
+     1A2 |4       17| 2A4         |	      
+     2Y3 |5  74   16| 1Y2         \	            
+     1A3 |6  244  15| 2A3         /  20K
+     2Y2 |7       14| 1Y3         \
+     1A4 |8       13| 2A2         |	
+     2Y1 |9       12| 1Y4         +ve
+     GND |10      11| 2A1
+         +----------+
+
+
+<b>N</b>
+  p  - NPN transistor (N = collector, p = base, n = emitter), e.g., 2N2222, 2N3904
+n
+
+</pre>
+
+Now inputs 1A1-1A4 should be wired in pairs and connect to run the motor for
+forward operation and 2A1-2A4 wired to the same neurons but set up to
+go backwards.
+<p>
+
+<center>
+<b>Symbology</b><br>
+<img SRC="mux.gif"><br>
+</center>
+
+
+<HR size="1">
+
+
+<b>Q:</b> Is there a circuit that senses when the nervous network goes into
+saturation and resets the circuit via the PNC?
+<p>
+<b>A:</b> from <a href="mailto:wtnewton@&#8230;">Terry Newton</a><p>
+
+<br>
+<pre>
+                                              :  |
+                                  __          :  R
+          __                .----\  \         :  |  |\
+ x >-----\  \               |     )  O---|<|-----*--| O--
+          )  O--------------*----/__/         : _|_ |/
+ y >-----/__/                                 : -.-
+                                              : _|_ existing
+                                              :     PNC
+</pre>
+<br>
+
+<ul>
+<li> x, y - outputs from two opposing microcore nodes
+<li> diode - 1N914 or 1N4148
+<li> NOR gates - 4001 (ground unused inputs) or 7402
+<li> Should reset the PNC whenever the microcore saturates.
+</ul>
+
+<p>
+A bit of insightful commentary from 
+<a href="mailto:edwards9@&#8230;">Tom Edwards</a>: 
+<p>
+Once upon a time there were only bipolar transistors and things were ok.  
+Engineers hated how much power they used and grumbled about getting rid 
+of the heat but, basically they were happy because they had these neat 
+integrated circuits that performed many interesting functions 
+for them.
+<p>
+In any case, the world was full of transistor-transistor-logic (TTL).  
+To send signals out of the output pins of these 
+integrated circuits they decided on a structure called a "totem pole" 
+because (in its most basic form) it looks just like the ones you see in 
+NorthWest USA - with one figurine sitting on the shoulders of another.  In 
+this case it would be one transistor sitting on top of the other, and 
+the pin would connect to the place where they came together - the 
+emitter of the upper transistor and the collector of the lower 
+transistor.
+<p>
+
+If you were to draw this out you might find it very familiar because it 
+looks remarkably like one half of an H-bridge, and basically it is.  One 
+chose to look at the transistors as if they were perfect switches that 
+connected to output pin to +5v or ground, depending on how you set up 
+the signals that went into the bases of the transistors.  Of course, it 
+had the usual "smoke" protection kind of stuff, because it is a very bad 
+idea to connect +5v to ground through your integrated circuit.  
+<p>
+
+There were circumstances, however, where you didn't need the output pin 
+to source current.  This means that you don't need the top 
+transistor at all and what remains: 
+the bottom transistor that can sink current to ground for you.  Since 
+the output pin was connected to nothing much more than the collector of 
+that transistor, it was called "open collector."  It was cool for some 
+kind of circuits - as long as you supplied a pullup resistor (something 
+on the order of 4.7K Ohm, connected to +5v) then you could hook up two of 
+these outputs together.  If they were both off, that connection would 
+more-or-less float up to +5v.  However, if <b>either</b> of the outputs were 
+turned "on", the voltage would drop to whatever value Vce(sat) was.  
+Voila!  An OR gate and all you had to do was add a resistor.
+This may seem a bit off topic, but if you look at Terry Newton's auto 
+saturation neutralizer above, it is particularly relevant. Both the 4001 
+and the 7402 are quad NOR gate chips, but since one is 
+bipolar and the other CMOS I guess they decided that screwing around 
+with the pinout was a good idea.  In any case, the NOR in the 
+middle has both of its input lines tied together.  As a result it acts 
+simply as an inverter: put high in, it will give you low out and vice 
+versa.  What it really does is 
+invert what is coming out of the left hand NOR gate.  Now put the gates 
+together and you have an OR gate (for all intents and purposes). 
+You will recall the truth table for an OR gate looks like:
+<pre>
+<b>     x y  out</b>
+     0 0   0
+     0 1   1
+     1 0   1
+     1 1   1
+</pre>
+Now you will recall that nervous neurons provide active-low outputs, thus 
+we can conclude that if this circuit sees an active-low on both the x and y 
+inputs that it will provide us with an active-low output but not at any other time 
+(this is important.)  For a 4 neuron loop, if opposite neurons are 
+active, then you've got SOME kind of saturation (there is more than one 
+form) so if you hook up x and y to those opposite neurons, you would 
+now know when the circuit was in saturation.
+<p>
+Perhaps you've seen diode symbols strewn about 
+circuit diagrams and sometimes they seem to make sense and other times 
+they don't.  Well, if you use a diode such that its cathode (the banded 
+end) is connected to the output of an integrated circuit, the anode of 
+that diode looks a whole bunch like an open collector!  Once again we 
+have a circuit that can sink current on command but can't source it.  
+As Terry indicated that there may be an 
+existing PNC circuit built into the robot - <i>and it turns out we can use this 
+'open collector' kind of signal to connect to its input, probably in 
+parallel to some reset switch somewhere</i>.  That way you can <b>either</b> use 
+the switch to reset the loop <b>OR</b> (recall the "wired OR" concept from 
+above) you can rely on the auto saturation neutralization circuit - and they 
+won't get in each other's way.
+
+
+<p>
+<p>
+</BLOCKQUOTE>
+<!--------------------------- legal stuff ------------------------------->
+<center>
+<font size=2>
+<a HREF="legal.html">Copyleft</a> 1996-1998,
+<a HREF="http://people.ne.mediaone.net/bushbo/">Brian O. Bush</a>
+</font>
+<BR>
+</center>
+<!-------------------------- end legal stuff ---------------------------->
+
+<HR size ="1">
+<font size = 2>
+<A HREF="http://people.ne.mediaone.net/bushbo/">Brian O. Bush</A> / 
+<A HREF="mailto:bushbo@&#8230;">bushbo@&#8230;</A> <br>
+<b>Updated: Oct. 25th, 1998</b></font> <br>
+<p>
+
+</BLOCKQUOTE>
+
+</BODY>
+</HTML>>bushbo@&#8230;</A> <br>
+<b>Updated: Oct. 25th, 1998</b></font> <br>
+<p>
+
+</BLOCKQUOTE>
+
+</BODY>
+</HTML>
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

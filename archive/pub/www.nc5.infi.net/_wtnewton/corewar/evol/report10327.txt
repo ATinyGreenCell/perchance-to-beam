@@ -1,0 +1,966 @@
+These are warriors evolved for core-size 800, taken from the
+SourceForge Tiny RC hill as it existed on March 27 2001 7:19am.
+http://corewars.sourceforge.net/
+
+Current rankings:
+
+ 1  6348  redrace (3/26/01) v1 by Dave Hillis  
+ 2  6250  redrace (3/05/01) v1 by Dave Hillis  
+ 3  6131  redrace v1 (2/27/01) by Dave Hillis  
+ 4  6018  redrace (12/21/00) v11 by Dave Hillis  
+ 5  5932  redrace (1/16/01) v11 by Dave Hillis  
+ 6  5857  RedRace v1_163 by Dave Hillis  
+ 7  5617  Evolver 310 x 500 by Martin Ankerl  
+ 8  5605  Evolver 1100 x 500 by Martin Ankerl  
+ 9  5400  Evolver 5/16301/500 by John Dilick  
+10  5357  Evolver 6/16361/500 by John Dilick  
+11  5288  Evolver 255 x 500 by Martin Ankerl  
+12  5124  x2 by HLT  
+13  5039  Evolver 5/15851/500 by John Dilick  
+14  5029  Evolver 4/15811/500 by John Dilick  
+15  5002  FaCc 1595 Evolved by Terry Newton  
+16  4810  yake_mk10_Batch2 by William Young  
+17  4795  Evolver 860 x 500 by Martin Ankerl  
+18  4775  yake_mk10 by William Young  
+19  4695  yake_mk8 by William Young  
+20  4634  x1 by HLT  
+
+Benchmarks were run at 200 rounds using fixed location sequence,
+command: pmars -b -l 20 -d 20 -s 800 -p 800 -c 8000 -r 200 -f
+The benchmark warriors are the Franz test set, a copy is on my
+evolved warrior page: http://www.nc5.infi.net/~wtnewton/corewar/evol/
+The rest of this is output from my batches... Terry Newton.
+
+
+       Warrior Listings and Benchmarks
+       ===============================
+
+       File                       Score
+       ----                       -----
+       310X500	                  151.8
+       860X500	                  157.6
+       EV15811	                  124.4
+       EV15851	                  110.5
+       EV16301	                  154.3
+       EV16361	                  149.0
+       FACC1595	                  161.6
+       MK10	                  142.1
+       MK10_B2	                  147.2
+       MK8	                  137.2
+       V1_0227	                  178.8
+       V1_0305	                  176.4
+       V1_163	                  171.0
+       V11_0116	                  178.9
+       V11_1221	                  170.4
+       X1	                  143.0
+       1100X500	                  156.2
+       V1_0326	                  176.1
+       X2	                  143.2
+       255X500	                  141.5
+
+
+-------------------------------------------------------
+
+310X500
+
+Battle details for warrior Evolver
+
+Opponent         Scores    Results    Performance of Evolver
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  403 169   47 125 28  ***********
+Tiny Barbarian   299 191   27 63 110  ************
+Tiny Brutality   137 419   125 31 44  ***************************
+Tiny Everclear   210 366   114 62 24  ************************
+Golden Gate v4   273 321   105 89 6   *********************
+Tiny Porter (+1  305 272   83 94 23   ******************
+Tiny Spiral      172 298   56 14 130  *******************
+Tiny Tiberius    261 261   61 61 78   *****************
+Tiny AK-47       328 256   80 104 16  *****************
+D-Clear          103 484   157 30 13  ********************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 151.8 
+
+;redcode-94
+;assert 1
+;author Martin Ankerl <martinankerl@...>
+;name Evolver   310 x   500
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+mov.i  #    247, }     20
+mov.i  #     10, }     20
+spl.ab $    184, {     11
+spl.x  $    797, >    788
+spl.a  #     15, <    274
+mov.i  <    798, >     16
+mov.i  }    793, }    796
+mov.i  @      6, <    796
+div.x  >    796, >    796
+end 0
+-------------------------------------------------------
+
+860X500
+
+Battle details for warrior Evolver
+
+Opponent         Scores    Results    Performance of Evolver
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  324 234   64 94 42   ***************
+Tiny Barbarian   237 225   29 33 138  ***************
+Tiny Brutality   63  513   163 13 24  **********************************
+Tiny Everclear   259 307   91 75 34   ********************
+Golden Gate v4   175 418   137 56 7   ***************************
+Tiny Porter (+1  316 256   76 96 28   *****************
+Tiny Spiral      159 291   47 3 150   *******************
+Tiny Tiberius    337 229   65 101 34  ***************
+Tiny AK-47       348 228   68 108 24  ***************
+D-Clear          128 452   144 36 20  ******************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 157.6 
+
+;redcode-94
+;assert 1
+;author Martin Ankerl <martinankerl@...>
+;name Evolver   860 x   500
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+mov.x  #      1, $      1
+nop.f  #      1, $      1
+spl.i  #    187, $    785
+mov.i  >    798, }      1
+spl.ab <    219, <    381
+mov.i  }     10, }      1
+mov.i  *    284, }    799
+djn.x  @    799, <    185
+jmz.b  {    793, >    253
+djn.ab @    406, <    194
+mov.i  @    277, $    385
+djn.ab @     16, >    195
+div.b  >    393, @     14
+div.b  >    393, @     14
+mov.f  <    278, >    254
+jmz.a  >    196, *    286
+end 0
+-------------------------------------------------------
+
+EV15811
+
+Battle details for warrior Evolver
+
+Opponent         Scores    Results    Performance of Evolver
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  374 221   72 123 5   **************
+Tiny Barbarian   379 208   65 122 13  *************
+Tiny Brutality   158 386   110 34 56  *************************
+Tiny Everclear   253 337   109 81 10  **********************
+Golden Gate v4   258 333   108 83 9   **********************
+Tiny Porter (+1  345 246   79 112 9   ****************
+Tiny Spiral      443 152   49 146 5   **********
+Tiny Tiberius    482 113   36 159 5   *******
+Tiny AK-47       366 225   72 119 9   ***************
+D-Clear          313 268   83 98 19   *****************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 124.4 
+
+;redcode-94
+;assert 1
+;author John Dilick <dilickjm@...>
+;name Evolver  4/15811/500
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+spl.ab #    781, }      4
+mov.i  $      4, {    799
+mov.i  <      0, @    383
+mov.i  *    798, <    799
+dat.f  >     18, <    798
+dat.f  >    789, }    256
+dat.f  }    789, }    256
+mov.ab <    416, $    409
+jmn.ab {    794, $      9
+mul.b  *      9, #    783
+dat.ba {    200, {    189
+div.x  >    275, @      2
+slt.f  {     11, }    410
+div.i  <    184, *    209
+spl.x  >    388, $    211
+end 0
+-------------------------------------------------------
+
+EV15851
+
+Battle details for warrior Evolver
+
+Opponent         Scores    Results    Performance of Evolver
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  405 192   63 134 3   ************
+Tiny Barbarian   497 101   33 165 2   ******
+Tiny Brutality   180 378   112 46 42  *************************
+Tiny Everclear   256 331   106 81 13  **********************
+Golden Gate v4   268 325   106 87 7   *********************
+Tiny Porter (+1  343 247   79 111 10  ****************
+Tiny Spiral      510 75    20 165 15  *****
+Tiny Tiberius    515 74    21 168 11  ****
+Tiny AK-47       377 206   63 120 17  *************
+D-Clear          305 281   89 97 14   ******************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 110.5 
+
+;redcode-94
+;assert 1
+;author John Dilick <dilickjm@...>
+;name Evolver 5/15851/500
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+spl.i  #    781, }      4
+mov.i  $      4, {    799
+mov.i  <      0, @    383
+mov.i  *    798, <    799
+dat.ab >     19, <    798
+dat.x  >    790, $    256
+mul.a  #     18, >    389
+mov.ba <    274, $    197
+slt.f  $     11, <    286
+dat.ab <    211, $    248
+add.i  }    787, >    788
+slt.x  @     19, }    798
+mod.x  }    785, <    270
+jmp.ba {    255, >    784
+add.i  }      2, <    211
+add.a  }    255, <    270
+mov.a  {    789, $     20
+end 0
+-------------------------------------------------------
+
+EV16301
+
+Battle details for warrior Evolver
+
+Opponent         Scores    Results    Performance of Evolver
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  301 277   85 93 22   ******************
+Tiny Barbarian   219 246   37 28 135  ****************
+Tiny Brutality   147 411   123 35 42  ***************************
+Tiny Everclear   315 261   79 97 24   *****************
+Golden Gate v4   259 337   111 85 4   **********************
+Tiny Porter (+1  312 270   84 98 18   ******************
+Tiny Spiral      80  446   124 2 74   *****************************
+Tiny Tiberius    321 252   75 98 27   ****************
+Tiny AK-47       328 265   86 107 7   *****************
+D-Clear          270 321   104 87 9   *********************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 154.3 
+
+;redcode-94
+;assert 1
+;author John Dilick <dilickjm@...>
+;name Evolver 5/16301/500
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+jmp.i  @     15, *    786
+djn.b  @    214, >    387
+dat.x  {    257, <    281
+spl.ab #    195, @    185
+spl.f  #    419, <    787
+mov.i  }      2, }    796
+mov.i  {      8, <    797
+mov.i  >    417, <    784
+djn.i  @    795, }    793
+mul.ab #    281, #    278
+mul.i  #     12, {    198
+sne.ab <    259, {    262
+jmn.b  @    282, #    256
+sub.ab <    785, {    784
+sub.x  *    795, }    183
+seq.ba >    257, {    788
+end 0
+-------------------------------------------------------
+
+EV16361
+
+Battle details for warrior Evolver
+
+Opponent         Scores    Results    Performance of Evolver
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  285 300   95 90 15   ********************
+Tiny Barbarian   215 245   35 25 140  ****************
+Tiny Brutality   151 406   121 36 43  ***************************
+Tiny Everclear   306 255   72 89 39   *****************
+Golden Gate v4   282 306   98 90 12   ********************
+Tiny Porter (+1  349 238   75 112 13  ***************
+Tiny Spiral      91  424   113 2 85   ****************************
+Tiny Tiberius    353 221   65 109 26  **************
+Tiny AK-47       326 257   80 103 17  *****************
+D-Clear          265 328   107 86 7   *********************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 149 
+
+;redcode-94
+;assert 1
+;author John Dilick <dilickjm@...>
+;name Evolver  6/16361/500
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+djn.f  >     15, <    381
+add.i  *    214, {    278
+mod.b  @    193, }    266
+spl.i  #     16, $    185
+spl.ab #    382, <    787
+mov.i  }      2, }    796
+mov.i  {      8, <    797
+mov.i  >    417, <    784
+djn.x  @    795, }    793
+dat.f  *    285, @    414
+jmn.b  @    400, >    202
+mul.ab $    284, <    413
+jmz.b  <    218, #    406
+add.ab $    208, @    248
+jmn.ba #    795, @    286
+add.i  @     12, >    788
+end 0
+-------------------------------------------------------
+
+FACC1595
+
+Battle details for warrior FaCc
+
+Opponent         Scores    Results    Performance of FaCc
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  269 308   95 82 23   ********************
+Tiny Barbarian   294 183   20 57 123  ************
+Tiny Brutality   128 431   130 29 41  ****************************
+Tiny Everclear   309 240   63 86 51   ****************
+Golden Gate v4   161 431   141 51 8   ****************************
+Tiny Porter (+1  323 257   79 101 20  *****************
+Tiny Spiral      167 266   33 0 167   *****************
+Tiny Tiberius    300 264   76 88 36   *****************
+Tiny AK-47       229 361   117 73 10  ************************
+D-Clear          99  492   161 30 9   ********************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 161.6 
+
+;redcode-94
+;name FaCc 1595  Evolved
+;author Terry Newton <wtnewton@...>
+;made with RedMaker 2.83, October 10 2000
+;assert CORESIZE==800
+spl.b  # 1   , < 739 
+spl.a  # 1   , } 1   
+mov.i  > 414 , } 4   
+mov.i  >-6   , } 2   
+mov.i  > 146 , < 716 
+jmp.i  $ 280 , }-1   
+mov.i  # 45  , *-6   
+dat.a  @ 297 , <-10  
+jmp.x  > 45  , { 507 
+spl.f  {-1   , { 572 
+end
+-------------------------------------------------------
+
+MK10
+
+Battle details for warrior yake_mk10
+
+Opponent         Scores    Results    Performance of yake_mk10
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  312 249   70 91 39   ****************
+Tiny Barbarian   253 223   33 43 124  **************
+Tiny Brutality   103 469   147 25 28  *******************************
+Tiny Everclear   300 264   76 88 36   *****************
+Golden Gate v4   258 327   104 81 15  *********************
+Tiny Porter (+1  398 170   46 122 32  ***********
+Tiny Spiral      121 364   83 2 115   ************************
+Tiny Tiberius    300 222   48 74 78   **************
+Tiny AK-47       306 261   76 91 33   *****************
+D-Clear          282 294   90 86 24   *******************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 142.1 
+
+;redcode-x verbose
+;assert CORESIZE == 800
+;name yake_mk10
+;author William Young <milsys@...>
+;strat -   Created using RedRace.c.
+;strat -   An evolving population playing KOTH.
+;strat -   Configured for the tiny (Baby) hill.
+mov.i  }  -258, }   -43
+spl.ab #   283, }  -208
+mov.i  }    -3, }     1
+spl.ab $  -124, }   357
+mov.i  }    -5, }    -1
+mov.i  $     2, }  -375
+djn.x  >    -8, >    -5
+div.b  }  -378, {    21
+mov.i  }   -25, }    -2
+mov.b  }   -32, }   352
+mov.i  #  -258, }   -43
+spl.b  #   253, @   -15
+mov.i  }   355, }    -2
+mov.i  }   355, }    -2
+mov.i  }  -332, }    -2
+mov.i  }   355, }    -3
+mov.i  }   347, }    -5
+mov.i  }   347, }    -6
+mov.i  }   179, }    -6
+mov.i  }   356, }    -8
+end   0
+-------------------------------------------------------
+
+MK10_B2
+
+Battle details for warrior yake_mk10_Batch2
+
+Opponent         Scores    Results    Performance of yake_mk10_Batch2
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  313 259   77 95 28   *****************
+Tiny Barbarian   240 231   34 37 129  ***************
+Tiny Brutality   87  483   151 19 30  ********************************
+Tiny Everclear   333 228   63 98 39   ***************
+Golden Gate v4   255 327   103 79 18  *********************
+Tiny Porter (+1  354 213   60 107 33  **************
+Tiny Spiral      132 360   84 8 108   ************************
+Tiny Tiberius    275 284   81 78 41   ******************
+Tiny AK-47       339 237   71 105 24  ***************
+D-Clear          256 322   100 78 22  *********************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 147.2 
+
+;redcode-x verbose
+;assert CORESIZE == 800
+;name yake_mk10_Batch2
+;author William Young <milsys@...>
+;strat -   Created using RedRace.c.
+;strat -   An evolving population playing KOTH.
+;strat -   Configured for the tiny (Baby) hill.
+mov.i  }  -258, $   -43
+spl.ab #   283, }    18
+mov.i  }    -3, }     1
+spl.ab $  -124, }   357
+mov.i  }    -5, }    -1
+mov.i  $     2, }  -375
+djn.x  >    -7, >    -6
+div.b  }  -378, {    21
+mov.f  $   209, }     4
+mov.b  }   -32, }   352
+mov.i  }  -259, }   -10
+spl.x  #    17, @     4
+spl.b  #   252, @     4
+mov.i  $   265, }    -1
+mov.i  $     5, }    -3
+mov.i  $   354, }    -3
+mov.i  $   354, }     3
+mov.i  }   346, }    -6
+mov.i  $   346, }    -6
+mov.i  }   346, }    -3
+end   0
+-------------------------------------------------------
+
+MK8
+
+Battle details for warrior yake_mk8
+
+Opponent         Scores    Results    Performance of yake_mk8
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  374 182   46 110 44  ************
+Tiny Barbarian   232 241   38 35 127  ****************
+Tiny Brutality   107 464   145 26 29  ******************************
+Tiny Everclear   306 249   68 87 45   ****************
+Golden Gate v4   271 310   97 84 19   ********************
+Tiny Porter (+1  381 186   51 116 33  ************
+Tiny Spiral      126 351   76 1 123   ***********************
+Tiny Tiberius    285 222   43 64 93   **************
+Tiny AK-47       307 274   85 96 19   ******************
+D-Clear          317 266   83 100 17  *****************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 137.2 
+
+;redcode-x verbose
+;assert CORESIZE == 800
+;name yake_mk8
+;author William Young <milsys@...>
+;strat -   Created using RedRace.c.
+;strat -   An evolving population playing KOTH.
+;strat -   Configured for the tiny (Baby) hill.
+mov.i  #  -258, }   -43
+spl.ab #   283, }  -208
+mov.i  }    -3, }     1
+spl.ab $  -124, }   357
+mov.i  }    -5, }    -1
+mov.i  $     2, }  -375
+djn.x  >    -8, >    -5
+div.b  }  -378, {    21
+mov.i  }   356, }    -2
+mov.b  }   -32, }   352
+mov.f  }   209, }     5
+mov.i  #  -259, }   -45
+spl.b  #   252, @   -17
+mov.i  }   354, }    -4
+mov.i  }   354, }    -2
+mov.i  }  -333, }     4
+mov.i  }   354, }     3
+mov.i  }   346, }    -5
+mov.i  }   346, }    -6
+mov.i  }   355, }     0
+end   0
+-------------------------------------------------------
+
+V1_0227
+
+Battle details for warrior redrace
+
+Opponent         Scores    Results    Performance of redrace
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  285 279   81 83 36   ******************
+Tiny Barbarian   186 288   54 20 126  *******************
+Tiny Brutality   79  499   159 19 22  *********************************
+Tiny Everclear   200 365   110 55 35  ************************
+Golden Gate v4   166 418   134 50 16  ***************************
+Tiny Porter (+1  259 310   93 76 31   ********************
+Tiny Spiral      109 388   95 2 103   *************************
+Tiny Tiberius    194 281   52 23 125  ******************
+Tiny AK-47       292 286   88 90 22   *******************
+D-Clear          126 462   150 38 12  ******************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 178.8 
+
+;redcode-x verbose
+;assert CORESIZE == 800
+;name redrace v1 (2/27/01)
+;author Dave Hillis <dbhillis@...>
+;strat -   Created using RedRace.c.
+;strat -   An evolving population playing KOTH.
+;strat -   Configured for the Tiny hill.
+mov.i  >   268, $    97
+spl.ab #    -1, }  -209
+mov.i  }    -3, }     1
+spl.i  >   299, >   373
+mov.i  }    -5, }    -1
+mov.i  $    -5, }  -375
+mov.i  }  -279, {    -6
+mov.i  {  -214, }     3
+spl.b  #    20, <   211
+mov.i  }   137, }    -3
+mov.i  #   359, }    -2
+mov.i  }   272, }    -2
+mov.i  >   398, }    -4
+mov.i  >   398, }    -4
+mov.i  >   397, }    -4
+mov.i  <   204, }    -1
+mov.i  }   268, }    -5
+mov.i  <  -202, <   371
+mov.i  >   358, <   -21
+end   0
+-------------------------------------------------------
+
+V1_0305
+
+Battle details for warrior redrace
+
+Opponent         Scores    Results    Performance of redrace
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  357 216   63 110 27  **************
+Tiny Barbarian   189 285   53 21 126  *******************
+Tiny Brutality   56  527   170 13 17  ***********************************
+Tiny Everclear   216 357   110 63 27  ***********************
+Golden Gate v4   121 469   153 37 10  *******************************
+Tiny Porter (+1  257 311   93 75 32   ********************
+Tiny Spiral      94  412   106 0 94   ***************************
+Tiny Tiberius    213 273   53 33 114  ******************
+Tiny AK-47       284 293   90 87 23   *******************
+D-Clear          191 386   121 56 23  *************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 176.4 
+
+;redcode-x verbose
+;assert CORESIZE == 800
+;name redrace (3/05/01) v1
+;author Dave Hillis <dbhillis@...>
+;strat -   Created using RedRace.c.
+;strat -   An evolving population playing KOTH.
+;strat -   Configured for the Tiny hill.
+mov.i  >   268, $    97
+spl.ab #   -43, }  -209
+mov.i  }    -3, }     1
+spl.i  >   299, >    55
+mov.i  }    -5, }    -1
+mov.i  $    -5, }  -375
+mov.i  }  -279, {    -6
+mov.i  {  -214, }     3
+spl.b  #    20, <   211
+mov.i  }   137, }    -3
+mov.i  #   359, }    -2
+mov.i  }   272, }    -2
+mov.i  >   398, }    -4
+mov.i  <   204, }    -1
+mov.i  >   397, }    -4
+mov.i  }   269, }    -4
+mov.i  <  -201, <   325
+mov.i  >   359, {   -20
+mov.i  }   268, }    -5
+spl.i  >    38, $    38
+end   0
+-------------------------------------------------------
+
+V1_163
+
+Battle details for warrior RedRace
+
+Opponent         Scores    Results    Performance of RedRace
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  318 255   76 97 27   *****************
+Tiny Barbarian   193 274   47 20 133  ******************
+Tiny Brutality   36  546   176 6 18   ************************************
+Tiny Everclear   241 325   97 69 34   *********************
+Golden Gate v4   193 397   129 61 10  **************************
+Tiny Porter (+1  286 277   80 83 37   ******************
+Tiny Spiral      110 386   94 2 104   *************************
+Tiny Tiberius    208 259   42 25 133  *****************
+Tiny AK-47       297 282   87 92 21   ******************
+D-Clear          162 420   134 48 18  ****************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 171 
+
+;redcode-x verbose
+;assert CORESIZE == 800
+;name RedRace v1_163
+;author Dave Hillis <dbhillis@...>
+;strat -   Created using RedRace.c.
+;strat -   An evolving population playing KOTH.
+;strat -   Configured for the Tiny hill.
+mov.i  >   268, }    -1
+spl.i  #   -75, }  -209
+mov.i  }    -3, }     1
+spl.i  >   299, {   211
+mov.i  }    -5, }    -1
+mov.i  $    -5, }  -375
+mov.i  {  -279, {    -6
+mov.i  #  -215, }    59
+mov.i  #  -215, }     3
+spl.b  #    19, <   275
+mov.i  *    55, }    -4
+mov.i  }   136, }    -3
+mov.i  #   358, }    -2
+mov.i  >   260, }    -4
+mov.i  }   397, }    -4
+mov.i  >   361, }    -5
+mov.i  }   268, }    -5
+seq.i  }   267, >    -8
+mov.i  >   358, <   371
+end   0
+-------------------------------------------------------
+
+V11_0116
+
+Battle details for warrior redrace
+
+Opponent         Scores    Results    Performance of redrace
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  289 292   91 90 19   *******************
+Tiny Barbarian   206 299   68 37 95   *******************
+Tiny Brutality   75  507   163 19 18  *********************************
+Tiny Everclear   237 330   99 68 33   **********************
+Golden Gate v4   116 479   158 37 5   *******************************
+Tiny Porter (+1  295 277   83 89 28   ******************
+Tiny Spiral      82  439   120 1 79   *****************************
+Tiny Tiberius    218 263   48 33 119  *****************
+Tiny AK-47       318 258   78 98 24   *****************
+D-Clear          155 434   141 48 11  ****************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 178.9 
+
+;redcode-x verbose
+;assert CORESIZE == 800
+;name redrace (1/16/01) v11
+;author Dave Hillis <dbhillis@...>
+;strat -   Created using RedRace.c.
+;strat -   An evolving population playing KOTH.
+;strat -   Configured for the Tiny hill.
+mov.i  *  -258, }    11
+spl.ab #   -71, }  -209
+mov.i  }    -3, }     1
+spl.i  >   299, {  -367
+mov.i  }    -5, }    -1
+mov.i  $    -5, }  -375
+mov.i  <  -150, {    -6
+mov.i  #  -215, }     4
+spl.x  #    19, <   276
+mov.i  *    56, }    -2
+mov.i  }   137, }    -2
+mov.i  #   358, }    -1
+mov.i  *   357, }    -2
+mov.i  >   260, }   161
+mov.i  >   397, }    -4
+mov.i  >   153, }  -351
+mov.i  }   268, }    -5
+mov.i  {   122, }    -4
+mov.i  >   358, <  -350
+end   0
+-------------------------------------------------------
+
+V11_1221
+
+Battle details for warrior redrace
+
+Opponent         Scores    Results    Performance of redrace
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  317 242   67 92 41   ****************
+Tiny Barbarian   242 245   44 43 113  ****************
+Tiny Brutality   85  490   155 20 25  ********************************
+Tiny Everclear   233 344   107 70 23  **********************
+Golden Gate v4   154 433   140 47 13  ****************************
+Tiny Porter (+1  261 306   91 76 33   ********************
+Tiny Spiral      79  448   125 2 73   *****************************
+Tiny Tiberius    227 290   69 48 83   *******************
+Tiny AK-47       335 236   69 102 29  ***************
+D-Clear          203 374   117 60 23  ************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 170.4 
+
+;redcode-x verbose
+;assert CORESIZE == 800
+;name redrace (12/21/00) v11
+;author Dave Hillis <dbhillis@...>
+;strat -   Created using RedRace.c.
+;strat -   An evolving population playing KOTH.
+;strat -   Configured for the Tiny hill.
+mov.i  <  -258, }    12
+spl.ab #    -3, }  -209
+mov.i  }    -3, }     1
+spl.ab >   299, {  -227
+mov.i  }    -5, }    -1
+mov.i  $    -5, }  -375
+mov.i  #   357, }    -6
+sub.i  #  -235, }   218
+spl.i  #    19, >   277
+mov.i  <  -391, }    -2
+mov.i  }   137, }    -2
+mov.i  @   260, }    -2
+mov.i  >   357, }    -2
+mov.i  }   260, }    -2
+mov.i  #   357, }    -2
+mov.i  <  -332, }    -4
+mov.i  <  -333, }    -4
+mov.i  <  -333, }    -5
+mov.i  @   268, <   318
+mov.i  }   346, }    -9
+end   0
+-------------------------------------------------------
+
+X1
+
+Battle details for warrior x1
+
+Opponent         Scores    Results    Performance of x1
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  401 182   55 128 17  ************
+Tiny Barbarian   431 113   19 125 56  *******
+Tiny Brutality   119 425   123 21 56  ****************************
+Tiny Everclear   338 242   74 106 20  ****************
+Golden Gate v4   179 404   129 54 17  **************************
+Tiny Porter (+1  350 221   64 107 29  **************
+Tiny Spiral      144 339   74 9 117   **********************
+Tiny Tiberius    368 218   68 118 14  **************
+Tiny AK-47       352 226   68 110 22  ***************
+D-Clear          95  491   159 27 14  ********************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 143 
+
+;redcode-94
+;assert 1
+;author HLT <h.lepaisant@...>
+;name x1
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+spl.i  #    783, }      2
+mov.i  <    418, {    799
+mov.i  }     13, }    799
+mov.i  *      3, }    799
+mov.i  <      2, {      1
+jmp.i  @    206, {    795
+end 0
+-------------------------------------------------------
+
+1100X500
+
+Battle details for warrior Evolver
+
+Opponent         Scores    Results    Performance of Evolver
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  362 203   56 109 35  *************
+Tiny Barbarian   324 186   32 78 90   ************
+Tiny Brutality   108 456   140 24 36  ******************************
+Tiny Everclear   222 351   108 65 27  ***********************
+Golden Gate v4   293 305   101 97 2   ********************
+Tiny Porter (+1  282 291   88 85 27   *******************
+Tiny Spiral      152 308   56 4 140   ********************
+Tiny Tiberius    314 218   50 82 68   **************
+Tiny AK-47       301 292   95 98 7    *******************
+D-Clear          68  515   166 17 17  **********************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 156.2 
+
+;redcode-94
+;assert 1
+;author Martin Ankerl <martinankerl@...>
+;name Evolver  1100 x   500
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+mov.i  #    247, }     20
+mov.i  #    411, }     20
+spl.x  $    184, {    785
+spl.i  $    797, *    790
+spl.ba #    793, <    274
+mov.i  <    798, >     16
+mov.i  }    793, }    796
+mov.i  @      5, <    796
+div.x  >    796, >    796
+end 0
+-------------------------------------------------------
+
+V1_0326
+
+Battle details for warrior redrace
+
+Opponent         Scores    Results    Performance of redrace
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  308 266   80 94 26   *****************
+Tiny Barbarian   167 302   57 12 131  ********************
+Tiny Brutality   72  510   164 18 18  **********************************
+Tiny Everclear   218 335   96 57 47   **********************
+Golden Gate v4   146 431   136 41 23  ****************************
+Tiny Porter (+1  281 275   77 79 44   ******************
+Tiny Spiral      111 381   91 1 108   *************************
+Tiny Tiberius    189 294   59 24 117  *******************
+Tiny AK-47       282 288   86 84 30   *******************
+D-Clear          144 441   142 43 15  *****************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 176.1 
+
+;redcode-x verbose
+;assert CORESIZE == 800
+;name redrace (3/26/01) v1
+;author Dave Hillis <dbhillis@...>
+;strat -   Created using RedRace.c.
+;strat -   An evolving population playing KOTH.
+;strat -   Configured for the Tiny hill.
+mov.i  >   268, $    53
+spl.ab #    -1, }  -209
+mov.i  }    -3, }     1
+spl.i  >   299, >   373
+mov.i  }    -5, }    -1
+mov.i  $    -5, }  -375
+mov.i  }  -279, {    -6
+mov.i  <  -214, }   373
+spl.b  #    20, <   211
+mov.i  }   137, }    -3
+mov.i  #   359, }    -2
+mov.i  }   272, }    -2
+mov.i  >   398, }    -4
+mov.i  <   204, }    -1
+mov.i  >   397, }    -4
+mov.i  }   326, }    -4
+mov.i  <  -201, <   325
+mov.i  >   359, {   -20
+mov.i  }   268, }    -5
+spl.i  >    38, $    38
+end   0
+-------------------------------------------------------
+
+X2
+
+Battle details for warrior x2
+
+Opponent         Scores    Results    Performance of x2
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  414 165   48 131 21  ***********
+Tiny Barbarian   438 114   22 130 48  *******
+Tiny Brutality   129 414   119 24 57  ***************************
+Tiny Everclear   288 279   82 85 33   ******************
+Golden Gate v4   209 377   121 65 14  *************************
+Tiny Porter (+1  294 276   82 88 30   ******************
+Tiny Spiral      146 332   70 8 122   **********************
+Tiny Tiberius    369 210   63 116 21  **************
+Tiny AK-47       371 212   65 118 17  **************
+D-Clear          102 486   158 30 12  ********************************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 143.2 
+
+;redcode-94
+;assert 1
+;author HLT <h.lepaisant@...>
+;name x2
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+spl.ab #    784, }      2
+mov.i  <    418, {    799
+mov.i  }     18, }    799
+mov.i  *     19, }    799
+mov.i  <      2, {      1
+djn.x  @    206, {    795
+end 0
+-------------------------------------------------------
+
+255X500
+
+Battle details for warrior Evolver
+
+Opponent         Scores    Results    Performance of Evolver
+--------         ------    -------    ---------=---------=---------=---------=
+Tiny Wicked Pet  413 164   47 130 23  **********
+Tiny Barbarian   251 209   23 37 140  *************
+Tiny Brutality   70  502   158 14 28  *********************************
+Tiny Everclear   275 293   87 81 32   *******************
+Golden Gate v4   222 372   122 72 6   ************************
+Tiny Porter (+1  351 237   75 113 12  ***************
+Tiny Spiral      163 277   39 1 160   ******************
+Tiny Tiberius    322 253   76 99 25   ****************
+Tiny AK-47       375 207   63 119 18  *************
+D-Clear          278 317   104 91 5   *********************
+--------         ------    -------    ---------=---------=---------=---------=
+
+Adjusted Score: 141.5 
+
+;redcode-94
+;assert 1
+;author Martin Ankerl <martinankerl@...>
+;name Evolver   255 x   500
+;strategy created with YACE - yet another corewar evolver
+;strategy http://www.fhs-hagenberg.ac.at/students/se/se00001/
+spl.a  #    186, >    195
+spl.ab #    790, {    794
+mov.i  <    191, {    793
+mov.i  }    794, }      5
+mov.i  }      6, }      5
+mov.i  {    797, }      5
+mov.i  >      4, @      4
+djn.x  >    200, <    418
+jmp.i  *    198, >      4
+div.b  }     19, #     14
+div.f  @    273, {    420
+div.f  @    273, {    283
+djn.ba #    412, #    382
+div.ba #    412, #    382
+slt.f  $    389, {      2
+mov.b  @    275, <    189
+jmp.x  $    264, @      9
+mov.ba <    193, @    735
+div.a  *      8, {      4
+end 0
+-------------------------------------------------------

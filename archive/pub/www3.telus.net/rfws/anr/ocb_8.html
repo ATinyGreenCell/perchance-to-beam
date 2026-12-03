@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>OCB - Circuit improvements</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Improvements to various modules.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="5%" BGCOLOR="d0d0d0">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="95%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H3 ALIGN="right"><EM>ANR - Advanced</EM></H3>
+   <H1 ALIGN="center">OCB - Circuit improvements</H1>
+   <DIV ALIGN="center">
+     <IMG SRC="ocb_x_hdr_3.gif" ALIGN="baseline" WIDTH="160" HEIGHT="75" ALT="LM324 picture">
+   </DIV>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [Improvements]
+   </DIV>
+   <HR>
+   <!-------------------------------- Introductory text --------------------------------->
+   <P>
+   <H2>Reducing Variations In Receiver Sensitivity</H2>
+
+   One potential problem with the original receiver design was that its sensitivity 
+   changes depending on the amount of background IR light. This is because the receiver 
+   responds to the <EM>difference</EM> between background intensity and signal intensity. 
+   In a dark (low IR) environment, the difference is much higher, so the circuit can 
+   respond to scattered light from its own signal.
+   <P>
+   The practical effect of this was that a circuit tuned for maximum detection distance 
+   in daytime conditions or a well-lit room will false-trigger in the dark. On the 
+   other hand, a circuit tuned for maximum distance in the dark would have an extremely 
+   short detection distance when the room is well lit.
+
+   <P>
+   <IMG SRC="ocb_x_crt_8a.gif" ALIGN="right" WIDTH="340" HEIGHT="240"
+       VSPACE="10" HSPACE="10" Border="1" ALT="Receiver modifications">
+
+   This circuit fragment shows how an extra potentiometer and an LDR can be added to 
+   the receiver to make the sensitivity more uniform in a variety of light conditions. 
+   When ambient light is relatively high, the resistance through the LDR is very low and 
+   has only a minor influence on the normal tuning with the original potentiometer (R4). When 
+   there is very little ambient light, the resistance of the LDR increases well above 
+   the resistance of the second potentiometer (R6). The resistance through R6 will now 
+   "push" the threshold voltage up, making the circuit less sensitive in the dark.
+   <P>
+   The tuning process works like this. Make sure there are no reflective surfaces in 
+   front of the transmitter (and no IR transmitters operating in front of the receiver).
+   Turn the appropriate potentiometer toward the negative side until the output indicator 
+   lights up. This is a false trigger. Now turn the pot slowly back toward the positive 
+   side until the output indicator goes off. This is the sensitivity threshold for the 
+   prevailing light conditions. If a false trigger occurs in a darker environment, turn 
+   the pot a little more toward the postive side.
+   <P>
+   Tuning the modified circuit involves placing it in a bright environment and adjusting 
+   the sensitivity with R4. Then the circuit is placed in a dark environment and the 
+   sensitivity is adjusted with R6. Once this is done, the circuit can be tested in 
+   intermediate enviroments.
+   <P>
+   If the circuit false-triggers at some point between brightest and darkest enviroment, 
+   either R4 or R6 can be adjusted toward the positive side to correct the situation. 
+   If you change R4, the detection distance will decrease in bright light. If you change 
+   R6, the detection distance will decrease in the dark.
+
+   <BR CLEAR="all">
+   <P>
+
+   This is not a perfect fix for the variable sensitivity problem. The LDR responds to 
+   a broad light spectrum, not specifically to infrared. As it happens, in most of the 
+   environments our robots are likely to encounter the IR light varies approximately in 
+   proportion to the visible light. I've found this small addition improves the circuit's 
+   detection abilities remarkably. Unless your robot will always be exposed to the same 
+   background light levels, you should give this a try.
+
+   <P>
+   <H2>Reducing High Intensity Transmission Effects</H2>
+
+   When the transmitter output current is set very high, there is a danger that each 
+   output pulse will cause a spike on the supply voltage, which will affect the IC chips. 
+   This can cause a false-trigger.
+
+   <P>
+   <IMG SRC="ocb_x_crt_8b.gif" ALIGN="right" WIDTH="240" HEIGHT="200"
+       VSPACE="10" HSPACE="10" Border="1" ALT="Transmitter modifications">
+
+   A simple fix is to place a large electrolytic capacitor across the supply lines to the 
+   transmitter, plus another one across the supply lines to the chips. Voltage spike 
+   effects can also be reduced by routing separate supply lines to the transmitter and 
+   the receiver directly from the power supply.
+   <P>
+   This addition is not really needed at very low transmission currents. Even at medium 
+   currents, however, it can help reduce false-triggers when the sensitivity is set 
+   very close to the threshold.
+   <P>
+   <BR CLEAR="all">
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [Improvements]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>&copy; 2000 Bruce N. Robinson.</SMALL></TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2000-12-22.</SMALL></TD>
+    </TR>
+   </TABLE>
+  </TD>
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

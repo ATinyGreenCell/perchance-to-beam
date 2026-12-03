@@ -1,0 +1,295 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Hider - Improvements</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Hider likes to bask in the light but is easily 
+    frightened. It will run and hide whenever it hears a loud noise.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <TABLE BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH="100%"><TR ALIGN="center">
+     <TD ALIGN="left" VALIGN="top" WIDTH="10%"></TD>
+     <TD ALIGN="left" VALIGN="top" WIDTH="80%">
+       <H2 ALIGN="center">Hider - Improvements</H2>
+     </TD>
+     <TD ALIGN="right" VALIGN="top" WIDTH="10%">
+         <IMG SRC="m_hidr_x_logo.gif" ALIGN="center" WIDTH="75" HEIGHT="50" BORDER="0">
+     </TD>
+   </TR></TABLE>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [Next time ...]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+
+   This page is about the things I did right, the things I could have done better, and 
+   lessons learned from watching Hider in action. If you decide to build your own version 
+   of Hider, just use these as guidelines and a source of ideas. Don't try to blindly 
+   copy me -- improve on what I've done.
+
+   <P>
+   <H4>Good things</H4>
+
+   Hider is a success, and I attribute that to a few important factors.
+   <OL>
+    <LI><DL><DT>Hider has a purpose.</DT>
+        <DD>I gave Hider a purpose, something it would do when it wasn't hiding. More 
+            important, it was something the robot could do without any assistance from 
+            me. Better yet, the robot has quiet times, and tends to seek out places where 
+            it can be quiet and just sit there. Simple changes in the environment -- 
+            people moving about, lights being switched on and off -- cause Hider to react.
+            This is what makes the robot so interesting; it really does seems to have 
+            a mind of its own. The ability to handle it's environment, and to rest for 
+            periods of time, and to act in an interesting way also means we're more likely 
+            to leave Hider switched on, rather than just bringing it out to show visitors.
+            </DD></DL><P>
+    <LI><DL><DT>Modular design.</DT>
+        <DD>Hider is far too complicated to design as a single circuit. Breaking 
+            the design into circuit modules, each assigned to a basic function, 
+            made the robot relatively easy to design. It also made it easy to 
+            change circuits part way through the project.
+            </DD></DL><P>
+    <LI><DL><DT>Staged construction.</DT>
+        <DD>Building the robot in stages, and testing it at each stage, was important 
+            to Hider's success. Using jumpers and a tethered control panel, each 
+            module could be thoroughly tested and changed as necessary. The tether 
+            made it easy to breadboard circuits, test them, adjust component values, 
+            and even rebuild the circuit. At each stage there was a sense of progress.
+            And every single circuit <EM>did</EM> get redesigned during the construction 
+            phase.
+            </DD></DL><P>
+    <LI><DL><DT>Connectors.</DT>
+        <DD>All Hider's circuit boards can be unplugged and removed independently, except 
+            for a couple of cases where two boards function together as a unit. This has 
+            been invaluable for testing, debugging, and modifying boards. I can completely 
+            disassemble and rebuild Hider with just a couple of allen wrenches and a 
+            screwdriver.
+            </DD></DL><P>
+    <LI><DL><DT>Wheel arrangement.</DT>
+        <DD>Hider's wheels revolve around a fixed axle. It was very tempting to mount 
+            them directly on the motor shafts (had the motors been shorter), but this 
+            would seriously overload the gearhead shafts. I did some subsequent research 
+            and discovered that most of the readily available gearmotors are not designed 
+            to support the kind of lateral load that a robot like Hider imposes. While 
+            not everyone has the facilites to construct an offset gear drive, I could 
+            have achieved the same effect using a belt drive arrangement. Some cassette 
+            mechanisms are perfect for this sort of thing.
+            </DD></DL><P>
+   </OL>
+
+   <P>
+   <H4>Things I should have done</H4>
+
+   These are a few things I thought about when I was designing Hider, but didn't think 
+   were that important. With hindsight, I should have done them (and some of them I 
+   <EM>did</EM> do -- after the fact.)
+
+   <OL>
+    <LI><DL><DT>Startup control.</DT>
+        <DD>Any time more than two Nv neurons are hooked together, either in a loop or 
+            a chain, there is going to be some eratic behaviour when the robot is powered 
+            up. I gave this a little thought, and made sure there would be no "impossible" 
+            conditions that might leave Hider unable to function. I didn't think it was 
+            worth the trouble to design a specific startup circuit and that was a mistake. 
+            Hider starts up "confused" and behaves erratically -- sometimes endangering 
+            itself -- until it's high-level circuits settle down. I should have either 
+            installed a circuit that would disable the motor drivers long enough for 
+            everthing to stabilize, or else forced all the circuits into a useful 
+            startup condition. Both of these are easy to do and require nothing more than 
+            a few extra diodes and a resistor and capacitor or two.
+            </DD></DL><P>
+    <LI><DL><DT>Make sure the robot doesn't trigger its own senses.</DT>
+        <DD>This is something I had to do after the fact. It would have been much easier 
+            to do it at the design stage. I anticipated the possibility that Hider would 
+            "hear" its own motors and react to them, and I tested for that possibility. 
+            What I overlooked was that the robot would bump into things in its normal 
+            wandering about, thereby generating noises that would be loud enough to 
+            cause a reaction.
+            </DD></DL><P>
+    <LI><DL><DT>Use indicator lights.</DT>
+        <DD>I used LED's extensively when debugging Hider's circuits, but I chose to 
+            minimize the use of LED's on the actual robot. I reasoned that this would 
+            make the robot more interesting because we wouldn't always know why it was 
+            doing exactly what it was doing. This turns out to be the case, but I didn't 
+            anticipate how much "real world" debugging there would be. Testing the robot 
+            on the lab bench, with controllable conditions and a handy voltmeter is one 
+            thing. Trying to monitor what is going on as it moves about in a room is 
+            something else entirely. In retrospect, I should have put LED's all over the 
+            robot, or at least brought out the necessary connections to a common point 
+            where a "debugging board" could be installed.
+            </DD></DL><P>
+    <LI><DL><DT>How do you pick the robot up?</DT>
+        <DD>It seems like such a silly thing. In the early days, I just picked up the 
+            frame. Then when the wheels were mounted, I stretched my hand across the 
+            body and griped the extended wheel rims with my finger tips. This didn't 
+            work so well after I added the edge detector circuit. Lifting Hider off 
+            the floor triggers the edge-avoidance behaviour -- reverse one wheel. 
+            Even then it was simple enough to switch off the power before picking up 
+            the robot. But then I added the vision circuit with it's "dark behind" 
+            circuit. It seems that a hand reaching for the on-off switch on the back 
+            nearly always seems darker than whatever is in front. So as soon as I try 
+            to reach for the switch, Hider turns around to face my hand. This means I 
+            have to be very sneaky, or else catch Hider in the dark when it's shut itself 
+            down. In retrospect, a small handle on top would have been a very good idea.
+            </DD></DL><P>
+   </OL>
+
+   <P>
+   <H4>Lessons learned</H4>
+
+   Some things you never know until you've actually built your robot. On the other hand, 
+   if I'd tried to do <EM>all</EM> these things right from the start, Hider may never have 
+   been finished.
+   <OL>
+    <LI><DL><DT>There should be at least <EM>four</EM> light level conditions.</DT>
+        <DD>The present design uses three light levels: dim, medium, and bright. I use 
+            the "dim" condition both to shut the robot down, and to indicate that it's 
+            found a good hiding place. It has been impossible to find a set of light 
+            thresholds that work in all situations (bright daylight, evening with the 
+            room lights on) and I eventually had to add a day/night switch. Next time 
+            I would create a fourth level -- dark -- to shut the robot down.
+            </DD></DL><P>
+    <LI><DL><DT>Improved vision circuit.</DT>
+        <DD>Hider will sometimes get into a situation where it oscillates between two 
+            light levels. This sees to be because it overshoots the target condition where 
+            everything is balanced. In other words, the robot moves faster than the 
+            vision system can react. I think a better adaptation of the PowerSmart Head 
+            circuit would fix this.
+            </DD></DL><P>
+    <LI><DL><DT>Change the touch circuit behaviour.</DT>
+        <DD>Hider's present touch system sometimes gets it into trouble. Rather than 
+            stopping one wheel and reversing the other, I should have had the robot 
+            reverse away from the obstacle or edge for a short time, and <EM>then</EM> 
+            back-and-turn. The present design also starts timing the behaviour after a 
+            contact has been made and then broken again. If a contact switch gets jammed, 
+            Hider will start turning backwards in a never-ending circle. Timing the 
+            avoidance behaviour from the moment of contact will fix this problem.
+            </DD></DL><P>
+    <LI><DL><DT>Additional touch behaviour.</DT>
+        <DD>Hider sometimes gets stuck in corners where it alternately backs up away 
+            from one wall and then the other. A circuit that detects a repeating 
+            pattern would be useful, as it could then alter the avoidance behaviour 
+            slightly. This need not be complicated -- just something that senses when 
+            the detectors on opposite sides are being triggered alternately several times.
+            Proximity detection of walls and obstacles would be a nice feature.
+            </DD></DL><P>
+    <LI><DL><DT>Load sensing.</DT>
+        <DD>My whole design philosophy is to make circuits where exact component values 
+            don't matter too much. This has worked well with Hider -- most of the time. 
+            The one problem I encountered was in making the robot do an about-face 
+            after running away. The time delay for an about-face on carpet is about 
+            twice as long as it should be for a hard floor. I eventually had to resort 
+            to an external selector switch, but this is far from ideal. In retrospect, 
+            it would be nice to have a simple load sensor that would allow some of the 
+            time delays to be adjusted to suit the robot's present surroundings.
+            </DD></DL><P>
+    <LI><DL><DT>Lower weight.</DT>
+        <DD>Hider turned out to be much heavier than I expected, even though I did some 
+            early weight estimates. Rather than try to reduce weight, I tried to anticipate 
+            it. A lighter robot with wider wheels would undoubtedly consume less power and 
+            may behave more consistently on different surfaces. Some weight-saving ideas ...
+            <UL>
+             <LI>Use custom circuit boards rather than generic PCB's. This will allow 
+                 better use of circuit board space and also eliminate the multpile 
+                 layers of jumpers underneath.
+             <LI>Make the circuit boards from 1/32" material rather than the more 
+                 common 1/16". The weight of the circuit boards is significant.
+             <LI>All resistors 1/8 watt. This costs a little more, but these resistors 
+                 occupy much less space, allowing more compact circuits.
+             <LI>Less metal. The wheels and frame do not have to be solid sheets. 
+                 The brass hubs are quite heavy and could be made lighter by machining 
+                 away a significant portion of them.
+            </UL>
+            </DD></DL><P>
+    <LI><DL><DT>Better traction.</DT>
+        <DD>I didn't give this enough thought and had to resort to 
+            using wide elastic bands for "tires". Hider does well on carpet but has 
+            trouble getting past the places where carpet meets hard flooring. It's 
+            just too easy to get hung up on the transition.
+            </DD></DL><P>
+    <LI><DL><DT>Simpler circuits.</DT>
+        <DD>The wonderful thing about many of the common BEAM circuits (and a few recent 
+            ones) is that they manage to achieve a high level of complex behaviour with 
+            so few parts. There is always a tendency when designing for more complex 
+            behaviours to "make things happen". In other words, to "design in" all 
+            the behaviours. Digital designs do this to the extreme. Hider 
+            has a reasonably loose design, but it strays a little more into the "designed 
+            behaviour" area than I like.
+            </DD></DL><P>
+
+   </OL>
+
+   <P>
+   <H4>Summary</H4>
+
+   Hider is not perfect, but is nonetheless a success. It's an interesting robot. A few 
+   changes would make it better. I'm sure now that I could make an even more complex -- 
+   and interesting -- robot, but I needed the experience of this one to see the 
+   possibilities.
+
+   <P>
+   <DIV ALIGN="right">
+    <A HREF="m_hidr_06.html">[&lt;= Prev]</A>
+    <A HREF="m_hidr_08.html">[Next =&gt;]</A>
+   </DIV>
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [Next time ...]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 - 2003 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2003-11-24.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

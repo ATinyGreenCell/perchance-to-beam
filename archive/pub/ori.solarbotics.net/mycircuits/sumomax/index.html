@@ -1,0 +1,75 @@
+<html>
+<head>
+<title>SumoMAX</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000">
+<p align="center"><a href="http://ori.solarbotics.net/index.html">MAIN</a> - <a href="http://ori.solarbotics.net/links.html">LINKS</a> 
+  - <a href="http://ori.solarbotics.net/about.html">ABOUT ME</a> - <a href="http://ori.solarbotics.net/MyRobots/index.html">MY 
+  ROBOTS</a><br>
+  <a href="http://ori.solarbotics.net/MyCircuits/index.html">MY CIRCUITS</a> - 
+  <a href="http://ori.solarbotics.net/OtherCircuits/index.html">OTHER PEOPLE'S 
+  CIRCUITS</a></p>
+<hr>
+<p><font size="5" color="#004000">SumoMAX</font></p>
+<p>The SumoMAX circuit is one for use in Sumo robots (Competition specific - two 
+  robots try to push each other out of the ring). This circuit has edge-detecting, 
+  as well as two Sharp GP2D15 infrared proximity sensors, for opponent detection.<br>
+</p>
+<p><font size="4" color="#008000">History - What about SumoMAX 1?</font></p>
+<p>Well, that was on Hell Ducky 2 (As seen on Open Mike with Mike Bullard). I 
+  decided it was not effective because when it saw the opponent with only one 
+  sensor, it did a sharp turn (reverse/forward), which meant that no forward motion 
+  is occurring even when the opponent is in front of your bot!</p>
+<p>Another method I've seen used on sumo bots, when they see the opponent with 
+  only one senor, they do a slow turn (stop/forward), but still, the sumo isn't 
+  going towards the opponent when it is certainly there!</p>
+<p>What's the solution? I think that the best way to go about the situation when 
+  only one sensor sees an opponent is to run one motor forward (full speed), and 
+  the other at a fraction of the speed forward. It's something to tinker with, 
+  but I think a 75/25 ON/OFF cycle would be nice.</p>
+<p><br>
+  <font size="4" color="#008000">SumoMAX 2.0</font></p>
+<p>This was my first shot at a sumo circuit that would not turn until both sensors 
+  see the opponent, and then move forwards. It used PWM so that when the opponent 
+  is seen with only one sensor, the robot will follow an arc towards the other 
+  robot, instead of the time-wasting turning, then following a ray towards the 
+  moving target (which means more stopping and turning).</p>
+<p><img src="sumoMAX2.gif" width="285" height="407"></p>
+<p>Wilf Rigter quickly posted his optimization of SumoMAX 2.0, as SumoMAX 3.0</p>
+<p><font size="4" color="#008000">SumoMAX 3.0</font></p>
+<p>Wilf's superior version, that does the same thing with less parts:</p>
+<p><img src="sumoMAX3.gif" width="282" height="217"></p>
+<p>It is a chip fewer than mine! And, Wilf placed the leftover inverter in parallel 
+  with the edge-detector inverter. If you wanted, you could take that out and 
+  use the inverter for something else, or just ground the input and disconnect 
+  the output.</p>
+<p><font size="4" color="#008000">Edge Detection</font></p>
+<p>The ege detection switch is shown as a button on the schematics, but generally 
+  this is two normally-closed microswitches in parallel, mounted at the front 
+  of the robot so that the contacts are OPEN when the bot is on a flat surface. 
+  Then, when the bot goes over the edge, the contacts close, and the reverse occurs.<br>
+  <br>
+  The delay part of the reverse circuit is the capacitor to ground with a parallel 
+  resistor, and the inverter. To set how long the bot will reverse for, play with 
+  those resistor and capacitor values. </p>
+<p>According to the calculations made by Solarbotics, with +V = 5V: </p>
+<p>A 6.8uF cap and a 900K resistor will give you a reverse time of 5 seconds, 
+  and if that resistance were 1.8M then the reverse would be 10 seconds (linear 
+  relaton). </p>
+<p>A 10uF cap and a 600K resistor will give you a reverse time of 5 seconds, or 
+  increase the resistance to 1.2M for a 10 second reverse (linear relation).</p>
+<p><font size="4" color="#008000">Opponent Detection</font></p>
+<p>The sensors do not have a clean output - add capacitors as neccisary, and consider 
+  buffering their signals. Also, the sensors do not see things that are REALLY 
+  close, so do not mount your sensors on the very edge of your robot - mount them 
+  farther back.</p>
+<p><font size="4" color="#008000">Driving the Motors</font></p>
+<p>You will not be able to drive your motors directly from the output of the circuit. 
+  You will need a motor driver - any will do that is smoke-proof and can switch 
+  quickly.</p>
+<hr>
+<a href="mailto:'sbarbut' + '@' + 'sympatico.ca'">E-mail me</a> 
+</body>
+</html>

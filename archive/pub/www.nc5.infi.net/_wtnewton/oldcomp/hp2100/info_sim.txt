@@ -1,0 +1,193 @@
+HP-IPL/OS Simulator
+===================
+
+Requires Windows 95, 98 or XP. Probably ok on NT/2000.
+
+SIM.BAT          runs the simulation in a "dos" window (upper-case)
+TELNET.BAT       runs using the Telnet client (upper and lower-case)
+DISK.BAT         runs the 7900 disk version using Telnet
+INITREMP.BAT     initializes removeable disk platter
+INITFIXP.BAT     initializes fixed disk platter
+HP2100.EXE       the SIMH HP2100 simulator version 3.0
+SIMH_DOC.TXT     general SIMH documentation (*)
+HP2100_DOC.TXT   HP-specific SIMH documentation (*)
+HP2100_DIAG.TXT  diagnostics results (*)
+INFO_SIM.TXT     this file
+HPOS_DMS.ABS     HP-IPL/OS 0.56a with DMS and magtape support
+HPOS_DSK.ABS     HP-IPL/OS 0.56E also with disk support
+BOOTHPOS.OUT     boot extension that loads and runs HP-IPL/OS
+TAPE0.TAP        magtape file w/ HP-IPL/OS, docs and IPL files
+extensionless    SIMH HP2100 configuration scripts
+
+
+C source for HP2100.EXE and the other SIMH simulators
+is at the Computer History Simulation Project website:
+http://simh.trailing-edge.com/
+
+Pre-compiled Windows binaries for all simulators are now
+available from the SIMH website, the HP2100.EXE file in this
+package is from the simhv210-2_exe.zip file. Files marked (*)
+are from the simhv210-2.zip file.
+
+
+Operation...
+
+Press caps lock unless you want to shift a lot,
+HP-IPL/OS commands generally are upper-case.
+
+Run TELNET.BAT, when sign-on message appears enter MTDIR to
+list the contents of the magtape.
+
+WORDS displays a list of currently defined words (aka definitions
+but strictly speaking low-level words aren't defined using existing
+words thus don't meet the literal definition of a "definition" :)
+(to avoid confusion I generally call machine words 16 bit words
+or the context makes it clear.. there are words you type in and
+read then there are 16 bit words used by the machine)
+
+All numbers are displayed and accepted in octal by default, use
+DECIMAL and OCTAL to control the conversion radix. HP-IPL/OS is
+stacked-based so usually parameters for words are before the
+operator: 2 2 ADD PNUM displays 000004. Some commands parse the
+input buffer for convenience, more natural to use and avoids
+having to place string parameters in quotes. EXPLAIN MYDEF is
+more convenient than "MYDEF" $DEFADR PDEF however you cannot
+define post-command syntax, you can define using the word but
+it still gets its input from the command line. Generally
+words that parse command lines are only useful at the command
+prompt anyway.
+
+Only the first 4 characters and the length of a word name are
+significant (otherwise HP-IPL/OS would have been significantly
+larger and slower), when displaying word names "x" is used for
+don't-care characters.
+
+Pay attention to the EOD and free values displayed by WORDS,
+EOD is End Of Dictionary and is where new words will be added.
+Free is how much room before the start of block memory.
+ALLOCATE sets the number of blocks to the number specified
+on the stack, the default is currently 8 (10 octal) but that
+doesn't leave enough room to load everything at once. Enter
+4 ALLOCATE or similar before building a loaded system.
+
+To display documentation enter: 2 MTSHOW
+(SUMMARY.TXT is file number 2 on the magtape volume)
+
+To load an IPL file enter: filenumber MTLOAD
+Substitute the actual file number shown by MTDIR.
+
+Loading an IPL file compiles the code to a more compact
+form in memory, loading does not run the program unless
+the IPL is constructed to self-execute. Often an IPL file
+contains many word definitions, usage of each one varies.
+Examples.. after MTLOADing MAZE.IPL enter MAZE to start.
+After MTLOADing 1DCA.IPL enter 1DSU to operate the program
+interactively under simulation. MTSHOW an IPL file to read
+its embedded comments for usage hints.
+
+If loading XYDISP.IPL best to MTLOAD it first or right after
+BACI.IPL to avoid page errors, machine-coded words usually
+can't cross page boundaries. Each page is 2000 octal 16-bit
+words, so if EOD is 36000 or a little over you're ok but if
+EOD is say 37500 you'll have problems if the machine-coded
+portion exceeds ~300 locations.
+
+Note... XYDISP.IPL, BACI.IPL and BACISAVE.IPL are provided
+on the magtape volume file for making real-machine builds,
+the simulator does not support BACI or XY display.
+
+MTGEN writes the current system to magtape. Select F to add a
+new file to the tape, or V to create a new volume (warning..
+selecting V erases the tape). Use V if the tape is blank.
+
+HELP displays a summary of the magtape commands.
+
+To quit press F11 then enter Q. If running from TELNET.BAT
+close the Telnet client then enter Q into the HP2100 window.
+
+To produce an ABS file to boot a real machine with (or copy to
+hpos_sim.abs to make the default) press F11 in the HP2100 window
+and enter ATTACH PTP absfilename followed by RUN 2 then at the
+HP-IPL/OS prompt enter: SYSALL
+Exit the simulator (or F11, DETACH PTP) to close the file.
+
+Attach PTP to hpos_sim.abs and SYSALL to rewrite the simulator
+boot file if you want the simulator to boot to a custom build.
+
+Copying a papertape file to a magtape file...
+
+First find out how many bytes are in the file (right-click
+properties, MSDOS dir etc), next attach it to PTR - F11 then
+ATTACH PTR filename then C or RUN 2 to get back to HP-IPL/OS,
+enter DECIMAL if you don't want to convert the length to octal
+(remember to OCTAL afterwards), enter MSPAPER if you've
+redirected MS anywhere else (normally the MS default is paper)
+then enter "Filename" ByteLength MS2MT substituting the name
+you want on tape and the length in bytes.
+
+Easier method using Make_MT.exe...
+
+Make_MT is a dos/qbasic program I wrote it to reduce the
+effort required to copy multiple files to magtape, the exe
+and qbasic source are in the hp_utils.zip archive.
+
+Run Make_MT and enter a filename to write an import tape to
+(for example temp.tap). Enter the files to copy to the tape
+file, press enter to finish and exit. Load MTBACKUP.IPL,
+F11 and attach PTR to the import tape (for example temp.tap)
+RUN 2 to get back to HP-IPL/OS and MTRESTORE - if there is
+stuff on the tape you want to keep press A to add otherwise
+press V to create a new tape volume.
+
+Copying a magtape file to a papertape file...
+
+F11 then ATTACH PTP filename (name of file to create) then
+C or RUN 2 to get back to HP-IPL/OS. MTDIR to verify the file
+number of the file you wish to copy (note! only "File" files
+should be copied) then enter [MSPAPER if needed] file# MT2MS
+to copy the file to PTP and thus a disk file.
+
+
+Disk Operations
+---------------
+
+First run both INITREMP.BAT and INITFIXP.BAT to create a disk
+file (disk0.dsk) and write boot extensions to the first 6 blocks
+of each platter.
+
+Run DISK.BAT to start the simulation in a telnet window...
+
+HP-IPL/OS DISK 0.56e
+? ?DSK
+7900 #0 Removeable
+Status = 040001            hmmm...
+? ?DSK
+7900 #0 Removeable
+Status = 000000
+? DGEN
+Saving boot system to disk...
+Done, status = 000000
+? DEFINE TEST
+> "HEY!" $PRINT END
+? 1 CHPL DGEN
+Saving boot system to disk...
+Done, status = 000000
+? 0 CHPL DPBOOT
+
+
+HP-IPL/OS DISK 0.56e
+? TEST
+TEST NOT FOUND
+? 1 CHPL DPBOOT
+
+
+HP-IPL/OS DISK 0.56e
+? TEST
+HEY!
+? 
+
+Read DISK.TXT (on the magtape, 3 MTSHOW) for more information.
+
+-----------------------------------------------------
+Terry Newton <wtnewton@...>
+Last modified 7/1/03

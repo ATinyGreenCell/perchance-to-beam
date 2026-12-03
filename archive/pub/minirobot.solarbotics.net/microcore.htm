@@ -1,0 +1,118 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<meta name="keywords" content="walker, microcore, robotica, beam, robotica beam, beam robotics, microcore, mark tilden">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>MICROCORE</title>
+</head>
+
+<body>
+
+  <div align="center">
+    <table border="0" cellpadding="5" cellspacing="0" width="95%">
+      <tr>
+        <td width="435">
+          <p align="left"><b><font color="#CC3300" face="Verdana" size="5">MICROCORE:
+          CIRCUITO - BASE</font><font face="Verdana" size="2"><br>
+          <br>
+          </font></b><font size="2"><font face="Verdana">
+          <b>&nbsp;</b></font></font>
+          </td>
+      </tr>
+      <tr>
+        <td width="100%">
+  <p align="justify"><font face="Verdana" size="2">Il Microcore (uCore) è il cuore
+  attorno al quale funzionano i walker e molti altri robot BEAM. Questo circuito
+  (o, per meglio dire, la sua applicazione alla robotica) è stato brevettato
+  internazionalmente da Mark Tilden nel 1994 (vedi </font><b><font face="Verdana, Arial, Helvetica, sans-serif" color="#000000" size="2"><a href="http://microcore.solarbotics.net/patent.html">http://microcore.solarbotics.net/patent.html</a></font></b><font face="Verdana, Arial, Helvetica, sans-serif" color="#000000" size="2">).</font></p>
+  <p align="justify"><font face="Verdana" size="2">Lo schema tipico del uCore è
+  riportato nello schema che segue:</font></p>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="microcore2.jpg" width="677" height="442"></font></p>
+  <p align="justify"><font face="Verdana"><font face="Verdana" size="2">Come si
+  vede, lo schema è composto da 4 condensatori, 4 resistenze a da 4 Schmitt
+  trigger inverter (ad es. 74HC14); i LED servono solo per visualizzare il
+  comportamento del circuito e non fanno parte del uCore vero e proprio. I valori
+  dei componenti sono indicativi.</font></font></p>
+  <p align="justify"><font face="Verdana" size="2">In estrema sintesi, il uCore non
+  è altro che un loop all'interno del quale circola un impulso: dal primo
+  inverter al quarto e poi da capo. Per capire come si forma questo impulso
+  conviene esaminare il comportamento di uno degli elementi costitutivi del uCore
+  (il cosiddetto &quot;Neurone&quot;):</font></p>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="microcore3.jpg" width="375" height="247"></font></p>
+  <p align="left"><font size="2"><b><font face="Verdana">1. </font></b><font face="Verdana">il
+  condensatore è <u>scarico</u>, l'ingresso dell'inverter è forzato a 0V dalla
+  resistenza e di conseguenza l'uscita è a +5V&nbsp;</font></font></p>
+  <p align="left"><font size="2"><b><font face="Verdana">2. </font></b><font face="Verdana">se
+  colleghiamo il terminale IN a&nbsp; +5V, il condensatore <u>scarico</u> è
+  attraversato dalla corrente di carica e si comporta praticamente come un corto
+  circuito; l'ingresso dell'inverter va a +5V e
+  di conseguenza l'uscita è a 0V</font></font></p>
+  <p align="left"><font size="2"><b><font face="Verdana">3. </font></b><font face="Verdana">il
+  condensatore comincia a caricarsi tramite la resistenza e la tensione
+  all'ingresso dell'inverter comincia a diminuire&nbsp;</font></font></p>
+  <p align="left"><font size="2"><b><font face="Verdana">4. </font></b><font face="Verdana">quando
+  la tensione all'ingresso dell'inverter raggiunge la soglia inferiore del
+  trigger (ca. 2V) l'uscita va a +5V.</font></font></p>
+  <p align="left"><font face="Verdana" size="2">Il passaggio da +5V a 0V e poi
+  ancora a +5V avviene in un tempo T che dipende dai valori di C e di R. Se
+  colleghiamo più &quot;neuroni&quot; in serie e portiamo l'uscita dell'ultimo
+  neurone all'entrata del primo, otteniamo un impulso che viaggia all'interno
+  del circuito in modo sequenziale, dal primo neurone all'ultimo, per poi
+  ricominciare da capo.&nbsp;</font></p>
+  <p align="center"><img border="0" src="onda_quadra.jpg" width="586" height="330"></p>
+  <p align="left"><font face="Verdana" size="2">Questo in teoria... In realtà,
+  quando forniamo tensione al circuito del uCore,&nbsp; non otteniamo mai un
+  impulso &quot;a scorrimento&quot;, ma una condizione definita di
+  &quot;saturazione&quot;&nbsp; che presenta <u> metà</u> dei neuroni attivi
+  contemporaneamente, alternati all'altra metà. Più precisamente, in un uCore formato da quattro neuroni, saranno attivi alternativamente i neuroni 1 - 3 e
+  2 - 4.</font></p>
+  <p align="left"><font face="Verdana" size="2">Per fare in modo che il uCore fornisca un impulso a scorrimento occorre un circuito di inizializzazione,
+  definito PNC (Pulse Neutralizing Circuit) che colleghi brevemente il neurone
+  n.1 a +5V:</font></p>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="microcore5.jpg" width="858" height="490"></font></p>
+  <p align="left"><font face="Verdana" size="2">Normalmente il condensatore
+  elettrolitico ha un valore 10 volte superiore ai condensatori usati nel uCore.</font></p>
+  <p align="left"><font face="Verdana" size="2">Per esperienza personale devo
+  dire che questo tipo di PNC non è sempre affidabile. Inoltre funziona solo
+  all'inizio (quando si dà tensione) e non interviene se, durante il
+  funzionamento, qualche impulso spurio disturba il uCore. Consiglio a chi voglia
+  approfondire l'argomento di leggere l'interessante articolo <b><a href="http://www3.telus.net/rfws/anr/anr_32.html">BEAM
+  Startup Circuits</a></b> di Bruce Robinson dove vengono presentati diversi
+  circuiti di startup, tra cui il <b>PNC-free Microcore Circuit </b>di <b><a href="http://wilf.solarbotics.net/">Wilf
+  Rigter</a></b> che è senza dubbio il migliore sotto tutti i punti di vista:</font></p>
+  <p align="center"><img border="0" src="microcore6.jpg" width="689" height="495"></p>
+  <p align="left"><font face="Verdana" size="2">Adesso che abbiamo un uCore funzionante e affidabile, vediamo come si può interfacciarlo con il mondo
+  esterno per influenzarne il comportamento.</font></p>
+  <p align="left"><font face="Verdana" size="2"><b><a href="influenzare_la_rete.htm">MICROCORE:
+  COME
+  INFLUENZARE LA RETE</a></b>.</font></p>
+
+        </td>
+      </tr>
+      <tr>
+        <td width="100%">
+
+  <p align="justify"><b>
+
+  <font face="Verdana" size="2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font>
+
+  </b></p>
+
+        </td>
+      </tr>
+      <tr>
+        <td width="100%">
+
+  <p align="center"><a href="index.htm"><font face="Verdana" size="2"><img alt="Retour" src="ArrowLeftGreen.jpg" align="textTop" border="0" width="24" height="24"><b>Main
+  Page</b></font></a>
+
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+<html>
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=iso-8859-1">
+		<title>bills beam</title>
+		<meta name="generator" content="Bills Beam">
+	</head>
+
+	<body bgcolor="white">
+		<center>
+			<table border="0" cellpadding="0" cellspacing="0" width="540">
+				<tr>
+					<td colspan="2">
+						<center>
+							<img height="50" width="213" src="images/title.gif"></center>
+					</td>
+					<td width="40%">
+						<center>
+							<a href="index.html"><font size="2"><b>&lt;&lt;Back</b></font></a><font size="2"><b> \ <a href="index.html">&gt;&gt;Home&lt;&lt;</a> / <a href="photosaurus2.html">Page 2&gt;&gt;</a></b></font></center>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3"><img height="149" width="580" src="images/drawing580.jpg"></td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<hr>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3"><font size="2" color="#663399">Photosaurus is my first attempt to design a BEAM walker robot. It uses a three motor walking mechanism with two motors for the front and rear pairs of legs and a third motor working the waist. The bots head also has a motor to turn it from side to side and track light sources or whatever else it is designed to hunt. The tail at the rear is designed to flex horizontally and carries the solar cells.</font>
+						<p><font size="2" color="#663399">When finished this bot will have a skin made from silicone rubber completly enclosing the internal mechanisms leaving only the sensors, solar cells and legs poking out. As well as providing a layer of protection and waterproofing the rubber skin will also act as the springs and stops to confine the motors to particular degrees of movement</font></p>
+						<p><font size="2" color="#990000">Motors:</font><font size="2" color="#663399"> I've done all the schematics with servos because they are a good standardised and easily available gearmotor but as people have rightly pointed out they are not the most efficient motors and so the final version might feature different ones.</font></p>
+						<p><font size="2" color="#990000">Legs and feet:</font><font size="2" color="#663399"> The basic design uses a simple, standard leg mechanism but after seeing Larry Thacker's <a href="http://www.highdesert.net/roach/index.html">Roach</a> bot I've designed a more sophisticated <a href="#Anchor-58852">hip/shoulder joint mechanism</a>, still using the same basic motion for this type of walker but hopefully giving a more lifelike movement and a more efficient gait (<a href="#Anchor-27187">See animation</a>). Animals that have tails usually use them as a counterbalance to the body, although the tail on photosaurus has no muscles it still should act as an effective counterbalance thanks to the skin. As the bot walks the rear legs will pull and push the skin that connects them to the tail, swinging it back and forth in time with each step. Hopefully if the bots stride is right the tail will act like a pendulum, throwing the bots weight from side to side with each step. Working as a mechanical slave to the rear legs the weight of the tail should always follow the leg that is reaching foreward and down, pushing the weight onwards and onto the next step.</font></p>
+						<p><font size="2" color="#990000">Skin:</font><font size="2" color="#663399"> The skin will be cast using RTV (Room Temperature Vulcanising) silicon rubber. This is the kind normally used to make moulds from, it is tough, stretchy and retains its origional shape well. The outer layer of the skin will have some additives to colour and texture it. I'll probably use some small kevlar patches, laminated with the silicon, to make pads or scales on parts of the body (The bits that don't have to flex much) I will probably also experiment with some other additives like sand to make the surface of the skin more textured. Hopefully, if I can find the right mixtures, the underside of the bot will be tough but smoothso it can slide easily over things, whilst the side and upper parts will be rougher and more abraisive. The solar cells and sensors will be behind transparent plastic - hopefully Polycarbonate and when sealed inside it's skin the bot should be completly waterproof - If there is enough air ballast inside it might also float and so be capable of swimming (Or at least just thrashing about in a pond).</font></p>
+						<p><font size="2" color="#990000">Sensors:</font><font size="2" color="#663399"> The sensors are all mounted on the <a href="#Anchor-Closeu-64471">head</a>. They include six photodiodes, one pair looking foreward, one pair looking sideways and the third pair looking upwards. The upper pair are designed to tell it if it is under some kind of shade - if it sees light ahead or to the side but not above it knows to move, if it sees light above only it knows it is in the optimum position to recharge and can stand still. It has six feelers, one pair stretch out to the width of the legs and tell it to turn left or right &amp; avoid obstacles, the other four feelers are closer to the body and trigger reversing when it runs into things to big to crawl over. I'm thinking about providing a second pair of side whiskers that run close to the ground and tell the bot to lift its legs higher and step over a low obstacle.</font></p>
+						<p><font size="2" color="#990000">Sound:</font><font size="2" color="#663399"> I've included a pair of microphones and a piezo sounder in the head to make use of Wilf Rigters BeamSonics circuit. This should allow the bot to track sound sources and make noises.</font></p>
+						<p><font size="2" color="#990000">Power:</font><font size="2" color="#663399"> The bot carries four solar cells, one big one on the body and smaller ones on the tail, covering as much of the upper surface area as possible. The final specs for the cells will depend on what fits the aesthetics best. Power will be stored in a number of 5.5v, 0.33 - 1.0 Farad capacitors distributed along the body. I'm hoping I can come up with a solarengine that allow the bot to detect different levels of charge and behave accordingly (see behaviour below).</font></p>
+						<p><font size="2" color="#990000">Behaviour:</font><font size="2" color="#663399"> In order to build a brain I have started with a list of rules for the bot to follow. These are by no means complete or correct:</font></p>
+						<p><font size="2" color="#996600">1: If the upper light sensors are brightest wait and charge the caps to 4.5V</font></p>
+						<p><font size="2" color="#996600">2: If the front two sensors are brightest walk foreward</font></p>
+						<p><font size="2" color="#996600">3: If one side sensor is brightest turn in that direction (Turn head, body follows)</font></p>
+						<p><font size="2" color="#996600">4: If it has a full charge (4.5V) move towards sound sources</font></p>
+						<p><font size="2" color="#996600">5: If the charge drops below 3.5V move towards light</font></p>
+						<p><font size="2" color="#996600">6: If the charge drops below 2.5V wait</font></p>
+						<p><font size="2" color="#996600">7: If whiskers are triggered when it is stationary then move for a few seconds</font><font size="2" color="#663399"><br>
+						</font></p>
+						<p><font size="2" color="#990000">Gait:</font><font size="2" color="#663399"> I'm hoping this bot will be capable of almost running but it really depends on the motors, the brain, and how well balanced I make the body.</font></td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<hr>
+					</td>
+				</tr>
+				<tr>
+					<td><font color="#663399"><b>The origional Photosaurus schematic</b></font></td>
+					<td></td>
+					<td width="40%"></td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<center>
+							<img height="525" width="540" src="images/maindiagram.gif"></center>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<hr>
+					</td>
+				</tr>
+				<tr>
+					<td><font color="#663399"><b><a name="Anchor-Closeu-64471"></a>Closeup of the head</b></font></td>
+					<td></td>
+					<td width="40%"></td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<center>
+							<img height="209" width="400" src="images/headdiagram.gif"></center>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<hr>
+					</td>
+				</tr>
+				<tr>
+					<td><font color="#663399"><b><a name="Anchor-58852"></a>A more sophisticated leg mechanism<br>
+						</b></font><font color="#663399" size="2"><b>Designed after seing Larrys Roach leg mechanism:<br>
+						<a href="http://www.highdesert.net/roach/index.html">http://www.highdesert.net/roach/index.html</a></b></font></td>
+					<td></td>
+					<td width="40%"></td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<center>
+							<img height="502" width="400" src="images/newleg.gif"></center>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<hr>
+					</td>
+				</tr>
+				<tr>
+					<td><font color="#663399"><b><a name="Anchor-27187"></a>In Motion - an animation of the bot walking<br>
+						</b></font><font size="2" color="#663399"><b>The red bits indicate a foot in contact with the ground<br>
+						<br>
+						</b></font></td>
+					<td></td>
+					<td width="40%"></td>
+				</tr>
+				<tr>
+					<td colspan="3">
+						<center>
+							<img height="200" width="230" src="images/walk.gif"></center>
+					</td>
+				</tr>
+				<tr>
+					<td></td>
+					<td></td>
+					<td width="40%">
+						<center>
+							<a href="photosaurus2.html"><font color="#990000"><b>Page 2 &gt;&gt;</b></font></a></center>
+					</td>
+				</tr>
+			</table>
+		</center>
+	</body>
+
+</html>

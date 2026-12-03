@@ -1,0 +1,1139 @@
+<html>
+<head>
+	<title>AmitNv | Topologies | Nv neurons and nets</title>
+
+	<META http-equiv="Content-type" content="text/html; charset=ISO-8859-1">
+	
+	<META name="Nv nets, nervous networks" content="index,follow">
+	<META name="Description" content="Experiments with Nv neurons and Nv nets">
+
+<style>
+	A:link 
+	{
+	 color: #FFCC33; 
+	 text-decoration: none;
+	 font-weight: normal;
+	}
+	A:visited 
+	{
+    color: #FFCC33;
+    text-decoration: none;
+    font-weight: normal;
+	}
+	A:active 
+	{
+    color: #FFCC33;
+    text-decoration: none;
+    font-weight: normal;
+	}
+	A:hover 
+	{
+    color: #FFFF33;
+    text-decoration: underline;
+    font-weight: normal;
+	}
+</style>
+
+
+
+<style type="text/css">
+                            /*Menu Links*/
+
+/*NOTE: anything not specified for the #(menu id's) a selector and its pseudo classes
+may be inherited in some browsers from other 'a' element styles (if any) on the page*/
+
+#menu1 a {color:black;background-color:white;text-decoration:none;text-indent:1ex;}
+#menu1 a:active {color:black;text-decoration:none;}
+#menu1 a:hover {color:black;background-color:#FFFF99}
+#menu1 a:visited {color:black;text-decoration:none;}
+
+#menu2 a {color:grey;background-color:white;text-decoration:none;text-indent:1ex;}
+#menu2 a:active	{color:black;text-decoration:none;}
+#menu2 a:visited {color:black;text-decoration:none;}
+#menu2 a:hover {color:grey;background-color:#f0fea8}
+
+#menu3 a { /*Menu3 Links*/
+color:black;
+background-color:white;
+text-decoration:none;
+text-indent:1ex;
+}
+#menu3 a:hover {
+color:black;background-color:#ffff99;
+}
+#menu3 a:active	{color:black;text-decoration:none;}
+#menu3 a:visited	{color:black;text-decoration:none;}
+
+
+                           /*End Menu Links*/
+</style>
+
+
+<script src="mmenu.js" type="text/javascript"></script>
+
+<script src="menuItems.js" type="text/javascript">
+
+/***********************************************
+* Omni Slide Menu script - Â© John Davenport Scheuer: http://home.comcast.net/~jscheuer1/
+* very freely adapted from Dynamic-FX Slide-In Menu (v 6.5) script- by maXimus
+* This notice MUST stay intact for legal use
+* Visit Dynamic Drive at http://www.dynamicdrive.com/ for full original source code
+***********************************************/
+
+</script>
+
+
+<!--
+    <style type="text/css">
+<!--
+A.ssmItems:link		{color:black;text-decoration:none;}
+A.ssmItems:hover	{color:black;text-decoration:none;}
+A.ssmItems:active	{color:black;text-decoration:none;}
+A.ssmItems:visited	{color:black;text-decoration:none;}
+//--><!--
+</style>
+
+<SCRIPT SRC="ssm.js" language="JavaScript1.2">
+
+//Dynamic-FX slide in menu v6.5 (By maXimus, http://maximus.ravecore.com/)
+//Updated July 8th, 03' for doctype bug
+//For full source, and 100's more DHTML scripts, visit http://www.dynamicdrive.com
+
+</SCRIPT>
+
+<SCRIPT SRC="ssmItems.js" language="JavaScript1.2"></SCRIPT>-->
+
+
+
+
+    
+<!-----------------------------------------------------Mouse over scripts---------------------------------------------------------->
+
+<script language="JavaScript">
+<!--
+function MM_findObj(n, d) { //v4.0
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document); return x;
+}
+
+function MM_showHideLayers() { //v4.0
+  var i,p,v,obj,args=MM_showHideLayers.arguments;
+  for (i=0; i<(args.length-2); i+=3) if ((obj=MM_findObj(args[i]))!=null) { v=args[i+2];
+    if (obj.style) { obj=obj.style; v=(v=='show')?'visible':(v='hide')?'hidden':v; }
+    obj.visibility=v; }
+}
+//-->
+</script>
+    
+    
+<!---------------------------------------------------Photo Pop-up Script----------------------------------------------------------->    
+
+
+<script type="text/javascript">
+		//<![CDATA[
+		
+			function basename (path) { return path.replace( /.*\//, "" ); }
+	
+			var window_img=null;
+			function image_popup(imgurl,title,w,h) 
+			{
+				lpos=(screen.width)?(screen.width-w)/2:100;
+				tpos=(screen.height)?(screen.height-h)/2:100;
+				
+				settings='width='+w+',height='+h+',top='+tpos+',left='+lpos+',scrollbars=yes,location=no,directories=no,status=no,menubar=no,toolbar=no,resizable=yes';
+				window_img=window.open('about:blank','image_popup',settings);
+	
+				var doc = '';
+				doc += '<html><head>';
+				doc += '<title>' + title + ' - ' + basename(imgurl) + '(' + w + 'x' + h +')</title>';
+				doc += '<style type="text/css"><!-- body { margin:0px; padding:0px; } --></style>';
+				doc += '</head>';
+				doc += '<body onload="self.focus();">';
+				doc += '<img style="cursor:pointer;" src="' + imgurl + '" title="' + title + '" onclick="self.close();"/>';
+				doc += '</body></html>';
+				
+				window_img.document.writeln(doc);
+				window_img.document.close();
+			}	
+			
+		//]]>
+</script>
+
+
+<!-------------------------------------------------Necessary for Mouse over effects to function---------------------------------->     
+
+<script language="JavaScript">
+<!--
+
+//sets up the text for each audience
+var defaultText = "<font class='hl-11px-bold-text'>robots.</font>"
+
+var physicianText = "<font class='hl-11px-bold-text'>information.</font>";
+
+var benefitAdminText = "<font class='hl-11px-bold-text'>on.</font>";
+
+var carrierText = "<font class='hl-11px-bold-text'>on.</font>";
+
+var tpaText = "<font class='hl-11px-bold-text'>n.</font>";
+
+var participantText = "<font class='hl-11px-bold-text'>cies.</font>";
+
+var workerCompText = "<font class='hl-11px-bold-text'>rk.</font>";
+  
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+
+function audienceContent(audienceText) {
+  //For IE 4+
+  if (document.all) {
+    audienceContentIE.innerHTML = audienceText;
+  }
+  //For NS 4
+  else if (document.layers) {
+    document.audienceContentNS.document.audienceContentNS2.document.write(audienceText);
+    document.audienceContentNS.document.audienceContentNS2.document.close();
+  }
+}
+
+function MM_callJS(jsStr) { //v2.0
+  return eval(jsStr)
+}
+//-->
+</script>
+    
+   
+
+</head>
+
+
+
+
+<body bgcolor="#111111" style="color:#FFFFFF; font-family:Verdana, Arial, Helvetica, sans-serif">
+
+<div class=Section1>
+   
+     
+<p align="right">
+<b><font color="#C0C0C0" size="2">BEAM Robotics- <i>based on Nervous Network Technology</i></font></b>
+<hr>
+		
+	<div align="left" style="font-size:11px; line-height:1.5; text-align:justify">
+		<font color="#808080" size="2">
+   	  This page lists various experiments with Nv circuits.
+		</font>
+	</div>		
+
+
+
+
+
+<!----------------------------------------------------- BODY TABLES ----------------------------------------------------->
+
+<table width="100%" height="100%" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+
+<tr> <td width="3%">&nbsp;</td>	<td><font color="#C0C0C0"> Nv Neuron </font></td> <td width="3%">&nbsp;</td> </tr>
+
+<tr height="100%"> 
+<td>
+
+
+</td>
+
+	<td align="top" >
+			
+		<div align="left" style="font-size:11px; line-height:1.5; text-align:justify">
+			<font size="2" color="#808080">
+				<p align="left">
+					BEAM is based on nervous networks.  The basic element of a nervous network is the neuron. BEAM tech 
+					makes use of several types of neuron, the most basic of which is the Nv motor neuron.
+					It consists of an inverter, and an RC differentiator circuit. Specifically, a capacitive input and a resistor
+					reference tied to either GND or VCC. 
+					The Nv <font size="2" color="#A5BCC6">responds to sudden changes at its input</font>. This is due to the capacitor.
+					The most common use of an Nv neuron is to 
+					<font size="2" color="#A5BCC6">delay</font> the <font size="2" color="#A5BCC6">propagation of a signal.</font>
+					Also, the Nv uses negative logic, so an active neuron will have a output of 0v [low].
+					<br>
+				</p>
+			</font>
+			
+			
+			<table align= "center" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+				<tr> <td align="center"><font color="#C0C0C0">Nv Neuron</font></td> 
+						<td align="center"><font color="#C0C0C0">Waveforms</font></td> 
+				</tr>
+			
+				<tr>
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/Nv.png" onclick="image_popup(this.href,'Nv.png','800','400');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/Nv.png" alt="Nv.png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/" onclick="image_popup(this.href,'Nv.png','800','800');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/" alt="Nv.png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<tr> 
+						<t<td align="center"><font color="#C0C0C0">Click to open in new window</font></td>
+						<td align="center"><font color="#C0C0C0">Click window to close</font></td>		
+					</tr>
+				</tr>		
+			
+			</table>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					As it has an RC circuit, it has a time constant, T [tau]:
+					<br>
+					<br>
+					
+					<font face="geneva,helvetica,arial" size="1" color="#A5BCC6">
+   			 		T = R x C | T in seconds | R in Ohms | C in Farads<br>
+   			 								
+    				</font>  
+	    		</p>
+			</font>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					There are 2 types of Nv neuron, a <font color="#A5BCC6"><b>+ve</b></font> Nv
+					and a <font color="#A5BCC6"><b>-ve</b></font> Nv. This is based on
+					if the resistor is tied to <b>VCC</b> or <b>GND</b>. I will not describe the circuit, as there are several <br>
+					articles online worth reading.
+				</font>
+			</p>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					You can read more about the Nv neuron at:
+				
+				</font>
+			
+				<font color="#808080">
+					<a href="http://www.beam-wiki.org/wiki/Nervous_neurons">Beam Wiki</a>
+					|
+				</font>
+			
+				<font color="#C0C0C0">
+					<a href="http://encyclobeamia.solarbotics.net/articles/nv_neuron.html">Solarbotics Encyclobeamia</a>
+					|
+				</font>
+				
+				<font color="#C0C0C0">
+					<a href="http://wilf.solarbotics.net/NewNvCircuits.htm">Wilf's Article [recommended]</a>
+					|
+				</font>
+				
+				<br><br>
+				</font>
+			  
+			</p>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					These neurons are usually interconnected in arrangements called 
+					<font size="2" color="#A5BCC6">nervous networks</font>. There are several topologies
+					used in constructing Nv networks. These are <font color="#A5BCC6"><b>chains</b></font>,
+					<font size="2" color="#A5BCC6"><b>branches</b></font> and <font color="#A5BCC6"><b>loops</b></font>. 
+					Loops, and most non branched topologies
+					are called <font size="2" color="#A5BCC6">n-cores</font>,
+					where <font size="2" color="#A5BCC6">n</font> is a prefix denoting the number of neurons in the core.
+					Bi, tri, quad, etc.
+					Once upon a time, the quadcore, or microcore[old], was the most common topology, but now the bicore, or unicore[old]
+					is the most commonly used controller. Pulses travel throught these networks, and are used to control various other
+					actuatiors, circuits, etc. The Nv network can be said to be the brains of the bot, but it functions akin to the
+					periphery nervous system of animals.
+				</font>
+			</p>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					In addition to being delayed, the pulses traveling though the network can be augmented by the sensory data. 
+					This can generate signals which are sent to the actuators. This creates a feedback loop. Indeed, this shows the 
+					versatillity of the Nv controller for use in processing signals. This brings us to the next section, namely
+					methods for influencing the pulses.
+				</font>
+			</p>
+			
+		</div>	
+
+
+		
+
+	
+	</td>
+</tr>
+
+
+<tr> <td>&nbsp</td>	<td></td> </tr>
+
+</table>
+
+
+<!----------------------------------------------------- BODY TABLES ----------------------------------------------------->
+
+<br>
+
+<table width="100%" height="100%" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+
+<tr> <td width="3%">&nbsp;</td>	<td><font color="#C0C0C0"> Parameterized Nv Neuron </font></td> <td width="3%">&nbsp;</td> </tr>
+
+<tr height="100%"> 
+
+<td> </td>
+
+	<td align="top" >
+			
+		<div align="left" style="font-size:11px; line-height:1.5; text-align:justify">
+			<font size="2" color="#808080">
+				<p align="left">
+					The Nv neuron has several parameters which control it's pulse durations\:
+				</p>
+			</font>
+			
+			<ul>
+				<li>
+					<p align="left">
+						<font size="2" color="#808080">
+							Resistor Value 
+							<font face="geneva,helvetica,arial" size="1" color="#A5BCC6">
+								[R]
+							</font>
+						</font>
+					</p>
+				</li>
+				
+				<li>
+					<p align="left">
+						<font size="2" color="#808080">
+							Capacitor value 
+							<font face="geneva,helvetica,arial" size="1" color="#A5BCC6">
+								[C]
+							</font>
+						</font>
+					</p>
+				</li>
+				
+				<li>
+					<p align="left">
+						<font size="2" color="#808080">
+							Reference voltage 
+							<font face="geneva,helvetica,arial" size="1" color="#A5BCC6">
+								[sign & magnitude]
+							</font>
+						</font>
+					</p>
+				</li>				
+			</ul>
+			
+		<font size="2" color="#808080">
+				<p align="left">
+					By varying any one or any combination of these parameters, we can manipulate the Nv. 
+					Shown below is an Nv with circuitry for changing the resistor parameters. One circuit
+					when activated will shorten the Nv pulse duration, while the other will lengthen it.
+					In addition, the capacitor in the circuits 
+						<font face="geneva,helvetica,arial" size="1" color="#FFCC33">
+							[C2 & C3]
+						</font> 
+					will keep this parameter active for a period of time. It is also possible to influence the
+					pulse duration of the Nv by using different capacitors at
+						<font face="geneva,helvetica,arial" size="1" color="#FFCC33">
+							[C1]
+						</font>
+					, but in general, the cost of a resistor
+					 remains the same	regardless of the magnitude of resistance [cost inc with watts], whereas 
+					the cost of a capacitor increases with capacitance.
+				</p>
+		</font>
+		<br>
+						
+							
+			<table align= "center" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+				<tr> <td align="center"><font color="#C0C0C0">Resistor Parameterized<br> Nv Neuron</font></td> 
+						<td align="center"><font color="#C0C0C0">Waveforms</font></td> 
+				</tr>
+			
+				<tr>
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/PNv.png" onclick="image_popup(this.href,'Nv.png','472','460');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/PNv.png" alt="Nv.png" title="" border="0" height="150" width="150" />
+						</a>
+
+					</td>	
+					
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/" onclick="image_popup(this.href,'Nv.png','800','800');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/" alt="Nv.png" title="" border="0" height="150" width="150" />
+						</a>
+
+					</td>	
+				</tr>		
+			
+			</table>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					From this basis, it is a very simple matter to input any form of sensor data into the Nv, causing it to
+					alter it's pulse duration in response. We can either shorten or lengthen the pulse. An example of this would
+					be in controlling a motor. A minimum of 2 Nvs are required to control a DC motor. Each Nv explicitly controls
+					the motor's rotation in one direction. Now, in this standard configuration, the motor's output shaft will
+					rotate by equal amounts if the T of the neurons are the same. What do we do if we wanted to turn the shaft 
+					more CCW, than CW? Simple. We can lengthen the pulse duration of the Nv responsible for CCW rotation. Or, we could
+					shorten the pulse duration of the Nv responsible for Clock Wise roation. The latter is useful if the shaft
+					has limits on its rotation. Also, both shcemes could be employed at once.
+					<br>
+					<br>
+					We have essentially parameterised the Nv, on the basis of resitance, for n resistors:
+					<br>
+					
+					<font size="1" color="#A5BCC6">
+   			 		T = Ri x C ; { Ri | 1<= i <=n }<br>
+   			 								
+    				</font>  
+	    		</p>
+			</font>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					So, for any of the <font size="2" color="#A5BCC6">n</font> resistors in use, we get a new
+					 <font size="1" color="#A5BCC6">T.</font>
+					 <br>
+					The first robot I know of to use a similar (less complex)scheme is Mark Tilden's Vbug 1.5 Walkman. The robot
+					had 2 sensors for "crabwalking" laterally. The 5M2 walker in the robot's section uses both
+					this original crabwalk scheme, and the shortening circuit to create a run function.
+					<br>
+					
+				</font>
+			</p>
+			
+		
+		</div>	
+
+
+		
+
+	
+	</td>
+</tr>
+
+
+<tr> <td>&nbsp</td>	<td></td> </tr>
+
+</table>
+<br>
+
+
+
+<!----------------------------------------------------- BODY TABLES ----------------------------------------------------->
+
+<table width="100%" height="100%" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+
+<tr> <td width="3%">&nbsp;</td>	<td><font color="#C0C0C0"> Argument Net </font></td> <td width="3%">&nbsp;</td> </tr>
+
+<tr height="100%"> 
+<td>
+
+
+</td>
+
+	<td align="top" >
+			
+		<div align="left" style="font-size:11px; line-height:1.5; text-align:justify">
+			<font size="2" color="#808080">
+				<p>
+					This is an offshoot of the Paramterized Neuron. 
+					<br>
+					Above, it was shown how to  parameterize an Nv neuron's
+					resistor to change the its pulse duration. The same is done in this scheme, but there are some other elements.
+					<br>
+					In the first schematic, there is a chain of 4 Nvs. Each one is resistor parameterized. There are banks of resistors
+					switched by a bilateral switch to ground. Each Nv has a parameterized resistor in these banks. So when the enable is
+					set on the bilateral switch, all the Nv neurons in the chain will have altered pulse durations. 
+					<br>
+					In addition, there is another set of resistors, individually switched by bilateral switches, but to +V. When one of
+					these switches is thrown, the respective Nv changes from being an Nv- to an Nv+. This completely changes how the pulse
+					will propogate in the network.
+					<br>
+					<br>
+					Now consider the 4 Nv chain, with each Nv having the same valued resistors and capacitors. The pulse durations will all
+					be the same. When the pulse travels down the chain, the first Nv activates, then times out. The second activates then
+					times out, and so on for the 3rd and 4th Nvs. The pulse travels at the same speed throughout the chain and each Nv.
+					If we were to change the resistor parameter of one of the Nvs to be a smaller resistance, then this Nv would time out
+					faster than the others, and the pulse would reach the proceeding neuron much more quickly than any of the others.
+					The converse is true for larger resistances. 
+					<br>
+					Effectively, in any network of 
+					<font face="geneva,helvetica,arial" size="2" color="#A5BCC6">n Nvs</font>
+					, the 
+					<font size="2" color="#A5BCC6">(n-1)th Nv acts</font>
+					 as a 
+					timed delay, a <font size="1" color="#A5BCC6">"fuse"</font> for the 
+					<font size="2" color="#A5BCC6">proceeding nth Nv "fire"</font>, ie:
+					<br>
+					
+					<font face="geneva,helvetica,arial" size="2" color="#A5BCC6">
+						the (n-i)th Nv delays the {n+(i+1)}th Nv, 1<= i <= n.
+					</font>
+					<br>
+					<br>
+					This is shown in the second schematic, where there is a 
+					<font size="2" color="#A5BCC6">2 Nv chain</font>, the first Nv is the 
+					<font size="2" color="#A5BCC6">fuse Nv</font>, and the second is the
+					<font size="2" color="#A5BCC6">fire Nv</font>.
+					
+	    		</p>
+			</font>
+		</div>	
+		<br>
+		
+		
+		
+		<table align= "center" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+			<tr>
+				<td align="center"><font color="#C0C0C0">A-net Basic</font></td>
+				<td align="center"><font color="#C0C0C0">A-net 1 Motor</font></td> 
+				<td align="center"><font color="#C0C0C0">A-net 2 Motors</font></td>
+				  
+			<tr>
+			
+				<td bgcolor="#000000">
+					<a href="images/Robots/A-net/A-net1.png" onclick="image_popup(this.href,'A-net1.png','1000','680');return false" onfocus="this.blur()">
+					<img src="images/Robots/A-net/A-net1.png" alt="A-net1.png" title="" border="0" height="72" width="150" /></a>
+				</td>
+				
+				<td bgcolor="#000000">
+					<a href="images/Robots/A-net/1_MTR.png" onclick="image_popup(this.href,'1_MTR.png','800','800');return false" onfocus="this.blur()">
+					<img src="images/Robots/A-net/1_MTR.png" alt="1_MTR.png" title="" border="0" height="72" width="150" /></a>
+				</td>
+	
+				<td bgcolor="#000000">
+					<a href="images/Robots/A-net/2_MTR.png" onclick="image_popup(this.href,'2_MTR.png','800','800');return false" onfocus="this.blur()">
+					<img src="images/Robots/A-net/2_MTR.png" alt="2_MTR.png" title=".JPG" border="0" height="72" width="150" /></a>
+				</td>	
+				
+			</tr>		
+			
+		</table>
+
+
+		<p align="left">
+			<font  size="2" color="#808080">
+				
+					Note that <font size="2" color="#A5BCC6">ANY</font> neuron is the  <font size="2" color="#A5BCC6">fuse</font>
+					for the  <font size="2" color="#A5BCC6">proceeding neuron</font> in the chain, in  
+					<font size="2" color="#A5BCC6">any	network</font>.
+					
+					So one does not explicitly need add in a single neuron to each of the firing ones, although, the a separate
+					fuse neuron could be useful for processing sensory information for the fire neuron. This could be in the form of
+					shortening or lengthening the fuse, ie, the pulse duration of the fuse neuron, via the scheme shown above. If the same
+					shortening/lengthening of the pulse duration is applied to the fire, this would be able to asjust the pulse duration
+					on the fly of the action.
+					<br>
+					<br>
+					Also shown on the second schematic are  
+						<font size="2" color="#A5BCC6">2 asymmetrical bicores</font>, one of each has a  
+						<font size="2" color="#A5BCC6">parameterized reference resistor</font> connected to  
+						<font size="2" color="#A5BCC6">ground</font>. The other reference resistor is tied to the 
+						<font size="2" color="#A5BCC6">A-net output</font>. One of the bicore's  
+						<font size="2" color="#A5BCC6">outputs</font> is labelled "
+						<font size="2" color="#A5BCC6">PWM</font>". 
+					<br>
+					What this all means is that when the 
+						<font size="2" color="#A5BCC6">fire neuron activates</font>, the  
+						<font size="2" color="#A5BCC6">bicore reference resistor</font> tied to the 
+						<font size="2" color="#A5BCC6">A-net output</font> will be
+						<font size="2" color="#A5BCC6">grounded</font>,hence the  
+						<font size="2" color="#A5BCC6">bicore activates</font>,and will start to  
+						<font size="2" color="#A5BCC6">produce pulses</font> at the PWM output.
+					<br> 
+					These pulses, coupled with the standard A-net output are used to control a motor through a motor driver. 
+					The PWM varies the motor's speed, the A-net determines when the motor activates.
+					
+			</font>
+		</p>
+
+
+		<p align="left">
+			<font size="2" color="#C0C0C0">
+				The most remarkable aspect about this scheme, is that by placing several A-net chains, soley in parallel, it would be
+				possible	to simulate/create ANY configuration of ANY core Nv network, simply by changing the resistance parameters.
+				<br>
+				
+			</font>
+			  
+		</p>
+		<p align="left">
+			<font size="2" color="#808080">
+				To make a standard Nv chain of n neurons, n A-nets would be connected in parallel, such that the all receive the same
+				input pulse. The resistors of each of the fuse neurons would each be sequentially of a higher resistance. So when the 
+				input pulse is supplied, the first A-net fuse times out, then the fire activates. The second A-net fuse would time out,
+				causing the respective fire neuron to activate. This would continue to the nth A-net.
+				<br>
+				It would be possible to create loops in a similar manner as well, the nth A-net fire neuron's output would be connected
+				to the collective inputs of the A-nets.
+				
+			</font>			  
+		</p>
+
+	
+	</td>
+</tr>
+
+
+<tr> <td>&nbsp </td>	<td></td> </tr>
+
+</table>
+
+<br>
+
+<!-------------------------------------------------Body Tables--------------------------------------------------------------------->
+
+<table width="100%" height="100%" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+
+<tr> <td width="3%">&nbsp;</td>	<td><font color="#C0C0C0"> Nv Nets </font></td> <td width="3%">&nbsp;</td> </tr>
+
+<tr height="100%"> 
+<td>
+
+
+</td>
+
+	<td align="top" >
+			
+		<div align="left" style="font-size:11px; line-height:1.5; text-align:justify">
+			<font size="2" color="#808080">
+				<p align="left">
+				
+					A single Nv neuron on it's own isn't too useful for the overall control of a robot. You could probably turn it into
+					a standard schmitt oscillator then you could blink an LED for a beacon or sometihng.
+					Indeed, Nvs are the most useful when they are connected in <font size="2" color="#A5BCC6">networks</font>.
+					The simplest network consists of 2 neurons, and it can only either be a chain or a loop. In addition, 2 neurons are
+					the minimum nuber required to control a DC motor, as stated above.
+					<br>
+					
+					Recall, the <font size="2" color="#A5BCC6">Nv-</font> uses <font size="2" color="#A5BCC6">negative logic</font>: 
+					<font size="2" color="#A5BCC6">0V</font> is <font size="2" color="#A5BCC6">ON</font> & 
+					<font size="2" color="#A5BCC6">5V</font> is <font size="2" color="#A5BCC6">OFF</font>.
+					<br>
+					<br>
+				</p>
+			</font>
+			
+			<table align= "center" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+				<tr> <td align="center"><font color="#C0C0C0">2 Nv Network</font></td> 
+						<td align="center"><font color="#C0C0C0">Waveforms</font></td> 
+						<td align="center"><font color="#C0C0C0">4 Nv Loop</font></td> 
+						<td align="center"><font color="#C0C0C0">Waveforms</font></td> 
+				</tr>
+			
+				<tr>
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/2Nv.png" onclick="image_popup(this.href,'2Nv.png','642','255');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/2Nv.png" alt="2Nv.png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/" onclick="image_popup(this.href,'Nv.png','800','800');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/" alt="Nv.png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/4Nv.png" onclick="image_popup(this.href,'4Nv.png','685','480');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/4Nv.png" alt="4Nv.png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/" onclick="image_popup(this.href,'Nv.png','800','800');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/" alt="Nv.png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					
+					
+				</tr> 
+				
+				
+					
+					<tr>
+						<td align="center"><font color="#C0C0C0">Click to open in new window</font></td>
+						<td align="center"><font color="#C0C0C0">&nbsp</font></td> 
+						<td align="center"><font color="#C0C0C0">&nbsp</font></td> 
+						<td align="center"><font color="#C0C0C0">Click window to close</font></td>		
+					</tr>
+					
+			
+			</table>
+			
+			
+			<font size="2" color="#808080">
+				<p align="left">
+					In a basic 2 Nv chain, such as the A-net above, the output of the first Nv is connected to the input of the second.
+					Each of the resistors are referenced to ground. 
+					<br>
+					
+					If the input is originally at 0V, then the first Nv will be deactivated, it's output will be +5V. This means that the
+					second Nv will have +5V at its input, hence it will activate, and produce an output of 0V.
+					<br>
+					
+					A +5V square wave signal is supplied to the first Nv.
+					As the input rises from 0 to 5 Volts, the first neuron will activate, so it's output will drop to 0V.
+					This chane causes the second neuron's capacitor to discharge, resulting (after a delay)and after a delay, The second
+					neuron will deactivate, so it's output will be 5V.
+					<br>
+					The input is lowered to 0V, the first neuron's capacitor will discharge, and the fist neuron will deactivate, its
+					output will be +5V. This +5V at the second neuron's input will cause its capacitor to charge, eventually, the 
+					second neuron will activate, producing 0V at its output.
+					<br>
+					Remember that each of these occurences is time dependent, as explained in the first section.
+					<br>
+					<font face="geneva,helvetica,arial" size="1" color="#A5BCC6">
+   			 		T = R x C | T in seconds | R in Ohms | C in Farads<br>
+   			 								
+    				</font>  
+    				<br>
+    				
+    				Each Nv in an Nv net generates a square wave of varying duty cycle.
+    				
+    				<br>
+    				
+					
+					<br>
+					<font size="2" color="#A5BCC6">Biomorphic maps</font> are introduced. It would be much to 
+					cumbersome to repeteivly draw all the Nv circuitry over and over in a net, so a new set of symbols are used to
+					represent the electronics involved. 
+					<br>
+				</p>
+			</font>
+			
+			
+			<table align= "center" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+				<tr> <td align="center"><font color="#C0C0C0">Biomorphic Nv</font></td> 
+						<td align="center"><font color="#C0C0C0">Biomorphic Connections</font></td> 
+				</tr>
+			
+				<tr>
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/.png" onclick="image_popup(this.href,'.png','800','400');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/.png" alt=".png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/" onclick="image_popup(this.href,'Nv.png','800','800');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/" alt="Nv.png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<tr> 
+						<td align="center"><font color="#C0C0C0">Click to open in new window</font></td>
+						<td align="center"><font color="#C0C0C0">Click window to close</font></td>		
+					</tr>
+				</tr>		
+			
+			</table>
+			
+	
+			
+			<p align="left">
+				<font size="2" color="#808080">
+				
+				The circuit diagram of the net will give you the assembly instructions. A 
+					<font size="2" color="#A5BCC6">Biomorphic Map</font> of the 
+					<font size="2" color="#A5BCC6">Nervous Network</font> is a graphical representation which shows how the 
+					<font size="2" color="#A5BCC6">Nervous Net functions </font>.	
+					<br>
+					<br>
+					
+					You can see a full list of these symbols here:
+				
+					<font color="#808080">
+						<a href="http://www.beam-wiki.org/wiki/Biomorphic_map">Biomorphic Maps</a>
+						|
+					</font>
+			
+					<font color="#C0C0C0">
+						<a href="http://www.beam-wiki.org/wiki/Symbol_for_Nv_%26_Nu_Neurons">Nv & Nu Neurons</a>
+						|
+					</font>
+				
+					<font color="#C0C0C0">
+						<a href="http://www.beam-wiki.org/wiki/Symbol_for_Connecting_Neurons">Symbols for Connecting Neurons</a>
+						|
+					</font>
+				
+					<br><br>
+
+				
+					
+					<font size="2" color="#A5BCC6"> State Diagrams</font> are introduced. Much like the biomorphic map,
+					In addition to showing the Nv neurons in the net, it shows the state of the neurons at a particular
+					time, with either a  <font size="2" color="#A5BCC6">1</font>'active' or a <font size="2" color="#A5BCC6">0</font>
+					'inactive'.
+					
+				</font>		  
+			</p>
+			
+						
+		</div>	
+
+
+	</td>
+</tr>
+
+
+<tr> <td>&nbsp</td>	<td></td> </tr>
+
+</table>
+<br>
+
+<!-------------------------------------------------------BODY TABLES--------------------------------------------------------->
+
+<table width="100%" height="100%" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+
+<tr> <td width="3%">&nbsp;</td>	<td><font color="#C0C0C0"> Gaits & Things</font></td> <td width="3%">&nbsp;</td> </tr>
+
+<tr height="100%"> 
+<td>
+
+
+</td>
+
+	<td align="top" >
+			
+		<div align="left" style="font-size:11px; line-height:1.5; text-align:justify">
+			<font size="2" color="#808080">
+				<p align="left">
+					Nvs in my book are mainly <font size="2" color="#A5BCC6">motor neurons</font>.
+					 Their use is to control motors, or actuators in general. 
+					The current Nv net designs floating around, have most if not all of their Nvs dedicated to the control of motors.
+					It is possible to tailor an Nv net to produce a <font size="2" color="#A5BCC6">specific pattern</font>, 
+					to move a set of motors in a specific way, ie
+					you can build a net to precisely match a specific <font size="2" color="#A5BCC6">gait</font>.
+				</p>
+			</font>
+			
+			
+			<table align= "center" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+				<tr> <td align="center"><font color="#C0C0C0">...</font></td> 
+						<td align="center"><font color="#C0C0C0">...</font></td> 
+				</tr>
+			
+				<tr>
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/.png" onclick="image_popup(this.href,'.png','800','400');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/.png" alt=".png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/" onclick="image_popup(this.href,'.png','800','800');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/" alt=".png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<tr> 
+						<t<td align="center"><font color="#C0C0C0">Click to open in new window</font></td>
+						<td align="center"><font color="#C0C0C0">Click window to close</font></td>		
+					</tr>
+				</tr>		
+			
+			</table>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					...
+   			 								
+    				</font>  
+	    		</p>
+			</font>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					...
+				</font>
+			</p>
+			
+			
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					...
+				</font>
+			</p>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					...
+				</font>
+			</p>
+			
+		</div>	
+
+
+		
+
+	
+	</td>
+</tr>
+
+
+<tr> <td>&nbsp</td>	<td></td> </tr>
+
+</table>
+<br>
+
+<!----------------------------------------------------- BODY TABLES ----------------------------------------------------->
+
+<table width="100%" height="100%" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+
+<tr> <td width="3%">&nbsp;</td>	<td><font color="#C0C0C0"> Hexapod</font></td> <td width="3%">&nbsp;</td> </tr>
+
+<tr height="100%"> 
+<td>
+
+
+</td>
+
+	<td align="top" >
+			
+		<div align="left" style="font-size:11px; line-height:1.5; text-align:justify">
+			<font size="2" color="#808080">
+				<p align="left">
+					...
+				</p>
+			</font>
+			
+			
+			<table align= "center" border="1" style="font-size:12; border-collapse:collapse" bordercolor="#333333" cellpadding="5" cellspacing="0">
+				<tr> <td align="center"><font color="#C0C0C0">...</font></td> 
+						<td align="center"><font color="#C0C0C0">...</font></td> 
+				</tr>
+			
+				<tr>
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/.png" onclick="image_popup(this.href,'.png','800','400');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/.png" alt=".png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<td align ="center" bgcolor="#000000">
+						<a href="images/Robots/A-net/" onclick="image_popup(this.href,'.png','800','800');return false" 
+																		onfocus="this.blur()">
+							<img src="images/Robots/A-net/" alt=".png" title="" border="0" height="72" width="150" />
+						</a>
+
+					</td>	
+					
+					<tr> 
+						<t<td align="center"><font color="#C0C0C0">Click to open in new window</font></td>
+						<td align="center"><font color="#C0C0C0">Click window to close</font></td>		
+					</tr>
+				</tr>		
+			
+			</table>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					...
+   			 								
+    				</font>  
+	    		</p>
+			</font>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					...
+				</font>
+			</p>
+			
+			
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					...
+				</font>
+			</p>
+			
+			<p align="left">
+				<font size="2" color="#808080">
+					...
+				</font>
+			</p>
+			
+		</div>	
+
+
+		
+
+	
+	</td>
+</tr>
+
+
+<tr> <td>&nbsp</td>	<td></td> </tr>
+
+</table>
+
+
+
+
+<!----------------------------------------------------- BODY TABLES ----------------------------------------------------->
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<HTML>
+<Body>
+<Center>
+N/2 Neurons - Divide and Multiply<br>
+(c) wilf rigter Feb 7, 1999<br>
+<br>
+<Table width=90%>
+<TR>
+<TD>
+                                     
+The N/2 neuron presented here is the proof of concept of a new (?) class of spikey stimuli processing neural networks!
+
+Most important feature of the N/2 neuron is ability to process spikey input stimuli and produce spikey output stimuli in reponse to an analog variable over a range of transfer functions that includes INHIBIT (N=0), ATTENUATE (N=1), REGENERATE (N=2), and AMPLIFY (N>2) 
+<br>
+<br>
+These are neurons you can count on!  The N/2 neuron can be tuned to a "divide by 2" neuron (N=1) function which can be cascaded for n length binary "divide by 2^n" networks.
+<br>
+<br>
+More importantly, the N/2 neuron will multiply input pulses producing N output pulses for every input pulse. The electronic model of the N/2 neuron is a pulse multiplier with a variable number of output pulses for each input pulse. The ratio of output to input pulses is N/2 where N is a whole number equal or greater than zero. So the "divide by 2" neuron is a special case for the N/2 neuron where N=1 and the N/2 neuron multiplies the input pulses by 1/2. 
+<br>
+<br>
+The N/2 neuron external input uses a differentiator at one input of a XOR gate as a "edge triggered" Nervous Neuron. The output of the XOR gate is connected to an integrating Nu with hysteresis (memory) and the output of the Nu is the external output of the N/2 Neuron. The Nu output is also connected to the second XOR input the result that the polarity of the feedback loop is reversible and controlled by the Nu memory.
+<br>
+<br>
+Fig 2 shows the example of four waveforms for the function N=1 where the N/2 neuron "ATTENUATES" (divides) the input stimuli by a factor of two. The active low input pulses must be >1ms and can be any frequency below 500 Hz (or much higher frequencies using different components values), the RC waveforms and the resultant "divide by 2" output waveform. A Nv output stage (not shown) may be used to shape the output waveform into 1ms pulses.    
+<br>
+<br>
+With the component values shown, the Nv "edge trigger" uses a short time constant differentiator to produce a short (1ms) pulse at the XOR output at each falling edge of the input waveform. If the feedback input of the XOR is high, the Nv output pulses are inverted and when low the Nv output pulses are non-inverted.  The XOR output pulses are integrated by the following  Nu stage which has a time constant near 100% of the Nv time constant.  This causes an output from the Nu after a delay. However the Nu output is also looped back to control the polarity of the Nv pulse. This causes feedback loop polarity to change to negative for a duration dependent on the time contstants of Nv and Nu RC networks. The negative feedback causes inversion between the Nu input and output with reversal of the Nu charging current. However the hysteresis of the Nu input prevents the Nu output from changing back until the input voltage reaches the other threshold. If the Nv output pulse terminates before the Nu input voltage reaches the other threshold, the feedback loop goes positive again and the direction of the last Nv output pulse is retained in the Nu memory effectively producing a "divide by 2" squarewave. If the Nv input voltage does cross the threshold before the Nv pulse terminates it will cause the output to produce 1 or more pulse depending on the ratio of the Nv and Nu time constants.
+<br>
+<br>
+On the next falling edge at the Nv input, the Nv output produces a pulse in the opposite polarity of the previous pulse and the process repeats in reverse causing the nu memory to flipflop on each succesive falling edge of the input waveform.
+<br>
+<br>
+Unlike it's digital counterpart, the N/2 neuron uses a ratio of the analog components of the Nu/Nv time constants to select process functions. 
+<br>
+<br>
+In practice this means you can use a photodiode or other sensor to change one time constant and thereby sucessively change the function of the N/2 Neuron from INHIBIT to ATTENUATE, REGENERATE and AMPLIFY.
+<br>
+<br>
+The simulating a photodiode or just tuning the N/2 neuron for a specific function is simple. For example the procedure for N=1 (divide by 2): apply a pulsing waveform (ie 2Hz) to the 2/N input pin and replace the R in the Nu stage with a 10K resistor in series with a 100K pot initially set for maximum and slowly adjust the pot until you observe a squarewave at output (use logic probe or LED/5K resistor for indication).
+<br>
+<br>
+If the pot is adjusted further for smaller TC ratios, the N/2 neuron becomes a quantizing pulse multiplier, producing one output pulse for each input (N=2=REGENERATE) or 1.5, 2, 2.5, 3, etc output pulses for each input pulse (N>2=AMPLIFY). Note that the output pulse width becomes narrower for N>2 as the pot value is reduced. This can be avoided by adjusting the Nv time constant with respect to a fixed Nu time contant. However if a standard pulse width is to be used at both input and output for multiple N/2 networks, a pulse width regenerator must incorporated at the input. 
+<br>
+<br>
+So while the circuit works fine with N=0 or 1 or 2, (INHIBIT, ATTENUATE or REGENERATE), there are some issues, including normalizing the input and output pulse widths, that need to be resolved before the AMPLIFY function can be used in multi N/2 neuron networks    
+<br>
+<br>		
+Since a picture is worth a thousand words, I have attached a small GIF showing the schematic.
+<br>
+<br>
+enjoy<br>
+<br>
+wilf
+</pre>
+</TD>
+</TR>
+</Table>
+<br>
+<br>
+<IMG SRC="n2.gif"><br>
+
+</Center>
+</Body>
+</HTML>
+<!-- text below generated by server. PLEASE REMOVE --></object></layer></div></span></style></noscript></table></script></applet><script language="JavaScript" src="http://www.geocities.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.geocities.com/visit.gif" border=0 width=1 height=1></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001084&t=997785577" ALT=1 WIDTH=1 HEIGHT=1>

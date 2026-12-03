@@ -1,0 +1,346 @@
+<HTML>
+<HEAD>
+   <TITLE>BEAM Robotics Tek - motors and motor drivers</TITLE>
+   <META NAME="Author" CONTENT="Brian O. Bush">
+   <META NAME="Description" CONTENT="The BEAM Tek motor and motor driver page">
+   <META NAME="KeyWords" CONTENT="BEAM Robotics, robotics, robot, solar energy, survival machines">
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#AA1111" VLINK="#111133">
+<BLOCKQUOTE>
+
+
+
+<center>
+<FONT COLOR="#ee1100"><font SIZE=+2>B E A M - R o b o t i c s - T e k</font></font><br>
+<font size=2>Biology - Electronics - Aesthetics - Mechanics</font>
+
+<p>
+<font size=2>
+<a href="main.html">Main</a> |
+<a href="electro.html"><b>Electonics</b></a> |
+<a href="FAQ.html">FAQ's</a> |
+<a href="defs.html">Definitions</a> |
+<a href="oscillate.html">Solar engine</a> |
+<a href="nvnet.html">Nervous Networks</a> |
+<a href="advnvnet.html">Advanced Nervous Networks</a> |
+<FONT COLOR="#ee1100"><b>Motor drivers</b></font> |
+<a href="miscellaneous.html">Miscellaneous</a> |
+<a href="links.html">Links</a>
+</font>
+
+</center>
+<hr size="1">
+
+
+<h2>Motors and Motor Drivers</h2>
+
+<blockquote>
+
+We need to connect the Nv net (MicroCore) to the motors. However, the Nv net itself
+cannot drive the motors. Thus, we need a motor driver. A low current solution is to use
+74<i>x</i>245 (an Octal bus tranciever designed for data transmision) as a motor driver.
+The MicroCore does it's best when driving through a Low gain system. See 
+<a href="http://www.golden.net/~amiller/connect.htm">details</a> on 
+<a href="http://www.golden.net/~amiller/">Miller's site</a>.
+<p>
+For higher current motors and check out 
+<A HREF="BiomechMotorBridges.html">Tilden's H-bridge</A>.
+<br>
+<br>
+
+
+<p>
+<hr size ="1">
+<br>
+<br>
+
+<a name="motors">
+<h2>[1] Motors</h2>
+<blockquote>
+
+Motors. What is it about motors that we desire? Well, movement of course. There are two
+main types of movement pointed out by Mark W. Dalton (<a href="mailto:mwd@&#8230;">mwd@&#8230;</a>):<br>
+<ul>
+<li> Circular
+<li> Linear (Nitinol)
+<p>
+
+other variants of the above are:<br>
+<li> Motor with a "crank shaft" can produce a linear motion like pistons or like wings. 
+
+<li> A worm gear can be used to move across a the gear, commonly done using a long threaded bolt and
+      something attached to a nut. When the bold is turned the nut (and whatever it is attached to) moves linearly.
+      This is something I have seen in a lot of legged devices (slow but lots of torque). This also has problems,
+      because the motor cannot feed back to the circuit. 
+
+<li> A magnet with coils 
+</ul>
+
+</blockquote>
+<p>
+<hr size ="1">
+<br>
+<br>
+
+<a name="hbridge">
+<h2>[2] Tilden's H-bridge</h2>
+<blockquote>
+
+<b>Q:</b> What is Tilden's H-bridge circuit
+(i am assuming it is not a traditional H-bridge)?
+<p>
+<b>A:</b> Not only is his H-bridge a little out of the ordinary (depending as it
+does on the complementary outputs of a couple of Nv neurons) but he
+apparently has come up with a newer one that is even more energy-efficient.
+This <a href="hswitch.gif">circuit</a> depicts Tilden's H-bridge, no fancy 
+protection though, since an input of 0,0 = Smoke. 
+This H-bridge sketch is accurate but it leaves out a few things, namely
+the 74C139 which is used as a dual-decoder to avoid the
+double-trigger = smoke option, and to serve as a dynamic break controller. 
+<b>Note:</b> Inputs to the trigger transistors should have at least 50k Ohm
+resistors on them. 
+<p>
+Excerpted from <i>Principa Robotica</i> by Mark Tilden is a section on 
+<a href="BiomechMotorBridges.html">Biomech Motor Bridges</a>.
+<p>
+<br>
+<hr size="1">
+<br>
+
+
+<p>
+<b>Q:</b> I was using Tilden's H-bridge with a 74LS139, worked fine, until I added the
+transistors. It seemingly cannot drive the transistors. What is wrong?
+
+<P>
+<b>A:</b> Sure it can, just make sure the enables on the 74<i>x</i>139 are tied low. 
+You don't really need the 74<i>x</i>139 though, since the MicroCore can drive 
+the H-bridge just fine on its own. If you've wired for 4 Nv then make 
+sure the inputs of the bridge are tied to diagonally opposite corners 
+so you will never get the 0,0 = smoke condition.
+<p>
+<br>
+<hr size="1">
+<br>
+
+<p>
+<b>Q:</b> I set up using just transistors, MicroCore will drive in one
+direction? For some reason the feedback is seemingly so great
+from one of the transistors the MicroCore skips into saturated mode. 
+Is it the transistors?
+
+<P>
+<b>A:</b> No, it is not the transistors. Your input bias resitors are too small.
+Should be at least 47k Ohms (or so) or you run into problems with the double
+aplification effect knocking your power so low as to reset the
+MicroCore. Make sure your input resistors are 50k+ Ohm and put a 22 µF capacitor 
+on the power pins of your 74C14.
+<p>
+As far as transistors goes, just about anything will work, as long as the four 
+power ones are all rated around the same thing your cool.
+You can use tiny ones for the trigger transistors cause there not doing much.
+The 2N3904 and 2N3906 transistors work great for small motors.
+<p>
+
+<br>
+<hr size="1">
+<br>
+
+<h3>A Cheaper H-Bridge Design - the Zoelen Bridge (Z-Bridge)</h3>
+
+Copyright <a href="mailto:vsim@&#8230;">A.A. van Zoelen</a><br>
+All rights reserved<br>
+December 1997<p>
+
+<b>Problem</b><br>
+
+I need to drive two motors, 30 mA each. If I build Tilden's H-bridge, I
+need the following:
+<ul>
+<li> 1 x 74<i>x</i>139
+<li> 4 resistors
+<li> 4 diodes [optional.] 
+<li> 12 transistors
+</ul>
+
+Altogether it will cost about US$ 10 and much room on my circuit board.
+The design is really great but i don't have to room for it and i like to spend less.
+<p>
+
+<b>Solution</b><br>
+You can drop all off the transistors and resistors if your motors don't
+drain too much current. You only need a 74F139 or 74S139 <b>NOT</b> the LS version.
+The chip can provide peak currents up to 100mA for a short time (< 1 second)
+and to one output at a time. This is for normal connections. I don't know
+how far you can go with this misbehavior. It's nothing special, but you get 
+the idea how it is done.
+<p>
+<b>Circuit Layout</b><br>
+<pre>
+                   +---------- Reverse
+         Motor     |  +------- Forward
+  GND     |  |     |  |  +---- Engage (connected to GND = YES)
+    |  |  |  |  |  |  |  |
+  .-+--+--+--+--+--+--+--+-. 
+  | 8  7  6  5  4  3  2  1 |
+  |                       [|
+  | 9 10 11 12 13 14 15 16 |
+  `-+--+--+--+--+--+--+--+-'
+    |  |  |  |  |  |  |  |
+       |  |     |  |  |  Vcc
+      Motor     |  |  +------- Engage
+                |  +---------- Forward
+                +------------- Reverse
+</pre>
+
+<p>
+<b>Comments</b><br>
+(reply from Tilden) It is something special.  
+It involves minimality, expandability, elegance,
+and a horrible, dangerous violation of the original purposes of the chip.
+<p>
+It's a biomech beaut.  I think we should call it the Zoelen Bridge and,
+with permission, would like to enter it into the lexicon.
+<p>
+The problem with the Z-bridge is that it's standby power (10 - 40 mA for
+the F and S TTL series) is considerable for solar designs, so it restricts
+it primarily to battery powered robots.  However, it is highly likely that
+the more efficient 74ACT139 version of this chip can drive and withstand
+significantly higher inductive loads, and as the 139 is stackable and
+symettric, all input and output leads can be folded over from one side of
+the chip to the other to increase the power capacity.  This means the
+Z-bridge can be glued right on the motor itself with minimal modification,
+reducing lead losses and increasing design flexibility.
+<p>
+As well, the leftover outputs can be used to drive "motor-active" LEDs
+right on the chip without current drains on the MicroCore outputs, giving
+necessary process status during MicroCore convergence.
+<p>
+A futher advantage is that by using diodes from the four motor drive
+outputs with paralleled select inputs, permutations on enable states will
+give different current drive levels.  This means trivial and cheap
+digitally selectable speed control using as many stacked 139s as you want.
+<p>
+Inexpensive small motor drive with enable, short protection and cascadeable
+control in a commonly available 16DIP package.  Very nice indeed, and I
+can't believe I've been looking at it for years and never made the
+connection.
+<p>
+(later comments) I am pleased to announce that the 74ACT139 Zoelen bridge works 
+excellently as an all-in-one, foolproof H-bridge for driving up to 300mA 
+motors between 2.5 and 6volts.
+<p>
+A 47k pull-down resistor is recommended for all enables and A and B inputs
+as the ACT is a high input impedance device.  Current efficiency is not
+great, but more than adequate for battery powered designs.  Standby current
+(enables high) is less than a milliamp though, so don't count out solar
+operations if your capacitor is big enough to deliver the juice.
+<p>
+Diode assisance from one side to the other is limited as the 139 is not a
+tri-state device, however 20% power gains can be made with 4001 diodes from
+the (dis)abled side outputs to the enabled side inputs if the disabled side
+takes the negative diode rails.  More work will have to be done to see if
+cascaded 139s can give variable motor power.Anyway, it works, it's cheap, 
+CMOS compatable, and simple as hell.
+</blockquote>
+
+
+
+
+<br>
+<hr size="1">
+<br>
+
+<blockquote>
+<h3>Another H-Bridge Design</h3>
+
+
+<img src="images/H-bridge.gif">
+<p>
+
+If your motors don't need too much current, you might use a 
+transistor H driven by 74HC logic. Up to about 50mA motor current,
+the above circuit will drop less than 0.2V. The active base
+current (A or B low) is about 1.3mA, which a 74HC output will
+easily sink.
+<p>
+The circuit is known to give this performance with the BC-type
+transistors; the 2Ns are best guess at equivalents.
+
+
+<p>
+<i>from <a href="http://www.xs4all.nl/~sbolt/e-index.html">Steven Bolt</a>, <a href="mailto:mailto:sbolt@&#8230;">sbolt@&#8230;</a></i>
+</blockquote>
+
+<br>
+<hr size="1">
+<br>
+
+<blockquote>
+<h3>Yet Another H-Bridge Design</h3>
+
+
+<img src="images/H2-bridge.gif">
+<p>
+This circuit may be of interest, as it has no "0,0=smoke" mode
+of failure. When signal points A and B are equal (both 0 or both 1),
+no current flows. Only when they are unequal does the motor run
+forward or reverse. It has been tested up to 360mA motor current with
+no trouble (74HC outputs remaining at Vcc and gnd), using BC327 and
+BC337 transistors. Judging by the family data, 74HCT should give the
+same performance as 74HC in this case. The 2N2905 and 2N2219 look like
+good equivalents of the BC-types.
+<p>
+<i>from <a href="http://www.xs4all.nl/~sbolt/e-index.html">Steven Bolt</a>, <a href="mailto:mailto:sbolt@&#8230;">sbolt@&#8230;</a></i>
+</blockquote>
+
+
+<br>
+<hr size="1">
+<br>
+
+<a name="nitinol">
+<h2>[3] Nitinol Wire</h2>
+<blockquote>
+
+As for the &quot;Muscle Wire&quot; , it takes a considerable amount of
+current, and still-worser-yet it takes time to react. Both of these equate
+to too much energy to realize BEAM applications (humble opinion). It is
+really neat material, but has little published applications (probably due
+to the low efficiency, said to be 2% at best). 
+It draws too much current to be used on a mobile
+machine, at least if its solar powered. If you use solar power it would 
+be a <i>very</i> low-duty-cycle option.
+
+If you don't mind a tether (shudder) it's possible if you use a high
+current driver of some sort (like a 2N2222). Tilden has built a few (3, i think),
+Andrew Miller has built one. Others?
+
+</blockquote>
+
+<p>
+
+</BLOCKQUOTE>
+<!--------------------------- legal stuff ------------------------------->
+<center>
+<font size=2>
+<a href="legal.html">Copyleft</a> 1996-1998, 
+<a href="http://people.ne.mediaone.net/bushbo/">Brian O. Bush</a>
+</font>
+<BR>
+</center>
+<!-------------------------- end legal stuff ---------------------------->
+
+<HR size ="1">
+<font size = 2>
+<A HREF="http://people.ne.mediaone.net/bushbo/">Brian O. Bush</A> / 
+<A HREF="mailto:bushbo@&#8230;">bushbo@&#8230;</A> <br>
+<b>Updated: Apr. 18th, 1998</b></font> <br>
+<p>
+
+</BLOCKQUOTE>
+
+</BODY>
+</HTML>
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

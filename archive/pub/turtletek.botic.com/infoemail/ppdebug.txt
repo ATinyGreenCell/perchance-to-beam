@@ -1,0 +1,117 @@
+Subj:	 [beam] Photopopper Debug - step by step
+Date:	4/27/00 2:58:07 PM Central Daylight Time
+From:	wilf.rigter@... (Wilf Rigter)
+Reply-to:	beam@egroups.com
+To:	beam@egroups.com ('beam@egroups.com')
+
+Cap won't charge above .7V, so you likely swapped some of the photopopper
+2N3904/3906 connections but which ones?
+
+Assemble and check a beam circuit one step at a time to catch problems when
+they occur and make some notes as you go along to understand how circuit
+performance can be affected by each added part.  That way you will have a
+better idea how to fix or  fine tune the circuit.
+
+To assemble and test  a 1381 SE or photopopper SE circuit use the following
+steps:
+
+1. connect solar cell to the cap. Check voltage. Full voltage? Charge up
+time?
+- if no/slow charging or low voltage check polarity of cap.
+
+2. touch motor across a fully charged cap. Runs OK? How long? 
+- not/short running = motor is not efficient, cap is too small
+
+3. permanently connect the 2N3904 in series with the motor across the cap.
+Still charging ok?
+- cap not charging = connections/bad transistor  
+
+4. after step 3, with a charged cap, check the operation of the 2N3904 by
+touching the 3904 base to the collector with a small screwdriver, jumper
+wire, etc. Motor runs OK? How long?
+- motor not running = 2N3904 connections swapped, motor inefficient/motor
+current too high for 2N3904 try 2N2222
+
+5. permanently connect the 2.2K and 2N3906 transistor. Touch 3904 base and
+emitter together and release. Cap still charging ok? 
+- cap not charging = check 2.2K and 3906 connections.
+
+6. after step 5, with a fully charged cap, briefly touch 3904 base and
+collector together. Motor should run until cap is discharged.
+- motor not running = check 2.2K and 3906 connections.
+- motor runs for short time = increase 2.2K to 4.7K - longer run time? -
+increase to 10K - longer run time? keep best value.
+note - the SE can waste a lot of power (short motor run time) if the base
+currents are too high and the 2.2K controls the base current.
+
+Note - the 1381 SE circuit is also the basic circuit for the photopopper so
+both can be checked out the same way but step 7 applies primarily to the
+1381SE.
+
+7.connect 1381 per schematic - motor should pop when cap charges up and 1381
+is triggered - repeats at regular intervals.
+- cap won't charge = check 1381 connections
+- cap still won't charge = briefly touch 3904 base and emitter together -
+does it charge and pop only once? no = 1381 not resetting 
+- cap still won't charge = touch 3904 base and emitter together -does it
+charge now? yes = bad 1381
+- cap stays fully charged and no motor pop = check 1381 connections / 1381
+trigger voltage rating less than voltage on cap? yes=bad 1381
+- motor pops once and/or circuit squeals - try different light levels and/or
+adjust 2.2K resistor as in step 6
+
+If step 7 is complete and motor pops over a range of light levels,  then the
+1381 SE circuit  is ready to be connected to a solar roller, flag waver,
+etc. You can still try optimizing circuit performance by using a 10K pot
+instead of the 2.2K resistor and try small tweaks at different settings. For
+example, for a solar roller record the time to move 1M  then tweak and check
+again. Once the best time is achieved leave the pot setting or measure the
+pot value and replace with nearest standard fixed resistor. 
+
+Note - the 1381 SE design can be slightly modified to behave more like a
+photopopper and may give better performance by adding a PD (or green LED) in
+series with pin 2 of the 1381. This increases the trigger voltage especially
+in bright light when there is plenty of solar cell output. Using a green LED
+raises the trigger voltage even more and may require a  5V solar cell. 
+
+8. To complete the photopopper circuit assembly insert the PD in series with
+the 1381 pin 2. 
+
+use step 7 for debugging but also 
+
+When connected like step 7 works fine but with PD motor pops much slower =
+check that the PD is in the right way/solar cell may be too low voltage
+type. 
+
+9. add the 100K pot which should not affect the operation 
+
+10. The second side of the photopopper can now be assembled and checked out
+using step  2 - 8
+
+11. add connection to other side of the 100K pot - with popper PD facing a
+bright light source, tweak 100K pot until popper waddles in a straight line
+towards the light.
+- can't adjust pot enough to straighten out popper movement = mismatched PDs
+or 1381 types - swap and compare 
+
+congratulations - you have complete the assembly and step by step debugging
+along the way.  If you still have problems at least now you ask meaningful
+questions 
+
+Instead of:
+
+I assembled my photopopper and it doesn't work! What should I do? 
+
+Argh! You should have debugged it step by step!
+
+Then you can ask:
+
+I am at step 11 but the cap won't charge up what can I do to find the
+problem. 
+
+You're almost there! Just use the procedure in step 1, 5 or 7 to debug a cap
+that won't charge. 
+
+regards
+
+wilf

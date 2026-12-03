@@ -1,0 +1,260 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Hider - Motor Control</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Hider likes to bask in the light but is easily 
+    frightened. It will run and hide whenever it hears a loud noise.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <TABLE BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH="100%"><TR ALIGN="center">
+     <TD ALIGN="left" VALIGN="top" WIDTH="10%"></TD>
+     <TD ALIGN="left" VALIGN="top" WIDTH="80%">
+       <H2 ALIGN="center">Hider - Motor Control Circuit</H2>
+     </TD>
+     <TD ALIGN="right" VALIGN="top" WIDTH="10%">
+         <IMG SRC="m_hidr_x_logo.gif" ALIGN="center" WIDTH="75" HEIGHT="50" BORDER="0">
+     </TD>
+   </TR></TABLE>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [Motor]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+
+   <P>
+   Hider's motor control system has to meet all the motion requirements, be easy to 
+   control, and allow additional control options to be added in the future. The design 
+   calls for the ability to ...
+   <UL>
+     <LI>move forward quickly or slowly,
+     <LI>turn in an arc to either side while advancing, 
+     <LI>pivot left or right about its central axis, and
+     <LI>back away from an obstacle while pivoting about one wheel.
+   </UL>
+   One capability <EM>not</EM> called for in the original design was the ability to back 
+   up. Experience with Hider shows that backing straight away from an obstacle before 
+   turning is a more useful strategy. The control scheme makes it easy to add this 
+   capability later.
+   <P>
+   The basic design concept is to independently control the speed and direction of each 
+   motor. To simplify connections between the "spinal cord" and the motor control system, 
+   all the inputs have a default state (high or low) which defines the robot's "normal" or 
+   resting condition. All that is required to make the robot move is to change one 
+   or more of the input states. At rest ...
+   <UL>
+    <LI>The motors are off with both sets of inputs low (1 - 4).
+    <LI>The "turn" inputs are in a "straight ahead" condition with both inputs low (5 & 6).
+    <LI>The speed input is in the "slow" condition with the input high (7).
+   </UL>
+   These input states are maintained with pullup and pulldown resistors (some of these 
+   resistors are in the robot's "spinal cord" rather than in the driver circuit.) Higher 
+   level control circuits connect to the inputs through diodes, so any number of high 
+   level outputs can be attached directly to the motor control inputs.
+   <P>
+   Motor speed is controlled by rapidly switching the driver chips on and off using Pulse 
+   Width Modulation (PWM). An assymetrical bicore is connected to the enable pin for each 
+   set of motor drivers, causing the motors to switch on and off at 20 to 30 cycles per 
+   second. The proportion of "on" time determines how fast the motor runs. For the "fast" 
+   condition the bicore is locked into an "on" condition that leaves the driver chips 
+   enabled all the time.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_02-01.gif" ALIGN="center" WIDTH="580" HEIGHT="572" BORDER="1"
+         HSPACE="10" ALT="Hider's motor driver control circuit.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+   <H4>Direction</H4>
+
+   The circuit diagram above shows two identical motor driver circuits, one at the top 
+   of the figure and one at the bottom. For each driver the four inverters in one bank are 
+   ganged together in parallel to drive one motor input. The four inverters in the 
+   second bank drive the other input of the same motor. To make the right motor rotate in 
+   one direction, <EM>one</EM> of its inputs is pulled high. To make it rotate in the 
+   opposite direction, the <EM>other</EM> input is pulled high. Accidentally pulling 
+   both inputs high simply stops the motor. <EM>Caution: this system is safe to use with  
+   74AC240 drivers as shown but it will destroy most of the popular H-bridge 
+   designs. If you want to use H-bridges for motor drivers take a look at the driver 
+   section of the <A HREF="m_hidr_09.html#driver">Update page</A>.</EM>
+   <P>
+   Hider needs two driver chips per motor to operate on carpet. When these chips are loaded 
+   above half their rated current, the output voltage drops by up to 15% which can make 
+   even a good motor become sluggish. It's easy to physically stack the chips, one on top 
+   of the other with their corresonding pins in contact.
+
+   <P>
+   <H4>Speed Control</H4>
+
+   Motor speed control is provided by sending PWM signals to one enable line on each 
+   chip. In normal (slow) operation ... 
+   <UL>
+    <LI>Input (7) is high.
+    <LI>Inv1 and Inv2 have low outputs.
+    <LI>Both bicores operate and pulse the driver chip enable lines.
+   </UL>
+   The motor speed is set by changing the relative delays of the two Nv neurons that make 
+   up each bicore. The delay caused by resistor R2 sets the motor "on" time, while the 
+   delay caused by variable resistor R3 sets the motor "off" time. Motor speed is 
+   determined by the ratio R2/(R2+R3). In Hider, R2 is fixed at 100k and R3 consists of 
+   a 47k resistor in series with a 100k trimpot. This lets me adjust the slow speed setting 
+   between 40% and 68% "on" time which suits Hider's motors perfectly. The frequency of 
+   the pulses can be changed by replacing the 0.22 uF capacitors with different values. 
+   You may find that running the bicores faster will cause an audible whine in your motors.
+   <P>
+   For fast operation ... 
+   <UL>
+    <LI>Input (7) is low.
+    <LI>Inv1 and Inv2 have high outputs.
+    <LI>Nv3 and Nv5 are forced into a "low output" condition.
+    <LI>Nv4 and Nv6 remain in a high output condition, thus locking up the 
+        two bicores.
+    <LI>The low outputs at Nv3 and Nv5 pull the chip enable lines low, causing 
+        the drivers to remain on all the time.
+   </UL>
+
+   <P>
+   <H4>Turning</H4>
+
+   Inputs (5) and (6) cause the robot to turn by running one motor at full speed and the 
+   other one at reduced speed. Normally both inputs (5) and (6) are low and have 
+   no effect on the circuits due to diodes D1 and D2.
+   <P>
+   To turn to the right ... 
+   <UL>
+     <LI>Input (5) is set high.
+     <LI>This forces the <EM>output</EM> of Inv1 low regardless of what state input (7) is in.
+         <EM>Note: Resistor R1 prevents a short circuit if (5) is high and (7) is low.</EM>
+     <LI>With Inv1 low the upper bicore runs at reduced speed.
+     <LI>Nv5 is forced into a high condition through diode D2, locking the lower bicore
+         into the full speed condition.
+     <LI>The combined effect is to run the right motor to run at reduced speed and the 
+         left motor to run at full speed, causing the robot to turn in an arc to the right.
+   </UL>
+   <P>
+   Pulling input (6) high instead produces a mirror image of this sequence, causing a left 
+   turn. Inputs (5) and (6) always override the setting of input (7), so pulling either one 
+   high will <EM>always</EM> cause the robot to turn. If <EM>both</EM> inputs are set 
+   pulled high at once, both motors run at high speed and there is no steering control. 
+   This is an "illegal" condition but it does not harm the circuit.
+
+   <P>
+   <H4>Circuit Board and Motors</H4>
+
+     <P>
+     <IMG SRC="m_hidr_x_02-02.jpg" ALIGN="left" WIDTH="303" HEIGHT="382" BORDER="1"
+         HSPACE="10" ALT="Hider's motor driver circuit board.">
+
+     This is Hider's motor driver board. The yellow and red connectors at the left are 
+     the outputs to the motors. Between them is the 74HC14 chip for the two bicores and 
+     the turn control inverters. Two of the bicore caps are at either end of the IC and 
+     the other two are underneath the circuit board. On the bottom right are the bicore 
+     adjusting trimpots (blue). These are mounted sideways on the edge of the board so 
+     other circuit boards can be stacked above this one.
+     <P>
+     The long IC's are 74AC240's used as driver chips. It's not obvious, but there are 
+     two IC's on each side, stacked one on top of the other. The white connectors 
+     along the right are the inputs; bicore control lines (3 pins), power supply (2 pins) 
+     and motor direction lines (4 pins). The circuit board is a Radio Shack general 
+     purpose IC board (# 276-150) Underneath the board there are three 0.1 uF bypass caps 
+     connected across the supply lines near each IC chip. These are essential in this 
+     circuit for reliable control.
+   <BR CLEAR="left">
+
+     <P>
+     <IMG SRC="m_hidr_x_02-03.jpg" ALIGN="left" WIDTH="303" HEIGHT="416" BORDER="1"
+         HSPACE="10" ALT="Hider's motors.">
+
+     The motor arrangement is shown here in detail. The fixed axle is a hardened, precision 
+     ground guide salvaged from a hard drive mechanism. It's clamped securely in a pair of 
+     bushings mounted in the aluminum frame (also salvaged from a hard drive). The motors 
+     are mounted, one on either side of the robot (the ends of the gear hubs are just 
+     visible.) It's difficult to make out in the photo, but a small piece of black eletrical 
+     tape is fastened inside the frame at the end of each motor. This eliminates any chance 
+     of a motor lead short circuiting to the frame when the robot is being assembled.
+     <P>
+     The red and yellow connectors plug into the corresponding connectors on the driver 
+     board. All the connectors used in the robot were salvaged from a very old VCR unit. 
+     The different colours are helpful in keeping track of connections when the robot 
+     is being re-assembled after alterations and adjustments.
+     <BR CLEAR="left">
+
+   <P>
+   <H4>Summary</H4>
+
+   This is a two motor, dual speed reversing control circuit. You don't have to use it 
+   with a rolling robot -- it will control a two-motor walker just as well. You can 
+   increase its load capacity by stacking additional driver chips on top of the 
+   existing ones (I've seen them 4 high). If you want more than two speeds, you can also 
+   introduce circuitry to change the value of resistors R3 to alter the motor 
+   "on" ratio. In short, it's an excellent circuit for a very versatile robotic 
+    platform.
+
+   <P>
+   <DIV ALIGN="right">
+    <A HREF="m_hidr_01.html">[&lt;= Prev]</A>
+    <A HREF="m_hidr_03.html">[Next =&gt;]</A>
+   </DIV>
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [Motor]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 - 2003 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2003-11-22.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

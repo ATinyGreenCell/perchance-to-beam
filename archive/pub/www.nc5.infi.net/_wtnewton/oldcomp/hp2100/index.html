@@ -1,0 +1,982 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+   <TITLE></TITLE>
+   <META NAME="GENERATOR" CONTENT="Mozilla/3.04Gold (Win95; I) [Netscape]">
+</HEAD>
+<BODY>
+
+<H1>HP-IPL/OS</H1>
+
+<H2>An Operating System for the HP21xx MiniComputer</H2>
+
+<P>Invented by Bob Shannon<BR>
+Implemented by Bob Shannon and Terry Newton<BR>
+Web-page by Terry Newton</P>
+
+<P><B>Contents...</B></P>
+
+<UL>
+<LI><A HREF="#distro">Current Distribution</A> </LI>
+
+<LI><A HREF="#intro">Introduction</A> </LI>
+
+<LI><A HREF="#running">Running HP-IPL/OS</A> </LI>
+
+<UL>
+<LI><A HREF="#ptremu">Paper Tape Reader Emulator</A> </LI>
+</UL>
+
+<LI><A HREF="#concepts">HP-IPL/OS Concepts</A> </LI>
+
+<LI><A HREF="#auto">Auto-Execute Words</A> </LI>
+
+<LI><A HREF="#console">Console vs. DEFINE</A> </LI>
+
+<LI><A HREF="#redirection">I/O Redirection</A> </LI>
+
+<LI><A HREF="#writing">Writing HP-IPL/OS Programs</A> </LI>
+
+<UL>
+<LI><A HREF="#memref">Manipulating Stacks and Memory</A> </LI>
+
+<LI><A HREF="#vars">Variables and Constants</A> </LI>
+
+<LI><A HREF="#calc">Calculations</A> </LI>
+
+<LI><A HREF="#flow">Flow Control</A> </LI>
+
+<LI><A HREF="#strings">String Manipulation</A> </LI>
+
+<LI><A HREF="#io">Input and Output</A> </LI>
+
+<LI><A HREF="#env">Environment Control</A> </LI>
+</UL>
+
+<LI><A HREF="#create">CREATE</A> </LI>
+</UL>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P><A NAME="distro"></A><B>Current Distribution Version 0.56</B></P>
+
+<UL>
+<LI>Download <A HREF="hpos_src.zip">hpos_src.zip</A> &middot; source, listings,
+binaries and ipl files, see <A HREF="info_src.txt">info_src.txt</A> &middot;
+6/29/03</LI>
+
+<LI>Download <A HREF="hpos_abs.zip">hpos_abs.zip</A> &middot; various HP-IPL/OS
+builds, see <A HREF="info_abs.txt">info_abs.txt</A> &middot; 7/1/03</LI>
+
+<LI>Download <A HREF="hp_sim.zip">hp_sim.zip</A> &middot; HP-IPL/OS SIMH
+magtape simulation, see <A HREF="info_sim.txt">info_sim.txt</A> &middot;
+7/1/03</LI>
+
+<LI>Download <A HREF="hp_utils.zip">hp_utils.zip</A> &middot; HPASM, batches,
+dos utilities, see <A HREF="info_utl.txt">info_utl.txt</A> &middot; 12/4/02</LI>
+
+<LI>Download <A HREF="hpos_4k.zip">hpos_4k.zip</A> &middot; 4K build derived
+from version 0.34 with source &middot; 10/10/02</LI>
+
+<LI><A HREF="summary.txt">Summary of definitions and memory locations</A>
+</LI>
+
+<LI><A HREF="disk.txt">Experimental Disk Support</A> </LI>
+
+<LI><A HREF="changes.txt">HP-IPL/OS change log</A> </LI>
+</UL>
+
+<P><B>Browse HP-IPL/OS IPL code...</B> </P>
+
+<UL>
+<LI><A HREF="internal.txt">Internal definitions</A> &middot; configurator
+and stock definitions</LI>
+
+<LI><A HREF="extra.txt">Extra definitions</A> &middot; for 16K and 32K
+builds &middot; <A HREF="8kextra.txt">Extras for 8K</A> </LI>
+
+<LI><A HREF="oct14.txt">Octapus for 8K</A> <A HREF="oct34.txt">16K</A>
+and <A HREF="oct70.txt">32K</A> builds</LI>
+
+<LI><A HREF="create.txt">CREATE</A> &middot; low-level definition assembler
+with extended instructions</LI>
+
+<LI><A HREF="dms.txt">DMS support</A> &middot; for HP1000-series machines,
+provides access to mapped memory</LI>
+
+<LI><A HREF="baci.txt">BACI support</A> &middot; supports BACI serial terminal
+in slot 22</LI>
+
+<LI><A HREF="magtape.txt">Mag-Tape support</A> &middot; for 13181 controller
+in slots 14/15</LI>
+
+<LI><A HREF="mtextra.txt">Mag-Tape extras</A> &middot; MTDIR MTLOAD and
+other mag-tape file definitions &middot; <A HREF="mtboot_hpa.txt">MTBOOT
+assembly</A> </LI>
+
+<LI><A HREF="mtbackup.txt">MT Backup and Restore</A> &middot; saves and
+restores MT volume to/from SIMH file</LI>
+
+<LI><A HREF="tbg.txt">Time Base Generator support</A> &middot; configured
+for slot 10</LI>
+
+<LI><A HREF="debug.txt">DEBUG</A> &middot; threaded-code debugger</LI>
+
+<LI><A HREF="xydisp.txt">XYDISP</A> &middot; dma-based +XYDISPLAY and plot/draw
+definitions, slot 20</LI>
+
+<LI><A HREF="bacisave.txt">BACISAVE</A> &middot; definitions that save
+the display list, definitions and system to baci</LI>
+
+<LI><A HREF="mkhpasm.txt">MKHPASM</A> &middot; converts IPL definitions
+into HPASM&nbsp;code</LI>
+
+<LI><A HREF="cylons.txt">CYLONS</A> &middot; simulates the Night-Rider
+effect on the SR display</LI>
+
+<LI><A HREF="1dca.txt">1DCA</A> &middot; a 1D automata that flashes the
+SR&nbsp;display</LI>
+
+<LI><A HREF="games.txt">GAMES</A> &middot; various demo programs (the early
+stuff)</LI>
+
+<LI><A HREF="maze.txt">MAZE</A> &middot; 64 rooms containing food, protection,
+teleporters and monsters</LI>
+
+<LI><A HREF="dms_stat.txt">DMS_STAT</A> &middot; reports DMS status</LI>
+
+<LI><A HREF="ide.txt">IDE</A> &middot; drivers for Bob's IDE interface
+in slot 23 &middot; <A HREF="ideboot_hpa.txt">bootrom</A> and <A HREF="idebin_hpa.txt">bin-load</A>
+assembly</LI>
+
+<LI><A HREF="7900.txt">7900</A> &middot; drivers for 13210/7900 in slots
+16/17 &middot; <A HREF="boothpos_hpa.txt">bootext</A>, <A HREF="7900_m_hpa.txt">bootrom</A>
+and <A HREF="loadbin_hpa.txt">bin-load</A> assembly</LI>
+
+<LI><A HREF="disk_ipl.txt">DISK</A> &middot; virtual low-level block disk
+commands</LI>
+
+<LI><A HREF="csboot.txt">CSBOOT</A> &middot; boots a CS/80 drive (untested)
+&middot; <A HREF="csboot_hpa.txt">bootrom</A> assembly</LI>
+
+<LI><A HREF="dos.txt">DOS</A> &middot; an unfinished disk operating system...</LI>
+</UL>
+
+<P><B>Web links...</B></P>
+
+<UL>
+<LI><A HREF="http://simh.trailing-edge.com/">The Computer History Simulation
+Project</A> &middot; C source for the SIMH simulators, historic software</LI>
+
+<LI><A HREF="http://oscar.taurus.com/~jeff/2100/index.html">The HP2100
+Archives</A> &middot; C source for HPASM, HP21xx docs and software</LI>
+
+<LI><A HREF="http://www.spies.com/~aek/orphanage.html">The Mini-Computer
+Orphanage</A> &middot; includes an <A HREF="http://www.spies.com/~aek/pdf/hp/">extensive
+HP21MX doc section</A> </LI>
+
+<LI><A HREF="http://www.classiccmp.org/">Classic Computing</A> &middot;
+mail archives, docs, stuff under /HP/</LI>
+</UL>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P><IMG SRC="file:///C|/sim/BIN/hp2100/HpOsPage/hpos1.gif" HSPACE=20 VSPACE=10 HEIGHT=335 WIDTH=504></P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P><B>Notes, News and Other Stuff...</B></P>
+
+<P>6/29/03, 7/1/03 - added experimental disk support for IDE and 7900 drives
+and what I have of my dos code. Lately I've been slammed with other projects
+and haven't had time to complete my dos, sorry... (writing dos code from
+scratch is not exactly easy...) but for now everything is in place to write
+drive-independent disk code and more disk drivers. I'll work on it when
+I get a chance, or perhaps take a step back and come up with a leaner not-so-ambitious
+dos, perhaps without subdirectories or fat bits (but could squeeze work
+without an allocation bitmap?) ... or perhaps not, sounds limiting. Open
+to ideas... if anyone wants to pick up the ball we need a dos that can
+import, export, copy, delete, ipl-load and show files, list a file directory
+and load binary overlays and system files. Bonus points for MS-based stream
+operations to and from files.</P>
+
+<P>3/16/03 - Version 0.56 - Finally the clock doesn't freeze! The trick
+is to CLF 6 (or 7) after using dma (magtape, xy etc). Modified MTREAD,
+MTWRITE and -XYDISPLAY accordingly. Also tightened up IRQ's by adding a
+global interrupt enable (now things like PTIME don't restart interrupts
+when they're supposed to be off) and adding IRQ handlers to locations 4
+to 27. SYSGEN/SYSALL/MTGEN&nbsp;modified accordingly. Worked on lots of
+other stuff along the way.</P>
+
+<P>Next in line is a better way to spawn copies of the system. Presently
+there is only &quot;user mode&quot;, basically copying HP-IPL/OS to the
+alternate map and running it there. This works barely, you have no interrupts,
+(practically) no dms, no dma, forget magtape. I had devised a workaround
+that allowed magtape but it involved trashing the system memory and wasn't
+received very well &lt;g&gt; so back to the old way with tweeks like a
+# prompt when running in the crippled user mode. You can GOUSER, do stuff
+like test definitions then either GOSYSTEM to copy the present system back
+to the system map (and enable autostarting since gouser disables it), or
+2 SJUMP to return to the previous unaltered copy in the system map. Beware
+jumping back to user space without copying first, you can -IRQ 2 UJUMP
+if you've done nothing to disturb the alt map but MT and other operations
+use the alt map as a big data array.</P>
+
+<P>A better way would be arranging so that copies run in (their own copy
+of) the system map, using the same alternate map. A minimum of 128K would
+be needed but would allow the master system and other copies to co-exist
+without stepping on each other's code. Additional sessions would be fully
+capable, dms/dma/mt and everything. Working on it...</P>
+
+<P>12/6/02 - Fixed &quot;forward&quot; function of MTSHOW, side effect
+of fixing MSUSER. Fixed 1DCA, actually didn't change any code just turned
+around the default rule.. for some reason I had it backwards. The setup
+program 1DSU underwent radical changes to make more interactive, now has
+a show function that displays the automaton in text form. Not very fast
+when running thru 2400.. BACICON to the 9600.. oh yea much better. -XYDISPLAY
+is still broken, maybe this weekend...</P>
+
+<P>12/4/02 - Minor fixes for D2MT, MTDIR and MTRESTORE.</P>
+
+<P>12/1/02 - Got rid of the hacks to keep MS under control, now the kernal
+simply defaults to paper-tape on startup or if an error occurs. This is
+not a limitation, you are perfectly free to define an auto-starting definition
+that sets MS&nbsp;to anything you want. A major change from previous versions
+is IPL files (at least any likely to be loaded from magtape) should end
+with CONSOLE, which does &lt;&gt;CON&nbsp;MSPAPER to cancel redirected
+loads from memory. If an old IPL&nbsp;is loaded from magtape nothing drastic
+will happen but you might load or sysall and find that nothing happens..
+a restart should put things back to normal. A relief - MSUSER now uses
+a UPTR variable rather than leaving the pointer on the stack.</P>
+
+<P>11/25/02 - <A HREF="mtbackup.txt">Magtape Backup and Restore definitions</A>
+- MTBACKUP copies the entire (logical) tape volume to MS output (PTP or
+BACI) for saving to a SIMH-compatible magtape file, MTRESTORE copies a
+magtape file (say the tape0.tap file from the sim below) from MS input
+(PTR or BACI) to a new magtape volume. To use backup on real hardware it
+needs a functional streaming output device, a PTP emulator or MSBACI with
+an appropriate serial capture program that won't garble the data. Beware
+of terminal capture.. might work might not. I've had good luck capturing
+binary with my VB HpLoader program. The real reason I wrote the backup
+program was to compact SIMH magtape files, they grow but don't shrink.</P>
+
+<P>[deleted things to do... did all of them except for fixing -XYDISPLAY]</P>
+
+<P>The XYDISP package is still a &quot;work in progress&quot; but lately
+it has been working &quot;good enough&quot;. Officially the 12555 XY display
+card is for M-series only, the work-around for E/F machines is to add 2
+entries to the display list for each pixel plotted. The high level commands
+like PLOT DRAW and $XYPRINT etc should work the same either way, for now
+it's double plots. Change @DLI and @DLD to 1 if you have an M-series machine,
+default is 2 for double. To get a bigger display list set @DLBASE to the
+start of blocks: @DLBASE @BLK GET&nbsp;PUT but be careful, only checks
+to see if &gt;32K so can overwrite octapus and anything else living in
+high memory. Known issue: +XYDISPLAY slows the computer and stops the TBG
+clock when the display list is very short (less than 10 entries or so),
+even after -XYDISPLAY. Once something is written to the XY display things
+go back to normal. Once you display something it's best to keep displaying
+something, use DLRESET only before writing something else.</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P><A NAME="intro"></A><B>Introduction</B></P>
+
+<P>Around the beginning of 2002 I became interested in the HP2100-series
+of mini-computers. It started when I ran into a program called SIMH by
+Bob Supnik that simulated a number of vintage computers, including the
+PDP-8 which facinated me along with a terse multi-user DOS called TSS/8.
+I knew Bob Shannon owned HP mini-computers, also simulated by SIMH so I
+proposed writing a DOS for it too, since at the time about all I could
+do with it was run HPBASIC. Bob fired back with this idea of his called
+&quot;HP-IPL/OS&quot;, which stands for Hewlett Packard Interpretive Programming
+Language / Operating System. Its philosophy is summarized in this excerpt
+from a Jan. 31, 2002 email from Bob...</P>
+
+<UL>
+<PRE>There can be no argument that a Forth system is the fastest, easiest
+way to bootstrap a machine with only an assembler to work with. It's
+also by far the most code-efficient approach.
+
+But the problem is, Forth is ugly and nasty to my eye. Something much
+nicer can be developed using the same structure and methods, and this
+will give the HP collector something useful to get whatever configuration
+they might have up and running quickly.
+
+Please remember, I don't want to implement Forth itself. I want to build
+something that works the same way, but is easier to use.</PRE>
+</UL>
+
+<P>I've been working on HP-IPL/OS since then, taking rough code and ideas
+and making them work. Seven months later I still don't have the DOS I originally
+wanted, but at least I'm closer to being able to implement it. What we
+do have now is a threaded language/operating system that is programmable
+both in high-level &quot;IPL&quot; and in HP assembly that can be used
+to implement a wide range of algorithms and applications for the HP mini-computer.</P>
+
+<P><A NAME="running"></A><B>Running HP-IPL/OS</B></P>
+
+<P>HP-IPL/OS is set up to use the following default slot assignments...</P>
+
+<P>The TBG board in slot 10 (hard-coded/optional)<BR>
+The TTY console board in slot 11<BR>
+The paper tape reader board in slot 12<BR>
+The paper tape punch board in slot 13<BR>
+The 13181 mag-tape boards in slots 14 and 15 (hard-coded)<BR>
+The dual XY (scope-driver) board in slot 20 (hard-coded/optional)<BR>
+The HPIB interface board in slot 21 (not used yet)<BR>
+The BACI interface board in slot 22</P>
+
+<P>(hard-coded) - slots are hard-coded in the HPASM source code<BR>
+(hard-coded/optional) - slots are hard-coded in optional &quot;IPL&quot;
+packages<BR>
+unused slots up to the last installed board should contain jumper-boards.</P>
+
+<P>Before running, if TTY is not on 11 then load location 355 octal with
+the TTY channel number. If using a 16K or 32K build you can use CONFIG
+to change the reader and punch channels, for the base 8K build poke location
+356 with the punch channel and location 357 with the reader channel before
+running HP-IPL/OS.</P>
+
+<P>Run from location 2 to start HP-IPL/OS.</P>
+
+<P>Booting on real hardware, assuming slot assignments have been resolved...</P>
+
+<P>Get your paper-tape reader emulator ready with the build you wish to
+boot<BR>
+Select S register, make 001200 octal, with the 12 being your PTR slot.
+Store.<BR>
+Preset. IBL. Preset. Run - the PTR emulator should start sending the file.<BR>
+After loading, the bottom 6 bits will remain lit on the front panel if
+the load was good.<BR>
+If successful, select P, clear display, set bit 1 (location 2), store,
+preset, run.</P>
+
+<P>You should get the ? prompt. Load in desired options and applications
+by attaching to the paper-tape reader and entering &lt;PTR or &lt;MS at
+the ? prompt.</P>
+
+<P>System generation using real hardware...</P>
+
+<P>If you're lucky enough to have a 13181/7970 mag-tape setup you can use
+the MTGEN word to create new boot files. I've captured bootable files using
+the BACI interface and a Visual Basic program that captures serial data
+to a file. I was not able to get reliable results by using Hyper-Terminal's
+capture option, your results may vary. It is so much easier to create new
+builds using SIMH that I haven't had a great need (yet) to generate builds
+from real hardware so I haven't pursued beyond verifying it was at least
+possible.</P>
+
+<P>Booting and System Generation using the Simulator... (12/4/02)</P>
+
+<P>The simulator package is now magtape-based, rather than the previous
+collection of scripts and batches. Creating custom DMS/magtape builds is
+easy, MTDIR and file# MTLOAD the options you want, then press F11 in the
+sim window and enter: attach ptp WhateverNameYouWant.abs [cr] run 2 [cr]
+then in HP-IPL/OS enter SYSALL to write out the build. Rebuilding from
+scratch is a bit more complicated but goes something like...</P>
+
+<UL>
+<PRE>F11 to get the sim prompt
+sim&gt; load hpiplos1.out
+sim&gt; attach ptr extra.ipl
+sim&gt; run 2
+[HP-IPL/OS]
+? &lt;MS
+[select configurator option 4]
+? [press F11]
+sim&gt; attach ptr oct70.ipl
+sim&gt; run 2
+[HP-IPL/OS]
+? LOAD
+Loading etc
+? [press F11]
+sim&gt; [etc until all IPL's have been loaded]
+sim&gt; attach ptp SaveFilename.abs
+sim&gt; run 2
+[HP-IPL/OS]
+? SYSALL
+WRITING COMBINED BINARY...</PRE>
+</UL>
+
+<P><A NAME="ptremu"></A><B>Paper Tape Reader Emulator</B></P>
+
+<P>To get software into my HP2113 I use a little black box that Bob Shannon
+constructed for me. I will try to obtain plans and code for it so that
+I can get it on-line. The device contains a PIC (microcontroller) that
+interfaces between the HP's paper tape reader interface to a serial port
+on the PC, and uses a very simple handshake method for transfering data:
+when the HP is ready to receive a byte it sends a &quot;!&quot; character
+to the PC (byte 33 decimal), waits for the PC to respond then sends the
+received byte to the paper tape reader interface. Bob uses a custom-written
+Visual Basic program called &quot;Virtual Tape&quot; to send program files
+to his PTR emulator (which is different than mine, his includes rom sockets
+for quick booting), I use my own <A HREF="hpldr.frm.txt">home-made VB solution</A>
+but unfortunately my entry-level VB compiler doesn't support the serial
+port so I had to use a work-around called <A HREF="http://ourworld.compuserve.com/homepages/richard_grier/xmcomm.htm">XMCOMM</A>.</P>
+
+<P><A NAME="concepts"></A><B>HP-IPL/OS Concepts</B></P>
+
+<P>HP-IPL/OS implements an indirect-threaded interpreter engine with five
+stacks, the System stack which is used for general storage and passing
+parameters, a Return stack used to hold return addresses and loop points,
+the X stack for passing string data, and Y and Z stacks to assist with
+string manipulation and general data storage. In addition to stacks, HP-IPL/OS
+programs can use any unused area of memory for data storage, or use &quot;blocks&quot;
+of memory which can be allocated in 1K-word increments. HP-IPL/OS' &quot;instruction&quot;
+pointer is called the Word Address, or WA. Word as in a word like NOT or
+XOR to execute, not to be confused with a 16-bit word. The contents of
+the location addressed by WA is called the Code Address and points to machine
+code to execute. After executing the machine code normally exits by jumping
+to a routine called NEXT, which increments WA and interprets the next instruction.
+If the CA points to a routine called ENSEC, or Enter Secondary, the next
+WA in the &quot;thread&quot; is saved on the return stack, and CA is pointed
+to the location following ENSEC. Execution follows the new thread until
+the CA for RTSEC, or Return from Secondary, is encountered, then the previous
+thread's WA is popped and execution resumes at the location following the
+call to the secondary word.</P>
+
+<P>New words can be defined by combining existing words, in this way a
+complex language can be devised from primitive low-level words. To express
+literal data, special CA's that push integers and strings are used, these
+parse the data and advance WA&nbsp;(or the input buffer pointer in the
+case of console entry) past the data. This is handled automatically, you
+just enter the number to push it to the S (system) stack, or a string surrounded
+by quote marks to push it to the X stack.</P>
+
+<P>Simple examples... (PNUM is a definition that pops the S stack and prints
+the number, ? is the HP-IPL/OS prompt)</P>
+
+<PRE>? 2 2 ADD 3 SUB PNUM
+000001
+? 5 5 MUL PNUM
+000031           (default is octal numbers, 31 octal = 25 decimal)
+? DEFINE HELLO   (prompt will change to &gt;)
+&gt; &quot;Hello World!&quot; $PRINT END
+? HELLO
+Hello World!
+? DEFINE HELLOS
+&gt; 1 3 +DO HELLO +LOOP END
+? HELLOS
+Hello World!Hello World!Hello World!
+?</PRE>
+
+<P>Now for a shocker...</P>
+
+<PRE>? WORDS
+DO LOOP +DO INDEx +LOOx IFNZ IFZ IF&lt;0 ENDIx ELSE UNTIx WHILx CASE = &lt; &gt; &lt;=
+&gt;= &lt;&gt; DEFAxxx ENDCxxx EXECxxx AND OR XOR ADD SUB INC DEC NOT 2CPL DUP DROP
+OVER ROT SWAP GET PUT PNUM CRLF DECIxxx OCTAx BINAxx RADIx SP&gt;S SB&gt;S XP&gt;S
+XB&gt;S YP&gt;S YB&gt;S ZP&gt;S ZB&gt;S END DEFIxx DMPS S&gt;SR SR&gt;S PCHR PWRD $PRIxx S&gt;X X&gt;S
+S&gt;Y Y&gt;S S&gt;Z Z&gt;S MUL DIV ASL ASR ROL ROR PNExx RUN X&gt;&gt;Y X&gt;&gt;Z Y&gt;&gt;X Z&gt;&gt;X $SWAx
+$CPY $DUP $DROx $LEN $ADR $XTExx $PUT $GET $CRExxx CHRIx RND RESTxxx $STR
+$HEAx $APPxxx $TAIx $IN $CAT $VAL &lt;&gt;COx &gt;PTP &lt;PTR MSBOxx MSBIx MSWOxx MSWIx
+MS$Oxx MS$Ix MSCRxx PTZExx EOD CONFxx MSPAxxx INBLxxx OUTBxxxx GETIx SETIx
+GETOx SETOx &gt;MS &lt;MS BACI MSBAxx &lt;BACx &gt;BACx MTRExx MTWRxxx GAP GAPMxxx
+MTINxx FS1R BS1R FS1F BS1F RWLP RWOL MTSTxxxx DEBUx TOKEx SDIC #0 #1 @TL
+@TB1 @TB2 @ANVxx @ENSxx @CLH @LITxxxx @STRxxx @RTSxx @DIC @USR @BLK @END
+@DIPxx HEADxxx PDEF EXPLxxx ADDCxxx ADDHxxxxx ADDHxxxxxx FIXLxxxx ADDMxxxx
+VARIxxxx CONSxxxx ABSOxx SYSGxx SYSAxx OCTAxxx ODHExx ODSExxx DUMP MARKxxx
+GLOBxx SETCxx FORGxx ERASx ZEROxxxxx CONSxxx FETCx STASx WORDx ALLOxxxx
+BPUT BGET HIDExxxx RENAxx DELExx MTWAxx ?MTExxxx EOF RECOxxx FILEx MTSCxx
+MTGEx DMS -DMS SDMA UDMA UJUMx SJUMx SPAGx C&gt;ACxxx A&gt;CCxxx USPAxx DMSTxxxx
+BACIxxx TTYCxx ABSLxxx MSUSxx MS_Sxxx MS_Rxxxxxx $DEFxxx WHERxxx VERSxxx
+UNDExxxx CREAxx !IRQ -IRQ +AUTx -AUTx +ADB -ADB +TBG -TBG &gt;TBG TBGZxxx
+!100xx T&gt;&gt;S TIMExxx PTIMx HELLx HELLxx
+EOD=026547 FREE=021230
+?</PRE>
+
+<P>WORDS displays the machine names of all the words in the &quot;dictionary&quot;,
+or collection of words that can be executed or used to define new words.
+At the end is the HELLO and HELLOS definitions, or at least what HP-IPL/OS
+calls them. Only the first four characters and the length of a definition's
+name are significant, in listings the unknown characters are indicated
+by the xxx markings. By doing it this way, HP-IPL/OS needs only three 16
+bit words to store the name of any definition no matter how long its length
+is, and dictionary search and manipulation code is greatly simplified.
+Be careful when choosing names, TEMP1 and TEMP2 are both TEMPx to HP-IPL/OS.
+This does not mean you can't have long readable names, just avoid names
+of the same length with the same 1st four characters, and keep your source
+code.</P>
+
+<P>You can list high-level words (defined using existing words) using the
+console command EXPLAIN DefName. Word names with lengths greater than 4
+will be printed using the same 1ST4xxx encoding used by WORDS. Definitions
+are not stored in text form, rather they are compiled as entered and decompiled
+when listed by EXPLAIN. You cannot edit dictionary definitions, that would
+be like trying to edit Pascal's P-code. Rather you should retain your human-readable
+source code and edit that, then reload it back into the HP-IPL/OS dictionary
+to effect changes. Multiple copies of definitions are allowed, when defining
+new definitions if multiple copies are present, the last one will be used.
+However any definitions using the previous copy will not be changed, it
+will still contain a call to the original. To effect a global definition
+change (like fixing bugs in an existing definition already being used)
+the definition must be fixed at the HPASM assembly source level. Most of
+the later high-level definitions were written in high-level form, when
+making changes to these I use the MKHPASM.IPL application to output HPASM
+source which I paste over the existing definition (along with any required
+editing fixes, MKHPASM is a great help but isn't perfect) then reassemble
+HP-IPL/OS.</P>
+
+<P>Several console commands are available to assist in dictionary maintenence.
+RENAME DefName NewName does as expected, DELETE DefName renames a definition
+to &quot; &quot;, not a true delete but avoids confusion when developing.
+HIDEDUPS DefName performs this function after new definitions with the
+same name have been entered, all duplicates will be renamed to a single
+space. With both of these there will still be artifacts (extra spaces)
+in the WORDS display to let you know the dictionary contains wasted space.
+If you decide you liked the original better you can UNDELETE to search
+for and give a name to deleted definitions. You can truly delete definitions
+from the end of the dictionary using FORGET [DefName]. If no parameter
+is specified the last definition is removed from the dictionary after confirming.
+If a name is specified, that and everything after it will be removed. You
+cannot forget base definitions that exist in the HPASM assembly source,
+however you can hide them using delete or hidedups. To erase all user-entered
+definitions (anything not in the HPASM) use the ERASE command.</P>
+
+<P><A NAME="auto"></A><B>Auto-Execute Words</B></P>
+
+<P>Any definition (word) whose name begins with the &quot;!&quot; character
+will auto-execute whenever HP-IPL/OS restarts for any reason. This is a
+relatively new feature and still subject to change - presently loading
+177777 into SR before running HP-IPL/OS will disable auto-start. While
+running you can turn auto-execution on and off using +AUTO and -AUTO. If
+you want autostarting to occur only once in a session no matter how many
+restarts, simply define something like...</P>
+
+<P>DEFINE !NOAUTO<BR>
+-AUTO END</P>
+
+<P>... then regenerate the system using SYSALL or whatever method you employ.
+When the new system boots, all the words beginning with ! will execute
+including !NOAUTO which turns auto-execution off. Don't forget to do a
++AUTO before generating new builds after doing this. The autostart flag
+is located at 465 octal, make 0 to disable.</P>
+
+<P><A NAME="console"></A><B>Console vs. DEFINE</B></P>
+
+<P>The console is the ? prompt that you type commands directly to HP-IPL/OS,
+DEFINE defines a new thread that you can execute. At the console flow-control
+words like +DO IFZ etc are totally disabled. Even things like $DEFADR or
+WHEREIS cannot find them since the start of dictionary pointer is moved
+past them when at the console. When you use DEFINE to define a new definition
+the start of dictionary pointer is set to the true beginning, allowing
+flow control words to be used. At the prompt there is no pointer like WA
+and no return addresses, only a text buffer pointer and a function called
+TOKEN that gets the next word from the text buffer. While you can't use
+conditionals and loops at the prompt, you can define definitions that obtain
+parameters After the command word, in normal fashion rather than the reverse
+notation normally forced by threaded languages. At the prompt you can have
+things like RENAME DEFNAME NEWNAME and WHEREIS DEFNAME and FORGET MYDEF.</P>
+
+<P>RENAME, WHEREIS and FORGET are examples of console-only words that obtain
+parameters from the text buffer. Console-only words should normally not
+be used in definitions, if you absolutely insist then they will obtain
+their parms from the input buffer, you cannot define their normal usage.
+What you can do though, is redirect MS (mass-storage) output to a memory
+block (0 OUTBLOCK), write your commands to execute (using MS$OUT and MSCRLF),
+follow with a CONSOLE[crlf], redirect MS input to that same block (0 INBLOCK),
+then redirect MS into the console (&lt;MS).</P>
+
+<P><A NAME="redirection"></A><B>I/O Redirection</B></P>
+
+<P>&quot;Streams&quot; as applied in the following refer to 8 bit data
+quantities passed by sending or receiving the A register by calling a machine-coded
+subroutine vector. You don't have to know that to use streams but that's
+what's going on behind the scenes. The provided input and output words
+generally send or receive information from either Standard Input/Output
+or Mass Storage Input/Output (MS). By poking subroutine addresses into
+the vectors which are called, the data can be directed to/from any device
+that a driver can be programmed for. HP-IPL/OS comes with driver code for
+the TTY 2400 baud interface, paper tape reader and punch (note.... punch
+code works fine under simulation but Bob tells me it won't work on a real
+punch board unless modified - I hope those mods don't affect the simulation!)
+and the BACI serial interface. PTR (reader), PTP (punch), BACI or TTY can
+be freely assigned to Standard Input, Standard Output, MS Input or MS Output
+by poking driver sub addresses into those vectors.</P>
+
+<P>Standard Input is read by the console itself and the following...<BR>
+$IN &middot; accepts user input up to but not including CR and pushes to
+X. LFs are ignored.<BR>
+CHRIN &middot; accepts one character from user and pushes to S<BR>
+and anything using those words to get user input.</P>
+
+<P>Standard Output is written to by the console and...<BR>
+$PRINT &middot; pops a string from X and prints it<BR>
+PCHR &middot; pops an ascii code from S and prints it<BR>
+PWRD &middot; pops a double-character from S and prints it (high byte is
+the 1st character printed)<BR>
+CRLF &middot; prints a Carriage Return followed by a Line Feed<BR>
+PNUM &middot; prints a number in the selected radix (binary, octal or decimal)<BR>
+...and anything using those words to display user output. Note that the
+console prompt (CRLF then ?) is not sent to Standard Output but rather
+to a console vector which typically is set to TTY or BACI.</P>
+
+<P>Mass Storage Input is read by...<BR>
+MS$IN &middot; inputs a string from MS&nbsp;up to but not including CR
+and pushes to X. LF's ignored.<BR>
+MSBIN &middot; inputs one byte from MS and pushes to S<BR>
+MSWIN &middot; inputs two bytes (or one word) from MS and pushes to S (1st
+char goes in the high byte)<BR>
+...and anything using those words to obtain MS input, including ABSLOAD.</P>
+
+<P>Mass Storage Output is written to by...<BR>
+MS$OUT &middot; pops string from X and outputs to MS<BR>
+MSCRLF &middot; outputs CRLF pair to MS<BR>
+MSBOUT &middot; pops byte from S and outputs to MS<BR>
+MSWOUT &middot; pops word from S and outputs to MS (as two bytes, the high
+byte 1st)<BR>
+...and anything using those words, including ABSOUT and things that use
+it like SYSALL.</P>
+
+<P>The following built-in definitions redirect one way or another...<BR>
+&lt;&gt;CON &middot; sets standard input and output to the TTY console<BR>
+CONSOLE &middot; sets standard input/output to TTY and sets MS input/output
+to PTR/PTP<BR>
+&lt;PTR &middot; sets standard input to PTR, this is usually the easiest
+way to load HP-IPL/OS code<BR>
+&gt;PTR &middot; sets standard output to PTP, useful for directing a program's
+output to a file under simulation<BR>
+&lt;BACI &middot; sets standard input to the BACI interface<BR>
+&gt;BACI &middot; sets standard output to the BACI interface<BR>
+MSPAPER &middot; sets MS input and output to PTR and PTP<BR>
+MSBACI &middot; sets MS input and output to the BACI interface<BR>
+INBLOCK &middot; pops stack and sets MS input to that memory block<BR>
+OUTBLOCK &middot; pops stack and sets MS output to that memory block<BR>
+MS_SAVE &middot; saves MS input and output vectors<BR>
+MS_RESTORE &middot; restores MS vectors saved by MS_SAVE<BR>
+MSUSER &middot; sets MS input and output to the user memory map using the
+top of stack as a pointer (not popped)</P>
+
+<P>Note that &lt; &gt; etc have no significance (not parsed) other than
+being part of the word's name. &lt; implies directing into (HP-IPL/OS)
+and &gt; implies directing out of. These symbols are used in some word
+names to imply flow from one thing to another, such as S&gt;Z to transfer
+an item from the S stack to the Z stack, or X&gt;&gt;Y to transfer a string
+on X to Y. Other words like IF&lt;0 and the CASE tags use &lt; and &gt;
+to indicate less than and greater than.</P>
+
+<P>Presently, HP-IPL/OS only has what I call &quot;raw&quot; MS drivers
+that always work on byte quantities. Why bytes? Because that is the smallest
+unit of transfer and the only way to guarantee no state-switching problems
+when redirecting is if the system also, at the lowest level also transfers
+one byte at a time. Each raw MS driver subroutine must maintain its own
+internal state when dealing with 16 bit or blocked data to assure nothing
+bad happens when going back and forth between things. The user should not
+have to worry about this at all, and you don't have to unless you're actually
+writing driver code. To help make driver creation easier Bob and I are
+presently working on a new driver interface that'll take care of the dirty
+work and deliver data to user subs 1 byte, 1 word or an entire memory block
+at a time. Stay tuned....</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P><A NAME="writing"></A><B>Writing HP-IPL/OS Programs</B></P>
+
+<P>This is a (rough) collection of syntax and usage notes grouped by function,
+refer to the summary.txt file for a list of all of the stock words and
+(terse) descriptions of what they do. Soon we should have better docs.</P>
+
+<P>Unless otherwise noted, all numbers are expressed in octal and the stack
+is the system stack.</P>
+
+<P><A NAME="memref"></A><B>Manipulating Stacks and Memory...</B></P>
+
+<P>100 777 PUT writes 777 into memory location 100<BR>
+100 GET pushes the contents of location 100 to the stack<BR>
+S&gt;X pops a value from the stack and pushes to the X stack, or transfers
+from S to X<BR>
+X&gt;S transfers a value from X to S<BR>
+S&gt;Y Y&gt;S S&gt;Z and Z&gt;S do similar transfers to and from the Y
+and Z stacks<BR>
+X&gt;&gt;Y transfers a string from the X stack to the Y stack (using the
+Z stack as a buffer)<BR>
+Y&gt;&gt;X X&gt;&gt;Z and Z&gt;&gt;X work similarly<BR>
+DUP duplicates the top stack entry by pushing it again, 2 DUP yields 2
+2 on the stack<BR>
+SWAP swaps the two top entries, 2 5 SWAP yields 5 2 on the stack<BR>
+OVER duplicates the next-to-top stack entry, 2 3 OVER yields 2 3 2 on the
+stack<BR>
+ROT&nbsp;rotates the two stack items over the top one, 1 2 3 ROT yields
+2 1 3 on the stack<BR>
+DROP removes a stack entry without doing anything else<BR>
+10 ALLOCATE allocates 10 (8 decimal) 1K-word memory blocks<BR>
+0 100 777 BPUT writes 777 to block 0 offset 100<BR>
+0 100 BGET pushes the contents of block 0 offset 100<BR>
+@BLK pushes the address of a variable containing the actual start of memory
+blocks<BR>
+therefore @BLK GET pushes the actual start of memory blocks</P>
+
+<P><A NAME="vars"></A><B>Variables and Constants...</B></P>
+
+<P>VARIABLE and CONSTANT are console commands, they cannot be used inside
+a definition. Of course the variables themselves can be used inside definitions
+or there wouldn't be much of a point in having them. You can hide variables
+and subroutine definitions between ~ and ~~ markers using MARKCON, GLOBAL
+and SETCON if you want to clean up the WORDS display and prevent other
+definitions (besides the one using them) from being able to see the names.
+Variables push the address of the variable's memory location when run,
+constants push the actual number.</P>
+
+<P>VARIABLE&nbsp;ABC creates a variable named ABC<BR>
+VARIABLE ABC 100 creates a variable named ABC with room for 100 entries<BR>
+ABC 555 PUT puts 555 into the ABC variable<BR>
+then ABC&nbsp;GET pushes the contents of ABC to the stack<BR>
+CONSTANT TCON 123 creates a constant named TCON with a value of 123<BR>
+then TCON pushes 123 to the stack.</P>
+
+<P><A NAME="calc"></A><B>Calculations...</B></P>
+
+<P>2 2 ADD pushes 4 to the stack<BR>
+5 2 SUB pushes 3 to the stack<BR>
+2 3 MUL pushes 6 to the stack<BR>
+6 2 DIV pushes 3 to the stack<BR>
+INC&nbsp;increments the item at the top of the stack (TOS), DEC decrements
+it<BR>
+ASL shifts TOS left by one bit, filling bit 0 with a zero bit<BR>
+ASR shifts TOS right by one bit, filling bit 15 with a zero bit<BR>
+ROL and ROR rotate the TOS left or right by one bit<BR>
+NOT inverts the TOS, 1 bits become 0 and vice-versa<BR>
+2CPL does a 2's complement on the TOS, inverting the sign<BR>
+AND pops two stack items, does a bit-wise AND function and pushes the results<BR>
+OR and XOR do bit-wise OR and XOR functions</P>
+
+<P>The stack makes the parenthesis of algebraic languages unnecessary but
+with only integers you probably won't be doing much algebra anyway... but
+to illustrate using an integer example, something like (3+5) * (2+6) can
+be computed by...</P>
+
+<P>3 5 ADD 2 6 ADD MUL</P>
+
+<P><A NAME="flow"></A><B>Flow Control...</B></P>
+
+<P>IFZ, IFNZ and IF&lt;0 pop the stack and branch accordingly.</P>
+
+<P>IFZ code that runs if TOS was 0 ELSE code that runs if TOS wasn't 0
+ENDIF<BR>
+IFNZ code that runs if TOS was not 0 ELSE code that runs if TOS was 0 ENDIF<BR>
+IF&lt;0 code that runs if bit 15 of TOS is set (negative) ELSE etc ENDIF</P>
+
+<P>IF varients can be nested as deep as you want but there must be a matching
+ENDIF for every IF. ELSE&nbsp;and the &quot;not-true&quot; code are optional.</P>
+
+<P>CASE pops the stack and branches according to comparisons with constants,
+variables or a literal number. The general form is... <BR>
+<BR>
+optional structures [inside brackets] <BR>
+number to examine is on the stack, popped by CASE<BR>
+condition is one of the following: = &lt;&gt; &lt; &gt; &lt;= &gt;=<BR>
+comparison is a literal number, a variable or a constant</P>
+
+<P>CASE<BR>
+condition comparison code to run<BR>
+[condition comparison more code to run [...]]<BR>
+[DEFAULT code that runs if no condition is true]<BR>
+ENDCASE</P>
+
+<P>Example CASE usage...</P>
+
+<P>OCTAL<BR>
+CONSTANT CN_A 123<BR>
+CONSTANT CN_B 456<BR>
+DEFINE&nbsp;TST<BR>
+CASE<BR>
+= CN_A &quot;Constant A detected&quot; $PRINT<BR>
+= CN_B &quot;Constant B detected&quot; $PRINT<BR>
+= 0 &quot;Zero detected&quot; $PRINT<BR>
+DEFAULT &quot;No constants detected&quot; $PRINT<BR>
+ENDCASE<BR>
+END<BR>
+123 TST<BR>
+Constant A detected<BR>
+456 TST<BR>
+Constant B detected<BR>
+0 TST<BR>
+Zero detected<BR>
+555 TST<BR>
+No constants detected.</P>
+
+<P>If more than one condition is true only the first occurence is acted
+upon.</P>
+
+<P><A NAME="strings"></A><B>String Manipulation...</B></P>
+
+<P>&quot;Hello&quot; &quot; World&quot; $CAT yields &quot;Hello World&quot;
+on the X stack<BR>
+&quot;Hello&quot; $DUP yields &quot;Hello&quot; &quot;Hello&quot; on the
+X stack<BR>
+&quot;Hello&quot; &quot;World&quot; $SWAP yields, you guessed it, &quot;World&quot;
+&quot;Hello&quot; on X<BR>
+&quot;Hello&quot; $HEAD yields 110 (octal) on the system stack (ascii &quot;H&quot;)
+and &quot;ello&quot; on X<BR>
+&quot;Hello&quot; $TAIL yields 157 on the system stack and &quot;Hell&quot;
+on X<BR>
+&quot;Hello&quot; 41 $APPEND yields &quot;Hello!&quot; on X (41 is octal
+ascii &quot;!&quot;)<BR>
+&quot;Hello&quot; $LEN pushes 5 to the system stack (string is unaffected)<BR>
+&quot;Hello!&quot; 5 $GET pushes 41 to the system stack (string unaffected,
+positions begin at 0)<BR>
+&quot;Hello!&quot; 5 56 $PUT yields &quot;Hello.&quot; on X (56 is octal
+ascii for &quot;.&quot;)<BR>
+&quot;Hello&quot; $ADR pushes the address of the &quot;He&quot; part to
+the system stack<BR>
+$XTEST verifies that the address at the TOS lies within the top string,
+else STRING ERROR<BR>
+&quot;123&quot; $VAL yields 123 on the system stack, string is removed<BR>
+DECIMAL &quot;123&quot; $VAL OCTAL yields 173 octal on the system stack
+and returns default to octal<BR>
+123 $STR yields &quot;123&quot; on X, number is popped</P>
+
+<P><A NAME="io"></A><B>Input and Output...</B></P>
+
+<P>See the section above about redirection.</P>
+
+<P>&quot;Hello&quot; $PRINT prints Hello to standard output<BR>
+123 PNUM prints 123 to standard output<BR>
+41 PCHR prints ! to standard output<BR>
+52116 PWRD prints TN to standard output<BR>
+CRLF sends carriage return / line feed to standard output<BR>
+&quot;Hello&quot; MS$OUT sends Hello to MS output<BR>
+123 MSBOUT sends the byte 123 to MS&nbsp;output<BR>
+123456 MSWOUT sends the word 123456 to MS output<BR>
+$IN accepts a string from standard input, up to but not including return,
+and pushes to X<BR>
+CHRIN accepts one character from standard input and pushes to the system
+stack<BR>
+MS$IN works about the same way but gets a line from MS input<BR>
+MSBIN gets one byte from MS&nbsp;and pushes to the system stack<BR>
+MSWIN gets one word (2 bytes) from MS&nbsp;and pushes to the system stack<BR>
+from to ABSOUT encodes memory and sends to MS in ABS format<BR>
+PTZERO sends 20 zeros to MS for terminating ABS files<BR>
+SYSALL encodes HP-IPL/OS and Octapus D to ABS&nbsp;and sends to MS</P>
+
+<P><A NAME="env"></A><B>Environment Control...</B></P>
+
+<P>OCTAL sets number interpretation and printing (radix) to octal notation<BR>
+DECIMAL and BINARY to set radix to decimal or binary notation<BR>
+RADIX pushes the current radix to the stack<BR>
+WORDS displays the (encoded) names of all words in the dictionary (except
+for hidden words)<BR>
+EXPLAIN DefName displays the contents of high level definition DefName<BR>
+&quot;DefName&quot; $DEFADR PDEF does the same thing but can be done from
+inside a definition<BR>
+&quot;DefName&quot; 0 STASH saves the definition in text form to memory
+block #0<BR>
+0 FETCH interprets whatever is in block #0, if a stashed definition it
+is re-entered<BR>
+FORGET DefName removes DefName and everything after it from the dictionary<BR>
+just FORGET removes the last definition<BR>
+ERASE removes all definitions that have been entered, leaving only the
+stock dictionary<BR>
+RENAME DefName NewDefName renames a definition<BR>
+DELETE DefName doesn't really delete, but effectively hides a definition
+by renaming to space<BR>
+UNDELETE scans for deleted definitions and if directed prompts for a name
+to &quot;undelete&quot; it<BR>
+HIDEDUPS DefName hides all occurances of DefName except for the last one<BR>
+CONFIG lets you reassign the PTR, PTP slots<BR>
+DEFINE defines new high-level definitions, END returns control back to
+HP-IPL/OS<BR>
+CREATE creates new machine-coded words<BR>
+DEBUG turns on the thread debugger<BR>
+OCTAPUS runs the Octapus-D utility<BR>
+ODHELP displays Octapus-D help screen then runs Octapus-D<BR>
+ODSETUP allows Octapus-D's PTR/PTP slots to be changed</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P><A NAME="create"></A><B>CREATE</B></P>
+
+<P>This is an assembler which is used to create low-level words for HP-IPL/OS.
+It is mostly HPASM compatible but differs in several ways...</P>
+
+<P>Up to 6 characters can be used for labels.<BR>
+Multiple OCT numbers are not supported.<BR>
+No ORG - you're creating a word so origin is always right after the new
+word's header.<BR>
+Except for ASC and DEC, all literal numbers in instructions are interpreted
+as octal. Any trailing-B is ignored.<BR>
+Compound instructions should be correctly generated, HPASM has trouble
+with some combinations<BR>
+Only one bit-modifier such as ,I for indirect can be specified. Z/C determined
+automatically by context so normally you do not need to specify unless
+you're writing something really weird.<BR>
+Partially supports extended instructions, you have to manually specify
+the extra words using DEF/OCT etc.</P>
+
+<P>Anything beginning in the 1st column is a label, instructions must begin
+in the 2nd column or later. Same as with HPASM. Although CREATE isn't exactly
+HPASM-compatible it is relatively easy to convert from one to the other
+if not a straight cut and paste.</P>
+
+<P>Many HP-IPL/OS locations and subroutine vectors are pre-defined...</P>
+
+<P>JSB ZSPSH,I pushes A to the system stack<BR>
+JSB ZSPOP,I pops the system stack into A<BR>
+also available are ZRPSH, ZRPOP, ZXPSH, ZXPOP, ZYPSH, ZYPOP, ZZPSH and
+ZZPOP.<BR>
+TMP1 TMP2 TMP3 and TMP4 are available for temps<BR>
+the stack pointers are SP RP XP YP and ZP<BR>
+JSB ZCOUT,I sends the low byte of A to standard output<BR>
+JSB ZPTWD,I sends both bytes in A to standard output<BR>
+JSB&nbsp;ZCRLF,I sends a CRLF&nbsp;to standard output<BR>
+JSB ZPBFL,I writes a string of double-characters to standard output, #words
+in A, address in B<BR>
+JSB ZCHIN,I returns one byte from standard input in A<BR>
+JSB ZMOUT,I sends a byte in A to MS<BR>
+JSB ZMINP,I returns a byte from MS in A<BR>
+JSB ISAVE,I saves processor state and turns off interrupts<BR>
+JSB IREST,I restores processor state and turns on interrupts<BR>
+JMP ZNXT,I returns control back to HP-IPL/OS<BR>
+END when used as an instruction parameter points to the end of the created
+word, when it gets to it.<BR>
+END starting in the first column assembles a JMP ZNXT,I and terminates
+CREATE.</P>
+
+<P>CREATE takes care of creating the header and the code address (DEF *+1
+in HPASM) and all that, you only need to enter the instructions you want
+to run. For example...</P>
+
+<PRE>CREATE SETO
+ STO
+END</PRE>
+
+<P>...creates a word called SETO that turns on the overflow flag.</P>
+
+<P>CREATE uses memory blocks 0 and 1 by default for storing symbols and
+fixup points. Although single-pass in that you only need to feed the source
+in once, it makes another pass to put addresses and equates into locations
+that refer to labels. Forward references are not a problem so long as you
+eventually add the refered label and code. If not you'll get error messages
+during the fix-up phase. Not much code is devoted to idiot-proofing, this
+thing had to be small enough to include in the standard build. You'll get
+an error if you use an opcode it doesn't understand but the parser is very
+stupid, it only looks for [label] opcode [parameter[,modifier]] and makes
+no attempt to determine if the opcode actually takes parameters. Rather,
+parameters are always OR'd into the instruction. NOP label,I dutifully
+produces the low 10 bits of the address with the current and indirect bits
+set. Put comments at least 10 characters removed from the opcode to avoid
+having them interpreted as parameters.</P>
+
+<P>9/21/02 modifications - call by CREATE DefName /KEEP (or /K) to keep
+and add to the previous create's symbols, very useful for defining common
+subroutines and data which have to be accessable by other definitions.
+The two blocks used by create is enough for ~200 symbols, if you think
+your program contains more then allocate 4 or more blocks and call by CREATE
+DefName /LARGE (or /L).</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P>Last modified 7/1/03<BR>
+Terry Newton &lt;wtnewton@&#8230;&gt;</P>
+
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

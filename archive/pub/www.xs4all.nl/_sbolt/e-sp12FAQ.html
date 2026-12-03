@@ -1,0 +1,559 @@
+<HTML>
+<HEAD>
+ <TITLE>SP12 FAQs</TITLE>
+ <META  name="description" content="programmer for the Atmel AVR series">
+ <META  name="keywords" content="AVR, AT90S1200, programmer, SP12">
+</HEAD>
+
+<BODY BGCOLOR="#2F7E88" TEXT="#FFFFFF" LINK="#FFD000" VLINK="#FFBBFF" ALINK="FFFF00">
+
+<P>
+<UL>
+ <LI><A HREF="e-spider_prog.html#linux_version"><STRONG>SP12 version 2.1 for
+     Linux</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#NT_version"><STRONG>SP12 version 2.1 for
+     XP/NT/W2000</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#installScript"><STRONG>Setup.exe for
+     XP/NT/W2000</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#programmer"><STRONG>SP12 version 2.1 for
+     Dos and W3x/9x Dosboxes</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#sp12dev"><STRONG>About the latest 
+     _sp12dev</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#Borland"><STRONG>Diff for free
+ Borland C</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#FreeBSD_version"><STRONG>How about
+     FreeBSD?</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#userTips"><STRONG>Tips from
+     a user</STRONG></A>
+ <LI><A HREF="e-ser89.html"><STRONG>SP89 - a programmer
+     for AT89 microcontrollers</STRONG></A>
+ <LI><A HREF="e-avrMon.html"><STRONG>AvrMon - Interactive access to your
+     AVR target hardware</STRONG></A>
+ <LI><A HREF="e-index.html#inhoud"><STRONG>Pitronics home</STRONG></A> 
+</UL>
+</P>
+
+<BLOCKQUOTE>
+<PRE>
+FREE ISP programmer
+Author: Simonetta ( )
+Date:   Jan 2 04, 18:47
+
+When I was in the same situation last year (after my 386-based AVR
+programmer wouldn't work with a 1Gig Duron due to hard-wired
+internal timing loops in the code) I switched to the SP12 programmer
+with 'Ken's Dongle' (a 74hc126 buffer). Despite the dense and
+somewhat hard-to-read documentation (at least it is solid accurate
+documentation), the programmer does work both for Win98 and
+Win2000Pro. It does include source and it is configurable for the
+full range of AVRs.
+</PRE>
+</BLOCKQUOTE>
+
+<P>
+We have to admit that the complaint above is justified,<BR>
+to some extend. Sp12's documentation could be improved.<BR>
+On the other hand, users don't always read what is provided,<BR>
+even if docs are written very well...</P>
+<P>
+The questions below are quoted from user's email. Some cases<BR>
+are a matter of (not) reading the docs, but others are not and<BR>
+some relate to things which sp12 and/or AVR uCs just happen to<BR>
+do in their own quirky ways. We'll be adding to this page when<BR>
+time permits.</P>
+
+</BLOCKQUOTE>
+<P>
+<UL>
+ <LI><A HREF="e-sp12FAQ.html#lpt"><STRONG>par port mode problem?</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html#danger"><STRONG>sp12 dangerous?</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html#windoze"><STRONG>Winzip and sp12 package</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html#tiny2313"><STRONG>My Tiny2313 doesn't work!</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html#tiny12"><STRONG>Strange case of the Tiny12</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html#sp12devOS"><STRONG>_sp12dev for W98?</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html#sp12dev"><STRONG>Errors in _sp12dev</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html#fusecommands"><STRONG>Fuse commands</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html#readbackerror"><STRONG>Readback error</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html#supportforuCx"><STRONG>Do you plan to support...</STRONG></A>
+</UL>
+</P>
+<BLOCKQUOTE>
+
+</BLOCKQUOTE>
+<A NAME="lpt">&nbsp;</A><BR>
+<H4>par port mode problem?</H4>
+<BLOCKQUOTE>
+
+<P>
+This was said by someone who has been using sp12 for 7 years<BR> 
+(mail dated October 2006):</P>
+<P>
+<PRE>
+> First of all want to say that I am very grateful for this awesome and so
+> reliable piece of software!
+> (Thanks to your coworkers, too, very well done!)
+</PRE></P>
+<P>
+Of course we love to hear that :)<BR>
+But he also had a complaint:</P>
+<P>
+<PRE>
+> Sp12 did not work on my machine if you set the parallel port to
+> bidirectional mode (...it was probably in input mode by chance).
+> I looked over the sourcecode and saw that this is never checked 
+> (..i.e., sp12 doesn't seem to check if Bit 5 of the parport
+> control register is set).
+</PRE></P>
+<P>
+True. At some point, I tried various bios options on various PCs,<BR>
+bidirectional included, and all worked fine. One of my laptops (an<BR>
+old OmniBook) is running its parallel port in bidirectional right<BR>
+now, and sp12 doesn't mind at all. So there didn't seem to be a<BR>
+reason for making sp12 refuse that mode.</P>
+<P>
+<PRE>
+> Maybe this could be changed or some of the readme files could say
+> that one should try simple mode if things don't work...
+</PRE></P>
+<P>
+While this problem remains elusive, It does indeed belong in the<BR>
+FAQ. Usually, sp12 simply works as advertised, even with very simple<BR>
+programming cables and various parallelport settings. But if your PC<BR>
+happens to be an exception, try the bios setting which seems closest<BR>
+to the original port spec, and include Ken Huntington's `dongle' in<BR>
+your programming cable.</P>
+
+
+</BLOCKQUOTE>
+<A NAME="danger">&nbsp;</A><BR>
+<H4>SP12 dangerous?</H4>
+<BLOCKQUOTE>
+
+<P>
+Quoted by an anxious Linux user:</P>
+<P>
+<PRE>
+> SP12 is an dangerouse and host specific binary, because it uses the  
+> systemcall ioperm() to get access to parallel ports. So you can run
+> SP12 only on x86 host systems and need root privilegs. Be warned, SP12
+> can damage your running system!
+</PRE></P>
+<P>
+Sp12 is indeed limited to x86 systems, and the program (not its<BR>
+user) does require root permissions. The documentation says:</P>
+
+<BLOCKQUOTE>
+   <P>
+   Note: To run sp12 you must have i/o permission on your system, so<BR> 
+   run as root (not a good idea) or set sp12 permissions and ownership<BR>
+   like this:</P>
+   <P>
+   -r-sr-xr-x  1 root   root    53208 Jan 17 16:35 /usr/local/bin/sp12*</P>
+   <P>
+   Which can be achieved by becoming root and using these commands:</P>
+<BLOCKQUOTE>
+      <P>
+      chown root.root sp12<BR>
+      chmod 4555 sp12</P>
+</BLOCKQUOTE>
+   <P>
+   Note that sp12 drops root permissions before accessing the file system,<BR>
+   so it should be secure enough for general use.</P>
+</BLOCKQUOTE>
+<P>
+The latter is done right at the start of main():</P>
+<BLOCKQUOTE>
+   <PRE>
+   /*
+    * Take control of LPT I/O ports
+    */
+   if (ioperm(0x278,3,1)) {perror("ioperm error at 0x278");exit(1);}
+   if (ioperm(0x378,3,1)) {perror("ioperm error at 0x378");exit(1);}
+   if (ioperm(0x3BC,3,1)) {perror("ioperm error at 0x3BC");exit(1);}
+   /*
+    * Revoke setuid/setguid-root status
+    */
+   setgid(getgid());
+   setuid(getuid());
+</BLOCKQUOTE>
+<P>
+So I fail to see how sp12 can "damage your running system." It<BR>
+certainly hasn't done any damage whatsoever to my LinuxBox, in many<BR>
+years of frequent use...</P>
+
+
+</BLOCKQUOTE>
+<A NAME="windoze">&nbsp;</A><BR>
+<H4>Winzip and sp12 package</H4>
+<BLOCKQUOTE>
+
+<PRE>
+> Tried downloading sp12 for windows. Got an error from winzip
+> telling me that there were 0 entries.
+>
+> Can you tell me what's going on here?
+</PRE>
+
+<P>
+I answered:<BR>
+As I don't use MSW, questions related to that OS can be hard to<BR>
+answer. Perhaps winzip doesn't quite understand a gzipped tar. You<BR>
+might try renaming the file:</P>
+
+<P>
+&nbsp;&nbsp;&nbsp;sp12v2_1_0-Win32.tar.gz</P>
+
+<P>
+Before giving it to winzip. Also, there is freeware called 7-Zip<BR>
+which does understand .tgz, and no doubt there is also a gunzip<BR>
+utility for MSW, to first undo the compression before giving the<BR>
+.tar to winzip.</P>
+
+<P>
+The person asking the question came back with:<BR>
+&nbsp;<BR></P>
+
+<PRE>
+> Actually I found it was a problem with Windows not Winzip.
+>  
+> Here's a quick and easy fix for the problem to keep it out of XP/SP2's hands:
+> - pull up the properties of the sp12
+>   (currently http://www.xs4all.nl/~sbolt/Packages/sp12v2_1_0-Win32.tgz)
+>   and copy it to the clipboard
+> - open winzip and do the file open
+> - copy the clipboard into the file name and hit enter.
+>   That will get you the file un-tar'd.
+>   Double clicking on the file will unzip it.
+> 
+>   Hope this helps. It's a little bit hookie but better than
+>   depending on other software.
+</PRE>
+
+
+</BLOCKQUOTE>
+<A NAME="tiny2313">&nbsp;</A><BR>
+<H4>My Tiny2313 doesn't work!</H4>
+<BLOCKQUOTE>
+
+<PRE>
+> I cannot program a ATTiny2313 with dongle STK200.
+> the report is "Readback ERROR after 4 write retries."
+---8<---
+> 11000100 are the high fuse bits read from an ATtiny2313
+> 0xxxxxxx - debugWire enabled
+> x0xxxxxx - EEPROM preserved in chip erase
+> xx0xxxxx - serial programming enabled
+> xxx0xxxx - WDT always on (page 41)
+> xxxxBODx - BODLEVEL (page 34)
+> xxxxxxx1 - reset-pin enabled (page 52)
+> 
+> 11111111 are the fuse bits read from an ATtiny2313
+> 0xxxxxxx - CKDIV8 - divide clock by 8 (page 22)
+> x0xxxxxx - CKOUT output clock on pin D2
+> xxSUxxxx - start-up time (datasheet page 24)
+> xxxxCKSE - CKSEL (datasheet page 22-24)
+</PRE>
+<P>
+Your fuse settings look odd. The BOD-setting appears to be 010,<BR>
+which is `reserved', according to the datasheet. Even more strange,<BR>
+RSTDISBL seems to be zero, which would prevent sp12 from accessing<BR>
+the chip; it wouldn't even be able to read the fuses.<BR>
+<BR>
+My guess is that these readings are wrong. I suspect it is a fresh<BR>
+uC, not used before. In which case CKDIV8 is set, and the device is<BR>
+running on an internal Clock of just 500KHz.<BR>
+By default, sp12 expects its target to run on at least 700KHz (as<BR>
+shown in _sp12rc) which is slow enough for most AVR factory defaults<BR>
+at 5V. The Tiny2313 is an exception; but of course most of us look<BR>
+up the clock and other fuse settings in the datasheet, before<BR>
+touching a device, don't we :)<BR>
+<BR>
+I suggest you try reading the fuses with the command:<BR>
+<BR>
+<BLOCKQUOTE>
+   sp12 -M0.1 -rF -rH -rX
+</BLOCKQUOTE>
+<BR>
+If CKDIV8 now looks 0, you should write it to 1 - again with the<BR>
+-M0.1 speed setting - and then once more attempt to upload your hex<BR>
+file, with a speed setting appropriate for your target hardware.</P>
+
+
+</BLOCKQUOTE>
+<A NAME="tiny12">&nbsp;</A><BR>
+<H4>The strange case of the Tiny12</H4>
+<BLOCKQUOTE>
+
+<PRE>
+> When using sp12 for my software running on a Tiny12L
+> I noticed a problem that is still valid for 2.1.0:
+> as soon as my hex file has more than 255 contiguous
+> bytes (starting at address 0, I didn't check for other
+> configurations), I get the message:
+> ooooooooooooooooooooooooooooooo!!..............................
+> Readback ERROR after 3 write retries.
+> 
+> I use as workaround the
+> .CSEG
+> .ORG 0x100
+> statement to enforce a gap in the hex-file.
+> Then I'm able to program the device.
+</PRE>
+<P>
+This is an odd one. I've used the Tiny12 occasionally and never<BR>
+noticed anything amiss. But a fairly thorough test of one taken<BR>
+randomly from a pipe reveals that it is reluctant to erase the<BR>
+flash 16-bit word address 0x00ff. Unless the power supply is<BR>
+switched off for a few seconds (long enough to drop Vcc close to<BR>
+zero) before attempting erasure, that particular location retains<BR>
+its value. For instance:</P>
+<P>
+<BLOCKQUOTE>
+   sp12 -M1.2 -wpf foo.hex<BR>
+   ---8<---<BR>
+   The device code bytes 0,1,2: 0x1e, 0x90, 0x5 were read<BR>
+   from parallel port 0x3bc and indicate the following:<BR>
+   You have connected an ATtiny12<BR>
+   The device was made by Atmel<BR>
+   <BR>
+   Sck timing set for 1.1 MHz or higher.<BR>
+   Performing chip erase...<BR>
+   Writing content of foo.hex into program area.<BR>
+   ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo<BR>
+   ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo<BR>
+   foo.hex written and verified.<BR>
+   write retries: 0<BR>
+</BLOCKQUOTE></P>
+<P>
+Read the flash:</P>
+<P>
+<BLOCKQUOTE>
+   sp12 -M1.2 -rph | less<BR>
+   ---8<---<BR>
+   0000f8  bf 9c bf bf bf bf 01 01 01 01 01 01 00 01 01 01   ................<BR>
+   ---8<---<BR>
+</BLOCKQUOTE></P>
+<P>
+Attempt to erase without switching off the power supply:<BR>
+(Sp12 slightly modified to show the offending location and its content)</P>
+<P>
+<BLOCKQUOTE>
+   sp12 -M1.2 -EB<BR>
+   ---8<---<BR>
+   Performing chip erase...<BR>
+   Performing blank check...<BR>
+   address 0x00ff, word 0x01ff<BR>
+   The program area is NOT blank.<BR>
+</BLOCKQUOTE></P>
+<P>
+Again read the flash:</P>
+<P>
+<BLOCKQUOTE>
+   sp12 -M1.2 -rph | less<BR>
+   ---8<---<BR>
+   0000f8  ff ff ff ff ff ff ff ff ff ff ff ff ff ff 01 ff   ................<BR>
+   ---8<---<BR>
+</BLOCKQUOTE></P>
+<P>
+More than one erase command makes no difference.<BR>
+Now switch off the power supply, back on again, then erase:</P>
+<P>
+<BLOCKQUOTE>
+   sp12 -M1.2 -EB<BR>
+   ---8<---<BR>
+   Performing chip erase...<BR>
+   Performing blank check...<BR>
+   The program and eeprom area's are blank.<BR>
+</BLOCKQUOTE></P>
+<P>
+The test was done at Vcc = 4.5V, with BOD on at level 2.7V.<BR>
+There is an erratum warning against operation at the 1.8V level,<BR>
+but nothing regarding this programming malfunction. However, sp12<BR>
+can't be blamed, as its erase command does nothing<BR>
+address-specific.</P>
+<P>
+<PRE>
+> What do you think about the hint to
+> - erase the chip
+> - program 0xff to address 0x00
+> - erase the chip once more
+> as described on page 51 ?
+> I tried it but that didn't solve the problem.
+</PRE></P>
+<P>
+Missed that; so much for me advising other people to read the<BR>
+datasheet. It indicates that the problem is known and not considered<BR>
+to be a serious issue.<BR>
+As to the failing remedy, sp12 -E -wpa 0:0xff -E didn't work for me<BR>
+either, but switching off the power (and making sure that Vcc goes<BR>
+all the way down) before erasing the flash does work, so there is a<BR>
+reliable workaround.</P>
+
+
+</BLOCKQUOTE>
+<A NAME="sp12devOS">&nbsp;</A><BR>
+<H4>_sp12dev for W98?</H4>
+<BLOCKQUOTE>
+
+<PRE>
+> Can the _SP12DEV file from the WIN2000 distribution
+> be used with the WIN98 version of SP12.exe?
+</PRE>
+<P>
+_sp12dev does not care about the operating system.<BR>
+You'll find the same device file in all `official' sp12 packages.</P>
+
+</BLOCKQUOTE>
+<A NAME="sp12dev">&nbsp;</A><BR>
+<H4>Errors in _sp12dev</H4>
+<BLOCKQUOTE>
+
+<PRE>
+> There are few lines in the mega16 part of the file having the
+> command different from the datasheet.
+> So when programming the device, sp12 tells "READ_LOCK" command
+> corrupted.
+> 
+> FLASHSIZE = 16384
+> Should be  8192 (in word)
+> READ_LOCK = lhlh hlll llll llll xxxx lxxx hhii iiii
+> In datasheet: lhlh hlll llll llll xxxx xxxx xxoo oooo
+> WRITE_LOCK = hlhl hhll hhhh h21h xxxx xxxx xxoo oooo 
+> In datasheet: hlhl hhll hhhx xxxx xxxx xxxx hhii iiii
+> WRITE_FUSES = hlhl hhll hlhl llll xxxx xxxx oooo oooo 
+> In datasheet: hlhl hhll hlhl llll xxxx xxxx iiii iiii
+> READ_FUSES = lhlh llll llll llll xxxx xxxx iiii iiii
+> In datasheet: lhlh llll llll llll xxxx xxxx oooo oooo
+</PRE>
+<P>
+Actually, those errors were not found in the `official' 
+<A HREF="http://www.xs4all.nl/~sbolt/Packages/_sp12dev">_sp12dev</A><BR>
+on sp12's home page. But such cut 'n paste mistakes and in particular<BR>
+the byte/word confusion are quite common in the entries sent to us by<BR>
+users. So there must be many invalid _sp12devs out there, which are<BR>
+shared with others before being properly checked.<BR>
+Not that bugs can't hide in our stuff, of course. Corrections are<BR>
+certainly welcome.</P>
+
+</BLOCKQUOTE>
+<A NAME="fusecommands">&nbsp;</A><BR>
+<H4>Fuse commands</H4>
+<BLOCKQUOTE>
+
+<PRE>
+> I am occupying the program sp12 (win98), to program the ATmega16, I can 
+> program it, but I cannot change the High fuse bits. I write the following
+> command to change the high fuse bits:  
+> Sp12 -wH11011001  
+> and get "Wrong number of fuse bits." but the  data sheet of the atmega16  
+> says that they are 8 bit (pag 260)  
+</PRE>
+<P>
+If you check its _sp12dev entry, you'll see that the msb has been<BR>
+set high:</P>
+
+<PRE>
+---8<---
+WRITE_HIGH_FUSES = hlhl hhll hlhl hlll xxxx xxxx hili iiii
+---8<---
+</PRE>
+
+<P>
+To disable OCD, see note 4 on page 260 of the datasheet.<BR>
+As described in sp12dev.txt (part of the documentation in your<BR>
+package), taking away bit-7 causes sp12 to expect a -wH string<BR>
+which is seven bits long, for instance</P>
+<BLOCKQUOTE>
+sp12 -wH1011001
+</BLOCKQUOTE>
+<P>
+resulting in:</P>
+   
+<PRE>
+ 1011001 are the high fuse bits written into an ATmega16
+1xxxxxxx - Disable OCD (See note 4 p.260)
+x0xxxxxx - Enable JTAG
+xx0xxxxx - serial programming enabled
+xxx0xxxx - CKOPT max, datasheet p27
+xxxx0xxx - eeprom not erased
+xxxxxBZx - boot size, datasheet p252
+xxxxxxx0 - reset at boot loader, p255
+</PRE>
+
+</BLOCKQUOTE>
+<A NAME="readbackerror">&nbsp;</A><BR>
+<H4>Readback error</H4>
+<BLOCKQUOTE>
+
+<PRE>
+> sp12 -wpf IREIN.HEX
+---8<---
+> The device code bytes 0,1,2: 0x1e, 0x91, 0x6 were read
+> from parallel port 0x378 and indicate the following:
+> You have connected an Tiny22L
+>  
+> Performing chip erase...
+> Writing content of IREIN.HEX into program area.
+> !!.............................................................
+> Readback ERROR after 3 write retries.
+
+> what does this readback-error mean??
+</PRE>
+<P>
+You are the second user in a few days who encounters trouble with<BR>
+a Tiny22 and attempts to put IREIN.HEX into it. Not that the .hex<BR>
+file has anything to do with it, but it's nevertheless an odd<BR>
+coincidence. I'll assume that you are also using your parallel port<BR>
+to provide Vcc for your target.</P>
+<P>
+In that case, assuming your pcb is correct for the Tiny22, I suspect<BR>
+that you are asking sp12 to program at default speed. That would be<BR>
+fine if the Tiny22's clock actually ran at 1MHz. But modern parallel<BR>
+ports supply only about 3V, which makes it run much slower - about<BR>
+350KHz at Vcc=3V.</P>
+<P>
+I suggest you try the command:</P>
+
+<BLOCKQUOTE>
+   sp12 -M0.3 -wpf IREIN.HEX
+</BLOCKQUOTE>
+<P> 
+And assuming that helps, you can adjust the default speed in _sp12rc,<BR>
+if you like:</P>
+<PRE>
+---8<---
+   # Set clockSpdDefault to a suitable value in MHz.
+   CLOCKSPDDEFAULT=0.3
+---8<---
+</PRE>
+
+</BLOCKQUOTE>
+<A NAME="supportforuCx">&nbsp;</A><BR>
+<H4>Do you plan to support...</H4>
+<BLOCKQUOTE>
+
+<PRE>
+> Do you plans to add ATMEGA8515 on SP12 programmer?
+</PRE>
+
+<P>
+That was recently done by Christian Spahn. Please check</P>
+<P>
+<A HREF="http://www.xs4all.nl/~sbolt/e-spider_prog.html#sp12dev">
+http://www.xs4all.nl/~sbolt/e-spider_prog.html#sp12dev</A></P>
+<P>   
+To make sure that you are referring to the latest _sp12dev.</P>
+<P>
+As to other uCs; we're not using all of them ourselves. That is<BR>
+why _sp12dev is a user-supported file, to which you can easily add<BR>
+entries for uCs no one else got around to yet. When you write an<BR>
+entry and mail me the result, I'll check your work and add it<BR>
+to the _sp12dev offered on the page mentioned above.</P>
+<P>
+Best regards,</P>
+<P>
+Steve</P>
+
+</BLOCKQUOTE>
+</BODY>
+</HTML>

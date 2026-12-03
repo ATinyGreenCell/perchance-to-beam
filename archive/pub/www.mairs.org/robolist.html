@@ -1,0 +1,870 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><SCRIPT language="JavaScript">
+<!--
+
+function getUrlSubstring (startsWith, endsWith) {
+startPosition = locationString.indexOf(startsWith)
+ if (startPosition != -1) {
+  endPosition = locationString.indexOf(endsWith, startPosition)
+  returnString = locationString.substring(startPosition, endPosition)
+  } 
+ else { 
+  returnString = ""
+  }
+return returnString
+}
+
+function checkQuery () {
+	if (location.search.indexOf ('scriptFramed') == -1) {
+		return "?scriptFramed";
+	} else {
+		return "";
+	}
+}
+
+function writeFrameset(locationString, macNumber) {
+if (macNumber != "") {
+ macNumber = "/" + macNumber
+ }
+
+var frameQuery = checkQuery();
+ 
+document.clear()
+document.open()
+document.write ('<FRAMESET ROWS="200,*" FRAMEBORDER="NO" BORDER="0" FRAMESPACING="0" cols="*">')
+document.write ('<frame name="topFrame" scrolling="NO" noresize src="headerframe.html">')
+document.write ('<frame name="mainFrame" src="'+ frameQuery +'">')
+document.write ('<\/FRAMESET>')
+
+document.write ('<\/HTML>')
+}
+
+function frameIt () {
+if (location.href.indexOf("aasland.com") != -1) {
+ var l = location
+locationString = l.protocol + "//" + l.hostname + ":" + l.port + l.pathname;
+macNumber = ""
+macNumber = getUrlSubstring("@@", "/")
+writeFrameset(locationString, macNumber)
+}
+}
+var isNs4 = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) == 4)
+if ((parent == self && isNs4 == false) || (parent == self && isNs4 == true && window.innerWidth != 0)) {
+frameIt()
+}
+
+//-->
+</script><head>
+<TITLE>MAIRS Robotics related resources</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="aasland, computer, penticton, okanagan, software, shareware, design, electronic, digital, law, trial, mairs, tom, robot, help, support, service" name=keywords>
+<META content="Aasland Technologies offers computer hardware, software, networking and repair services in addition to design and maintenance on robotics and control systems." name=description>
+<META content="MSHTML 5.50.4207.2601" name=GENERATOR>
+<script language="JavaScript">
+function getpopup(){
+msgWindow=window.open("christ.html",'Child', 'top=300,left=300,width=500,height=400' );
+SetCookie("BeenThere","Yes");
+}
+		
+//====== Cookie functions =================================
+function getCookieVal (offset) {
+  var endstr = document.cookie.indexOf (";", offset);
+  if (endstr == -1)
+    endstr = document.cookie.length;
+  return document.cookie.substring(offset, endstr);
+}
+function GetCookie (name) {
+  var arg = name + "=";
+  var alen = arg.length;
+  var clen = document.cookie.length;
+  var i = 0;
+  while (i < clen) {
+    var j = i + alen;
+    if (document.cookie.substring(i, j) == arg)
+      return getCookieVal (j);
+    i = document.cookie.indexOf(" ", i) + 1;
+    if (i == 0) break; 
+  }
+  return null;
+}
+//-------- Array function compatible with NS 2.0x, 3.0x and MSIE
+function makeArray(n) 
+{
+   this.length = n;
+   for (var i = 1; i <= n; i++)
+   { 
+     this[i] = 0;
+   }
+   return this;
+}
+function addtoCookieArray(cookieName, info)
+{
+    var tmpString=GetCookie(cookieName);
+    if(GetCookie(cookieName) !=null)
+    {
+      tmpString = GetCookie(cookieName) + info + ",";
+      //append to the current cookie values
+      document.cookie = cookieName + "=" + tmpString;
+    }
+    else
+    {
+      tmpString = info + ",";
+      document.cookie = cookieName + "=" + tmpString;
+// alert("cookieNo:"+cookieName + "=" + tmpString);
+    }
+}
+/* this defines an array for holding the user configuration
+cookie contents when parsed out. Increase the count if you need to store more
+but do not forget that the limitation is 4096 bytes */
+// this parses the info stored in the config cookie into the array
+function parseIt(cookieName, array) 
+{
+ config=GetCookie(cookieName);
+ config+="";           // make it a string if it was not before
+ var y = 1;
+while(config.indexOf(",") >= 0) 
+ {
+   var pos = config.indexOf(",");
+   if (pos==0)
+     array[y]="";
+   else
+     array[y]=unescape(config.substring(0,pos));
+   y++;
+   config=config.substring(pos+1,config.length);
+ }
+ return y-1;
+}
+// return -1 if total # of elements in array exceed max limit
+// return 0 if element is not found in the array
+// return array index if element is found in the array
+function posInArray(cookieName, element)
+{
+ var tmp_array = new makeArray(no_of_order_pages);
+ total_count=parseIt(cookieName, tmp_array);
+
+ if (total_count >= no_of_order_pages)
+   return -1;
+
+ for (i=1; i<=total_count; i++)
+ {
+  if (tmp_array[i]==element)
+   return i;
+ }
+ return 0;
+}
+// This modifies the value of the n-th element in the array stored in cookie.
+// For integer arrays, it will perform addition to existing value.
+// For string arrays, it will perform concatenation.
+function addValueInArray(cookieName, index, element)
+{
+ var tmp_array = new makeArray(no_of_order_pages);
+ total_count=parseIt(cookieName, tmp_array);
+ tmp_array[index] = eval(tmp_array[index]) + eval(element);
+ tmp_array[index] = RoundQty( tmp_array[index] );
+ if (tmp_array[index] > 9999.99) return 0;
+ // remove existing cookie
+ document.cookie = cookieName + "=; expires=Thu, 01-Jan-70 00:00:01 GMT";
+ // convert from array to cookie
+ for (i=1; i<=total_count; i++)
+     addtoCookieArray(cookieName, tmp_array[i]);
+ return tmp_array[index];
+}
+// check if input is an integer and it is greater than 0
+function isInt(elm)
+{
+    var elmstr = "" + elm;
+    if (elmstr == "")
+        return false;
+    for (var i = 0; i < elmstr.length; i++)
+    {
+        if (elmstr.charAt(i) < "0" || elmstr.charAt(i) > "9")
+            { return false; }
+    }
+    return true;
+}
+function RoundQty(elm)
+{
+    var elmstr = "" + elm;
+    if (elmstr == "")
+        return 0;
+    DotExist=0;
+    DigitAfterDecimal=0;
+    for (var i = 0; i < elmstr.length; i++)
+    {
+        if (elmstr.charAt(i) < "0" || elmstr.charAt(i) > "9") { 
+            if ((elmstr.charAt(i) == ".")&&(DotExist == 0))
+                DotExist = 1;
+            else
+                return 0; 
+        }
+        else if (DotExist == 1){
+            if (DigitAfterDecimal < 2)
+                DigitAfterDecimal = DigitAfterDecimal + 1 ;
+            else {
+                if (elmstr.charAt(i)>="5"){
+     var sTmp100 = elmstr.substring(0, i-3) + elmstr.substring(i-2, i);
+     nTmp = Number( sTmp100 ) ;
+     nTmp = nTmp + 1;
+           var sTmp = "" + nTmp;
+     if (sTmp.length < 2)
+   sTmp = sTmp.substring(0, sTmp.length - 2) + ".0" + sTmp.substring(sTmp.length - 2, sTmp.length );
+     else
+   sTmp = sTmp.substring(0, sTmp.length - 2) + "." + sTmp.substring(sTmp.length - 2, sTmp.length );
+                   return sTmp ;
+                }
+                else               
+                   return Number( elmstr.substring(0, i) );
+            }
+        }       
+    }
+    return elm;
+}
+// check for valid quantity and prompt user if there is an error
+// if valid is okay, update the hidden variable used by the basket buttons.
+function updateQuantity()
+{
+// If quantity is valid, then go on to add stuff to cookie
+  Qty=RoundQty(document.buynow.quantity.value);
+  if (Qty >=10000 || Qty==0 || document.buynow.quantity.value==0)
+  {
+    alert ("Please enter a valid number that is greater than 0.01 and less than 9999.99!");
+    document.buynow.quantity.value = document.buynow.quan.value;
+    return;
+  }
+  document.buynow.quan.value = Qty;
+  document.buynow.quantity.value = Qty;
+	 openOrderForm();
+
+}
+
+function addtoBasket(productID, productName, productDescription, productSKU, productPromo,
+ productPrice, productUnit, productQuantity, productTaxable, productShipping, productWeight, productModel) {
+  // test if browser supports cookie
+  document.cookie = "testcookie=mytestvalue";
+  if (GetCookie("testcookie")!="mytestvalue")
+  {
+    alert(" NO COOKIE SUPPORT You will not be able to use the shopping basket without cookie support. For more information on Cookie Support and turning it on please see your Browsers help section. You can purchase this item without cookie support by selecting the Express Lane button ");
+    return;
+  }
+  // if product already in shopping basket
+  search_index = posInArray("productID", productID);
+if (search_index==-1)
+{
+   alert("The shopping basket is full. No more items can be added.");
+   return;
+}
+  if (search_index!=0)
+  {
+ total_quantity=addValueInArray("quantity", search_index, productQuantity);
+  }
+  else
+  {
+      addtoCookieArray("productID", productID);
+      addtoCookieArray("product", productName);
+      addtoCookieArray("description", productDescription);
+      addtoCookieArray("sku", productSKU);
+      addtoCookieArray("promotion", productPromo);
+      addtoCookieArray("price", productPrice);
+      addtoCookieArray("unit", productUnit);
+      addtoCookieArray("quantity", productQuantity);
+      addtoCookieArray("taxable", productTaxable);
+      addtoCookieArray("shipping", productShipping);
+      addtoCookieArray("weight", productWeight);
+      addtoCookieArray("model", productModel);
+      total_quantity=productQuantity;
+  }
+if (total_quantity == 0)
+  {
+      alert(productQuantity + " " + unescape(productName) + "s " + "cannot be added to your shopping basket. REASON: The maximium number of these items that can be added to your basket is 9999.99");
+  }
+  else if(productQuantity == 1)
+  {
+      alert(productQuantity + " " + unescape(productName) + " " + "has been added to your shopping basket. Altogether, you have "+ total_quantity + " of these items in your basket.");
+  }
+  else
+  {
+      alert(productQuantity + " " + unescape(productName) + "s " + "have been added to your shopping basket. Altogether, you have "+ total_quantity + " of these items in your basket.");
+   }
+	 openOrderForm();
+}
+
+function openOrderForm()  
+{
+  var cart =window.open(document.location,"_self"); 
+  window.location.reload(1);
+  if(navigator.appName == "Netscape")
+  {
+    cart.focus();
+  }
+}
+function getCookieVal (offset) {
+ var endstr = document.cookie.indexOf (";", offset);
+ if (endstr == -1)
+  endstr = document.cookie.length;
+ return document.cookie.substring(offset, endstr);
+}
+function GetCookie (name)
+{
+ var arg = name + "=";
+ var alen = arg.length;
+ var clen = document.cookie.length;
+ var i = 0;
+ while (i < clen) 
+ {
+  var j = i + alen;
+  if (document.cookie.substring(i, j) == arg)
+   return getCookieVal (j);
+  i = document.cookie.indexOf(" ", i) + 1;
+  if (i == 0) break; 
+ }
+ return null;
+}
+
+function SetCookie (name,value,expires,path,domain,secure) 
+{
+ document.cookie = name + "=" + escape (value) +
+  ((expires) ? "; expires=" + expires : '') +
+  ((path) ? "; path=" + path : '') +
+  ((domain) ? "; domain=" + domain : '') +
+  ((secure) ? "; secure" : '');
+}
+function makeArray(n) 
+{
+ this.length = n;
+ for (var k = 1; k <= n; k++) 
+ {
+  this[k] = 0;
+ }
+ return this;
+} 
+function addtoCookieArray(cookieName, info)
+{
+    var tmpString=GetCookie(cookieName);
+    if(GetCookie(cookieName) !=null)
+    {
+      tmpString = GetCookie(cookieName) + escape(info) + ",";
+      //append to the current cookie values
+      document.cookie = cookieName + "=" + tmpString;
+    }
+    else
+    {
+      tmpString = escape(info) + ",";
+      document.cookie = cookieName + "=" + tmpString;
+    }
+}
+/* this defines an array for holding the user configuration
+cookie contents when parsed out. Increase the count if you need to store more
+but don't forget that the limitation is 4096 bytes */
+
+function parseIt(cookieName, array) 
+{
+ config=GetCookie(cookieName);
+ config+='';           // make it a string if it wasn't before
+ var y = 1;
+ while(config.indexOf(",") >= 0) 
+ {
+   var pos = config.indexOf(",");
+   if (pos==0)
+     array[y]="";
+   else
+     array[y]=unescape(config.substring(0,pos));
+   y++;
+   config=config.substring(pos+1,config.length);
+ }
+ return y-1;
+}
+
+function fmtPrice(value)   
+{   
+ result=Math.floor(value)+".";   
+ var cents=100*(value-Math.floor(value))+0.5;   
+ result += Math.floor(cents/10);   
+ result += Math.floor(cents%10);   
+ return result; 
+}
+
+function displaySum(index)
+{
+ eval("document.basket.sum"+index+".value=fmtPrice("+quantity_array[index]*price_array[index]+")");
+ document.basket.formsubtotal.value=fmtPrice(subtotal);
+}
+
+function isInt(elm) 
+{
+    var elmstr = '' + elm; 
+    if (elmstr == '')
+        return false;
+    for (var i = 0; i < elmstr.length; i++)
+    {
+        if (elmstr.charAt(i) < "0" || elmstr.charAt(i) > "9")
+            { return false; }
+    }
+    return true;
+}
+function RoundQty(elm)
+{
+    var elmstr = "" + elm;
+    if (elmstr == "")
+        return 0;
+    DotExist=0;
+    DigitAfterDecimal=0;
+    for (var i = 0; i < elmstr.length; i++)
+    {
+        if (elmstr.charAt(i) < "0" || elmstr.charAt(i) > "9") { 
+            if ((elmstr.charAt(i) == ".")&&(DotExist == 0))
+                DotExist = 1;
+            else
+                return 0; 
+        }
+        else if (DotExist == 1){
+            if (DigitAfterDecimal < 2)
+                DigitAfterDecimal = DigitAfterDecimal + 1 ;
+            else {
+                if (elmstr.charAt(i)>="5"){
+                   var sTmp100 = elmstr.substring(0, i-3) + elmstr.substring(i-2, i);
+     nTmp = Number( sTmp100 ) ;
+     nTmp = nTmp + 1;
+           var sTmp = "" + nTmp;
+     if (sTmp.length < 2)
+   sTmp = sTmp.substring(0, sTmp.length - 2) + ".0" + sTmp.substring(sTmp.length - 2, sTmp.length );
+     else
+   sTmp = sTmp.substring(0, sTmp.length - 2) + "." + sTmp.substring(sTmp.length - 2, sTmp.length );
+                   return sTmp ;
+                }
+                else               
+                   return Number( elmstr.substring(0, i) );
+            }
+        }       
+    }
+
+    return elm;
+}
+function updateQuantity(newQuantity, index, acceptZero)
+{
+        Qty=RoundQty(newQuantity);
+        if (!acceptZero && (Qty>=10000 || Qty==0 || newQuantity==0))
+ {
+    alert("Input must be a valid number greater than 0.01 and less than 9999.99!");
+    eval("document.basket.quan"+index+".value=quantity_array[index]");
+        }
+        else
+        {
+     quantity_array[index]=Qty;
+     // remove existing cookie
+     document.cookie = "quantity=; expires=Thu, 01-Jan-70 00:00:01 GMT";
+
+     // convert from array to cookie
+     for (i=1; eval(price_array[i])!= 0; i++)
+         addtoCookieArray("quantity", quantity_array[i]);
+
+     // update hidden variable as well
+//     document.basket.quantity.value=GetCookie("quantity");
+     calcNow();
+     displaySum(index);
+        }
+}
+function calcNow()
+{
+ //update information from the ordering cookies
+ parseIt("productID", itemid_array);
+ parseIt("product", itemname_array);
+ parseIt("description", descript_array);
+ parseIt("sku", sku_array);
+ parseIt("promotion", promo_array);
+ parseIt("price", price_array);
+ parseIt("unit", unit_array);
+ parseIt("quantity", quantity_array);
+ parseIt("taxable", taxable_array);
+ parseIt("shipping", shipping_array);
+ parseIt("weight", weight_array);
+ parseIt("model", model_array);
+
+ //clear global calculation variables
+ subtotal = 0;
+ order = '';
+ currency = "CAD";
+ 
+ for (x=1; eval(price_array[x]) != 0; x++)
+ {
+
+if (quantity_array[x]!=0)
+{
+order += '<TR>' +
+'<input type="hidden" name="id'+x+'" value="'+itemid_array[x]+'">'+
+'<input type="hidden" name="description'+ x +'" value="'+itemname_array[x]+'">'+
+'<input type="hidden" name="quantity'+ x +'" value="'+quantity_array[x]+'">'+
+'<input type="hidden" name="price'+ x +'" value="'+price_array[x]+'">'+
+'<input type="hidden" name="subtotal'+ x +'" value="'+ fmtPrice(price_array[x] * quantity_array[x]) + '">'+
+
+ '<TD VALIGN="TOP"><FONT SIZE=2><B>' + sku_array[x] + '</B></FONT>&nbsp;</TD>' +
+ '<TD VALIGN="TOP"><FONT SIZE=2><B>' + unescape(itemname_array[x]) + ' ' + unescape(model_array[x]) + '</B></FONT>' +
+ '<BR><FONT SIZE=2><B>Unit Price: ' + unit_array[x] + ' \@ ' + currency + '' + fmtPrice(price_array[x]) + '</B></FONT></TD>' +
+ '<TD VALIGN="TOP" ALIGN="CENTER"><FONT SIZE=2><FONT COLOR="000000">' + quantity_array[x] +'<B><!-- <INPUT TYPE="TEXT" NAME="quan' + x + '" SIZE="2" VALUE="' + quantity_array[x] +
+ '" ONCHANGE="updateQuantity(this.value,' + x + ',false)" MAXLENGTH="7"> --></FONT></TD>' +
+ '<TD VALIGN="TOP" ALIGN="RIGHT" NOWRAP><FONT SIZE=2><B>' +
+ '<FONT COLOR="000000">' +fmtPrice(price_array[x] * quantity_array[x]) + '<!-- <INPUT TYPE="TEXT" NAME="sum' + x + '" SIZE="5" VALUE="' +
+fmtPrice(price_array[x] * quantity_array[x]) + '" ONCHANGE="displaySum('+
+x + ')"> --> </B></FONT></TD>' +
+ ' <TD VALIGN="TOP"><FONT SIZE=2><B> <!-- <INPUT TYPE="BUTTON" onclick="updateQuantity(0,' + x +
+ ',true); openOrderForm()" VALUE="Remove"> --> </B></FONT> </TD>' +
+ '</TR>'+
+  '<TR>'+
+  '<TD COLSPAN=5><HR SIZE="1" WIDTH="100%" COLOR="BLACK" NOSHADE></TD>'
+  '</TR>';
+//calculate the subtotal for the whole lot of products
+if (price_array[x] == "")
+        price_array[x] = "0";
+subtotal+= eval(price_array[x]) * eval(quantity_array[x]);
+ }
+}
+order += '<TR BGCOLOR="BLACK">' + '<input type="hidden" name="charge_total" value="'+ fmtPrice(subtotal) +'"> '+
+ '<TD COLSPAN="3" ALIGN="RIGHT"><FONT SIZE="2" COLOR="white"><B>SUBTOTAL ('+ currency + ')&nbsp;</FONT> </TD>' +
+ '<TD COLSPAN="2" ALIGN="RIGHT" NOWRAP><FONT class="total" COLOR="black">'+
+'<FONT COLOR="FFFFFF">'+ fmtPrice(subtotal) + '<!-- <INPUT TYPE="TEXT" SIZE="5" NAME="formsubtotal" VALUE="'+ fmtPrice(subtotal) +
+ '" ONCHANGE="document.basket.formsubtotal.value=fmtPrice(subtotal)"> --></FONT></FONT></TD></TR>';
+
+}
+
+function clearOrder() 
+{
+ //  ----------- EXPIRES THE COOKIES ( which makes them read null ) ----------
+ emptyStr = "=; expires=Thu, 01-Jan-70 00:00:01 GMT";
+
+ document.cookie = "productID" + emptyStr;
+ document.cookie = "product" + emptyStr;
+ document.cookie = "description" + emptyStr;
+ document.cookie = "sku" + emptyStr;
+ document.cookie = "promotion" + emptyStr;
+ document.cookie = "price" + emptyStr;
+ document.cookie = "unit" + emptyStr;
+ document.cookie = "quantity" + emptyStr;
+ document.cookie = "taxable" + emptyStr;
+ document.cookie = "shipping" + emptyStr;
+ document.cookie = "weight" + emptyStr;
+ document.cookie = "model" + emptyStr;
+ // openOrderForm();
+}
+</script>
+<script language="JavaScript">
+<!--
+
+function getUrlSubstring (startsWith, endsWith) {
+startPosition = locationString.indexOf(startsWith)
+ if (startPosition != -1) {
+  endPosition = locationString.indexOf(endsWith, startPosition)
+  returnString = locationString.substring(startPosition, endPosition)
+  } 
+ else { 
+  returnString = ""
+  }
+return returnString
+}
+
+function checkQuery () {
+	if (location.search.indexOf ('scriptFramed') == -1) {
+		return "?scriptFramed";
+	} else {
+		return "";
+	}
+}
+
+function writeFrameset(locationString, macNumber) {
+if (macNumber != "") {
+ macNumber = "/" + macNumber
+ }
+
+var frameQuery = checkQuery();
+ 
+document.clear()
+document.open()
+document.write ('<FRAMESET ROWS="200,*" FRAMEBORDER="NO" BORDER="0" FRAMESPACING="0" cols="*">')
+document.write ('<frame name="topFrame" scrolling="NO" noresize src="headerframe.html">')
+document.write ('<frame name="mainFrame" src="'+ frameQuery +'">')
+document.write ('<\/FRAMESET>')
+
+document.write ('<\/HTML>')
+}
+
+function frameIt () {
+if (location.href.indexOf("aasland.com") != -1) {
+ var l = location
+locationString = l.protocol + "//" + l.hostname + ":" + l.port + l.pathname;
+macNumber = ""
+macNumber = getUrlSubstring("@@", "/")
+writeFrameset(locationString, macNumber)
+}
+}
+var isNs4 = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) == 4)
+if ((parent == self && isNs4 == false) || (parent == self && isNs4 == true && window.innerWidth != 0)) {
+frameIt()
+}
+
+//-->
+</script>
+</HEAD>
+<BODY text=#000000 bgColor=#ffffff >
+<BASEFONT face=Arial,Helvetica> 
+<table width="800" border="0" cellspacing="3" cellpadding="3">
+  <tr> 
+    <td width="214" valign="top"> 
+      <div align="center">
+        <p><a href="http://www.mairs.org"><img src="resource/mairsback.gif" width="189" height="353" border="0"></a></p>
+        <p><a href="http://www.mairs.org"><font size="1" face="Verdana, Arial, Helvetica, sans-serif">Design, 
+          Storage and Maintenace by<br>
+          </font></a></p>
+        <a href="http://www.mairs.org"><font size="1" face="Verdana, Arial, Helvetica, sans-serif"></font></a><font size="1" face="Verdana, Arial, Helvetica, sans-serif"><a href="http://www.aasland.com">AASLAND TECHNOLOGIES</a><br>
+        </font><font size="1" face="Verdana, Arial, Helvetica, sans-serif">You 
+        are visitor </font><font size="1"><br>
+        <img src="http://www.mairs.org/cgi-local/countcgi.cgi?mairs"> </font></div>
+    </td>
+    <td valign="top" width="563"> 
+      <div align="center"><span style='font-family:Verdana;
+color:maroon'><font face="Arial, Helvetica, sans-serif" size="4" color="#993300">Robotics 
+        Links</font></span> </div>
+      <div align="center"> 
+        <div align="center"> </div>
+        <p align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><br>
+          <a href="robolist.html#R_Tech"><font color="#0000CC">White Papers and 
+          Studies</font></a><font color="#0000CC"><br>
+          <a href="robolist.html#builder">Bot Builders And Their Stuff</a><br>
+          <a href="robolist.html#info">Other Web Information Sources</a><br>
+          <a href="robolist.html#clubs">Societies, Clubs, Publications, etc.</a><br>
+          <a href="robolist.html#contest">Contests, Meeting Schedules, and Courses</a><br>
+          <a href="robolist.html#elect">General Electronics Information Sources</a><br>
+          <a href="robolist.html#r_links">Robotics links from everywhere</a><br>
+          <a href="robolist.html#r_supplier">Supplier Index</a></font><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><br>
+          </font></font></p>
+        <hr size="5" width="400" color="#0000FF" align="center">
+        <base href="" target="_blank">
+        <p align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a name="papers"></a>White 
+          Papers and Studies </font></p>
+        <p align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"> 
+          <a href="http://brl.ee.washington.edu/BRL/bbr.html">Biologically-based 
+          Robots</a><br>
+          <a href="http://www.ai.mit.edu/projects/ants/">The ANTS at M.I.T.</a><br>
+          <a href="http://lcs.www.media.mit.edu/people/fredm/papers/vehicles/">Braitenberg 
+          Creatures</a><br>
+          <a href="http://www.ai.mit.edu/people/anita/book.html">Mobile Robots: 
+          Inspiration to Implementation</a><br>
+          <a href="http://www.scubacentral.com/about/learn_to_dive2.html">Everything 
+          You Ever Wanted to Know About Buoyancy Control &amp; Weighting</a><br>
+          <a href="http://muttley.ucdavis.edu/Book/Animals/instructor/marine-01.html">Aerodynamics 
+          of Animals - Marine Life</a><br>
+          </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="http://www.frc.ri.cmu.edu/">Carnegie 
+          Mellon University Field Robotics Center</a><br>
+          </font></p>
+        <p align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a name="#builder"></a>Bot 
+          Builders And Their Stuff</font></p>
+        <p align="center"><a href="http://beambots.50megs.com/"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Vladimir 
+          Yurkov</font></a><br>
+          <a href="http://www.geocities.com/leemon1/Bots/Beam/index.html"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"> 
+          </font></a><a href="http://www.geocities.com/leemon1/Bots/Beam/index.html"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"> 
+          Lee Golden</font></a><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="http://www.geocities.com/SouthBeach/6897/beam2.html"><br>
+          Chiu-Yuan Fang<br>
+          </a> <a href="http://www.geocities.com/SoHo/7865/beamhome.htm">Rob Antonishen</a><br>
+          <a href="http://members.home.net/cybug/">Cybug - Craig Maynard </a><br>
+          <a href="http://www.solarbotics.com/">Dave Hyrinkw (SolarBotics)</a><br>
+          <a href="http://www.daimi.aau.dk/~hhl">Henrik Hautop Lund </a><br>
+          <a href="http://sst.lanl.gov/robot/">The BEAM Homepage</a><br>
+          <a href="http://www.xs4all.nl/~sbolt/">Steve Bolt</a><br>
+          <a href="http://web.cs.ualberta.ca:80/~kube/">Ron Kube's Home Page</a><br>
+          <a href="http://www.frasco.demon.co.uk/">Frank Scott's Hexapod Robots</a><br>
+          <a href="http://www.mil.ufl.edu/imdl/papers/">Student Built Robots - 
+          University of Florida</a><br>
+          <a href="http://www.nc5.infi.net/~wtnewton/otherwld/index.html">Terry 
+          Newton</a><br>
+          <a href="http://members.aol.com/robmaier/">Rob Maier</a><br>
+          <a href="http://www.geocities.com/ResearchTriangle/9879/homepage.htm">Ivar 
+          Thorson</a> <br>
+          </font></p>
+        <p align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a name="#info"></a>Other 
+          Web Information Sources </font></p>
+        <p align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"> 
+          <a href="http://sst.lanl.gov/robot/">Beam Robotics Home Page</a><br>
+          <a href="http://www.robotics.com/robomenu/">The Robot Web Page Menu</a><br>
+          <a href="http://www.frc.ri.cmu.edu:80/robotics-faq/">comp.robotics FAQ 
+          Table of Contents</a><br>
+          <a href="http://www.cs.indiana.edu:80/robotics/world.html">Internet 
+          Robotics Sources</a><br>
+          <br>
+          </font></p>
+        <p align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a name="#clubs"></a>Societies, 
+          Clubs, Publications, etc. </font></p>
+        <p align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="http://www.seattlerobotics.org/.">Seattle 
+          Robotics Society </a><br>
+          <a href="http://cwis.usc.edu:80/dept/robotics/publications.html">USC 
+          Robotics Lab On-line Publications</a><br>
+          <a href="http://mitpress.mit.edu/journal-home.tcl?issn=10645462">Artificial 
+          Life Journal</a><br>
+          <br>
+          </font></p>
+        <p align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a name="#contest"></a>Contests, 
+          Meeting Schedules, and Courses </font></p>
+        <p align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="http://www.robots.net/rcfaq.html">Robot 
+          Contests and Competitions</a><br>
+          <a href="http://sst.lanl.gov/robot/html/events.html">BEAM Events</a><br>
+          </font></p>
+        <p align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a name="#elect"></a>General 
+          Electronics Information Sources </font></p>
+        <p align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="http://www.hut.fi/Misc/Electronics/">Tomi 
+          Engdahl's electronics info page<br>
+          </a><a href="http://www.ideal.net.au/chipdir/ttl.htm">TTL logic information</a><br>
+          <a href="http://www.pericom.com/products/sinter/inter52.html">Pericom 
+          Chip reference</a><br>
+          <a href="http://www.parallaxinc.com/">BASIC Stamp info from Parallax</a><br>
+          <a href="http://www.centrovision.com/tech2.htm">A Photodiode Primer</a><br>
+          <a href="http://www.protel.com">PROTEL - Schematic editors, PCB software, 
+          etc..</a><br>
+          <a href="http://www.sablesys.com/measure.html">ONLINE MEASUREMENT GUIDE</a><br>
+          <a href="http://www.nutsvolts.com/">Nuts and Volts</a><br>
+          </font></p>
+        <p align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a name="r_links">Robotics 
+          links from everywhere</a></font></p>
+        <p align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><br>
+          <a href="http://www.ee.uwa.edu.au/~braunl/improv">Image processing for 
+          robot vision<br>
+          </a><a href="http://www.phobe.com/furby/">Furby Autopsy </a><br>
+          <a href="http://telerobot.mech.uwa.edu.au/">Robotics and Automation 
+          Laboratory</a><br>
+          <a href="http://www.frc.ri.cmu.edu/robotics-faq/">Robotics Frequently 
+          Asked Questions List</a><br>
+          <a href="http://www.cc.gatech.edu/aimosaic/robot-lab/MRLHome.html">The 
+          Mobile Robot Laboratory Home Page</a><br>
+          <a href="http://www.cs.yale.edu/HTML/YALE/VISION/GroupPR.html">The Yale 
+          Vision and Robotics Group</a><br>
+          <a href="http://www.jpl.nasa.gov/technology">NASA Robotics </a><br>
+          <a href="http://piglet.cs.umass.edu:4321/">The Laboratory for Perceptual 
+          Robotics </a><br>
+          <a href="http://www.cs.man.ac.uk/robotics/">Robotics Research, Department 
+          of Computer Science, Manchester University</a><br>
+          <a href="http://piglet.cs.umass.edu:4321/robotics.html">Robotics Internet 
+          Resources Page</a><br>
+          <a href="http://www.hompro.com/techkids">Tech Kids</a> <br>
+          <a href="http://arielle.informatik.uni-kl.de/">Research Group Autonomous 
+          Mobile Robots</a><br>
+          <a href="http://www.ornl.gov/rpsd/rpsd.html">RPSD Home Page</a><br>
+          <a href="http://www.geocities.com/SiliconValley/8005/">Scott's Robotics 
+          Page</a><br>
+          <a href="http://www.soc.soton.ac.uk/OTD/asub/cotdasub.html">Autosub 
+          Home Page</a><br>
+          <a href="http://bronte.umcs.maine.edu/auv-page.html">Autonomous Underwater 
+          Vehicle Home Page</a><br>
+          <a href="http://www.cs.nps.navy.mil/research/auv/auv.html">NPS Center 
+          for Autonomous Underwater Vehicle Research </a><br>
+          <a href="http://cimar.me.ufl.edu/~asme/contests/uuv.html">Unmanned Underwater 
+          Vehicle Project</a><br>
+          <a href="http://www.kipr.org/robots/drip.html">The DRIP Underwater Robot</a><br>
+          <a href="http://web.mit.edu/afs/athena/org/t/towtank/www/tuna/">RoboTuna 
+          </a><br>
+          <a href="http://www.ai.mit.edu/projects/eod-robots/">Explosive Ordnance 
+          Disposal Robots</a><br>
+          <a href="http://www.cs.indiana.edu/robotics/stiquito.html">Analog VLSI 
+          &amp; Robotics Laboratory - Indiana State University</a><br>
+          <a href="http://www.mil.ufl.edu/">Machine Inteligence Laboratory - University 
+          of Florida</a><br>
+          <a href="http://www.shadow.org.uk/">Shadow Robot Project: The SHADOW 
+          Projects</a><br>
+          <a href="http://www.xs4all.nl/~sbolt/e-spider.html">The Spider</a><br>
+          <a href="http://real.uwaterloo.ca:80/~robot/">Microprocessor Controlled 
+          Autonomous Modular Walking Vehicle </a><br>
+          <a href="http://www.cs.cmu.edu/afs/cs.cmu.edu/project/lri-13/www/atacama-trek/">NASA 
+          Nomad - The Atacama Desert Trek</a><br>
+          </font></p>
+        <p align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><br>
+          <u>Cool Assorted Stuff : </u><br>
+          <a href="http://www.fh-konstanz.de/studium/ze/cim/projekte/webcam/">The 
+          Net Robot</a><br>
+          <a href="http://www.robotmag.com/hardware/design2.html">Robot Magazine 
+          Design Tips</a><br>
+          <a href="http://www.nwlink.com/~kevinro/guide/index.html">Standard Technologies 
+          of the Seatle Robotics Society</a><br>
+          <a href="http://www.ifi.unizh.ch/groups/ailab/links/robotic.html">AI 
+          Lab - Zurich</a><br>
+          <a href="http://alfa.ist.utl.pt/~l39776/robotic.html">Robotics on the 
+          WWW - more links</a><br>
+          <a href="http://ibd.ar.com/ger/comp.robotics.html">The Green Eggs Report 
+          - URLs from COMP.ROBOTICS</a><br>
+          <a href="http://www.texoma.com/ghs/robotics.html">Robotics Links from 
+          USFirst</a><br>
+          <a href="http://brl.ee.washington.edu/BRL/project/aarm/">The Anthroform 
+          Arm Project</a><br>
+          <a href="http://brl.ee.washington.edu/BRL/devices/mckibben/">McKibben 
+          Artificial Muscles</a><br>
+          <a href="http://www.frasco.demon.co.uk/rodney/mechan/design.htm">Frank 
+          Scott's Hexapods</a><br>
+          <a href="http://www.amsci.org/amsci/issues/Sciobs98/sciobs98-03robots.html">Microsatelites</a><br>
+          <a href="http://www.robotmag.com">Robot Magazine</a><br>
+          <a href="http://surf.to/BEAM">Kristoffer Lidman BEAM robots</a><br>
+          <a href="http://www.rdrop.com/~marvin/explore/servhack.htm">Hacking 
+          a Servo by Kevin Ross</a><br>
+          <a href="http://www.parallaxinc.com/">Paralax Inc. (BASIC Stamps)</a><br>
+          <a href="http://www.divent.com/technology/index.html">PocketBot</a><br>
+          <a href="http://www.bobblick.com/bob/stamp/">Bob Blicks Basic Stamps</a><br>
+          <a href="http://www.hvwtech.com/">HVW Technologies</a><br>
+          <a href="http://www.tiac.net/users/bigqueue/others/robot/homepage.htm">Nashua 
+          Robot Club</a><br>
+          <a href="http://www.seetron.com/">Scott Edwards Electronics</a><br>
+          <a href="http://www.robotmag.com/hardware/bendsens.html#intro">Bend 
+          Sensors article from Robot Mag.</a><br>
+          <a href="http://www.imagesco.com/catalog/flex/FlexSensors.html">Flex 
+          Sensors</a><br>
+          <a href="http://sst.lanl.gov/robot/html/work98.html">1998 BEAM Workshop</a><br>
+          <a href="http://www.dac.neu.edu/msc/lamprey.html">Lamprey Based Undulatory 
+          Robot </a><br>
+          <a href="http://www.telefonica.es/fat/vida.html">LIFE 2.0 Competition</a><br>
+          <a href="http://www.cureparalysis.org/nnvl/">Neural Networks for Vertebae 
+          Locomotion </a><br>
+          <a href="http://www.klab.caltech.edu/~harrison/tell98/album98-foyer.html">Tellerude 
+          1998 </a><br>
+          <a href="http://www.klab.caltech.edu/~timmer/tellalbum/mt-walker.gif">Mark's 
+          Walker - From the Telerude Library</a><br>
+          <a href="http://faculty.vassar.edu/~jolong/ONRlamprey.html">Lamprey 
+          Locomotion </a><br>
+          <br>
+          </font></p>
+        <p align="center"><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><a name="r_supplier"><u>Supplier 
+          Index </u></a><br>
+          <a href="http://www.sciplus.com/">American Science &amp; Surplus</a><br>
+          <a href="http://www.Allcorp.Com">All Electronics</a><br>
+          <a href="http://www.solarbotics.com">SolarBotics Home Site</a><br>
+          <a href="http://www.digikey.com/">Digikey</a><br>
+          <a href="http://www.jdr.com/JDR">JDR Microdevices </a><br>
+          <a href="http://www.smarthome.com/">Smart Home Catalogue </a><br>
+          <a href="http://www.dse.com.au">Dick Smith Electronics</a><br>
+          <a href="http://www.rcboats.com/">Sub-Tech</a></font><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><br>
+          <a href="http://www.edmundscientific.com">Edmund Scientific</a><br>
+          <a href="http://www.techmax.com/" http>TechMax</a><br>
+          <a href="http://www.bullnet.co.uk/shops/test/Default.htm">Bull Electrical 
+          </a><br>
+          <a href="http://www.web-tronics.com">Web-Tronics </a><br>
+          <a href="http://www.conrad-electronic.com">Conrad Electronics </a> <br>
+          <a href="http://www.inuktun.com">Inuktun Services Ltd </a><br>
+          <a href="http://www.jaycar.com.au">JAYCAR ELECTRONICS </a><br>
+          <a href="http://www.lynxmotion.com">Lynx Motion </a> <br>
+          <a href="http://www.robotbooks.com/">RobotBooks </a><br>
+          <a href="http://www.mondo.com">MondoTronics </a><br>
+          <a href="http://www.thinktink.com/pcbfram.htm">Think &amp; Tinker, Ltd. 
+          </a><br>
+          <a href="http://www.expresspcb.com">Express PCB</a><br>
+          <a href="http://www.towerhobbies.com">Tower Hobbies </a><br>
+          </font></p>
+        <p align="center"><font color="#800080" size="2" face="Verdana, Arial, Helvetica, sans-serif">If 
+          you know of any other useful sites that should be included in this index, 
+          <a href="mailto:support@&#8230;?subject=Please%20list%20this%20site%20on%20the%20Robotics%20Links"><br>
+          click here</a>. </font></p>
+      </div>
+      <p align="left">&nbsp;</p>
+      </td>
+  </tr>
+  <tr> 
+    <td height="41" width="214"> 
+      <p align="center">&nbsp;</p>
+    </td>
+    <td height="41" width="563"> 
+      <div align="center"></div>
+    </td>
+  </tr>
+</table>
+</BODY></HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

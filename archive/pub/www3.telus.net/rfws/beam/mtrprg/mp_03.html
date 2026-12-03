@@ -1,0 +1,328 @@
+<HTML>
+<HEAD>
+ <TITLE>Circuits - Human motor theory in robotics.</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Implementing Motor Programs in hardware.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!------------------------------------ Page title ------------------------------------>
+   <H2 ALIGN="center">The Application of Human Motor Control Theory to Robotics</H2>
+   <H3 ALIGN="center">Circuits</H3>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_article.html">Articles</A>]
+    <BR>
+    [<A HREF="mp_00.html">Intro</A>]
+    [<A HREF="mp_01.html">Human</A>]
+    [<A HREF="mp_02.html">Robot</A>]
+    [Circuits]
+    &nbsp;&nbsp;
+    [<A HREF="mp_0A.html">A - Systems</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+
+   These circuits are designed to implement a Motor Program in a typical robot. For 
+   now these are experimental. However, there should be enough here to get the 
+   experienced amateur started.
+
+   <P>
+   <H4>Motor Drivers</H4>
+
+   The first circuit is a simple motor controller/driver. It uses a 74AC240 chip to 
+   combine speed control, direction, and power supply to a small DC gearmotor. This design 
+   will handle a motor drawing 60 mA or less with no significant voltage loss. It 
+   can be used safely at 100 mA but at this current there will be a 15% voltage loss 
+   through the chip. For higher currents two chips can be used, one driving each side 
+   of the motor. In that case both enable lines on one of the chips should be tied 
+   together and used for PWM control.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="mp_x_03-01.gif" ALIGN="center" WIDTH="460" HEIGHT="230" BORDER="1"
+         HSPACE="10" ALT="Simple motor driver.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+   The pullup resistors enable any number of circuit outputs to be connected to one driver
+   input through isolating diodes. If a Motor Program circuit accidentally sends both 
+   forward and reverse signals to the same motor at the same time, no harm is done. The 
+   motor just locks in position.
+
+   <P>
+   <H4>Basic Circuit</H4>
+
+   The next circuit shows the parallel branch arrangement, with the conditioner and 
+   filter neurons preceding the branches. The required F-line connections to the filter 
+   neuron are shown in gray. These are always required when a filter neuron is present, 
+   but they are normally omitted from the circuit drawings.
+   <P>
+   The branches are shown with just two neurons, one to delay the start of a motion 
+   and the other to determine the duration. It is generally permissible to assemble all 
+   the movements performed by a single motor in one branch. There will never be a need 
+   to overlap these functions as the motor can only turn in one direction at a time. 
+   While not strictly necessary, this approach will make it easier to understand what 
+   is happening in the circuit and may make wiring a little simpler to troubleshoot.
+
+   <P>
+
+     <IMG SRC="mp_x_03-02.gif" ALIGN="left" WIDTH="380" HEIGHT="350" BORDER="1"
+         HSPACE="10" ALT="Parallel neurons with filter and inhibition.">
+
+   One I-line (inhibiting line) is shown in blue as a typical example. Unlike the other 
+   "lines" that thread their way through these circuits I-lines are optional and do not 
+   have to connect to all the neurons. It may, in fact, be useful to have several 
+   independent I-lines in one circuit. I-lines are a departure from the human model of 
+   Motor Programs but they simulate the Golgi tendon organs found in human physiology. 
+   Their main purpose is to cut short a motion when some kind of signal is received. One 
+   good application is as an "injury prevention" system which uses a limit switch to 
+   shut down a motor when it reaches the desired limit of motion. The limit switch is 
+   connected to ground and a separate I-line runs from each limit switch to the neurons 
+   that control the motor for that joint.
+   <P>
+   A similar application is useful when a robot or limb is "learning". One of the first 
+   Motor Programs to be established will most likely be a "return to your starting 
+   position" program. The program can start all the motor running simulateously in the 
+   appropriate direction and again, limit switches can turn off the appropriate neurons 
+   when the various joints have returned to the proper starting places.
+
+   <BR CLEAR="left">
+   <P>
+
+   The diodes at each motor connection isolate the various Motor Programs. From a practical 
+   viewpoint, these diodes are best connected at the Motor Program rather than near the 
+   driver circuit. This will allow a single line from each driver input to thread its way 
+   to all the different Motor Programs. 
+   <P>
+   The conditioner and filter will be of some interest. The conditioner is not necessary 
+   if the Motor Program receives a short, falling signal from the selection circuit. If 
+   there is any doubt about the nature of the triggering signal, however, this neuron is 
+   best left in place.
+   <P>
+   The observant reader might notice that the F-line could actually be connected directly 
+   to the conditioning neuron bias point and the filter neuron omitted entirely. This is 
+   not generally recommended, for three reasons.
+   <OL>
+    <LI>There can be a brief interuption in the F-line signal when a long delay neuron 
+        times out and the pulse travels to the duration neuron.
+    <LI>The arrangement with both the conditioning and filter neurons transmits the trigger 
+        pulse <EM>immediately</EM> to all the branches. Without the filter neuron in place, 
+        there will be a short delay while the conditioning neuron remains on.
+    <LI>The filter neuron can be used to block incoming signals for quite some time after 
+        the motor program has finished. This will prevent the accidental triggering of the 
+        same Motor Program twice in succession -- a situation which could have serious 
+        consequences for both the robot and its surroundings. The filter neuron does not 
+        start its timed blocking action until all the neurons in the various branches have 
+        performed their tasks.
+   </OL>
+
+   <P>
+   <H4>Parameters</H4>
+
+   Parameters are the heart of the proposed system. They allow one Motor Program to control 
+   an entire class of motions. All that is required to add another motion is a new P-line 
+   (parameter line) and a handful of diodes and resistors. This sort of arrangement allows 
+   a wide variety of similar motions to be performed simply by adding extra inexpensive 
+   components -- the basic Motor Program need not be altered.
+
+   <P>
+     <IMG SRC="mp_x_03-03.gif" ALIGN="left" WIDTH="380" HEIGHT="350" BORDER="1"
+         HSPACE="10" ALT="Parallel neurons with parameters.">
+
+   The circuit diagram shows two P-lines in blue. Typically there would be a great many 
+   more, possibly dozens. For testing and proof-of-concept the selection of the 
+   appropriate P-line is done by the designer, either with a jumper block or a single 
+   pole rotary switch. The parallel port of a processor can also be used to pull the 
+   appropriate P-line low.
+   <P>
+   Two unusual conditions may need to be dealt with. First, how can the designer start 
+   a motor immediately with no initial delay? If this motor is <EM>always</EM> to be 
+   started right away, the delay neuron can be omitted. However, if the "instant start" 
+   requirement will depend on a P-line, the answer is to use a very small resistor in 
+   the delay neuron, on the order of 1 kilohm. This allows the initial pulse to pass 
+   through instantly.
+   <P>
+   The other condition is when an entire branch is to be isolated. This can best be 
+   done by leaving out the delay resistor entirely and just connecting the diode directly 
+   to the P-line. This may not work if the P-line is very long or if a breadboard is 
+   being used for prototyping. In that case, the second alternative is to use a 1 kilohm 
+   resistor in the duration neuron. This will allow a tiny pulse to reach the motor but it 
+   will hardly be noticed.
+   
+   <BR CLEAR="left">
+   <P>
+
+   While F-lines have not been shown in this diagram, they are still required as long as 
+   the filter neuron is used. I-lines may be added as needed.
+
+   <P>
+   <H4>Speed Control</H4>
+
+   To perform a fast, skilled motion with a multi-jointed limb demands that motor speed 
+   can be varied over a wide range. The diagram below shows a typical Motor Program branch 
+   where the duration neuron activates a simple bicore. The pulse width of the bicore is 
+   a parameter, set by using P-lines to change the resistance in the second neuron. The 
+   output of the bicore provides Pulse Width Modulation (PWM) to the motor driver.
+
+   <P>
+     <IMG SRC="mp_x_03-04.gif" ALIGN="left" WIDTH="380" HEIGHT="240" BORDER="1"
+         HSPACE="10" ALT="Branch showing delay, duration, and PWM speed control.">
+
+   R1 and C1 determine the "off" time of the pulse, while R2 and C2 determine the "on" time. 
+   The only variable that can be changed with parameters is R2, so it is important to choose 
+   the other component values carefully. A good starting point is to have C1 and C2 equal 
+   0.1 uF, and R1 equal 100 k ohms. This gives a respectable range of pulse widths. With 
+   R2 equal to 22 kilohms, the pulse ratio will be 18% (output is "on" 18% of the time).
+   With R2 equal to 2.2 megohms, the pulse ratio will be 96%. Frequencies will vary 
+   between 6 hz and 120 hz.
+   <P>
+   The diagram shows Schmitt inverters for the delay and duration neurons and "plain" 
+   inverters for the bicore. The Schmitt inverters are required as shown to give a clean 
+   transition when the neuron times out. Schmitt inverters are permitted for the bicore, 
+   but regular inverters may prove more useful if an acceleration module is introduced.
+
+   <BR CLEAR="left">
+   <P>
+
+   This circuit element is so common in the proposed Motor Program model that it becomes
+   a standard building block. If acceleration is not an issue, or if it can be dealt with 
+   in a step-wise fashion, then a complete Motor Program can be assembled using just this 
+   circuit element along with a pair of neurons for conditioning and filtering.
+
+   <P>
+   <H4>Acceleration</H4>
+
+   The final circuit element provides for smooth acceleration -- a gradual increase in the 
+   motor speed. This circuit is frankly experimental. I have used a version of it to 
+   produce a variable frequency oscillation but I have not tested this particular variation.
+
+   <P>
+     <IMG SRC="mp_x_03-05.gif" ALIGN="left" WIDTH="450" HEIGHT="310" BORDER="1"
+         HSPACE="10" ALT="Branch showing delay, duration, and PWM speed control with 
+                           acceleration module.">
+
+   The acceleration module plugs into the previous circuit between the output of the 
+   duration neuron and the PWM bicore. It consists of resistor R3, capacitor C3, an
+   operational amplifier, and another set of parameter resistors, R4. 
+   <P>
+   The op-amp is connected as a voltage follower and will duplicate the voltage on 
+   capacitor C3 without discharging the cap.  R3 and R4 establish an initial voltage 
+   when a P-line is activated but before the duration neuron is active. This voltage 
+   should be above the low-going threshold of the first bicore neuron. When the 
+   duration neuron fires, R3 is switched into a parallel configuration with the 
+   active R4 and capacitor C3 begins to discharge, causing the voltage to fall. 
+   As the voltage falls, the delay of the first bicore neuron becomes shorter 
+   and the PWM on-time increases.
+   <P>
+   This circuit has some shortcomings and I invite suggestions for improving or 
+   replacing it. If it proves unsatisfactory, a step-wise increase in speed can be 
+   substituted by linking several PWM circuits in series.
+   <P>
+   Negative acceleration (deceleration) is possible by <EM>not</EM> connecting the motor 
+   output to the motor, but by using the PWM output. This will apply a pulsing brake to 
+    the motor, gradually slowing it down.
+
+   <BR CLEAR="left">
+
+   <P><HR WIDTH="50%">
+   <H3 ALIGN="center">Programming The Parameters</H3>
+
+   For intial experimentation, the best approach may be to lay out the neurons that make 
+   up a Motor Program on a breadboard -- probably a large one. Then run a line from each 
+   bias point to a separate <EM>programming board</EM>. Diodes for several parameter sets 
+   can be pre-installed. The resistors used as parameters can then be plugged in, tested, 
+   and replaced as necessary. Potentiometers could also be used as a convenient way to 
+   set parameters, but beware of using small, inexpensive trimpots. These devices usually 
+   have a life expectancy of only 50 to 100 turns.
+
+   <P>
+     <IMG SRC="mp_x_03-06.gif" ALIGN="left" WIDTH="380" HEIGHT="400" BORDER="1"
+         HSPACE="10" ALT="Two branches with a programming board.">
+
+   The diagram shows two branches, each with a complete Motor Program Module. The red lines 
+   show the 6 bias points being brought out to a separate programming board, which is shown 
+   in blue. In this case, 4 P-lines are shown.
+   <P>
+   Notice the intense use of diodes and resistors. In this simple case, 24 diodes and 
+   parameter resistors are used. In a simple arm with 3 joint motors and a motorized 
+   grasping claw, an estimated 6 to 8 Motor Program Modules are required to perform a 
+   simple "move and grasp" motion. Given a minimum of three parameter sets (one to 
+   return to the starting position, one for the current test, one for the previous 
+   test) this means a total of roughly 300 diodes and 
+   200 resistors. Clearly this is not for the faint of heart.
+   <P>
+   The <EM>good</EM> thing about this concept is the relative easy of "programming" 
+   hardware. Once a reasonably good movement pattern is established, creating variations 
+   is a matter of adding diodes and resistors, all in one area.
+
+   <BR CLEAR="left">
+
+   <P><HR WIDTH="50%">
+   <H3 ALIGN="center">Getting Started</H3>
+
+   The best advice I can give is this; don't get carried away. This is untested theory and 
+   there will be problems so keep it simple at first. A good starting point is a limb 
+   involving three motors, such as a simple horizontal arm or an articulated leg. Remember 
+   that there is no circuit for "holding" a motor in position so the horizontal arm may 
+   be best approach. Don't forget that these circuits "eat" resistors and diodes so be 
+   sure to have a good selection on hand.
+   <P>
+   Think about safety! Keep things small and light, and don't forget about inertia. If 
+   you get a long heavy arm swinging wildly you can do significant harm to the motors, 
+   yourself, and bystanders. Remember that unlike more conventional BEAM circuits, you 
+   can cause some very big and unexpected motions. And because of the ease of adding and 
+   changing resistors, a simple mistake in selecting a resistor may turn a previously docile 
+   arm into a club. Give some serious thought to adding limit switches attached to I-lines 
+   to restrict the motion of your test limb.
+   <P>
+   Experiment cautiously and methodically. Keep a notebook handy to record any observations 
+   you might have. Make a sketch of each motor program you try and record 
+   the successful parameter values. Share your ideas -- co-operation, not competition, is 
+   what made our respective countries great. And above all else, have fun.
+   <P>
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_article.html">Articles</A>]
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    [<A HREF="mp_02.html">Prev</A>]
+    <BR>
+    [<A HREF="mp_00.html">Intro</A>]
+    [<A HREF="mp_01.html">Human</A>]
+    [<A HREF="mp_02.html">Robot</A>]
+    [Circuits]
+    &nbsp;&nbsp;
+    [<A HREF="mp_0A.html">A - Systems</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="../anr_copyright.html">Copyright</A> &copy; 2001 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2001-12-31.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

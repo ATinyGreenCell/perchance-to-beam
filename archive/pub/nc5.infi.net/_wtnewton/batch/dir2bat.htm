@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+   <TITLE>Dir2Bat Batch File</TITLE>
+   <META NAME="GENERATOR" CONTENT="Mozilla/3.04Gold (Win95; I) [Netscape]">
+</HEAD>
+<BODY>
+
+<H2>DIR2BAT - An Application Compiler</H2>
+
+<P>Do you collect web pages and wish you could turn each of them into a
+single file? Or be able to compress applications so they don't take up
+excessive disk space when not being used? DIR2BAT for Windows 95 uses the
+PKZIP utilities <A HREF="ftp://ftp.simtel.net/pub/simtelnet/msdos/arcers/pkz204g.exe">PKZIP.EXE,
+PKUNZIP.EXE</A> and <A HREF="ftp://ftp.simtel.net/pub/simtelnet/win95/compress/pk250c32.exe">PKZIP25.EXE</A>
+to compress entire directory branches with a designated run file into a
+single self-extracting batch. Both versions are needed, 2.04 because it
+will tolerate having the archive attached to the end of a batch file, and
+2.50 to deal with Windows' long filenames.</P>
+
+<P>For best results place DIR2BAT.BAT in a path directory.<BR>
+To use, go to the directory you wish to compress and enter...</P>
+
+<UL>
+<PRE>DIR2BAT outfile.bat runfile.ext *.*</PRE>
+</UL>
+
+<P>...where outfile.bat is the name of the batch to create, runfile.ext
+is the file to launch, and *.* represents the files to compress (all of
+them). You can also specify individual filenames or masks if you only want
+to compress specific files in the directories. Paths can also be specified
+for the output file and directory/files to compress, the path for the run
+file must be relative if specified.</P>
+
+<P>An earlier version posted here used only PKZIP/UNZIP and was limited
+to 8.3 filenames and required a tricky batch to rename/edit the files if
+long filenames were present, and worse occasionally bugged out, unzipping
+the first file out of tempdir.zip instead of the tempdir.zip file. The
+PKZIP25 patches worked fine, only drawback is the need for both versions
+of PKZIP.</P>
+
+<P>Here it is... (also in the <A HREF="utilbats.zip">utilbats.zip</A> file)</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<PRE>:: DIR2BAT  (c)1998 Terry Newton  7/14/98
+:: Requires PKZIP25.EXE, PKZIP.EXE and PKUNZIP.EXE
+:: Designed for Windows 95
+::
+:: This batch &quot;compiles&quot; directories with subdirectories
+:: into compressed self-extracting batch files that when
+:: run temporarily decompress and run the specified file
+:: using the Win95 start command. Particularly handy for
+:: compressing web pages or &quot;running&quot; them from an archive,
+:: can also be used to compress complete applications.
+:: Decompresses to the current drive.
+::
+:: Usage: DIR2BAT batfile runfile filemask [filemask] ...
+:: For example: DIR2BAT webpage.bat index.htm *.*
+:: Batfile should end in .bat
+::
+@echo off
+if .%3==. echo DIR2BAT batfile runfile filemask [filemask] ...
+if .%3==. goto end
+echo Compiling...
+md \dir2bat$
+:: zip up target files...
+pkzip25&gt;nul -add -dir \dir2bat$\tempdir.zip %3 %4 %5 %6 %7 %8 %9
+pkzip&gt;nul \dir2bat$\dir2bat.zip \dir2bat$\tempdir.zip
+:: create a loader...
+echo&gt; \dir2bat$\dir2bat.t1 @echo off
+echo&gt;&gt;\dir2bat$\dir2bat.t1 md \dir2bat$
+echo&gt;&gt;\dir2bat$\dir2bat.t1 pkunzip %%0 \dir2bat$
+echo&gt;&gt;\dir2bat$\dir2bat.t1 pkzip25 -ext -dir \dir2bat$\tempdir \dir2bat$
+echo&gt;&gt;\dir2bat$\dir2bat.t1 del \dir2bat$\tempdir.zip
+echo&gt;&gt;\dir2bat$\dir2bat.t1 cls
+echo&gt;&gt;\dir2bat$\dir2bat.t1 echo.
+echo&gt;&gt;\dir2bat$\dir2bat.t1 echo Launching %2
+echo&gt;&gt;\dir2bat$\dir2bat.t1 echo Waiting for application to end...
+echo&gt;&gt;\dir2bat$\dir2bat.t1 start /w \dir2bat$\%2
+echo&gt;&gt;\dir2bat$\dir2bat.t1 deltree /y \dir2bat$
+echo&gt;&gt;\dir2bat$\dir2bat.t1 cls
+:: add an EOF char...
+copy \dir2bat$\dir2bat.t1 \dir2bat$\dir2bat.t2 /a&gt;nul
+:: append loader and zip and copy to target in current...
+copy/b \dir2bat$\dir2bat.t2+\dir2bat$\dir2bat.zip %1&gt;nul
+:: clean up...
+deltree /y \dir2bat$&gt;nul
+:end
+</PRE>
+
+<P>
+<HR WIDTH="100%"><BR>
+</P>
+
+</BODY>
+</HTML>

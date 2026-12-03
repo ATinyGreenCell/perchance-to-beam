@@ -1,0 +1,178 @@
+<HTML>
+<HEAD>
+ <TITLE>Circuit - A head follower that tracks eye movement.</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="A BEAM Head circuit that follows the motion of eyes 
+             that are tracking light.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%"></TD>
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H2 ALIGN="center">Head Follower</H2>
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_circuit.html">Circuits</A>]
+    &nbsp; &nbsp; &nbsp; &nbsp;
+    [<A HREF="c_shy_00.html">Main</A>]
+    [<A HREF="c_shy_01.html">Head I</A>]
+    [<A HREF="c_shy_02.html">Head II</A>]
+    [<A HREF="c_shy_03.html">Head III</A>]
+    [Follow]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+   <H3>Introduction</H3>
+
+   This is an auxiliary circuit that allows a much more complex head to be built. One of 
+   the ShyHead circuits is used to move a pair of eyes (or just one if you like the wierd 
+   look.) The Head Follower causes the head to turn as the eyes shift to one side or the 
+   other, just as humans turn their heads to keep their eyes looking more-or-less straight 
+   ahead.
+
+   <P>
+   <H3>Eyes</H3>
+
+   There's no reason that a "head" has to look like a head. It can look like an "eye". 
+   Place the two LDR's side by side but facing slightly away from each other, attach 
+   them to a vertical shaft and then connect the shaft to a motor. Surround this (or cover 
+   the front) with an eye-like shell and cut an opening in front of the LDR's. Connect 
+   to a light-seeking head circuit and you have an eyeball that tracks the light.
+   <P>
+   You can place a second similar eye beside the first, but why bother giving it another 
+   light-seeking circuit? Just connect it to the first eye with a connecting rod. If 
+   this is successful and you're mechanically inclined, perhaps later you can mount the 
+   whole assembly on a horizontal shaft to get a second degree of freedom. Place the LDR's
+   for the vertical motion in the "empty" eye.
+
+   <P>
+     <IMG SRC="shhd_x_05-01.gif" ALIGN="left" WIDTH="350" HEIGHT="300" BORDER="1"
+         HSPACE="10" ALT="Eye and head assembly.">
+
+   If you've gone to the trouble of making a couple of eyes that track the light, it seems 
+   natural to put them in some kind of head assembly. So why not make the head turn as 
+   well? A suitable mechanism is depicted at the left. The upper motor moves the eyes 
+   through a linkage, the whole works being mounted on a head frame. The head frame is 
+   then attached to a shaft driven by the lower motor which is mounted on a stand.
+   <P>
+   One tip when designing mechanisms like this -- the less mass the motors have to move, 
+   the less energy is required. Even more important though is to keep what mass there is 
+   close to the centerline of the motor shaft. That's why the eyes are shown as a 
+   lightweight shell. If you keep them small and light you can make them move quite 
+   quickly, even with a small motor.
+   <P>
+   There is one unexpected complication to deal with. A head (as we usually tend to build 
+   it) can turn in a full circle. Eyes cannot (unless you want to get really weird). Some 
+   kind of stop is needed to prevent motion beyond reasonable limits. A mechanical stop 
+   is easy to install but may be very hard on the motors. An electric or electronic stop 
+   will have to stop the motor from continuing to move in its present direction, but it 
+   can't shut down the motor altogether. Otherwise the motor cannot run the other way to 
+   return the eye(s) to the center.
+
+   <BR CLEAR="left">
+
+   <P>
+   <H3>Head Follower</H3>
+
+   When we look at something, we tend to move our eyes first (lighter, easier to move) and 
+   then we turn our head to follow the movement our eyes. The fact is, it gets 
+   uncomfortable looking to the side for any length of time. Our eye muscles aren't used 
+   to it. In order to get a realistic connection between robotic eye and head motion, then, 
+   we want to somehow get our robotic head to "follow" the motion of the eyes. It turns 
+   out the electronics is much simpler than the eye mechanics.
+
+   <P>
+     <IMG SRC="shhd_x_05-02.gif" ALIGN="left" WIDTH="350" HEIGHT="200" BORDER="1"
+         HSPACE="10" ALT="Eye and head assembly.">
+
+   All that's needed to make a head follower circuit is to use a conventional head circuit 
+   and replace the pair of LDR's with a potentiometer. Not a trimpot -- they're meant for 
+   making intial tuning adjustment in circuits and only have a life of a few hundred 
+   rotations at most. Get a potentiometer with a shaft -- something that's designed for 
+   continuous use such as a volume control. As long as the potentiometer is centered, it 
+   simulates a pair of LDR's with balanced light. But as soon as it is shifted off center, 
+   it causes the motor to turn as though trying to find brighter light.
+
+   <BR CLEAR="left">
+
+   <P>
+   The trick, then, is to use a conventional light-seeking head to move the eyes and then 
+   drive the potentiometer in our head follower with the eye motor. When the eyes are 
+   centered, the potentiometer is centered and the head motor remains stationary. As soon 
+   as the eyes move a little off center the potentiometer also shifts off center, upseting 
+   the balance of the circuit. This causes the head motor to turn in an attempt to center 
+   the potentiometer. When the head turns far enough to allow the eyes to center themselves 
+   the potentiometer is again centered and the head stops moving. An ideal mechanism for 
+   moving the eyes is a motor-driven volume control used on some stereos. You can be 
+   assured that it's powerful enough to move the built-in potentiometer and if you keep 
+   the eye mechanism nice and light it should do the job perfectly. Just be sure that the 
+   motor is a straight DC motor, not a stepper.
+   <P>
+   Humans don't turn their heads with every little flicker of the eyes. For example, you 
+   probably don't move your head from side to side while reading a book. So for the head 
+   follower you will want a bit of a dead zone near the center of motion where the 
+   eyes (and potentiometer) can be a little off center without trigger head movement. 
+   <P>
+   An example of a head follower circuit is shown below. It's nothing more than a 
+   PowerSmart Head with the LDR's replaced by the potentiometer.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="shhd_x_05-03.gif" ALIGN="center" WIDTH="450" HEIGHT="240" BORDER="1"
+         HSPACE="10" ALT="Head follower circuit.">
+
+     <BR CLEAR="left">
+     </DIV>
+   <P>
+   As you can see, the circuit is simple. If you've built a successful head circuit, a 
+   head follower circuit is trivial. The tricky part is the mechanics. Keep things light, 
+   avoid heavy metals like brass, and keep any moving mass in line with the shaft.
+
+   <P>
+   <H3>Next</H3>
+
+   And that's it for now. This whole section of the site was a bit unexpected, kind of an 
+   accident caused by someone's suggestion. It's proved to be very useful and I now have 
+   a couple of non-head circuits that I may never have thought up without this idea. 
+   Thanks, Ori.
+   <P>
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_circuit.html">Circuits</A>]
+    &nbsp; &nbsp; &nbsp; &nbsp;
+    [<A HREF="c_shy_00.html">Main</A>]
+    [<A HREF="c_shy_01.html">Head I</A>]
+    [<A HREF="c_shy_02.html">Head II</A>]
+    [<A HREF="c_shy_03.html">Head III</A>]
+    [Follow]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2001-11-18.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

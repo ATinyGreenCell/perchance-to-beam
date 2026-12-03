@@ -1,0 +1,233 @@
+Experimental Disk Support for HP-IPL/OS (version 0.56)
+
+A common interface is defined by word definitions in disk.ipl,
+requires a disk-specific driver package to supply the destination
+code for device-independent calls. Currently there is support
+for Bob's IDE interface in the ide.ipl file, and support for the
+7900 drive in the 7900.ipl file. I had to make slight alterations
+to the "book code" to get it to run under the SIMH simulator,
+how much of an effect this has on real 7900 drives is not known.
+
+The interface scheme is simple: seek to 1K block, load 1K block,
+write 1K block, raw commands (like 100000 >IDE to reset the drive
+if it has a reset function), copy bootrom code into high memory,
+and copy binary load/run code into high memory. The main functions
+have zero-page vectors and variables to allow use from machine code.
+
+The low level support is pretty solid but needs to be tested on
+real hardware, only bugfixes should be needed. Let me know if
+something isn't working and I'll fix it.
+
+The unfinished bit is restricted to the dos.ipl file. The allocation
+and block-set/reset subroutines appear to work, at least on a small
+drive. High-block processing has not been tested.
+
+----------------------------------------------------------------------
+
+Low Level Disk Drivers
+
+These words implement a virtualized disk subsystem which can seek,
+read and write 1KW disk blocks from HP-IPL/OS or machine code.
+
+Contained in the disk.ipl file...
+
+command >IDE - sends raw IDE command...
+ 100000 - resets drive (real IDE only unless driver supports)
+ 101xxx - sets low 8 bits of block address
+ 102xxx - sets next 8 bits of block address
+ 103xxx - sets next 8 bits of block address
+ 104xxx - sets top 2 bits of block address
+ 110xxx - reads xxx blocks from IDE interface (real IDE only)
+ 111xxx - writes xxx blocks to IDE interface (real IDE only)
+ Note: the 7900 driver emulates only the block-set commands, all
+ others are ignored. The 7900 has no reset, and the raw read/write
+ commands would be too slow to emulate one word at a time.
+ Normally only 100000 >IDE should be used by disk software (to reset
+ drives that need resetting after error etc), use the block-setting
+ commands if you really want to set 8 bits at a time.
+<IDE - pushes disk drive status
+address W-1K - writes 1KW from memory address to selected disk block
+address R-1K - reads 1KW from selected disk block to memory
+ (note - selected block is incremented after each call to optimize
+  data transfer, if rewriting the same block seek again)
+blockH blockL SBLA - sets disk block address
+blockH blockL #blocks loadadr runadr LDFB - loads/runs binary image
+
+These words are for convenience, not necessarily permanent...
+DGEN - Saves 31-block system to block 8
+DBOOT - Loads 31-block system from block 8
+drive CHDRV - Change drive if supported
+platter CHPL - Change platter if supported
+?DRV - Report current drivers, drive/platter and status
+blockH blockL #words DBLK - dump #words from disk block
+
+Low-level ML interface... (numbers in octal)
+
+JSB 240,I with command in A - sends raw IDE command
+JSB 241,I - returns disk status in A
+JSB 242,I - W-IDE - writes word in A to IDE (real IDE only)
+JSB 243,I - R-IDE - reads word from IDE to A (real IDE only)
+JSB 244,I with address in A - writes 1K to current disk block
+JSB 245,I with address in A - reads 1K from current disk block
+JSB 246,I with blockL in 250, blockH in 251 - seeks to disk block
+JSB 247,I - copies drive-specific bootrom to memory address 77700
+Location 250 - block address low (blockL)
+Location 251 - block address high (blockH)
+Location 252 - drive number 0-3 (7900)
+Location 253 - platter number 0-1 (7900)
+Location 254 - number of blocks to binary load/run
+Location 255 - load address of binary
+Location 256 - run address of binary
+Location 257 - drive type, 0 for IDE, 1 for 7900, >1 for others
+JSB 260,I - calls binary load/run code
+
+Example... copy block 100 to 102 using machine code using
+1KW memory at 75700 as a buffer...
+
+ ....
+ CLA
+ STA 251             clear high-block
+ LDA SRCBLK
+ STA 250             set low-block to source
+ JSB 246,I           seek to source block
+ LDA BUFFAD
+ JSB 245,I           read disk block into buffer
+ LDA DSTBLK
+ STA 250             set low-block to destination
+ JSB 246,I           seek to destination block
+ LDA BUFFAD
+ JSB 244,I           write buffer to disk block
+ ....
+SRCBLK OCT 100
+DSTBLK OCT 102
+BUFFAD OCT 75700
+
+Same thing using HP-IPL/OS words...
+
+0 100 SBLA 75700 R-1K 0 102 SBLA 75700 W-1K
+
+----------------------------------------------------------------------
+
+IDE drive support in the ide.ipl file...
+
+!IDE (autostarting) - sets z.p. vectors to IDE driver code
+word W-IDE - writes word to IDE interface (legacy)
+R-IDE - reads word from IDE interface and pushes (legacy)
+IDEBOOT - runs !IDE then calls IDE bootrom code
+
+Source for the bootrom is in the ideboot.hpa file,
+source for the binary load routine is in the idebin.hpa file.
+
+Configured for IDE interface in Slot 23. To alter, edit ide.ipl
+including the octal code - check against source to ensure only
+the correct 23's are changed.
+
+----------------------------------------------------------------------
+
+7900 drive support in the 7900.ipl file...
+
+!DP7900 (autostarting) - sets z.p. vectors to 7900 driver code
+DPBOOT - runs !DP7900 then calls 7900 bootrom code
+
+Note... tested under the SIMH simulator only, slight code changes
+were needed to make the "book code" work, unknown what effect
+that has on a real 7900 drive. If it doesn't work it shouldn't
+take a lot to fix, main additions were extra CLC DC/CC instructions
+and CLF 6's which probably are needed anyway due to interrupts.
+
+Source for the modified bootrom is in the 7900_m.hpa file,
+source for the binary load routine is in the loadbin.hpa file.
+
+Before a 7900 can be booted a "boot extension" must be written to
+disk blocks 0-5. When run by the bootrom this program loads a 31KW
+binary image from block 8, source is in the boothpos.hpa file.
+
+The same program can write itself to disk...
+Load the boothpos.out ABS file
+Clear switch register, set bit 9 to write to the fixed platter,
+ set bits 0,1 to the desired drive number
+Execute from location 2011 octal, halts with code 77 when done.
+
+All code is configured for Slots 16/17. To change, edit 7900.ipl
+including the octal code, check against source to ensure the
+correct 16's and 17's are changed. Boothpos.hpa must also be
+reassembled and the new code run to lay down the corrected
+boot extension. Note.. the boot extension has hard-coded slots,
+will only boot on similarly configured system. I suppose I could
+write a self-configuring bootext that grabs the channel from
+switch settings.. if the need arises.
+
+----------------------------------------------------------------------
+
+*** not finished ***
+
+The dos.ipl file contains the beginnings of a disk operating system.
+Not much more than low level stuff like allocation and setting/releasing
+blocks is in place at the moment but the comments describe a system that
+divides the drive up into 64KW segments, each with its own allocation
+bitmap to permit support of a wide range of drive sizes without
+penalizing small drives with large data structures. Files must be
+sequential, and cannot cross a 64KW boundary, but directory entries
+record the full block address so it's not like partitions.. normally
+the user would not be aware that internally it manages the disk in
+64MW chunks. No limit to the number of files in a directory, and
+a directory entry can point to a new directory chain to implement
+subdirectories of any depth.. to provide the return chain each
+subdirectory would be created with a ".." file that points to the
+parent directory chain. Theoretically... just comments now but
+I'll document the bits that are in place and appear to work...
+
+The allocator(s)...
+
+#blocks bufferaddress GETBLOCKS - finds at least #blocks consecutive
+free disk blocks and pushes high then low block address. If no free
+space found pushes two zeros. Actually there are two versions of this
+routine, FFGETBLOCKS uses a find-first method by searching the FAT(s),
+LAGETBLOCKS uses a linear allocation method based on the free space
+variables from the "geometry" block (disk block 7, see comments).
+To permit experimenting with different allocation schemes a small
+GETBLOCKS word checks a variable (GBMETHOD) to see which one is
+selected and passes the call to either the FF or LA version. CHALLOC
+toggles the method and prints which one it is switching to. So long
+as the stock interface is used (GETBLOCKS and SETBLOCKS and no funny
+allocation stuff going on behind-the-scenes) then a file system
+should be capable of using either method as convenient.. switch to
+linear for efficient handling of sequential file copies, or use
+first-fit to allow re-use of space recovered from deleted files.
+For 7900-class drives I think the FF method will prove to be more
+efficient and allow much more disk activity before a "squeeze" is
+needed. For large IDE drives the LA method will probably be faster
+and given the usually huge drive dimensions time-to-squeeze is
+probably not a factor. If only one method is needed then either
+FF/LAGETBLOCKS can be renamed GETBLOCKS and the other method and
+select stuff removed. I still think find-first is better but that
+depends on how slow it is on a large IDE full of files, we probably
+won't know until there's a real file system to test it with.
+
+SETBLOCKS - this word sets blocks as either used or free and updates
+the free/used space variables in the geometry block.
+
+To mark used: #blocks blockH blockL #1 bufferaddress SETBLOCKS
+To mark free: #blocks blockH blockL #0 bufferaddress SETBLOCKS
+
+Do not inadvertantly free blocks that are already free, or use
+blocks that are already used. When marking used, use the numbers
+returned from the allocator, when freeing space use the numbers
+from the file's directory entry to make sure. Otherwise the
+free/used space variables can get out of whack or worse.
+
+FSINIT - writes an empty file system to disk, allows selecting
+sizes for 7900, 64MW, 1GW and 16GW sizes, edit/modify for other
+disk sizes.
+
+#words blockL DUMPBLOCK - dumps disk block to the screen for
+debugging, restricted to the first 64MW of disk (blockH = 0).
+
+The rest of the stuff is double math and big-number print
+subroutines and comments describing possible high-level words.
+A major lower-level part that needs to be added are subroutine
+words that manipulate directory entries, without these it's pretty
+hard to manipulate files...
+
+----------------------------------------------------------------------
+Last modified 6/28/03

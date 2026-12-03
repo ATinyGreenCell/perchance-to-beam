@@ -1,0 +1,386 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<meta name="keywords" content="robot, robotica, elettronica, minirobot, h bridge, ponte h, driver motori">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>IL DRIVER MOTORI</title>
+</head>
+
+<body>
+
+  <div align="center">
+    <table border="0" cellpadding="5" cellspacing="0" width="95%">
+      <tr>
+        <td width="100%">
+          <p align="left"><b><font face="Verdana" size="4"><font color="#CC3300">IL DRIVER
+          MOTORI («PONTE H»)</font><br>
+          </font><font face="Verdana" size="2">
+          <br>
+          &nbsp;&nbsp;&nbsp;</font></b></td>
+      </tr>
+    <center>
+      <tr>
+        <td width="100%">
+  <p align="justify"><font face="Verdana" size="2">Il driver per i motori è un circuito
+  che permette al segnale captato dai sensori di comandare lo stato del motore
+  (avanti - stop - indietro). Viene realizzato con un circuito chiamato «ponte
+  H» di cui qui sotto viene riportato lo schema concettuale (da <a href="http://www.acroname.com/robotics/info/articles/drivers/drivers.html"><b>http://www.acroname.com/robotics/info/articles/drivers/drivers.html</b></a>):</font>
+  <p align="center"><font face="Verdana" size="2"><img src="bsc_brdg.gif" align="middle" width="197" height="179">
+  </font>
+  <p align="justify"><font size="2" face="Verdana">Più di tante parole, per
+  capire come funziona un ponte H conviene costruire questo semplice circuito
+  con quattro interruttori (A, B, C, D), una pila (+ e -) e un motorino
+  (Load), osservando
+  cosa succede quando si chiudono i diversi contatti.</font>
+  <p align="justify">&nbsp;
+  <div align="center">
+    <table width="464" cellpadding="5">
+      <tr bgColor="#cccc99">
+        <td align="center" width="113"><span style="text-transform: uppercase"><b><font face="Verdana" size="2">combinazione</font></b></span>
+        <td align="center" width="113"><span style="text-transform: uppercase"><b><font face="Verdana" size="2">polarità</font></b></span>
+        <td align="center" width="230"><span style="text-transform: uppercase"><b><font face="Verdana" size="2">effetto</font></b></span>
+      <tr>
+        <td align="center" width="113" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">A
+          &amp; D</font></b>
+        <td align="center" width="113" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">avanti</font></b>
+        <td align="center" width="230" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">il
+          motore gira in avanti</font></b>
+      <tr>
+        <td align="center" width="113" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">B
+          &amp; C</font></b>
+        <td align="center" width="113" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">indietro</font></b>
+        <td align="center" width="230" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">il
+          motore gira all'indietro</font></b>
+      <tr>
+        <td align="center" width="113" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">A
+          &amp; B</font></b>
+        <td align="center" width="113" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">bloccato</font></b>
+        <td align="center" width="230" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">motore
+          frenato</font></b>
+      <tr>
+        <td align="center" width="113" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">Nessuna</font></b>
+        <td align="center" width="113" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">libero</font></b>
+        <td align="center" width="230" bgcolor="#CCCCCC"><b><font face="Verdana" size="2">motore
+          in folle</font></b>
+      </tr>
+    </table>
+  </div>
+  <p align="justify"><font size="2" face="Verdana">Una volta fatta un po' di
+  pratica con questo circuito, si può montare il circuito seguente che
+  sostituisce gli interruttori manuali con degli interruttori elettronici (=
+  transistor). Provate ad usare 2N2907 per Q1-Q2 (PNP) e 2N2222 per Q3-Q4 (NPN).
+  Le resistenze di base sono da 4,7K:</font>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="ponteh.jpg" width="378" height="285">
+  </font>
+  <p align="justify"><font size="2" face="Verdana">Il comportamento di un
+  ponte H è illustrato nella tabella che segue:<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;</font>
+  <div align="center">
+    <table border="1" cellspacing="0" width="42%">
+      <tr>
+        <td width="29%" bgcolor="#0000FF" align="center">
+          <p align="center"><b><font color="#FFFFFF" size="2" face="Verdana">IN
+          A</font></b></td>
+        <td width="30%" bgcolor="#0000FF" align="center">
+          <p align="center"><b><font color="#FFFFFF" size="2" face="Verdana">IN
+          B</font></b></td>
+        <td width="41%" bgcolor="#0000FF" align="center">
+          <p align="center"><b><font color="#FFFFFF" size="2" face="Verdana">MOTORE</font></b></td>
+      </tr>
+      <tr>
+        <td width="29%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font color="#000000" size="2" face="Verdana">0</font></b></td>
+        <td width="30%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">0</font></b></td>
+        <td width="41%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">FERMO</font></b></td>
+      </tr>
+      <tr>
+        <td width="29%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">1</font></b></td>
+        <td width="30%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">0</font></b></td>
+        <td width="41%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">AVANTI</font></b></td>
+      </tr>
+      <tr>
+        <td width="29%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">0</font></b></td>
+        <td width="30%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">1</font></b></td>
+        <td width="41%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">INDIETRO</font></b></td>
+      </tr>
+      <tr>
+        <td width="29%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">1</font></b></td>
+        <td width="30%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">1</font></b></td>
+        <td width="41%" align="center" bgcolor="#FFFFFF">
+          <p align="center"><b><font size="2" face="Verdana">FERMO</font></b></td>
+      </tr>
+    </table>
+  </div>
+  <p align="justify"><font size="2" face="Verdana">Come si vede, quando A e
+  B sono uguali (entrambi negativi o entrambi positivi), il motore non gira. Per invertire il senso di
+  marcia bisogna invertire i livelli logici di A e B.&nbsp;</font></p>
+  <p align="center"><font face="Verdana" size="2"><img border="1" src="driver6.gif" width="394" height="272"></font></p>
+  <p align="justify"><font face="Verdana" size="2"><b>NOTA</b> : la condizione
+  0/0 oppure 1/1 può provocare la distruzione dei transistor! Per questo
+  normalmente si aggiunge un inverter (U1A) tra l'entrata A e B. In questo modo,
+  ai capi del ponte si ottengono sempre due livelli logici opposti:</font></p>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="driver2.gif" width="448" height="256"></font></p>
+  <p align="justify"><font size="2" face="Verdana">Se volete
+  approfondire il discorso e sapete l'inglese, potete consultare questi siti: <a href="http://www.dprg.org/tutorials/1998-04a/"><img border="0" src="arrow.gif" width="26" height="10"></a><a href="http://www.solarbotics.net/library/circuits/driver.html"><img border="0" src="arrow.gif" width="26" height="10"></a>.
+  Oppure scaricate l'interessante articolo «<a href="http://www.parallax.com/dl/docs/cols/nv/vol1/col/nv23.pdf"><b>Electronic
+  Control for DC Motors</b></a>»<b> </b>da <b>Nuts &amp; Volts Stamp Application
+  PDFs.</b></font></p>
+  <p align="center"><a href="http://www.parallax.com/html_pages/downloads/nvcolumns/Nuts_Volts_Downloads.asp"><font face="Verdana" size="2"><img border="0" src="ban_nuts_and_volts.gif" width="435" height="34"></font></a></p>
+  <p align="justify"><font size="2" face="Verdana">Benché si possano
+  costruire dei circuiti a ponte H con componenti discreti, è molto più comodo
+  e sicuro utilizzare dei circuiti integrati.<br>
+  Il primo schema utilizza due integrati MAX626/7/8 della Maxim (uno per ogni
+  motore). Il MAX626 è un driver a Mosfet con cui si può realizzare
+  un ponte H estremamente compatto e con pochi componenti aggiuntivi. La
+  piedinatura e lo schema applicativo sono tratti dal datasheet della Casa
+  costruttrice:</font></p>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="ponteh1.gif" align="middle" width="307" height="318"></font></p>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="ponteh2.gif" align="middle" width="284" height="212"></font></p>
+  <p align="justify"><font face="Verdana" size="2"><b>NOTA</b>:
+  gli integrati MAX626/7/8 sono sostituibili con i MAX4426/7/8. Ecco uno
+  schema tratto dal sito <b><a href="http://www.robotroom.com/index.html" target="_blank"><font color="#000000">Robot
+  Room</font></a></b><a href="http://www.robotroom.com/HBridge.html" target="_blank"><img border="0" src="arrow.gif" width="26" height="10"></a>:</font>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="MAX4426.gif" width="392" height="308">
+  </font>
+  <ul>
+    <li>
+      <p align="justify"><font face="Verdana" size="2"><b>D1 - D4</b> sono diodi
+      Schottky (1N5817 - 1N5711) che proteggono l'integrato dalle extratensioni generate dal
+  motore.&nbsp;</font></li>
+    <li>
+      <p align="justify"> <font size="2" face="Verdana"> Le due resistenze da 10k
+      (opzionali) forzano gli ingressi (pin 2 e 4) al livello
+  logico 1.&nbsp;</font></li>
+    <li>
+      <p align="justify"> <font size="2" face="Verdana"> Collegare l'alimentazione
+      ai piedini 6 (+) e 3 (GND) dell'integrato.&nbsp;</font></li>
+    <li>
+      <p align="justify"> <font size="2" face="Verdana"> Collegare un
+      condensatore poliestere da 100nF e un condensatore elettrolitico da 1 mF
+      (non indicati nello schema) tra il pin 6 (+) e il pin 3 (GND)
+      dell'integrato.</font></li>
+  </ul>
+  <p align="justify"><font face="Verdana" size="2"><b>ATTENZIONE</b>: vedi la nota su <a href="http://www.robotroom.com/HBridge.html"><b>www.robotroom.com/HBridge.html</b></a>
+  secondo cui questo ponte è adatto a pilotare motori che non assorbano più di
+  100-150 mA sotto carico.&nbsp;</font>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="akado13.gif" width="434" height="248"></font><p align="justify"><b><font face="Verdana" size="2">TERMINALE
+      &quot;ENABLE&quot;</font></b><p align="justify" style="line-height: 100%"><font face="Verdana" size="2">Il
+      circuito che segue serve per ricavare un terminale ENABLE quando si usano
+      come ponte-H degli integrati tipo MAX626, TC4424 (e simili) che ne sono
+      sprovvisti.&nbsp;</font><p align="center" style="line-height: 100%"><font face="Verdana" size="2"><img border="0" src="encode3.gif" width="303" height="151"></font><p align="justify" style="line-height: 100%"><font face="Verdana" size="2"><b>NOTA</b>:
+      anche se nello schema non compaiono, gli ingressi A e B sono forzati a
+      livello 1 da due resistenze da 10K.</font>
+  <p align="justify"><font face="Verdana" size="2"><a name="293"></a>Lo schema seguente
+  presenta un ponte H che utilizza l'integrato <b>
+  L293D</b> ed è tratto dal datasheet:</font>
+  <p align="center"><font face="Verdana" size="2"><span style="mso-fareast-font-family: Times New Roman; mso-ansi-language: IT; mso-fareast-language: IT; mso-bidi-language: AR-SA"><!--[if gte vml 1]><v:shapetype id="_x0000_t75"
+ coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe"
+ filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:341.25pt;
+ height:193.5pt'>
+ <v:imagedata src="file:///C:/WINDOWS/TEMP/msoclip1/01/clip_image001.png"
+  o:title=""/>
+</v:shape><![endif]-->
+  </span><img border="0" src="driver4.jpg" width="491" height="434"></font></p>
+  <p align="center"><span style="mso-fareast-font-family: Times New Roman; mso-ansi-language: IT; mso-fareast-language: IT; mso-bidi-language: AR-SA"><font face="Verdana" size="2"><!--[if gte vml 1]><v:shapetype id="_x0000_t75"
+ coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe"
+ filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:4in;
+ height:251.25pt' o:ole="" o:bordertopcolor="this" o:borderleftcolor="this"
+ o:borderbottomcolor="this" o:borderrightcolor="this">
+ <v:imagedata src="file:///C:/WINDOWS/TEMP/msoclip1/01/clip_image001.png"
+  o:title=""/>
+ <w:bordertop type="single" width="4"/>
+ <w:borderleft type="single" width="4"/>
+ <w:borderbottom type="single" width="4"/>
+ <w:borderright type="single" width="4"/>
+</v:shape><![endif]-->
+  <img src="driver5.gif" v:shapes="_x0000_i1025" width="387" height="337"><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Embed" ProgID="Paint.Picture" ShapeID="_x0000_i1025"
+  DrawAspect="Content" ObjectID="_1168600420">
+ </o:OLEObject>
+</xml><![endif]-->
+  </font>
+  </span></p>
+  <div align="center">
+    <table border="1" cellspacing="0" cellpadding="10" style="border-collapse: collapse; mso-padding-alt: 0cm 3.5pt 0cm 3.5pt" width="394">
+      <tr>
+        <td width="209" valign="top" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+          <p class="MsoNormal" style="text-align:justify"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2">1 = enable A<o:p>
+          </o:p>
+          </font>
+          </span></b></p>
+        </td>
+        <td width="165" valign="top" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+          <p class="MsoNormal" style="text-align:justify"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2"><span style="mso-spacerun:
+  yes">&nbsp; </span>9 = enable B<o:p>
+          </o:p>
+          </font>
+          </span></b></p>
+        </td>
+      </tr>
+      <tr>
+        <td width="209" valign="top" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+          <p class="MsoNormal" style="text-align:justify"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2">2 – 7 = input A<o:p>
+          </o:p>
+          </font>
+          </span></b></p>
+        </td>
+        <td width="165" valign="top" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+          <p class="MsoNormal" style="text-align:justify"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2">10 – 15 = input B<o:p>
+          </o:p>
+          </font>
+          </span></b></p>
+        </td>
+      </tr>
+      <tr>
+        <td width="209" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+          <p class="MsoNormal" style="text-align:justify"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2">3 – 6 = motore A<o:p>
+          </o:p>
+          </font>
+          </span></b></p>
+        </td>
+        <td width="165" valign="top" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+          <p class="MsoNormal" style="text-align:justify"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2">11 – 14 = motore B<o:p>
+          </o:p>
+          </font>
+          </span></b></p>
+        </td>
+      </tr>
+      <tr>
+        <td width="209" valign="top" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+          <p class="MsoNormal" style="text-align:justify"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2">8 = alimentazione motori<o:p>
+          </o:p>
+          </font>
+          </span></b></p>
+        </td>
+        <td width="165" valign="top" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm">
+          <p class="MsoNormal" style="text-align:justify"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2">16 = alimentazione +5V<o:p>
+          </o:p>
+          </font>
+          </span></b></p>
+        </td>
+      </tr>
+      <tr>
+        <td width="209" valign="top" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2">4
+          - 5 = GND</font></span></b></td>
+        <td width="165" valign="top" style="padding-left: 3.5pt; padding-right: 3.5pt; padding-top: 0cm; padding-bottom: 0cm"><b><span style="mso-bidi-font-size: 12.0pt"><font face="Verdana" size="2">12
+          - 13 = GND</font></span></b></td>
+      </tr>
+    </table>
+  </div>
+  <p>&nbsp;
+  <p><font face="Verdana" size="2">Rispetto a quelli precedenti, questo
+  integrato presenta anche un piedino VINH (inhibit = disabilita). <b> Per <u>abilitare</u>
+  il ponte, collegare i piedini 1 e 9 a +5V.</b></font>
+  <p><font face="Verdana" size="2">Il
+  modello L293<b>D</b> contiene al suo interno anche i diodi di protezione e non
+  richiede quindi altri componenti aggiuntivi, a parte le capacità di filtro su
+  entrambe le alimentazioni (pin 8 e 16).&nbsp;</font>
+
+  <p><font face="Verdana" size="2">La velocità dei motori può essere
+  controllata inviando ai terminali enable (1 / 9) degli impulsi a larghezza
+  variabile (PWM).</font>
+
+  <p>&nbsp;
+
+  <p align="justify"><b><font size="2" face="Verdana"><a name="nota"></a>NOTA AGGIUNTIVA SUL PONTE H</font></b><p align="justify"><font size="2" face="Verdana">Come
+  si è detto, il motore collegato al ponte H si muove solo se i livelli logici
+  applicati agli ingressi del ponte sono opposti (1/0 - 0/1). Questo permette il
+  controllo della direzione di marcia del minirobot.</font><p align="justify"><font size="2" face="Verdana">Se,
+  come avviene di solito, tra i due ingressi del ponte viene collegato un
+  inverter, il motore sarà sempre in moto e cambierà direzione quando cambia
+  il livello logico in entrata. In questo modo avremo un robot che non potrà
+  mai fermarsi, a meno di agire su eventuali ingressi di ENABLE o togliendo
+  l'alimentazione ai motori:</font>
+  <p align="center"><font face="Verdana" size="2"><img border="0" src="P1.jpg" width="537" height="264"></font></p>
+  <p><font face="Verdana" size="2">Lo schema seguente mostra un circuito adatto
+  a pilotare un doppio ponte H. Ai punti IN1 e IN2 vanno collegati i segnali di
+  ingresso. Le uscite (A1-B1) e (A2-B2) vanno collegate ai rispettivi canali del
+  ponte H (per maggiori chiarimenti vedi <a href="ponte_h.htm"><img border="0" src="arrow.gif" width="26" height="10"></a>)</font>
+  <p align="center"><img border="0" src="40106.jpg" width="355" height="376"></p>
+  <p><font size="2" face="Verdana">Se, al contrario, colleghiamo i due ingressi
+  al positivo (attraverso due resistenze di pull-up), avremo un robot che
+  normalmente sarà immobile e si muoverà in una direzione o nell'altra solo
+  quando cambia il livello logico su uno degli ingressi.</font><p align="center"><font face="Verdana" size="2"><img border="0" src="P2.jpg" width="394" height="345"></font><p><font size="2" face="Verdana">Con
+  questo tipo di ponte e applicando agli ingressi A e B degli elementi
+  fotosensibili (fotoresistenze o fototransistor) si possono costruire dei robot
+  che seguono la luce oppure delle teste fototropiche:</font><p align="center"><font face="Verdana" size="2"><img border="0" src="P3.jpg" width="297" height="385"></font>
+    </center>
+        <p align="justify"><font face="Verdana" size="2">I trimmer servono per il
+        bilanciamento, cioè per arrestare il motore quando la fonte luminosa è
+        centrata. Possono essere sostituiti da un trimmer singolo o da un
+        potenziometro:</font><p align="center"><img border="0" src="p4.jpg" width="280" height="371">
+    <center>
+
+  </center>
+
+        </td>
+      </tr>
+      <tr>
+        <td width="100%">
+
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+        </td>
+      </tr>
+      <tr>
+        <td width="100%">
+
+  <p align="center"><a href="index.htm"><b><font size="2" face="Verdana"><img alt="Retour" src="ArrowLeftGreen.jpg" align="textTop" border="0" width="24" height="24">Main
+  Page</font></b></a></p>
+
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</body>
+
+</html>

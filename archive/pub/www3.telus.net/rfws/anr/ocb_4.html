@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>OCB - Signal Injector</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Signal injector bicore to restart the OCB.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="5%" BGCOLOR="d0d0d0">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="95%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H3 ALIGN="right"><EM>ANR - Advanced</EM></H3>
+   <H1 ALIGN="center">OCB - Signal Injector</H1>
+   <DIV ALIGN="center">
+     <IMG SRC="ocb_x_hdr_4.gif" ALIGN="baseline" WIDTH="160" HEIGHT="75" ALT="OCB Picture">
+   </DIV>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Receive</A>]
+    [<A HREF="ocb_2.html">Transmit</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [Inject]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------- Introductory text --------------------------------->
+   <P>
+   <H2>Signal Injector Module</H2>
+
+   The signal injector module is an assymetric bicore that keeps trying to restart 
+   the basic OCB circuit after the IR light path is interupted. It's an essential 
+   part of the overall circuit for object detection or proximity sensing. In some 
+   applications involving communication between robots, you may find it useful to 
+   omit the signal injector.
+   <P>
+   The injector has a couple of unusual features. Where a conventional bicore has 
+   its resistors connected to ground, the signal injector resistors are connected 
+   to the positive supply line. This bicore can also be turned on and off by other 
+   parts of the circuit.
+   <P>
+
+   <IMG SRC="ocb_x_crt_4.gif" ALIGN="right" WIDTH="280" HEIGHT="200"
+       VSPACE="10" HSPACE="10" Border="1" ALT="OCB Bicore">
+
+   A bicore with positive-connected resistors works pretty much the same as a grounded 
+   bicore, except that the neuron outputs are inverted. This means that while the 
+   output of a grounded neuron is <EM>low</EM> when the neuron is active, the output 
+   of an active positive-connected neuron is <EM>high</EM>. This is exactly what we 
+   want to initiate an output pulse in the OCB.
+   <P>
+   The second unusual feature of this bicore is the ability to turn it on and off. 
+   This is accomplished simply by connecting one of the resistors either to ground 
+   (off) or to the positive supply (on). When a neuron's resistor is connected to 
+   ground, that neuron is forced to stay permanently on. This forces the other 
+   neuron to stay off, and the bicore shuts down. Connecting the resistor back to Vcc 
+   starts the bicore up again.
+   <P>
+   We only need the signal injector circuit to operate when the OCB is not running, 
+   that is, when the IR light path has been interupted. When the basic OCB is 
+   operating, there is no need to try to restart it. As it turns out, when the basic 
+   OCB is inactive, the "Bicore Receiving" output is permanently high. If we connect
+   this output to the resistor of the first neuron (Nv3) in the signal injector, the 
+   signal injector will always operate when the OCB is not working. On the other hand, 
+   as soon as the OCB starts to operate, the "Bicore Receiving" output will be low 
+   most of the time, and that is enough to turn off the signal injector.
+
+   <BR CLEAR="all">
+
+   <P>
+   <H2>Component Values For Practical Applications</H2>
+
+   Components R13 and C13 determine how long before each restart signal is sent. 
+   As a rule, the delay can be as long as you want. However, it is usually a good 
+   idea to make the R-C value in Nv3 at least twice the R-C value for Nv1.
+   That will ensure that the signal injector does not interfere with the normal 
+   running of the OCB. The values given in the example are exactly twice the values 
+   given for Nv1 in the basic OCB. That is,
+ 
+   <PRE>
+   R13 = 2 X R11
+   C13 = C11
+   </PRE>
+
+   If you only want the signal injector to send a restart signal after a 
+   long period of time, you can make R13 and C13 much, much higher.
+   <P>
+   The values shown for R14 and C14 are set high enough to allow you to connect 
+   an indicator LED to debug the circuit. In practice, the smaller the values the 
+   better. All this neuron is doing is sending a brief startup pulse to Nv2 in the 
+   OCB. I'm currently using the same value for C14, but R14 is only 2200 ohms.
+   <P>
+   Don't forget that the delay of Nv4 is added to the delay of Nv2 to determine how 
+   long the IR transmitter is on after each startup signal is sent. That's why it's 
+   a good idea to keep the delay as short as you can get away with.
+   <P>
+   There isn't much point in connecting indicator LEDs to this circuit unless you 
+   have a problem getting it to work. With appropriate delay times, Nv3 will be 
+   active most of the time -- more than 99 percent of the time when the signal 
+   injector is operating, and 100 percent of the time when it is off. Nv4 will 
+   normally be on so briefly that an indicator LED will not even flicker.
+ 
+   <P>
+   <H2>Testing</H2>
+
+   Build the complete signal injector bicore using the component values shown, but 
+   don't connect it to the OCB circuit yet. Connect the "Bicore Receiving" input to 
+   Vcc, and connect a temporary LED - resistor pair to the "Restart Signal" output. 
+   Remember that unlike a grounded bicore, a <EM>high</EM> output indicates a neuron 
+   is active. With this configuration, the LED should light up very briefly every few 
+   seconds.
+   <P>
+   Once you've got the bicore working, connect the "Bicore Receiving" input to the 
+   corresponding output in the OCB circuit. Start up the OCB with an uninterupted 
+   light path and observe the signal injector LED. It should remain off, because the 
+   OCB is operating properly. Now interupt the optical path; the signal injector LED 
+   should start to flash every few seconds.
+   <P>
+   Now connect the "Restart Signal" output to the corresponding OCB input through diode 
+   D12. This gives you a completely functioning OCB circuit. Interupt the optical path 
+   with a piece of paper, and the restart circuit should start up. remove the paper, wait 
+   a few seconds, and the OCB should restart.
+   <P>
+   Once you're confident the restart circuit is working, change R14 to a much smaller 
+   value -- I'm using 2200 ohms. You can remove the temporary indicator LED at this 
+   point, because it is hardly likely to react to such a short impulse.
+
+   <P>
+   <H2>Next</H2>
+
+   The circuit is actually complete to the point where you can play with it, or build a 
+   twin circuit on a separate breadboard and see how they detect each other. You can 
+   tell when the light path is complete, because the LED indicator on Nv1 will remain on 
+   most of the time, flashing briefly with each IR output pulse. All that remains now is 
+   to turn this flashing indicator to a permanently "on" signal. For that we need the 
+   <A HREF="ocb_5.html">output circuit</A>.
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Receive</A>]
+    [<A HREF="ocb_2.html">Transmit</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [Inject]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>&copy; 2000 Bruce N. Robinson.</SMALL></TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2000-12-22.</SMALL></TD>
+    </TR>
+   </TABLE>
+  </TD>
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

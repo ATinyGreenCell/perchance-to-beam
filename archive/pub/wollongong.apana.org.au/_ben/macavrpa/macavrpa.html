@@ -1,0 +1,121 @@
+<HEAD>
+<TITLE>
+AVR program for the Macintosh
+</TITLE>
+<meta NAME="Author" content="Ben Hitchcock">
+<META name="Description" content="Finally, a program to assemble and program AVR devices on the Macintosh!  And it's free!">
+<META name="Keywords" content="AVR Mac Programmer Assembler AT90 Atmel AT90S1200 AT90S2313 AT90S2323 AT90S4414 AT90S8515 AT89S8252">
+</HEAD>
+<BODY BGColor = "#FFFFFF">
+<H1>
+<CENTER>
+Programming AVR chips on the Macintosh<BR>
+</CENTER>
+<HR>
+</H1>
+<Font size = "+2"><b> Flash 13/11/2000! MacAVRpa 2.0 beta 3 has been released!  This includes an integrated text editor, graphical user interface,
+and more!  I simply haven't had time to round off the edges, but if you like living dangerously then 
+give it a go!  Here's the <a href="ftp://www.wollongong.apana.org.au/memberpages/ben/MacAVRpa2.0program.sit.hqx">program</a> 
+and the <a href="ftp://www.wollongong.apana.org.au/memberpages/ben/MacAVRpa2.0source.sit.hqx">source</a> code for it.<br>
+</b>
+<br><br>
+<Font size = "+1">
+It used to be the case that if you wanted to get into microprocessors, you had to use a PC-compatible to program them.  Not anymore.  MacAVRpa is a program that lets you program the following devices, using a mac:
+<BR><BR>
+AT90S1200<BR>
+AT90S2313<BR>
+AT90S2323<BR>
+AT90S4414<BR>
+AT90S8515<BR>
+AT89S8252<BR>
+<BR>
+MacAVRpa was written by Ben Hitchcock, because there was no known way of programming AVR devices on the Macintosh.  The original source code was written for Unix/PC/Amiga by Jon Anders Haugum, and was ported to the mac in June 1999.<BR>
+This program has been tested on a Rev. A iMac with a Keyspan USB-Serial converter, and on an LC.<BR><BR>
+This program is licensed under the GNU General Public License - which means that the program is 
+available free of charge to anyone who wishes to use it.  This also means that the source code is available for anyone who wishes to look through it.<BR><BR>
+There are two downloads possible - the <A
+HREF="ftp://wollongong.apana.org.au/memberpages/ben/MacAVRpa.sea.hqx">program</A>
+and the <A
+HREF="ftp://wollongong.apana.org.au/memberpages/ben/MacAVRpasource.sea.hqx">source</A>
+code for it.<BR> <BR>
+Of course, you will have to have a programmer to actually program a device.  I use a programmer that is made up of an AT90S1200 with a special program burnt in.  I bought all my programming hardware at <A HREF="http://www.dontronics.com">dontronics</A> - 
+and if you don't already have an RS-232 programmer, I suggest you have a look at <A HREF="http://www.dontronics.com/avr_232.html">this</A> page.<BR><BR>
+If you decide to get this programmer, then here's what I recommend to get you started in programming AT90S1200 chips:<BR>
+<ul>
+<li>
+1 x DT003-K ($35): This is the 'base' board which contains the power supply and rs-232 connections.</LI>
+<LI>
+2 x AT90S1200 ($10 ea):  Request that one of them have the PGAVR104.HEX file be burnt in.  Don does this for no extra cost.
+</LI>
+<LI>
+2 x DT104 ($8 ea):  This is the PCB that the AT90S1200 chip lives on.</LI>
+<LI>
+1 x DT203 ($11):  This is an input/output board.  It is optional, but it sure makes things easy to see what's going on!  It has 24 LEDs, 4 push buttons, and space for an 8-way DIP switch block.</LI>
+<LI>
+2 x 16MHz Crystals:  You need these for your AT90S1200's.  The AT90S1200 will work at lower frequencies, so if you want to use a lower voltage than 5 volts to program them, then use a lower frequency, eg 4MHz.  I would recommend using 16 MHz crystals to s
+tart with, though.</LI>
+<LI>
+1 x Pair of SIMM sockets ($5)  Use one of these to add some more SIMM sockets onto the DT003.  Without this addition, you can't fit three SIMMsticks on at once, so you can't see the lights flash when programming.  Not essential, but for five bucks it sure
+ makes things easier to understand.
+</LI>
+</UL>
+When you build the programmer, make sure that you change the circuit board to make one of the simmsticks a master.  To do this, you need to cut the link between pins 1 and 2 on J4, and add a link between pins 2 and 3 on J4.  I used a jumper connector, but
+ you could use a bit of wire.  And, make sure that the programmed AT90S1200 (the one with a white spot of liquid paper on the bottom) is on the master SimmStick, and the empty AT90S1200 is on the 'normal' simmstick.  Also, make sure you <B>don't</B> put t
+he chips in the wrong way around.  I wondered why one of mine was heating up so much and overloading the power supply.  Not surprising, really.  It still worked after that, but it's not recommended.
+<BR>
+<BR>
+<H1>
+Mac Serial Cable:
+</H1>
+To actually program the chips, you will need to obtain a cable that connects your Mac to the programmer.  I have found that these cables are few and far between, especially a din-8 (Mac serial) to DB-9 (9-pin PC compatible that the Dontronics programmer u
+ses).  Chances are that you will have to make your own.  Fortunately, this isn't as hard as it sounds.  Buy a Mac printer cable, and chop one end off, about 20 cm from one end (so you can still use that end for something else - right?).  Also, buy a DB-9 
+male connector, and a 9-pin backshell for it.<BR>
+Here is a diagram that shows you which pin to connect to which:<BR>
+<IMG SRC="macserial.gif">
+<H1>
+Testing the Programmer:
+</H1>
+To test the programmer, you will need to have assembled it (obviously!) and made up the DIN-8 to DB-9 cable.  Plug a power supply into the power in socket (It doesn't matter what sort of power supply it is.  AC, DC, 6V, 12V, it doesn't matter.  Just keep 
+the voltage below 15 volts, OK?) and the power on LED should light up.  Open up a communications package (I use good old ClarisWorks) with the following parameters:<BR>
+<IMG SRC="settings.gif"><BR>
+Now open the connection.  Nothing happened?  Well, nothing is supposed to happen.<BR>
+Type in: "p".  This will ask the programmer what sort of programmer it is - (S)erial, or (P)arallel.  In this case, the programmer should respond with an "S" to show that it programs chips in Serial mode.  <BR><BR>
+Now let's find out what it calls itself.  Type in "S".  The programmer should respond with "AVR DEV".  This means that the programmer is compatible with the Atmel AVR DEVelopment programmers.  Great!  You can also type in "P" to get it to go into Program 
+mode, and then type in "e" to get it to erase the target chip.<BR><BR>
+You can see what the version and revision numbers of the software are by typing: "v" and "V".<BR>
+<H1>
+Programming your first chip:
+</H1>
+Plug both Simmsticks into the DT003 board, and turn the power on.<BR>
+Open up MacAVRpa, and have a look at the menu displayed.<BR>
+<IMG SRC="macavrpa.gif"><br>
+
+In the MacAVRpa download, there is an assembler file called "ledrot.asm".  You can download it <A HREF="ledrot.asm">here</A> if you want.  Type in 'a' to assemble the program.<BR>
+Make sure that the target matches your chip type, and hit 'b'.  This both assembles and programs your AT90S1200 with the "ledrot.asm" file.<BR>
+This is what is supposed to happen:
+<PRE>
+b
+Pass 1...
+Pass 2...
+Assembly complete with no errors
+Opening serial port now...
+Serial mode programmer of type: AVR DEV
+Hardware version: 0.0   Firmware version: 6.0
+Selected chip: Atmel AVR AT90S1200-C with 1KB flash
+Erasing device...
+Signature is: 1e9001
+Programming flash from file: ledrot.hex (Filetype seems to be Intel Hex)
+0x0000: PPPPPPPPPPPPPPPPPPPPPP
+Closing serial port now...
+</PRE>
+Well done!  The LEDs on the DT003 board should be flashing merrily now.  Open up the "ledrot.asm" file in SimpleText, to see what the program looks like.  Change it around a bit, then go back to the MacAVRpa, and hit 'b' again.  The new program should com
+pile and load onto the target.  That's really all there is to it - the complete change, assemble, program, run cycle can take well under 20 seconds, once you get started.<BR>
+<BR>
+Good luck, and if you have any problems, please e-mail me at:<A HREF="mailto:ben@&#8230;">ben@&#8230;</A> if you have any problems.
+</H3>
+
+
+</BODY>
+</html>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

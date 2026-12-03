@@ -1,0 +1,212 @@
+<html>
+<HEAD>
+<title>Spot: camera images 9/5/00</title>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<table width="100%" border="0">
+  <tr bgcolor="#000099"> 
+    <td colspan="8" height="34"> 
+      <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3"> 
+        Spot: images from the camera 9/5/00</font></h2>
+    </td>
+  </tr>
+</table>
+<center>
+  <br>
+  <br>
+</center>
+<p><FONT SIZE="+1"><img src="aimageorig.jpg" width="590" height="244"><img src="aimageconv.jpg" width="587" height="265"><BR>
+  </FONT></p>
+<FONT SIZE="+1"><HR></FONT>
+<p><FONT SIZE="+1">Here are two pictures taken of my TV with Spot hooked up to 
+  it. The top image is taken where the input to the TV is coming straight from 
+  the camera. The bottom image is after I do a <b>really</b> bodgy analog to digital 
+  conversion. The four bits are then converted back to analog with a resistive 
+  network, and the signal is fed back to the TV.</FONT></p>
+<p><font size="+1">As you can see, the image is recognisable, although there are 
+  a lot of vertical bars through the picture.</font></p>
+<p><font size="+1">To convert the signal to digital, I wrote a program in assembler 
+  and ran that on a 16 MHz AT90S1200. It uses the internal comparator of the processor 
+  to determine whether to make the digital value go higher or lower. I think that 
+  the bars are due the speed of the comparator, but I'm not too sure. More experimentation 
+  is needed.</font></p>
+<p><font size="+1">I used a resistive network to connect the five bit signal to 
+  one input of the comparator, and the other input is connected to the signal 
+  coming in from the camera. It works a bit like an op-amp with negative feedback. 
+  I then use four of those five bits as the input to the MiCE board. What you 
+  see above is those four bits fed through a resistive network to get the analog 
+  signal back again.</font></p>
+<p><font size="+1">Here's the code (for the AT90S1200) if anyone's interested:</font></p>
+<p>
+<code>
+<pre>
+;******************************** Cyclops A/D code ******************************
+; Written 6/5/00
+; Ben Hitchcock
+;********************************************************************************
+
+
+.include "1200def.inc"
+.device AT90S1200
+
+;***** Pin definitions
+
+.equ CompOutput = 5  ;Bit 5 of ACSR is the comparator output
+.equ CompIn1    = 0  ;Bit 0 of PortB is input 1 of comparator
+.equ CompIn2    = 1  ;Bit 1 of PortB is input 2 of comparator
+.equ Output0    = 2  ;Bit 0 of A/D output.
+.equ Output1    = 3  ;Bit 1 of A/D output.
+.equ Output2    = 4  ;Bit 2 of A/D output.
+.equ Output3    = 5  ;Bit 3 of A/D output.
+.equ Output4    = 6  ;Bit 4 of A/D output.
+.equ Pin7       = 7  ;Spare
+
+
+
+;***** Global register variables
+
+
+;***** Global Masks
+
+.cseg
+.org 0
+;*INTERRUPT JUMP TABLE
+
+		rjmp   reset  ;Reset
+ 	reti          ;IRQ handle
+		reti          ;Timer0
+		reti	         ;Analog Comp
+
+;***** Program Execution Starts Here
+
+;***** Test program
+
+
+reset:		
+; Set the data direction for the input/output pins.
+
+  cbi	DDRB,CompIn1 	 ;Set input 1 of comparator as input
+  cbi	DDRB,CompIn2 	 ;Set input 2 of comparator as input
+  sbi	DDRB,Output0	  ;Bit 0 of output
+  sbi	DDRB,Output1	  ;Bit 1 of output
+  sbi	DDRB,Output2	  ;Bit 2 of output
+  sbi	DDRB,Output3	  ;Bit 3 of output
+  sbi DDRB,Output4   ;Bit 4 of output
+  sbi DDRB,Pin7      ;Set spare pin 7 as output
+
+; Turn off pull-ups for inputs
+
+  cbi PORTB,CompIn1  ;Turn off Comparator input 1 pull-up
+  cbi PORTB,CompIn2  ;Turn off Comparator input 2 pull-up
+
+; Start of main loop
+
+; For negative feedback use sbic in startlow.
+ 
+startlow:	
+  sbic ACSR, CompOutput   ;If the comparator output is negative, then...
+  rjmp starthigh          ;  jump to StartHigh
+  cbi  PORTB, Output0     ;else Clear bit 0 of output
+
+  sbic ACSR, CompOutput   ;If the comparator output is negative, then...
+  rjmp starthigh          ;  jump to StartHigh
+  cbi  PORTB, Output1     ;else Clear bit 1 of output
+
+  sbic ACSR, CompOutput   ;If the comparator output is negative, then...
+  rjmp starthigh          ;  jump to StartHigh
+  cbi  PORTB, Output2     ;else Clear bit 2 of output
+
+  sbic ACSR, CompOutput   ;If the comparator output is negative, then...
+  rjmp starthigh          ;  jump to StartHigh
+  cbi  PORTB, Output3     ;else Clear bit 3 of output
+
+  sbic ACSR, CompOutput   ;If the comparator output is negative, then...
+  rjmp starthigh          ;  jump to StartHigh
+  cbi  PORTB, Output4     ;else Clear bit 4 of output
+
+  rjmp starthigh          ;This shouldn't happen very often, but may happen
+
+starthigh:	
+  sbis ACSR, CompOutput   ;If the comparator output is positive, then...
+  rjmp startlow           ;  jump to StartLow
+  sbi  PORTB, Output0     ;else Set bit 0 of output
+
+  sbis ACSR, CompOutput   ;If the comparator output is positive, then...
+  rjmp startlow           ;  jump to StartLow
+  sbi  PORTB, Output1     ;else Set bit 1 of output
+
+  sbis ACSR, CompOutput   ;If the comparator output is positive, then...
+  rjmp startlow           ;  jump to StartLow
+  sbi  PORTB, Output2     ;else Set bit 2 of output
+
+  sbis ACSR, CompOutput   ;If the comparator output is positive, then...
+  rjmp startlow           ;  jump to StartLow
+  sbi  PORTB, Output3     ;else Set bit 3 of output
+
+  sbis ACSR, CompOutput   ;If the comparator output is positive, then...
+  rjmp startlow           ;  jump to StartLow
+  sbi  PORTB, Output4     ;else Set bit 4 of output
+
+rjmp startlow          ;This shouldn't happen very often, but may happen
+</pre>
+</code>
+<p></p>
+<p>&nbsp;</p>
+<p><FONT SIZE="+1"><BR>
+  <A HREF="index.html"><IMG BORDER="0" SRC="../fred/back.gif">Back to index</A> </font></p>
+
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form method=GET  action="http://www.google.com/search" name=f>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" width="10%"><font color="#CCFFFF" face="Arial,
+Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" width="10%">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td width ="*%"> <center><font color="#00FFFF">Last modified <!--
+#BeginDate
+format:Am1 -->June 13, 2002<!-- #EndDate --> </font></center> </td>
+    <td nowrap width="10%"> 
+      <input type="hidden" value="wollongong.apana.org.au" name=as_sitesearch>
+      <input type=text value="" name=as_q size=25>
+      <input type=submit name=btnG value="Google Search">
+     </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+ 
+</body>
+</html>

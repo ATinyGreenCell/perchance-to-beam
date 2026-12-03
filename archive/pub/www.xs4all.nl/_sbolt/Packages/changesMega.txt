@@ -1,0 +1,34 @@
+     CHANGES FROM SP12 VERSION 0.7 TO SP12MEGA (VERSION 0.5)
+
+     Items 1-5 as described by Kevin Towers <ktowers@...>
+
+  1) The programming buffers are now dynamically created. This was 
+     the most portable method between OS's and compilers.
+
+  2) A new parameter (PAGEWRITE) has been added to the _sp12rc file.
+
+  3) The defaults delays have been increased. These new values 
+     cover all voltage ranges of the bigger chips (lower voltage = longer
+     programming time). When using a 5V supply, you can double the
+     programming speed by reduce BYTEWRITE (in _sp12rc) to 6ms.
+     Classic AVR uCs can always be programmed at the higher speed.
+     Look in _sp12rc for more information.
+
+  4) Added a new parameter to device_info struct to indicate page 
+     mode programming. This may get re-used if Atmel comes out with
+     more or bigger Mega's.
+
+  5) -S# switch enhanced.  Range is now -S0 to -S7.  See updated 
+     sp12.doc file.
+
+     I've also included my makefile (GNU) for making a DOS version of 
+     the program using the Borland C compiler. You might want to include
+     it in your distribution (since the sp12.h tests for the Borland
+     compiler).
+
+  6) The high pulse on the reset line (part of the power-on sequence)
+     now has a width which can be altered by editing the RESETPULS
+     value in _sp12rc. the default is long enough (100us) to make
+     sp12Mega live with a 100N cap on the reset line, as shown in
+     icp_intr.gif.
+

@@ -1,0 +1,105 @@
+<html>
+<HEAD>
+<title>Spot: front view 12/5/00</title>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<table width="100%" border="0">
+  <tr bgcolor="#000099"> 
+    <td colspan="8" height="34"> 
+      <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3"> 
+        Spot: front view 12/5/00</font></h2>
+    </td>
+  </tr>
+</table>
+<center>
+  <br>
+  <br>
+</center>
+<p><FONT SIZE="+1"><img src="bfront.jpg" width="440" height="300"><BR>
+  </FONT></p>
+<FONT SIZE="+1"><HR></FONT>
+<p><FONT SIZE="+1">As you can see, the work is progressing nicely, and is following 
+  the prediction made by Adam (one of my friends) that &quot;Pretty soon you'll 
+  have wires and stuff going everywhere&quot;!</FONT><font size="+1"> It seems 
+  that with any robotics project of this complexity you tend to get wires going 
+  every which way.</font></p>
+<p><font size="+1">You can see a good image of the video camera in this shot, 
+  as well as the coupling capacitors that feed the signals to the servos. Also 
+  visible is the 'doughnut' which the video lead is wrapped around to help reduce 
+  RF interference. I tried to use plugs and sockets wherever possible to make 
+  it easier to make changes to the main circuit board. If you're like me you make 
+  lots of mistakes so you need to be able to pull the whole thing apart reasonably 
+  quickly.</font></p>
+<p><font size="+1">You can see the head servo quite clearly here. You might notice 
+  that there are only two wires coming out of this servo. This is because I ripped 
+  the guts out and just attached the two wires to the motor. These wires are driven 
+  by a 74HC245 chip. I figure it will be easier for the robot to drive the head 
+  this way instead of worrying about PWM. Since the head servo is closely related 
+  to the main source of input (the camera) we want the algorithm to create a relationship 
+  between the two as early and as easily as possible. To make the camera turn, 
+  just make one input to the 245 high and the other low.</font></p>
+<p><font size="+1">The legs are a different story. These servos are driven by 
+  Pulse Width Modulation of the signal wire. Because half the servos are driven 
+  from +5 to +10 volts, and the other half are 0V to +5 and the MiCE board uses 
+  a reference of 0V, we have to do something clever to couple the servo inputs 
+  to the MiCE board. I used 0.1 uF capacitors to do this, and I have tested it 
+  out by writing a program to move all 8 servos in sequence. They all moved quite 
+  reliably, much to my amazement!</font></p>
+<p><FONT SIZE="+1"><BR>
+  <A HREF="index.html"><IMG BORDER="0" SRC="../fred/back.gif">Back to index</A> </font></p>
+
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form method=GET  action="http://www.google.com/search" name=f>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" width="10%"><font color="#CCFFFF" face="Arial,
+Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" width="10%">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td width ="*%"> <center><font color="#00FFFF">Last modified <!--
+#BeginDate
+format:Am1 -->June 13, 2002<!-- #EndDate --> </font></center> </td>
+    <td nowrap width="10%"> 
+      <input type="hidden" value="wollongong.apana.org.au" name=as_sitesearch>
+      <input type=text value="" name=as_q size=25>
+      <input type=submit name=btnG value="Google Search">
+     </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+ 
+</body>
+</html>

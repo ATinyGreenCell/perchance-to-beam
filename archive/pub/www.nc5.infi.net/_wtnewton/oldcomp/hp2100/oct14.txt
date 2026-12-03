@@ -1,0 +1,157 @@
+"Configuring HP-IPL/OS to use 6K and no blocks..." $PRINT CRLF
+@END 13777 PUT @BLK 14000 PUT
+;-------------------------------------------------------
+"Loading ABSOUT" $PRINT CRLF
+;
+; fromAdr toAdr ABSOUT - outputs ABS binary to MS out
+; ex: 100 17777 ABSOUT to encode memory from 100 to 17777.
+; NOTE! Does not add final 0's so multiple ranges can be
+; written to one file, use PTZERO to end the file.
+;
+OCTAL DEFINE ABSOUT
+#0 S>Z    ;record counter on Z
+DUP S>Y  ;copy end address to Y to check for last block
+#0 S>X    ;checksum on X
++DO      ;for index = start address to end address
+ Z>S DUP S>Z ;copy record counter to stack
+ IFZ         ;if zero then start of new block...
+  Y>S DUP S>Y  ;get end address
+  INDEX        ;get current address
+  X>S DROP     ;discard prev checksum
+  DUP S>X      ;copy address to checksum
+  SUB INC      ;sub/inc to get # words left
+  DUP          ;save to use in a bit
+  33 SUB       ;subtract 33 oct to see if incomplete
+  IF<0         ;if incomplete block leave #left on stack
+  ELSE         ;else
+   DROP        ; don't need #words left
+   33          ; instead do 33 octal words
+  ENDIF
+  Z>S DROP DUP S>Z  ;copy record count to Z
+  MSBOUT        ;output record count to mass storage
+  #0 MSBOUT      ;write 0 pad byte
+  INDEX MSWOUT  ;write two byte starting address  
+ ENDIF
+ INDEX GET  ;get data at current address
+ DUP MSWOUT  ;write to mass storage
+ X>S ADD DUP S>X  ;add data to checksum and duplicate
+ Z>S DEC DUP S>Z  ;decrement record counter
+ IFZ          ;if last word...
+  MSWOUT       ; write checksum
+ ELSE DROP    ;else discard it
+ ENDIF
++LOOP
+X>S DROP ;discard checksum
+Y>S DROP ;discard last address
+Z>S DROP ;discard record counter
+END
+;---------------------------------------------
+"Loading PTZERO" $PRINT CRLF
+;
+; PTZERO - writes 20 zero bytes to MS output
+;
+OCTAL DEFINE PTZERO
+#1 24 +DO #0 MSBOUT +LOOP
+END
+;---------------------------------------------
+"Loading SYSALL" $PRINT CRLF
+; "SYSALL" - generate combined image containing
+; HPIPLOS, OCTAPUS and OCTAPUS HELP.
+OCTAL DEFINE SYSALL
+"WRITING..." $PRINT
+2000 EOD ABSOUT     ;save 2000 to EOD
+2 1777 ABSOUT       ;save 2-1777
+14000 16637 ABSOUT  ;save octapus and help 
+PTZERO              ;write 20 zeros to terminate
+END
+;--------------------------------------------------
+"Loading OCT-D, ODHELP and ODSETUP..." $PRINT CRLF
+;for Octapus-D at 14000 with help at 16400
+OCTAL DEFINE OCT-D  ;run octapus-D directly
+14000 RUN END
+DEFINE ODHELP   ;print help and run octapus-D 
+16400 RUN END
+DEFINE ODSETUP  ;run octapus-D setup
+11 S>SR 16161 RUN END
+;--------------------------------------------------
+"Loading/decoding OCT14..." $PRINT CRLF
+DEFINE D
+$LEN 3 DIV DUP S>Z DEC #0 SWAP +DO $HEAD 74 SUB $HEAD
+74 SUB 100 MUL ADD $HEAD 74 SUB 10000 MUL ADD OVER
+INDEX ADD SWAP PUT +LOOP $DROP Z>S ADD END
+014000
+"Pr=^XBVyBFr==QDIX==RDPr=hXB>r=ul=Cl>^XBSyBFr=Uq=BYCql=BYBAq=" D
+"gm=<P<xXCul==<C=[Aiq>HXAzq>MXAKl>XXAll>WXAel>cX=xxBNk<=<?xXC" D
+"Sl>Uq=uXA=L<Zr>km=@P<Jn>BYBzXCBYJ_n=Nl><<<lXB>r=qlF<<<SxBErD" D
+"E[DEODyl>EQDNX=IXAHl>ZXAdr>mXAXv>nXA]v>\XANn>[XA^p>YXAyp>]XA" D
+"Vv>_XA^t>^XAJw>NXACl>oXAMl>ulF<<<=qDDe<bm>TxBErDNX=ERDE[DEOD" D
+"_m>VmFERDE[DEODdm>VmF<<<=[BVm=gmF<<<EYB=YCDYBxxB<\Iwm>=y?@L<" D
+"CYAZr>pm>=yJyxCkmFyXB?L<In><YBRX=?L<In>BY>RX=>L<Ur><YBOX=PX?" D
+"<YC<YByX?BYKBy?Nl>]YBTyBFr=Uq=zXCUq={XCzXBAq=gm=zXJ_n=zXB{XA" D
+"@l>zx?Un><<<xXCAq=gm==UDxXBaX=>M<=o>xXBLL<Wo>{o=pn>Kp=ql=_nF" D
+"xXBrX=xXCNK<LL<{o=nn>Kp=fXB>r=gXB>r=nn>xXBPX=?L<=MDxXBLM<<O<" D
+"OX=AYCxXBbX=xXC{o=nn>Kp=gm=zXBRX==ND<P<AY?Aq=dXB\L<>r=nn>`xB" D
+"NK<LL<ixBxXB=<=?YC<P<ixA@L<?YA{o=io>=YB@T<GY@ML<mn>xXB?Y>xXC" D
+"{o=to>Kp=gm=?YBAq=eXBTo>xXBtX=xXC{o=nn><O<no><<<EYB=YCDYBxxB" D
+"=yIGp>=y?@L<CYA{oF@p><<J@YC{o?{oF<<<@YBNK<<F<=YCYp==YBNK<=YC" D
+"Yp==YBNK<Yp=KpF<<<cX=kX?Vm=YpF]YBMYBFr=Uq=@YCXXBNyBFr=Uq=zXC" D
+"Uq={XCql=zXB<\J@yAsp={XACl>@L<lp><<<?YCAq=ql=?YBspF\XBPyBFr=" D
+"Uq=<YCql=<{D<yF<<<<F<=YCIX=LX@Vm=JXB>YC=YBOK<=YCKX=LX@Vm=>y?" D
+"Iq>=QDLL<@l>AqF<<<<Q<>YCul=WXAeq>HXAfq>=[A_r>>yBOk<KX==<?>YC" D
+"Xq>=O<ql=>YBUqFkm=Uq=<YC]L<zm>Uq=XXAxq>IXA=L<Zr><G<yX?yXCzm>" D
+"B[Buq>km=ql=<P<Jn><<<=YCSK<NX=Vm==YBVm=>rF<<<@T<xXC>yC>YJ>r=" D
+">y?xx?Jr>FrF<<<ql=KXBVm=PrFPr=\YBJyBFr=Ml>Pr=]YBKyBFr=Ml>Pr=" D
+"KXBLyBFr=Ml>=QDrX==RD\XBIyBbt>jxBXt={XBByB@t<=<@qX@>L<LL<yr>" D
+"pXBJs=rxBXt=lr>{XB=<@IX@Js=jxBXt==WB>L<Cl>ql=\YB[yBFr=<X<?Y@" D
+"Aq=Cl><<<@T<=YC@T<SK<Ct=?YBwXCCt=<X<<YACv>BYBHyBAyA^s>=<I?v>" D
+"@l<Xs>@YBOX=?L<rs>BYJaX=>L<Xu>BYJML<rs>NK<LL<rs>BYJvX=?L<rs>" D
+"<X<<YCByJ=<Bwx@wxC=qDLl<@l>D\<?YKCt=By??y?=y?Ss>wXBCt=JsF<<<" D
+"SK<It=SK<It=CtF<<<>YC=QDD<<ItFUXBGRD>YBVX=GRDG[DGODTt>>YBItF" D
+"<<<<P<Ct=Bl<Zt>XtF<X<=WC\YBWyBFr=Uq=BYCzXCUq={XCHYBAYCBYB=w?" D
+"qt>]YBXyBFr=Uq=?YCByB@t<=<@@YC?L<jr>YXBZyBFr=Gu=AyBPrC@YBOX=" D
+"?L<jr>\YBYyBFr=Gu=jr><<<Uq=?L<GuFAYK\L<Pu>Ay?Hu>Uq=AyJAy?=<A" D
+"Hu>@l<AyKQu>BYBQX=ByJNk<Ml<<P<=<CBYJOX=<\@GuCKv=su>GUB@Y@GUC" D
+"?Y>QX=>L<Ur>BYJRX==<CGUBOX=<\@ss>GUBQX=?L<rs>?Y>QX=?L<rs>=QD" D
+"aX?=RDrs><t<Pr@Ll<rs>ByJqj<<yCKv=rs>ByJ@y@ss><<<@t<<\CzX@@T<" D
+"LL<Uv>{x@Ml<Kv?KvF<P<bv>]XBQyBFr=EXBbv>ql=^XBRyBFr=FXB=WCql=" D
+"=p<sxBBl<iv>hw>Zw=?L<fv>@U<{XCZw=Sw=<YCwXC=wB?l<`w>=wBExAlw>" D
+"Sw=xXCwX@wXCxXB<<<=M<{w><y?{x?uv>Sw=wXAev>\XBOyBFr=@l>GXBbv>" D
+"<YBzXCAq=gm=xXB_n=>w><<<Zw=SK<xXCZw=xX?SwF<<<F[DFOD\w>FQDZwF" D
+"Aq=gm={XB<T<<Y@Aq=ql=xv>]XBUyBFr=@l><YB<T<=<CFY@ML<xv>Hy@Ll<" D
+"xv>\XBPyBFr=<YBAq=Cl><YBAq=gm=<YJAq=gm=xXBAq=ql=@w><YK<YILw>" D
+"I<<=<<w{KC<<l<<k<<{=<{K<<L<<lC<lK<<J<<F<<E{?<h<<?<<N<<L<<O<<" D
+"@<<><<E<<H<<K<<<<C<\C[<<Em>?m>Nm>OIA\x?{<<<{K<=<Fp<P<<R<<W<<" D
+"<><=zKz{Kq{K{sKW><<B<JZA<<Afy@zh=<t=qY>=i=<<<F<<lc?lC<><<>l=" D
+"^i=nj=<\=hk=mm=>l=Bl=Gl=Ml=Tl=Zl=]l=fl=jl=ll=al=ul={l==m=Fm=" D
+"Km=Qm=Vm=hm=A<<B<<@S<nCBnS>^e>lb>vU>=N<>N<=t<>t<=>?>>?=v@>v@" D
+"lc?Ar<=r@>r@=r@>r@OR<Ob<OU<Oe<h\@H]@n\@N]@NR<Nb<=U=>U==R=>R=" D
+"BR<Bb<=r<>r<]r<^r<]m<^m<ar<am<vn@]u@^u@=S>>S>=y@>y@UT?r@=@B=" D
+"pE=Kv@Kr<_s@os@PB>Bv@Br<?o@Oo@]P?^P?]@?^@?=v?>v??v@?r<nU<hU<" D
+"nE?hE?Ne@He@pm?oe@<<=<<><<?<\=<\><\?<<@<\@<<A<\A<<B<\B<<C<\C" D
+"<<<\<<DL<Dl<D<<D\<<D<<d<<E<<e<<F<<f<<G<<g<<H<<h<<I<<i<<J<<j<" D
+"<K<<k<<P<<p<<T<<t<<X<<x<<N<<O<\L<LL<Ll<@L<@l<>L<>l<<>D<@D<^D" D
+"<`D=MD=UD=ND=OD<LD<MD<UD<ND<OD<PD<pD<QD<qD<RD<rD<SD<sDLDDL<D" D
+"\DD\<D<ED<=D<<<=L<Q=A?u@\\@\x?==AAY@A=>NEANy@Ly@KI@AM@A=>NEA" D
+"Ny@Ha@Am@=Y@\l@LIA?A@\P@AIANA@DI@B=>Ny@\x?=EACu@{P@DI@?Q@Oi@" D
+"IQAOA@AIA>q@Um@\x>@A@NM@OQ@yHAKm@@A@@A@NM@\<>?=>Ny@\P@\<>=MA" D
+"A=AQM@Lq@N=>JA@AY@\x?Ae>Py@fd>\d>?y@=MAQ=AiHA\L@fd>\d>AEAKm@" D
+"=I@AMA{<>Au@\XANy@Ca@Ja@{<>KI@Ou@=MAPu@{HA@A@NM@OQ@AIA\HABy@" D
+"L=>Ey@Pu@NQ@\HA\x?P]>NQ@jp@>=>\`Ae<?=m@PIAS=>Ny@yL@<{D=QDYNE" D
+"?L<WLD_nBMn=ZnEEOBznB[nE\nEinBMn=ZnEPOBFoB[nE\nEnnBMn=ZnEEOB" D
+"QoB[nE\nEtnBMn=ZnEXNJ]NK]nF<<<WNC=<J?L<MnF^NEWN?=<K@l<On>E<<" D
+"C\=ih=q\=Fb=Ua=<\=jh=`nEw\=x\=y\={\=[]=]]=^]=_]=yn=jnE[g=\g=" D
+"^g=yn=onEOd=Sd=Td=Rd=yn=unEb]=c]=d]=yn=<<<{n=AEA@A@NQ@O=>HQ@" D
+"?Q@\LAKI@AM@\x?F<<Go=Q=A?u@\\@AIAAm@PI@?=>@y@{P@E<<Ro=Em@Au@" D
+"L=>EEAPu@NQ@n\>rX?=Y?{`><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<" D
+"<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<" D
+"JPBKPCAp=@pF<\=<<<KPJJRAApFIpEKp?Bp>ApF>b=Lp=<<<Fp<?y@=MAQ=A" D
+"iHA\L@KI@Pu@KEA\l@Ai@OaAId?=e<\`>OA@\p@PA@==>@M@\DA\<>@=>\`>" D
+"QM@Lq@?=>Ny@IP@Ne<\`>QEA\t@PA@==>@M@\DA\<>E=>\`>QM@Lq@P=>LA@" D
+"IP@Pe<\`>Km@@A@P=>LA@\P@\<>\<>L=>\`>Q=A?u@\\@=MAA=AFp<eTAR=>" D
+"NQ@Ba@\`A=MAA=A\<>\<>eD@P=>LA@\P@KE@JQAOM@Fp<el@N=>HQ@?y@PA@" D
+"\P@KI@AM@\<>eHAO=>=Q@?EAI\@De<Pa@A=>?IAP=>\x@OA@AIA>q@Am@J=>" D
+"TQ@\LAEm@Au@Fp<PI@HEA?q>B=>Ny@?=>NQAAEAPu@H=>Ja@\P@KI@Pu@JQ@" D
+"OMAFp<{{C<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<" D
+DROP "D" $DEFADR 4 SUB #0 PUT
+;--------------------------------------------------
+"Done" $PRINT CONSOLE

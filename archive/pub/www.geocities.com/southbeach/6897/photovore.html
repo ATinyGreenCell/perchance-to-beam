@@ -1,0 +1,202 @@
+<html>
+<head>
+<title>Chiu-Yuan Fang's BEAM photovore Page</title>
+<META name="description" content="Beam Photovore construction instructions and photographs">
+<META name="author" content="Chiu-Yuan Fang">
+<META name="keywords" content="BEAM robotics, BEAM robot, BEAM, robot, robotics, Mark Tilden">
+</head>
+<body bgcolor="#000000" text="#FFFFFF" link="#00FF00" vlink="#8FBC8F" alink="#FF0000">
+<center><font size=+3>Photovores</font></center><br><br>
+First off, if your new to BEAM and haven't had much experience with electronics, go to 
+<a href="http://www.solarbotics.com/price_1.html" target="_blank">Solarbotics</a> and buy the Photopopper 
+4.2 kit.  It is an excellent kit with all the parts you'll need, a high output solarcell, 
+new pager motors, omni-directional feeler switches, in-depth and informative documentation 
+and a cute little PCB.  It's well worth the money!  Here's a couple pics to wet your appetite
+<br><br><center><img src="photovore.jpg" width=611 height=394"><br><br>
+<img src="photobelly.jpg" width=621 height=425></center>
+<br><br>The BEAM photovore is an autonomous robot that is entirely powered by solar energy.  
+It is phototropic which means it searches out the brightest source of light which, in turn, 
+gives it more power...pretty smart eh?  The first step to building a photovore is to get the 
+schematic.<br><br><center><img src="pvoreschem.jpg" width=604 height=304><br><font size=-1>
+Schematic posted with permission from <A HREF=mailto:dave@&#8230;>Dave Hrynkiw</a>.<br>
+If you want a full kit with all required parts, a very high quality PCB and circuitry for 
+feeler switches, go to <a href="http://www.solarbotics.com/" target="_blank">Solarbotics</a>.</center></font><br><br>
+And a parts list...<br>
+2 X Panasonic 1381J 2.6V-2.9V Voltage detectors (digikey part # = MN1381-J-ND)<br>
+These voltage detectors come in many different voltage ratings.  If your motor is spinning 
+too hard, losing traction with the ground, you may want to use a 1381G (2.4V-2.6V) or 1381E 
+(2.2V-2.4V).  If you want more power per step you can use the 1381L (3.0V-3.3V) although it 
+will take longer to charge up.<br><br>
+2 X Photodiodes (digikey part # = LT1032-ND)<br>
+I'm not positive on this part number.  I got a big box of photodiodes for free so I haven't 
+ordered these specific ones.<br><br>
+2 X .22uF capacitors (digikey part # = P4958-ND)<br><br>
+2 X 2N3904 NPN transistors (digikey part # = 2N3904-ND)<br><br>
+2 x 2N3906 PNP transistors (digikey part # = 2N3906-ND)<br><br>
+2 x 2.2K ohm resistors (digikey part # = 2.2KQTR-ND)<br><br>
+1 X 4700uF eletrolytic capacitor (digikey part # = P5118-ND)<br><br>
+1 X 100K ohm potentiometer (digikey part # = 3386H-104-ND)<br><br>
+2 X Pager motors or small tape recorder motors.  They have to be efficient.  I suggest the 
+<a href="http://www.solarbotics.com/" target="_blank">Solarbotics</a> pager motors.  The Namiki 1701.<br><br>
+2 X Fuse clips.  Or any thing you can use as motor mounts. (digikey part # = FO52-ND)<br><br>
+1 X Solarcell.  Any solarcell that can output atleast 3.5V will do.  Solarbotics has the best 
+high-current solarcells around.<br><br>
+Next I suggest you breadboard the circuit just so you know all your parts are good and my 
+schematic is right! ;)<br><center><img src="pvore1.jpg" width=640 height=480><br>
+<img src="pvore4.jpg" width=640 height=480><br><br></center>
+Test the circuit by approximately centering the potentiometer and throwing the circuit under 
+a light.  One of the motors should be spinning (popping).  Cover one photodiode then the other 
+with your finger.  Do both motors spin?  If alls good then you can build your photovore.<br><br>
+There are many ways you can build the photovore circuit.  My favorite is free-forming.<br><br>
+
+<img src="pvbuild1.jpg" width=187 height=247 align=left><br>First off, glue the two 1381's face 
+to face.  Then glue the two 3906's together and the two 3904's together and glue them all into 
+one block.  This block arrangement is ripped off from <a href="http://www.beckingham.com" 
+target="_blank">Paul Beckingham</a> ;-) .<br clear=left><br>
+<img src="pvbuild3.jpg" width=223 height=296 align=left><br>Make a ground loop.  Solder together 
+pin 3 on both 1381's and the Emitters on both 3904's.  All four pins need to be connected 
+together.<br><img src="pvbuild2.jpg" width=127 height=188><br clear=left><br>
+<img src="pvbuild4.jpg" width=416 height=355 align=left><br>Now make a positive loop.  Since the 
+potentiometer wiper is connected to positive, now would be a good time to glue it to the 
+photovore block.  Solder the potentiometer wiper to the Emitters on the 3906's and leave a 
+short length of lead hanging out the back.  You'll need to solder other components to it later.
+<br clear=left><br>
+<img src="pvbuild5.jpg" width=370 height=364 align=left><br>Now you can make some of the other connections.  
+Solder pin 1 on the 1381 to the Collector of the 3906 and the Base of the 3904.  Do the same 
+on the other side.<br clear=left><br>
+<img src="pvbuild6.jpg" width=277 height=318 align=left><br>Check back to the schematic often.  If 
+you make a mistake, it's very hard to correct.<br clear=left><br>
+<img src="pvbuild7.jpg" width=334 height=287 align=left><br>It's time to give out little creature 
+some eyes.  These photodiodes were given to me for free.  They work very well for BEAM applications.  
+Your photodiodes may look very different.  Make sure to figure out the photodiodes polarity.  
+They won't work if installed backwards.  Anode goes to the potentiometer leads and cathode 
+goes to pin 2 on the 1381's.<br clear=left><br>
+<img src="pvbuild8.jpg" width=402 height=284 align=left><br>Install the capacitors from the 
+photodiodes cathode leads to the ground loop you make in the first step.<br clear=left><br>
+<img src="pvbuild9.jpg" width=271 height=414 align=left><br>The completed brain.  The 2.2K ohm 
+resistors are installed from the Base of the 3906 to the Collector of the 3904 on both sides.  
+Leave a length of lead on the side of the resistors that connects to the Collector (3904) to 
+hook to your motors.  These 2.2K resistors are for tuning the solar engines to perform it's 
+best with your particular motors.  Experiment for best results.  Check for visible shorts 
+and bad solder connections.  You may want to clean off all the flux too.<br clear=left><br>
+<img src="pvbuild10.jpg" width=640 height=480 align=left><br>All the components.  Final assembly 
+will start when I can find some fuse holders for motor mounts.  That cute little 1000uF capacitor 
+probably won't give hold enough juice but it's so small I have to try it out.  The solarcell 
+is a Panasonic Sunceram 22mm X 24mm and the pager motors are Namiki 1701's, both from 
+<a href="http://www.solarbotics.com/price_1.html">Solarbotics</a>.<br clear=left><br>
+<img src="pvbuildcolor.jpg" width=271 height=414 align=left><br>For those of you that couldn't 
+wait...here's the final steps.  Solder the capacitors positive lead to the solarcells positive 
+lead then solder the capacitors negative lead to the solarcells negative lead.  A capacitors 
+negative lead is labeled on the can with a minus sign and arrows to the negative lead.  Now 
+solder the positive connection to the red "positive" lead and the negative connection to the 
+white "ground" lead (ground loop).  Now, choose with motor is going to be on the right (iny, 
+miny, miney, moe works well for me) and figure out the lead polarity.  Red is positive and 
+the dark color or white is usually negative.  The right motors positive wire goes to the photovores 
+red "positive" lead and the negative motor wire is soldered to the green "left" lead (confused yet?).  
+The left motor is installed the same but flipped.  The left motors positive wire goes to the 
+blue "right" lead and the negative wire is connected to the red "positive" lead.  Put the 
+photovore under the closest desk lamp and it should take it's first steps.  Photovores are 
+rather slow and boring by themselves but if you build 3 or more, you'll be quite surprised by 
+the little quarks and attitudes of each one.<br clear=left><br>
+<img src="pvbuildcol2.jpg" width=333 height=501 align=left><br>Here's a graphical representation.  
+The order of building was:<br><br>1 = Black<br>2 = Red<br>3 = Blue<br>4 = Green<br>5 = Brown<br>
+6 = Purple<br>7 = Orange<br>8 = Yellow<br clear=left><br clear=left><br>
+<img src="pvbuild11.jpg" width=534 height=364 align=left><br>After leaving this progect hanging 
+for a while I decided to finally make some motor mounts.  The mounts are made from tubing found 
+in my junk box that fit the pager motors perfectly.<br clear=left><br>
+<img src="pvbuild12.jpg" width=288 height=324 align=left><br>As usual, my aesthetics are 
+dreadful.<br clear=left><br>
+<img src="pvbuild13.jpg" width=368 height=362 align=left><br>The yellow stuff on the motor shafts 
+is heatshrink tube.  I find this stuff makes the best feet.  One of the things I like about 
+this photovore is that it's solarcell is tilted forward.  Since it will be heading towards 
+the brightest source of light, it just makes sense.  I plan on changing the cap and solarcell to 
+larger units to increase activity.  With the 2200uF cap, it charges very quickly but it's steps 
+are very small.<br clear=left><br>
+<img src="pvbuild14.jpg" width=348 height=319 align=left><br>The finished photovore.  Set it up 
+facing towards a 100W light bulb and he should start popping towards it.  Use the potentiometer to 
+make fine adjustments until he walks dirctly to the light.  One of these days I'll detail touch 
+sensors...one of these days...<br clear=left><br>
+Are you having trouble getting your photovore to work?  Here's a great e-mail from Dave on 
+trouble shooting.<br><br>
+<font face="courier">Subject:Re: photovore...oh damn<br>
+Date:Wed, 10 Feb 1999 01:19:29 -0700<br>
+From:Dave Hrynkiw <dave@&#8230;><br>
+To:beam@&#8230;<br><br>
+Lesson 101 on how to check your Photopopper:<br><br>
+Preamble: Before doing ANY of the following, sit down with your soldering
+iron and re-touch all the solder connections. We find that 90% of the
+returns to Solarbotics are fixed in under 30 seconds with nothing more than
+a soldering iron and some solder to fix bad solder joints. DO IT. Don't
+think "He can't mean _MY_ solder connections". Yup, I do. I have seen poor
+solder joints on every returned item from somebody who INSISTED that their
+soldering is perfect. Another thing - do not be quick to blame your
+problems on a faulty component. I have seen exactly 3 bad transistors
+_ever_. And NEVER a bad 1381. With that said, let's begin.<br><br>
+
+Step 1 - Preparation: Didja mount tactile (touch) sensors on it? Remove
+them. It cuts down on the complexity of the debugging task.<br><br>
+
+Step 2 - 1381 testing: If it is running in circles (as it most likely is),
+that indicates one side is obviously dead, or seriously mistuned. Crank
+your trimpot all one way - do you hear a slight buzzing? No? Crank it the
+other way. Still no buzzing? That means there's a problem with the
+circuitry to the 1381. Inspect your power and ground connections to the 1381.<br><br>
+
+If you hear buzzing, that means the 1381 is trying to trigger, but the
+solarengine isn't activating. No buzzing = no 1381 action.<br><br>
+
+Step 2a - 1381 testing, part deux: Run a jumper from the Vcc (positive) of
+your main cap or solarcell to the middle leg of the suspect 1381. This will
+effectively bypass all sensory inputs, and FORCE that 1381 to be the one
+that will trigger, everytime. Does it work now? Check the IR photodiode -
+may be in backwards. Did you forget to install the cap for the 1381? Is the
+1381 itself in backwards?<br><br>
+
+What, it still doesn't work? Even after checking that there's a positive
+voltage on the middle pin of the 1381, and ground to the right-side pin
+(viewed pins down, text/flat side facing you)? Hmm. Must be the solarengine<br><br>
+
+Step 3 - Solarengine testing: Run a wire from positive and _tap_ the middle
+leg pad of the 3904. Do this a few times while watching the motor. Does it
+make the motor spin? That's a good sign. Now notice carefully - does it
+spin a bit longer after you remove the wire? Good, that means the
+Solarengine portion of the circuit is working properly. If it only works
+while you are holding the wire to the middle (base) leg of the 3904, that
+means the circuit isn't latching, or staying on. Your 3906 should be inspected.<br><br>
+
+If you have not found your problem by now, start reinspecting your
+handiwork for obvious flaws like a blob of solder bridging solder pads, or
+improperly installed components. Did you use glue to install the
+electronics? Yes, I have seen this. It doesn't work. So don't do it.<br><br>
+
+Regards,<br>
+Dave<br><pre>
+----------------------------------------------------------------
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_.  Yes,
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only
+           2 vowels. Pronounciation? _SMITH_". 
+                http://www.solarbotics.com</pre></font><br><br>
+<a href="yourpvor.html">Reader's Photovore Successes</a><br><br>
+Please <A HREF=mailto:chiumanfu@&#8230;>e-mail me.</a> me if you have any questions or if you 
+spot a mistake.<br>When your done your photovore, e-mail me a jpg and I'll post it for you.
+<br><br><hr><br><br><center>
+<a href="beam2.html">Beam Table of Contents</a><br><br><br><br>
+<!-- <SERVICE NAME="geoguide"> -->
+<table bgcolor=#666666 cellpadding=1 cellspacing=0 border=0 width=468>
+<tr><td><table bgcolor=#eeeeee cellpadding=2 cellspacing=0 border=0 width=100%>
+<tr><td bgcolor="000000"><a href="http://geocities.yahoo.com/addons/interact/mbe.html"><IMG SRC="http://pic.geocities.com/images/mbe/mbe000000.gif" ALT="Yahoo! GeoCities Member Banner Exchange" WIDTH="335" HEIGHT="20" border=0></a></td>
+<td align=right bgcolor="000000"><font face="Arial" size="-1"><a href="http://geocities.yahoo.com/addons/interact/mbe.html">Info</a></font>&nbsp;</td></tr></table></td></tr>
+</table>
+<table cellpadding=0 cellspacing=0 width=468 border=0>
+<tr><td valign=top height=1></td></tr>
+<tr><td valign=top><SCRIPT LANGUAGE="javascript" src="http://us.toto.geo.yahoo.com/toto?s=76001084&b=2"></SCRIPT></td></tr>
+</table>
+
+<!-- </SERVICE> -->
+</center>
+</body>
+</html><!-- text below generated by server. PLEASE REMOVE --></table></script></style></noscript></applet>
+<script language="JavaScript" src="http://us.geo1.yimg.com/us.geocities.com/js_source/ygNSLib9.js?v2"></script><script language="JavaScript"><script language="JavaScript">yvnR='us';yfnEA(1);</script></script><script language="JavaScript" src="http://us.geo1.yimg.com/www.geocities.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.geocities.com/visit.gif" border=0 width=1 height=1></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76000424&t=988631658" ALT=1 WIDTH=1 HEIGHT=1>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

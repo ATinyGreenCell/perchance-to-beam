@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<SCRIPT language="JavaScript">
+<!--
+
+function getUrlSubstring (startsWith, endsWith) {
+startPosition = locationString.indexOf(startsWith)
+ if (startPosition != -1) {
+  endPosition = locationString.indexOf(endsWith, startPosition)
+  returnString = locationString.substring(startPosition, endPosition)
+  } 
+ else { 
+  returnString = ""
+  }
+return returnString
+}
+
+function checkQuery () {
+	if (location.search.indexOf ('scriptFramed') == -1) {
+		return "?scriptFramed";
+	} else {
+		return "";
+	}
+}
+
+function writeFrameset(locationString, macNumber) {
+if (macNumber != "") {
+ macNumber = "/" + macNumber
+ }
+
+var frameQuery = checkQuery();
+ 
+document.clear()
+document.open()
+document.write ('<frameset cols="153,679*" frameborder="NO" border="0" framespacing="0" rows="*"> ')
+document.write ('<frame name="leftFrame" scrolling="NO" noresize src="../../../../sidebar.html">')
+document.write ('<frameset rows="20,411*" frameborder="NO" border="0" framespacing="0" cols="*"> ')
+document.write ('<frame name="topFrame" scrolling="NO" noresize src="../../../../header.html" >')
+document.write ('<frame name="mainFrame" src="'+ frameQuery +'">')
+document.write ('<\/FRAMESET>')
+document.write ('<\/FRAMESET>')
+  
+
+
+
+document.write ('<\/HTML>')
+}
+
+function frameIt () {
+if (location.href.indexOf("mairs.org") != -1) {
+ var l = location
+locationString = l.protocol + "//" + l.hostname + ":" + l.port + l.pathname;
+macNumber = ""
+macNumber = getUrlSubstring("@@", "/")
+writeFrameset(locationString, macNumber)
+}
+}
+var isNs4 = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) == 4)
+if ((parent == self && isNs4 == false) || (parent == self && isNs4 == true && window.innerWidth != 0)) {
+frameIt()
+}
+
+//-->
+</script>  
+<TITLE>Microcore Figures</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+
+<META content="MSHTML 5.50.4611.1300" name=GENERATOR></HEAD>
+<BODY bgcolor="#FFFFFF" text="#000000">
+<H2 align=center>Figures</H2>
+<H2><A name=page1></A><IMG height=703 src="images/page1.gif" width=510> 
+  <HR>
+  <A name=page2></A><IMG height=706 src="images/page2.gif" width=514> 
+  <HR>
+  <A name=page3></A><IMG height=600 src="images/page3.gif" width=499> 
+  <HR>
+  <A name=page4></A><IMG height=732 src="images/page4.gif" width=514> 
+  <HR>
+  <A name=page5></A><IMG height=782 src="images/page5.gif" width=510> 
+  <HR>
+  <A name=page6></A><IMG height=710 src="images/page6.gif" width=499><A 
+name=page7></A> 
+  <HR>
+</H2>
+</BODY></HTML>

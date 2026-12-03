@@ -1,0 +1,216 @@
+<html>
+
+<head>
+<title>Basic BEAM Robotics/BEAM Myths</title>
+</head>
+
+<body BGCOLOR="#FFFFFF">
+
+<p align="center"><img SRC="title28.gif" width="467" height="89"></p>
+
+<p align="center"><img src="sb10-1.gif" width="448" height="10"
+alt="sb10-1.gif (1073 bytes)"></p>
+
+<p align="center"><img src="robodino.jpg" width="328" height="201"
+alt="robodino.jpg (11433 bytes)"></p>
+
+<h5 align="center">RoboRaptor&nbsp; v1.0&nbsp;</h5>
+
+<p align="center"><img src="sb10-1.gif" width="448" height="10"
+alt="sb10-1.gif (1073 bytes)"></p>
+
+<p>Zozzles has noticed an increasing trend in BEAM robotics towards believing unusually
+strong in 'ancient BEAM truths' which are not that old, and often incorrect. I agree with
+him, so I figured I would put a page up on the subject. This page should help to clear up
+some of those myths out there. </p>
+
+<p align="center"><img src="sb10-1.gif" width="448" height="10"
+alt="sb10-1.gif (1073 bytes)"></p>
+
+<p><b>Myth #1</b>: <em>Pager motors are the most perfect form of motor ever developed in
+the world, last forever, and are good for all things BEAM. </em></p>
+
+<p>Pager motors are small and efficient, but will wear out after a few years of usage. A
+few of Mark Tilden's most active BEAM bots have had their pager motors crumble to dust
+after roughly 2 years of living in his Robotic Jurassic Park (Keep in mind that Mark
+probably has the harshest RJP out there, so take this for what it's worth). Pager motors
+are small, and you can't expect them to last for decades; their small bearings and
+commutators will eventually wear out. This is not to say that pager motors don't have
+their place in BEAM robotics. They do. They are great for small robots, solarollers, and
+photovores. I use them all the time, and I'll just replace them when they wear out. I
+bought a bunch of pager motors for 75 cents per motor (dang hard to find that deal,
+though!), so I have a few extras. Just don't expect the pager motors to last for years and
+years; they won't.</p>
+
+<p>But don't despair! Most hobby servos last even less time! Most servos are (from what I
+understand) only designed for around one to two hundred hours operation, and begin to fail
+after that! However, they have great gearboxes and cases that can be hacked after the
+motors die, so this compensates somewhat. </p>
+
+<p align="center"><img src="sb10-1.gif" width="448" height="10"
+alt="sb10-1.gif (1073 bytes)"></p>
+
+<p><b>Myth #2</b>:<em> Upon building a microcore for a legged robot, the walker will
+automagically converge into an efficient, intelligent gait.</em> </p>
+
+<p>Well, I think Zozzles sums this one up pretty well:</p>
+<code>
+
+<p>Who Actually Performs Convergence And Why Is It Such A Pain To Do?</p>
+
+<p>Preface------------<br>
+This little essay attempts to answer the question stated by the title. It will do so by
+quoting and commenting on a very small portion of &quot;Living Machines&quot;, a paper by
+Mark Tilden and Brosl Hasslacher of the Los Alamos National Laboratory. I hope that I
+don't insult either of those fine gentlemen, but I think that some portions of their paper
+are either unclear or incorrect.</p>
+
+<p>Body---------------<br>
+Here are some quotes from the paper &quot;Living Machines&quot; that will give you some
+idea how difficult it is to solve the Nv neuron tau problem:</p>
+
+<p>&quot;First, although the number of walking gaits (was) reduced, the network's ability
+to converge on a sufficient walking solution is very fast.&quot;</p>
+
+<p>I've got to start out by stating that I believe (even though Tilden would no doubt
+disagree with me) that the network doesn't _itself_ converge on a sufficient walking
+solution at all. In fact, I assert that the BEAMbot builder performs that process of
+convergence by adjusting the time constants (tau) of each of the nervous neurons. To put
+it another way, the network and the motors and the mechanics of the robot present a system
+that can be &quot;solved&quot; for &quot;walking capability&quot; by a process of
+adjusting the components that determine the time constants. Adjusting the network so that
+the four time constants become closer and closer to a &quot;solution&quot; is what I
+consider the proper definition of &quot;convergence&quot;. This is the real problem that
+needs to be solved, as SirReal and quite a few other walker builders have found.</p>
+
+<p>There was a disagreement recently in the emailing list about whether biomorphs were
+&quot;designed&quot; or &quot;programmed&quot; to perform certain behaviors, with the
+general consensus being that either of those words can be used. It is my belief that
+walkers like the Walkman are &quot;designed&quot; to walk in the same manner that a
+lightbulb is &quot;designed&quot; to produce light. Both of these designs are
+exceptionally useful, but to attribute special convergence achieving capabilities to them
+is greatly overstating things.</p>
+
+<p>A lightbulb, when cold, shows relatively little resistance to electrical current. It
+heats up very quickly -- but at the same time the resistance increases. Eventually there
+is a &quot;solution&quot; where the bulb produces the designed amount of light (being at a
+certain temperature) and likewise the resistance (and current) becomes fairly constant.
+Does this mean that a lightbulb has some sort of ability to &quot;converge&quot; on a
+sufficient light producing solution? It does indeed act as if it is solving this problem
+but it isn't doing so by explicit computation. It is certainly not solving a set of
+equations that, for example, the MIT roboticists would use a computer, a microprocessor to
+solve. The general disfavor that computers find in the BEAM community blinds those people
+to the fact that the originator of the BEAM &amp; Nervous Neuron concepts considers things
+like a microcore to be a computational device. Indeed, &quot;Living Machines&quot; states:</p>
+
+<p>&quot;The implications are that microcore clusters can act as adept local
+processors...&quot;</p>
+
+<p>Now, if a microcore (or other Nv network) were able to determine its own time constants
+then I would be really impressed. These time 'constants' need a fixed central value -- how
+far, nominally, in one direction that a pseudo-leg will swing -- with variations caused by
+inverter nonlinearities, feedback, power fluctuations and the like. Once the robot builder
+has chosen the capacitor and the resistor or potentiometer settings, however, the
+&quot;solution&quot; for those time constants has been determined. </p>
+
+<p>No BEAM-based robot that I've read about has ever done such a thing or had this
+ability. I don't believe that it is possible just using the current BEAM technology. Each
+of the nervous neurons would have to have settable tau-s, the setting for those tau-s
+would have to be stored in some manner (the current BEAM neural neurons only
+&quot;store&quot; low and high with no values in between which really isn't enough) and
+there'd have to be some way of producing those tau-s. I'm quite certain that there are
+techniques in the pantheon of electronics lore to implement these functions, but they
+would be new imports and not (necessarily) really BEAMish at all.</p>
+
+<p>&quot;Living Machines&quot; continues:</p>
+
+<p>&quot;The standard test is to twist all the legs on a biomorph machine 180 degrees out
+of walking phase and see how many steps the robot takes to achieve forward motion on a
+level surface. Biomorph legs, by convention, are completely unconstrained to take
+advantage of the largest possible effective area... &quot;</p>
+
+<p>Note in particular that &quot;Biomorph legs ... are completely unconstrained...&quot;
+This means that there is nothing physical that stops the leg motors from turning in a
+complete circle. In fact, there is no constraint on the nervous net to stop them either:
+evidence for this comes from the video that shows Dr. Hasslacher impeding one of the legs
+at a certain point which causes the leg to rotate completely around away from the
+obstacle. Both of these &quot;freedoms&quot; make the Walkman 1.5 quite different from
+almost all of the walkers being built today. The convergence problem is most likely
+substantially easier to solve as a result, yet</p>
+
+<p>&quot;...although there are only 4 time domain variables needed to converge a solution
+for this network, it took well over a day to find these values by experiment, as the
+degree of influence each neuron had on the others was enormously increased.&quot; </p>
+
+<p>The Walkman 1.5 ought to be fairly easy to converge compared to today's walkers which
+have only two motors, each of which have to produce a fairly equal swing back and forth
+and two pseudo-legs (pseudo because you can't move one without moving the other so
+basically they are only one control, not really two.) If Mark Tilden takes a whole day to
+&quot;converge a solution&quot; (note that he explicitly DOES NOT STATE that the robot
+&quot;converged the solution&quot;) for that sort of robot, it is going to be a royal pain
+for us to do so with today's robots. Also, &quot;one day&quot; for Mark is basically 24 of
+hours of work in a row rather than 8 (particularly when he's really interested in the
+problem) so this indicates a very non-trivial task. In any case,</p>
+
+<p>&quot;...the final solution caused an exaggerated stepping gait that allows Walkman to
+climb obstacles...&quot;</p>
+
+<p>In other words, the solution wasn't a &quot;balance&quot;. The drive operation is
+demonstrably greater than the lift operation, yet this produces a robot that can not only
+move along a flat surface well but climb up twice its height and step down four times its
+height without falling over. Again, pointing out that producing convergence (which people
+do and BEAMbots don't) can be a ghastly problem:</p>
+
+<p>&quot;An original attempt at hand-converging a tiered Nv core for Spyder took over two
+weeks to arrive at a sufficient walking gait...&quot;</p>
+
+<p>but that was a complicated network. Changing it to a 4 neuron loop (which at that time
+was the _only_ network called a &quot;microcore&quot; in distinction to the 6 neuron loop
+which was originally considered the minimum required to produce a usable robot controller)
+permitted Spyder to exhibit:</p>
+
+<p>&quot;...a sufficient walking gait on first power on, and an efficient gait only a few
+adjustments later.&quot; </p>
+
+<p>Of course, by the time Tilden removed the old controller network and put in a microcore
+network, he'd already solved the time constant problem, so it isn't particularly
+surprising (although Mark thought it was) that the device could work pretty well 'right
+out of the box'. The few adjustments he made probably accounted for the mechanical
+differences between Spyder and Walkman which may well be actually far smaller than they
+look.</p>
+
+<p>-------------------</p>
+
+<p>Well, I hope this article isn't so thick that it isn't interesting to read. I get the
+impression that I ought to rewrite the whole thing because it doesn't flow very well and
+stops far too abruptly. Sigh. </p>
+
+<p>Laters,</p>
+
+<p>Zoz</p>
+</code>
+
+<p>&nbsp;</p>
+
+<p align="center"><img src="sb10-1.gif" width="448" height="10"
+alt="sb10-1.gif (1073 bytes)"></p>
+
+<p><b>Myth #3</b>: <em>CPU's have no place in BEAM.</em></p>
+
+<p>I agree with Terry Newton on this one: If a microcontroller is small, efficient, and
+doesn't mask the effects of other BEAM technology, it's an excellent addition to a robot
+if it doesn't mask the effects of other BEAM tech. A small PIC chip onboard a walker can
+give it primitive learning abilities, easy sensor interfacing, and a host of other
+advantages for only 10 dollars or less. Interfacing computers and microcores can really
+provide some cool results, and will probably be the way that BEAM becomes commercialized
+or useful. Currently, BEAM has lots of potential, but little practical value. </p>
+
+<p align="center"><img SRC="sb10-1.gif" width="448" height="10"></p>
+
+<p>This site uses frames. If you have arrived at this page from an external link, please <a
+HREF="http://members.xoom.com/robots/">click here</a> to get to my main page so that the
+frames will load. </p>
+
+<h6 align="center">Copyright Ivar Thorson 1997-98</h6>
+</body>
+</html>

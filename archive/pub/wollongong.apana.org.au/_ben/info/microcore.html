@@ -1,0 +1,160 @@
+<html>
+<HEAD>
+<title>INFO: the Microcore</title>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<table width="100%" border="0">
+  <tr bgcolor="#000099"> 
+    <td colspan="8" height="34"> 
+      <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3"> 
+        INFO: the Microcore</font></h2>
+    </td>
+  </tr>
+</table>
+<center>
+  <br>
+  <br>
+</center>
+<p>&nbsp; 
+<P>&nbsp;
+
+</P>
+<FONT="arial">
+<FONT SIZE="+2"> Compiled 25/10/98 Ben Hitchcock </FONT> <FONT SIZE="+1"> <BR>
+<BR>
+The concept of the microcore is pretty clever. Using just a handful of components, 
+you can build the control circuitry for a walking robot that senses its environment 
+and adjusts its gait accordingly. The clever part is that the circuit is so damn 
+simple!<BR>
+<BR>
+<IMG SRC="fig9.gif"> <BR>
+Lets start with the chip. Don't be scared by the fact that it has more than 3 
+legs. In fact, the 74HC14 chip is pretty easy to understand. It has a + voltage 
+in, and a 0 volts voltage in. These live on opposite corners of the chip - the 
+positive volts go to pin 14, and the ground connection goes to pin 7.<BR>
+<BR>
+Now for the other 12 legs:<BR>
+6 of these are inputs (Pins 1,3,5,9,11,13). And the other six pins are... wait 
+for it... outputs! (Pins 2,4,6,8,10,12) So what does this particular chip do? 
+It inverts. That's it. If you connect an input to ground, the corresponding output 
+gets + volts on it. If you connect an input to the positive supply, the chip puts 
+0 volts on the corresponding output. So the chip has 6 independant inverters on 
+it. That's why it's called a "Hex inverter".<BR>
+<BR>
+Another smart thing about this chip is that all the inverters are "Schmitt trigger" 
+which is a fancy way for saying that they like to stay in the state they are in.<BR>
+Say we connect up a 74HC14 to a 5 volt supply. If we put 0 volts on an input, 
+and measure the output, it will read 5 volts. If we then increase the voltage 
+on the input until the output flips over, we will read about 2.9 volts on the 
+input. Now, if we slowly decrease the voltage on the input, the output will flip 
+back to its high state at about 2.1 volts. So, if the input is anywhere between 
+2.2 and 2.8 volts then we have no guarantee as to what the output is doing. If 
+it was high, it will stay high, and if it was low, it will stay low. Don't worry 
+too much if you don't understand this - you can still understand how a microcore 
+works without worrying about schmitt triggers.<BR>
+<BR>
+Okay.<BR>
+Now for the circuit:<BR>
+The circuit consists of as many gates (inverters) as you want, hooked up nose 
+to tail. Every 'neuron' of the microcore consists of a capacitor, a gate, and 
+a resistor. The capacitor connects the output of one gate to the input of the 
+next, and the resistor goes from the input to ground. Let's think about what happens 
+to just one neuron:<BR>
+<BR>
+<IMG SRC="fig8.gif"> <BR>
+<B>Phase 1.</B> The capacitor is uncharged, the input of the inverter is at 0 
+volts, and the output is high (5 volts) because the chip is an inverter. <BR>
+<BR>
+<B>Phase 2.</B> If we suddenly connect the loose end of the capacitor to 5 volts, 
+then this will pull the input of the gate high to +5V (Because the capacitor is 
+uncharged, and capacitors resist sudden changes in voltage), which will make the 
+inverter pull the output low.<BR>
+<BR>
+<B>Phase 3.</B> If we wait for a bit, the resistor will slowly make the capacitor 
+charge up (Because one end is connected to 5 volts, and the other end is connected 
+via the resistor to ground) which will make the input voltage slowly drift down 
+until...<BR>
+<BR>
+<B>Phase 4.</B> The input voltage reaches 2.1 volts, and the output slams high 
+again (+5 volts). The resistor will keep the input slowly drifting down until 
+it reaches 0 volts.<BR>
+<BR>
+The clever part is if we connect the output of the gate 1 to the loose end of 
+the capacitor on gate 2. Then we repeat Phases 2 to 4, with gate 2. If the output 
+of gate 2 is connected via a capacitor to gate 1, then the process starts all 
+over again, and we have ourselves a biCore!<BR>
+<BR>
+The process that keeps the pulse going around the loop is the change of state 
+from low to high. If there is no sudden change of state, then there is no pulse. 
+It is possible to have a microcore with no pulse going around it, simply by 'eating 
+up' all the low to high transitions. To start a pulse, connect an input to +5 
+volts.<BR>
+<BR>
+Something interesting happens if we start fiddling around with the values of the 
+capacitor and resistor. If we increase the values, the process slows down, and 
+if we decrease the values, the process speeds up. Since it is a lot easier to 
+get variable resistors than capacitors, we use resistors for speed control. <BR>
+<BR>
+If we have a bicore that is controlling two wheels, say, and we want the robot 
+to turn right, then what we do is make the motor on the left run for longer - 
+we increase the resistance for that neuron. If you incorporate 2 photodiodes into 
+the microcore, you can make a robot that always zigzags its way towards light! 
+This is really impressive if you can get it working, and demonstrates just how 
+simple "complex behaviour" really is. <BR>
+<BR>
+<A HREF="index.html"><IMG BORDER="0" SRC="back.gif">Back to home</A> 
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form method=GET  action="http://www.google.com/search" name=f>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" width="10%"><font color="#CCFFFF" face="Arial,
+Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" width="10%">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td width ="*%"> <center><font color="#00FFFF">Last modified <!--
+#BeginDate
+format:Am1 -->June 13, 2002<!-- #EndDate --> </font></center> </td>
+    <td nowrap width="10%"> 
+      <input type="hidden" value="wollongong.apana.org.au" name=as_sitesearch>
+      <input type=text value="" name=as_q size=25>
+      <input type=submit name=btnG value="Google Search">
+     </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+
+</body>
+</html>

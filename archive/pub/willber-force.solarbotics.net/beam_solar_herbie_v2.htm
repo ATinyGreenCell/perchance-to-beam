@@ -1,0 +1,182 @@
+<HTML>
+<HEAD>
+<TITLE></TITLE>
+<META name="description" content="">
+<META name="keywords" content="">
+<META name="generator" content="CuteHTML">
+<META HTTP-EQUIV="imagetoolbar" CONTENT="no">  
+
+<!-- Scrollbar colour -->
+<style>
+BODY{
+scrollbar-arrow-color: #010405;
+scrollbar-3dlight-color: #000F90;
+scrollbar-highlight-color: #6F6FD0;
+scrollbar-face-color: #000F90;
+scrollbar-shadow-color: #000F5F;
+scrollbar-darkshadow-color: #000000;
+scrollbar-track-color: #28B4F7;
+}
+</style>
+<!-- End Scrollbar colour -->
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+if (top.location.href.indexOf("default.htm") == -1)
+	top.location.href = "default.htm?beam_solar_herbie_v2.htm&2";
+// -->
+</SCRIPT>
+
+</HEAD>
+<BODY BACKGROUND="home_files/White_Wrinkeled_Texture.gif" TEXT="#000000" LINK="#0000FF" VLINK="#800080">
+
+<H1> Solar Herbie With turning Timer v2 </H1> <br>
+
+<img src="beam_robotics_files/solarherbie_v2.gif">
+
+<br><br>
+
+Wilf Rigter wrote this in an E-mail to the BEAM mailing list about this circuit:
+
+<BLOCKQUOTE>
+<p align="left">As Bruce proposes, one could make an up/down counter with an analog charge
+accumulator. It would integrates up/down pulses as positive and negative
+charges, adding and subtracting from the accumulated total. When it reaches
+the upper or lower limit, it would need to overflow and underflow and
+generate up/down pulses which could be applied to the next up/down counter.
+
+<p>But that is not what Sebastiaan proposes in his solarherbie circuit.
+
+<p>Let's break down (fuzzy logically speaking) the proposed circuit (hmm, or
+have you actually already got this working?).
+Assuming that you are using a 74HC240 with input thresholds near +V/2 let's
+do a little ciruit (and failure) analysis: The circuit can be described as
+several functional stages and I have numbered my comments for easy reference
+to questions. 
+
+<p>HERBIE STAGE
+
+<p>1. The Herbie front end part of the circuit is standard and will work as
+shown. 
+
+<p>THREE LEVEL COMPARATOR STAGE
+
+<p>1. At the midpoint of the motors we have an analog voltage proportional to
+the "steering" that we say represents three logical states "sharp" turn
+left, "mostly" straight, "sharp" turn right. 
+2. Since the analog signal is continuous we have to slice it and dice it at
+some levels that represent the 3 logical states say: 2/3V, 1/2V, 1/3V 
+3. So the "counter" circuit must first digitize those 3 analog states and
+intends to do so by using an upper/lower threshold "window" comparator.
+
+<p>- problem 1: the diodes at the inputs of the two inverters used as threshold
+detector face the same way which means both inverters will switch at the
+same level.
+
+<p>- solution 1: in order to make the upper and lower inverters switch at 
+1/3V and 2/3V connect a 4 series resistor ladder between +V and GND with
+resistance ratios of 2R,R,R,2R. Connect the two inverters inputs (used as
+voltage comparators) to the upper and lower R and 2R resistor points and
+connect the midpoint of the motors to the midpoint of the resistor ladder.
+
+<p>4. This dual comparator will now work as a three level A/D converter with
+two binary outputs with 3 possible states.
+5. When the motor/ladder midpoint is at 1/2V, the top comparator/inverter
+input is at 2/3V and the bottom comparator/inverter input at 1/3V. So the
+top inverter output is low and the bottom inverter output is high. Let's
+call this the 0/1 state representing going straight.
+6. When the comparators input voltages cross their respective thresholds 
+the outputs will change to 0/0 (turn left) or 1/1 (turn right)
+
+<p>TURN TIMER STAGE
+
+<p>1. The proposed circuit uses 2 Nu stages with equal time constants and with
+their outputs logically or'd together.<br>
+2. The lower Nu input is referenced to GND and the upper Nu input is
+referenced to +V.<br>
+3. One additional inverter is added to the upper Nu so that both Nu's have
+the same active logical output state.<br>
+4. When the 3L comparator output is 0/1 both Nu stages are reset.<br>
+5. When the 3L comparator output is 0/0 (left turn), the lower Nu stage
+starts to time out. <br>
+6. If the 3L comparator output returns to 0/1 before the Nu time constant
+indicating a short left turn, the lower Nu is reset. <br>
+7. Similarly if the 3L comparator output changes to 1/1 (right turn), the
+upper Nu stage starts to time out.<br>
+8. If the 3L comparator output returns to 0/1 before the Nu time constant
+indicating a short right turn, the upper Nu is reset<br>
+9. If either Nu is active for more than the Nu time constant (representing
+prolonged 0/0-left, 1/1-right turning) the or'd Nu output goes active and
+disables the HERBIE stage for a period determined by the ENABLE DELAY stage.
+
+<p>- problem 2: The cross coupled diodes and series resistors at the 3L
+comparator output are not needed. 
+
+<p>- solution 2: Toss out the extra components - the diodes that are shown
+connected the upper and lower comparators outputs can go directly to their
+respective Nu inputs.
+
+<p>- problem 3: The or'd outputs of the Nu stages as shown will conflict and
+must be isolated with diodes.
+
+- solution 3: add a diode with the anode connected to each output and the
+cathodes connected together to the input of the enable delay timer.
+
+<p>ENABLE DELAY TIMER STAGE
+
+<p>1. the or'd output of the TURN TIMER will go active high when the turn
+duration exceeds a limit.<br>
+2.This active TURN TIMER output charges the RC delay circuit at the enable
+input of a group of 4 inverters which are disabled (tri-stated).
+3. The disabled inverters are used to cut off the +V power for the HERBIE
+stages which stops the motors and alows the solar cell to recharge the
+supply capacitor.<br>
+3. Asuming that the TURN TIMER output would go inactive, the ENABLE DELAY
+TIMER will start to time out and after a time constant the power supply is
+re-enabled to activate the motors and start another cycle. 
+
+<p>problem 4: The R/C components at the enable input must be referenced to GND.
+
+<p>solution 4: self explanatory.
+
+<p>problem 5: When the power to the HERBIE stage is disabled, the midpoint of
+the motors is continuously at GND which indicates a continuous turn left
+turn and the circuit would stay disabled.
+
+<p>Solution 5: Add a Nv stage in series with the TURN TIMER output to produce a
+single pulse when the TURN TIMER times out to start the ENABLE DELAY TIMER.
+
+<p>Problem 6: You need 6 inverters for control and you only have 4 inverters
+available.
+
+<p>Solution 6: Using the 4 inverters for power control to the HERBIE stage was
+not such a good idea to begin with because of the limited current
+capability. Free up 4 inverters by using a N channel power mosfet
+(2N7000/BS170 or bigger) instead and use it to control the GND side of the
+HERBIE stage. In addition, the mosfet minimum gate voltage will act as a SE
+reset voltage detector which will automatically start a ENABLE DELAY cycle
+when the supply drops below a minimum voltage. 
+
+<p>LAST WORDS (I promise)
+
+<p>This circuit still need a reliable voltage detector (eg 1381) to indicate
+when the solar engine supply voltage is sufficient to trigger a cycle of
+activity. 
+
+<p>What else can I say? Sebastiaan's solar herbie circuit is like a rough
+diamond, all it needed was a little polishing to make it shine. 
+
+<p>A schematic is worth a thousand words and so attached are the suggested
+refinements which I hope you will get a chance to try out.</p>
+</blockquote>
+
+<br><br>
+<font size="1">
+<script language="Javascript">
+<!--
+document.write("last updated on: "+document.lastModified+"")
+//-->
+</script>
+</font>
+</BODY>
+</HTML>

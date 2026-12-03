@@ -1,0 +1,109 @@
+<HTML>
+<HEAD>
+ <TITLE>Photovore - in action</TITLE>
+ <script language="JavaScript">
+ <!-- Hiding
+ if (navigator.appVersion.substring(0, 1) < "3"){
+    alert("Sorry... You need Netscape 3.0+")
+    history.back()
+ } 
+ moveGif = new Array()
+
+ if (navigator.appVersion.substring(0, 1) >= "3"){
+    for(idx = 4; idx < 19; idx++) {
+       moveGif[idx] = new Image()
+       moveGif[idx].src = "Animgifs/time-" + idx + ".gif"
+    }
+ }
+ // end hiding contents -->
+ </script>
+</HEAD>
+
+<BODY BGCOLOR="#2F7E88" TEXT="#FFFFFF" LINK="#FFD000" 
+VLINK="#FFBBFF" ALINK="FFFF00" onLoad = CallImage()>
+
+<P ALIGN=RIGHT><A NAME="top">
+Inline graphics on this page: 273K</A></P>
+
+<BLOCKQUOTE>
+
+<H2>&nbsp;The Photovore in Action</H2>
+
+<A HREF="#top" onMouseOver="CallImage(); return true">
+<img name="animation" src="Animgifs/time-4.gif"
+     height=139 width=250 ALIGN=LEFT VSPACE=20 HSPACE=15> </A>
+
+<FORM NAME="actie" METHOD=POST>
+
+<TABLE WIDTH=45%>
+ <TR>
+  <TD>
+  The 'download' takes a while, but the animation then (re)plays
+  from your own hard disk.
+  Select animation with a short delay between images: <BR>
+  <INPUT TYPE="radio" NAME="Animation" VALUE="" > 0,05 s &nbsp; &nbsp;
+  <INPUT TYPE="radio" NAME="Animation" VALUE="" CHECKED> 0,10 s <BR> 
+  <INPUT TYPE="radio" NAME="Animation" VALUE="" > 0,20 s &nbsp; &nbsp;
+  <INPUT TYPE="radio" NAME="Animation" VALUE=""> 0,50 s <BR>
+  <INPUT TYPE="radio" NAME="Animation" VALUE="">
+  &nbsp; ...or display of separate images. <BR>
+  Start the animation (or display the next image) by touching the
+  photograph with your mouse (don't click).</TD>
+ </TR>
+</TABLE>
+
+</FORM>
+
+<BR CLEAR=ALL>
+
+<P>
+On 9 August 1996 between 12:02 and 13:20 a series of 15 photographs
+was made, at 5 minute intervals. The robot was doing its thing on
+a table about 1 yard from a window facing east. The sky was blue,
+with here and there a slight veil of cloud. <BR>
+Here you see an animation in Javascript of the series, playable
+by plain Netscape as of version 3.0</P>
+
+<P>
+The Photovore doesn't move in the direction you might expect, but
+at right angles to it, in half circles around the stationary
+wheel. The feeler <EM>behind</EM> the rolling wheel cannot hit
+any (new) obstacles, because the feelers also describe arcs
+with the opposite wheels as their centers.</P>
+
+</BLOCKQUOTE>
+
+<P ALIGN=CENTER>
+<A HREF="e-index.html#inhoud">Contents</A>
+</P>
+
+<script language="JavaScript">
+<!-- Hiding
+
+   i = 4
+
+   function CallImage() {
+      if (document.actie.Animation[4].checked) {
+         document.animation.src = moveGif[i].src
+         if (i < 18) i++
+         else i = 4
+      }
+      else {
+         if (document.actie.Animation[0].checked) delay = 50
+         if (document.actie.Animation[1].checked) delay = 100
+         if (document.actie.Animation[2].checked) delay = 200
+         if (document.actie.Animation[3].checked) delay = 500
+
+         document.animation.src = moveGif[i].src
+         i++
+         if (i < 19)setTimeout("CallImage()", delay)
+         else i = 4
+      }
+      return
+   }
+
+// end hiding contents -->
+</script>
+
+</BODY>
+</HTML>

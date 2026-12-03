@@ -1,0 +1,203 @@
+<HTML>
+<HEAD>
+ <TITLE>Dizzy - De schema's</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#2F7E88" TEXT="#FFFFFF" LINK="#FFD000" VLINK="#FFBBFF" ALINK="FFFF00">
+
+<P ALIGN=RIGHT>
+<FONT FACE="ARIAL,HELVETICA" SIZE="2">
+Inline graphics op deze pagina: 66K</P>
+
+<H2>De schema's</H2></FONT>
+
+<TABLE>
+ <TR>
+  <TD ROWSPAN=2 ALIGN=BLEEDLEFT>
+  <IMG SRC="images/top.jpg" ALT="Onder de motorkap" VSPACE=0 HSPACE=0>
+  </TD>
+  <TD ROWSPAN=2>
+   &nbsp;&nbsp;
+  </TD>
+  <TD ALIGN=LEFT VALIGN=BOTTOM NOWRAP>
+   <FONT FACE="ARIAL,HELVETICA" SIZE="2">
+   <UL>
+   <LI><A HREF="diz.htm"><STRONG>Dizzy gedrag</STRONG></A>
+   <LI><A HREF="diz_bwgn.htm"><STRONG>Dizzy beweging</STRONG></A>
+   <LI><A HREF="diz_stem.htm"><STRONG>Dizzy taal</STRONG></A>
+   <LI><A HREF="diz_comp.htm"><STRONG>Onderdelenlijst</STRONG></A>
+   <LI><A HREF="diz_kit.htm"><STRONG>Het bouwpakket</STRONG></A>
+   <LI><A HREF="diz_bouw.htm"><STRONG>Bouw de robot</STRONG></A>
+   <LI><A HREF="diz_voed.htm"><STRONG>En bouw zijn `eettafel'</STRONG></A>
+   <LI><A HREF="diz_arjan.htm"><STRONG>Dizzy als proefdier</STRONG></A>
+   <LI><A HREF="diz_han.htm"><STRONG>Ervaringen en tips<BR>
+                                     van een bouwer</STRONG></A>
+   <LI><A HREF="diz_faq.htm"><STRONG>vragen en antwoorden</STRONG></A>
+   <LI><A HREF="index.html#inhoud"><STRONG>Pitronics home</STRONG></A> 
+   </UL></FONT>
+  </TD>
+ </TR>
+ <TR>
+  <TD ALIGN=LEFT VALIGN=BOTTOM>
+   <FONT FACE="ARIAL,HELVETICA" SIZE="2">
+   <H3>Onder de motorkap</H3>
+   Het meeste zit in de AT90S2313 microcontroller. De zwarte pijp
+   maakt Dizzy's oog richtinggevoelig. De zwarte kap doet hetzelfde
+   voor zijn infrarood-ontvanger, zodat hij zijn `eettafel' kan
+   vinden.  </FONT>
+  </TD>
+ </TR>
+</TABLE>
+
+<P>&nbsp;</P>
+
+<TABLE>
+ <TR>
+  <TD ALIGN=LEFT VALIGN=TOP WIDTH=60%>
+   <FONT FACE="ARIAL,HELVETICA" SIZE="2">
+   <H3>Licht wordt digitaal</H3>
+   Het meeste werk wordt gedaan door de software in de AT90S2313
+   microcontroller. Daardoor kan het `oog' bestaan uit slechts twee
+   onderdelen: een LDR (licht-afhankelijke weerstand) en een
+   condensator, linksboven in het schema. De lichtsterkte wordt
+   gemeten door eerst de programmeerbare pin B3 als uitgang te
+   gebruiken, voor het leegtrekken van de condensator. Dan maakt
+   het programma een ingang van B3 en wordt de condensator opgeladen
+   via de LDR. De software meet hoelang het duurt voor de interne
+   schmitt-trigger achter B3 omklapt van `0' naar `1'. Hoe langer dat
+   duurt, hoe donkerder het is. Het bereik gaat van minder dan een
+   milliseconde tot iets meer dan een tiende seconde. Er zijn drie
+   metingen nodig om beweging te signaleren. Een heel eenvoudige
+   methode; toch zijn menselijke bewegingen bijna nooit snel of
+   langzaam genoeg om aan het `oog' te ontsnappen.</FONT>
+  </TD>
+  <TD>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</TD>
+  <TD ALIGN=LEFT VALIGN=TOP>
+   <FONT FACE="ARIAL,HELVETICA" SIZE="2">
+   <H3>Op zoek naar eten</H3>
+   Het tweede oog is een TSOP1733 infrarood-ontvanger, waarmee
+   Dizzy zijn eettafel ziet (die is uitgerust met een IR-baken). De
+   ontvanger heeft 5 volt nodig. Dizzy's accu levert circa 3 volt,
+   als hij honger heeft en zijn motoren draaien. Het verschil wordt
+   aangevuld door een spanningspomp - enkele diodes en
+   condensators, actief als de software een vierkantsgolf levert
+   via pin B0. Om energie te besparen is de pomp alleen actief als
+   Dizzy honger heeft.</FONT>
+  </TD>
+ </TR>
+</TABLE>
+
+<IMG SRC="images/diz_sche.gif" ALT="Dizzy schema">
+
+<TABLE>
+ <TR>
+  <TD ROWSPAN=2 ALIGN=LEFT VALIGN=TOP WIDTH=40%>
+   <FONT FACE="ARIAL,HELVETICA" SIZE="2">
+   <H3>Een snelle hap</H3>
+   Rechts van de spanningspomp zie je eerst de twee voelsprieten F1
+   en F2, gevolgd door de accu en twee transistors waarmee de
+   laadstroom wordt geschakeld. Zodra Dizzy op zijn eettafel zit,
+   begint hij te laden in periodes van een minuut; laadstroom 50
+   seconden aan, 10 seconden uit, accuspanning meten. Is de
+   spanning gemiddeld hoger dan aan het eind van de vorige
+   periodes, dan krijgt de accu nog eens 50 seconden laadstroom,
+   enzovoort. Als de accu vol is, verlaat Dizzy de eettafel. Via
+   pin D1 controleert hij na elke laadperiode of het contact met de
+   lader goed is. Mocht dat tijdens de maaltijd verloren gaan, dan
+   zal hij zijn motoren starten, opnieuw contact maken en doorgaan
+   met eten tot de accu helemaal vol is.<BR>
+   Pin D1 wordt ook gebruikt als uitgang, voor Dizzy's stembanden.
+   Daarom is hij stil tijdens de 10 seconden pauze, en ook tijdens
+   de rit naar de eettafel.</FONT>
+  </TD>
+  <TD ROWSPAN=2>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </TD>
+  <TD ALIGN=LEFT VALIGN=TOP>
+   <FONT FACE="ARIAL,HELVETICA" SIZE="2">
+   <H3>Honger krijgen</H3>
+   Rechts onderin het schema vindt je de voltmeter. Ook hier meet
+   Dizzy een analoge waarde als digitale tijd. Eerst wordt de
+   condensator van 100 nanofarad ontladen door pin D5. De BC559
+   gaat daardoor geleiden en trekt pin D4 naar `1'. Dan laat D5 de
+   condensator los, zodat hij via de weerstanden erboven wordt
+   geladen. Na een zekere tijd - langer naarmate de accu voller is
+   - spert de BC559 en wordt D4 `0'. Terwijl Dizzy rondscharrelt,
+   babbelt of voor zich uit zit te kijken, controleert hij aan de
+   hand van voorgeprogrammeerde grenswaarden of de accu nog genoeg
+   energie bevat. Zo niet, dan gaat hij op zoek naar zijn eettafel.
+   Als het hem niet lukt om contact te maken voor de accu
+   <EM>te</EM> leeg raakt, zal hij stoppen en om hulp vragen.</FONT>
+  </TD>
+ </TR>
+ <TR>
+  <TD ALIGN=LEFT VALIGN=TOP>
+   &nbsp;<BR>
+   <FONT FACE="ARIAL,HELVETICA" SIZE="2">
+   <H3>Software upload</H3>
+   Links, onder de twee `ogen' toont het schema de verbinding
+   tussen de microcontroller en de parallelpoort van een PC. Dizzy
+   heeft een modulaire connector voor de 
+   <A HREF="http://www.xs4all.nl/~sbolt/e-spider_prog.html#programmer">
+   SP12</A> programmeerkabel. Aangezien het bouwpakket een
+   voorgeprogrammeerde AT90S2313 bevat, heb je die voorlopig niet
+   nodig. Hij is bedoeld voor upload van toekomstige
+   software-versies, en voor experimentele software die je zelf
+   misschien wilt schrijven.</FONT>
+  </TD>
+ </TR>
+</TABLE>
+
+<FONT FACE="ARIAL,HELVETICA" SIZE="2">
+<H3>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+Eettafel</H3></FONT>
+
+<IMG SRC="images/din_sche.gif" ALT="Schema eettafel">
+
+<TABLE>
+ <TR>
+  <TD ALIGN=LEFT VALIGN=TOP>
+   <FONT FACE="ARIAL,HELVETICA" SIZE="2">
+   <H3>Gemoduleerd infrarood</H3>
+   Dizzy's infraroodontvanger reageert alleen op gemoduleerd licht
+   met een frequentie van 33 KHz, uitgezonden in pulsen die ook aan
+   bepaalde eisen moeten voldoen. Daarvoor zorgt de generator,
+   opgebouwd rond vier NAND-poorten.<BR>
+   De ontvanger is heel gevoelig, dus het signaal moet zwak zijn -
+   anders zou Dizzy worden afgeleid door licht dat terugkaatst van
+   muren en andere obstakels. Daarom wordt de LD271 (infrarode LED)
+   aangestuurd via een weerstand van 330 ohm. En om Dizzy vanuit
+   alle hoeken van zijn terrarium zicht te geven op zijn eettafel,
+   wordt de lichtbundel van de LED met een kleine aanpassing
+   verbreed.</FONT>
+  </TD>
+  <TD>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</TD>
+  <TD ALIGN=LEFT VALIGN=TOP>
+   <FONT FACE="ARIAL,HELVETICA" SIZE="2">
+   <H3>Stroombron</H3>
+   Een eenvoudige stroombron (twee transistors rechts in het
+   schema) levert de voor het acculaden vereiste constante
+   stroomsterkte, en maakt bovendien de eettafel bestand tegen
+   kortsluiting. De stroomsterkte wordt gestabiliseerd op het
+   basis-emittervoltage van de BC559 gedeeld door de weerstand van
+   5,6 ohm: circa 115 mA. Aangezien de accu 50 seconden per minuut
+   wordt geladen en Dizzy zelf ongeveer 6 mA verbruikt, ziet de
+   accu een gemiddelde laadstroom van 90 mA. Een volledige lading
+   zou een uur of twee in beslag nemen. Maar Dizzy gaat eten als
+   zijn buik nog lang niet leeg is. De NiMH-accu kan daar goed
+   tegen - het oudste prototype is al tien maanden actief en
+   nog heel levendig.</FONT>
+  </TD>
+ </TR>
+</TABLE>
+
+<P ALIGN=CENTER>
+<FONT FACE="ARIAL,HELVETICA" SIZE="2">
+<A HREF="diz_stem.htm">vorige (Dizzy taal)</A> / 
+<A HREF="diz_comp.htm">volgende (onderdelenlijst)</A></FONT>
+</P>
+
+</BODY>
+</HTML>

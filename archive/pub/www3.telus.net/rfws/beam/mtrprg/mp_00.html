@@ -1,0 +1,179 @@
+<HTML>
+<HEAD>
+ <TITLE>Article - Human motor theory in robotics.</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="A discussion of the potential application of human 
+             motor control theory to robotics.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%"></TD>
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!------------------------------------ Page title ------------------------------------>
+   <H2 ALIGN="center">The Application of Human Motor Control Theory to Robotics</H2>
+   <H3 ALIGN="center">Introduction</H3>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_article.html">Articles</A>]
+    <BR>
+    [Intro]
+    [<A HREF="mp_01.html">Human</A>]
+    [<A HREF="mp_02.html">Robot</A>]
+    [<A HREF="mp_03.html">Circuits</A>]
+    &nbsp;&nbsp;
+    [<A HREF="mp_0A.html">A - Systems</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+
+   In this article I will examine how some of the theories about skilled physical 
+   movements in humans might be applied in the field of robotics. These theories 
+   can be adapted to any type of robotic control systems but I will focus primarily 
+   on their practical use in analog control systems. The experienced amateur working 
+   in the field known BEAM robotics should have no trouble experimenting with the 
+   circuits presented here.
+   <P>
+   These ideas are quite different from the usual approach to complex 
+   robotic movements. In conventional robots extensive calculations are performed 
+   to plan each movement. A complicated movement may be broken up into several small 
+   movements with lengthy pauses between them as the processor plans the next move. 
+   The approach I suggest here does not require any calculation during the movement. 
+   Instead the robot carries out a selection process and then performs a complete, 
+   complex motion using pre-established parameters.
+   <P>
+   The article is divided into the following sections.
+   <UL>
+    <LI><A HREF="mp_01.html">Section I</A> deals with theories about human movement.
+    <LI><A HREF="mp_02.html">Section II</A> shows how some of these theories can be adapted 
+       to robots.
+    <LI><A HREF="mp_03.html">Section III</A> provides details of analog circuits that the 
+       reader may wish to experiment with.
+    <LI><A HREF="mp_0A.html">Appendix A</A> provides some basic information for those 
+       not familiar with systems and feedback.
+   </UL>
+   <P>
+   Every field of study has its own unique terminology. Bringing together the fields of 
+   psychology, control theory, and robotics creates special terminology problems. Of 
+   particular note:
+
+   <UL>
+    <LI>In psychology the word <EM>motor</EM> is associated with muscular movement of 
+        the body. It is always used as an adjective.
+    <LI>A motor <EM>program</EM> is a series of signals that activate muscles 
+        according to a particular pattern.
+    <LI>In robotics the word <EM>motor</EM> describes a device for converting 
+        electrical energy to rotating mechanical energy. It is usually used as a noun.
+   </UL>
+
+   <P>
+   <H4>Acknowledgements</H4>
+
+   The idea to use robotic models of human motor programs has followed an obscure but 
+   seemingly inevitable course. My preliminary ideas on complex control systems for 
+   robots go back to 1986 and Marvin Minsky's wonderful psychology book "The Society 
+   of Mind." My shorthand constructions, F-lines, I-lines, and P-lines, are derived 
+   from this book although they serve quite a different purpose. Ben Hitchcock pointed 
+   out that my the <EM>hierarchical switch</EM>, a hardware approximation of some of 
+   Minsky's concepts, resembled subsumption architecture. I was frankly doubtful, as I 
+   had previously seen a totally different kind of structure that claimed to use that 
+   subsumption architecture. In the summer of 2001 I finally got around to investigating 
+   this and found Rodney Brooks' publications at MIT. While confirming that my control 
+   system did, in fact, meet the minimum requirements of subsumption architecture I also 
+   stumbled across his description of "Squirt", a tiny robot that hid in the dark until it 
+   heard a noise. That prompted me to design my analog robot Hider with better survival 
+   capabilities than Squirt. I began to design Hider's control circuit using my early 
+   methods but quickly discovered I was using a brick to kill a mosquito. Hider's 
+   behaviour is sequential, not hierarchical, and this led to the obvious solution of 
+   using a chain of Nv neurons similar to the ones used on Mark Tilden's prototype walker. 
+   During a discussion with David Perry about using neuron chains for higher level control 
+   I suddenly made the connection with my 1991 Kinesiology courses which explored motor 
+   programs and closed-loop theories of human movement. The result is this article.
+   <P>
+   Mark Tilden has been very much an inspiration and is largely responsible for my drive 
+   to do more with analog control circuits. His basic circuit element, the Pulse Delay 
+   Circuit or nervous neuron, forms the basis of my simulated motor program.
+   <P>
+   Wilf Rigter has been a true mentor in the field of electronics. He clarified my 
+   earliest questions on the inner workings of the nervous neuron and also gave me 
+   the basic ideas that are incorporated into my Pulse Width Modulation circuit.
+   <P>
+   Robey R. Reed inadvertently got me interested in Kinesiology. More important, he and 
+   his instructors taught me how to <EM>move</EM>. This more than anything else has 
+   convinced me that Motor Programs of some sort are used to produce skilled human 
+   movements.
+   <P>
+   Finally, a tip of the hat to Dave Simmons. His innocent question gave me a sudden 
+   insight into how to implement simple deceleration.
+   <P>
+   Special thanks to Clifford Boerema, Dave Hrynkiw, David Perry, and Wilf Rigter for 
+   reviewing my first draft. Their suggestions have made this a much better article.
+
+   <BR>
+   <BR>
+   <BR>Bruce Robinson
+   <BR>23 August, 2001
+   <DIV ALIGN="right"><A HREF="mp_01.html">Next</A></DIV>
+
+   <HR>
+   <P>
+   <H4>References</H4>
+  
+  <BR><STRONG>Adams, Jack A.;</STRONG>
+       Issues for a closed loop theory of motor learning. In G.E. 
+       Stelmach (Ed.), <EM>Motor control: Issues and trends</EM>, New York, 
+       Academic Press, 1976.
+   <BR><STRONG>Brooks, Rodney A. and Anita M. Flynn;</STRONG>
+       Fast, cheap and out of control: A robot invasion of the Solar System, 
+       <EM>Journal of The British Interplanetary Society, Vol 42, pp 478-485</EM>,
+       1989.
+   <BR><STRONG>Fox, Edward L., Richard W. Bowers, and Merle L. Foss;</STRONG>
+       <EM>The Physiological Basis of Physical Education and Athletics, 4th 
+       Edition</EM>, Iowa, William C. Brown, 1989.
+   <BR><STRONG>McArdle, William D., Fank I. Katch, and Victor L. Katch;</STRONG>
+       <EM>Exercise Physiology, 2nd Edition</EM>, Philadelphia, Lea & Febiger, 1985.
+   <BR><STRONG>Minsky, Marvin;</STRONG>
+       <EM>The Society of Mind</EM>, New York, Simon and Schuster, 1986.
+   <BR><STRONG>Nakayama, Masatoshi;</STRONG><EM>Dynamic Karate</EM>, Tokyo, Kodansha 
+       International, 1966.
+   <BR><STRONG>Schmidt, Richard A.;</STRONG>
+       <EM>Motor Skills</EM>, New York, Harper & Row, 1975.
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_article.html">Articles</A>]
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    [<A HREF="mp_01.html">Next</A>]
+    <BR>
+    [Intro]
+    [<A HREF="mp_01.html">Human</A>]
+    [<A HREF="mp_02.html">Robot</A>]
+    [<A HREF="mp_03.html">Circuits</A>]
+    &nbsp;&nbsp;
+    [<A HREF="mp_0A.html">A - Systems</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="../anr_copyright.html">Copyright</A> &copy; 2001, 2002 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2001-12-31.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

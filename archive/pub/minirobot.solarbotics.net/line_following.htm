@@ -1,0 +1,183 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<meta name="keywords" content="robot, robotica, robotics, line following, elettronica, line following robot">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>LINE FOLLOWING ROBOT</title>
+</head>
+
+<body>
+
+<div align="center">
+  <center>
+  <table border="0" cellpadding="5" cellspacing="0" width="95%">
+    <tr>
+      <td width="100%"><b><font face="Verdana"><font size="4" color="#CC3300">«SPEEDLINER»
+              (LINE FOLLOWING ROBOT)</font><font face="Verdana" size="2"><br>
+        <br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font>
+        </font>
+        </b></td>
+    </tr>
+    <tr>
+      <td width="100%">
+      <p align="justify"><font face="Verdana" size="2">Chi ha provato a
+      costruire un line-following usando due fotoresistenze (o fotodiodi) come
+      sensori di linea, dopo un primo iniziale entusiasmo avrà notato che le
+      prestazioni non sono molto soddisfacenti. In particolare in presenza di
+      curve molto strette, il robot ha la tendenza ad andare in stallo oppure
+      &quot;perde&quot; la linea ed esce dal percorso.</font></p>
+      <p align="center"><font face="Verdana"><img border="1" src="speedl2.gif" width="290" height="215"></font></p>
+      <p align="center"><b><font face="Verdana" size="1">Fig.1: con due soli
+      sensori il robot non &quot;vede&quot; la curva</font></b></p>
+      <p align="justify"><font size="2" face="Verdana">Per migliorare la
+      tenuta del robot è necessario aggiungere almeno altri due sensori che
+      leggano al di fuori della linea. Questa semplice modifica migliora
+      sensibilmente l'andatura e la precisione del robot. Inoltre,
+      collegando opportunamente i sensori al driver dei motori si può far
+      fermare automaticamente il robot a fine percorso. </font> </p>
+      <p align="center"><font face="Verdana"><img border="1" src="speedl3.gif" width="310" height="211"></font></p>
+      <p align="center"><b><font face="Verdana" size="1">Fig.2: i due
+      sensori laterali aggiungono definizione alla &quot;visione&quot; del robot</font></b></p>
+      <p align="justify"><b><font face="Verdana" size="2">1. CHASSIS</font></b></p>
+      <p align="center"><font face="Verdana"><img border="0" src="PICT00733.JPG" width="350" height="262"></font></p>
+        <p align="justify"><font face="Verdana" size="2">Lo chassis del robot è
+        composto da alcuni pezzi di lamierino e legno. I motori (due servo
+        modificati) sono incollati con il silicone. I sensori ottici di linea
+        sono montati in una specie di &quot;spoiler&quot; costruito con ritagli
+        di compensato e fissato nella parte anteriore. La ruota posteriore è
+        realizzata con pezzi di Meccano.</font></p>
+      <p align="center"><font face="Verdana"><img border="0" src="PICT0072.JPG" width="350" height="262"></font></p>
+      <p align="justify"><b><font face="Verdana" size="2">2. SENSORI DI LINEA</font></b></p>
+      <p align="justify"><font face="Verdana"><font size="2">I due
+      fotoelementi (LDR) collocati ai lati del LED centrale servono a mantenere
+      il robot sulla linea. Quelli collocati esternamente leggono <u>al di fuori
+      </u> della linea e servono a migliorare le prestazioni in curva.</font> <font size="2">Rispetto
+      a sensori con due soli fotoelementi, questo sensore &quot;multiplo&quot;
+      migliora l'inseguimento della linea ed evita lo stallo in curva.&nbsp;</font></font></p>
+      <p align="center"><font face="Verdana"><img border="0" src="PICT0083.JPG" width="350" height="262"></font></p>
+      <p align="justify"><b><font size="2" face="Verdana">3. COMPARATORE</font></b></p>
+        <p align="justify"><font size="2" face="Verdana">Il controllo dei
+        sensori di linea è costituito da un quadruplo comparatore (LM339). La
+        sensibilità è regolata mediante dei trimmer.</font></p>
+      <p align="center"><font face="Verdana"><img border="1" src="PICT0095.JPG" align="middle" width="256" height="195">&nbsp;&nbsp;&nbsp;&nbsp;
+      <img border="1" src="speedl1.gif" align="middle" width="220" height="194"></font></p>
+        <p align="left"><b><font size="2" face="Verdana">4. CONTROLLO MOTORI
+        (PONTE H)</font></b></p>
+        <p align="left"><font size="2" face="Verdana">Il ponte H è costruito
+        attorno a degli integrati MAX4426.</font></p>
+      <p align="justify"><b><font face="Verdana" size="2">5. SCHEMA DI MONTAGGIO</font></b></p>
+      <p align="center"><font face="Verdana"><img border="1" src="speedl6.gif" width="303" height="317"></font></p>
+      <p align="left"><font face="Verdana"><b><font size="2">NOTA</font></b><font face="Verdana Ref" size="2">: i sensori sono
+      &quot;ACTIVE-LOW&quot;, cioè forniscono uno stato logico 0 quando sono
+      attivati.</font></font></p>
+      <p align="left"> <font face="Verdana"> <b><font size="2"> S1</font></b><font face="Verdana" size="2">-<b>S2</b>-<b>S3</b>-<b>S4</b>&nbsp;= sensori di
+      linea<br>
+      <b>
+      H</b> = ponte&nbsp;<br>
+      <b> M</b> = motore.&nbsp;</font></font></p>
+      <p align="left"><font face="Verdana" size="2">S2 e S3 sono normalmente
+      <b>sopra </b>la linea. S1 e S4 stanno <b>al di fuori</b> della
+      linea.</font></p>
+      <p align="left"><b><font face="Verdana" size="2">6. LOGICA DI
+      FUNZIONAMENTO</font></b></p>
+      <div align="center">
+        <table border="0" cellspacing="1" width="435">
+          <tr>
+            <td width="131" valign="middle" align="center" colspan="2" bgcolor="#C0C0C0"><b><font size="2" face="Verdana">MOTORE
+              SX</font></b></td>
+            <td width="132" valign="middle" align="center" colspan="2" bgcolor="#C0C0C0"><b><font size="2" face="Verdana">MOTORE
+              DX</font></b></td>
+            <td width="207" valign="middle" align="center" colspan="2" bgcolor="#C0C0C0"><b><font size="2" face="Verdana">ROBOT</font></b></td>
+          </tr>
+          <tr>
+            <td width="65" valign="middle" align="center" bgcolor="#C0C0C0"><b><font size="2" face="Verdana">S1</font></b></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><b><font size="2" face="Verdana">S2</font></b></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><b><font size="2" face="Verdana">S3</font></b></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><b><font size="2" face="Verdana">S4</font></b></td>
+            <td width="155" valign="middle" align="center" bgcolor="#C0C0C0"><b><font size="2" face="Verdana">CONDIZIONE</font></b></td>
+            <td width="110" valign="middle" align="center" bgcolor="#C0C0C0"><b><font size="2" face="Verdana">RISPOSTA</font></b></td>
+          </tr>
+          <tr>
+            <td width="65" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="155" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">rettilineo</font></td>
+            <td width="110" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">marcia</font></td>
+          </tr>
+          <tr>
+            <td width="65" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="155" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">deriva
+              a DX</font></td>
+            <td width="110" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">sterza
+              a SX</font></td>
+          </tr>
+          <tr>
+            <td width="65" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="155" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">curva
+              a DX</font></td>
+            <td width="110" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">sterza
+              a DX</font></td>
+          </tr>
+          <tr>
+            <td width="65" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">1</font></td>
+            <td width="155" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">fine
+              linea</font></td>
+            <td width="110" valign="middle" align="center" rowspan="2" bgcolor="#C0C0C0"><font size="2" face="Verdana">STOP</font></td>
+          </tr>
+          <tr>
+            <td width="65" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="66" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">0</font></td>
+            <td width="155" valign="middle" align="center" bgcolor="#C0C0C0"><font size="2" face="Verdana">linea
+              continua trasversale</font></td>
+          </tr>
+        </table>
+      </div>
+      <p align="justify"><b><font size="2" face="Verdana">7. AVVISATORE DI
+      FINE-LINEA (opzionale)</font></b></p>
+      <p align="center"><font face="Verdana"><img border="0" src="speedl5.gif" width="333" height="183"></font></p>
+      <p align="justify"><font face="Verdana" size="2">I terminali DIS (disabilita) vanno
+      collegati ai due sensori <b>centrali</b>. L'oscillatore è bloccato quando DIS è
+      a livello logico <b> 0</b> (cioè finché il sensore rileva la linea). </font></p>
+      <p align="justify"><font face="Verdana" size="2">Un altro modo per fermare il robot è
+      di tracciare una linea bianca trasversale alla linea-guida. In questo
+      caso il circuito avvisatore va modificato aggiungendo due inverter:</font></p>
+      <p align="center"><font face="Verdana"><img border="0" src="speedl4.gif" width="333" height="183"></font></p>
+      <p align="justify"><font face="Verdana" size="2">I terminali DIS vanno
+      collegati ai due sensori <b>esterni</b>.</font></p>
+      </td>
+    </tr>
+    <tr>
+      <td width="100%">
+        <font face="Verdana">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font>
+      </td>
+    </tr>
+    <tr>
+      <td width="100%">
+<P align=center><a href="index.htm"><b><font size="2" face="Verdana"><img alt="Retour" src="ArrowLeftGreen.jpg" align="textTop" border="0" width="24" height="24">Main
+Page</font></b></a></P>
+
+      </td>
+    </tr>
+  </table>
+  </center>
+</div>
+
+</body>
+
+</html>

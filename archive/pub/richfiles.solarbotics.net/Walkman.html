@@ -1,0 +1,148 @@
+<HTML><HEAD>
+<TITLE>The Richfiles:  Walkman Page</TITLE>
+</HEAD>
+<BODY BACKGROUND="Texture.gif" BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<CENTER><H1><IMG ALIGN=No SRC="RichFiles.gif" WIDTH=232 HEIGHT=166 ALT="The RichFiles"></H1></CENTER>
+<P>
+<CENTER><H2>Walkman</H2></CENTER>
+<P><HR><p>
+<center><IMG SRC="robots/WalkmanFront.jpg" ><br>
+Rebuilt Walkman. (after it walked off a table and was repaired)<p>
+<IMG SRC="robots/Walkman.jpg" ><br>
+Original Walkman. (before accident)
+</center>
+<p>
+<B>Description</B>
+<P>
+The first robot I built is a 4 leg/2 motor walker. It uses a 4 Nv microcore (Nv stands for Nervous network). The microcore is a loop of Nv units that cycle pulses through to opperate a device. Mark Tilden designed the microcore using a 74HC14 schmitt triggered inverter, a resistor, and a capacitor.<p><hr><p>
+Walkman Was originaly very different than it is now. The original design was large, bulky, and the two motors ended up getting stripped because the gears were too weak. I later used a motor from the eject mechanism of a camcorder and a walkman motor with a hand built gearbox. Walkman (as well as my three solar robots and BORIS, my muscle wire robot) were used on an episode of Algo's FACTory. (Sunday mornings at 9:30 on FOX, at least in my area). It's a children's educational show. Walkman accidentaly walked itself off of a table and the fromt gearbox (the one I built) was destroyed. I replaced it and the back motor (so they matched) with high quality gear motors. They are great!!! I also added eyes just after first getting it to work. When it's dark, it "sleeps." One of the most notable features is actualy the "head" made from a difraction grating (like on those action baseball cards where you tilt it and the image changes). It's there for appearance and to act as a barrier between the eyes, (though they don't do much of anything except cause the robot to sleep).<p>
+<center><IMG SRC="robots/WalkmanSide.jpg" ><br>
+Side view of Walkman</center><p>
+<B>Mechanics</B><P>
+2 motor walkers are unique in that mechanical design is almost more important than the electronics. The robot moves by "falling" forward. It lifts it's front legs, pushes with it's back. An ideal 2 motor walker should have it's center of gravity as close to the point where two imaginary lines would cross if each line attached to the feet of the legs diagonaly apart. To tell if a 2 motor walker has a proper center of gravity, tilt the front legs and see if it can tip from front to back. If it stays where you tip it, it's pretty good. The front legs should be tipped up at approximately 30 degrees. The legs shapes you need to play with. Try different things. If you use servos, you can get a 4 point horn and bend the legs into a triangle shape at the center. attach the points to three of the points on the horn. The 4th point can have a spring attached to bias and help center the legs, or to opperate stop switches. The servo's built in potentiometer can be used to bias a microcore or if you use a microcontroler, the servo does not need modification.<br>
+Two motor walkers can't realy turn efficiently. you can bias the rear legs to make it turn a wide radius, but it's realy not too feasible for a beginner. I may refit my walker to do it or do another 2 motor walker. I do plan on another 2 motor walker using off the shelf parts. The instructions will be found on the main robotics page.<p>
+<B>Electronics</B><P>
+<B>The Nervous Network:</B>  My 2 motor walker uses a nervous network. Nervous networks are very similar to Neural networks, however there are important diferences. Nervous networks, in the most basic sense, imitate neurons that are responsible for reflexes. Each neuron is a single inverter. The inverter MUST have a schmitt trigger. A schmitt trigger allows a signal to fluctuate a little bit without rapid triggering of the output. There are two thresholds, a high and a low. if the input is low and rises, the output won't go low until the input hit's the high threshold. if the input goes back below the high threshold, the output won't change, but if it goes far low to the low threshold, then the output will go back to high. This allows leeway for the input.  It's a very interesting system
+<p>
+The 74HC14 hex schmitt inverter is the most popular inverter for use in nervous networks. They can be chained, or looped. A loop of nervous networks are called a microcore. the inverters are joined by a capacitor, usualy between .1µf and .3µf (I like using .22µf capacitors). A resistor is attached to the inputs. 1 Mega Ohm (M½) is a good value to use with .22µf capacitors. It's easier to alter the value of the resistors than the caps. You can also use the servo pots to bias the microcore. attach the two oustide pins to the inputs of the neurons that drive that servo. Attach the center lead through a resistor to adjust the value properly, and then it to ground. if you attach the microcore straight with fixed resistors, than a fixed resistor on the inputs and to ground. The outputs of th microcore can go to LEDs, drivers, or other devices. <p>
+The "odd" microcore I accidentaly built. It's a mistake in my PCB, but it works:
+<CENTER><IMG SRC="robots/4NvOddCoreSchem.gif"><br>
+Schematic of the odd 4Nv microcore (note the place the output attaches to)<p>
+<IMG SRC="robots/4NvOddcore.gif"><br>
+PCB layout of the odd 4Nv microcore (note the place the output attaches to)<p>
+The following is a traditional microcore:<br>
+<IMG SRC="robots/4NvMicrocoreSchem.gif"><br>
+Schematic of the traditional 4Nv microcore<p>
+<IMG SRC="robots/4NvMicrocore.gif"><br>
+PCB layout of the traditional 4Nv microcore</CENTER><p>
+The Nervous network and Microcore are patented my Mark Tilden. It's a realy interesting device. It has many uses! <p>
+<center><IMG SRC="robots/WalkmanRear.jpg" ><br>
+Rear view of Walkman</center>
+<p>
+<B>The Motor drivers:</B>  I used an H-Bridge to drive the motors on this particular robot. The H-Bridge is a rather ingenious design. I don't know who invented it, but it's an EXCELENT design. It uses 4 transistors to route electricity through a motor. There are two inputs. One attaches to one pair of transistors and the other to the other pair. The schematic resembles an "H" (hence the name). When both are on or both off, the transistor with the polarity matching the input activates. In this case, it's equivalent to connecting both wires of the motor to (+) or (-) on the battery. It won't work. If one OR the other , but NOT both, are on, then one side of the motor is routed to (+) or to (-) and the other side remains at it's former polarity. This creates a (+) on one side and a (-) on the other, or vise versa, depending on which line is active. This makes the motor turn one way or the other. By attaching the microcore or a microcontroler to the inputs, you can control a motor. This requires a DC motor, which can be a hacked servo. remove the electronics, but leave the pot and motor (some servos use the pot as the axle for the main gear (one I had did anyway). Attach the driver outputs straight to the motor and the pot can be attached to the microcore (optionaly).<p>
+<p>
+<CENTER><IMG SRC="robots/HBridge4Schem.gif"><br>
+Schematic of the dual 4 transistor H-Bridge<p>
+<IMG SRC="robots/DualHBridge4.gif"><br>
+PCB layout of the dual 4 transistor H-Bridge</CENTER>
+<p>
+<B>Walking</B><P>
+The microcore is attached to the H-Bridge driver. There are four neurons, and 2 motors (a neuron for each direction the motors can turn). The sequence I use is as follows:<p>
+Front Clockwise, Rear Counter Clockwise, Front Counter Clockwise, and Rear Clockwise<p>
+The front leg lifts, the rear leg pushes forward, the front legs shift balance and fall forward and the rear legs push again. It continues this in a loop and creates forward motion. To reverse, you can reverse the rear motor, however this robot does not have that feature.<p>
+That's pretty much everything I've got on my first robot, Walkman. I've not included instructions for building it, since there are lots of custom and limited quantity parts. It can be built by using servos or ither motors. Just make sure the front motor is at approximately a 30 degree angle.
+<p>
+For a video of Walkman, you can check out this Quicktime video. It's a nice side view of Walkman walking, as viewed by another robot with a camera mounted on it's side. It follows Walkman next to it, slightly slower, so you see Walkman walking accross the screen, but you get more footage cause the cambot follows it. Cambot is just a plastic Robotix kit that I threw together. Next thing you know, I'll probably start setting up a model trains with the camera to follow it in panoramic views! :)
+<p><A HREF="http://richfiles.solarbotics.net/video/Walkman.mov" TARGET="WalkmanJrVideoWindow">Walkman.mov Video-4834 K</A>
+<p><A HREF="http://richfiles.solarbotics.net/video/WalkmanPhotopopper.mov" TARGET="WalkmanPhotopopperVideoWindow">Walkman & Photopopper Video-253 K</A>
+<P><HR><P>
+<center>
+<a href="RobotTopics.html" target="Main">Return to the Robotics Page</a>
+<P><HR><P>
+<TABLE BORDER=6 CELLSPACING=2 CELLPADDING=4>
+<TR ALIGN=Center VALIGN=Middle>
+	<TD><A HREF=mailto:richfiles@&#8230;><I>E-Mail me at:  richfiles@&#8230;</I></A>
+	<TD><a href="RichNews.html" target="Main">The Richfiles News Page</a>
+<TR ALIGN=Center VALIGN=Middle>
+	<TD><a href="WebLinks.html" target="Main">The Richfiles Links Page</a>
+	<TD><a href="RichInfo.html" target="Main">The "About Me" Page</a>
+<TR ALIGN=Center VALIGN=Middle>
+	<TD><a href="RobotTopics.html" target="Main">The Richfiles Robotics Page</a>
+	<TD><a href="TITopics.html" target="Main">The Richfiles TI Graphing Calculator Page</a>
+<TR ALIGN=Center VALIGN=Middle>
+	<TD><a href="ModelTopics.html" target="Main">The Richfiles Model Building Page</a>
+	<TD><a href="MiscTopics.html" target="Main">The Richfiles "Misc" Page</a>
+</TABLE><p>
+<a href="index.html" target="_top">
+Choose Frames or No Frames?</a><p>
+
+<!-- BEGIN LINKEXCHANGE CODE -->
+  <a href="http://ad.linkexchange.com/1/X456483/gotoad.map"
+  target="_top">
+  <img width=440 height=40 border=1 ismap alt="LinkExchange"
+  src="http://ad.linkexchange.com/1/X456483/logoshowad?free"></a>
+  <br>
+  <table width=440 border=0><tr>
+  <td align=left>
+<font size=1><a href="http://www.linkexchange.com/"
+  target="_top">
+  LinkExchange Member</a></font></td>
+  <td align=center>
+<font size=1><a href="http://www.xoom.com/"
+  target="_top">
+  Free Home Pages at XOOM</a></font></td>
+<td align=right>
+  <font size=1><a href="http://www.geocities.com/" target="_top">
+  Free Home Pages at GeoCities</a></font></td></tr></table><br>
+  <!-- END LINKEXCHANGE CODE -->
+
+<TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0>
+<TR>
+<TD>
+  <!-- START AMAZON CODE -->
+<FORM METHOD="get" ACTION="http://www.amazon.com/exec/obidos/external-search">
+<TABLE BORDER="1" CELLPADDING="0" cellspacing="0" align="center">
+<TR>
+<TD BGCOLOR="#FFFFFF" align="center" valign="middle">
+<font face="verdana,arial,helvetica" size="-1">&nbsp;<b>Search:</b></font>
+<SELECT NAME="mode">
+<OPTION VALUE="books">Books
+<OPTION VALUE="music">Popular Music
+<OPTION VALUE="classical-music">Classical Music
+<OPTION VALUE="video">Video
+</SELECT>
+</TD>
+<TD ROWSPAN="2" VALIGN="middle" ALIGN="center" BGCOLOR="#ffffff">
+Enter keywords...<br>
+<INPUT TYPE="text" NAME="keyword" SIZE=20 VALUE="">
+<INPUT TYPE=hidden NAME=tag VALUE=therichfiles0e><br>
+<INPUT TYPE="submit" BORDER=0 VALUE="Search" NAME="Search">
+</TD>
+</TR>
+<TR>
+<TD VALIGN="top" ALIGN="center" BGCOLOR="#000000">
+<A HREF="http://www.amazon.com/exec/obidos/redirect-home/therichfiles0e">
+<IMG width=125 height=25 SRC="logo.gif" BORDER="0" VSPACE="0" ALT="Amazon.com logo"></A>
+</TD>
+</TR>
+</TABLE>
+</FORM>
+  <!-- END AMAZON CODE -->
+<TD>
+<!-- BEGIN ALLADVANTAGE CODE -->
+<a href="http://www.alladvantage.com/go.asp?refid=ATL-147">
+<img src="alladvantage.gif" border=0 alt="Join AllAdvantage.com">
+</a><br>
+  <!-- END ALLADVANTAGE CODE -->
+</TABLE>
+Get PAID to use the internet! Avaliable for Windows. (I HAVE the Macintosh beta version NOW!)<br>
+Start earning $12.50 a month, and build it up to larger amounts. I pay my internet bill with it!
+
+</center><p>
+The Richfiles is copyright © 1996-2000. All Rights Reserved.
+<P><HR><P>
+<A HREF="http://www.apple.com"><IMG SRC="macmade.gif" ALT="Made With Macintosh"></A>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

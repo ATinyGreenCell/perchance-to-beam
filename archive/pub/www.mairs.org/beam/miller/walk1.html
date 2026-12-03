@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<SCRIPT language="JavaScript">
+<!--
+
+function getUrlSubstring (startsWith, endsWith) {
+startPosition = locationString.indexOf(startsWith)
+ if (startPosition != -1) {
+  endPosition = locationString.indexOf(endsWith, startPosition)
+  returnString = locationString.substring(startPosition, endPosition)
+  } 
+ else { 
+  returnString = ""
+  }
+return returnString
+}
+
+function checkQuery () {
+	if (location.search.indexOf ('scriptFramed') == -1) {
+		return "?scriptFramed";
+	} else {
+		return "";
+	}
+}
+
+function writeFrameset(locationString, macNumber) {
+if (macNumber != "") {
+ macNumber = "/" + macNumber
+ }
+
+var frameQuery = checkQuery();
+ 
+document.clear()
+document.open()
+document.write ('<frameset cols="153,679*" frameborder="NO" border="0" framespacing="0" rows="*"> ')
+document.write ('<frame name="leftFrame" scrolling="NO" noresize src="../../../../sidebar.html">')
+document.write ('<frameset rows="20,411*" frameborder="NO" border="0" framespacing="0" cols="*"> ')
+document.write ('<frame name="topFrame" scrolling="NO" noresize src="../../../../header.html" >')
+document.write ('<frame name="mainFrame" src="'+ frameQuery +'">')
+document.write ('<\/FRAMESET>')
+document.write ('<\/FRAMESET>')
+  
+
+
+
+document.write ('<\/HTML>')
+}
+
+function frameIt () {
+if (location.href.indexOf("mairs.ca") != -1) {
+ var l = location
+locationString = l.protocol + "//" + l.hostname + ":" + l.port + l.pathname;
+macNumber = ""
+macNumber = getUrlSubstring("@@", "/")
+writeFrameset(locationString, macNumber)
+}
+}
+var isNs4 = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) == 4)
+if ((parent == self && isNs4 == false) || (parent == self && isNs4 == true && window.innerWidth != 0)) {
+frameIt()
+}
+
+//-->
+</script>  
+<TITLE>Microcore Walker Animation</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=windows-1252">
+<META content="andrew miller" name=Author>
+<META content="MSHTML 5.50.4611.1300" name=GENERATOR></HEAD>
+<BODY bgcolor="#FFFFFF" text="#000000">
+<CENTER>
+<P><B><FONT color=#004000><FONT size=+2>The Interface 
+Animation</FONT></FONT></B></P></CENTER>
+<CENTER>
+<P><B><FONT color=#004000><FONT size=+2>Give its some time its 
+coming.......</FONT></FONT></B></P></CENTER><B><FONT color=#004000><FONT 
+size=+2></FONT></FONT></B>
+<CENTER>
+  <P><IMG height=224 alt="Connection animation....." src="images/connect.gif" 
+width=378></P>
+</CENTER>
+</BODY></HTML>

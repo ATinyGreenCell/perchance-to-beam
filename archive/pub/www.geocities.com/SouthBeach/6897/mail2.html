@@ -1,0 +1,649 @@
+<html>
+<head>
+<title>Chiu-Yuan Fang's BEAM E-Mail Page</title>
+<META name="description" content="Beam E-mail archive">
+<META name="author" content="Chiu-Yuan Fang">
+<META name="keywords" content="BEAM robotics, BEAM robot, BEAM, robot, robotics, Mark Tilden">
+</head>
+<body bgcolor="#000000" text="#FFFFFF" link="#00FF00" vlink="#8FBC8F" alink="#FF0000">
+<center><font size=+3>Influential E-Mails Page 2</font><br><br></center>
+<br><br><br><hr><br><br>
+Subject:Re: I.R. Range detector accident!<br>
+Date:Tue, 13 Oct 1998 20:03:01 -0700<br>
+From:"Zozzles T. Freep" <zozzles@&#8230;><br>
+To:beam@&#8230;<br><br>
+At 4:46 PM -0700 10/13/98, Mark Fedasiuk~ wrote:<br>
+:<br>
+:...<br>
+:<br>
+:Then I decided to get a bit fancier and wanted my bot to slowly avoid<br>
+:collisions before it got there. ... I<br>
+:decided to accumulate non-hits. So my counter would start at 0 and<br>
+:for every non-hit it would add 1. When it was done with this loop,<br>
+:if it remained 0 that mean I had all 5 0's and detected a collision like<br>
+:before, but now I have a number of 1-5 which showed me how many non-hits<br>
+:I had.<br>
+:<br>
+:When I was playing with this, I discovered that this was almost a perfect<br>
+:RANGE detector for my hand! As I moved my hand closer, the counter would<br>
+:read 5,4,3,2,1,0 in about 6 inch increments and had very reliable and<br>
+:repeatable results! I was stunned as I did not exptect such linear and<br>
+:repeatable results based on what I say on the scope. None the less<br>
+:it worked like a charm!<br>
+:<br>
+:...<br>
+:<br>
+:Since this is a beam list, anyone care to venture an idea on how to<br>
+:BEAM this concept?<br>
+:<br>
+:mark<br>
+Just food for thought:<br><br>
+First off, you've got to control sampling in a BEAMlike manner.  Probably<br>
+the cleanest (though not absolutely minimal) way of doing this would be to<br>
+use the output of one neuron of a bicore as your "clock" -- this way it<br>
+would be relatively easy to control the on time and the off time with the<br>
+time constants of the two neurons.  This signal would control both the<br>
+enable of the signal going into the output LED as well as gating the output<br>
+of the detector into a simple neuron chain.<br><br>
+What you'd want here is something that is similar to a single leg control<br>
+circuit in the patent.  You connect, say, five or ten "everyday" Nv neurons<br>
+in a simple chain.  At sample time, the gating circuit (left as an exercise<br>
+for the student <grin>) would either insert a process (pulse) into the<br>
+beginning of the chain or it wouldn't.  One presumes that if a single<br>
+process is put into the chain, it eventually "falls off" of the other end.<br>
+If lots of processes are put into the chain, it would quickly saturate.<br><br>
+In any of the possible cases, you could buffer all of the outputs of the<br>
+chain into a summing circuit.  If all you want is a binary response, a<br>
+digital inverter could be used as a threshold device, but you'd lose that<br>
+nice range detection you wanted.  If you want the range detection, you'd<br>
+just have to find a way to use analog output of the summing circuit (which<br>
+could be as simple as a bunch of resistors & perhaps diodes.  Again, an<br>
+exercise left to the student.)<br><br>
+You'd probably want to smooth either the outputs of the chain or the output<br>
+of the summing circuit with some kind of integrator.  Again, you could use<br>
+an Nu type neuron (which still has a digital inverter as its active<br>
+element) to do this, but it would only provide binary signals - i.e. "I saw<br>
+something important enough recently".  This smoothing would be important<br>
+'cuz you'd want the information flow to match the nervous net which is<br>
+moving relatively slowly (to control walking, f'r'nstance.)<br><br>
+<pre>A rough diagram:
+
+
+                      Bicore --------> LED driver
+                        |
+                        |
+                        |
+                        v
+    IR Detector ------>Gate ----->Nv--->Nv--->Nv--->Nv--->Nv
+                                   |     |___  |    _|     |
+                                   |         \ |   /       |
+                                    -------> Summer <------
+                                               |
+                                               |  Analog "sum" of recent hits
+                                               |
+                                               v
+                                            Smoother   (if needed)
+                                               |
+                                               |
+                                               |
+                                               v
+
+                  To rest of the nervous net, probably an excitation or
+                       inhibition input of a Nv neuron.</pre><br><br>
+You might want to weight the inputs from the Nv chain -- the most recent<br>
+being the most important or something; each succeeding gate having less<br>
+weight so that it acts like a decay curve.  It would certainly be something<br>
+to play around with.<br><br>
+Have fun with the idea.<br><br>
+Zoz<br><br><br><hr><br><br>
+Subject: A distinction between Convergence and Balance, pt.1<br>
+Date: Fri, 28 Aug 1998 18:26:47 PDT<br>
+From: "Tom Edwards" <edwards9@&#8230;><br>
+To: beam@&#8230;<br><br>
+I used to go to seminars that supposedly were designed to help people <br>
+understand the sea of language they were swimming in without even <br>
+knowing that was where they were.  After all, a fish doesn't really pay <br>
+any attention to water and birds don't concentrate on the concept "air" <br>
+but they seem to do pretty well.  Language is where we often find <br>
+ourselves floundering and not knowing why.<br><br>
+Now, you are warned not to try to believe anything that I write here - <br>
+I'm not promising that any of it is the truth.  Merely try out these <br>
+ideas like they were clothing and see if they fit.<br><br>
+If I were back in one of those seminars, the first thing we'd do after <br>
+the usual administrivia & glad-handing was a fairly intense <br>
+brainstorming session.  One one whiteboard they'd put up one idea... say <br>
+"Convergence" and on the other another idea... say "Balance".  At first <br>
+we'd be challenged to come up with all of the statements that we "knew" <br>
+about these things.  For example, "convergence is when the three color <br>
+guns in your TV are lined up so that the resulting colors on the screen <br>
+look right" or "convergence is when two things get closer and closer."  <br>
+And then, "balance is something I lose when I drink too much; as a <br>
+result I fall down when I drink" or "a balance between income and <br>
+expenditure is the very least you have to have to avoid debt."  We would <br>
+go at this for 45 minutes and take a break.<br><br>
+After the break, we'd do the same thing except that we'd use negatives.  <br>
+In this case, one statement might be "if you don't achieve convergence <br>
+of the time constants of a microcore, your walker doesn't walk very <br>
+well" and "a walker seems to lose its balance if the microcore isn't in <br>
+convergence and then that robot flounders around."<br><br>
+Our homework would be to presume that we hadn't really answered the <br>
+questions of "what it is" and "what it isn't" about the distinction in <br>
+question.  Since we can't really do much of a true brainstorming session <br>
+here ( a- this forum is too slow, b- we tend to think we "have the <br>
+answer" too quickly in this forum) I reckon that replies to this message <br>
+could be more like the homework I used to do -- say, further statements <br>
+about the distinction between "Convergence" and "Balance."  It might be <br>
+fun for you to do this.  I think that you'll find yourself having to be <br>
+fairly brave to post your ideas.  Whatever.<br><br>
+Now, down to brass tacks.  I'm not going to name the authors of the <br>
+following statements because ownership isn't what matters.  I'm also <br>
+going to paraphrase what they wrote slightly, but I don't think that it <br>
+will insult the authors, and it might help us maneuver around the <br>
+concepts a little bit better.  Again, this all may be complete B.S., but <br>
+try it on anyhow.<br><br>
+Balance is...<br><br>
+   achieved when the values of all the resistor and capacitor<br>
+   component values of a microcore are matched up perfectly.<br><br>
+   is possible to achieve using pots to compensate for drift. (Um,<br>
+   if you really believe this, try to get Tilden to send you one<br>
+   of his "pot burner" buttons that he gives to some people at a<br>
+   summer seminar in Colorado.)<br><br>
+   dependent on the design of a robot: for example, the center of<br>
+   gravity, the stresses on the legs and the relation between<br>
+   the two.<br><br>
+   something that you can tune.<br><br>
+Balance is not...<br><br>
+    something that can be nailed down to only one source.<br><br>
+    something that can ever be achieved perfectly.<br><br>
+    something that real devices, like motors, ever tend to have.<br><br>
+    possible when there are differences in the friction of various<br>
+    mechanical components.<br><br>
+Now, here are a few of my own:<br><br>
+   The term "balance" is only usefully applicable to a robot's<br>
+   mechanical structure.<br><br>
+   Balance depends on the center of gravity and how it relates to<br>
+   the vectors of support as defined by the leg structures.<br><br>
+   Attempting to "balance" a microcore is a frustrating, futile<br>
+   exercise because it is essentially impossible to measure the<br>
+   nonlinearities of the inverters used.  Furthermore, even if<br>
+   you knew those values precisely, you'd still by stymied because<br>
+   such a system is basically chaotic -- it can be predicted in<br>
+   the short run but will show wide variations (in this case,<br>
+   leg drift) in the long run.<br><br>
+   If "feedback" is a reality and is valuable to the competence<br>
+   of the robot, then every difference from the nervous net neurons<br>
+   through their drivers to the motors to the mechanically driven<br>
+   components all the way to where the feet touch the ground is<br>
+   going to cause, in the small, unpredictable "forces" to the<br>
+   functioning of the microcore, making it even more nonlinear.<br>
+   In the large, however, a big force on a leg is going to<br>
+   produce a _predictable_ source of feedback to the loop that is<br>
+   presumed to be much larger than the usual small sources of<br>
+   unpredictability.  The conclusion of this statement is that<br>
+   "balance" (like trying to get all of the neurons to fire for<br>
+   precisely the same amount of time as each other and forever)<br>
+   just isn't going to happen and you wouldn't want it.<br><br>
+Well, that's gotten pretty thick.  Time to take a break.  Save this <br>
+email, put it away for further thought.  The next note will be a<br>
+little bit of brainstorming about the concept of "Convergence."  As<br>
+you may have gathered above, however, it is possible that what I might <br>
+be writing is that convergence is going to depend directly on fairly <br>
+definite IMBALANCES with regard to the microcore (something that was <br>
+alluded to but not directly stated by Dennison.)<br><br>
+T<br>
+<br><br><hr><br><br>
+Re: My Education:uP? I kinda Agree.<br>
+Mark W. Tilden (mwtilden@&#8230;)<br>
+Fri, 15 Aug 1997 12:55:33 -0700 <br>
+>On Fri, 15 Aug 1997, Dennlill wrote:<br><br>
+>> You know, when you think about it a huge net of Nv's could work like a<br>
+>> Processor. SOMEONE out there should design a chip with the solar engin<br>
+>> circuitry and/ or walker circuitry built in, and then do some heavy<br>
+>> intergration. You could pull some need behaviors out of a chip with some<br>
+>> sort of implementation of 10,000 transitors!<br><br>
+Just what was hoped, but as some may be finding out now, homogeneous Nv<br>
+systems loose phase competency at large integration scales. That is,<br>
+adding an active head or other form of controller to a walking body and<br>
+keeping it competent is not as trivial as it sounds, and the problem gets<br>
+worse the more diversity levels one adds.<br><br>
+One of the big projects i've been working on for a few years now is how to<br>
+structure such larger Nv arrays to optimize function instead of disco. One<br>
+solution is symetric, folded, bidirectional control architectures and the<br>
+Strider robot (Dave H's page) is one of the first successful walking<br>
+implementations. Larger Nv forms are in the Wave Processor boards now<br>
+running in my lab (100 plus neurons) and the folded "Rubics brain"<br>
+prototypes, which are literally broad-stimulus parallel integration<br>
+processors waiting for bodies complex/large enough to support them (such<br>
+bodies under development now if I can scrounge motors powerful enough to<br>
+drive them).<br><br>
+So large scale Nv structures are possible, and the behaviors exotic, but<br>
+more experiment and analysis needs to be done before a 10,000 transistor Nv<br>
+'cortex' chip can be built, assumed useful, and plopped into a 'bots "head".<br><br>
+If this works, it should be some seriously impressive shit. I'll be<br>
+impressed anyway.<br><br>
+Details pending.<br><br>
+markt.<br>
+<br><br><br><hr><br>
+Re: VBUG 1.5 Walkman and Nu neurons<br>
+John A. deVries II (zozzles@&#8230;)<br>
+Sat, 12 Jul 1997 00:59:14 -0600 <br>
+At 02:23 PM 7/10/97 -0400, Andrew Miller wrote:<br><br>
+>A practical difference is that Nv and Nu neurons are laid out a bit<br>
+>different...<br>
+>Basically swap the resistor and the capacitor so you have resistors running<br>
+>between output and input and capacitorss tied to ground...<br>
+>Along with the original topology it gives you an integrator and a<br>
+>differentiator....<br>
+>Combinations of the two give higher function (but are a bitch to<br>
+>tweek)...<br><br>
+Mostly true, Andrew-san, very good explanation...<br><br>
+>A semantic diference is that "living machines" was written 2½ years ago<br>
+>and definitions have been redefined...<br><br>
+Well, sort of.<br><br>
+>The idea of calling MicroCore tech a "neural" net has been drop since we<br>
+>managed to show that "Nervous net tech" is all that is needed when<br>
+>describing these things....<br><br>
+Without giving too much of it away, the really farkling amazing (and by the<br>
+way, I'm not kidding on this one newbies, and small gods alike) UniCore<br>
+structure really -does- use Nu (integrative-style) neurons (and NOT just as<br>
+power-up delay circuits) combined in a connectionist manner with Nv<br>
+(differentiator-style) neurons. I'm doing my best to document what Mr.<br>
+Tilden has produced lately (and, in fact, proved to myself that the circuit<br>
+diagram he gave me two weeks ago or so really is just what he says it is<br>
+today rather than listen to the boring meeting I was in) but this involves<br>
+a process unlike what you robot-builders do. When I get enough down on<br>
+paper about this stuff, I'm going to beg Mark day and night to stick his<br>
+name on first and get the info published... In the mean time, anyone who<br>
+bugs him about it other than those who knew him before I did can expect to<br>
+get a mailbox full of whining and crabbing and saying "you could've bugged<br>
+me instead...."<br><br>
+>We've found using terms like "Master" and "Slave" more accuratly reflect<br>
+>the separations in Nv tech....<br><br>
+Just a little food for thought: say you did have two different Nv nets,<br>
+each doing their own oscillatory thing. You can slave one of them to the<br>
+other by putting a wire between the output of any gate on the master net<br>
+and connecting it to the input of any gate on the slave net (in fact,<br>
+bypassing the usual differentiating capacitor.) Well, that's cool and all,<br>
+but it is kind of permanent, at least the way we've been doing things so<br>
+far - it is a wire soldered in or a resistor stuck in a socket or<br>
+something. More importantly at this point is that if those two individual<br>
+nets each contributed just one behavior to the overall _being_ of a<br>
+biomorph then such a connection would quite simply and literally multiply<br>
+the spaces of the two behaviors: and as we've read in stuff that Mark has<br>
+written already, this often leads to not only unexpected, unpredictable<br>
+emergent behaviors, but _useful_ behaviors as well.<br><br>
+So, that's spiffy, but what I've heard an awful lot of conversation on this<br>
+mailing list about has been "can I put a PIC/BASIC Stamp onto a BEAM<br>
+device"? The really big question, a hugely fundamental and philosophical<br>
+question is: why the heck would you want to do so? Oh sure, you can make a<br>
+Stamp BEAM robot of some sort and you might come up with some interesting<br>
+results but it is hardly new (the Stiquito is HOW old?)<br><br>
+The really neat thing to think about is this: say you've got these various<br>
+nervous nets and each net shows extremely robust and capable behavior<br>
+within some portion of your problem space (i.e. seeing, navigation,<br>
+locomotion, coordination: all problems, the space is an n-tuple of them.)<br>
+And you've got this spiffy PIC or BASIC Stamp that you can use to implement<br>
+decision trees or fuzzy logic or what-have-you. And you've got something<br>
+like the '240 buffer which allows you to enable or disable four lines all<br>
+at once (tristate at that.) That means that your Stamp can say: "Since I'm<br>
+in thus-and-such a condition, I think that this particular behavior-set is<br>
+called for." It then connects up the nervous nets appropriately which then<br>
+do their thing efficiently and smoothly -- and don't even really need any<br>
+supervision by the Stamp. Wow. A non-linear increase in ability with<br>
+merely a linear increase of complexity.<br><br>
+How "smart", how a "robust" is your biomorph now? Perhaps you don't even<br>
+-need- to turn on the Stamp all that often.<br><br>
+Any ideas? Kudos? Brickbats? Tomatos?<br><br>
+Zoz<br>
+
+<br><br><hr><br><br>
+
+Subject:Re: HBS SE help me...<br>
+Date:Thu, 14 Jan 1999 18:01:21 -0700<br>
+From:Dave Hrynkiw <dave@&#8230;><br>
+To:Evan Dudzik <evandude@&#8230;>, beam@&#8230;<br><br>
+At 06:13 PM 1/11/99 , Evan Dudzik wrote:<br>
+>i want more info on a happy birthday singer solarengine. i want to<br>
+>make one, but cant find ANY info ANYWHERE. can someone help me???<br><br>
+
+Well, the HBS we used for these controllers is no longer available. It was<br>
+the original Hallmark singing card chip, which we picked up in surplus. But<br>
+if you're still interested, here's the particulars as described by Mark Tilden:<br><br>
+
+
+"The happy-birthday singer is a two bit wide by n words deep programable<br>
+sequencer with 4 commands: reset to start vector (00), decrease frequency<br>
+(01),increase frequency (10), and pause (11).  The device starts out with a<br>
+2 word vector jump at the start of memory which locates 16 positions in<br>
+it's memory.  This jump vector is readdressed whenever a (11) command is<br>
+found in the execution table.  "Happy Birthday" is the first in this chain<br>
+and is at default (00-00).  There are at least 6 songs already in the<br>
+device which can be found by reprogramming the jump vectors.  The vector<br>
+locations seem to be at either 256 or 512 bit increments in a 4k or 8k<br>
+memory map.  These songs include "you light up my life", and xmas carols.<br>
+Reprogramming the singers is not simple in either process or technology,<br>
+and truth to tell I never completed my studies of the devices as it's a<br>
+bugger working with an already burned-in prom.  The only details solaroller<br>
+builders need know are:<br><br>
+<pre>
+                   --------------------------------
+                   |  Vcc   |     switch          |
+                   |        |                     |
+                   |---------                     |
+                   |    |      gnd                |
+                   |   ***  __________            |
+              clock|--**uP*-|                     |
+            whisker|  *****                       |
+                   |   ***                        |
+                   |   / \          Battery Holder|
+                   |  |   |         (Usually cut  |
+                   | [ ] [ ]         off)         |
+                   --------------------------------
+                  Quad outputs</pre><br><br>
+
+- Soldering a cap between the thin clock whisker and Vcc gives an<br>
+approximate ratio of 1sec period = .1uF.<br><br>
+
+- Device operates from .98v to 5v with a significant current drain<br>
+happening around 3.1v (approx 3ma nominal).  Device works optimally from<br>
+1.2v to 2.3v. A short of the power pins will reset the device but the<br>
+device has a power down mode between .3 and .98v where it will keep it's<br>
+internal count position without resetting.  The input impedance of the<br>
+clock whisker is very high, and is obviously a direct link to the internal<br>
+resistor-cap junction of the internal oscillator.  This pin has the classic<br>
+cap charge-discharge curve when probed.  Resistors to this pin will also<br>
+work, but at a significant current increase for low power applications.<br><br>
+
+- Operating current of the device at 1.5v is in the microamps with the<br>
+piezo removed.<br><br>
+
+- The outputs are rail to rail drivers at about 2-3ma per transition.  The<br>
+outputs are quadrature encoded, so they are always opposite polarity to<br>
+each other.  They can be direct shorted for long periods without affecting<br>
+the device and handle positive and negative current spikes well.<br><br>
+
+- The only way of destroying them under nominal conditions is to power them<br>
+up backwards.  They die very quietly and then only way to test is by<br>
+reattaching the piezo xtal to hear if the oscillator has stopped.  Another<br>
+fault is when the cap soldered to the whisker is not superglued down after<br>
+being attached.  There is no cure for this as the whisker is usually lifted<br>
+right from the pcb.  Replace the device with another one."<br><br>
+
+
+To turn the HBS into a controller for a dual-solarengined photovore, use<br>
+the following technique:<br>
+Tie each separate solarengine trigger switch to each of the HBS outputs,<br>
+you can get alternating motions going.  Mark Tilden uses this technique in<br>
+his BEAMants, which are layed out with two motor output shafts as "legs",<br>
+and a third "dead leg" to maintain balance.  As the motors trigger, the<br>
+effect is that the BEAMant "walks" left-right-left-right on the motor<br>
+shafts.  By adding a pair of hair-trigger switches to the front of the<br>
+beast, you can inhibit the trigger signal reaching the other-side motor.<br>
+So if it bumps into a wall on it's right side, the sensor inhibits any<br>
+further "triggers" to the left side motor, so it then pivots about it and<br>
+walks away from the obstacle.  Just shorting the trigger lead to positive<br>
+will keep that circuit from triggering.<br><br>
+
+Have fun, Dave<br>
+---------------------------------------------------------------<br>
+"Um, no - that's H,R,Y,N,K,I,W. No, not K,I,U,U, K,I,_W_.  Yes,<br>
+that's right. Yes, I know it looks like "HOCKYRINK." Yup, only<br>
+           2 vowels. Pronounciation? _SMITH_". <br>
+                http://www.solarbotics.com <br>
+<br><br><hr><br><br>
+Subject:Re: VORE N MORE... help me.<br>
+Date:Wed, 10 Feb 1999 21:52:36 -0800<br>
+From:Bob Shannon <bshannon@&#8230;><br>
+Organization:Fair at best<br>
+To:Evan Dudzik <evandude@&#8230;><br>
+CC:beam@&#8230;<br><br>
+<pre>
+Evan Dudzik wrote:
+>
+> Help me... I came up with a sort-of schematic for VORE N MORE but i
+> cant seem to figure out how to integrate the the light sensor so it
+> knows when the light is too low to go on and starts using the power
+> from the large cap to run really fast towards a new light.
+> can anyone help me? i have the cap and everthing, all i need is the
+> light sensor that actually lets the cap discharge to the rest of the
+> circuit.
+
+Wow, this is the second request for Vore-n-More info is less than 20
+minutes.  
+
+And my bots are not even on the BEAM web ring!  
+
+Vore-n-more uses a Radio Shack NPN phototransistor.  It looks like a
+large, clear LED with two leads.
+
+I call this circuit the Smart Capacitor, as it will slow or stop the
+photovore (which should be near light, right?) to recharge the
+supercapacitor energy reserve.  Then, when it gets dark, this stored
+energy reserve is fed into the photovores main drive capactiors for a
+burst of high speed movement towards another source of light.
+
+It really works quite well, and I have had several requests for the
+circuit.  Here it is:
+
+Start with a normal photopopper photovore.  It should have a largish
+solar cell, like a 3733, or a pair of 2224 cells from Solarbotics.
+
+You will need to add (to plan ahead for this):
+
+A 'floater' solar cell(s), another 2224, or a pair of Sanyo AM-1437
+cells (as in the original Vore-N-More) wired in PARALLEL.
+
+A 1N5817 Schottkey diode (do not substitue non-shottkeys here).
+
+A Panasonic Gold Series super capacitor, I used 1.5 Farads, a larger cap
+will cause a hungery Vore-n-more to sleep longer in the sun, and run
+longer in the dark.  Smaller values will give shorter sleep and burst
+mode times of course.
+
+A NPN phototransistor (like the Radio Shack part I used).  This should
+be a two lead type, or cut off the base lead from a three lead device,
+just so electrostatic charges dont cause odd behaviors.
+
+A 5.1 K resistor.  I used 1/16 watt devices to 'hide' them in the main
+drive capacitor banks wiring.  This value sets the darkness detection
+threshold, and may vary if you use a different phototransistor.
+
+A PNP switch transistor, like a 2N3906
+
+A discharge rate control capacitor.  I used 75 ohms.  This will set the
+burst mode discharge rate, how fast your Vore-n-more will move when its
+running from the super capacitor.
+
+If this value is too low, your Vore-n-more will lock up, and spin in
+circles when the lights go out. (maybe you like this?)  If its too high,
+your photovores SE's may never fire.
+
+(Random Tip - For the photovore's drive capacitor, I often like to use
+an array of smaller capactiors wired in parallel rather than a single,
+larger value cap. This way all their series resistances are in parallel,
+making a 'more efficient' main drive capacitor. Its also possible to
+arange the main drive capacitor around the rest of the photovore, rather
+than the other way around, see the Eat at Joe's photovore to see this
+trick in a different form.)
+
+How does it get hooked together?
+
+Its so simple, you'll kick yourself once you get it.
+
+Run a wire from the positive side of your solar cell, to the negative
+lead of your 'floater' cell(s). This puts your floater cell in series
+with the main solar cell.
+
+But your not supposed to connect solar cells in series, right?
+
+Well, sometimes.  I'll get to that later... 
+
+Connect the positive side of the floater cell(s) to the anode of the
+schottkey diode.  The cathode of the diode connects to the positive side
+of the super capacitor.  The negative side of the super capacitor is
+connected to the photovores ground connection.
+
+Next, we make a voltage divider circuit with the phototransistor and
+5.1K bias resistor.  The collector of the NPN phototransistor is
+connected to the positive side of the super capacitor.  The emitter goes
+to the 5.1K resistor.  The remaining lead of the 5.1K resistor goes to
+the main photovore ground (negative side of the main drive caps).
+
+Next, we add the PNP switch transistor.  The PNP's emitter goes to the
+collector of the phototransistor.  The base of hte PNP connects to the
+emitter of the NPN phototransistor.
+
+(I mounted this transistor right onto the NPN phototransistor by
+notching out the clear plastic and gluing the PNP transistor into the
+notch.  You can sorta see thin in the guts view photos.)
+
+The collector lead is the output of the smart capacitor circuit.
+You can connect this to any small device you wish to operate, like a
+LM3909 LED flasher.
+
+To drive the photovore with the output, we connect a 75 ohm resistor
+from the collector of the PNP switch to the positive side of the
+photovore's main drive capacitor.  You may want slower bursts, and may
+get away with faster ones as well, by experimenting with the value of
+this resistor.
+
+So how does it work?
+
+First, lets assume that Vore-n-more has zero power.  Its dark, so
+nothing happens, and we are asleep.  
+
+When the sun rises, the super capacitor acts like a dead short, and
+prevents the photovore from moving. We are now in feeding mode.
+The super capacitor voltage slowly begins to rise. 
+
+Once the super capacitor voltage rises above 2.5 volts or so, the
+photovore begins to wake up, and seek light normally.  We are awake.
+
+The voltage from the photovores main solar array is now changing,
+charging up for each step.  The floater solar cell takes this changing
+voltage, and adds to that, so we are using a peak charging voltage that
+is higher than the trigger voltage of the solar engines. 
+
+The schottkey diode prevents the super cap from discharging through the
+solar cells in the dark.  We must use a schottkey to keep the voltage
+drop across the diode very low.
+
+This is critical, we must charge the supercapacitor to a voltage higher
+than the SE's trigger point.  For 1381-J triggers, a good 'fully
+charged' voltage would be around 3 volts.  Once we reach this point, we
+are ready for burst mode behavior.
+
+Light falling on the NPN phototransistor holds the transistor in a state
+where is starves the PNP switch transistor off.  As the light level
+falls, the phototransistor will switch off (at a point set by the 5.1K
+bias resistor).  This in turn switches the PNP transistor on.
+
+Now we are in burst mode.  The light level has fallen, and the switch is
+on.  The super capacitor begins to discharge through the switch
+transistor and the 75 ohm discharge rate resistor.  The power is used to
+drive the photovore.  With 75 ohms, it will move FAST, and still be
+highly phototropic.  The photovore will lock onto a dim, distant light
+source in another room, and track it perfectly.
+
+Your Vore-n-more will also move for quite a distance in a burst.  With a
+1.5 farad cap, you will get several dozen of steps per charge.
+
+This circuit can be used to drive a photovore, or even a Turbot (right
+Dave?), perhaps even a solarized walker as well.  It can drive SE's,
+microcores, and bicores.
+
+I've even used it to power up a PIC when it gets dark.
+
+On my beam robot site, you will also see a Symet (Triluminary) that
+carries around a smart capacitor circuit and a LM 3909 LED flasher, so
+it blinks away (for about half an hour on a 1.5 farad cap) when it gets
+dark and stops moving.  In this robot, the solar cell that charges the
+super capacitor is not connected to the drive capacitors in any way, yet
+the two system still interact perfectly.
+
+One list reader has already made a .GIF (or .JPG ?) file that shows the
+basic circuit.  The interconnection of the basic smart capacitor curcuit
+and the photopopper should be fairly clear in the description above.
+
+I'll try to get a full diagram onto the web site soon.
+
+I hope this gets some people playing with the circuit.  There are
+several variations you can try:
+
+Replace the PNP switch with a PNP darlington.
+
+Replace the NPN phototransistor with a photodarlington.
+
+Replace the floater cell and schottkey diode with a coin cell and series
+resistor.  This is the 'smart socket' varient.  You can see this circuit
+in the Symet Zaraam on the web site, where it flashes a LED just like in
+Triluminary.
+
+Enjoy, and let me have any questions if I've left out any important
+details.</pre>
+<br><br><hr><br><br>
+
+Subject:How to put your foot in your mouth...<br>
+Date:Wed, 09 Dec 1998 12:22:22 -0700<br>
+From:Jean auBois <aubois@&#8230;><br>
+To:beam@&#8230;<br><br>
+Before everyone else points out my goof, I reckon I will:<br><br>
+"Normal" bicore: two plain Nv neurons connected in a loop.  Resistors<br>
+connect to ground.<br><br>
+Suspended bicore: Similar to the "normal" case except (as a first step in<br>
+understanding) the two resistors are connected to each other.  The point<br>
+where they connect is a virtual or "suspended" ground.  Usually the two<br>
+resistors are replaced by one single one or a bunch of nonlinear sensor stuff.<br><br>
+Embedded bicore:  Like it sounds, one bicore within another.  In other<br>
+words, one of the bicores is the master & its outputs connect, via<br>
+resistors, to the bias points of the slave bicore.  There is no single<br>
+resistor or sensors coupling the two opposite corner of the outer (slave)<br>
+loop: the inner (that is, embedded) bicore takes their place.  The kind and<br>
+amount of effect the master bicore has on the slave depends strongly on the<br>
+values of the resistors that connect the two bicores.<br><br>
+Blushingly,<br><br>
+Zoz<br>
+<br><br><hr><br><br>
+<a name="atpv">
+Subject:SE / alf circuit variation..<br>
+Date:Fri, 16 Apr 1999 12:53:57 -0700<br>
+From:Darrell Johnson <wundoba@&#8230;><br>
+To:beam@&#8230;<br><br>
+
+ok.. I've been messing around with the SE part of the alf circuit, and
+think I might have an improvement:<br><br>
+
+Instead of the pulse generator and the series of diodes to trigger the
+latch, why not use a 1381 to start it. The 1381 only uses between 1 and
+5 uA during operation, while getting rid of 2 resistors, a capacitor,
+and 4 diodes.. as well as freeing up 2 inverters on the 240.. (this is
+based on the bivore schematic by Justin Fisher)<br><br>
+
+I've attached a 2k .gif file of the circuit... Let me know what you
+think, as my electronics background is a bit shaky.. I have breadboarded
+it, and it *does* work, so it's not just a theory..<br><br>
+<img src="1381_latch.gif"><br><br>
+-darrell<br>
+<br><br><hr><br><br>
+<center><a href="mail.html">Influential E-mails</a><br><br>
+<a href="mail3.html">Influential E-mails Page 3</a><br><br>
+<a href="extras.html">BEAM stuff</a><br><br>
+<a href="beam2.html">Beam Table of Contents</a><br><br><br><br>
+<!-- <SERVICE NAME="geoguide"> -->
+<table bgcolor=#666666 cellpadding=1 cellspacing=0 border=0 width=468>
+<tr><td><table bgcolor=#eeeeee cellpadding=2 cellspacing=0 border=0 width=100%>
+<tr><td bgcolor="000000"><a href="http://geocities.yahoo.com/addons/interact/mbe.html"><IMG SRC="http://pic.geocities.com/images/mbe/mbe000000.gif" ALT="Yahoo! GeoCities Member Banner Exchange" WIDTH="335" HEIGHT="20" border=0></a></td>
+<td align=right bgcolor="000000"><font face="Arial" size="-1"><a href="http://geocities.yahoo.com/addons/interact/mbe.html">Info</a></font>&nbsp;</td></tr></table></td></tr>
+</table>
+<table cellpadding=0 cellspacing=0 width=468 border=0>
+<tr><td valign=top height=1></td></tr>
+<tr><td valign=top><SCRIPT LANGUAGE="javascript" src="http://us.toto.geo.yahoo.com/toto?s=76001084&b=2"></SCRIPT></td></tr>
+</table>
+
+<!-- </SERVICE> -->
+<br></center>
+</body></html><!-- text below generated by server. PLEASE REMOVE --></table></script></style></noscript></applet>
+<script language="JavaScript" src="http://us.geo1.yimg.com/us.geocities.com/js_source/ygNSLib9.js?v2"></script><script language="JavaScript"><script language="JavaScript">yvnR='us';yfnEA(1);</script></script><script language="JavaScript" src="http://us.geo1.yimg.com/www.geocities.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.geocities.com/visit.gif" border=0 width=1 height=1></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76000424&t=987969602" ALT=1 WIDTH=1 HEIGHT=1>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

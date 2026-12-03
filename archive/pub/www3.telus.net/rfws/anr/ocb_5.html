@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>OCB - Output Module</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Basic output conditioning circuit.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="5%" BGCOLOR="d0d0d0">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="95%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H3 ALIGN="right"><EM>ANR - Advanced</EM></H3>
+   <H1 ALIGN="center">OCB - Output Module</H1>
+   <DIV ALIGN="center">
+     <IMG SRC="ocb_x_hdr_4.gif" ALIGN="baseline" WIDTH="160" HEIGHT="75" ALT="OCB Picture">
+   </DIV>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [Output]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------- Introductory text --------------------------------->
+   <P>
+   <H2>Output Module</H2>
+
+   The output module has only one task, and that is to change the pulsing signal from 
+   Nv1 to a steady signal that indicates the OCB circuit is working and an optical path 
+   has been completed.
+   
+   <P>
+
+   <IMG SRC="ocb_x_crt_5.gif" ALIGN="right" WIDTH="260" HEIGHT="170"
+       VSPACE="10" HSPACE="10" Border="1" ALT="Output conditioner">
+
+   This circuit uses a grounded Nu neuron which essentially tries to turn itself on
+   but keeps getting reset each time the receiver detects an IR optical signal. 
+   The "off" signal happens to be a <EM>high</EM> output, so we use this to indicate 
+   that the OCB is operating.
+   <P>
+   When the OCB is not operating, the "Bicore Receiving" signal is high (which indicates 
+   the bicore is "off"). This allows a charge to build up on capacitor C31 through 
+   resistor R31, which drives the output of the Neuron (Nu5) low.
+   <P>
+   As soon as the "Bicore Receiving" signal goes low (indicating that the bicore has 
+   received an IR input signal) the capacitor is discharged through diode D31. Even though 
+   the signal pulses when the bicore is operating, there is not enough time for the 
+   capacitor to recharge. This produces a continuous high signal at the "Circuit 
+   Active" output.
+   <P>
+
+   <BR CLEAR="all">
+
+   <P>
+   <H2>Component Values For Practical Applications</H2>
+
+   The values shown for R31 and C31 are designed to give a continuous output with the 
+   initial test values in the complete OCB output. They can be adjusted to suit the 
+   final circuit timing, but there are a several points to consider.
+   <P>
+   The desired values will depend on how the circuit is to be used. In a self-activating 
+   OCB such as an object or proximity detector, the R-C constant only has to be a little 
+   longer than the transmitter "on" time. This will ensure that Nu5 doesn't false-trigger.
+   <P>
+   If the OCB is used as a communicator, a different scenario occurs. When the OCB is 
+   exchanging signals with another similar device, the two circuits usually enter into 
+   a saturated condition. This means that they will both be signalling each other in 
+   synchronization; in this case the R-C delay is the same as in the previous case.
+   <P>
+   However, it's possible for one OCB to receive a signal from another OCB, while it's 
+   own output signal is not being detected. This means that the received signal will be 
+   at the rate of the other circuits signal injector. In this case, the delay between 
+   signals will be much longer, and the Nu output may start to pulse. This is not 
+   necessarily bad. A pulsing output indicates a signal is coming in, but the outgoing 
+   signal hasn't been detected yet. A steady output indicates that both OCB circuits are 
+   exchanging signals.
+   <P>
+   A common situation with more sophisticated robots is to use one or more touch sensors 
+   to detect an obstacle, causing the robot to either turn or reverse. Usually the touch 
+   sensors trigger an Nu neuron which allows the turning or reversing motion to carry on 
+   for a while, even after the touch sensor is no longer contacting anything. An identical 
+   effect can be obtained with the OCB that is used as a proximity detector. By increasing 
+   R31 or C31 (or both), the output signal will remain high 
+   for a longer period after the OCB is no longer receiving a reflected signal.
+   <P>
+   On the other hand, if you are experimenting with pulsing neurons, you may want to 
+   replace Nu5 with a <EM>nervous neuron</EM> (Nv). This will send out a single pulse 
+   of fixed duration each time the receiver detects an IR light beam. This means that 
+   when the OCB is active, the output will be a series of fixed width pulses which 
+   can indicate proximity.
+
+   <P>
+   <H2>Testing</H2>
+
+   Testing this circuit is pretty simple. Just connect it to the OCB and experiment with 
+   turning the OCB on and off (by interupting and restoring the optical path). Adjust 
+   R31 and C31 as needed to give you a continous output when the optical path is 
+   uninterupted.
+
+   <P>
+   <H2>Next</H2>
+
+   At this point you'll have completed the OCB. You will probably want to have a look at 
+   the <A HREF="ocb_6.html">complete circuit</A> and consider some of the possible 
+   applications and variations discussed on the same page.
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [Output]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>&copy; 2000 Bruce N. Robinson.</SMALL></TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2000-12-22.</SMALL></TD>
+    </TR>
+   </TABLE>
+  </TD>
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

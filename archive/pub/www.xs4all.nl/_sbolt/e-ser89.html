@@ -1,0 +1,120 @@
+<HTML>
+<HEAD>
+ <TITLE>SP89 - a programmer for AT89 microcontrollers</TITLE>
+ <META  name="description" content="programmer for the Atmel AT89 series">
+ <META  name="keywords" content="AT89, programmer, SP89">
+</HEAD>
+
+<BODY BGCOLOR="#2F7E88" TEXT="#FFFFFF" LINK="#FFD000" VLINK="#FFBBFF" ALINK="FFFF00">
+
+<P ALIGN=RIGHT>
+Inline graphics on this page: 4K </P>
+
+
+<BLOCKQUOTE>
+
+<H2>SP89 - a programmer for AT89 microcontrollers</H2>
+
+<P>
+The present version (0.7) is suitable for the following uCs
+And offers facilities as shown in the table:</P>
+<BLOCKQUOTE>
+<PRE>
+                    chip    read/write   read/write    write
+                    erase   flash        eeprom        lock
+        AT89S8252   YES     YES          YES           YES
+        AT89LS8252  YES     YES          YES           YES
+        AT89S53     YES     YES                        YES
+        AT89LS53    YES     YES                        YES
+</PRE>
+</BLOCKQUOTE>
+
+Have a look at the <A HREF="Packages/sp89.txt">documentation.</A></P>
+<P>
+The software is intended for `in circuit' programming, which means
+that you don't need special hardware, apart from a cable between
+a parallel port of your PC and the target board. That board must
+allow free access to MOSI, MISO, SCK and Reset. It is a good idea
+to terminate SCK on the target board using a 22pf capacitor and a
+100 ohms resistor. A look at the schematic:</P>
+
+<IMG SRC="Images/icp89interface.gif" ALT="`In-circuit' programming
+hardware" VSPACE=0 HSPACE=0></A>
+<P>
+The programmer software is available under the 
+<A HREF="Packages/licence.txt">GNU General Public Licence;</A> the
+packages below (for Linux, XP and Dos/W3X) contain the source code,
+documentation and an executable.</P>
+<P>
+<H3>SP89 for Dos and Windows 3X/9X DosBoxes</H3></P>
+<P>
+COMPATIBILITY<BR>
+The 32-bit protected mode executable found in this version of
+SP89 relies on MS-DOS and BIOS for file I/O and other basic
+functions such as keyboard input, screen cursor position, etc.
+It uses "DPMI" (the DOS Protected Mode Interface) to allow
+DOS/BIOS calls from protected mode.<BR>
+SP89 is known to run in MS-DOS, in a Windows-3.X DosBox and in
+a Windows-9X DosBox or DosMode. Windows NT does not provide
+the access to the parallel port required by SP89.</P>
+<P>
+Here you have a self-extracting package containing version 0.7.2
+(106K) of</P> 
+<BLOCKQUOTE>
+<A HREF="Packages/sp89v072.exe">SP89 for Dos/Windows-3X: A serial
+programmer for working with the following Atmel AT89 uCs:
+AT89S8252, AT89LS8252, AT89S53, AT89LS53</A>
+</BLOCKQUOTE>
+<P>
+<H3>SP89 for Linux</H3></P>
+The version 0.7.2 package (60K) contains an executable which
+depends on libc.so.6. It repairs the timing, which was broken in
+0.7.1. (This only affects the Linux version.) The package containing
+a statically linked executable has been discontinued, because older
+and newer Linux kernels are no longer able to run the same binaries.
+But you can easily compile an executable for your own system.
+Entering the Source directory and typing 'make' should usually do
+the trick.</P>
+<BLOCKQUOTE>
+<A HREF="Packages/sp89v0_7_2-Linux.tgz">SP89 for Linux: A
+serial programmer for working with the following Atmel AT89 uCs:
+AT89S8252, AT89LS8252, AT89S53, AT89LS53</A>
+</BLOCKQUOTE>
+<P>
+<H3>SP89 for Windows-XP</H3></P>
+This version 0.7.1 package (67K) contains source, executable and
+documentation:
+<BLOCKQUOTE>
+<A HREF="Packages/sp89v0_7_1-XP.lzh">SP89 for XP: A
+serial programmer for working with the following Atmel AT89 uCs:
+AT89S8252, AT89LS8252, AT89S53, AT89LS53</A>
+</BLOCKQUOTE>
+But you also need:</P>
+<BLOCKQUOTE>
+<A HREF="Packages/UserPort.zip">Tomas Franzon's UserPort stuff
+(33K)</A>
+</BLOCKQUOTE>
+<P>
+<H3>How about the AT89S52?</H3></P>
+<P>
+A number of people have asked about new versions supporting this uC,
+or even tried to make sp89 recognize it, without making other
+changes in the source. If the serial programming algorithms of the
+AT89S52 and the AT89S8252/53 were similar, adapting sp89 would indeed
+require only minor changes. But a quick look at the AT89S52's
+datasheet reveals a very different algorithm, involving a 4-byte
+instruction format. The AT89S53 and AT89S8252 programming command
+sets are based on a 3-byte format.</P>
+<P>
+Sp89 was designed commercially for a company which agreed to the
+GPL. I'm not using it myself; the AT90, ATmega and ATTiny uC's
+(supported by <A HREF="e-spider_prog.html">sp12</A>) work much better
+for me. So sp89 probably won't be developed to support the AT89S52,
+at least not in the near future.</P>
+
+<P ALIGN=CENTER>
+<A HREF="e-index.html#inhoud">Contents</A> 
+</P>
+
+</BODY>
+</HTML>

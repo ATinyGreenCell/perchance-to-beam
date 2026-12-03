@@ -1,0 +1,49 @@
+* idebin.hpa
+* load and run a binary file from disk
+* binary must begin <75000, 1K block intervals only
+* entry: seek must already be set
+* number of blocks to load in 254
+* load address in 255
+* run address in 256
+SLOT  EQU    23B
+NBLKS EQU    254B
+LDADR EQU    255B
+RNADR EQU    256B
+      ORG    77000B
+      LDA    LDADR
+      STA    ADDR                 set load address
+      LDA    RNADR
+      STA    RADDR                set run address
+      LDA    NBLKS                get number of blocks to load
+      ALF,ALF
+      ALS,ALS                     multiply by 1024
+      CMA,INA                     and complement
+      STA    LCNT                 store in reverse counter
+      LDA    NBLKS                number of blocks to load
+      IOR    RDBW                 combine with read block command
+      JSB    TIDE
+      LDB    ADDR
+LOOP  JSB    RIDE
+      STA    1,I
+      INB
+      ISZ    LCNT
+      JMP    LOOP
+      JMP    RADDR,I
+TIDE  NOP
+      OTA    SLOT
+      STC    SLOT,C
+      SFS    SLOT
+      JMP    *-1
+      JMP    TIDE,I
+RIDE  NOP
+      STC    SLOT,C
+      SFS    SLOT
+      JMP    *-1
+      LIA    SLOT
+      JMP    RIDE,I
+RDCW  OCT    100000
+SB1W  OCT    101010
+RDBW  OCT    110000
+LCNT  OCT    0               set at run time..
+ADDR  OCT    0
+RADDR OCT    0

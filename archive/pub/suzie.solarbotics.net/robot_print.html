@@ -1,0 +1,110 @@
+<html>
+<head>
+<title>Suzie Strikes Back - The Robot (printable version)</title>
+</head>
+<body>
+<h2>The Robot</h2><hr>
+
+<a name="suzie1" class="bookmark"><h3>Suzie</h3></a>
+<p>
+We built Suzie last year as rather a rushed project, she was made almost entirely out of Lego Mindstorms 
+and was thus very limited. We programed it in a language called Not Quite C (NQC) which, as the name suggests 
+is based on C syntax and was thus very familiar to us. Oh and as for the name, the story goes like this: Kier 
+said: "We should, like, call it Suzie" and that was pretty much it. She even went to for-fun science fair with 
+our local homeschool group (we are/were all homeschooled), for that fair I prepared this document: 
+</p>
+
+<hr>
+
+<a name="scifair" class="bookmark"><h3>Suzie the Extinguisher</h3></a>
+<p>
+<small>Andrew Cobb, Jonathon Cobb, Keir Egger, John McDonald</small>
+</p>
+<h4>Who is Suzie?</h4>
+<p>
+Built to compete at the annual Western Canadian Robot Games (WCRG), the extinguisher robot Suzie is made entirely 
+out of Lego! (Except for little bit of cereal box cardboard). 
+</p>
+
+<h4>What does an extinguisher do?</h4>
+<p>
+The extinguisher contest is designed to simulate a real-world scenario where robots could be used to fight fires
+in warehouses etc. and possibly even homes. In the contest a robot has to find it's way around a "Warehouse" 
+(a simple, predefined, maze) and extinguish a "Fire" (candle), the speediest robot is the winner. Consisting 
+of four different rooms the WCRG maze is a little more complex than our modest maze, but it still demonstrates 
+our 'bots wall hugging abilities nicely.
+</p>
+
+<h4>How is Suzie programmed?</h4>
+<p>
+A special programmable Lego block called an RCX provides the brain for Suzie. The RCX has three outputs - we use two 
+for drive motors and one for a fan - and three inputs, which we use for: a sensor on the front, to detect walls; a 
+sensor on the side for wall hugging and a light sensor to detect the candle. While the RCX does come with its own 
+programming language; it's intended for beginners and we chose to use Not Quite C  (NQC), which is a lot more 
+powerful and flexible.
+When the program is run it branches off into three different tasks which all run simultaneously . The first task is 
+for navigating the maze, there are two main techniques used: wall hugging and dead reckoning. Wall hugging 
+(technically "Contour Tracing") is simply following the wall around the maze. Most mazes can be solved by wall 
+hugging. The problem with wall hugging is that it's a particularly slow way of solving a maze. Dead reckoning is 
+achieved by keeping track of how much you've moved and computing your position from that data. The problem with 
+dead reckoning is that since the Lego motors don't provide any feedback, it's impossible to tell exactly how much 
+you've moved, however you can still make reasonably accurate guesses. For this demonstration were just wall hugging but for the games we're thinking of using a combination.
+The next task is for detecting a candle. We first take a light reading; if the value is near to the average light 
+value then we just compute a new average based on our new data. If, however, we get an unusually high light value 
+(20% over the average) then it looks like we've found the candle! Just to be sure it is the candle and not some 
+brief flash like a camera etc. we take 10 more light readings before were convinced. If we have, in fact, found 
+the candle then we start blowing that fan!
+The final task is for playing the tune while it's driving. The only complication is that the tune must be entered 
+in "Play 370hz for 250ms" rather than the simpler "Play F# for one quarter beat".
+</p>
+<p>
+<img src="images/ProgramFlow.gif">
+</p>
+<hr>
+<a name="suzie2" class="bookmark"><h3>Suzie Strikes Back</h3></a>
+<p>
+This robot is still virtual, Were planning on using:
+<table class="noborder">
+	<tr><td>Microprosser		</td><td >AVR Atmel</td></tr>
+	<tr><td>Drive				</td><td>
+	Tamya Motor Gearboxes<br>
+	Modified Servos<br>
+	Freebie motors we got as doorprizes @ WCRS mtg.<br>
+	<td></tr>
+	
+	<tr><td>Extinguisher		</td><td>
+	Winshield Washer Pump (water, not antifreeze :)<br>
+	Superduster<br>
+	Fan (boorring)<br>
+	<td></tr>
+	<tr><td>Wheels				</td><td>???</td></tr>
+	<tr><td>Fire Detection		</td><td>
+	Infrared<br>
+	Ultra Violet<br>
+	Heat<br>
+	Smoke<br>
+	</td></tr>
+</table>
+<a name="budget" class="bookmark"><h3>Estimated Budget</h3></a>
+<table width="100%" class="thinborder">
+	<tr><td class="nonshaded"	>Microprosser		</td><td class="nonshaded"	style="text-align: right;"	>$20.00</td></tr>
+	<tr><td	class="shaded"		>3xServos			</td><td class="shaded"		style="text-align: right;"					>60.00</td></tr>
+	<tr><td class="nonshaded"	>5xWood				</td><td class="nonshaded"	style="text-align: right;"	>$65.00</td></tr>
+	<tr><td	class="shaded"		>2xPaint			</td><td class="shaded"		style="text-align: right;"					>50.00</td></tr>	
+	<tr><td class="nonshaded"	>Superduster		</td><td class="nonshaded"	style="text-align: right;"	>$8.00</td></tr>
+	<tr><td	class="shaded"		>Windshield Washer	</td><td class="shaded"		style="text-align: right;"					>???</td></tr>
+	<tr><td class="nonshaded"	>Chassis			</td><td class="nonshaded"	style="text-align: right;"	>???</td></tr>
+	<tr><td	class="shaded"		>Drive Wheels		</td><td class="shaded"		style="text-align: right;"					>$12.00</td></tr>
+	<tr><td class="nonshaded"	>IR Rangefnders		</td><td class="nonshaded"	style="text-align: right;"	>$77.00</td></tr>
+	<tr><td colspan="2"><hr style="border-color: #AA0000;"></td></tr>
+	<tr><td	class="shaded"		>TAX				</td><td class="shaded"		style="text-align: right;"					>20.44	
+	<tr><td class="nonshaded"	>TOTAL				</td><td class="nonshaded"	style="text-align: right;"	>$312.44	
+	<tr><td	class="shaded"		>SPLIT 4 WAYS		</td><td class="shaded"		style="text-align: right;"					>$78.11	
+	<tr><td class="nonshaded"	>EISTIMATE			</td><td class="nonshaded"	style="text-align: right;"	>$400.00
+	<tr><td	class="shaded"		>SPLIT 4 WAYS		</td><td class="shaded" 	style="text-align: right;"					>$100.00
+</table>
+</p>
+</td>
+</tr>
+</body>
+</html>

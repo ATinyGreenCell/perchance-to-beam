@@ -1,0 +1,136 @@
+<html>
+<HEAD>
+<title>INFO: Isolating motors</title>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<table width="100%" border="0">
+  <tr bgcolor="#000099"> 
+    <td colspan="8" height="34"> 
+      <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3"> 
+        INFO: Isolating motors</font></h2>
+    </td>
+  </tr>
+</table>
+<center>
+  <br>
+  <br>
+</center>
+<p>&nbsp; 
+<P>&nbsp;
+
+</P>
+<FONT="arial">
+<FONT SIZE="+2"> Compiled 25/1/98 Ben Hitchcock </FONT> <FONT SIZE="+1"> <BR>
+<BR>
+If you have been experimenting with microcores and motors, you might have discovered 
+something strange: Your microcore works perfectly. When you turn it on, the PNC 
+kills all the unwanted pulses, and one process runs steadily around the chip. 
+With LEDs connected to the outputs, you can see that the core is working perfectly. 
+<BR>
+<BR>
+Elated, you decide to connect a motor to the core. You whip out an H-bridge plan, 
+and connect everything up, except for the motor. Turning it on again, you watch 
+the single process walk around the chip again. You connect up the motor, and...<BR>
+The microcore goes haywire.<BR>
+<BR>
+You kill one of the rogue processes manually, and the microcore just adds it back 
+in. All the time constants are way out - the pulse could spend the proper amount 
+of time at one place, or it could just skip right by a neuron. What's going on?<BR>
+<BR>
+The answer lies in motor noise. Not the sort you can hear, either. Motors are 
+electrically noisy devices, because they have brushes inside that make contact 
+with a moving armature. It's like a switch turning on and off very quickly - and 
+with the sort of current that motors draw, this can wreak havoc on your microcore.<BR>
+<BR>
+So what can we do about it?<BR>
+The solution that I use costs about 5 cents, and is called a 0.1 uF ceramic capacitor. 
+You put it directly across the power supply rails for the microcore chip. It is 
+best if you put the cap as close to the chip as is physically possible. I have 
+sitting next to me a couple of computer motherboards, and just about all the chips 
+on the board have some sort of capacitor mounted next to them. As you can imagine, 
+if noise does this to a humble microcore, imagine what it would do to a processor! 
+If you put the capacitor somewhere else other than right next to the chip, it 
+won't isolate the noise that well.<BR>
+<BR>
+I use a 'small' value of capacitance, because it has a low internal resistance. 
+If you decide to use a sledgehammer to kill a gnat, and use a 100 uF cap, it might 
+not isolate the noise at all: the internal resistance of the cap may be too high. 
+Use a 0.1 uF. Trust me.<BR>
+<BR>
+You can also put the capacitor across the source of noise itself. Cars do this, 
+with a capacitor across the input leads to the coil. If you don't have this capacitor, 
+then the ignition noise gets into your radio, and it sounds like you have a turbo 
+fitted, when you don't! (How do I know? Two cars, an expensive stereo system, 
+and an annoying whine that just WON'T go away!) <BR>
+<BR>
+If you have pulled apart a radio-controlled car or electric gilder, you may have 
+noticed a cap mounted on the outside of the motor itself. This is for the same 
+reason.<BR>
+<BR>
+Anyway, I always mount one next to the chip, and if I still have problems, then 
+I add one to the motor as well. This should cure your problems.<BR>
+<BR>
+If you still have problems, you can add a 10 ohm resistor in series with the power 
+supply for the chip. So the power goes from the battery, through a 10 ohm resistor, 
+to the power pin on the chip. Also connected between the power pins on the chip 
+is a 0.1 uF capacitor. I have never needed to do this, because the motor noise 
+in my circuits has never been this extreme. If you do this, then make sure that 
+the power supply for the motor itself doesn't go through the 10 ohm resistor - 
+the resistor is purely for the chip.<BR>
+<BR>
+<A HREF="index.html"><IMG BORDER="0" SRC="back.gif">Back to home</A> 
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form method=GET  action="http://www.google.com/search" name=f>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" width="10%"><font color="#CCFFFF" face="Arial,
+Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" width="10%">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td width ="*%"> <center><font color="#00FFFF">Last modified <!--
+#BeginDate
+format:Am1 -->June 13, 2002<!-- #EndDate --> </font></center> </td>
+    <td nowrap width="10%"> 
+      <input type="hidden" value="wollongong.apana.org.au" name=as_sitesearch>
+      <input type=text value="" name=as_q size=25>
+      <input type=submit name=btnG value="Google Search">
+     </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+
+</body>
+</html>

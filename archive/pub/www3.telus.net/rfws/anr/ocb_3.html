@@ -1,0 +1,180 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>OCB - Basic Bicore</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Basic bicore circuit to transmit optical signals.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="5%" BGCOLOR="d0d0d0">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="95%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H3 ALIGN="right"><EM>ANR - Advanced</EM></H3>
+   <H1 ALIGN="center">OCB - Basic Bicore Module</H1>
+   <DIV ALIGN="center">
+     <IMG SRC="ocb_x_hdr_4.gif" ALIGN="baseline" WIDTH="160" HEIGHT="75" ALT="OCB Picture">
+   </DIV>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [Basic OCB]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------- Introductory text --------------------------------->
+   <P>
+   <H2>Basic Optically Coupled Bicore</H2>
+
+   The basic OCB consists of a chain of two neurons. The first neuron receives an 
+   input signal from the IR receiver and the second neuron sends an output signal to the 
+   IR transmitter. The light beam between the transmitter and receiver completes the 
+   loop to create a bicore.
+
+   <P>
+
+   <IMG SRC="ocb_x_crt_3.gif" ALIGN="right" WIDTH="400" HEIGHT="240"
+       VSPACE="10" HSPACE="10" Border="1" ALT="OCB Bicore">
+
+   Because the IR transmitter draws quite a bit of power, we want it to be on for 
+   only a small portion of the time. This is easy to accomplish by making the delay of 
+   the output neuron (Nv2) much shorter than that of the input neuron (Nv1). The 
+   ratio of the the two delays should be at least 10:1, preferably higher.
+   <P>
+   The R-C values shown are high for practical applications but they are ideal 
+   for experimenting. The Nv1 delay, nearly 2 seconds, gives you a chance to observe 
+   the precise behaviour of the circuit as you interupt the light path. The Nv2 delay 
+   is sufficient to produce full intensity light from an indicator LED.
+   <P>
+   The circuit diagrams shows two LEDs (in blue) which indicate when the associated 
+   neurons are active. The current limiting resistors (RL) should be adjusted for the 
+   particular LEDs and power supply you use. These indicators are highly recommended 
+   for your initial experiments, but will become redundant when you speed up the bicore.
+   <P>
+   Two extra connections to the circuit are shown. The output of Nv1 is used 
+   to indicate that the OCB is receiving a signal. Notice that the <EM>only</EM> thing 
+   that will activate this neuron is a signal from the IR receiver. This 
+   output will send a pulsed signal when the OCB is operating -- it will be off 
+   briefly while the transmitter is operating.
+   <P>
+   A connection is also shown to the bias point of Nv2, and this is used to send a 
+   startup or restart signal to the OCB. When this input is high, the bias point of 
+   Nv2 goes high, turning the neuron on and operating the transmitter. Diode D12 
+   prevents the restart input from turning the neuron off when the input is low. 
+   This is necessary because otherwise a low restart input would prevent Nv2 from 
+   firing when the OCB was operating normally. Notice that the transmitter will 
+   be on for the entire time the restart signal is present, <EM>plus</EM> the 
+   delay time of Nv2. This means the restart signal should be as short as possible.
+
+   <BR CLEAR="all">
+
+   <P>
+   <H2>Component Values For Practical Applications</H2>
+
+   The values shown for R11 and C11 give a nice long delay between IR impulses, nearly 
+   2 seconds. This gives you time to play with the circuit and observe the effects. 
+   For practical applications, you may want the circuit to respond to a change a 
+   little more quickly than that. While you can make the RC value for Nv1 as low as 
+   you want, remember that in order to keep power consumption low Nv1 should be on 
+   for considerably longer than Nv2 (which operates the transmitter).
+   <P>
+   The values shown for R12 and C12 are just about right to light up an indicator LED. 
+   For practical applications the delay time can be much, much shorter. The transmitter 
+   need only be on long enough for the IR output device to send a signal that the 
+   receiver can respond to. This means the output of Nv2 needs to 
+   be on only long enough for the IR LED to light fully, plus long enough for the receiver 
+   photodiode to detect the signal. I don't have specs for the IR LED, but the 
+   receiver response time is 0.2 microseconds.
+
+   <P>
+   <H2>Actual Applications</H2>
+
+   It's interesting to experiment with the R-C values in the circuit and observe its 
+   behaviour. You can change them independently for the two neurons, but remember to 
+   keep the delay in Nv2 significantly shorter to reduce power consumption. The 
+   values shown give a delay ratio of 18:1, meaning the transmitter is only on about 
+   5% of the time
+   <P>
+   Reducing R12 to 100 kilohms will still allow a typical indicator LED to flicker
+   and is more than enough to operate the transmitter. Reducing R11 to 1.0 megohms 
+   will reduce the delay between pulses to less than half a second. This combination 
+   reduces the delay ratio to 47:1 for a transistor on-time of about 2%.
+   <P>
+   I am presently using values of 10 k for R12 and and 1.0 M for R11. The delay on 
+   Nv2 is now too short to light an indicator LED, but still plenty to operate the 
+   transmitter. The delay ratio is 470:1, which means even with a transmitter 
+   operating current of 210 mA, the <EM>average</EM> current consumption is less than 
+   half a milliamp. This is by no means the lower limit on delay times. Feel free to 
+   experiment.
+
+   <P>
+   <H2>Testing</H2>
+
+   Once you have a transmitter and receiver functioning on the breadboard, it's pretty 
+   simple to add the OCB circuit. The 74HC14 hex inverter will already be mounted as 
+   part of the receiver, so it is just a matter of adding external components. To begin 
+   with, I suggest adding Nv1 along with the indicator LED. Switch on the transmitter 
+   briefly, and the indicator LED should light up and stay on until the neuron times out
+   -- a little less than 2 seconds with the values shown.
+   <P>
+   After that, add the Nv2 components, but don't hook it up to the transmitter yet. 
+   Switching on the transmitter should now cause Nv1 to switch on for a couple of seconds, 
+   followed briefly by Nv2. Don't worry about diode D12 just yet.
+   <P>
+   Once you've got to this point, hook the transmitter to the Nv2 output and switch on 
+   the power. Your bicore should start operating, with Nv1 staying on most of the time 
+   and Nv2 pulsing briefly on each cycle. Insert a piece of paper between the transmitter 
+   and the receiver and the bicore should stop -- and stay stopped.
+   <P>
+   At the moment, there are two ways to restart the OCB. Either disconnect the power 
+   briefly, or else briefly touch a wire connected to Vcc to the bias point of Nv2 
+   (i.e., to the point where you would connect diode D12).
+
+   <P>
+   <H2>Next</H2>
+
+   As you probably discovered, the basic OCB is not very practical without some means 
+   of restarting the bicore after the light path has been interrupted. Therefore the  
+   <A HREF="ocb_4.html">signal injector</A> is presented next.
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [Basic OCB]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>&copy; 2000 Bruce N. Robinson.</SMALL></TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2000-12-22.</SMALL></TD>
+    </TR>
+   </TABLE>
+  </TD>
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

@@ -1,0 +1,197 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"><HTML><HEAD>   
+<SCRIPT language="JavaScript">
+<!--
+
+function getUrlSubstring (startsWith, endsWith) {
+startPosition = locationString.indexOf(startsWith)
+ if (startPosition != -1) {
+  endPosition = locationString.indexOf(endsWith, startPosition)
+  returnString = locationString.substring(startPosition, endPosition)
+  } 
+ else { 
+  returnString = ""
+  }
+return returnString
+}
+
+function checkQuery () {
+	if (location.search.indexOf ('scriptFramed') == -1) {
+		return "?scriptFramed";
+	} else {
+		return "";
+	}
+}
+
+function writeFrameset(locationString, macNumber) {
+if (macNumber != "") {
+ macNumber = "/" + macNumber
+ }
+
+var frameQuery = checkQuery();
+ 
+document.clear()
+document.open()
+document.write ('<frameset cols="153,679*" frameborder="NO" border="0" framespacing="0" rows="*"> ')
+document.write ('<frame name="leftFrame" scrolling="NO" noresize src="../../../../sidebar.html">')
+document.write ('<frameset rows="20,411*" frameborder="NO" border="0" framespacing="0" cols="*"> ')
+document.write ('<frame name="topFrame" scrolling="NO" noresize src="../../../../header.html" >')
+document.write ('<frame name="mainFrame" src="'+ frameQuery +'">')
+document.write ('<\/FRAMESET>')
+document.write ('<\/FRAMESET>')
+  
+
+
+
+document.write ('<\/HTML>')
+}
+
+function frameIt () {
+if (location.href.indexOf("mairs.org") != -1) {
+ var l = location
+locationString = l.protocol + "//" + l.hostname + ":" + l.port + l.pathname;
+macNumber = ""
+macNumber = getUrlSubstring("@@", "/")
+writeFrameset(locationString, macNumber)
+}
+}
+var isNs4 = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) == 4)
+if ((parent == self && isNs4 == false) || (parent == self && isNs4 == true && window.innerWidth != 0)) {
+frameIt()
+}
+
+//-->
+</script>  
+<TITLE>The Microcore - What Next ?</TITLE>   <META NAME="Author" CONTENT="andrew miller">   <META NAME="GENERATOR" CONTENT="Mozilla/3.01b1Gold (Win95; I) [Netscape]"></HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF">
+<P align="left"><B><font color="#000000" face="Verdana, Arial, Helvetica, sans-serif" size="4">What 
+  Now ?</font></B>
+<P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#000000">If 
+  you've just come from the <A HREF="circuit.html">basic circuit</A> page you've 
+  probably got a bread board version done. If not, do it NOW.....</FONT> </font>
+<HR WIDTH="100%" align="left">
+<p align="left"></P>
+<div align="left">
+  <TABLE BORDER=0 CELLSPACING=3 WIDTH="630" cellpadding="3" align="left" >
+    <TR> 
+      <TD width="70%" align="left" valign="top"> 
+        <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#800040">1</FONT><FONT COLOR="#000000">:The 
+          basic circuit is just like a spinal cord without anything attached. 
+          You need some sort of clue as to what it is doing so add low power LEDs 
+          to the output of each Nv like so <br>
+          (resistor should be at least 3K).....</FONT> </font> </div>
+        <P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#000000">(One 
+          NV shown)</FONT></font></P>
+        <P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#000000">This 
+          makes it possible to see what the hell is going on. You can't drive 
+          motors yet but until you are accustom to the basic stable states of 
+          the MicroCore the motors will make even less sense than the LEDs.</FONT></font></P>
+      </TD>
+      <TD width="30%"> 
+        <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><font color="#000000"><img src="images/addled.gif" height=288 width=129></font></font></div>
+      </TD>
+    </TR>
+    <TR> 
+      <TD align="left" valign="top"> 
+        <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#800040">2</FONT>: 
+          Power it up using a battery or VERY well regulated supply. </font></div>
+        <P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">This 
+          is what you should get. This is know as Saturated state. This means 
+          all Nv's firing at Max rate. There is a Maximum of 3 Processes (A process 
+          is defined as one LED/NV on) at any one time, note that there is never 
+          two LEDs that are side by side on at the same time. This is the Fermei 
+          exclusion feature of the MicroCore and an attribute shared by biological 
+          NV nets.</font></P>
+        <P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Saturation 
+          is the natural Power-on state. It is sort of the Crazy go nuts state 
+          for a Nv Net. Kind of like a bug that's had too much coffee. Saturation 
+          will occur when a the MicroCore encounters a disruption in main power 
+          or when Too Much data is incurred from sensors or Nu/NV nets. Imagine 
+          50 people beating you with a baseball bats at once. You'd curl up in 
+          a ball and freeze, this is sort of what happens to a NV walker in saturation. 
+          Fortunately its easy to get a more stable useful state.</font></P>
+      </TD>
+      <TD align="left" valign="top"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><img src="images/saturat.gif" height=44 width=72></font></TD>
+    </TR>
+    <TR> 
+      <TD align="left" valign="top"> 
+        <div align="left"> 
+          <p><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#800040">3</FONT>: 
+            Adding a Process Neutralization circuit (PNC). </font></p>
+          <p><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Wire 
+            up a switch to short out one of the input bias resistors like this..... 
+            </font> </p>
+        </div>
+        <P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Closing 
+          this switch destroys any passing process. Hold it long enough and all 
+          processes are destroyed. Not really a good thing so....</font></P>
+      </TD>
+      <TD align="left" valign="top"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><img src="images/addlpnc.gif" height=288 width=129></font></TD>
+    </TR>
+    <TR> 
+      <TD align="left" valign="top"> 
+        <div align="left"> 
+          <p><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#800040">4</FONT>: 
+            Two process state. </font></p>
+          <p><font face="Verdana, Arial, Helvetica, sans-serif" size="2">By holding 
+            the switch closed for approx. 2 seconds you should be able to achieve 
+            this.... </font> </p>
+        </div>
+        <P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">If 
+          all values are even, and no feedback is available (say from a motor), 
+          then the processes should fall 180 deg. out of phase with each other. 
+          This is seen when they appear to be running side by side with each other. 
+          Two processes are sort of like Parkinson's disease the NV's are trying 
+          to act against each other and if they fall into the 180 degree since 
+          then you have lock up (ever seen the movie &quot;Awakenings&quot;). 
+          This state can be useful in some cases but in the case of a simple walker 
+          its not much use.</font></P>
+      </TD>
+      <TD align="left" valign="top"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><img src="images/twoprs.gif" height=44 width=72></font></TD>
+    </TR>
+    <TR> 
+      <TD align="left" valign="top"> 
+        <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#800040">5</FONT>: 
+          The single process state.... </font> </div>
+        <P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">By 
+          Holding down the PNC switch for another 3 seconds or so you should get 
+          this. This is the stable One Process state that is the basis of most 
+          of the NV walkers.</font></P>
+      </TD>
+      <TD align="left" valign="top"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><img src="images/oneprs.gif" height=44 width=72></font></TD>
+    </TR>
+    <TR> 
+      <TD align="left" valign="top"> 
+        <div align="left">
+          <p><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#800040">6</FONT>: 
+            Null state</font></p>
+          <p><font face="Verdana, Arial, Helvetica, sans-serif" size="2">aka Off, 
+            this is a Nv net at rest.. </font> </p>
+        </div>
+        <P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Kind 
+          of boring Huh....</font></P>
+      </TD>
+      <TD align="left" valign="top"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><img src="images/null.gif" height=44 width=72></font></TD>
+    </TR>
+    <TR> 
+      <TD align="left" valign="top"> 
+        <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#800040">7</FONT>: 
+          Adding a Process Initialize Circuit (PIN) </font> </div>
+        <P align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2">By 
+          wiring up another switch from an input to Vcc (+ve) you can introduce 
+          processes to the MicroCore. So by using the PNC and The PIN you should 
+          be able to cycle through all the MicroCore's usable states.</font></P>
+      </TD>
+      <TD align="left" valign="top"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><img src="images/addpin.gif" height=288 width=129></font></TD>
+    </TR>
+    <TR> 
+      <TD colspan="2" align="left" valign="top"> 
+        <div align="left"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><FONT COLOR="#800040">8</FONT>: 
+          Now Play with it, get used to it, Understand it, and then go on to the 
+          </font><font size="2" face="Verdana, Arial, Helvetica, sans-serif"><A HREF="legs.html">Leg 
+          Mechanics</A> </font><font face="Verdana, Arial, Helvetica, sans-serif" size="2">section.</font></div>
+        </TD>
+    </TR>
+  </TABLE>
+</div>
+</BODY></HTML>

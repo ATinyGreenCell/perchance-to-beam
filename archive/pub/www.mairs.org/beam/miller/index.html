@@ -1,0 +1,73 @@
+<html>
+<head>
+<SCRIPT language="JavaScript">
+<!--
+
+function getUrlSubstring (startsWith, endsWith) {
+startPosition = locationString.indexOf(startsWith)
+ if (startPosition != -1) {
+  endPosition = locationString.indexOf(endsWith, startPosition)
+  returnString = locationString.substring(startPosition, endPosition)
+  } 
+ else { 
+  returnString = ""
+  }
+return returnString
+}
+
+function checkQuery () {
+	if (location.search.indexOf ('scriptFramed') == -1) {
+		return "?scriptFramed";
+	} else {
+		return "";
+	}
+}
+
+function writeFrameset(locationString, macNumber) {
+if (macNumber != "") {
+ macNumber = "/" + macNumber
+ }
+
+var frameQuery = checkQuery();
+ 
+document.clear()
+document.open()
+document.write ('<frameset cols="153,679*" frameborder="NO" border="0" framespacing="0" rows="*"> ')
+document.write ('<frame name="leftFrame" scrolling="NO" noresize src="../../../../sidebar.html">')
+document.write ('<frameset rows="20,411*" frameborder="NO" border="0" framespacing="0" cols="*"> ')
+document.write ('<frame name="topFrame" scrolling="NO" noresize src="../../../../header.html" >')
+document.write ('<frame name="mainFrame" src="'+ frameQuery +'">')
+document.write ('<\/FRAMESET>')
+document.write ('<\/FRAMESET>')
+  
+
+
+
+document.write ('<\/HTML>')
+}
+
+function frameIt () {
+if (location.href.indexOf("mairs.org") != -1) {
+ var l = location
+locationString = l.protocol + "//" + l.hostname + ":" + l.port + l.pathname;
+macNumber = ""
+macNumber = getUrlSubstring("@@", "/")
+writeFrameset(locationString, macNumber)
+}
+}
+var isNs4 = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) == 4)
+if ((parent == self && isNs4 == false) || (parent == self && isNs4 == true && window.innerWidth != 0)) {
+frameIt()
+}
+
+//-->
+</script>  
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="refresh" content="0;URL=microcore.html">
+</head>
+
+<body bgcolor="#FFFFFF">
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Harlequin (Justin Fisher)">
+   <meta name="GENERATOR" content="Mozilla/4.5 [en] (Win95; I) [Netscape]">
+   <title>bicore microcore</title>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#666666" vlink="#999999" alink="#660000">
+<img SRC="bivore.gif" height=476 width=827>
+<p><b><font size=-1>Basic component list:</font></b><font size=-1></font>
+<p><font size=-1>1x    74HC240</font>
+<br><font size=-1>2x    74AC245 or 2x 74HC245</font>
+<br><font size=-1>5x    1N914 general purpose diodes</font>
+<br><font size=-1>4x    photo-diodes, or photo-transistors,
+or LDR's</font>
+<br><font size=-1>1x    4700uF or higher capacitor. Must
+have a low internal resistance.</font>
+<br><font size=-1>1x    0.1uF cap (will probably be marked
+104 on the cap)</font>
+<br><font size=-1>4x    0.22uF caps (224 on cap)</font>
+<br><font size=-1>1x    8M resistor</font>
+<br><font size=-1>1x    1K resistor</font>
+<br><font size=-1>1x    56K resistor</font>
+<br><font size=-1>1x    2M2 resistor</font>
+<br><font size=-1>1x    Solar panel. 3.5V or greater</font>
+<br><font size=-1>2x    efficient motors  (pager motors
+are the usual choice)</font><b><font size=-1></font></b>
+<p><b><font size=-1>Extra components if you want to add timers for two
+tactile sensors</font></b>
+<br><b><font size=-1>(as shown in the schematic, you need one of each of
+these per timer)</font></b><font size=-1></font>
+<p><font size=-1>2x    BC548 transistor</font>
+<br><font size=-1>2x    33uF cap</font>
+<br><font size=-1>2x    47K resistor</font>
+<br><font size=-1>2x    1M6 resistor</font>
+<br> 
+<p><font size=+2>Extra Info:</font><font size=+2></font>
+<p><b>According to my tests, this photovore draws around 70uA, however
+there is a reasonably large margin of error here, probably around +/- 20uA.</b>
+<p><b>While the schematic shows two tactile sensors with timers, you can
+add them across the remaining photo-diodes as well, or you can remove them
+completely. If you wish to add a tactile switch without a timer (thus avoiding
+four extra components), just connect it across the desired photo-diode
+(where the transistor is shown in the schematic).</b><b></b>
+<p><b>To lengthen the duration of the reverse time after the tactile switch
+has touched, either increase the capacitance of the 33uF caps, or increase
+the resistance of the 1M6 resistors. To shorten the duration, use smaller
+values.</b>
+<p><b>Depending on the photo-diode light sensors you are using, you might
+wish to add some resistors as well to get the behaviour you want. 
+Ideally, you could put potentiometers in, play with the values until satisfied,
+then measure the pots and replace them with equivalent resistors.</b>
+<br><b>I’ve found Darlington photo-transistors to give good results in
+place of photo-diodes.</b>
+<br><b>Other alternatives involve connecting a normal diode in series with
+an LDR (Light Dependant Resistor) and then taking two of these diode/LDR
+combinations, and wiring them in parallel instead of in series as shown,
+with the diodes running in opposite directions. In fact, you might have
+to do this with some photo-diodes (I don’t use them, so don’t know what
+kind of range of functionality they have).</b>
+<br><b>Pretty much any light-sensing component can be used for the sensors
+if you work out how.</b><b></b>
+<p><b>The main capacitor (usually 4700uF or greater) must have a low internal
+resistance for the circuit to work. This can be a problem if you want a
+high capacitance, or a very compact and small cap, or both. A solution
+to this is to use the desired cap despite it’s high internal resistance,
+and wire in parallel with it a small cap of low internal resistance. This
+extra cap can be much smaller than 4700uF because it only has to drive
+the circuit for the short time it takes for the main cap to overcome it’s
+sluggishness and kick in. I’d suggest 2200uF as a reasonably low-but-safe
+value. How small a value you can get away with depends on your motors,
+the main cap, and if you’re really going for the skin-of-the-teeth edge,
+your solar cell (you can rely it on it be providing enough power to significantly
+supplement the cap - not a productive choice when the sun is overcast :-)
+In my experience, anything below 470uF is getting pretty dodgy, partly
+because this circuit drives both motors at once, rather than alternating
+between them.</b><b></b>
+<p><b>On the subject of motors, if you are using somewhat large or inefficient
+ones, you might have to add a third 74AC245 to the stack, especially if
+you are using 74HC245’s instead of 74AC245’s,</b>
+<p><b>The 56K resistor can be changed to alter the switch on/off voltage
+of the circuit. At 56K it turns on at about 3.2 volts, and as you raise
+that, the switch on voltage drops. At about 200K, the switch-on is around
+2.2V.</b>
+<br><b>If you're using the Solarbotics 24x33mm 2.7V solar cell (or any
+2.7V solar panel for that matter) you will find that in direct sunlight
+it easily produces enough voltage to reach the 3.2V trigger, however in
+dimmer light the cell will not be able to able to achieve this. Thus you
+have three options:</b>
+<br><b>1) Have the bot only work in bright light,</b>
+<br><b>2) Change the resistor so that the bot always triggers at a lower
+voltage,</b>
+<br><b>or (my favourite) </b>
+<br><b>3) place an LDR in series with the 56K resistor. This means that
+the trigger voltage will lower in dimmer light, but in bright sunlight
+it will rise back up to 3.2V, thus allowing the caps to store more energy
+and give more kick to the motors, without sacrificing low-light performance.
+Ideally, you want the LDR to have a resistance of about 150K when under
+dim light, this may require putting multiple LDR's in series, depending
+on which LDR's you use.</b>
+<p><b>Note that the motor driver IC’s are upside-down (for schematic convenience),
+don’t assume they’re both right-side-up and wire yours up accordingly.</b>
+<p><b>For free-forming, put the 240 on top of the 245 (or vice-versa),
+both the same way around. This way, the bicore outputs and motor inputs
+line up, as do the positive pins, the negative pins, and the enables (pin
+19 on both chips).</b>
+<p><b>Any mistakes; let me know so I can change them - others might not
+spot them (me, for example :-)</b>
+<br><b>More info will be added at some future date, but at the moment (of
+writing), I’m looking for the components in surface mount, and buying a
+new soldering iron to file the head down to a pin-tip :-)</b>
+<p><b>Finally, I'd like to thank all the people who helped me with this
+circuit, or whose work was kindly put on the web such that it could be
+ruthlessly copied to my own ends :-) Extra thanks go (in no meaningful
+order) to Ian Bernstein, Steven Bolt, Ben Hitchcock, and Wilf Rigter.</b>
+<br> 
+<p><b>Seeya</b>
+<br><b>Justin</b>
+<p><b>25/02/99</b>
+<br><font size=-1>            
+^^</font>
+<br><font size=-1>(I'm not yet Y2K compliant)</font>
+<p><img SRC="/cgi-bin/counter/183">
+<center><a href="http://www.geocities.com/soho/lofts/1121/"><img SRC="../mask.gif" BORDER=0 height=50 width=36></a>
+<br><b><font size=-1><a href="http://www.geocities.com/soho/lofts/1121/">Back
+to my homepage</a></font></b></center>
+
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --></object></layer></div></span></style></noscript></table></script></applet><script language="JavaScript" src="http://us.i1.yimg.com/us.yimg.com/i/mc/mc.js"></script><script language="JavaScript" src="http://us.geocities.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.geocities.com/visit.gif?1010615045" border=0 width=1 height=1></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001072&t=1010615045" ALT=1 WIDTH=1 HEIGHT=1>

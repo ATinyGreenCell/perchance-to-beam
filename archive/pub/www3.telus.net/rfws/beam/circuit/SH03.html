@@ -1,0 +1,290 @@
+<HTML>
+<HEAD>
+ <TITLE>Circuit - ShyHead III.</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Another BEAM Head circuits that track light but 
+             turns away if the light gets too bright.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%"></TD>
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H2 ALIGN="center">ShyHead III</H2>
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="m_circuit.html">Circuits</A>]
+    &nbsp; &nbsp; &nbsp; &nbsp;
+    [<A HREF="SH00.html">Main</A>]
+    [<A HREF="SH01.html">Head I</A>]
+    [<A HREF="SH02.html">Head II</A>]
+    [Head III]
+    [<A HREF="SH05.html">Follow</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+   <H3>Introduction</H3>
+
+   The third ShyHead variation, like the previous one, requires no extra photocells. 
+   However the approach to monitoring light intensity is entirely different. The circuit 
+   is more complicated than previous ones and requires an extra chip -- a quad Op-AMP --
+   which readers may not be familiar with. The good news is that the circuit is very 
+   reliable and easily tuned and adjusted.
+
+   <P>
+   <H3>ShyHead III</H3>
+
+   This circuit measures the change in voltage drop across the photcells to determine 
+   when the light is too bright. To see how this works consider four resistors linked 
+   together in series and connected between the two poles of a power supply. The supply 
+   voltage is distributed across the resistors in proportion to their resistances.
+   <P>
+     <IMG SRC="shhd_x_03-01.gif" ALIGN="left" WIDTH="90" HEIGHT="220" BORDER="1"
+         HSPACE="10" ALT="Voltage drop across resistors in series.">
+
+   In the example on the left, two 2200 ohm resistors are in series with two LDR's.
+   Assume that the power supply is six volts and the LDR's have a resistance of 6600 
+   ohms <EM>each</EM> in moderate light. The total resistance is 17600 ohms. The voltage 
+   drop across each of the smaller resistors is (2200/17600) x 6.0 = 0.75 volts. The 
+   voltage drop across <EM>both</EM> of the LDR's together is (2 x 6600/17600) x 6.0 = 4.5 
+   volts. This is designated as <FONT FACE="Symbol">&#68;</FONT>V in the diagram.
+   <P>
+   When the LDR's are in bright light the resistance in each one drops to 
+   2200 ohms. This reduces the total resistance between the supply lines to 8800 ohms. The 
+   voltage across each of the fixed value resistors is now (2200/8800) x 6 = 1.5 volts.
+   The voltage drop across both LDR's together is (2 x 2200/17600) x 6.0 = 3.0 volts.
+   <P>
+   This illustrates how the voltage (<FONT FACE="Symbol">&#68;</FONT>V) across the pair 
+   of LDR's will drop as their resistance decreases in brighter light. The ShyHead III 
+   circuit measures the change in voltage and compares it to a threshold.
+
+   <BR CLEAR="left">
+   <P>
+
+   The resistor pattern shown above is exactly the one used in the PowerSmart Head circuit 
+   (as well as a number of others.) Notice, however, that the fixed value resistors used to 
+   limit current through the photocells are no longer optional. For the brightness detector 
+   to work, both the resistors must be present. Furthermore, it is useful if they have 
+   approximately the same resistance as one LDR exposed to bright light.
+
+   <P>
+   The circuit is once again based around the PowerSmart Head which is shown in the top 
+   half of the diagram. As with ShyHead I, the supply lines to the PSH photocells come 
+   from the brightness detector. This time two <EM>voltage taps</EM> are also made (one on 
+   either side of the photocells) to capture <FONT FACE="Symbol">&#68;</FONT>V and these 
+   are brought down to the left hand side of the detector circuit.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="shhd_x_03-02.gif" ALIGN="center" WIDTH="500" HEIGHT="450" BORDER="1"
+         HSPACE="10" ALT="ShyHead III -- an original design.">
+
+     <BR CLEAR="left">
+     </DIV>
+   <P>
+
+   Each of the voltage taps is connected to an Op-Amp<SUP>1</SUP> configured as a 
+   <EM>voltage follower</EM>. The output of each voltage follower (pins 1 and 7) is 
+   exactly the same as its input. The sole purpose of the devices is to isolate the 
+   photocells and their associated resistors from the resistor network in the detector. 
+   In the example shown, with bright light the two voltages are 1.5 volts and 4.5 volts.
+   <P>
+   Immediately after the voltage followers is a bridge rectifier made up of 4 diodes. 
+   This ensures that the higher of the two voltage taps gets sent to the proper input 
+   in the next section of the circuit. The diodes have a small voltage drop and this 
+   must be taken into consideration when designing the circuit. In the example the 
+   voltage drop across each diode is 0.275 volts. This amount must be added to the 
+   lower input voltage and subtracted from the higher input voltage, making the 
+   respective voltages 1.78 volts and 4.22 volts.
+   <P>
+   Once the two voltage inputs have been rectified, they are sent to another Op-Amp 
+   configured as a <EM>differential amplifier</EM>. All this does is measure the 
+   difference between the two voltage taps and amplify the result slighlty. The 
+   amount of amplification is equal to the ratio R3/R2. Notice that it is the 
+   <EM>ratio</EM> of the resistors that is important. However, it is best to keep the 
+   actual values up in the megohm range as this reduces the voltage drop across the 
+   diodes in the preceding section. In the example, the output from the differential 
+   amplifier (pin 14) is (4.22 - 1.78) * 3,000,000/2,000,000 = 3.66 volts.
+   <P>
+   The amplified voltage is next fed to an Op-Amp configured as a comparator with 
+   hysteresis. The amplified signal goes into pin 9 and this is compared to a threshold 
+   value at pin 10, which is set by the trimpot R4. The extra resistor R5 increases 
+   the useful range of the trimpot. Typically it should be no more than 1/3 times R4. 
+   The result of the comparison is expressed at the output of the Op-Amp (pin 8). If 
+   voltage drop across the LDR's is high the signal at pin 9 is higher than pin 10 
+   and the output goes low (zero volts). If the voltage drop across the LDR's is low 
+   the threshold signal at pin 10 is higher than pin 9 and the output rises to the maximum 
+   available (about 70% of Vcc) which is enough to be considered a "high" logic signal. The 
+   resistors R6 and R7 introduce some hysteresis with prevents the output signal from 
+   oscillating when the two input voltages (pins 9 & 10) are very nearly equal. There 
+   is quite a bit of flexibility in these values, but a good target is to have the ratio 
+   R7/R6 fall in the range 15 to 40. The values in the example have a ratio of 25, right 
+   in the middle of the range. Once again, while it is the ratio that is important it is 
+   necessary to keep R7 much higher than the trimpot R4. Otherwise the two will set up 
+   a complex resistor network that will have unpredictable results.
+   <P>
+   The comparator output (pin 8) is an analog approximation of a digital signal. The 
+   inverter that follows cleans this signal up into a strictly digital signal (and inverts 
+   it at the same time.) In "normal" light the input is low so the inverter output is 
+   high as shown by the blue "H" on the diagram. This signal indicates the true state of 
+   the light levels on the photocells. High is normal, low is "too bright".
+   <P>
+   To finish off the design and make it a complete head circuit, a moncore is constructed 
+   using two inverters. The diode between pins 5 & 13 causes the head to respond instantly 
+   when the "bright" threshold is reached. Resistor R8 and capacitor C1 determine how long 
+   the head will continue to turn away after it no longer detects light that is "too 
+   bright". In the example this delay is about 2 seconds, which on my 6 RPM test motor is 
+   equivalent to about 70 degrees of motion. That's enough to turn the head well away from 
+   a bright light before switching back to light-seeking mode.
+
+   <P>
+   <H3>Construction Sequence</H3>
+
+   This sequence follows the same pattern as the explanation of the detector circuit above. 
+   You may wish to read the relevant part of the explanation as you complete and test each 
+   step of the construction.
+
+   <UL>
+    <LI>Build the PSH first and test it (ground the unused inputs on the 74HC240). To 
+        begin with connect the "free ends" of the R1 resistors to Vcc and GND instead 
+        of to the inverter outputs as shown on the diagram.
+    <LI>Add the two voltage followers and measure the output voltages as you vary the 
+        light. Don't forget the maximum Op-Amp output is around 70% of Vcc -- you will 
+        probably hit this limit on the higher reading when the light level is low. Ground 
+        the negative lead of your meter and use the positive lead to take readings.
+    <LI>Reverse the power connections to the LDR/resistor array and measure the voltage 
+        follower outputs -- they should now be reversed.
+    <LI>Add the 4 diodes that make up the bridge rectifier. Measure the two outputs and 
+        you may see a very slight drop in the higher voltage and a very slight increase 
+        in the lower voltage. Reverse the LDR/resistor array power supply and there 
+        should be no change in the voltages.
+    <LI>Add the differential amplifier -- 4 resistors and another Op-Amp. Measure the 
+        output and you should get a voltage that is the difference between the two 
+        readings at the rectifier output. Increase the light on the LDR's and the 
+        amplifier output should go down. Play with it a bit.
+    <LI>Shine a light on the LDR's that you consider to be "too bright" and note the 
+        voltage reading at the amplifier output. This is your threshold setting.
+    <LI>Add the comparator and its reference (trimpot) to the circuit. Measure the 
+        voltage at the center tap of the trimpot, and then adjust it so the voltage 
+        is equal to or slightly greater then your threshold setting (pervious step).
+    <LI>Now measure the comparitor output as you vary the light on the LDR's. Normally 
+        the output is zero. If the light becomes to bright, the output should rise 
+        suddenly to about 70% of Vcc.
+    <LI>Connect the three inverters and monitor their outputs to check for proper 
+        high/low outputs.
+    <LI>Connect the two inverter outputs to the LDR/resistor array to control the 
+        way the PSH reacts to light.
+    <LI>Test and then smile :)
+   </UL>
+
+   <P>
+   <H3>Summary</H3>
+
+   This circuit may look a little daunting to anyone who has not had previous experience 
+   with Op-Amps. However it is not as difficult as it might first appear. The LM324 and 
+   its cousins the LM224 and LM2902 are commonly available and quite inexpensive. As long 
+   as you get the power supply connected to the right pins, it's hard to go wrong. They 
+   can handle supply voltages as high as 32 volts and they will tolerate a shorted output 
+   indefinitely. Because these are analog devices with analog outputs (except for the 
+   comparator), you can measure the voltage at their outputs and see exactly what is going 
+   on in the circuit. Just remember that their maximum output is roughly 70% of Vcc at the 
+   voltages we normally use.
+   <P>
+   The main purpose of the differential amplifier is to determine the voltage across the 
+   LDR's by subtracting the two voltage readings. I chose to amplify this value slightly 
+   in order to allow a finer adjustment for the "too bright" threshold. This is not 
+   strictly necessary but as it is just a matter of substitutring a couple of resistors 
+   I decided to add the refinement.
+   <P>
+   Having an extra chip makes this circuit a little more complex than the previous two. 
+   To compensate, however, it is the most stable of the ShyHead circuits I've developed 
+   and is very easy to adjust and fine tune.
+   <P>
+   By the way, Wilf Rigter suggested a different circuit that monitors current through 
+   the LDR's instead of voltage drop. You can see his explanation and the diagram at 
+   <A HREF="http://groups.yahoo.com/group/beam/message/19162">
+   http://groups.yahoo.com/group/beam/message/19162</A>. This is a reliable and even 
+   simpler design, but it doesn't "like" having the voltage to the LDR network reversed. 
+   I suspect it could be adapted without too much trouble by someone (unlike me) who 
+   knew what he or she was doing.
+
+   <P>
+   <H3>Next</H3>
+
+   I've made a simple adaptation to the basic PSH circuit that will allow a head to turn 
+   in response to moving "eyes" mounted in the head. If you want to try a complex head 
+   with eyes, have a look at the <A HREF="SH05.html">Head Follower</A>.
+   <P>
+
+   <!------------------------------------- Foot Notes ------------------------------------->
+   <HR>
+   <P>
+   NOTES:
+   <OL>
+    <LI><STRONG>A quick look at Op-Amps</STRONG>
+        <P>
+        Operational amplifiers are true analog devices with some very useful characteristics
+        for BEAM applications. They are powered by similar voltages, accept digital and 
+        analog signals for inputs, and can deliver similar currents to the 'HC' family of 
+        logic chips. The one limitation to keep in mind is that the maximum output voltage 
+        they can deliver is about 70% of Vcc. This is enough to be treated as a high signal 
+        by most logic devices.
+        <P>
+        Note that the LM324, LM224, and LM2902 are interchangeable for this application. 
+        Other simple Op-Amps will work as well. Check the pin numbering carefully for the 
+        power supply lines to this chip. It is <EM>not</EM> a member of the '74' digital 
+        logic series and the power supply pins are not in the places you might expect.
+        <P>
+        <EM>Operation</EM>: Op-Amps have two inputs labelled + and -. These designations 
+        have nothing to do with the power supply. Rather, the inputs are compared and the 
+        output adjusted accordingly.
+        <UL>
+         <LI>When the + input is higher the output voltage becomes greater (very quickly, 
+             too) until it reaches its maximum.
+         <LI>When the - input is higher the output voltage becomes less (just as quickly) 
+             until it reaches zero.
+         <LI>When the two inputs are equal, the output voltage stays exactly where it was.
+        </UL>
+        What makes the Op-Amp so versatile is the various ways you can feed the output 
+        back to one of the inputs to establish feedback through a resistor network. Three 
+        different configurations are used in ShyHead III.
+   </OL>
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="m_circuit.html">Circuits</A>]
+    &nbsp; &nbsp; &nbsp; &nbsp;
+    [<A HREF="SH00.html">Main</A>]
+    [<A HREF="SH01.html">Head I</A>]
+    [<A HREF="SH02.html">Head II</A>]
+    [Head III]
+    [<A HREF="SH05.html">Follow</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2001-11-18.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

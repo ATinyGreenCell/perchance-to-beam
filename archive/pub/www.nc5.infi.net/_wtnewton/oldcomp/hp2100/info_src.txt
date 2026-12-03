@@ -1,0 +1,146 @@
+HP-IPL/OS version 0.56
+======================
+
+HP-IPL/OS stands for Hewlett Packard Interpreted Programming
+Language and Operating System. HP-IPL/OS runs on the HP2114, HP2116
+and the HP1000 series computers including the HP2113 with DMS.
+A few interfaces are supported: TTY, paper-tape reader and punch,
+BACI serial, time-base-generator, 13181/7970 magnetic tape, and
+the dual XY board for "graphics".
+
+HP-IPL/OS was originally invented by Bob Shannon, I found out about
+it around the beginning of 2002 and have been hacking it ever since.
+The stacks and threaded operation in general were totally alien to
+me at first but once I got used to it I found stacks solve far more
+problems than they create. HP-IPL/OS helps ease stack confusion
+with variables, constants and direct memory storage. HP-IPL/OS is
+powerful enough to write interpreters or compilers for other
+programming languages. CREATE, the low-level definition assembler,
+is written entirely in "IPL", or interpreted programming language.
+What exactly constitutes IPL depends on what else has been defined,
+CREATE for example defines numerous words for it to use later, in
+effect making a new language for itself.
+
+Base 8K build
+-------------
+
+hpiplos1.hpa/.lst    HPASM source/listing for the 8K base version
+hpiplos1.out         ABS binary for the base build
+oct70.hpa/.lst       HPASM source for the octapus utility
+summary.txt          summary of HP-IPL/OS words and mem info
+changes.txt          change log
+disk.txt             describes disk support
+
+The base build is configured for the TTY in slot 11, the paper-tape
+reader (PTR) in slot 12, and the paper-tape punch (PTP) in slot 13.
+If different change location 355 to the TTY slot, 356 to the PTP
+slot and 357 to the PTR slot. Execute from 2 to run.
+
+Options
+-------
+
+Configuration... (jumpers in unused slots as needed)
+Time Base Generator in slot 10
+TTY console in slot 11
+Papertape reader in slot 12
+Papertape punch in slot 13
+MT controller in slots 14/15
+13210/7900 controller in slots 16/17
+jumpers in slots 16/17
+XY Display Board in slot 20
+jumper in slot 21 (reserved for HPIB)
+BACI in slot 22
+IDE controller in slot 23
+
+internal.ipl         use configurator to make optimized 8K builds
+8kextra.ipl          forget/dump/pdef/explain for 8K builds
+oct14.ipl            absout/sysall/octapus for 8K builds
+extra.ipl            extra definitions/configurator for 16K+ builds
+oct34.ipl            octapus for 16K builds
+oct70.ipl            octapus for 32K builds
+create.ipl           low-level word assembler
+smallcre.ipl         smaller version of create for 16K versions
+debug.ipl            the HP-IPL/OS thread debugger
+tbg.ipl              time-base-generator support (slot 10)
+dms.ipl              dynamic-mapping-system (DMS) support
+baci.ipl             BACI serial support (config'd to slot 22)
+bacisave.ipl         extra defs for sys'ing and saving to baci
+magtape.ipl          13181/7970 mag-tape support (slots 14/15)
+mtextra.ipl          support for mag-tape files and directory
+xydisp.ipl           support for XY display (slot 21)
+mkhpasm.ipl          utility for turning definitions into HPASM code
+mtbackup.ipl         MTBACKUP and MTRESTORE, save/restore tape volumes
+games.ipl            original demos CARPET ESPGAME and LAUTO
+cylons.ipl           CYLONS on the switch lights, as in Night Rider
+1dca.ipl             1D Automata on the switch lights
+maze.ipl             a maze game
+dms_stat.ipl         reports DMS status
+7900.ipl             13210/7900 disk drivers
+ide.ipl              IDE disk drivers
+disk.ipl             Virtual low-level disk subsystem
+csboot.ipl           Boots a CS/80 drive (maybe...)
+dos.ipl              Incomplete DOS
+
+dms.ipl baci.ipl 7900.ipl disk.ipl define auto-starting initializers.
+tbg.ipl renames +IRQ to !IRQ and autostarts !100MS to start clock.
+To disable autostarting of words beginning with ! load 177777
+into the switch register, or put 0 in location 465.
+Use -AUTO/+AUTO if already running HP-IPL/OS.
+
+To make an 8K build with octapus, boot the 8K base then attach
+internal.ipl to PTR and enter <MS from the ? prompt. You'll
+get the configurator, select 2 to remove blocks or 3 to remove
+blocks and constants/variables. After everything loads and it
+prints "Done" attach oct14.ipl to the paper-tape reader and
+enter <MS from the ? prompt. This configures HP-IPL/OS to use
+6K and no blocks, loads ABSOUT, PTZERO, SYSALL, OCTAPUS, ODSETUP
+and ODHELP, and decodes octapus to memory starting at 14000 octal.
+Next attach 8kextra.ipl and <MS if you want EXPLAIN. Finally
+attach the paper-tape punch to the desired abs output file and
+enter SYSALL from the ? prompt.
+
+The base 8K binary doesn't include any save commands. If you
+need system-generation capability in an 8K version without loading
+octapus, copy the ABSOUT, PTZERO and SYSGEN definitions from
+extra.ipl into another file, add <>CON and a return at the end
+and load that via <MS.
+
+To make a 16K+ custom build, boot the 8K base then attach extra.ipl
+to PTR and enter <MS from the ? prompt. You'll get the configurator...
+
+SELECT CONFIGURATION...               (copied from SIMH's TTY,
+1) KEEP EXISTING SETUP                 really in upper/lowercase)
+2) 16K W/ 2 BLOCKS
+3) 16K W/ 2 BLOCKS AND 2K HI-MEM
+4) 32K W/ 8 BLOCKS AND 4K HI-MEM
+>
+
+Press 1, 2, 3 or 4 to select configuration. 1 won't work unless
+the memory is already set up.. not enough room to load the extra
+definitions in an 8K map unless you edit the ipl and trim it down.
+Use 3 or 4 if you want octapus.
+
+After loading extra.ipl you can use LOAD to load in IPL files
+although <MS or <PTR work just as well. LOAD's easier to type.
+
+Load the other ipl options similarly.. attach to ptr and LOAD in.
+Most (except games and oct14.ipl) require extra.ipl be loaded 1st.
+Create.ipl should be loaded right after extra or octapus, you may
+have to load octapus later in the build process if you get page
+errors with the combo you're trying to load. For 16K octapus builds
+load oct34.ipl, oct70.ipl for 32K builds. When you've loaded all
+the options/programs you want, attach the paper-tape punch (ptp)
+to the abs output file and run SYSALL from the ? prompt.
+
+Avoiding page errors.. low-level definitions generally cannot cross
+1K boundaries without causing page errors (i.e. 35777 to 36000), to
+resolve change the order in which the options are loaded, add in
+high-level definitions to "bridge the gap".
+
+The following load sequence works:
+extra octapus create debug tbg dms magtape mtextra
+ xydisp baci bacisave dms_stat 7900 disk ide csboot
+
+---------------------------------------------
+Terry Newton <wtnewton@...>
+Last modified 6/29/03

@@ -1,0 +1,176 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>Coupled Bicores, first experiments</TITLE>
+<META content="text/html; charset=windows-1252" http-equiv=Content-Type>
+<META content="MSHTML 5.00.2314.1000" name=GENERATOR></HEAD>
+<BODY link=#0000ff><B><FONT size=6>
+<P align=center>Coupled Bicores, first experiments</P></B></FONT><FONT size=4>
+<P align=center>Wouter Brok</P></FONT><I>
+<P align=center>Eindhoven, the Netherlands.</P>
+<P align=center>&nbsp;</P></I>
+<P>In the following I will describe a couple of the first results from 
+experiments with coupled bicore oscillators. Except for ‘educational purposes’ 
+(maybe you will learn something like I did) I offer this to you mainly to get 
+some comments: my reasoning and conclusions might not be totally correct 
+everywhere so I hope you will read it carefully and email your questions, 
+comments and suggestions to me at <A href="mailto:W.J.M.Brok@&#8230;"><FONT 
+size=2>W.J.M.Brok@&#8230;</FONT></A> .</P>
+<P>The experiments I plan to do involve coupling of a number of suspended bicore 
+oscillators, for example in a linear structure (every oscillator is coupled to 
+two neighbouring oscillators), and see which stable states the system will 
+converge to, or how ‘phase-waves’ will propagate through it. A possible 
+application for this would be an artificial spinal column. Before these rather 
+complex experiments can be done it is useful to have a look at how one 
+oscillator reacts on influences from its environment (another oscillator).</P>
+<P>When examining such systems a couple of variables and constants are 
+important: the frequencies of the different oscillators and the 
+phase-differences between the oscillators. Of course specific features of the 
+oscillator are important as well.</P>
+<P>Frequency is a quantity which does not need further explanation. About phase 
+however something more needs to be said, since the way it is defined in this 
+text it is very relevant for the results that are shown later. Phase is defined 
+here as a cyclic quantity that rises from 0 to 1 in one period of oscillation. 
+So at the beginning of a period (the definition of ‘beginning’ will mentioned 
+later) the phase is 0 and at the end of the period it will be 1. The end of a 
+period is the beginning of a new period, so phase 1 equals phase 0. How the 
+phase rises during the period is in general dependent on external influences on 
+the oscillator. For an oscillator which does not experience influences from the 
+outside one can define the rate of change of phase to be constant (the 
+time-derivative of the phase is constant), so the phase then rises in a linear 
+fashion from 0 to 1 during a period of oscillation.</P>
+<P>In general one can take the lowest frequency sine-component of the 
+Fourier-series of the waveform to determine phase 0. Phase 0 for the waveform is 
+that moment in time where this sine rises through 0. The argument of the sine is 
+equivalent to argument 0 at that point in time. For the suspended bicore 
+oscillator, which outputs a block-wave, the phase is defined like this to be 0 
+when the voltage rises from low to high at the output of inverter 1 (which one 
+is inverter 1 and which one inverted 2 is subject to definition, but that does 
+not matter for the rest of the text). So the beginning of a period of 
+oscillation is defined to be the low-high transition. </P>
+<P>The graphs shown below are made with a computer program written in Turbo 
+Pascal 7 for DOS to record the experiments. Via a buffer (74HC245) and a MPX 
+(74HC157) the blockwave of the bicore is offered to the parallel port of the 
+computer. The program is configured to read the parallel port every 10 ms and to 
+store that data in an array. When the measurement is finished it calculates the 
+phases of the measured oscillations, stores them in another array, draws a graph 
+of phase or phase-difference as a function of time and stores everything on the 
+harddisk. </P>
+<P>In order to calculate the phases an assumption has to be made, since only two 
+phases in every period of oscillation are known precisely: phase 0 at the 
+beginning of the period and phase 1 at the end of it. More information is not 
+available to the program so it has to interpolate between those two phases. The 
+most logical way is to do this in a linear way, but this is not per definition 
+correct: as mentioned before the rate of change of phase does not need to be 
+constant if the oscillator experiences influences. </P>
+<P>In fig. 1 a drawing of the circuit used for the experiments discussed later 
+is shown. One can see a suspended bicore with only one capacitor: B1. This 
+oscillator is used as a source of blockwaves and can be coupled to the other 
+oscillator via a resistor. The second oscillator, B2, is the one that is subject 
+to the experiments. As one can see the two capacitors are not equal. This is 
+done for two reasons: Like this the oscillator is less sensitive to noise, which 
+undoubtedly is there because of the computer and hobby-powersupply. The fact 
+that the two capacitors are not equal makes the </P>
+<P align=center><IMG height=413 
+src="cbfer_images/Image1.gif" width=439></P><B><FONT 
+size=1>
+<P align=center>&nbsp;</P>
+<P align=center>Figure 1: </B>Circuit-layout of the suspended bicore oscillators 
+as used in the experiments.</P></FONT>
+<P>suspended bicore asymmetric. Because of this asymmetry it will make a 
+difference if the coupling is connected to bias-point 1 see fig. 1 or to 
+biaspoint 2. For the waveforms of the suspended bicore with unequal capacitors 
+you can have a look at the suspended bicore article at Ian’s site, <A 
+href="http://www.beam-online.com/Bicore_article/select.htm"><FONT 
+size=2>http://www.beam-online.com/Bicore_article/select.htm</FONT></A> </P>
+<P>The first graph (graph 1) shown is the graph of the phase of oscillator B2 as 
+a function of time, while B2 is not coupled to B1. The phase rises in a linear 
+way all the time, because of the linear interpolation of it, as explained 
+before. Nothing special about this graph except for the fact that it is possible 
+to calculate the natural frequency of oscillation, which is also calculated by 
+the program and shown just above the horizontal axis.</P>
+<P align=center><IMG height=240 
+src="cbfer_images/Image2.gif" width=400></P><B><FONT 
+size=1>
+<P align=center>Graph 1: </B>Phase of B2 as a function of time.</P></FONT>
+<P>In the graphs shown in this paper some weird things are to be observed at the 
+left and right side: these are mistakes in the calculation of the phase, in the 
+first period of oscillation measured.</P>
+<P>A note about the vertical axis: it ranges from -1 to 1. The same axis will be 
+used later for phase-differences and then it is important to realise that phase 
+-1 equals phase 0 equals phase 1 equals phase 2 etc.</P>
+<P>In graph 2 the phase difference between the source-oscillator B1 and 
+test-bicore B2 is plotted as a function of time under the following condition: 
+the oscillators are not coupled. The graph increases linearly because the 
+frequencies of the oscillators are not matched, so the rate of change in phase 
+of B1 is bigger then the rate of change in phase of B2. This graph makes it 
+possible to get a quick impression of the difference in frequencies of the 
+oscillators and one can actually calculate the frequency of one oscillator if 
+the frequency of the other oscillator is known.</P>
+<P>&nbsp;</P>
+<P align=center><IMG height=240 
+src="cbfer_images/Image3.gif" width=401></P><B><FONT 
+size=1>
+<P align=center>Graph 2:</B><I> </I>Phase-difference between B1 and B2 when not 
+coupled.</P></FONT>
+<P>Note that the graph now extends from phase-difference -1 to phase-difference 
+1 and that the phases-differences 1 apart are actually the same.</P>
+<P>The first five seconds of graph 3 show what happens if the oscillators are 
+coupled: they will have phases that differ from each other, but the difference 
+remains constant: an equilibrium has established. It should be mentioned that 
+the coupling resistor is connected to biaspoint 1: that side of B2 with the 
+smallest capacitor. At time t <FONT face=Symbol>»</FONT> 5 s the coupling is 
+removed and B2 will oscillate with its natural frequency again. At time t <FONT 
+face=Symbol>»</FONT> 15 s the coupling is re-established and B2 will converge to 
+the phase-difference of equilibrium.</P>
+<P>&nbsp;</P>
+<P align=center><IMG height=237 
+src="cbfer_images/Image4.gif" width=401></P><B><FONT 
+size=1>
+<P align=center>Graph 3:</B><I> </I>Demonstration of coupling and decoupling the 
+oscillators.</P></FONT>
+<P>There are actually two ways B2 can adjust its phase relative to that of B1 to 
+get in equilibrium: it can speed up or slow down. An example of both is shown in 
+graph 4. Whether it will speed up or slow down is dependent on the 
+phase-difference at the moment the coupling is established. There </P>
+<P align=center><IMG height=242 
+src="cbfer_images/Image5.gif" width=403></P><B><FONT 
+size=1>
+<P align=center>Graph 4:</B> Slowing down and speeding up of B2 when coupling is 
+established.</P></FONT>
+<P>is a specific phase-difference at which it can either speed up or slow down: 
+this also is an equilibrium position, be it an unstable one.</P>
+<P>Nothing has been mentioned about the stable equilibrium phase-difference yet: 
+this is dependent on the coupling resistor and the difference in frequencies of 
+the oscillators. An example of the last is shown in graph 5 in which the 
+frequency of the source-oscillator B1 is increased by turning the potmeter (see 
+fig. 1). When the frequency of B1 becomes too large for B2 to follow the 
+phase-difference will do what it does in the last seconds of graph 5: get larger 
+and larger.</P>
+<P align=center><IMG height=240 
+src="cbfer_images/Image6.gif" width=398></P><B><FONT 
+size=1>
+<P align=center>Graph 5:</B> Effect on the phase-difference of increasing the 
+frequency of B1<I>.</P></I></FONT>
+<P>A last graph (graph 6) to show even better how complex a coupled suspended 
+bicore oscillator can behave. In this experiment the coupling was connected to 
+biaspoint 2 of the test-oscillator B2: the side of the larger capacitor. 
+Remember that the natural frequency of B1 (determined with graph 1) is 1.88 Hz. 
+As one see the phase of B2 is affected by B1 only significantly when the 
+phase-difference between the oscillators is around 0. This means that rate of 
+change in phase of</P>
+<P align=center><IMG height=241 
+src="cbfer_images/Image7.gif" width=399></P><B><FONT 
+size=1>
+<P align=center>Graph 6: </B>Coupling to the biaspoint with larger 
+capacitor.</P></FONT>
+<P>B2 under the influence of B1 is a function of the phase-difference of the two 
+oscillators or actually even of the phase of B2: only near those points in time 
+where B2 is about to change inverter-states it is influenced by B1.</P>
+<P>&nbsp;</P>
+<P>At this point I am very curious what you think about the experiments 
+presented to you; please let me know via the email-address shown at the 
+beginning of this document.</P>
+<P>&nbsp;</P>
+<P>Wouter Brok</P>
+<P>July 1999.</P></BODY></HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

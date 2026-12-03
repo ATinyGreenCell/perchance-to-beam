@@ -1,0 +1,163 @@
+; DISK.IPL - low level disk functions for HP-IPL/OS
+; Requires IDE.IPL and/or 7900.IPL drivers, this code
+; is device-independent.
+; Last mod 4/3/03 (comments fixed 6/28/03)
+;
+OCTAL "Low Level Disk Support" $PRINT CRLF
+;-----------------------------------------------------------------
+;
+; Low level disk support
+;
+; Commands to be used by DOS functions...
+; >IDE - Sends Command to interface (see below for commands)
+; <IDE - Pushes Disk Status
+; Address W-1K - Writes 1KW from Address to selected disk block
+; Address R-1K - Reads 1KW from selected disk block to Address
+; blockH blockL SBLA - Sets Block Address
+; blockH blockL #blocks loadadr runadr LDFB - Loads/runs binary
+; 
+; These words are for convenience, not necessarily permanent...
+; DGEN - Saves system to block 8 (will be replaced by DSKGEN/MAKEBOOT)
+; DBOOT - Loads system from block 8 (redundant but quick test of LDFB)
+; drive CHDRV - Change drive if supported
+; platter CHPL - Change platter if supported
+; ?DRV - Report current drivers, drive/platter and status
+; blockH blockL #words DBLK - dump #words from disk block
+;
+; Interface commands...
+; 100000 - resets IDE interface (real IDE only)
+; 101XXX - SB1 - Sets 8 lsb's of 1K word block address
+; 102XXX - SB2 - Sets next 8 msb's of 1K word block address
+; 103XXX - SB3 - Sets next 8 msb's of 1K word block address
+; 104XXX - SB4 - Sets two 2 bits only of 1K work block address
+; 110XXX - RDB - Reads XXX blocks from disk. If XXX=0 one 1KW block
+;  is read into the disk data buffer from the current block address.
+;  If XXX>0 then XXX blocks (up to a maximum of 31) is read from disk
+;  and then transfered to the HP.
+; 111XXX - WRB - Writes XXX blocks from HP to disk.  If XXX=0 the 
+;  contents of the disk data buffer are written to the disk at the
+;  current block address.  If XXX>0 then XXX blocks (up to a maximum
+;  of 31) is transfered from the host and written to disk.
+; (supported on IDE interface only, not supported by 7900)
+;
+"Loading >IDE" $PRINT CRLF
+CREATE >IDE
+* zero page locations....
+CMDVE  EQU 240                 command, >IDE
+STAVE  EQU 241                 status, <IDE
+W1WVE  EQU 242                 W-IDE
+R1WVE  EQU 243                 R-IDE
+W1KVE  EQU 244                 W-1K
+R1KVE  EQU 245                 R-1K
+SEEKV  EQU 246                 seek, sets seek adr to 250,251
+BOOTV  EQU 247                 copy bootrom, puts bootrom code at 77700
+BLKAL  EQU 250                 block address low
+BLKAH  EQU 251                 block address high
+DRIVE  EQU 252                 drive number 0-3
+PLATT  EQU 253                 0 for removeable, 1 for fixed
+NBLKS  EQU 254                 number of blocks
+LDADR  EQU 255                 load address
+RNADR  EQU 256                 run address
+DRTYP  EQU 257                 0 for IDE, 1 for 7900, >1 for others
+* ------- for non-dms use...
+LDFBV  EQU 260                 load-from-block vector, seek first
+* -------
+       JSB ZSPOP,I                pop command to send
+       JSB CMDVE,I
+END
+"Loading <IDE" $PRINT CRLF
+CREATE <IDE /KEEP
+       JSB STAVE,I
+       JSB ZSPSH,I                push disk status
+END
+"Loading W-1K" $PRINT CRLF
+CREATE W-1K /KEEP
+       JSB ZSPOP,I                pop address to write from
+       JSB W1KVE,I
+END
+"Loading R-1K" $PRINT CRLF
+CREATE R-1K /KEEP
+       JSB ZSPOP,I                pop address to read into
+       JSB R1KVE,I
+END
+; seek command.. Set Block Address
+; high low SBLA as in 0 10 SBLA LDFB
+"Loading SBLA" $PRINT CRLF
+CREATE SBLA /KEEP
+       JSB ZSPOP,I
+       STA BLKAL
+       JSB ZSPOP,I
+       STA BLKAH
+       JSB SEEKV,I
+END
+; LDFB - loads and runs binary from specified block
+; usage: BlockHigh BlockLow NumberOfBlocks LoadAdr RunAdr LDFB
+; This is for "loading" and running saved systems from files.
+; DMS modifications may come inside here, for now it makes
+; use of drive-specific code written for the task.
+; copies bootrom to 77700 to provide a reboot/exit path
+"Loading LDFB" $PRINT CRLF
+DEFINE LDFB
+DEC END ;dec will be replaced with LD
+CREATE ML /KEEP
+ JSB BOOTV,I         copy reboot code to 77700 (exit method)
+ JMP LDFBV,I         load system from current block and run
+END
+DEFINE LD
+256 SWAP PUT 255 SWAP PUT 254 SWAP PUT
+SBLA -IRQ -DMS ML END
+;wrap LDFB around ML & LD and patch...
+"LD" $DEFADR DUP DEC GET
+"LDFB" $DEFADR DEC SWAP PUT
+"LDFB" $DEFADR INC SWAP PUT
+;
+; DGEN - write current system to block 8
+;
+"Loading DGEN" $PRINT CRLF
+DEFINE DGEN
+"Saving boot system to disk..." $PRINT
+100000 >IDE
+2 10 46 +DO #0 INDEX SBLA DUP W-1K 2000 ADD +LOOP DROP
+CRLF "Done, status = " $PRINT <IDE PNUM
+END
+;
+; DBOOT - quick reboot, equivalent to IDEBOOT/DPBOOT
+; when used with a hpiplos disk volume.
+;
+"Loading DBOOT" $PRINT CRLF
+DEFINE DBOOT
+#0 10 37 2 2 LDFB END
+;
+; drivenumber CHDRV - changes to specified drive (0-3)
+; platternumber CHPL - changes to specified platter (0-1)
+; ?DSK - prints current disk drivers, number and platter
+;
+; This method safer and less clutter than raw drive/platter
+; variables. Use 252/253 if you need to access directly.
+; Note.. not used by IDE drivers, FORGET CHDRV unless you
+; have a drive like the 7900 that supports these commands
+; 
+"Loading CHDRV CHPL and ?DSK" $PRINT CRLF
+DEFINE CHDRV
+3 AND 252 SWAP PUT END
+DEFINE CHPL
+#1 AND 253 SWAP PUT END
+DEFINE ?DSK
+RADIX 257 GET CASE = 0 "IDE" $PRINT
+= 1 "7900 #" $PRINT 252 GET DECIMAL PNUM
+253 GET IFZ "Removeable" ELSE "Fixed" ENDIF $PRINT
+ENDCASE CRLF "Status = " $PRINT <IDE OCTAL PNUM
+CASE = 12 DECIMAL ENDCASE END
+;
+; clear drive and platter...
+"Setting to Drive 0 Platter 0" $PRINT CRLF
+0 CHDRV 0 CHPL
+;
+; DBLK - dump block from disk to screen
+; usage: blockH blockL #words DBLK
+;
+DEFINE DBLK
+S>Z SBLA @BLK GET DUP R-1K DUP Z>S ADD DUMP END
+;
+;---------- end of low-level disk support ---------
+"Done" $PRINT CONSOLE

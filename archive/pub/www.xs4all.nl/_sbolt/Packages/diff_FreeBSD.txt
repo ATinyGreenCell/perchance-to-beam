@@ -1,0 +1,81 @@
+--- device.c~	Thu May 17 08:50:46 2001
++++ device.c	Tue Oct 15 04:23:48 2002
+@@ -23,7 +23,7 @@
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <string.h>
+-#ifndef LINUX
++#if !defined(LINUX) && !defined(__FreeBSD__)
+ #include <dos.h>
+ #else
+ #include "dos_cpt.h"
+--- dos_cpt.h~	Thu Jan  4 09:39:30 2001
++++ dos_cpt.h	Tue Oct 15 04:22:08 2002
+@@ -20,7 +20,12 @@
+ /* Kevin Towers can be reached by email: ktowers@...   */
+ /* Ken Huntington can be reached by email: kenh@...         */
+ 
++#ifdef __FreeBSD__
++#include <sys/types.h>
++#include <machine/cpufunc.h>
++#else
+ #include </usr/src/linux/include/asm-i386/io.h>
++#endif
+ #include <unistd.h>
+ 
+ #define inportb(a) inb(a)
+--- eeprom.c~	Thu Jan  4 09:39:40 2001
++++ eeprom.c	Tue Oct 15 04:24:03 2002
+@@ -23,7 +23,7 @@
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <string.h>
+-#ifndef LINUX
++#if !defined(LINUX) && !defined(__FreeBSD__)
+ #include <dos.h>
+ #else
+ #include "dos_cpt.h"
+--- flash.c~	Thu Jan  4 09:39:52 2001
++++ flash.c	Tue Oct 15 04:23:32 2002
+@@ -23,7 +23,7 @@
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <string.h>
+-#ifndef LINUX
++#if !defined(LINUX) && !defined(__FreeBSD__)
+ #include <dos.h>
+ #else
+ #include "dos_cpt.h"
+--- init.c~	Tue Nov 20 12:28:34 2001
++++ init.c	Tue Oct 15 04:22:38 2002
+@@ -23,7 +23,7 @@
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <string.h>
+-#ifndef LINUX
++#if !defined(LINUX) && !defined(__FreeBSD__)
+ #include <dos.h>
+ #else
+ #include "dos_cpt.h"
+--- makefile~	Sat Dec 30 11:52:00 2000
++++ makefile	Tue Oct 15 04:26:40 2002
+@@ -5,7 +5,7 @@
+ CC=gcc
+ LINK=gcc
+ #
+-# LINUX FLAGS
++# LINUX/FreeBSD FLAGS
+ #CFLAGS=-c -O1 -Wall -DLINUX
+ #LFLAGS=-s -o
+ #TARGET=sp12
+--- sp12.c~	Tue Nov 20 12:24:28 2001
++++ sp12.c	Tue Oct 15 04:19:42 2002
+@@ -23,7 +23,7 @@
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <string.h>
+-#ifndef LINUX
++#if !defined(LINUX) && !defined(__FreeBSD__)
+ #include <dos.h>
+ #else
+ #include "dos_cpt.h"

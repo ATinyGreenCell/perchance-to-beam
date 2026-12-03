@@ -1,0 +1,371 @@
+<html>
+<BODY BGCOLOR="#ffffff"
+      text="#000000" link="#aa1111" vlink="#111133">
+
+<HEAD>
+   <TITLE>BioMech Motor Bridges</TITLE>
+   <META NAME="Author" CONTENT="Brian O. Bush (editor)">
+   <META NAME="Description" CONTENT="BioMech Motor Bridges">
+   <META NAME="KeyWords" CONTENT="BEAM Robotics, robotics, robot, solar, survival machines">
+</HEAD>
+<pre>
+Date: Wed, 23 Jul 1997 22:53:50 -0700
+To: beam@&#8230;
+From: <a href = mailto:mwtilden@&#8230;>"Mark W. Tilden"</a>
+Subject: Biomech Motor Bridges.
+</pre>
+
+The following circuits were developed in 1988 when I needed a quality
+H-switch and just got fed up with all the conventional drivers I rapidly
+destroyed under variable loads.  Even today I still can't find a commercial
+motor driver with specs like these, so I present them here.  Some assembly
+required. <b>Personal use only</b>.
+<p>
+Excerpted from the draft <i>Principa Robotica</i>, due out this (fall? spring?).
+<p>
+markt.
+<p>
+
+
+<P>
+<HR size="1">
+</P>
+
+<blockquote>
+<h2>Motor Drivers and Control:</h2>
+
+<h3>Biomech Motor Bridges:</h3>
+
+<p>
+Though there are many other DC motor drivers on the market, most are
+difficult to configure for the low-power, variable load operations biomech
+devices require.  The following circuits are based on a <i>SCR-like current
+amplifier</i> arrangement which, when biased correctly, works quite well for
+most push-pull inductive actuators from solenoids to stepper motors.  The
+advantages are:
+
+<ul>
+<li> Low parts and connection count.
+<li> Operable voltage range 1.7v - 60v (or whatever your transistors will do).
+<li> Standby current: zero amps to six decimal places.
+<li> Reasonable efficiency (motor efficiency (watts) - [[Vcc - 1.7v] x motor
+amps]).
+<li> Folds elegantly into tight package.
+<li> Variable gain on either half of bridge (to compensate for motor inequalities)
+<li> Nv feedback configurable.
+<li> CMOS or TTL drive compatible.
+<li> + or - control edge reconfigurable.
+<li> Inexpensive.
+</ul>
+<p>
+The motor bridge circuit is based on this simple power-mode amplifier:
+<pre>
+
+			             Vcc |
+			                 |
+			                 p
+			   R1      <b>N</b>---n
+	      +ve input >--\/\/\--p      <b>P</b>
+			           n     |
+			           |    (M) (DC motor)
+			           |     |
+			           |     <b>N</b>
+			           |----p
+ 			                 n
+ 			                 |
+ 			                 |
+ 			             Gnd |
+
+
+	<b>Figure 1:</b> A high-gain one-way motor driver (+ve trigger)
+
+</pre>
+
+When the input is high, current flows through the respective drive
+transistor bases biasing them into an active state and allowing current to
+flow through the motor.  When the input is low, the current shuts off
+creating a very high impedance across the circuit.  The advantage here is
+that the activating control input can be very low current provided its
+voltage is kept close to Vcc.  This circuit is useful for pulse driving a
+motor in one direction from, for example, CMOS control outputs in
+solar-style designs where a high-impedance off-state is critical to save
+power.
+<p>
+By doubling this circuit and folding it appropriately, a positive-edge
+triggered biomech motor H-bridge circuit can be configured as follows:
+
+<pre>
+             Vcc |--------------------------|
+                 |  drive transistor        |  bias transistor
+                 p /                        p       /
+   R1      <b>N</b>---n                              n---<b>N</b>     R2
+|-\/\/\--p       <b>P</b>                          <b>P</b>       p--\/\/\-|
+|          n     |       (DC motor)         |     n          |
+|          |     *--------*--(M)--*---------*     |          |
+|    |-----|     |        |       |         |     |          |
+|    |           <b>N</b>        |       |         <b>N</b>     |          |
+|    |   |-----p          |---||--|           p---|-----|    |
+|    |   |       n           0.47uF         n     |     |    |
+|    |   |       |                          |     |     |    |
+|    |   |       |                          |     |     |    |
+|    |   |   Gnd |--------------------------|     |     |    |
+|    |   |                                        |     |    |
+|    |   |----------------------------------------|     |    |
+|    |                                                  |    |
+|    |--------------------------------------------------|    |
+|                                                            |
+|                                                            |
+^+ve input1                                        +ve input2^
+
+	<b>Figure 2:</b> The Basic Biomech Motor Bridge (+ve trigger)
+
+
+Where:
+
+
+<b>N</b>
+  p  - NPN transistor (N = collector, p = base, n = emitter), e.g., 2N2222, 2N3904
+n
+
+<b>P</b>
+  n  - PNP transistor (P = collector, n = base, p = emitter), e.g., 2N2907, 2N3906
+p
+</pre>
+
+R1 and R2 must be greater than 50k ohms to avoid over saturating the drive
+transistors (the drive transistors heat up and motor efficiency drops
+drastically.  Usually not a fatal problem but power is wasted).  R1, R2 can
+be as high as 20Mohms and still allow enough current to spin the motor,
+though current drops linearly with bias resistance increase.  Exact bias
+equations vary depending on transistors used, but even high-power drive
+transistors can be controlled through small bias transistors, typically
+2N3904s or 2N3906s.
+<p>
+The motor power profile can be set at the driver itself by varying R1
+and/or R2 accordingly.  For example, on a legged robot, while a leg is
+raised it can move forward on very little power (R1 = 5meg typical), but
+while on the ground the motor power can be maximized (R2 = 68k) to take
+best advantage of battery power and to minimize 'kicking' force as robot
+travels through an environment.  That is, the bridge can be easily biased
+to deliver a full-power leg-drive force, but only a minimal power
+leg-return force.  Such biasing can also linearise the action of motors
+with a forward-reverse rotational discrepancy.  Gearing or internal
+friction can give a motor uneven forward-backwards motion, which the
+careful biasing of either R1 or R2 can reduce.  Furthermore, uniformly high
+values of R1 and R2 can cut down the motor torque to where it is unlikely
+to allow the motor to damage to itself from unexpected external forces.
+This biomech bridge can serve as a 'variable suspension' to reduce power
+requirements and back-gearing damage without the need for suspension.  This
+is its one major advantage over all-or-nothing FET-based H-bridge drivers,
+and makes the biomech bridge invaluable during debugging and fine-tuning of
+complex mechanical designs.
+<p>
+To drive the same motor from negative logic, the following circuit is
+required.  The only change is the bias transistors' type (PNP) and
+orientation, and is the circuit most commonly used in biomech designs to
+take advantage of standard <i>Nervous Net</i> (Nv) control polarities.
+
+<pre>
+             Vcc |--------------------------|
+                 |                          |
+                 p                          p
+   R1      p---n                              n---p     R2
+|-\/\/\--n       <b>P</b>                          <b>P</b>       n--\/\/\-|
+|          <b>P</b>     |                          |     <b>P</b>          |
+|          |     *--------*--(M)--*---------*     |          |
+|    |-----|     |        |       |         |     |          |
+|    |           <b>N</b>        |       |         <b>N</b>     |          |
+|    |   |-----p          |---||--|           p---|-----|    |
+|    |   |       n           0.47uF         n     |     |    |
+|    |   |       |                          |     |     |    |
+|    |   |       |                          |     |     |    |
+|    |   |   Gnd |--------------------------|     |     |    |
+|    |   |                                        |     |    |
+|    |   |----------------------------------------|     |    |
+|    |                                                  |    |
+|    |--------------------------------------------------|    |
+|                                                            |
+|                                                            |
+^+ve input1                                        +ve input2^
+
+	<b>Figure 3:</b> The Basic Biomech Motor Bridge (-ve trigger)
+</pre>
+
+And of course, the bias transistors can also be mismatched to make an
+alternate input polarity driver, fine for straight push-pull from a single
+control source if desired.  The only problem being that the motor can never
+turn off while power is applied.
+
+<pre>
+
+             Vcc |--------------------------|
+                 |                          |
+                 p                          p
+   R1      p---n                              n---<b>N</b>     R2
+|-\/\/\--n       <b>P</b>                          <b>P</b>       p--\/\/\-|
+|          <b>P</b>     |                          |     n          |
+|          |     *--------*--(M)--*---------*     |          |
+|    |-----|     |        |       |         |     |          |
+|    |           <b>N</b>        |       |         <b>N</b>     |          |
+|    |   |-----p          |---||--|           p---|-----|    |
+|    |   |       n           0.47uF         n     |     |    |
+|    |   |       |                          |     |     |    |
+|    |   |       |                          |     |     |    |
+|    |   |   Gnd |--------------------------|     |     |    |
+|    |   |                                        |     |    |
+|    |   |----------------------------------------|     |    |
+|    |                                                  |    |
+|    |--------------------------------------------------|    |
+|                                                            |
+|                                                            |
+*------------------------------------------------------------|
+|
+^
+input
+
+	<b>Figure 4:</b> The Single Input Biomech Motor Bridge
+</pre>
+
+The difficulty is that either of the first two basic bridges can still
+smokeshow if both sides of the bridge are triggered at the same time.  For
+a more stable, generic motor controller, the following does the job of
+isolating the decoded inputs so that a standard two-bit digital output can
+never fry the circuitry (provided the control signals are kept at low
+frequency):
+
+<pre>
+             Vcc |---------------------*----|
+                 |                     |    |
+                 p                     |    p
+   R1      p---n                       |      n---p     R2
+|-\/\/\--n       <b>P</b>                     |    <b>P</b>       n--\/\/\-|
+|          <b>P</b>     |                     |    |     <b>P</b>          |
+|          |     *--------*--(M)--*----|----*     |          |
+|    |-----|     |        |       |    |    |     |          |
+|    |           <b>N</b>        |       |    |    <b>N</b>     |          |
+|    |   |-----p          |---||--|    |      p---|-----|    |
+|    |   |       n           0.47uF    |    n     |     |    |
+|    |   |       |                     |    |     |     |    |
+|    |   |       |                     |    |     |     |    |
+|    |   |   Gnd |------*--------------|----|     |     |    |
+|    |   |              |              |          |     |    |
+|    |   |--------------| -------------|----------|     |    |
+|    |                  |              |                |    |
+|    |------------------| -------------|----------------|    |
+|                       |              |                     |
+|-----------------------|---| |--------|---------------------|
+                        |   | |        |---|
+                        |   | |   ---------|-----< Reverse
+          Error < --------- | |   | -------|-----< Forward
+                        | | | |   | | -----|-----< enable (-ve)
+                        | | | | | | | |    |
+                      | 8             1 |  |
+                      |    74<i>x</i>139       <  |
+                      | 9            16 |  |
+                        | | | | | | | |    |
+                        | | | | | | | |----|
+                         <h-switch #2>
+
+		<b>Figure 5:</b> The Safety Motor Bridge
+</pre>
+
+The 74<i>x</i>139 (<i>x</i> represents LS, C, HCT, HC, or whatever voltage
+specification is required) is a symmetrical dual one-of-four decoder that
+can handle two such motor bridges elegantly from one chip, typically
+mirrored on either side.  The Error output from the 74<i>x</i>139, if put through
+an LED for example, would indicate if an inappropriate input was generated
+by the controller, often useful in debugging control code in processor
+based designs.
+<p>
+The decoders enable input will turn off the bridge adequately but it does
+make the bridge circuit susceptible to stray inductive signals.  If this
+driver is in a noisy environment or driven over long control lines (six
+inches or more), two 1meg pull-up resistors to Vcc on the outside edges of
+R1 and R2 will keep the bridge from picking up stray trigger signals and
+false starting the motor.
+<p>
+A further use for the Error output is as a dynamic break control.  The
+modifications for this is as follows:
+<pre>
+
+                  Vcc |---------------------*----|
+        1N914         |                     |    |
+      |--|<------------------------------------------|
+      |               |                     |    |   |
+  |---*--|<-------|   |                     |    |   |
+  |               |   p                     |    p   |
+  |     R1      p-*-n                       |      n-*-p     R2
+  |  |-\/\/\--n       <b>P</b>                     |    <b>P</b>       n--\/\/\-|
+  |  |          <b>P</b>     |                     |    |     <b>P</b>          |
+  |  |          |     *--------*--(M)--*----|----*     |          |
+  |  |    |-----|     |        |       |    |    |     |          |
+  |  |    |           <b>N</b>        |       |    |    <b>N</b>     |          |
+  |  |    |   |-----p          |---||--|    |      p---|-----|    |
+  |  |    |   |       n           0.47uF    |    n     |     |    |
+  |  |    |   |       |                     |    |     |     |    |
+  |  |    |   |       |                     |    |     |     |    |
+  |  |    |   |   Gnd |------*--------------|----|     |     |    |
+  |  |    |   |              |              |          |     |    |
+  |  |    |   |--------------| -------------|----------|     |    |
+  |  |    |                  |              |                |    |
+  |  |    |------------------| -------------|----------------|    |
+  |  |                       |              |                     |
+  |  |-----------------------|---| |--------|---------------------|
+  |                          |   | |        |---|
+  |                          |   | |   ---------|-----< Reverse
+  |                          |   | |   | -------|-----< Forward
+  |--------------------------|-| | |   | | -----|-----< engage (-ve)
+                             | | | | | | | |    |
+                           | 8             1 |  |
+                           |    74LS139      <  |
+                           | 9            16 |  |
+                             | | | | | | | |    |
+                             | | | | | | | |----|
+                              <h-switch #2>
+
+		<b>Figure 6:</b> The Full-Feature Motor Bridge
+</pre>
+
+The two additional diodes mean that when both Reverse and Forward are
+triggered (1, 1), the motor shorts across the connecting Vcc rail.  Not as
+good as a relay short, but effective, simple, and solid-state for using the
+motors back-EMF to quickly halt the motor and assist in holding its
+position.  This design thus features all four useful control states for a
+motor: Free-wheel (0,0), Forward (0,1), Backward (1,0), and Break (1,1).
+Furthermore, as dynamic breaking does not shunt across Vcc and ground, the
+electrical noise generated is significantly reduced, making this circuit
+safer, if not ideal, for sensitive digital controllers.
+<p>
+<i>For motors up to one watt (standard hobby motors) these circuits have shown
+themselves quite capable using common switching transistors.</i>  For more
+powerful motors, larger transistors with built-in shunt diodes are
+recommended to keep back-EMF spikes from blowing out the base-emitter
+couplings.  The problem with such designs is that these spikes are dumped
+on the Vcc-ground rails and can severely destabilize any control circuitry
+that share this power.  Nv designs are resistant to such effects but even
+still, strong bypass caps (1000uF or better) are recommended across the
+Vcc-ground rails on every bridge.
+<p>
+Copyright Mark W. Tilden<br>
+All rights reserved.<br>
+Jan. 1993<br>
+<p>
+
+
+<HR size ="1">
+<font size = 2>
+emphasis added, edited and converted to html by<br>
+<A HREF="http://people.ne.mediaone.net/bushbo/">Brian O. Bush</A> / 
+<A HREF="mailto:bushbo@&#8230;">bushbo@&#8230;</A> <br>
+<b>Updated: Dec. 8th, 1997</b></font> <br>
+<BR>
+<BR>
+Back to the BEAM Robotics 
+<a href="FAQ.html">FAQ</a> or 
+<a href="main.html">Tek</a> page.
+
+</blockquote>
+</html>
+
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

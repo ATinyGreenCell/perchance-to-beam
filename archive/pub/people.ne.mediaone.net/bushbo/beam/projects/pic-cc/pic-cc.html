@@ -1,0 +1,284 @@
+<html>
+<HEAD>
+<BODY BGCOLOR="#ffffff"
+      text="#000000" link="#aa1111" vlink="#111133">
+
+<title>GNU PIC-cc</title>
+   <META NAME="Author" CONTENT="Brian O. Bush">
+   <META NAME="Description" CONTENT="brian bush, linux, microcontrollers, PIC">
+   <META NAME="KeyWords" CONTENT="BEAM Robotics, robotics, microcontrollers, PIC, Linux">
+</HEAD>
+
+<blockquote>
+<h2>GNU PIC-cc</h2>
+<h3>a General Public Licensed PIC 16C84 C compiler</h3>
+by <a href="http://people.ne.mediaone.net/bushbo">Brian O. Bush</a>, <a href="mailto:bushbo@&#8230;">bushbo@&#8230;</a>
+<p>
+
+<blockquote>
+This project was started when I wanted to develop some code to control analog circuitry 
+and the micrcontroller (the PIC 16C84) I had focused on didn't have a complete GNU C compiler, 
+well, there was a major piece, but not a complete solution. The PIC 
+(perhaps - Peripheral Interface Controller?) is one of the most popular series of microncontrollers in the 1990s,
+which is one of the main reasons for choosing it. 
+
+<h2>C on a PIC processor</h2>
+There are two paths to take when doing software development
+on small embedded systems, such as the PIC16C84:
+<ul>
+<li> Use a macro assembler when you have a lot of time, need to handle timing problems (although these
+could be inlined in C with asm {} statments).
+
+<li> Use a C compiler when you need portability
+(you can test your code and algorithms on another platform - with a little modification), 
+large program memory, to speed development (you can avoid errors in writing code - PIC mnemonics),
+need clean/easy-to-read/understand code and you still want access to low-level aspects of the processor.
+</ul>
+
+Many people view C as a high level language, but in fact in the hands of an experienced 
+programmer C can be a structured assembler. Take for example a routine to toggle a bit
+on and off. If you code it:
+<pre>
+#define PORTB *((char *)(0x6))
+
+main() {
+	while (1) {
+	PORTB ~= 1;
+	}
+}
+</pre>
+
+Basically, C can be written like assembler. People who use C in embedded
+applications usually use it that way. Most people are introduced to C and are taught 
+as though it is a much more sophisticated language. 
+<p>
+C was written originally for use as a "structured assembler" for the PDP-11, so those 
+at Bell Labs could write the UNIX system code easily and recognize what was
+going on just by looking at what they had written. This is a step up from
+raw assembler and the BLISS compiler was either non-existant or not powerful
+enough to do the same sort of thing.
+<p>
+The bottom line is that it makes perfect sense to have a C compiler for
+PIC processors. However, this doesn't mean that you should expect to write anything
+more complicated than you currently can, just that the source to what you
+write will be easier to read later. Also, in my opinion, if you are on the
+absolute edge of performance or space requirements, you'll probably end up
+in assembler anyway.
+<p>
+
+<hr size="1">
+
+<h2>Enter pic-cc</h2>
+
+Therefore, I wanted to help produce a General Public Licensed PIC C compiler. In doing so, 
+my priorities are as follows:
+
+<ul>
+<li> Re-target John Favata's compiler to standard PIC assembly instructions
+as opposed to Parallax's pseudo-8051 assembly code. Most of the work will
+be in modifying the code in "Codepic.c" and done under Linux.
+
+<li> The assembly code will probably need some optimization once converted.
+
+<li> Integrate an assembler (from <a href="http://reality.sgi.com/jamesb/">James Bowman</a>, jamesb@&#8230; ), so that it can produce .HEX files directly.
+
+<li> Add features such as: ability to do inline assembly code, maybe more documentation.
+
+</ul>
+
+
+
+<hr size="1">
+
+<h2>Progress</h2>
+
+<ul>
+<li> [July 6, 1998] - code compiled under Linux, but does not run?
+</ul>
+
+
+<hr size ="1">
+
+<h2>GNU PIC-cc Lineage</h2>
+
+<ul>
+<li> <b>C</b> - The C programming language was developed at AT&T Bell Labs by Dennis Ritchie 
+in 1972.
+<p>
+
+<li> <b>Small-C</b> - Small-C is a rather small subset of the C programming language for which 
+a number of public-domain compilers have been written. However, it is capable of compiling itself, and other
+small, useful programs. The original compiler was written by Ron Cain and appeared in the May 1980 
+issue of Dr. Dobb's Journal. More recently, James E. Hendrix has improved and
+extended the original Small-C compiler and published 
+"The Small-C Handbook", ISBN 0-8359-7012-4 (1984) - out of print. Both compilers produce
+8080 assembly language, which is the most popular implementation of Small-C to-date.
+<p>
+ 
+<li> <b>Small-C to PIC16C84</b> by John Favata. "The PIC cc compiler was a pet project to convert Small-C to
+generate PIC code. It was targeted to PIC16C84 because there was enough ram on chip to implement a 
+small stack. Porting the compiler to the 5X family may take a little more work because
+of the limited stack depth and paging problems. The compiler was posted as a starting point 
+for people to hack into whatever C compiler tool they need. 
+<p>
+
+<li> My contribution is to convert the Parallax-ish pseudo-8051 assembler
+into standard (MPASM) code. Add some optimizations, to maintain the compiler and provide regular
+updates.
+</ul>
+
+
+<hr size ="1">
+
+<h2>
+<A NAME="Download">Download</A>
+</h2>
+
+<a href="http://reality.sgi.com/jamesb/gnupic/compile/pic_cc.zip">Original</a> code by John Favata.
+
+
+<p>
+<hr size ="1">
+
+<h2>Using pic-cc</h2>
+
+Using your favorite text editor (e.g., emacs), create a source file with your program. 
+Save file (e.g., c_source.c).
+<P>
+Run pic-cc to compile the source:<br>
+<dd><i>pic-cc c_source.c</i>
+<p>
+
+Now assemble code:<br>
+<dd><i>asm c_source.s</i>
+<p>
+
+I recommend you simulate your code before downloading it:<br>
+<dd><i>sim c_source</i>
+<p>
+
+Then downloading your code:<br>
+<dd><i>load c_source</i>
+<p>
+
+
+<p>
+<hr size ="1">
+
+<h2>
+<A NAME="16C84">PIC 16C84 Overview</A>
+</h2>
+
+<p>
+The PIC 16C84 is an 8-bit CMOS EEPROM microcontroller.  Here is the overview
+from its manual:
+
+<h3>Features</h3>
+<p>
+<h4>High performance RISC-like CPU:</h4>
+<ul>
+ <li>Only 35 single-word instructions to learn</li>
+ <li>All instructions are single-cycle (400 ns) except for program branches,
+ which are two-cycle</li>
+ <li>Operating speed:  DC - 10 MHz clock (DC - 400 ns instruction cycle)</li>
+ <li>14-bit wide instructions</li>
+ <li>8-bit wide data path</li>
+ <li>1024 x 14 on-chip EEPROM program memory</li>
+ <li>36 x 8 general purpose registers (SRAM)</li>
+ <li>15 special function hardware registers</li>
+ <li>64 x 8 EEPROM data memory</li>
+ <li>8 level deep hardware stack</li>
+ <li>Direct, indirect, and relative addressing modes</li>
+ <li>Four interrupt sources:
+   <ul>
+    <li>External INT pin</li>
+    <li>RTCC timer overflow</li>
+    <li>PortB<7:4> interrupt-on-change</li>
+    <li>Data EEPROM write complete</li>
+   </ul>
+ </li>
+</ul>
+
+<h4>Peripheral features:</h4>
+<ul>
+ <li>13 I/O pins with individual direction control</li>
+ <li>High current sink/source for direct LED drive
+   <ul>
+    <li>25 mA sink max. per pin</li>
+    <li>20 mA source max. per pin</li>
+   </ul>
+ </li>
+ <li>8-bit real time clock/counter (RTCC) with 8-bit programmable prescaler</li>
+</ul>
+
+<h4>Special microcontroller features:</h4>
+<ul>
+ <li>Power-on reset</li>
+ <li>Power-up timer</li>
+ <li>Oscillator start-up timer</li>
+ <li>Watchdog timer (WDT) with its own on-chip RC oscillator for reliable
+ operation</li>
+ <li>Security EEPROM fuse for code-protection</li>
+ <li>Power saving SLEEP mode</li>
+ <li>User selectable oscillator options:
+   <ul>
+    <li>RC oscillator:  RC</li>
+    <li>Crystal / resonator:  XT</li>
+    <li>High-speed crystal / resonator:  HS</li>
+    <li>Power-saving low-frequency crystal:  LP</li>
+   </ul>
+ </li>
+ <li>Serial, In-System Programming (ISP) of EEPROM program and data memory
+ using only two pins</li>
+</ul>
+
+<h4>CMOS technology:</h4>
+<ul>
+ <li>Low-power, high-speed CMOS EEPROM technology</li>
+ <li>Fully static design</li>
+ <li>Wide operating voltage range:
+   <ul>
+    <li>Commercial:  2.0V to 6.0V</li>
+    <li>Industrial:  2.0V to 6.0V</li>
+   </ul>
+ </li>
+ <li>Low power consumption:
+   <ul>
+    <li>< 2 mA @ 5V, 4 MHz</li>
+    <li>15 uA typical @ 2V, 32 KHz</li>
+    <li>< 1 uA typical standby current @ 2V</li>
+   </ul>
+ </li>
+</ul>
+
+<p>
+
+
+<hr size ="1">
+
+<h2>Links</h2>
+<p>
+<ul>
+<li> <a href="http://www.netline.com/tutorial/main.html">Compiler Design</a> - an introduction only
+<li> <a href="http://www.cera2.com/softdv/compiler.htm">compiler resources</a>
+<li> look at Flex (A fast scanner generator) and Bison (YACC-compatible Parser Generator). See <a href="http://www.gnu.org">GNU.org</a>.
+<li> <a href="http://reality.sgi.com/jamesb/gnupic/">GNUPIC</a>
+<li> The PIC 16C84's manufacturer, <A href="http://www.microchip.com">Microchip</A>
+<li> <A href="http://www.parallaxinc.com/">Parallax</A>, a manufacturer of many PIC products
+<li> <a href="http://www.bahnhof.se/~inters/downld.html">Small-C</a>, the compiler which this project is based upon.
+<li> <a href="http://www.ddj.com/">Dr Dobb's</a> CD-ROM Library on the Small-C compiler
+
+
+
+</blockquote>
+
+<hr size="1">
+<font size = 2>
+<A HREF="http://people.ne.mediaone.net/bushbo/">Brian O. Bush</A> / 
+<A HREF="mailto:bushbo@&#8230;">bushbo@&#8230;</A> <br>
+<b>Updated: July 7th, 1998</b>
+</font>
+</blockquote>
+
+</html>
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

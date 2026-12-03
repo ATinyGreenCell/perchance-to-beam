@@ -1,0 +1,109 @@
+HP-IPL/OS 0.56 Builds
+---------------------
+
+hpos_8k.abs    8K build with 8kextra oct14
+hpos_16k.abs   16K build with extra oct34 smallcre
+hpos_32k.abs   32K build with extra oct70 create debug
+hpos_dms.abs   + tbg dms magtape mtextra (0.56a)
+hpos_dsk.abs   + xydisp baci bacisave dms_stat 7900 disk (0.56e)
+hpos_ide.abs   + ide csboot (0.56f)
+hpos_dem.abs   + mtbackup cylons 1dca games maze (0.56g)
+boothpos.out   for writing boot extension to 7900 drive
+
+Requires HP21MX (2113) with...
+ TBG in slot 10 if used (autostarts)
+ TTY in slot 11
+ PTR in slot 12
+ PTP in slot 13
+ 13181 in slots 14/15 if used
+ 13210/7900 in slots 16/17 if used
+ XY Display in slot 20 if used
+ Baci in slot 22 if used (autostarts)
+ IDE in slot 23 if used
+ Jumpers in unused slots
+
+
+New MT Commands
+---------------
+
+MTDIR produces a display like...
+
+File 000001  HP-IPL/OS DMS  0.56a  System
+File 000002  SUMMARY.TXT           File    031266 words
+File 000003  XYDISP.IPL            File    026373 words
+File 000004  BACI.IPL              File    003173 words
+File 000005  BACISAVE.IPL          File    002033 words
+File 000006  MTBACKUP.IPL          File    005373 words
+File 000007  IDE.IPL               File    001331 words
+File 000010  CYLONS.IPL            File    000603 words
+File 000011  1DCA.IPL              File    005754 words
+File 000012  GAMES.IPL             File    003623 words
+File 000013  MAZE.IPL              File    020651 words
+File 000014  OCTAPUS-D             Binary  002640 words  LA=070000
+File 000015  HP-IPL/OS Demo 0.56a  System
+
+If MTDIR can't determine the format (previous versions etc)
+it displays Records = xx like MTSCAN does. MTDIR won't work
+on an empty volume, MTGEN and select V first.
+
+FileNumber MTSEEK - skips to a particular magtape file
+
+WordLength MTDUMP - dumps the specified number of words from the
+next magtape record. Avoid specifying too much, locks up.
+
+"Filename" FromAdr ToAdr MTSAVE - saves binary memory data to magtape
+"Filename" StartBlock WordLength B2MT - saves block(s) to magtape
+"Filename" ByteLength MS2MT - captures MS input to magtape
+ByteLength must be exact, too low you lose ending bytes, too high
+and it hangs. There is no way to reliably predict termination for
+arbitrary files so have to specify the length.
+
+FileNumber StartBlock MT2B - load block(s) from magtape
+FileNumber MTBOOT - boots an ABS system file from magtape
+FileNumber MTLOAD - determines what to do from file..
+if system file then boots it, if binary memory data loads
+it back from wherever it was saved from, if anything else
+then directs it into the console to "load" it or input data
+to another program.
+
+FileNumber MTSHOW - display text file from magtape
+"DefName" D2MT - saves definition to magtape, filename=defname
+
+
+New Disk Commands
+-----------------
+
+Virtualized low-level disk support is in place for the 7900 drive
+under simulation and for Bob Shannon's IDE interface. The IDE build
+contains both drivers, !IDE is the last to run so it is default.
+To make the 7900 drivers default RENAME !IDE IDE.
+
+Note! Experimental! IDE drivers not tested yet... 7900 drivers
+might or might not work on real hardware.
+
+Before a 7900 drive can be booted a boot extension program must
+be written to track 0. Load boothpos.out, set S to 0 for removeable
+platter or 1000 (octal) for fixed, bits 0-1 to drive number, and
+start program at 2011 (octal). Should write boot extension then
+halt with code 77. Note... Fixed to slots 16/17! If slots are
+changed then boothpos must be reassembled and rerun to make the
+drive bootable again.
+
+HP-IPL/OS disk commands...
+
+command >IDE - sends raw IDE command, use 100000 >IDE to reset drive
+<IDE - pushes drive status
+blockH blockL SBLA - sets block address
+address W-1K - writes 1K from address to current block (increments)
+address R-1K - reads 1K from current block (increments) to address
+blockH blockL #blocks loadadr runadr LDFB - load/run from block
+DGEN - saves 31 block binary system to block 8
+DBOOT - loads 31 block binary system from block 8
+drive CHDRV - changes drive number (if supported)
+platter CHPL - changes platter, 0 = removeable, 1 = fixed (if supported)
+?DRV - reports current drivers and disk status
+blockH blockL #words DBLK - dumps disk block to screen
+
+------------------------------------
+Terry Newton <wtnewton@...>
+Last modified 7/1/03

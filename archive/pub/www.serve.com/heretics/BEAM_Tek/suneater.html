@@ -1,0 +1,859 @@
+<html>
+<head>
+   <title>BEAM Robotics Tek - The SunEater Series</title>
+   <meta NAME="Author" CONTENT="Brian O. Bush, Steven Bolt">
+   <meta NAME="Description" CONTENT="The BEAM Tek easy-to-build solar engine page">
+   <meta NAME="KeyWords" CONTENT="BEAM Robotics, robotics, robot, solar energy, survival machines">
+
+</head>
+
+
+
+<center>
+<font COLOR="#ee1100"><font SIZE="+2">B E A M - R o b o t i c s - T e k</font></font><br>
+<font size="2">Biology - Electronics - Aesthetics - Mechanics</font>
+
+<p>
+<font size="2">
+<a HREF="main.html">Main</a> |
+<a HREF="FAQ.html">FAQ's</a> |
+<a HREF="defs.html">Definitions</a> |
+<b><a HREF="oscillate.html">Solar engine</a></b> |
+<a HREF="nvnet.html">Nervous Networks</a> |
+<a HREF="advnvnet.html">Advanced Nervous Networks</a> |
+<a HREF="motors.html">Motor drivers</a> |
+<a HREF="miscellaneous.html">Miscellaneous</a> |
+<a HREF="links.html">Links</a>
+</font>
+
+</center>
+<hr size="1">
+
+<blockquote>
+
+<h2>The SunEater Series of Solar Engines</h2>
+
+To learn more about solar engines, please visit the parent page on 
+<a HREF="oscillate.html">Solar Engines</a> in general. 
+However, I highly recommend building these circuits 
+first (SunEater_II, then SunEater_I) because
+of their simplicity in operation and robustness.
+
+<h2>Contents</h2>
+<p>
+
+<ul>
+<li> <a HREF="suneater.html">Introduction</a>
+<li> <a HREF="suneater.html">SunEater I</a>
+<li> <a HREF="suneater.html">SunEater II</a>
+<li> <a HREF="suneater.html">SunEater III</a> - a photovore based on a modified SunEater II
+<li> <a HREF="suneater.html">Abbreviations</a>
+<li> <a HREF="suneater.html">Testing a SunEater</a>
+<li> <a HREF="suneater.html">Comparison</a> with other solar engines
+</ul>
+
+<hr size="1">
+
+<a name="introduction">
+<h3>Introduction</h3>
+
+<a HREF="http://www.xs4all.nl/~sbolt/e-index.html">Steven Bolt</a>, 
+a talented BEAM enthusiast from the Netherlands set out and designed a couple 
+high-efficiency Solar Engines (SE), with the main goals:
+
+<ul> 
+<li> a circuit anyone can build
+<li> that always works well
+<li> no specialized components
+</ul>
+
+With his permission, I compiled the following text from
+Steve's postings to the <a HREF="FAQ.html">BEAM robotics E-mail list</a> and a few things he wrote 
+especially for this page.
+
+If you decide to build &quot;SunEater&quot;, <a href="mailto:sbolt@&#8230;">Steve</a> 
+would appreciate to hear if yours indeed worked right away, 
+and how it compares to your other Solar Engines, 
+if you have any. The best debugging tip is to follow the instructions 
+and use the values of the components as the author has declared. 
+Experiment after you get the circuit to work.
+<p>
+
+<hr size="1">
+<a name="suneater1">
+<h3>SunEater I</h3>
+
+
+<center>
+<img SRC="SunEater_I.gif" WIDTH="564" HEIGHT="489">
+<br><font size="2">SunEater I Circuit</font>
+</center>
+<p>
+<center>
+<img SRC="SunEater_layout.gif" WIDTH="525" HEIGHT="322">
+<br><font size="2">SunEater I Layout</font>
+</center>
+
+<h4>Performance</h4>
+
+The motor is switched on when the 47,000µF cap reaches 2.1V, and
+off when the voltage drops below 1.2V. This gives good economy for
+pager and small recorder motors. About 100mA is available at switch
+on, so even fairly reluctant motors and not quite ultralight `bots
+should move.
+<p>
+The solar panel needs to supply just a few tens of µA to cause an occasional run.
+Put in another way: the prototype has been happily running in
+the window sill from full sun (old recorder motor continuously
+purring) to a little after sunset. It's now occasionally running
+below a 6W PL lamp on my desk.
+
+
+<p>
+<center>
+<img SRC="pinouts.gif" WIDTH="442" HEIGHT="249">
+<br><font size="2">Pinouts of transistors used in SunEater</font>
+</center>
+<p>
+
+
+<h4>A few comments about the circuit</h4>
+
+With a single green LED to determine the switch-on level, the motor
+will start when the 47,000µF cap reaches 2.1V, and stop when the
+voltage drops below 1.2V. This gives good economy for pager and
+small recorder motors. If your motor or other device likes a higher
+voltage to begin with, you may put something in series with the
+green LED.
+<pre>
+   Switch on levels:
+
+   Green LED and a 1N4148 (small silicon diode) in series: 2.4V
+   Green LED and two 1n4148's in series:                   2.7V
+   Green LED and red LED in series:                        3.7V
+</pre>
+The switch-off level remains about 1.2V. 
+<p>
+The following table contains a list of parts you will need for the SunEater_I.
+<p>
+<center>
+<table BORDER="1">
+<tr>
+<td><b>Quantity</b></td>
+<td><b>Reference</b></td>
+<td><center><b>Item</b></center></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">LED</font></i></td>
+<td><i><font SIZE="-1">Regular Green LED</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>2</center></font></b></td>
+<td><i><font SIZE="-1">Q1, Q3</font></i></td>
+<td><i><font SIZE="-1">2N3904 <b>or</b> BC549 NPN transistor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">Q2</font></i></td>
+<td><i><font SIZE="-1">2N3906 <b>or</b> BC559 PNP transistor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">Q4</font></i></td>
+<td><i><font SIZE="-1">2N2907 <b>or</b> BC327-25 <b>or</b> 2N2905 PNP transistor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>3</center></font></b></td>
+<td><i><font SIZE="-1">470K</font></i></td>
+<td><i><font SIZE="-1">470K Ohm resistors</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>3</center></font></b></td>
+<td><i><font SIZE="-1">10K</font></i></td>
+<td><i><font SIZE="-1">10K Ohm resistors</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">100K</font></i></td>
+<td><i><font SIZE="-1">100K Ohm resistors</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">1M</font></i></td>
+<td><i><font SIZE="-1">1 Mega Ohm resistors</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">47N</font></i></td>
+<td><i><font SIZE="-1">47 nanoFarad capacitor</font></i></td>
+</tr>
+
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">47,000 µF</font></i></td>
+<td><i><font SIZE="-1">47,000 µF electrolytic capacitor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">M</font></i></td>
+<td><i><font SIZE="-1">Any sort-of-efficient motor, like a pager</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">Solar Panel</font></i></td>
+<td><i><font SIZE="-1">Solar Panel that generates over 2.1 Volts unloaded</font></i></td>
+</tr>
+</table>
+</center>
+
+<hr size="1">
+<a name="suneater2">
+<h3>SunEater II</h3>
+
+
+The common or garden Solar Engine appears to be difficult to
+repeat. The circuit and the builder may both be to blame.
+Other, better performing Solar Engines have been based on difficult
+to obtain and none too cheap parts. To avoid all these problems
+<a href="mailto:sbolt@&#8230;">Steve</a> aimed at: easy to build; cheap, common parts; good
+performance. SunEater_I achieved that, I think. SunEater_II does
+much better!
+<p>
+Comparing the circuit diagram (and PCB layout) below to Solar
+Engines in general:
+<p>
+1) SunEater_II may look complex, but at 15 the parts count isn't bad
+   and the price is right - the 74HC00 at about $0.4 being the most
+   expensive bit. Actually, it's about as cheap to build as SunEater.
+<p>
+2) The performance is very good; SunEater_II will run in 1/3 the
+   light that SunEater needs, and is about twice as 'active'.
+   (And SunEater isn't at all bad :) 
+<p>
+3) SunEater_II is probably even more reliable and easier to build
+   than SunEater. Use the specified parts and the circuit will
+   work, with that one adjustable resistor in <b><i>any</i></b> position. It's
+   there just to get the most out of your motor or `bot. Things
+   will move regardless of adjustment.
+<p>
+4) This concept is not limited to being a common or garden solar
+   Engine. It can be the core of a CMOS-brained bot, which keeps
+   'thinking' in light (almost darkness) that is not sufficient for
+   the motor to run. The output of N1 will signal the energy
+   condition to that brain: a '1' meaning not enough, a '0'
+   indicating plenty for the motor. But the brain may or may not
+   choose to fire the motor, depending on other conditions.
+<p>
+
+<center>
+<img SRC="SunEater_II.gif" WIDTH="692" HEIGHT="917">
+<br><font size="2">SunEater II Circuit and Layout</font>
+</center>
+
+<h4>And now a few words about the circuit</h4>
+<p>
+Solar Engines are fairly difficult to design, mainly because the
+voltage over the storage cap rises <b><i>slowly</i></b>. The voltage-conscious
+part of the circuit typically spends a lot of time hesitating
+between yes and no. That is a bad condition, because it makes the
+semiconductors (ordinary or CMOS) leak current. Circuits are
+efficient when outputs are either high or low, with fast switching
+in between. Put them at the high/low edge, and things go badly.
+<p>
+SunEater_II tackles this problem head-on. No matter how long the
+in-between condition, the circuit spends at most 0.5% of its time
+looking at it. Let's see how it works.
+<p>
+The inverters N1 and N2 (CMOS NAND-gates used as inverters)
+together form a schmitt-trigger, which checks the voltage over the
+storage caps as presented by the diode (3 x 1n4148) and resistor
+(500K pot plus 100K) junction. Ordinarily, this would result in a
+slowly rising current used by the circuit itself - not going into
+the storage cap - as the trigger point is approached. here, that
+rise is almost completely avoided by 'sampling' the voltage, rather
+than measuring it continuously. N3 and N4 together form a pulse
+generator, which supplies about 5 pulses a second, each of them
+about 1/1000 of a second wide. Only during a pulse, does the
+schmitt-trigger look at the voltage over the storage cap.
+<p>
+When the stored voltage reaches the required value, the
+schmitt-trigger fires: N1's output becomes '0', thereby stopping
+the pulse generator in an output-high condition, and making Q1 and
+Q2 conduct, thus running the motor. When the voltage drops about
+0.7 to 0.9 volts, N1's output returns to '1', the motor stops and
+the pulse generator continues.
+<p>
+The entire 74HC00 with pulse generator running consumes only about 
+10µA, considerably less than the current consumed by most Solar
+Engines when approaching their trigger point. For this reason, very
+little light is needed to run at all. In darkness, If I aim the
+beam of a 3-penlite flashlight at SunEater_II (from more than a
+meter distance) it runs briskly. For the minimum amount of energy,
+we're talking less than candlelight.
+<p>
+A more important advantage of the sampling approach is the freedom
+we gain to design the trigger. It doesn't need to be overly
+sensitive. The switch-on and switch-off levels can be selected as
+needed (but please build your SunEater_II using the values in the
+diagram before trying anything else).
+<p>
+Note that N1's output need not be directly connected to a motor
+driver. By careful design, it is entirely possible to have a fairly
+large number of CMOS logic functions consume only a few tens of
+micro-amps; a 'brain' can be designed, which takes the N1 output as
+one of its criteria for firing any one of several motors.
+While 74HC logic is specified to function at Vcc between 2 and 6V,
+the chips actually do quite well at much lower voltages. Even the
+lowest switch-off level of SunEater_II (1.6V) leaves a high enough
+voltage for your robot's 'brain' to keep on thinking...
+<p>
+The following table contains a list of parts you will need for the SunEater_II.
+<p>
+<center>
+<table BORDER="1">
+<tr>
+<td><b>Quantity</b></td>
+<td><b>Reference</b></td>
+<td><center><b>Item</b></center></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>4</center></font></b></td>
+<td><i><font SIZE="-1">1N4148</font></i></td>
+<td><i><font SIZE="-1">1N4148 small signal diodes</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">74HC00</font></i></td>
+<td><i><font SIZE="-1">74HC00 (NAND gates) CMOS integrated circuit</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">Q1</font></i></td>
+<td><i><font SIZE="-1">2N3906 <b>or</b> BC559 PNP transistor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">Q2</font></i></td>
+<td><i><font SIZE="-1">2N2222 <b>or</b> 2N2219 <b>or</b> BC337-25 NPN transistor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>2</center></font></b></td>
+<td><i><font SIZE="-1">2M2</font></i></td>
+<td><i><font SIZE="-1">2.2 Mega Ohm resistors</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">500K</font></i></td>
+<td><i><font SIZE="-1">500K Ohm variable resistor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">220K</font></i></td>
+<td><i><font SIZE="-1">220K Ohm resistor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">100K</font></i></td>
+<td><i><font SIZE="-1">100K Ohm resistor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">47K</font></i></td>
+<td><i><font SIZE="-1">47K Ohm resistors</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">1K</font></i></td>
+<td><i><font SIZE="-1">1K Ohm resistor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">100N</font></i></td>
+<td><i><font SIZE="-1">100 nanoFarad capacitor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">10,000 µF</font></i></td>
+<td><i><font SIZE="-1">10,000 µF electrolytic capacitor</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">M</font></i></td>
+<td><i><font SIZE="-1">Any sort-of-efficient motor, like a pager</font></i></td>
+</tr>
+
+<tr>
+<td><b><font SIZE="-1"><center>1</center></font></b></td>
+<td><i><font SIZE="-1">Solar Panel</font></i></td>
+<td><i><font SIZE="-1">Solar Panel that generates over 3.0 Volts unloaded</font></i></td>
+</tr>
+</table>
+</center>
+
+
+<h4>Note on the Capacitor Used</h4>
+
+Why does SunEater_II use a storage capacitor of 10,000µF, and not
+47,000µF like the first SunEater? The reason is that 
+I have no 'Super Cap', or 'Gold Cap' or some
+such with a sufficiently low internal resistance to avoid a sudden
+voltage drop when Q2 switches power to a common pager or small
+recorder motor. Such a voltage drop would cause SunEater_II to
+immediately switch off - and try again, 5 times a second, without
+the motor turning as much as one degree.
+<p>
+A capacitor with low internal resistance is always best and in this
+particular case essential. There are nice 10000µF caps with a 10V
+rating, 4cm long, 2cm diameter; not expensive and very good for
+SE purposes. An alternative would be two 4700µF caps in parallel.
+<p>
+If your application needs larger storage, you might consider using
+a really efficient motor. The ones I use on 
+<a HREF="http://www.xs4all.nl/~sbolt/e-spider.html">Spider</a> run perfectly on
+a large Super Cap, because the motor's internal resistance is
+high, even when starting up. If you need to combine a Super Cap
+with a not so good motor, you might be best off with the first
+SunEater - it doesn't mind if the voltage drops a bit, mainly
+because its switch-off level is only 50% of switch-on.
+Of course you might lower SunEater_II's switch-off level, but I
+don't recommend that. 
+
+
+<h4>Note on changes made to SunEater_II</h4>
+<i>Apr 17, 1998</i>
+<p>
+Steve (the designer) wanted to make sure a full starting kick to the motor
+even with bad transistors was available, thus assigned Q1 a 10K base resistor. 
+However, this will oversaturate good transistors. Steve hasn't found any
+transistors of the specified types which are bad enough to require
+such a low value.
+<p>
+This means you should see a worthwile gain in duration of the motor
+run if you use up to 47K instead. (It won't run more often, just a
+little longer when it runs.)
+<p>
+Note: This is <b>not</b> true for the 4-transistor SunEater_I, which had
+to be a much tighter design. Here Q3/Q4 won't oversaturate with the
+base resistor shown above.
+
+<hr size="1">
+
+<a name="suneater3">
+
+<h3>SunEater III</h3>
+
+<center>
+<img SRC="SunEater_III_side.jpg" ALT="Side view of SunEater_III" WIDTH="600" HEIGHT="395">
+</center>
+
+<p> This photovore is based on SunEater_II and uses 74HC logic to do all his &quot;thinking.&quot; 
+Two prototypes were built. The first one has motors which are very similar to those 
+found in cheap servos. Number two is equipped with motors found in micro-cassette 
+recorders. After adjusting the pots, they had almost exactly the same performance:</p>
+
+
+<h4>Performance</h4>
+<p> With the morning sun less than 30 degrees above the horizon, 
+its horizontal BP243318 (24x33mm 5-cell panel) supplies enough 
+power for one 'step' of about 1cm per second. When the sun gets 
+higher, both prototypes achieve well over 1cm/s, which seems 
+pretty good given their weight (78 and 98 grams), and the small 
+size of the solar panel.
+<p>
+
+Even in full sunlight, it keeps 
+looking for something better while trying to avoid shadow 
+patches. And SunEater_III truly backs away from obstacles 
+(without reversing motors) like my clock-powered photovores 
+do. This <a HREF="http://www.xs4all.nl/~sbolt/e-fotovoor_beweging.html">page</a> 
+explains how. </p> <p> In low ambient light conditions, you 
+still get the occasional step, as the thinking part uses only 
+about 20uA or less. Very little current when compared with, 
+for instance, the typical self discharge of a 0.047F 'Super Cap', 
+which is something like 70uA (larger Super Caps will usually 
+discharge even faster, so it's rather fortunate that SunEater_III 
+needs an ordinary 4700uF storage cap). Thanks to the 
+'mechanical memory' - SunEater_III keeps a feeler in contact with an 
+obstacle during evasive action - the motion remains deliberate, 
+even if the voltage drops to zero between steps.</p>
+
+<h4>Circuit</h4>
+
+<center> 
+<img SRC="SunEater_III_schematic.gif" WIDTH="721" HEIGHT="570"> <br>
+<font size="2">SunEater III Circuit</font> </center>
+
+<p> In the schematic above you see a SunEater_II pulse 
+generator (built around NAND gates N3 and N4) and voltage 
+monitor (N1/2). As long as the voltage over the storage cap 
+(4700uF) is lower than the switch-on trigger level, the 
+pulse generator runs, which means that the voltage monitor 
+'samples' the voltage about 5 times a second, each time for 
+about 1 millisecond. This prevents the rather high current 
+consumption normally associated with having almost any 
+trigger device hesitate between yes and no for a long time.<br> 
+
+When the solar panel has charged the storage cap to the required 
+level, N1's output becomes low (about 0V), forcing N3's output 
+to remain high. This means that the schmitt-trigger is now 
+continuously monitoring the stored voltage. It's output will 
+therefore keep one of the motors running until the voltage drops 
+below the switch-off trigger level. Without the feedback from N1 
+to N3, the motor would be running only for the duration of a 
+sample pulse.
+<p>
+
+Which motor actually runs is determined by the 
+schmitt-trigger built around the NOR gates N5 and N6. They take 
+their input from the 'eyes' (the two BPW41 photo diodes) and the 
+feelers. Note that the bias current for the eyes is also switched 
+by the pulse generator, which makes it possible to use a small 
+bias resistor (2K7) for good performance in full sunlight, without 
+suffering excessive current consumption.
+<p>
+
+<center>
+<img SRC="SunEater_III_bottom.jpg" ALT="Bottom view of SunEater_III" WIDTH="569" HEIGHT="487">
+</center>
+
+<p> NOTE: both types 
+of motor have a preferred direction of rotation; their connections 
+are marked + an -. But the servo-type motors ran clockwise, while 
+the recorder motors were found to run counter-clockwise. Wiring 
+your motors up correctly may take a bit of trial and error.</p>
+
+<h4>PCB layout</h4>
+
+<center> <img SRC="SunEater_III_pcbLayout.gif" WIDTH="507" HEIGHT="346"> <br>
+<font size="2">SunEater III PCB layout</font> </center>
+
+<p> Above you see the layout and where the components are supposed 
+to be. Note that the 74HC00 and 74HC02 each contain four gates, 
+but do not have the same pinout. They are facing away from each other, 
+with pin 1 (marked in some way on the case) closest to the nearest motor. 
+For the BPW41's, the distance between the case and the PCB should be more 
+than 5mm, so you can make them face 45 degrees down; that makes SunEater_III 
+avoid shadow patches as well as look for better light further away. The 
+storage cap hangs below the PCB (as can be seen on the photos). Its 
+connections are marked 'elco+' and 'elco-'.
+<p>
+
+Note that you may well need to make the cut-outs for the motors fit your particular 
+size. 
+<p>
+
+<center>
+<img SRC="SunEater_III_front.jpg" ALT="Front view of SunEater_III" WIDTH="721" HEIGHT="447">
+</center>
+
+<p>
+Below, the layout is shown in black without the components. 
+Shift-click on the picture to download a version in Postscript, and print 
+that on transparent paper using Ghostscript and a laser printer (or a laser 
+printer with built-in Postscript interpreter). The result will be a 
+correctly scaled layout in high resolution, ready for transfer on UV-light 
+sensitive PCB material. Make sure that 'Pitronics' comes out readable, 
+otherwise you get the mirror image of what you need.</p>
+
+<center> 
+<a HREF="SunEater_III_pcbPS.zip"><img SRC="SunEater_III_pcbFilm.gif" alt="SunEater III PCB" border="0" WIDTH="527" HEIGHT="309"></a> 
+<br>
+<font size="2">SunEater III PCB film (click on the image to download the zipped Postscript file)</font> 
+</center>
+
+<h4>Adjustment</h4>
+
+<p> Compared to SunEater_II, a second 500K pot has appeared 
+in the voltage trigger. This makes the circuit very easy to 
+optimize for any reasonable type of motor (begin your 
+experiments with both pots centered). The Switch-on level 
+is adjusted using the pot connected to the 100K resistor. 
+The other pot adjusts the hysteresis (distance in volts between 
+switch-off and switch-on) of the schmitt-trigger built around 
+N1/2. What values you need are determined to some extend by the 
+mechanical nature of your motors. Recorder types have a fairly 
+large diameter, which gives the rotor considerable inertia when 
+compared to for instance a pager motor.
+<p>
+
+High inertia means a current pulse needs to be relatively long to get the motor going. 
+On the other hand, a large diameter also tends to give good 
+torque at low rpm. In practice, the recorder motors worked best 
+with a slightly lower switch-on level and a larger difference 
+between switch-on and switch-off, when compared with the servo 
+type motors (which have a much smaller diameter). If necessary, 
+you can short one of the three 1N4148 diodes in the chain to get 
+a lower adjustment range.
+<p>
+
+In general, Switch-on should be 
+set at a voltage where the motor accelerates well. A higher voltage 
+wastes energy - the 'step' will be shorter and the recharge time 
+longer. Switch-off should occur when the motor is still just doing 
+useful work. Such switching levels make the SunEater_III react 
+properly when a feeler touches an obstacle, and give it sufficient 
+push to handle terrain somewhat more difficult than a smooth 
+tabletop. The prototypes handle a fairly steep incline and the 
+rather substantial joints between my floor tiles.
+<p>
+
+The BPW41 'eyes' were balanced by covering part of the front of one of 
+them with a bit of black tape.</p>
+
+<h4>Mechanics</h4>
+
+<p> The shafts of the motors rest on little rubber-tyred aircraft 
+wheels. That provides the required ground clearance, while keeping 
+torque and speed as in 'direct drive'. The recorder motor shafts 
+were made a bit thicker and longer with a piece of pvc isolation 
+stripped from mains wiring. The very simple construction can be 
+seen in the diagram below:</p>
+
+<center> <img SRC="S_IIIchassis.gif" WIDTH="723" HEIGHT="503"> <br>
+<font size="2">SunEater II Chassis</font> </center>
+
+<p> After careful shaping of the cut-outs, 
+the motors of the prototypes were glued in place using 
+epoxy. As to the weels and supports:<br> For the 
+prototypes I used 1mm steel wire. The bits of brass 
+tube had an outside diameter of 2mm and and measured 1.2mm 
+inside. You can find such tube and wire in a modelling shop, 
+or even in a hardware store. Cut the pipe by rolling it below 
+a Stanley knife (thus emulating a pipe cutter). After bending 
+the wire, the pipe should be clamped to the pcb in the correct 
+position, and soldered with your iron set to about 400 degrees 
+Celsius (normal temperature for soldering electronic components 
+is about 360 degrees). If you don't have a miniature clamp, you 
+might use a suitable pair of tongs with a rubber band around the 
+handles to keep them closed.<br> Because the aircraft wheels had 
+a rather wide plastic hole for the shaft, I drilled them to size 
+and pushed in bits of brass pipe by way of barings. The wheels are 
+held on their shafts with bits of pvc isolation stripped from wire.<br> 
+
+When SunEater_III stands on its wheels, only one of the supports should 
+(lightly) touch the ground; the other should have some 5mm of float.<br> 
+The feelers were made of 0.3mm steel wire. You can shape the curve by 
+drawing the wire across an edge. The springs were found in old recorder 
+motors, where they served as brushes. Of course you can wind integral 
+springs, but soldering a separate spring and feeler together is easier. 
+The contact is plain, tinned wire.<br> The solar panel is held in place using 
+a piece of black foam and double-sided tape.<p> 
+
+<center>
+<img SRC="SunEater_III.jpg" ALT="SunEater_III" WIDTH="721" HEIGHT="343">
+</center>
+
+<p> 
+I hope that the above 
+information is sufficient for you to build your own Suneater_III. If not, 
+you can ask <a HREF="MAILTO:sbolt@&#8230;">me</a> specific questions. 
+Enjoy!</p>
+
+
+<hr size="1">
+
+<a name="abbreviations">
+<h3>Abbreviations</h3>
+
+
+For those of you asking &quot;What is a 100N capacitor?&quot;, well here is some 
+abbreviations defined.
+The 'N' stands for 'nF' or nano-farad. In the same fashion, a 'P'
+would mean 'pF', or pico-farad.
+<p>
+While the range of letters one might use is longer, you'll mostly
+encounter:
+<blockquote>
+<pre>
+P  (pico)   10 to the -12
+N  (nano)   10 to the -9
+µF (micro)  10 to the -6
+mF (milli)  10 to the -3
+</pre>
+</blockquote>
+
+Continuing for resistors:
+<blockquote>
+<pre>
+E (ohms)
+K (kilo)    10 to the 3
+M (mega)    10 to the 6
+</pre>
+</blockquote>
+
+When appropriate, the letters can take the place of a decimal
+point. '2M2' means 2.2 mega-ohms, 2200000 ohms. Note that on 
+any real capacitor, you are unlikely to read something
+as straightforward as '100N' or even '100nF'. For reasons obscure
+to me, it might be '100nS', or, somewhat less obscure, '104'
+(meaning 10 with 4 zeroes behind).
+
+
+
+<a name="testing">
+<h3>Testing a SunEater</h3>
+
+When your SunEater is finished, you want to test it. If a real
+solar panel is not available, or if you want to simulate different
+panels, you can use a couple of batteries or a power supply. Always
+put a resistor in series like this:<br>
+
+<center>
+<img SRC="SEtest.gif" WIDTH="276" HEIGHT="114">
+</center>
+
+The series resistor not only allows the SE to do its thing as if
+powered by a solar panel, but also limits the current to a safe
+value if you made an error.
+The resistor value can be calculated by subtracting SunEater's
+expected trigger voltage from the 5V indicated above, and
+dividing the result by the current you want to feed at the
+trigger point - which is where an ordinary Solar Engine wants most
+current. For example, a small solar panel might supply about 5mA
+in good sunlight. If the expected trigger voltage is 2.1V, we get:
+<p>
+<center>
+   (5 - 2.1) / 0.005 = 580 ohms
+</center>
+<p>
+Which becomes 560 ohms in the usual range of available values (the
+E12 range). 
+<p>
+Now let's check some real performance figures.
+<p>
+In bad light - it is early morning here, with a solid
+overcast - the tiny 24 * 33 mm solar panel connected to my
+SunEater_II supplies 320µA at the 2.6V switch-on trigger voltage.
+We simulate that with a resistor:
+<p>
+<center>
+   (5 - 2.6) / 0,00032 = 7500 ohms
+</center>
+<p>
+Taking 8200 (8K2) from the E12 range. Of course, if we look at
+Solar Engine performance, we are interested in time rather than
+current. With a 10000µF storage cap, what charge time can we
+expect? The formula is:
+<p>
+<center>
+   t = -R * C * ln(1 - vC/V)
+</center>
+<p>
+In this case:
+<p>
+<center>
+   t = -8200 * 0.01 * ln(1 - 2.6/5) = 60 seconds
+</center>
+<p>
+Counting from zero volts. More interesting is the time it takes to
+charge from SunEater_II's switch-off level (1.7V) to the switch-on
+trigger voltage. So we also calculate:
+<p>
+<center>
+   t = -8200 * 0.01 * ln(1 - 1.7/5) = 34 seconds
+</center>
+<p>
+The time from switch-off to switch-on then becomes 60 - 34 = 26
+seconds. Which is exactly what I just clocked. So at this light
+level, SunEater_II's own current consumption does not detract
+appreciably from the solar panel performance. In fact, using a very
+good current meter I can see that the circuit runs on less than
+14µA.
+<p>
+The 4-transistor SunEater is a very different animal. For much of
+the charge period, the circuit consumes no current at all. But as
+it nears the switch-on trigger level, Q1 and Q2 start leaking a
+little current. In the end, the prototype circuit (using BC-type
+transistors) needs 55µA to get 'over the hump'.
+So in average or even fairly bad light levels, SunEater wastes <i>on
+average</i> as little or even less current that SunEater_II. But
+in really low light levels, SunEater_II clearly wins. 
+<p>
+More important is the difference between the switch-on and switch-off
+trigger levels. A Solar Engine must switch on the motor when there is sufficient
+energy to give the attached device (`bot) a useful push. And it
+must switch off when the voltage drops to the point where the
+motor doesn't deliver mechanical power anymore, but merely wastes
+energy that must be recharged during the next cycle.
+<p>
+The 4-transistor SunEater needs a good motor to be useful, because
+its switch-off level is rather low. SunEater_II not only has an
+adjustable switch-on level, but the difference between switch-on
+and switch-off is always less than 1V. It makes better use of even
+not so good motors. And it always leaves a voltage higher than
+1.6V - enough to keep a cmos 'brain' (based on 74HC-type chips)
+running between power bursts. On the down side, it needs a storage
+cap with a very low internal resistance, as is pointed out
+elsewhere on this page.
+
+<a name="comparison">
+<h4>Comparison with other solar engines</h4>
+
+
+The <a HREF="http://www.xs4all.nl/~sbolt/e-lezersbijdrage.html">Micro Power
+Solar Engine</a> by Ken Huntington in comparison to the SunEaters.
+<p>
+<blockquote>
+   This design has a variable resistor which must be adjusted to
+   assure reliable operation, making it slightly more difficult to
+   build than the SunEaters. But with a maximum current consumption
+   of about 12µA at trigger point, it is still the champ of the
+   4-transistor designs!
+   
+   When SunEater_II is tested at the same switch-on level (2.4V),
+   it also consumes about 12µA. So at the lowest usable light levels,
+   these two Solar Engines waste about the same minuscule amount of
+   energy. SunEater_II has better overall performance due to its
+   nicer and easily adjustable trigger levels.
+</blockquote>
+
+<hr size="1">
+
+
+
+<font size="2">
+this page was assembled with <a HREF="http://www.xs4all.nl/~sbolt/e-index.html">Steven Bolt's</a> permission<br>
+edited and complied by  
+<a HREF="http://people.ne.mediaone.net/bushbo/">Brian O. Bush</a> / 
+<a HREF="mailto:bushbo@&#8230;">bushbo@&#8230;</a> <br>
+<b>Updated: June 12th, 1998</b></font> <br>
+<p>
+
+</blockquote>
+
+</body>
+</html>et">bushbo@&#8230;</a> <br>
+<b>Updated: June 12th, 1998</b></font> <br>
+<p>
+
+</blockquote>
+
+</body>
+</html>
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

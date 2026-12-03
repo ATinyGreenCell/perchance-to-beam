@@ -1,0 +1,136 @@
+<html>
+<HEAD>
+<title>Spot: MiCE modifications</title>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<table width="100%" border="0">
+  <tr bgcolor="#000099"> 
+    <td colspan="8" height="34"> 
+      <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3"> 
+        Spot: MiCE Modifications</font></h2>
+    </td>
+  </tr>
+</table>
+<center>
+  <br>
+  <br>
+</center>
+<p><img src="fmiceschem.gif" width="1785" height="1305"><FONT SIZE="+1"><BR>
+  </FONT></p>
+<FONT SIZE="+1"><HR></FONT>
+<p><FONT SIZE="+1"> After much studying and an exam, I'm right back into the development 
+  of Spot. Since the mechanical side of the hardware is just about finished, it's 
+  time to start looking at the processor that I'm using.</FONT></p>
+<p><FONT SIZE="+1">Above is the schematic for the MiCE board. After </FONT><font size="+1">a 
+  lot of tracing out the circuits, thinking about how the architecture works, 
+  and having &quot;ze biig thiiink&quot;, I found that the MiCE board only uses 
+  half of the available on-board memory! You can see evidence of this by looking 
+  at jumper JP3 - &quot;Upper 16k RAM select&quot;. This is crazy! Why have 32k 
+  of RAM and only use 16k of it? Remember that the program loads into the bottom 
+  part of RAM anyway, so if we figure out how to use the rest of the RAM then 
+  we've more than doubled our available storage space.</font></p>
+<p><font size="+1">Addressing this part of RAM is easy - just tie A14 on the RAM 
+  chip to MA15. This way when the address is below 7FFF, the lower part of RAM 
+  will be used, but when the address is above 8000 then the upper portion of RAM 
+  will be used.</font></p>
+<p><font size="+1">The difficult part here is getting the enable pin on the RAM 
+  to behave correctly. We need to enable it when the address is between 4000 and 
+  BFFF. A simple solution would be to use an XOR gate on address lines MA14 and 
+  MA15 - but we don't have any XOR gates on the MiCE board. So I had to compromise. 
+  I enable the RAM whenever the ROM isn't selected. This means that address C000 
+  to FFFF is mapped to the same area of RAM as 8000 to BFFF. This isn't a major 
+  problem at all - just don't use those high addresses! This solution requires 
+  just two wires to be soldered to two of the address select chips, and you need 
+  to bend three pins so that they don't touch the socket. I think that's a small 
+  price to pay for doubling the memory.</font></p>
+<p><font size="+1">To make this modification to your MiCE board, bend pins 5 and 
+  6 of the 74LS01 slightly so that they don't make contact with the chip holder. 
+  Solder a single wire to the tops of both pins so that they are joined. Solder 
+  the other end to pin 6 of the 74LS32. This pin (6 on the LS32) stays in its 
+  socket.<br>
+  You also need to bend pin 2 on the 74LS32 so that it slips down outside the 
+  socket, and solder a wire to that pin. Solder the other end of the wire to pin 
+  7 on the 74LS32.</font></p>
+<p><font size="+1">Now test your modification by writing and reading to address 
+  8000 inside ACME. You should be able to read and write to this address no problems.</font></p>
+<table width="75%" border="1">
+  <tr> 
+    <td width="41%"><b>Bend these pins outside the socket</b></td>
+    <td width="59%"><b>Connect</b></td>
+  </tr>
+  <tr> 
+    <td width="41%">Pins 5&amp;6 on the 74LS01</td>
+    <td width="59%">Pins 5&amp;6 on the 74LS01 to pin 6 on the 74LS32</td>
+  </tr>
+  <tr> 
+    <td width="41%">Pin 2 on the 74LS32</td>
+    <td width="59%">Pins 2 to 7 on the 74LS32</td>
+  </tr>
+  <tr>
+    <td width="41%">&nbsp;</td>
+    <td width="59%">Pin 1 of JP3 to pin 1 on J5</td>
+  </tr>
+</table>
+<p><font size="+1">Image recognition is notorious for chewing up memory, so I 
+  need every bit I can get. Doubling the available memory is an godsend for me 
+  - 16k of memory would really be stretching my algorithm thinly, but 32k is a 
+  lot nicer. This means that the MiCE board is using up 3/4 of the addressable 
+  space - much better than using half the addressable space and leaving 16k of 
+  memory sitting there doing nothing.</font></p>
+<p><FONT SIZE="+1"><BR>
+  <A HREF="index.html"><IMG BORDER="0" SRC="../fred/back.gif">Back to index</A> 
+  </FONT></p>
+<FONT SIZE="+1"> 
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" height="17" valign="middle"><font color="#CCFFFF" face="Arial, Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" height="17" valign="middle">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- Electronics ----
+          <option value="/~ben/pitchman">Pitchman
+          <option value="/~ben/macavrpa">MacAVRpa
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td height="17" valign="middle"> 
+      <h2><font color="#CCFFFF" size="4">Ben Hitchcock's Robot Farm </font></h2>
+    </td>
+      <td height="17" valign="middle"> <font color="#00FFFF">Last modified <!-- #BeginDate format:Am1 -->October 12, 2002<!-- #EndDate --> </font> </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+ 
+</font></body>
+</html>

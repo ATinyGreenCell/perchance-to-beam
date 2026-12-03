@@ -1,0 +1,257 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><!-- InstanceBegin template="/Templates/Template01.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<!-- InstanceBeginEditable name="doctitle" --> 
+<title>Mobots : Speedo Part 1</title>
+<!-- InstanceEndEditable --> 
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<!-- InstanceBeginEditable name="head" --> <!-- InstanceEndEditable --> 
+<link href="editregion.css" rel="stylesheet" type="text/css">
+<link href="editregion.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+<!--
+@import url("editregion.css");
+.style16 {font-family: "Courier New", Courier, monospace}
+.style17 {
+	color: #333333;
+	font-size: 2.5cm;
+}
+.style18 {font-family: "Courier New", Courier, monospace; color: #333333; }
+a:link {
+	color: #FF0000;
+	text-decoration: none;
+}
+a:visited {
+	color: #999999;
+	text-decoration: none;
+}
+a:hover {
+	color: #333333;
+	text-decoration: underline;
+}
+a:active {
+	color: #999999;
+	text-decoration: none;
+}
+body,td,th {
+	color: #000000;
+}
+-->
+</style>
+</head>
+
+<body bgcolor="#FFFFFF">
+<div align="center">
+  <table width="805" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+      <td bgcolor="#FFFFFF"> <p align="left" class="style16"><span class="style17">MOBOTS</span><br>
+      Taking over the world, one robot at a time.</p>
+        <table width="100%" border="0" align="center" cellpadding="1" cellspacing="1" bgcolor="#000000">
+          <tr bgcolor="#FFFFFF"> 
+            <td width="10%"> <div align="center" class="style18"><font size="2"><a href="/index.html">Home</a></font></div></td>
+            <td width="11%"> <div align="center" class="style18"><font size="2"><a href="/robots.html">Robots</a></font></div></td>
+            <td width="14%"> <div align="center" class="style18"><font size="2"><a href="/projects.html">Projects</a></font></div></td>
+            <td width="12%"> <div align="center" class="style18"><font size="2"><a href="/articles.html">Articles</a></font></div></td>
+            <td width="15%"> <div align="center" class="style18"><font size="2"><a href="/gallery.html">Gallery</a></font></div></td>
+            <td width="14%"> <div align="center" class="style18"><font size="2"><a href="/me.html">About 
+            Me</a></font></div></td>
+            <td width="10%"><div align="center" class="style18"><font size="2"><a href="/links.html">Links</a></font></div></td>
+          </tr>
+        </table>
+        <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+          <tr>
+            <td width="1">&nbsp;</td>
+          </tr>
+        </table>
+        <table width="800" border="0" align="center" cellpadding="0" cellspacing="0">
+          <tr> 
+            <td height="72">
+<div align="center"><!-- InstanceBeginEditable name="EditRegion1" --> 
+                <p align="justify" class="style16"><font color="#333333" size="4"><strong>SPEEDO 
+                  Part I:</strong></font><font color="#333333" size="2"><strong><br>
+                  </strong><a href="/index.html">home</a>&gt;<a href="projects.html">projects</a>&gt;speedo 
+                  part 1</font></p>
+                <p align="left" class="style16"><font color="#000000" size="2">I 
+                  recently completed a cycling expedition in Leh-Ladhak through 
+                  the <a href="http://www.yhaindia.org" target="_blank">YHAI</a> 
+                  camp. But wait, this post is not about the expedition. You can 
+                  find the Flickr set<a href="http://flickr.com/photos/mohitbhoite/sets/72157607361763560/" target="_blank"> 
+                  here.</a></font></p>
+                <p align="left" class="style16"><font color="#000000" size="2">I 
+                  hadn&#8217;t cycled for years and wanted to cycle again. But 
+                  suddenly heading for a high altitude (11500 feet) 240Km+ adventure 
+                  could have proved disastrous. The expedition was a perfect opportunity 
+                  to invest in a new cycle and reignite the lost passion. So a 
+                  month prior to the trip, I bought myself a Suncross mountain 
+                  bike and began practicing. It soon occurred to me that a speedo/odometer 
+                  could prove very handy. I simply couldn&#8217;t resist the temptation 
+                  of building one myself than to invest in an off-the-shelf solution. 
+                  But the month kept me busy in other things and the speedo project 
+                  could never see the light of day.</font></p>
+                <p align="left" class="style16"><font color="#000000" size="2">So 
+                  on my return, I took up the project and managed to make some 
+                  significant headway. The plan is to use a magnet-reed switch 
+                  pair to detect wheel revolutions, graphics LCD for displaying 
+                  the information and a PIC uC to do all the processing. I narrowed 
+                  down on the Nokia 3310 LCD (it&#8217;s easy to find/use, light 
+                  weight, cheap and there&#8217;s plenty on info available on 
+                  the web). For the uC, I chose the PIC18F452, 28pin microcontroller 
+                  (I had sampled many of them a while ago and were laying unused). 
+                  Although, economically, I think Atmega8 is a better option here.</font></p>
+                <p align="left" class="style16"><font color="#000000" size="2">Heres 
+                  the setup I plan to use in the final design:</font></p>
+                <p align="center" class="style16"><img src="images/projects/speedo/speedo%20setup.jpg" width="500" height="425"></p>
+                <p align="left" class="style16"><font color="#000000" size="2">Note 
+                  that the LCD can only be powered by voltages from 2V to 3.3V. 
+                  Since the PIC can easily work from a 3V source, I plan to use 
+                  2xAAA cells. There is no inbuilt backlight on the Nokia LCD, 
+                  hence LED1 &#8211;LED4 are used for backlight and would also 
+                  serve well during debugging.</font></p>
+                <p align="left" class="style16"><font color="#000000" size="2">The 
+                  Nokia LCD is controlled via the SPI port. Till now I have managed 
+                  to build a decent library for it which can display characters 
+                  in normal/big fonts, display images and do the usual routines 
+                  like clearing, inverting, etc. I wanted to try out this LCD 
+                  for a long time and initially thought it might be difficult 
+                  to hack. But that&#8217;s certainly not the case. The control 
+                  is pretty straight forward once you have the SPI setup correctly. 
+                  I&#8217;ll write about the interface in-depth some time soon.</font></p>
+                <p align="left" class="style16"><font color="#000000" size="2">Heres 
+                  a schematic of the basic setup currently in place:<br>
+                  <img src="images/projects/speedo/simple%20circuit.png" width="915" height="668"></font></p>
+                <p align="center" class="style16"><img src="images/projects/speedo/setup.jpg" width="800" height="600"></p>
+                <p align="left" class="style16"><font color="#000000" size="2">I 
+                  wrote a small script in <a href="http://www.python.org/" target="_blank">Python</a> that converts the bitmap (.bmp) images into nicely laid out 
+                  HEX numbers. I later simply copy-paste it into an array and 
+                  I&#8217;m good to go! The script makes use of the<a href="http://www.pythonware.com/products/pil/" target="_blank"> 
+                  Python Imaging Library (PIL)</a> for reading the images.<br>
+                  The images can be designed in any photopaint application. They 
+                  have to be 1-bit black/white with a size of 84x48 pixels.</font></p>
+                <div align="left" class="style16"> 
+                  <p align="left"><font color="#000000" size="2">Heres 
+                    the script:</font></p>
+                  <pre align="left"><font color="#FF6600" size="2">import</font><font color="#000000" size="2"> Image
+im = Image.open(<font color="#00CC00">&quot;sample.bmp&quot;</font>)
+x = 0
+y = 0
+z = 0
+numL = 0
+numH = 0
+conv = [1,2,4,8]
+<font color="#FF6600">while</font> z&lt;=5:
+        x = 0
+        <font color="#FF6600">while</font> x&lt;=83:
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = 0 
+                <font color="#FF6600">while</font> y&lt;=3:
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value = im.getpixel((x,y+(z*8)))
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       <font color="#FF6600">if</font> value==0: numL = (numL | conv[y])
+                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y += 1
+                <font color="#FF6600">while</font> y&lt;=7:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                   value = im.getpixel((x,y+(z*8)))
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                   <font color="#FF6600">if</font> value==0: numH = (numH | conv[y-4])
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y += 1 
+                <font color="#FF6600">print</font> <font color="#00CC00">&quot;0x&quot;</font>+(<font color="#00CC00">'%x'</font> %numH) + (<font color="#00CC00">'%x'</font> %numL)+<font color="#00CC00">&quot;,&quot;</font>,
+                numL = 0
+                numH = 0
+                x += 1
+        z += 1
+ 
+Download the script: <a href="images/projects/speedo/bitmap2hex.py">bitmap2hex.py</a>
+                  
+And the result is something like this:</font></pre>
+                </div>
+                <p align="left" class="style16"><font color="#000000" size="2">0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0xf0, 0xfe, 0xfe, 0x0e, 0x0e, 0x0e, 0x0e, 
+                  0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x00, 0x00, 0x00, 0x60, 
+                  0x70, 0x7c, 0x3c, 0x1e, 0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x1c, 
+                  0xfc, 0xf8, 0xf0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0xf0, 0xfe, 0xfe, 0x0e, 0x0e, 0x0e, 
+                  0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x0e, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x0f, 0x0f, 0x0d, 
+                  0x06, 0x07, 0x07, 0x07, 0x07, 0x07, 0x0f, 0x1e, 0xfc, 0xf8, 
+                  0xf0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0e, 
+                  0x0e, 0x0e, 0x0f, 0x1f, 0x3f, 0xf9, 0xf8, 0xe0, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x0f, 0x0f, 
+                  0x0d, 0x06, 0x07, 0x07, 0x07, 0x07, 0x07, 0x0f, 0x1e, 0xfc, 
+                  0xf8, 0xf0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x06, 0x1e, 0x3e, 0x3c, 0x78, 0x70, 0x70, 0x70, 0x70, 0x70, 
+                  0x38, 0x3c, 0x1f, 0x0f, 0x03, 0x00, 0x00, 0x06, 0x1e, 0x3e, 
+                  0x3c, 0x78, 0x70, 0x70, 0x70, 0x70, 0x70, 0x38, 0x3c, 0x1f, 
+                  0x0f, 0x03, 0x00, 0x00, 0x00, 0x70, 0x70, 0x70, 0x00, 0x00, 
+                  0x00, 0x06, 0x1e, 0x3e, 0x3c, 0x78, 0x70, 0x70, 0x70, 0x70, 
+                  0x70, 0x38, 0x3c, 0x1f, 0x0f, 0x03, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
+                  0x00, 0x00, 0x00</font></p>
+                <p align="left" class="style16"><font color="#000000" size="2">I 
+                  later plan build a simple GUI with additional functions and 
+                  which would directly churn out .c files.</font></p>
+                <p align="left" class="style16"><font color="#000000" size="2">Some 
+                  sample LCD screenshots:</font></p>
+                <p align="center" class="style16"><img src="images/projects/speedo/screen06.jpg" width="250" height="188" border="1">&nbsp;&nbsp;<img src="images/projects/speedo/screen02.jpg" width="250" height="188" border="1">&nbsp;&nbsp;<img src="images/projects/speedo/screen03.jpg" width="250" height="188" border="1"></p>
+                <p align="center" class="style16"><img src="images/projects/speedo/screen04.jpg" width="250" height="188" border="1">&nbsp;&nbsp;<img src="images/projects/speedo/screen05.jpg" width="250" height="188" border="1">&nbsp;&nbsp;<img src="images/projects/speedo/screen01.jpg" width="250" height="188" border="1"></p>
+                <p align="left" class="style16"><font color="#000000" size="2"><strong>References:</strong><br>
+                  1.<a href="http://www.microsyl.com/nokialcd/nokialcd.html"> 
+                  Sylvain Bissonnette's Website</a> : He has written the nokiaLCD 
+                  driver for AVR microcontrollers.<br>
+                  2. <a href="http://www.micromouseonline.com/blog/2007/09/18/adding-a-timer-and-the-graphical-lcd/" target="_blank">Pete 
+                  Harrison</a>: Pete uses a similar Nokia 3410 LCD (96x64 pixels) 
+                  for his micromouse. He has used a dsPIC microcontroller and 
+                  has published a library for the same.</font></p>
+                <p align="left" class="style16"><font color="#000000" size="2">I&#8217;ll 
+                  soon post the Part 2 of this project once I have the speedo 
+                  up and running on a PCB.</font><font size="2"><br>
+                  </font></p>
+                <p align="left" class="style16">&nbsp;</p>
+                <p align="left" class="style16"><font size="2">Last 
+                  updated on: 29 Sept 2008</font></p>
+            <!-- InstanceEndEditable --></div></td>
+          </tr>
+        </table>
+        
+      </td>
+    </tr>
+  </table>
+  <p><br>
+    <font color="#FF0000" size="2" face="Arial, Helvetica, sans-serif"><br>
+    <font color="#FFFFFF"><img src="images/email.jpg" width="161" height="19"></font></font><font color="#FFFFFF" size="2" face="Arial, Helvetica, sans-serif"><br>
+    <font color="#FF0000">Copyright</font> <font color="#000000">&copy; 2002-2010 
+    Mohit Bhoite</font></font></p>
+	<script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+</script>
+<script type="text/javascript">
+_uacct = "UA-2483381-1";
+urchinTracker();
+</script>
+</div>
+</body>
+<!-- InstanceEnd --></html>

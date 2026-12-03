@@ -1,0 +1,615 @@
+<HTML>
+<HEAD>
+ <TITLE>Programming a Spider's Brain</TITLE>
+ <META  name="description" content="programmer for the Atmel AVR series">
+ <META  name="keywords" content="AVR, AT90S1200, programmer, SP12">
+</HEAD>
+
+<BODY BGCOLOR="#2F7E88" TEXT="#FFFFFF" LINK="#FFD000" VLINK="#FFBBFF" ALINK="FFFF00">
+
+<FONT FACE="ARIAL,HELVETICA" SIZE="3">
+<P ALIGN=RIGHT>
+Inline graphics on this page: 13K </P>
+
+<P>
+<UL>
+ <LI><A HREF="e-spider_prog.html#linux_version"><STRONG>SP12 version 2.1 for
+     Linux</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#NT_version"><STRONG>SP12 version 2.1 for
+     XP/NT/W2000</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#installScript"><STRONG>Setup.exe for
+     XP/NT/W2000</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#programmer"><STRONG>SP12 version 2.1 for
+     Dos and W3x/9x Dosboxes</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#sp12dev"><STRONG>About the latest 
+     _sp12dev</STRONG></A>
+ <LI><A HREF="e-sp12FAQ.html"><STRONG>SP12 FAQs</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#Borland"><STRONG>Diff for free
+ Borland C</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#FreeBSD_version"><STRONG>How about
+     FreeBSD?</STRONG></A>
+ <LI><A HREF="e-spider_prog.html#userTips"><STRONG>Tips from
+     a user</STRONG></A>
+ <LI><A HREF="e-ser89.html"><STRONG>SP89 - a programmer
+     for AT89 microcontrollers</STRONG></A>
+ <LI><A HREF="e-avrMon.html"><STRONG>AvrMon - Interactive access to your
+     AVR target hardware</STRONG></A>
+ <LI><A HREF="e-index.html#inhoud"><STRONG>Pitronics home</STRONG></A> 
+</UL>
+</P>
+<BLOCKQUOTE>
+
+<H2>Programming a Spider's Brain</H2>
+
+<P>
+The AVR family of `micro-controllers' (uCs) have their own,
+non-volatile memory; your program and data are safe, even if
+all power is lost. These chips also contain most of what is needed
+to program them. If you connect an AVR to the parallel port of a
+PC loaded with the right software - a `programmer' - then PC and uC
+will happily talk each other through the procedure. Uploading a
+program to the chip takes just a few seconds and very little
+hardware. It can even be done while the uC is `in-circuit', sitting
+in the apparatus you want it to control. A program already in the
+chip can be erased by the same `programmer'; there is no need for
+ultra-violet light or a special power supply.</P>
+<P>
+So what do you need to program this kind of brain? First of all a
+complete description of the device, available from Atmel:</P>
+<BLOCKQUOTE>
+<A HREF="http://www.atmel.com/dyn/products/datasheets.asp?family_id=607">
+AT90 family data sheets in portable document format (pdf, Adobe
+Acrobat)</A> </BLOCKQUOTE>
+The next item is a language. The obvious choice is assembly. A 110
+page book about the instruction set (the words of the language and
+their use) is available from Atmel. This book covers the complete
+AVR (trademark Atmel) instruction set. Check the datasheet for the
+uC of your choice above to tell you which words you can use. You
+can download the</P>
+<BLOCKQUOTE>
+<A HREF="http://www.atmel.com/atmel/acrobat/doc0856.pdf">
+instruction set in portable document format</A>
+<P>
+</BLOCKQUOTE>
+<P>
+An alternative may be C, available as a version of
+gcc/binutils:</P>
+<BLOCKQUOTE>
+<A HREF="http://www.avrfreaks.net/AVRGCC/download.php">WindowsAVRGCC</A><BR>
+<A HREF="http://home.overta.ru/users/denisc/">GNU tools voor AVR</A>
+</BLOCKQUOTE>
+<P>
+Note: the avr-gcc/binutils combination is able to provide Intel Hex
+files, suitable for upload to an AVR uC using sp12. More about that
+in the Linux section below.</P>
+<P>
+You might prefer a basic-like language, of which there are several.
+Two examples:</P>
+<BLOCKQUOTE>
+<A HREF="http://www.mcselec.com/bascom-avr.htm">Bascom AVR</A> Or
+<A HREF="http://www.fastavr.com/index_act.htm">FastAVR</A>
+</BLOCKQUOTE>
+<P>
+<P>
+If you will be using assembly, then the next thing you want is an
+assembler, to convert your human-readable assembly into uC-readable
+machine code. Tom Mortensen has written and maintains a pretty good
+one, which is available for Dos as well as Linux. You'll find it on
+his page:</P>
+<BLOCKQUOTE>
+<A HREF="http://www.tavrasm.org/">http://www.tavrasm.org/</A>
+</BLOCKQUOTE>
+
+<P>
+Others are freely available from Atmel:</P>
+<BLOCKQUOTE>
+<A HREF="http://www.atmel.com/dyn/products/tools_card.asp?tool_id=2725">
+AVR Studio:</A>
+AVR  Studio�  4  is  the  new  professional  Integrated  Development
+Environment  (IDE)  for  writing and debugging AVR� applications in
+Windows 9x/NT/2000 environments.  AVR  Studio  4  supports  the
+following  AVR development tools: ICE50, JTAGICE, ICE200,
+STK500/501/502 and AVRISP.<BR>
+<A HREF="http://www.atmel.com/dyn/resources/prod_documents/IAR_ASM.ZIP">
+IAR AVR Assembler:</A>
+Archive   Containing   the   IAR   Assembler  Version  1.50  for the
+AVR  family  of microcontrollers.   Fully   featured  command  line
+assembler.  Includes  Linker  and Librarian. Compatible with AVR
+Studio. Documentation inlcluded in PDF format.
+</BLOCKQUOTE>
+
+
+<H3>A programmer: SP12</H3>
+<P>
+The final item on the list is a programmer, to upload the code to
+the uC. You will need this no matter what language you use. A
+convenient, fully documented programmer wasn't available, so we
+wrote one ourselves. Here you have the diagram for a little board
+containing just a a zip-socket for the uC, a crystal and very few
+other parts, as used by our programmer:</P>
+
+<IMG SRC="Images/progrmmr.gif" ALT="`Stand alone' programmer
+hardware" VSPACE=20 HSPACE=0>
+
+<P>
+Note that the parallel ports of modern PC's usually provide a rather
+modest voltage, around 3.5V. Quite enough for low voltage
+AVR uC's, but some devices really do require more, an example being
+the ATMega161.<BR>
+But the software is just as suitable for `in circuit' programming. 
+In that case, the target board must allow free access to MOSI, 
+MISO, SCK and Reset. SCK should be terminated on the target board
+using a 22pf capacitor and a 100 ohms resistor, unless your cable
+includes the `dongle' mentioned below. Power-on reset can
+be improved using a 10K resistor and a 100N (100 nano-farad)
+capacitor. The latter combination allows sp12 sufficient access to
+Reset:</P>
+
+<IMG SRC="Images/icp_interface.gif" ALT="`In-circuit' programming
+hardware" VSPACE=20 HSPACE=0>
+
+<P>
+When using the sp12 `stand alone' programming hardware and a plain
+cable, the 10K/100N time constant on reset isn't required. The uC
+does its own start-up delay when Vcc goes high, and that works fine
+if it is powered by the parallel port. But I've noticed that reset
+does fail occasionally if power doesn't switch on cleanly - like
+when an adapter is plugged in to feed a target board. The time
+constant on the reset pin solves that, and also guards against
+spurious resets (which occurred when I used the 1200 in a charging
+ciruit, where relatively high currents were switched).</P>
+
+<A NAME="brownOut">&nbsp;</A><BR>
+<H3>Brown-out reset</H3>
+<P>
+Depending on your application, you may need a rather more elaborate
+brown-out reset circuit. I'm happy with this one:</P>
+
+<IMG SRC="Images/brownOut.gif" ALT="brownOut reset circuit" 
+VSPACE=20 HSPACE=0>
+
+<A NAME="dongle">&nbsp;</A><BR>
+<H3>Ken's `dongle'</H3>
+<P>
+A short cable connects the board to the Centronics parallel port
+of a PC. In most cases a plain cable will do well enough, but Ken
+Huntington has designed a nice `dongle' to improve the signal
+quality and make the programming lines high-Z except when sp12 is
+active. The dongle can be part of the cable, and is perfectly
+transparent to the software. It has no power requirements, as it
+receives its Vcc from the port (and passes it on to a low power
+target board if required). The Sck termination (100 ohm in series
+with 22P) becomes superfluous when using it, but the reset circuit
+should at least consist of a 10K resistor between Vcc and the uC's
+reset pin. Here is the schematic:</P>
+
+<IMG SRC="Images/dongle.gif" ALT="`dongle' schematic" 
+VSPACE=20 HSPACE=0>
+
+<P>And a possible layout. Click on it to obtain a black film,
+suitable for making your own pcb:</P>
+
+<A HREF="Images/dongleFilm.ps"><IMG SRC="Images/dongleLayout.gif"
+ALT="`dongle' layout" VSPACE=20 HSPACE=0></A>
+
+<P>
+Here are photo's of our prototypes. As you can see, a pcb isn't
+really necessary:</P>
+
+<TABLE>
+   <TR>
+      <TD><IMG SRC="Images/KenDongle.jpg" ALT="Ken's `dongle'"
+           VSPACE=20 HSPACE=20></TD>
+      <TD><IMG SRC="Images/SteveDongle.jpg" ALT="Steve's `dongle'"
+           VSPACE=20 HSPACE=20></TD>
+   </TR>
+</TABLE>
+
+<A NAME="packages">&nbsp;</A><BR>
+<A NAME="megaSupport">&nbsp;</A><BR>
+<A NAME="sp12_2.1">&nbsp;</A><BR>
+<A NAME="linux_version">&nbsp;</A><BR>
+<A NAME="NT_version">&nbsp;</A><BR>
+<A NAME="programmer">&nbsp;</A><BR>
+<H3>SP12 software: version 2.1</H3>
+
+<P>
+Sp12 version 2.1 is a serial mode (in-circuit) programmer for the
+AVR family of microcontrollers. When new AVR uCs arrive, you can
+easily add support for them yourself, by adding a plain text entry
+to the new runtime configuration file _sp12dev. Editing this file
+also allows you to customize the way sp12 deals with existing
+uCs.</P>
+<P>
+Customization means, among other things, that you can define the
+write (high, extended) fuses commands so they won't touch the bits
+that can lock you out of your uC. For instance, the Mega8 and the
+Tiny15 both allow serial mode access to RSTDISBL, which can take
+away the resetpin - thus ending serial mode programming access.
+The Tiny15 also permits writing to SPIEN. If you use the _sp12dev
+entries as provided, these fuses will never be altered by user
+errors.</P>
+<P>
+Sp12 is one of the few programmers capable of uploading new
+software to several uCs on a single target, in one go. Yet it is 
+a small and simple command line tool, easy to use in scripts and
+batch files.</P>
+<A NAME="sp12dev">&nbsp;</A><BR>
+<P>
+You need version 2.1 if you are going to program the ATtiny2313/V or
+later AVR uCs, which come with a new command as part of their
+programming algorithms. Previous sp12 versions don't know about the
+new command, which makes programming uCs which support it unnecessarily
+slow. Also, the previous sp12 versions contain a small bug which
+makes it impossible to properly recognize the Tiny2313's device
+code.<BR>
+You'll find that programming the Tiny2313 is a zippy process, using 2.1.
+It took my PC about 14 seconds to completely fill the flash of the old
+AT90S2313. Uploading the same stuff to the Tiny takes just a little
+more than 1 second!</P>
+<P>
+Version 2.1 has been tested with the AT90S1200(A), ATtiny2313V,
+AT90S2313, AT90S8515, AT90S4414, AT90S2323, AT90S4434, AT90S8535,
+AT90S2343, Tiny22L, AT90S2333, AT90S4433, ATtiny15L, ATmega103,
+ATmega603, ATmega161, ATmega163, ATmega8, ATmega128, among others
+(uCs we use ourselves), and by others with for instance the
+Mega162, Mega168 and Mega2561.<BR> 
+If after running "sp12 -s" you don't see your AVR uC on the list,
+you can add support for it yourself by adding a simple plain text
+entry to _sp12dev. Documentation in the sp12 package (<A
+HREF="Packages/sp12dev.txt">sp12dev.txt</A>) describes how to do it.
+When you do, please let <A HREF="mailto:sbolt@&#8230;">me</A> know
+about your success or otherwise.</P>
+<P>
+Here is the latest <A HREF="Packages/_sp12dev">_sp12dev,</A> to
+which support has been added for and by:</P>
+
+<TABLE>
+ <TR><TD> uC:        </TD><TD>author: </TD></TR>
+ <TR><TD> Tiny12     </TD><TD>Rob van Arem </TD></TR>
+ <TR><TD> ATmega16   </TD><TD>Arian van Dorsten </TD></TR>
+ <TR><TD> ATmega32   </TD><TD>Berndt Brandes </TD></TR>
+ <TR><TD> Tiny13     </TD><TD>Alan Probandt, John Scott </TD></TR>
+ <TR><TD> Tiny26     </TD><TD>Alan Probandt  </TD></TR>
+ <TR><TD> ATmega48/V, 88/V and 168/V </TD><TD>Alan Probandt, Jaume Clarens, John Scott </TD></TR>
+ <TR><TD> ATmega162  </TD><TD>Dirk K&uuml;ppers</TD></TR>
+ <TR><TD> ATmega8535 &nbsp;&nbsp; </TD><TD>Andreas Sims</TD></TR>
+ <TR><TD> ATmega8515 &nbsp;&nbsp; </TD><TD>Christian Spahn</TD></TR>
+ <TR><TD> Tiny861    </TD><TD>Rob van Arem </TD></TR>
+ <TR><TD> AT90PWM3   </TD><TD>Rob van Arem </TD></TR>
+ <TR><TD> ATtiny25, 45 and 85 </TD><TD>Hubert Weber </TD></TR>
+ <TR><TD> ATmega2561</TD><TD>Artur Pundsack</TD></TR>
+</TABLE>
+<P>
+Artur Pundsack also added support for the extended address byte to
+sp12 2.1.1, needed for big uCs like the ATmega2561.</P>
+<P>
+Corrections and confirmations will be appreciated.<BR>
+Note: Be sure to install <A HREF="e-spider_prog.html#sp12packages">
+<STRONG>sp12 2.1.1</STRONG></A> before using this _sp12dev file, as
+the entries for the Tiny2313, ATmega2561 and other new uCs makes it
+unusable for older versions. The total number of supported AVR uC
+types is now 36.</P>
+<P>
+March 24 2005: Dirk K&uuml;ppers adds support for the Mega162, but
+writes:</P>
+<P>
+<PRE>
+I'm not really sure if the extended fuse write command is correct,
+because I think the write command from the datasheet is wrong.
+Low and high fuses tested succesfully.
+</PRE></P>
+<P>
+Dirk's version appears correct, but needs confirmation.<BR>
+Which should be easy:</P>
+<BLOCKQUOTE>
+   sp12 -wX1100 <BR>
+</BLOCKQUOTE>
+To activate BOD with 4.3V as triggerlevel. Then <BR>
+<BLOCKQUOTE>
+   sp12 -rX <BR>
+</BLOCKQUOTE>
+To see whether it reads back properly, and finally reduce
+the power supply voltage slowly to confirm reset at 4.3V.</P>
+<P>
+All entries in de `standard' _sp12dev are written in a common style,
+but messages can be altered to match a user's preference. For
+instance, Andreas wrote his like this:<BR>&nbsp;</P>
+<PRE>
+FUSES_MESSAGE = 0xxxxxxx - BODLEVEL default (1)
+FUSES_MESSAGE = x0xxxxxx - BODEN       default (1)
+FUSES_MESSAGE = xx0xxxxx - SUT1        default (1)
+FUSES_MESSAGE = xxx0xxxx - SUT0        default (0)
+FUSES_MESSAGE = xxxx0xxx - CKSEL3      default (0)
+FUSES_MESSAGE = xxxxx0xx - CKSEL2      default (0)
+FUSES_MESSAGE = xxxxxx0x - CKSEL1      default (0)
+FUSES_MESSAGE = xxxxxxx0 - CKSEL0      default (1)
+</PRE>
+<P>
+Quite different from the standard version:<BR></P>
+<PRE>
+FUSES_MESSAGE = 0xxxxxxx - BODLEVEL 4V (default 2.7V, datasheet p35 p236)
+FUSES_MESSAGE = x0xxxxxx - brownout detection enabled
+FUSES_MESSAGE = xxSUxxxx - reset delay, datasheet p28
+FUSES_MESSAGE = xxxxCKSE - clock select, datasheet p23
+</PRE>
+<P>
+All features of sp12 version 2.1 are explained in
+<A HREF="Packages/sp12.txt">sp12.txt.</A> Separate
+readme's for each operating system describe the (very simple)
+installation, and the runtime config files also have their own docs;
+look for those in the packages below.<BR>
+Those already familiar with earlier versions may want to have a look
+at the <A HREF="Packages/changes.txt">changes.</A></P>
+
+<A NAME="sp12packages">&nbsp;</A><BR>
+<P>
+Artur Pundsack added support for the extended address byte to
+sp12 2.1.1, needed for big uCs like the ATmega2561.</P>
+The programmer software is available under the 
+<A HREF="Packages/licence.txt">GNU General Public Licence</A>.
+The packages below (self-extracting for Dos/W3x/W9x, gzipped tar for
+Linux and XP/NT/W2000) contain the source, documentation and an executable.</P>
+
+<BLOCKQUOTE>
+<P>
+<A HREF="Packages/sp12v2_1_1-Linux.tgz">sp12 v2.1.1 for Linux;
+look below for a tip regarding the use of avr-gcc/binutils</A></P>
+<P>
+<A HREF="Packages/sp12v2_1_1-Win32.tgz">sp12 v2.1.1 for XP/NT/W2000</A></P>
+<P>
+<A HREF="Packages/sp12v211.exe">sp12 v2.1.1 for Dos and W3x/9x</A></P>
+</BLOCKQUOTE>
+
+<P>
+Problems with unpacking the XP version? Here is the gist of a recent
+email conversation:</P>
+<PRE>
+> > I get a WinZip error when I try to extract files from the
+> > current (sp12v2_0_7-Win32) distribution for WinXP etc.: 
+> > "error reading header after processing 0 entries".
+---snip---
+Thanks, Steven. It seems to get decompressed from .tgz to a .tar
+file when I download it, for some reason, and WinZip objects to
+that. djtar expands the .tar file OK, though, so I've got round the
+problem. It's probably something to do with WinXP SP2, which I've
+just installed. I've not had any problems before.
+</PRE>
+
+<P>&nbsp;</P>
+<H3>SP12 and avr-gcc/binutils</H3>
+
+<P>
+For those who (want to) use avr-gcc/binutils to write their AVR
+programs: You may have the impression that avr-objcopy is only able
+to provide files in Motorola-S format, but Intel Hex (as used by
+sp12) is also possible. Jason and Carlos told me:</P>
+<BLOCKQUOTE>
+<PRE>
+   You need to use avr-objcopy.exe and specify 
+   the output as ihex like:
+
+      avr-objcopy -O ihex  code.elf code.rom
+   
+   or in a makefile like:
+   
+      BIN  = avr-objcopy
+      FORMAT = ihex
+   
+      %rom: %elf
+         $(BIN) -O $(FORMAT) $< $@
+   
+   This will create the output in ihex.
+</PRE>
+</BLOCKQUOTE>
+<P>
+You'll find their very nice robot page at:
+<A HREF="http://www.neomotion.com/">www.neomotion.com</A></P>
+
+<A NAME="Borland">&nbsp;</A><BR>
+<H3>Diff for free Borland C</H3>
+
+<P>
+On February 1, 2005, Jaume Clarens wrote:</P>
+
+<BLOCKQUOTE>
+<PRE>
+   If you like, i have an sp12 sources able to compile using the free
+   borland C under windoze, just let me know. I can provide you a diff
+   file or complete sources.
+</PRE>
+</BLOCKQUOTE>
+<P>
+Thank you Jaume! Here is the <A HREF="Packages/bc.2.1.diff">diff</A>
+(against sp12 version 2.1.0),<BR> containing also this usage instruction as
+an addition to the makefile:</P>
+<P>
+&nbsp;</P>
+<BLOCKQUOTE>
+<PRE>
+   # In order to compile this software under the borland C free compiler
+   # "http://www.borland.com/products/downloads/download_cbuilder.html"
+   # don't use this makefile, just type 
+   # "bcc32 -DWIN32 sp12.c init.c flash.c device.c buffer.c eeprom.c winnt.c"
+</PRE>
+</BLOCKQUOTE>
+
+
+<A NAME="installScript">&nbsp;</A><BR>
+<H3>Setup.exe for XP/NT/W2000</H3>
+
+<P>
+On 26 April 2004 I received this email from Dimo Dimov:</P>
+
+<BLOCKQUOTE>
+<PRE>
+   Hello Steven,
+   
+   Here is attached the script (intended for Inno Setup v. 4.2.).
+   It should be deployed in the root subtree, i.e. in the same level with
+   your README files.
+   
+   The script definately have some points to be refined:
+    
+   1. It doesn't check whether "PATH" already contains the path to the
+   current SP12 binaries (neither deletes the corresponding part of PATH on
+   uninstallation)
+    
+   2. It doesn't allow a "forced" (re)installation of the driver.
+    
+   3. It is not tested on NT 4.0 or Win98/ME. It is only tested on XP, and
+   partially on Win2000
+    
+   Best regards
+   Dimo
+</PRE>
+</BLOCKQUOTE>
+
+<P>
+I think that an automated setup would be appreciated by many users,
+since MSW makes it something of a chore to install sp12.
+So I agreed to host Dimo's <A HREF="Packages/SP12setup2.0.7.zip">binary</A>, 
+and also the <A HREF="Packages/INSTALL.ISS">inno-script</A>.
+Having the source will allow users to study, alter and possibly
+improve his work. That's what happened to sp12 itself.<BR>
+Note: The source looks like it should be independent of the sp12
+version number, as long as the base directory is called `SP12_AVR'.
+Of course 2.0.7 is now obsolete; the installer should be combined
+with sp12 2.1.</P>
+
+
+<A NAME="FreeBSD_version">&nbsp;</A><BR>
+<H3>How about FreeBSD?</H3>
+
+<P>
+On 15 Oct 2002 I received this email from Jean-Marc Zucconi:</P>
+
+<BLOCKQUOTE>
+<PRE>
+   Hi,
+   
+   Here the diffs to allow to compile SP12 v.1.0.3 on FreeBSD. As you
+   can see they are really simple. 
+   
+   Cheers,
+   
+   Jean-Marc
+</PRE>
+</BLOCKQUOTE>
+
+<P>
+The <A HREF="Packages/diff_FreeBSD.txt">diffs</A> are indeed very
+minor.</P>
+
+
+<A NAME="userTips">&nbsp;</A><BR>
+<H3>Tips from a user</H3>
+
+In July 1999 I received mail from Mike Rudin about his sp12
+experiences. He included a few tips for other users, and gave me
+permission to publish them, including my comments:
+
+<PRE>
+
+On Thu, 22 Jul 1999 Mike Rudin wrote:
+
+> Just a word of thanks for publishing SP12 - it worked
+> flawlessly when I was doing an AT90S2313 development
+> recently. Just the job!
+
+Good to hear :)
+
+> I used it solely for ISP; there was no need to build a
+> separate programmer board.
+
+ISP/flash is a pretty nice way to program uCs. I don't think I
+could ever live with eeproms and zipsockets again!
+
+> I've also appended a few simple notes and suggestions on the
+> ISP hardware implementation.
+
+> ISP pinout
+> ==========
+> I used a 5-pin 0.1 inch header on the target board
+> (stripboard in my prototype), with a matching socket on the
+> programming lead.  If you suggest this as an informal
+> 'standard' to anyone else, I recommend this pinout, which is
+> a neat match to the AVR pinouts (on all AVR variants I've
+> looked at), while putting Gnd at one end, which is intuitive
+> in my opinion:
+> 
+> 1. Gnd  (marked with a dot or triangle)
+> 2. RESET
+> 3. SCK
+> 4. MISO
+> 5. MOSI
+> (If you need a COMS as well, this can be an optional pin 6)
+
+It does indeed look like the best pinout, for target boards
+with their own power source.
+
+> SCK termination
+> ===============
+> The recommended 22pF + 100ohm termination components need not
+> be on the target board, they can be soldered to the connector
+> on the programming lead (at the target end of course).
+
+Valid advice in most cases, I think. There are exceptions: I'm
+mostly using 8-pin modular connectors for my robotic projects
+(which often need a communication or programming link with a
+PC). These phone-type connectors are reliable and very easy to
+(dis)connect, but there is no elegant way to add the
+termination cap and resistor. 
+NOTE: When using the new `dongle', you don't need these components
+at all. Actually, only the AT90S1200 seems to really want them,
+depending on target and parallel port properties. The later AVRs
+have different, more effective schmitt-trigger inputs.
+ 
+> RESET switch
+> ============
+> SP12 holds the RESET line at '0' after programming. In my
+> target design I could leave the lead connected during target
+> operation (the ISP input pins were not used), and I found it
+> useful to fix a small mechanical switch to the programming
+> lead, in series with the RESET line. So after programming, I
+> could open the switch to start the target, or close it to
+> reset the target without needing a power cycle.
+
+SP12 version 0.7 and later versions have an option to immediately
+start a uC once programming is finished:
+
+ -T By default, sp12 will leave the Centronics parallel port
+    databits all zero on exit. Command -T1 leaves the reset pin
+    high, so a connected device will start running immediately
+    after sp12 has finished, assuming it uses an external power
+    source. Command -T2 also leaves the `powerbits' (2-6, as
+    shown by progrmmr.gif) high, to run a device without
+    external power.
+
+> Status LED
+> ==========
+> I needed a status LED in my target design, so I chose to use
+> the PB6(MISO) pin to drive it (I chose active-low).  So
+> during ISP programming, the LED would flicker to give a
+> visible confirmation of progress.
+
+</PRE>
+
+<P>
+An interesting example of double use. The programming pins can often 
+serve other functions as well, but some care must be taken to avoid
+excessive loads and conflicts. Be sure to read all relevant 
+documentation.</P>
+
+</BLOCKQUOTE>
+
+<P ALIGN=CENTER>
+<A HREF="e-index.html#inhoud">Contents</A> /
+<A HREF="e-spider_brain.html">previous (Spider brain)</A> /
+<A HREF="e-spider_vision.html">next (Spider vision)</A>
+</P>
+
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

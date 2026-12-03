@@ -1,0 +1,302 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Hider - Vision</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Hider likes to bask in the light but is easily 
+    frightened. It will run and hide whenever it hears a loud noise.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <TABLE BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH="100%"><TR ALIGN="center">
+     <TD ALIGN="left" VALIGN="top" WIDTH="10%"></TD>
+     <TD ALIGN="left" VALIGN="top" WIDTH="80%">
+       <H2 ALIGN="center">Hider - Vision</H2>
+     </TD>
+     <TD ALIGN="right" VALIGN="top" WIDTH="10%">
+         <IMG SRC="m_hidr_x_logo.gif" ALIGN="center" WIDTH="75" HEIGHT="50" BORDER="0">
+     </TD>
+   </TR></TABLE>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [Vision]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+
+   Hider's vision is capability is divided into two parts. The <EM>light sensor</EM> 
+   sends signals that indicate which way to look for the brighter (or darker) 
+   light. The <EM>light response sequencer</EM> controls the robot's behaviour when it 
+   isn't hiding.
+
+   <P>
+   <H4>Light Sensors</H4>
+
+   Hider must be able to turn toward the brightest spot it can see, or the darkest spot, 
+   depending on what it is supposed to be doing. In addition, when it is looking for the 
+   darkest spot it needs to know if there is a darker place behind it. The circuit is 
+   switched from dark-seeking (the default) to light-seeking when an input goes low. 
+   In dark-seeking mode, if the room is darker behind the robot it will turn half a turn. 
+   The direction of this "turn around" feature alternates between clockwise and 
+   counter-clockwise, and is determined by a "Shok bicore".
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_05-01.gif" WIDTH="600" HEIGHT="600" BORDER="1"
+         HSPACE="10" ALT="Hider's basic vision circuit.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+
+   The basic vision circuit (shown in black) is derived from Wilf Rigter's PowerSmart 
+   Head circuit. It uses a high frequency oscillator built around a pair of inverters 
+   (UAb and UAc). When the left-right light balance is equal the circuit oscillates 
+   symmetrically at about 60 hz. As the light balance changes, the oscillations become 
+   assymetrical and eventually stop altogether with the outputs frozen, one on and one off.
+   A pair of Nu neurons built around U1d and U1e convert the pulsing signal from the PSH 
+   into a steady output. 
+   With the light balanced, the low portion of the pulses pull down the Nu neuron inputs 
+   and set the outputs to their inactive condition (high.) To make the circuit switchable 
+   between dark- and light-seeking mode, a pair of inverters are used to set the high and 
+   low voltages at each end of the LDR chain. Changing the input (T) from high to low 
+   changes the circuit mode. The resistors (R1) provide a reference resistance that causes 
+   the voltage drop across the left and right LDR's to decrease as the overall light level 
+   in front increases. The "dark-behind" circuit monitors this voltage drop. Diodes D1 
+   and D2 bypass resistors R1 when the circuit is in light-seeking mode. Finally, 
+   inverter U1f gives a low signal to indicate that the robot is on track when both 
+   turn outputs are inactive (high.)
+   <P>
+   The "dark-behind" circuit (shown in blue) monitors the voltage drop across the two 
+   front LDR's and compares it to the voltage drop across a back-facing LDR. The resistors 
+   (R1) in series with the LDR's provide a fixed reference so the LDR voltage drop will 
+   vary as the light intensity changes. The maximum voltage output from the LM324 op-amps 
+   used in the circuit is only 70% of Vcc so the first step is to divide each voltage 
+   by two. This is done with a pair of equal-value resistors (R2) for the two front-facing 
+   voltage references. A pair of op-amps (U2a & U2b) are configured as voltage followers 
+   to isolate the voltage dividers from the remainder of the cicuit. Op-amp U2c is 
+   configured to subtract the two front voltages from each other (using resistors R3) to 
+   provide the voltage drop across the front LDR's (divided by two, remember). The voltage 
+   drop from the single rear-facing LDR must also be divided by two and this is done with 
+   resistors R4. Trimpot R5 is used to bias the rear-voltage slightly to avoid oscillations 
+   when the light intensity is the same at the front and back. Op-amp U2d is a simple 
+   comparator with a low output when the front of the robot is facing a darker region. The 
+   resistors R6 and R7 provide a small amount of hysteresis so the comparitor won't go into 
+   oscillation when the back and front voltage levels are exactly the same. The Schmitt 
+   inverter (U1c) cleans up the comparitor output (the highest output from the op-amp is 
+   only 70% of Vcc.) A low output from U1c indicates means the robot is facing the darker 
+   area. A high output means the darker area is behind it and the robot should turn around.
+   <P>
+   Some of my experiments with the basic motorized platform showed that it was possible 
+   for Hider to get into an oscillating pattern with the "dark behind" circuit if it 
+   always turned in the same direction to find a darker spot behind it. To avoid this, 
+   I use a "Shok" bicore to make the robot alternate between clockwise dark-seeking and 
+   counterclockwise dark-seeking. The "dark behind" circuit feeds through inverter UAa to 
+   control the enable line for half the 74AC240 chip. When the robot senses a darker 
+   area behind it, the chip is enabled and the bicore (UBa & UBb) is allowed to run. The 
+   bicore has a very long delay time -- more than enough for the robot to turn in a complete 
+   circle -- so it will only  run for half a cycle or less before the robot turns to 
+   the darkest area. As soon as the darker area is in front, the bicore is disabled and 
+   the robots normal dark-seeking behaviour kicks in again. Switching the bicore on and 
+   off with the enable line ensures it will always start up in the opposite state to which 
+   if finished. Inverters UBc and UBd are required to isolate the "shok" bicore from the 
+   normal light- / dark-seeking circuit. Without these, the rest of the circuit could 
+   influence the stored charge on capacitors C1 when the bicore is turned off, thus 
+   negating the alternating startup feature. The robot is forced to turn to a darker area 
+   behind it when the bicore is active, by over-riding the normal PSH output signals.
+   <P>
+   One of Hider's activities is a 180 degree turn once it has reached its hiding place. To 
+   ensure that the light sensor circuit does not interfere with this, a low input (C) from 
+   the sound response sequencer ...
+   <UL>
+     <LI>blocks the signals from the PSH (bottom of the diagram) and, 
+     <LI>over-rides the "dark behind" output (top of diagram).
+   </UL>
+   
+   It is also not very useful if, when Hider is running away, it suddenly decides to turn 
+   around because the area behind it has become darker. A low input (B) from the sound 
+   sequencer is used to "fool" the rear LDR circuit into giving a "very bright" signal 
+   while the robot is running away (top of diagram). For good measure, the same input 
+   also turns off the two directional LED's to make Hider less visible (bottom of diagram).
+
+   <P>
+   <H4>Light Response Sequencer</H4>
+
+   The second vision circuit is the light response sequencer -- a circuit that alters the 
+   robot's behaviour depending on the overall light level in the room.
+   
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_05-02.gif" WIDTH="500" HEIGHT="400" BORDER="1"
+         HSPACE="10" ALT="Hider's light sequencer circuit.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+   This circuit responds to light levels sensed by an upward-pointing LDR on the top of 
+   Hider. The sensor is shown on the bottom half of the diagram, in series with a 10 k 
+   resistor (R1) connected between Vcc and GND. The resistor-LDR junction produces a 
+   voltage that rises as the overhead light level increases. Two op-amps monitor this 
+   voltage and compare it to a pair of thresholds set by trimpots (R2 and R3). R2 sets 
+   the <EM>bright</EM> threshold and R3 sets the <EM>dark</EM> threshold. The outputs 
+   from the op-amps are fed through a pair of Schmitt inverters to clean up the signals, 
+   which are then sent to the spinal cord. In bright conditions output (G) will go low 
+   and switch Hider to its resting condition. In dark conditions output (P) will go low 
+   to shut down the robot and turn on a flashing LED. When either of these outputs is low, 
+   the signal also pulls down the bias point of Nu1 (through diode D1 or D2), locking it 
+   in the "off" condition.
+   <P>
+   When the light level falls between the bright and the dark conditions, Nu1 becomes 
+   active and acts as a very slow oscillator, turning Hider's light-seeking pattern on and 
+   off. Resistor R6 in conjunction with C1 sets the "on" time for light seeking mode. R6 
+   and R7 in parallel set the "off" time. While operating, Nu1 cycles between the 
+   inverter's rising and falling voltage thresholds (Vt+ & Vt-) which means its delay 
+   time is half as long for a given RC combination as it would be in a "normal" neuron.
+   Nu1 controls a tricore -- a loop of three Nv neurons. When Nu1 is inactive it produces 
+   a high output which "freezes" the tricore: Nv2 is permanently active and Nv3 and Nv4 are 
+   inactive. The only reason Nv2 is used at all is to provide a "place" for the tricore to 
+   freeze when Nu1 is inactive. When the tricore is running, Nv2 has a delay of about one 
+   millisecond and is effectively ignored. The loop behaves more like a bicore with 
+   alternating outputs.
+   Output (E) from Nv3 triggers a light-seeking pivot and output (F) from Nv4 triggers a 
+   light-seeking advance. Thus the light seeking mode consists of a series of 
+   light-seeking motions with periodic pauses: pivot, move, pivot, move, pivot, move, 
+   wait, etc.
+   <P>
+   When Nu1 is oscillating its bias point voltage lies between the two threshold voltages, 
+   Vt+ and Vt-. When Nu1 is deactivated by a high signal the bias voltage normally drops to 
+   zero. This means when Hider is supposed to start seeking light for the first time, it 
+   will take extra time for before Nu1 becomes active. By increasing the value of R5 
+   the "resting" value of the bias point voltage will be closer to Vt- and Hider will 
+   respond to fading light more quickly.
+   <P>
+   The "bright" output (G) will terminate any activity in Nv4 through diode D5. This 
+   makes sure that Hider doesn't accidentally travel right through a bright spot when 
+   it is seeking light.
+   <P>
+   Finally, input (X) goes low whenever the vision circuit is on target. This quickly 
+   terminates the "pivot to light" response of Nv3, causing it to trigger Nv4 and start 
+   the robot moving toward the light. R9 is required in this circuit, even though it is 
+   very small. If the robot happens to be pointing directly at the brightest light when 
+   Nv3 is activated, an extremely short pulse has to pass through Nv3 in order to trigger 
+   Nv4. Otherwise the tricore would shut down completely and all light-seeking activity 
+   would stop. Input (Z) goes low whenever the sound response sequencer is triggered 
+   (i.e., Hider is frightened). This promptly ...
+   <UL>
+     <LI>shuts down the tricore by forcing Nu1 input low, 
+     <LI>kills off any activity in Nv4, stopping any motion toward light, and 
+     <LI>forces output (G) into its "off" condition so the robot will ignore 
+         bright light when it is running to hide.
+   </UL>
+  
+   <P>
+   In the light sequencer, R1 is approximately matched to the LDR in mid-range light. 
+   R6 and C1 are high enough to let the tricore cycle a few times. R7 produces a shorter 
+   delay for the "wait" period between search cycles and can be open-circuited if 
+   desired. C3 and R10 set the maximum light-seeking pivot time and should be high enough 
+   to allow about 1 full turn in pivot mode. C4 and R11 set the time the robot advances 
+   between pivots ... about 4 to 10 wheel revolutions seems reasonable.
+
+   <P>
+   <H4>Circuit board</H4>
+
+   The image below shows Hider with the two vision circuit boards exposed. The front 
+   circuit board (at the left) is a custom-etched light sensing board. The two LDR's 
+   (in metal "can" housings) are pointed at an angle away from each other. Directly 
+   behind them are the two "clear" direction-indicating LED's. These are mainly for 
+   behaviour analysis, as they are normally covered by another circuit board. In order 
+   to fit all three IC's on the one board, I had to extend it to the sides and the front, 
+   beyond the "footprint" of the generic PC boards. The light response sequencer board 
+   is to the back (right) and is partly hidden by connectors and cabling. Of special 
+   note are the three trim-pots; the light and dark threshold pots are at the bottom 
+   of the image (note the black tape beside the dark pot). R5 is at the center of the 
+   back edge of the board. Finally, the backward-looking LDR for the light sensing 
+   circuit is on a tiny vertical circuit board at the back of the robot. It can be 
+   seen with the LDR pointing straight back and the balance trimpot also pointing 
+   backward.
+
+   <P>
+   <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_05-03.jpg" WIDTH="600" HEIGHT="462" BORDER="1"
+         HSPACE="10" ALT="Hider's circuit boards, installed.">
+
+     <BR CLEAR="left">
+   </DIV>
+
+
+   <P>
+   <H4>Summary</H4>
+
+   The first part of the vision circuit can be switched between light-seeking and 
+   dark-seeking mode. When looking for the darkest spot, it will also check behind it. 
+   The second part of the vision circuit checks the overall lighting conditions and 
+   changes the behaviour accordingly: in dark light the robot shuts down and a warning 
+   beacon is turned on; in moderate light the robot seeks out a brighter area, pausing 
+   from time-to-time to listen for danger; in bright light the robot simply waits.
+
+   <P>
+   <DIV ALIGN="right">
+    <A HREF="m_hidr_04.html">[&lt;= Prev]</A>
+    <A HREF="m_hidr_06.html">[Next =&gt;]</A>
+   </DIV>
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [Vision]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 - 2003 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2003-11-24.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

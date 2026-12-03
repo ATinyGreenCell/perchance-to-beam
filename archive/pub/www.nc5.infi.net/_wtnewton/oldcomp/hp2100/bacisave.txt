@@ -1,0 +1,66 @@
+;
+; extra definitions for BACI
+;
+;-------------------------------------------------
+"Loading D>>BACI" $PRINT CRLF
+;
+; D>>BACI - pops "DefName" from X and lists to baci
+;
+OCTAL DEFINE D>>BACI
+>BACI $DEFADR PDEF CRLF <>CON END
+;-------------------------------------------------
+"Loading D>BACI" $PRINT CRLF
+;
+; D>BACI - pops "DefName" and lists to baci, followed by CONSOLE
+;
+OCTAL DEFINE D>BACI
+D>>BACI >BACI "CONSOLE" $PRINT CRLF <>CON END
+;-------------------------------------------------
+"Loading SRDELAY and SYSBACI" $PRINT CRLF
+;
+; SYSBACI - save system to BACI serial output
+; generates no screen output in case baci is the console also
+;
+; A little thing to waste time with.. n SRDELAY
+OCTAL DEFINE SRDELAY
+#1 SWAP +DO RND S>SR #0 777 +DO +LOOP +LOOP #0 S>SR END
+;
+OCTAL DEFINE SYSBACI
+MS_SAVE MSBACI
+2 3 ABSOUT
+10 777 ABSOUT 50 SRDELAY
+1000 1777 ABSOUT 50 SRDELAY
+2000 ;start at address 2000
+DO   ;loop until everything is saved
+ DUP  ;dup pointer for the start address
+ DUP 1223 ADD ;from current to current + 559 (33*20 - 1)
+ EOD OVER SUB ;subtract end address from eod
+ IF<0 DROP EOD ENDIF ;if past make from = EOD
+ ABSOUT 50 SRDELAY ;write abs and delay
+ 1224 ADD ;add to pointer
+ EOD OVER SUB ;subtract pointer from eod
+ ;if past, terminate, else loop
+ IF<0 #1 ELSE #0 ENDIF
+UNTIL
+70000 71317 ABSOUT 50 SRDELAY ;write half of octapus
+71320 72637 ABSOUT 50 SRDELAY ;write the other half
+PTZERO ;write trailing zeros
+MS_RESTORE END
+;-------------------------------------------------
+;continue loading only if @DLBASE (xydisp.ipl) is defined..
+DEFINE TEMP
+"TEMP" $DEFADR 4 SUB 0 PUT ;delete self
+"@DLBASE" $DEFADR IFZ "Done" $PRINT CONSOLE ENDIF
+END
+TEMP
+"Loading DL>BACI" $PRINT CRLF
+;
+; DL>BACI - saves display list to IPL file to baci
+; Some editing of the output required to make auto-displaying
+; Assumes @DLBASE contains start of DL and @DLP contains length
+;
+OCTAL DEFINE DL>BACI
+MS_SAVE MSBACI @DLBASE GET DUP @DLP GET ADD MKLDR 
+MS_RESTORE END
+;-------------------------------------------------
+"Done" $PRINT CONSOLE

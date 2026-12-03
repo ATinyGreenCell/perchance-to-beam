@@ -1,0 +1,198 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Harlequin (Justin Fisher)">
+   <meta name="GENERATOR" content="Mozilla/4.5 [en] (Win95; I) [Netscape]">
+   <title>suncrystal</title>
+</head>
+<body text="#1F1C64" bgcolor="#F8F9FC" link="#3333FF" vlink="#551A8B" alink="#FF0000" background="grid1.gif">
+<a NAME="top"></a>
+<br>&nbsp;
+<center><table BORDER=0 CELLSPACING=0 CELLPADDING=20 >
+<tr ALIGN=LEFT VALIGN=TOP>
+<td><font size=+4>Dave</font>
+<br><font size=+2>Miniature Photovore</font>
+<br><font size=-2>&nbsp;<font color="#FFFFFF"> .</font></font>
+<br>Created by Justin Fisher
+<p>Dave can reverse,&nbsp;
+<br>turn on the spot, and more.&nbsp;
+<p><b>Right: </b>Dave sitting on a 10mm grid.</td>
+
+<td><img SRC="dave4.jpg" BORDER=1 height=276 width=350 align=RIGHT></td>
+</tr>
+</table></center>
+
+<center><table BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="95%" >
+<tr>
+<td>Currently however, Dave is incomplete - the third wheel has not yet
+been attached, so it can barely move. The light and touch sensors have
+not been permanently added so it is also blind thus the direction of the
+movements are random. However the circuitry is obviously complete and works
+well. It has given me enough experience with miniaturisation that Dave
+will be made into a giant by my next design, which is looking to be both
+easier, simpler, more active, and fully half the size (volume) of Dave.&nbsp;
+<p><img SRC="doc-dave.GIF" height=600 width=531 align=LEFT>
+<br>Dave is built around twin monocores - one for each motor, thus each
+motor go forward or reverse independently of the other. When it triggers,
+both motors operate. While this makes for an efficient waggle-free beeline
+trajectory, with less than 1000uF capacitance, each step is very small
+and weak.
+<br>Most of Dave is capacitors, as I couldn’t get suitable miniature ones
+in time for the games. As a result, Dave is both bigger and weaker than
+necessary. Unfortunately, parts for this scale of robot are hard to obtain.
+The 74LV04 and 74LV245 chips used were almost a quarter the size of normal
+surface-mount chips (which in turn are half the size of normal DIP chips),
+and I was lucky to get them. I have no idea where or how long it will take
+me to find such cool componentry again.&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;</td>
+</tr>
+</table></center>
+
+<br>&nbsp;
+<center><table BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="95%" >
+<tr ALIGN=LEFT VALIGN=TOP>
+<td>An idea of the scale is given by this picture, showing the 20pin 74LV245
+package next to a normal 1/4 watt (eg 6mm) resistor, sitting on a 5mm grid.
+The giant corroded monolith to the right is the tip of the soldering iron
+I used. I had to use it carefully :-)
+<p>The 245, along with the 04 and various SMT caps and resistors were free-formed
+into a "brain" package measuring 3x6x7mm. (And yes, during the procedure
+I managed to snap a lead off the 245 leaving not even a stump. And the
+surrounding leads had already been wired and soldered, and it was quite
+a challenge to fix without destroying everything…)</td>
+
+<td>
+<blockquote><img SRC="doc-chip1.jpg" BORDER=1 height=330 width=400></blockquote>
+</td>
+</tr>
+</table></center>
+
+<center><table BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="95%" >
+<tr>
+<td><font size=+3>The uCord.&nbsp;</font>
+<br><font size=+1>(a possibly-new take on something quite old)</font>
+<p>A useful thing I worked on for another robot (that isn’t here today
+on account of a massive case of unfinishedness) is what I call the microcord.
+As the name suggests, it is simply a microcore before you close the loop
+- a string of Nv’s with a beginning and an end. While I think these have
+been used before, I’m under the impression that they were slaved to a uCore.
+However I have found them to be very useful as the master circuit in a
+robot or beam art. This is because in the one package it forms a solar-engine
+with configurable discharge, and a configurable sequence of activities
+(much like the lines of code in a program).
+<p>For example, the robot I mentioned would charge to a high voltage, with
+a pulse generator sending a pulse to the first Nv every second or so. Like
+the pulse generator in the Suneater II or Alf circuit, it will only succeed
+in triggering the circuit once the voltage reaches the desired level, due
+to a 56K resister grounding the pulses. However, unlike the pulse-based
+SEs, no latching circuitry is needed because the Nv chain fills that function
+as it carries out the desired sequence of events. Since there is no voltage-based
+latch, the events in the Nv chain can use as little or as much energy as
+they like without fear of the solar engine cutting them off before the
+sequence is finished, or failing to start charging again after the sequence
+finishes because a shut-off threshold has not been reached.
+<br>In the example above, a 74HC14 is used with the first two inverters
+making the pulse generator, leaving a string of four Nv’s to operate the
+various functions in sequence once the voltage rises to the desired level.
+I find it a compact and useful design.
+<p>In other words, the uCord is useful for robots, but most especially
+for solar beam-art, and has similar advantages to the Suneater IV SE or
+the Miller SE. The robot I mentioned earlier was aesthetic, and upon triggering
+would start a light glowing, fade it out, then engage the motor for a precise
+distance, then start another light glowing, and fade it out. (It has an
+odd drive system that benefits from the motor only running&nbsp; a preset
+distance). For these requirements, the uCord made for a far more efficient,
+simpler, and more reliable control core than my other options, so I thought
+I’d bring it up as others might also find it useful for these sorts of
+robots. As you can see, I’m becoming somewhat taken with it.
+<p><font size=+1>How this relates to Dave:</font>
+<br>As can be seen from the schematic of "Dave", a uCord was used in place
+of a latch. However this is not a good example of the uses for the uCord,
+as it is not actually used to do anything except take the place of a latch,
+and a latch could have been made with fewer components. (My designs for
+Dave were changing even during construction, which is why there is this
+oddity in the design).&nbsp;
+<p>Incidentally, Dave is named after Dave Hrynkiw, due to his generosity
+in the Solarbotics prize I received in Chui Fang’s microvore competition
+almost two years ago - it supplied me with parts that I couldn’t get here
+nor could have afforded to order at the time, and it made BEAM accessible
+to me. It’s been a while since then, and most of "Fang" is still on the
+drawing board, but it’s already looking very cool!
+<br>&nbsp;
+<br>&nbsp;
+<table BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="100%" >
+<tr ALIGN=LEFT VALIGN=TOP>
+<td><b>Right:</b> Some of the components used.
+<br>The green and gold thing is one of the surface-mount LEDs that are
+being used as light sensors. They’re extremely small and extremely good
+looking :-)
+<br>Top-right is one of the Solarbotics 1/8"photodiodes that are used to
+make the solar panel (the underside of which can be seen in the bottom-left,
+on the table below my finger).
+<br>Look at the size of those 14 and 20 pin ICs! I wish I knew where to
+get more, they’re fantastic and I'm hooked - but I only had one of each...</td>
+
+<td>
+<blockquote><img SRC="smt1.jpg" BORDER=1 height=333 width=450 align=TEXTTOP></blockquote>
+</td>
+</tr>
+
+<tr>
+<td ALIGN=LEFT VALIGN=TOP><b>Lower Right:</b> The brains...
+<br>The control core (plus the 1381 trigger) next to a normal 74HC240 for
+comparison, both sitting on a 5mm grid.&nbsp;
+<br>The core consists of a 74LV245 and 74LV04, some resistors, as well
+as the various capacitors and wiring that is visible. (It is the section
+of the circuit diagram that is enclosed in the red box)
+<p>I think this picture makes it look bigger than it actually is :-)
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<blockquote><font size=+1><a href="#top">Back to Top</a></font>
+<p><font size=+2><a href="index.html">Back to Main Menu</a></font></blockquote>
+</td>
+
+<td ALIGN=LEFT VALIGN=TOP>
+<blockquote><img SRC="doc-chip2.jpg" BORDER=1 height=376 width=450></blockquote>
+</td>
+</tr>
+</table>
+
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<br>&nbsp;
+<blockquote>
+<blockquote>
+<blockquote>&nbsp;</blockquote>
+</blockquote>
+</blockquote>
+</td>
+</tr>
+</table></center>
+
+<center><table BORDER=0 CELLSPACING=0 CELLPADDING=0 HEIGHT="800" >
+<tr>
+<td HEIGHT="100%"></td>
+</tr>
+
+<tr>
+<td>
+<center>
+<br><img SRC="http://visit.geocities.com/counter.gif" ></center>
+</td>
+</tr>
+</table></center>
+
+</body>
+</html>
+<!-- text below generated by server. PLEASE REMOVE --></object></layer></div></span></style></noscript></table></script></applet><script language="JavaScript" src="http://us.i1.yimg.com/us.yimg.com/i/mc/mc.js"></script><script language="JavaScript" src="http://geocities.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.webhosting.yahoo.com/visit.gif?us1068931866" alt="setstats" border="0" width="1" height="1"></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001072&t=1068931866" ALT=1 WIDTH=1 HEIGHT=1>

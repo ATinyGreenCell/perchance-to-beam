@@ -1,0 +1,167 @@
+<HTML>
+<HEAD>
+<TITLE>Basic BEAM Robotics/Solarollers</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" >
+
+<P><Center><IMG SRC="title16.gif"></Center></P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P>At the heart of most solarollers is a circuit called the solarengine (or relaxation oscillator). The reason that solar powered robots need solarengines is that most small robots do not get enough power from their solar cells to be continually overcoming the friction required to move. If they use a solarengine, they will save up enough power to move slowly, even in less than full sunlight. Without a solarengine, your solaroller would only run in full sunlight, and probably not work at all on a cloudy day. Using a solarengine, you can also use a much smaller solar cell, and make it more resistant to damage.</P>
+
+<P>One thing that I like about solarengines is their simplicity and cheapness. Often times you can find most of the parts necessary to build one from scrapped electronic junk and give new life to that old walkman... </P>
+
+<B><P>Solarengines are classified into 3 categories:</P></B>
+
+<P><B>Type 1 -</B> The motor turns when the voltage in the circuit reaches a preset level. </P>
+
+<P><B>Type 2 -</B> The motor turns at a preset interval of time.</P>
+
+<P><B>Type 3 -</B> The motor is "charge curve differentiated." It's sort of a combination of type-1 and type-2. When capacitor slows down it's charging rate, it triggers the circuit.</P>
+
+<P>Most solarengines are type-1, because it is the easiest to get good efficiency using it. Type-2 solarengines are fairly efficient, and are useful in single neuron solarengines for creating phototropic behavior. Type-3 solarengines would be the most efficient, but they haven't been built <I>yet</I> (anyone feel like inventing one?). </P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+<Center><B><P>The normal diode triggered Solarengine. </P></B></Center>
+
+<P><IMG SRC="se1.gif" ALIGN=LEFT>
+<B>M1</B>-Motor. Any type, as long as it's pretty efficient. <BR>
+<B>R1</B>-2.2 K or greater. The bigger the resistance the less power to the motor. To a point, that is.<BR>
+<B>Q1</B>-3906 or equivilent.<BR>
+<B>Q2</B>-3904 or equivilent.<BR>
+<B>D1</B>- Zener diode, flashing LED, resistor, etc.<BR>
+<B>S1</B>-Solar cell. 2.5 volts or greater. <BR>
+<B>C1</B>-4700 uF or greater capacitor. Needs to be able to discharge fast.<BR></P>
+
+<P><B>Notes on Circuit:</B>   This is the original circuit designed by Mark Tilden, and is the basis for all of the other solarengines created thus far. The zener diode (1) can be replaced with diodes in series (2), a flashing LED (3), or even a resistor (4).  I found that using a flashing LED is the most efficient, followed by a zener diode, followed by diodes in series, and a resistor is last.  I find it interesting that a flashing LED is more efficient at triggering a Solarengine at a preset level than a zener, which is designed to act as a trigger! Just another mystery of BEAM tech.</P>
+
+<P>Originally, Mark Tilden used the zener diodes and diodes in series as methods of triggering this circuit.  Problem is, the don't make zener diodes that work below about 3 volts. Dave Hrynkiw of <A HREF="http://www.solarbotics.com" TARGET="_top">Solarbotics</A> was clever enough to use the Flashing LEDs for a trigger of about 2.4 volts, and Matt Jasper decided to try using resistors as a triggering method. Resistors allow you to have it trigger at almost any voltage, but are the least efficient. </P>
+
+<P><B>The solarengine works like so:</B></P>
+
+<P>The solar cell continually charges the capacitor (C1) until the voltage reaches the trigger voltage of the diode (D1)  and the charge from the capacitor is "dumped" to the motor via the two transistors. The resistor (R1) determines how much current passes through the motor when the circuit is triggered. Simple, huh?</P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<B><Center><P>The 1381 based solarengine. </P></Center></B>
+
+<P><IMG SRC="se2.gif" ALIGN=LEFT>
+<B>M1</B>-Motor. Any type, as long as it's pretty efficient. <BR>
+<B>R1</B>-2.2 K or greater. The bigger the resistance the less power to the motor. To a point, that is.<BR>
+<B>Q1</B>-2N3906 or equivilent.<BR>
+<B>Q2</B>-2N3904 or equivilent.<BR>
+<B>1381</B>- CMOS 2.7 volt trigger. <BR>
+<B>S1</B>-Solar cell. 2.5 volts or greater. <BR>
+<B>C1</B>-4700 uF or greater capacitor. Needs to be able to discharge fast.<BR></P>
+
+<P><B>Notes on Circuit:</B> This very efficient Solarengine isn't more complex than the normal version, but is much more efficient. I have begun to use this circuit in many of my Solarengine based projects. </P>
+
+<P>This circuit was designed by Andrew Miller after he discovered some CMOS voltage triggers in a copy of the Digi-Key catalog. I'm not sure if Dave Hrynkiw played a role in the development of this Solarengine, but I do know that a version of this circuit is used in his Photopopper kit.</P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<B><Center><P>A Type-2 solarengine. </P></Center></B>
+
+<P><IMG SRC="se3.gif" ALIGN=LEFT>
+<B>M1</B>-Motor. Any type, as long as it's pretty efficient. <BR>
+<B>R1</B>-2.2 K or greater. The bigger the resistance the less power to the motor. To a point, that is.<BR>
+<B>R2</B>-1 Mega Ohm <BR>
+<B>R3</B>-10 Mega Ohms<BR>
+<B>Q1</B>-2N3906 or equivilent.<BR>
+<B>Q2</B>-2N3904 or equivilent.<BR>
+<B>1381</B>- CMOS 2.7 volt trigger. <BR>
+<B>S1</B>-Solar cell. 2.5 volts or greater. <BR>
+<B>C1</B>-4700 uF or greater capacitor. Needs to be able to discharge fast.<BR>
+<B>C2</B>-0.22uFcapacitor<BR>
+<B>C3</B>-6.6uF capacitor<BR></P>
+
+<P><B>Notes on Circuit: </B>The twist on this cjrcuit is that instead of being voltage triggered, it's time triggered. Adjust the values of resistors R2 and R3, or the values of C2 and C3 to suit your needs. I reccommend increasing the values of the resistors as a general rule, but to get really long time values you are going to have to increase the values of the capacitors. Use the example values of the components for a 75 second charge followed by a burst of energy. This circuit has great applications for miniballs(see <A HREF="pg15.htm">Photovores</A> page) and other robots where it needs to be time operated (like solar walkers). </P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<Center><B><P>The micro power solarengine.</P></B></Center>
+
+<P><IMG SRC="se5.gif" ALIGN=LEFT>
+<B>M1</B>-Motor. Any type, as long as it's pretty efficient. <BR>
+<B>R1</B>-1 Meg Trim Pot<BR>
+<B>R2</B>-100K  Ohms <BR>
+<B>R3</B>-22K Ohms<BR>
+<B>R4</B>-470K Ohms <BR>
+<B>R5</B>-470K Ohms<BR>
+<B>Q1</B>-2N3906 or equivilent.<BR>
+<B>Q2</B>-2N3904 or equivilent.<BR>
+<B>Q3</B>-2N3906 or equivilent.<BR>
+<B>Q4</B>-2N3904 or equivilent.<BR>
+<B>D1</B>- Flashing LED <BR>
+<B>D2, D3</B>- General purpose diode, like the 1N4148<BR>
+<B>S1</B>-Solar cell. 2.5 volts or greater. <BR>
+<B>C1</B>-47000 uF or greater capacitor. <BR></P>
+
+
+<P><B>Notes on Circuit</B>: This solarengine is very, very effecient, but more complex than all the others. It also has a couple of cool features that the other Solarengines don't have, such as the abilty to reset the circuit when YOU decide. Most Solarengines achive reset only after the capacitor is nearly completely discharged. Motors on a rarely run  below 1.5 volts. This circuit will reset at about 1.2 to 1.5 volts, saving a lot of power! This circuit was designed by a cool guy named Ken Huntington. Check  <A HREF="http://www.xs4all.nl/~sbolt/e-lezersbijdrage.html" TARGET="_top">this page</A>for the circuit as described by him. </P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<Center><H3>Comparisons...</H3></Center>
+
+<P>I did a few comparisons of the solarenigines to see how much difference in efficiency there was between them. I had a simple setup: I used a battery pack with 2.75 volts and several resistors as my power supply, some 3906's and 3904's as my transitors, and a stopwatch to time how long it took for the solarengine to do one cycle. I took the time for 10 cycles, and then divided by10 to get a fairly accurate time per cycle. The motor was under moderate load, and I had the FLED covered with black heatshrink tubing to increase it's effieciency by about 5-10%. Here's what I found: </P> 
+
+<Center><P><IMG SRC="fledgrph.gif"></P></Center>
+
+<P>The FLED would trigger the solarengine at about 2.15 to 2.2 volts consistantly, but wouldn't trigger below about 1.5 mA. There was enough current to charge <I>almost</I> to the trigger voltage, but not quite. Basically, if your solarengine is using a 4700 uF capacitor, and hasn't triggered in 12-15 seconds, it's not ever going to. </P>
+
+<P>Ok, now for a comparison between the 1381-Triggered solarengine and a twisted version of it that I created once. The lower curve is that of the 1381 solarengine. The graph:</P>
+
+<Center><P><IMG SRC="compgrph.gif"></P></Center>
+<P>
+Now, the first thing you might notice is that it takes <I>longer</I> for the "more efficient" 1381 based solarengine to trigger than the FLED one. Why? Well, the 1381 circuits trigger about about 2.6 volts (the LED's trigger at 2.2 or 2.4 volts), so the capacitor takes longer to charge up to the higher voltage. Also, a capacitor doesn't charge in a linear fashion. It charges kinda funny, like this: </P>
+
+<Center><P><IMG SRC="chrggrph.gif"></P></Center>
+
+<P>The result is that the 1381 takes longer to charge, and takes slightly larger steps than a FLED engine, because it runs 0.4 volts higher. A 1381 also runs with much less current. </P>
+
+<P><B><I>Basically, a FLED solarengine won't charge below 1.0 mA, a 1381 won't charge below 0.1 mA, and a micro power solarengine won't charge below 0.01mA. </I></B></P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<Center><P><H3>Troubleshooting your solarengine. </H3></P></Center>
+<Center>
+<P>See the <A HREF="pg22.htm">letter FAQ</A> page, more speifically, <A HREF="pg22.htm#4">here.</A></P></Center>
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+<Center><H4>Makin' a Solaroller</H4></Center>
+
+<P>There are a couple of methods for harnessing the power from the solarengine. Since most motors run way too fast to be attached to a wheel, here are a couple of methods of powering a robot using your average, run-of-the-mill motors:</P>
+
+<P><IMG SRC="direct.gif" ALIGN=LEFT ALT="A direct drive! Cool, huh!"></P>
+<P><B>1</B>-Use a direct drive. This is the simplest method of powering a robot, and you'll find that it's one of the most practical. Most motors that come from Walkmans have a small pulley attached to their output shaft. Put a little piece of heat shrink tubing over it  to get some real traction. Make sure that your motor has enough torque to move the bot. If you're not sure, pull off the pulley and put the heat shrink tubing around the output shaft itself. </P>
+
+<P><IMG SRC="pulley.gif" ALIGN=LEFT ALT="Pulley drive!"></P>
+
+<P><B>2</B>-Use a pulley drive. In most walkmans, the motor's output shaft is attached to a pulley that is attached to  belt that turns a larger, slower turning pulley. It's a simple matter to pull out the whole assembly and get it work for your robot. It also gives it a cool look. Just make sure that the belt isn't too tight!</P>
+
+<P><B>3</B>-Use a motor with a gearbox and then just glue the wheel on the output shaft. This is on of the easiest methods of powering a solaroller, but it is by far the most expensive. Also it is tough to find small motors with gearboxes attached. </P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<H4>Some Things That Might Help:</H4>
+
+<P><IMG SRC="ball3.gif">Copper-clad welding rod makes good frames. It's easy to solder, too.</P>
+
+<P><IMG SRC="ball3.gif">All of the little mechanical parts from walkmans make great robot parts. The little rubber pinchrollers from cassette deck mechanisms make great wheels, and so do some of the larger pulleys, gears and such...</P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P>-<A HREF="http://people.ne.mediaone.net/bushbo/beam/oscillate.html" TARGET="_top">Brian Bush</A> has another set of plans for making a solarengine. Check it out! </P>
+
+<P>-An <A HREF="http://nis-www.lanl.gov/robot/html/plans.html" TARGET="_top">older set of plans</A> for a solaroller can be found here.The "Original Design" by Mark Tilden.</P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<H5><P>This site uses frames. If you have arrived at this page from an external link, please <A HREF="http://members.xoom.com/robots/">click here</A> to get to my main page so that the frames will load. </P></H5>
+
+<Center><H6>Copyright Ivar Thorson 1997-98</H6></Center>
+
+</BODY>
+</HTML>

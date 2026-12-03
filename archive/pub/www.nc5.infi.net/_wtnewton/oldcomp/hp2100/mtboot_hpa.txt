@@ -1,0 +1,66 @@
+* MT BOOT ROM FOR 13181/7970E MAGTAPE CONTROLLER/DRIVE
+ ORG 77600B
+DC EQU 14B
+CC EQU 15B
+START    LIB    1               CHECK IF FILE FORWARD WAS REQUESTED
+                SLB,RSS            ???
+                JMP    NRD        NO, JUST READ A FILE
+                CMA,INA           MAKE REQUEST NEG FOR COUNTER
+                STA    WCT        SAVE NUMBER AS COUNTER
+                LDB    SLORW   SELECT 0 AND REWIND
+FFL         JSB    CMD         OUTPUT COMMAND
+                SFS    CC            WAIT FOR COMPLETION
+                JMP    *-1            
+                LDB    FFC          GET FILE FORWARD COMMAND
+                ISZ     WCT         ANY FILES LEFT?
+                JMP    FFL          YES
+NRD        LDB    RDCMD  GET READ COMMAND
+                JSB     CMD        DO IT
+                STC    DC,C        START DATA CHANNEL
+                SFC    CC            CHECK FOR STATUS
+                JMP    STAT        YES
+                SFS    DC            ANY DATA
+                JMP    *-3            NO
+                LIB     DC,C        YES GET IT (RECORD COUNT)
+                BLF,BLF              POSITION COUNT TO LOWER BYTE
+                CMB                    MAKE IT NEGATIVE
+                STB    WCT         SAVE INPUT COUNT
+                SFC    CC            CHECK FOR STATUS
+                JMP    STAT        YES EXIT TO STATUS
+                SFS    DC             WAIT TO READ NEXT WORD
+                JMP    *-3
+                LIB    DC,C          GET LOAD ADDRESS
+                STB    0                START CHECKSUM
+                STB    CMD         AND ADDRESS POINTER
+                JMP    *+4
+NWD      STB    CMD,I        PUT WORD IN MEMORY
+               ADA   1                 ADD IT TO CHECK SUM
+               ISZ    CMD           MOVE UP ADDRESS
+               SFS    DC             WAIT FOR NEXT WORD
+               JMP    *-1
+               LIB    DC,C          GET DATA TO STORE IN MEMORY
+               ISZ    WCT           FINISHED WITH DATA?
+               JMP  NWD           NO READ NEXT WORD
+               CPB  0                  IS CHECKSUM OK?
+               JMP   NRD+3       YES - WAIT FOR COMMAND CHANNEL STATUS
+              HLT    00                NO
+STAT     LIA    CC               GET STATUS
+              ALF,ALF                POSITION EOF BIT
+              SSA                        IS IT EOF?
+              HLT    77B                YES
+              ALF,ALF                REPOSITION STATUS
+              RAR,SLA               YES, READ OK?
+              HLT    00                TELL OPERATOR
+              JMP    NRD            YES, READ NEXT RECORD
+CMD     NOP
+              OTB    CC               OUTPUT COMMAND
+              LIA    CC                CHECK IF REJECTED
+              RAR,RAR              
+              RAR,SLA                ??
+              JMP    *-4                YES, TRY AGAIN
+              STC    CC,C            NO, START COMMAND
+              JMP    CMD,I           RETURN
+SLORW    OCT 1501
+RDCMD    OCT 1423
+FFC            OCT 203
+WCT    NOP

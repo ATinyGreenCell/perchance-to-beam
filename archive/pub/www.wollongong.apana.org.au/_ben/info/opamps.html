@@ -1,0 +1,161 @@
+<html>
+<HEAD>
+<title>INFO: Operational Amplifiers</title>
+</HEAD>
+<body bgcolor="#EEFFFF" link="#800000" alink="#804040" vlink="#404080">
+<table width="100%" border="0">
+  <tr bgcolor="#000099"> 
+    <td colspan="8" height="34"> 
+      <h2 align="center"><font face="Arial, Helvetica, sans-serif" color="#CCFFFF" size="+3"> 
+        INFO: Operational Amplifiers</font></h2>
+    </td>
+  </tr>
+</table>
+<center>
+  <br>
+  <br>
+</center>
+<p>&nbsp; 
+<P>&nbsp;
+
+</P>
+<FONT="arial">
+<FONT SIZE="+2"> Compiled 18/11/98 Ben Hitchcock </FONT> <FONT SIZE="+1"> <BR>
+<BR>
+Op amps weren't used all that much in BEAM because they suck a bit more current 
+than we would like, although they often find their way into more complicated robots. 
+This is changing, however. There are some low-current op-amps out there now that 
+suck very little current, so are suitable for BEAM applications. They are a very 
+useful analog device which amplifies voltage - and are used almost everywhere 
+you can find an analog signal.<BR>
+<BR>
+You can buy lots and lots of different op-amps. Usually you can get away with 
+just using one type, and using other circuitry around it to get it to do what 
+you want.<BR>
+<BR>
+Allright, lets start with how they work.<BR>
+<BR>
+Op amps have a number of pins. Two of these are input pins, two are power, one 
+is output, and there are a couple more that we won't worry about today. Those 
+other pins are for taking care of inaccuracies in the chip - don't worry about 
+them.<BR>
+<BR>
+What the op-amp does is pretty special. It takes the difference between the two 
+input voltages, multiplies it by a heck of a lot, and outputs the signal. The 
+ratio of the output to input voltages is called the Gain. <BR>
+What most people do when designing a circuit is forget about which particular 
+op-amp they are using, and do all their sums using an ideal op-amp: one with infinite 
+gain, infinite input resistance, and zero output resistance. For normal electronic 
+levels, this simplification doesn't make much difference at all.<BR>
+<BR>
+Let's start with the simplest op-amp circuit you can get: a comparator.<BR>
+<IMG SRC="fig10.gif"><BR>
+Op amps usually have 2 supply rails - +volts and - volts. In this case, we will 
+use +15 volts and -15 volts.<BR>
+<BR>
+When the input is at zero volts, the output will be zero - because there is no 
+difference between the 2 input leads. However, as soon as the input goes above 
+0 volts, the output will shoot up to the saturation level, which is usually pretty 
+close to +15 volts. When the input goes below 0 volts, the output will shoot down 
+to -15 volts and stay there as long as the input is below 0 volts.<BR>
+<BR>
+So if you put a small sine wave into the input of the op-amp, you will get a large 
+square wave out.<BR>
+<BR>
+This circuit, although useful, could be improved somewhat. How do we make circuit 
+amplify a voltage by a set amount?<BR>
+<BR>
+Lets tie the inverting input of the op-amp to the output and see what happens:<BR>
+<IMG SRC="fig11.gif"><BR>
+Now, as soon as we put some voltage on the input, the output will shoot up, which 
+drags the inverting input along with it, until... the output is the same voltage 
+as the input. This means that both inputs are at roughly the same voltage. There 
+will be a miniscule difference between them, and this difference is multiplied 
+by the op-amps gain which in this case is infinite...<BR>
+Just take it from me that this circuit is a unity-gain buffer. The output is exactly 
+the same voltage as the input. This circuit is useful when you want to measure 
+a voltage, but you don't want to pull much current from the thing you are measuring.<BR>
+So how do we get a gain of more than 1? Here's where you need to add some extra 
+resistors...<BR>
+<IMG SRC="fig12.gif"><BR>
+You can think of this configuration as working like a voltage divider. When the 
+op-amp isn't saturated, then both input terminals are at the same voltage. So 
+the input voltage = the output voltage * (R1 / (R1 + R2))<BR>
+<BR>
+<PRE>
+
+           Vi     =  Vo  * (R1 / (R1 + R2))
+         Vo / Vi  =  (R1 + R2) / R1
+         Gain     =  1 + (R2/R1)
+
+</PRE>
+If we wanted a gain of 10, then we have to make R2/R1 = 9. So we could use a 9K 
+resistor, and a 1K. This would mean if we put a 1 volt sine wave into the op-amp, 
+we would get a 10 volt sine wave out.<BR>
+<BR>
+Here are some of the more common circuits using op-amps. You can follow the same 
+logic to arrive at the gains for them. I will just draw the circuit and state 
+what the gain is.<BR>
+<IMG SRC="fig13.gif"><BR>
+inverting configuration: Gain = -R2/R2 <BR>
+<BR>
+<BR>
+<IMG SRC="fig14.gif"><BR>
+Difference amplifier: Vout = (R2 / R1) * (V1 - V2) <BR>
+<BR>
+<BR>
+<IMG SRC="fig15.gif"><BR>
+integrator: output = (Vin * time) / (R * C) <BR>
+<BR>
+<BR>
+<A HREF="index.html"><IMG BORDER="0" SRC="back.gif">Back to home</A> 
+<script language="JavaScript">
+<!--
+function MM_jumpMenu(targ,selObj,restore){ //v3.0
+  eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
+  if (restore) selObj.selectedIndex=0;
+}
+//-->
+</script>
+
+<HR>
+<form>
+<table border="0" bgcolor="#000099" width="100%">
+  <tr bgcolor="#000099" bordercolor="#000099"> 
+    <td colspan="1" height="17" valign="middle"><font color="#CCFFFF" face="Arial, Helvetica, sans-serif">Quick 
+      Navigation:</font></td>
+    <td colspan="1" height="17" valign="middle">  
+        <select name="menu1" onChange="MM_jumpMenu('parent',this,1)">
+          <option selected>Go to:
+          <option value="/~ben/">Home</option>
+          <option value="/~ben/info/index.html">INFO pages
+          <option value="/~ben/BEAMlinks.html">Links page
+          <option value="/~ben/icq.html">ICQ page
+          <option value="/~ben/email.html">email me
+          <option value="/~ben/search.html">Search my site
+          <option value="/~ben/">--- robots ----
+          <option value="/~ben/alf/index.html">Alf
+          <option value="/~ben/cricket/index.html">Cricket
+          <option value="/~ben/dragon/index.html">Dragonfly
+          <option value="/~ben/fred/index.html">FRED
+          <option value="/~ben/psyclone/index.html">Psyclone
+          <option value="/~ben/seaplane/index.html">Seaplane
+          <option value="/~ben/spot/index.html">Spot
+          <option value="/~ben/symet/index.html">Symet
+          <option value="/~ben/team/index.html">Team robots
+          <option value="/~ben/walker/index.html">Walker
+        </select>
+    </td>
+    <td height="17" valign="middle"> 
+      <h2><font color="#CCFFFF" size="4">Ben Hitchcock's Robot Farm </font></h2>
+    </td>
+      <td height="17" valign="middle"> <font color="#00FFFF">Last modified <!-- #BeginDate format:Am1 -->January 3, 2001<!-- #EndDate --> </font> </td>
+  </tr>
+</table>
+</form>
+<form name="form1">
+</form>
+  
+
+</body>
+</html>

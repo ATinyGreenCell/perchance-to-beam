@@ -1,0 +1,268 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Headwalker - Control Module 4</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="HeadWalker combines a two-motor walker with a 
+   light-seeking head.">
+</HEAD>
+
+<BODY BGCOLOR="#ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <H2 ALIGN="center">HeadWalker - Control Module Model 4</H2>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="index.html">Home</A>]
+    [<A HREF="m_machine.html">Machines</A>]
+    &nbsp;
+    &nbsp;
+    &nbsp;
+    [<A HREF="hdwk_01.html">Headwalker</A>]
+    [C/M Model 4]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+
+   <H4><EM>Control Module - Model 4</EM></H4>
+
+   This is by far the most complex and -- if it works -- sophisticated control module 
+   I've designed for HeadWalker. It has never been built, and it uses some principles 
+   that haven't been tested. Use at your own risk (and tell me if it works)! The principle 
+   of operation is this:
+
+   <UL>
+    <LI>The PSH is always attempting to "look at" the brightest source of light.
+    <LI>Normally the robot responds to the head by turning in the direction the 
+        head is facing.
+    <LI>If one of the tactile sensors touches an object, the output from the PSH is 
+        turned off and the robot backs away while turning. It then walks forward for 
+        a while, ignoring signals from the head. This ensures it will not keep 
+        returning to the same obstruction.
+    <LI>If both tactile sensors touch an object, the robot backs directly away from 
+        the obstruction. Then it moves forward, but turns at the same time. If it is 
+        turning when it runs into the 
+        obstacle, then after backing away, it will turn in the <EM>opposite</EM> 
+        direction. This virtually guarantees it won't keep running into the same 
+        obstacle. If the head is pointed straight ahead when it runs into the obstacle, 
+        it will turn one way or the other, at random.
+
+   </UL>
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="hdwk_x_02-01.gif" ALIGN="center" WIDTH="680" HEIGHT="600" BORDER="1"
+         HSPACE="10" ALT="Headwalker control circuit - Model 4.">
+
+      <BR CLEAR="left">
+     </DIV>
+   <P>
+
+   The various inverters and neurons in the diagram perform these functions:
+   <DL>
+    <DT><STRONG>Nu<SUB><SMALL>1</SMALL></SUB></STRONG></DT>
+    <DD>A pair of Nu neurons with a just enough delay to filter out false signals from 
+      the tactile switches. Resistors R1 and capacitors C1 determine this delay. Resistors 
+      R2 reset the neurons after the switches open. R2 should be at least 4 times R1.</DD>
+    <DT><STRONG>Nv<SUB><SMALL>2</SMALL></SUB></STRONG></DT>
+    <DD>A pair of Nv neurons which determine how long the robot reverses or turns. The 
+        reverse & turn time is set by resistors R3 and capacitors C2. If both tactile 
+        sensors are tripped, the reversing time is longer, set by resistance (R3 + R4) and 
+        capacitors C2. A good starting point is to have R4 = R3.</DD>
+    <DT><STRONG>/AND</STRONG></DT>
+    <DD>The Schmitt inverter acts as an AND gate with inverted logic. It sends a low output 
+        signal as long as at least one of the tacticle sensors remains untripped. When both 
+        sensors are tripped, it sends a high output signal which indicates a near head-on 
+        collision with an obstacle. The high output signal has two 
+        functions: to switch the resistors R4 into the delay circuits of 
+        Nv<SUB><SMALL>2</SMALL></SUB>; and to "prime" Nv<SUB><SMALL>3</SMALL></SUB> and 
+        Nv<SUB><SMALL>4</SMALL></SUB> to respond when the AND output goes low again.
+        Resistors R5 should be selected to minimize current loss when one tactile sensor
+        is tripped. R6 should be approximately twice R5, or a little higher.</DD>
+    <DT><STRONG>Nv<SUB><SMALL>3</SMALL></SUB></STRONG></DT>
+    <DD>This Nv neuron fires after both tactile switches have tripped and the reversing 
+        circuits time out again; in other words, when the AND output goes from high back 
+        to its normal low condition. The output of this neuron overrides the reversing 
+        feature when a "back and turn" signal is received. The values of C3 and R7 
+        determine how long the override remains in effect. A suggested starting point is 
+        to have C3 = C2, and R7 = R3.</DD>
+    <DT><STRONG>Rnet</STRONG></DT>
+    <DD>This is a network of diodes and resistors that affect the walker reversing 
+        circuit. Normally the diodes prevent any signal from being sent, so the 
+        walker maintains its default setting (no reverse). A tactile response from 
+        either sensor will pull the reverse line low through the 10k resistors. 
+        However, a signal from Nv<SUB><SMALL>3</SMALL></SUB> will override these 
+        reverse signals and force the walker to ignore them.</DD>
+    <DT><STRONG>Nv<SUB><SMALL>4</SMALL></SUB></STRONG></DT>
+    <DD>Normally this Nv neuron has a low output which neutralizes the oscillating outputs 
+        from the <EM>random turn bicore</EM>. Like Nv<SUB><SMALL>3</SMALL></SUB> it 
+        fires after both tactile switches have tripped and the reversing circuits time 
+        out again. When it fires, a very brief window is opened where a high bicore output 
+        can reach <EM>one</EM> of the Nv<SUB><SMALL>2</SMALL></SUB> neurons. This 
+        simulates a tactile contact on one side of the robot, starting a turn sequence. 
+        Note, however, that because Nv<SUB><SMALL>3</SMALL></SUB> is also active at the 
+        same time, the usual reversing function is disabled.</DD>
+    <DT><STRONG>Nm<SUB><SMALL>5</SMALL></SUB></STRONG></DT>
+    <DD>These are special Nv neurons that act as long-term memories
+        <SUP><SMALL>1</SMALL></SUP>. They "monitor" the 
+        head circuit output and act as simple inverters as long as a head signal is being 
+        received. Basically, a change in the input signal makes the memory neuron "fire", 
+        but it never times out because the balanced resistors prevent the bias point 
+        voltage from crossing either the high or low threshold. When the head signals 
+        are disabled, the Nm neurons retain their last state indefinitely. Suggested 
+        values are 100k for R10, and 0.1 microfarads for C6.</DD>
+    <DT><STRONG>Nv<SUB><SMALL>6</SMALL></SUB></STRONG></DT>
+    <DD>These two neurons form a positively-connected bicore that can be stopped and 
+        started by the Nm<SUB><SMALL>5</SMALL></SUB> memory neurons. As long as the head 
+        is not turning, the Nm neurons have a high output which is ignored by the bicore. 
+        This results in a slowly oscillating output. If the head is turning, <EM>one</EM> 
+        of the memory neurons will have a low output, locking the bicore into one state.
+        When a tactile sensor is tripped, the head output is disabled and the Nm neurons 
+        "remember" the last outputs from the head. If the head was turning, this information 
+        locks the bicore and the bicore output indicates which way the head was facing at 
+        the moment of contact. If the head was not turning, the bicore produces an pseudo-
+        random oscillating output. It is this output that is used to produce a false 
+        trip on one side of the robot after it has backed away from a head-on obstruction.
+        This circuit needs to run quite a bit slower than Nv<SUB><SMALL>4</SMALL></SUB> 
+        which samples it. A suggested starting point is R11 x C7 > 20 times R9 x C5.</DD>
+    <DT><STRONG>Nu<SUB><SMALL>7</SMALL></SUB></STRONG></DT>
+    <DD>This neuron remains inactive until one or both of the tactile sensors is tripped. 
+        As soon as it is activated, it turns off the head output signals and holds them off.
+        After all tactile outputs have ceased, the neuron holds the head off for a while 
+        to allow the robot to complete its avoidance behaviour without being influenced 
+        by the head. Suggested starting values are C4 = C2, and R8 = R3.</DD>
+   </DL>
+
+   <P>
+   <H3>Component Values</H3>
+
+   The following table lists some suggested component values which ought to be suitable 
+   for 15 RPM motors. A slower motor would need higher values for the RxC product as 
+   noted. A faster motor might use lower values.
+
+   <P>
+   <TABLE BORDER="2" CELLSPACING="0" CELLPADDING="4" ALIGN="LEFT" WIDTH="700">
+     <TR ALIGN="center">
+      <TD COLSPAN="4">Suggested Component Values</TD>
+     </TR>
+     <TR ALIGN="center">
+      <TD>Element</TD>
+      <TD>Capacitors</TD>
+      <TD>Resistors</TD>
+      <TD>Comments</TD>
+     </TR>
+     <TR ALIGN="left">
+      <TD ROWSPAN="2">Nu1</TD>
+      <TD>C1 = 0.47 uF</TD>
+      <TD>R1 = 220 k ohm</TD>
+      <TD>C1 x R1 = 0.1 sec. False trip prevention, independent of motor speed.</TD>
+     </TR>
+     <TR ALIGN="left">
+      <!-- occupied -->
+      <TD>&nbsp;</TD>
+      <TD>R2 = 2.0 M ohm</TD>
+      <TD>R2 > 5 x R1. Nu reset, independent of motor speed.</TD>
+     </TR>
+     <TR ALIGN="left">
+      <TD ROWSPAN="2">Nv2</TD>
+      <TD>C2 = 1.0 uF</TD>
+      <TD>R3 = 5.6 M ohm</TD>
+      <TD>C2 x R3 = Back and turn time (one sensor tripped).</TD>
+     </TR>
+     <TR ALIGN="left">
+      <!-- occupied -->
+      <TD>&nbsp;</TD>
+      <TD>R4 = 5.6 M ohm</TD>
+      <TD>R4 = R3. C2 x (R3+R4) = Back up time (both sensors tripped). </TD>
+     </TR>
+     <TR ALIGN="left">
+      <TD ROWSPAN="2">/AND</TD>
+      <TD>&nbsp;</TD>
+      <TD>R5 = 100 k ohm</TD>
+      <TD>10 k < R5 < 100 k. Current control, independent of motor speed. </TD>
+     </TR>
+     <TR ALIGN="left">
+      <!-- occupied -->
+      <TD>&nbsp;</TD>
+      <TD>R6 = 220 k ohm</TD>
+      <TD>R6 > 2 x R5. Independent of motor speed.</TD>
+     </TR>
+     <TR ALIGN="left">
+      <TD>Nv3</TD>
+      <TD>C3 = 1.0 uF</TD>
+      <TD>R7 = 5.6 M ohm</TD>
+      <TD>C3 x R7 = C2 x R3. Disable reverse after backing away from a head-on
+          obstruction.</TD>
+     </TR>
+     <TR ALIGN="left">
+      <TD>Nu7</TD>
+      <TD>C4 = 1.0 uF</TD>
+      <TD>R8 = 5.6 M ohm</TD>
+      <TD>C4 x R8 = C2 x R3. Disable head output after sensor signals stop.</TD>
+     </TR>
+     <TR ALIGN="left">
+      <TD>Nv4</TD>
+      <TD>C5 = 0.22 uF</TD>
+      <TD>R9 = 56 k ohm</TD>
+      <TD>C5 x R9 > C2 x 10 k ohm. Sample bicore output to simulate a trip.</TD>
+     </TR>
+     <TR ALIGN="left">
+      <TD>Nm5</TD>
+      <TD>C6 = 0.10 uF</TD>
+      <TD>R10 = 100 k ohm</TD>
+      <TD>10 k ohm < R10 < 100 k ohm. Independent of motor speed.</TD>
+     </TR>
+     <TR ALIGN="left">
+      <TD>Nv6</TD>
+      <TD>C7 = 0.22 uF</TD>
+      <TD>R11 = 1.0 M ohm</TD>
+      <TD>C7 x R11 > 20 x C5 x R9. Independent of motor speed.</TD>
+     </TR>
+   </TABLE>
+   <BR CLEAR="all">
+
+   <P>
+   <H3>Notes</H3>
+   <OL>
+    <LI>John A. deVries II first brought this type of memory neuron to my attention.
+   </OL>
+   <P>
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="index.html">Home</A>]
+    [<A HREF="m_machine.html">Machines</A>]
+    &nbsp;
+    &nbsp;
+    &nbsp;
+    [<A HREF="hdwk_01.html">Headwalker</A>]
+    [C/M Model 4]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2001-05-05.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

@@ -1,0 +1,283 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Machines - Slider Variations</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Slider has very limited walking capability. It was 
+   built to test various theories about motor control feedback.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%"></TD>
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <H2 ALIGN="center">Slider Variations</H2>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="index.html">Home</A>]
+    [<A HREF="m_machine.html">Machines</A>]
+    &nbsp;
+    &nbsp;
+    &nbsp;
+    [<A HREF="sldr_01.html">Slider</A>]
+    [<A HREF="sldr_02.html">Design</A>]
+    [Variations]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+   Since I first published my Slider page, several visitors have suggested improvements 
+   and variations. I'll discuss some of the more interesting ones on this page. First, one 
+   of my own improvements.
+
+   <P>
+   <H3>A Better Edge Detector</H3>
+
+   The edge detector is simply a contact switch that closes when a feeler near the motor
+   drops over a "cliff" (such as the edge of a desk). This is a fairly useful device, 
+   because Slider needs a flat, smooth surface to slide on which in many homes 
+   means a desk or countertop. The theory is that when the edge detector circuit (an 
+   Nu neuron) fires, it forces all the motors to rotate further than normal. 
+   This changes the direction Slider will try to move and hopefully will steer it back 
+   into a safe region.
+   <P>
+   In practice what frequently happens is the edge detector trips, the motors change 
+   their orientation, but Slider doesn't move far enough away from the edge to pull the 
+   feeler back up onto the flat surface. Consequently, the edge detector remains active 
+   and the motors rotate to yet another position. All too often Slider ends up shuffling 
+   around on the edge of a cliff, always changing direction, but never quite getting back 
+   to safety. Eventually a foot drops off the edge and it's "game over".
+   <P>
+   One solution is to insert an Nv neuron after the Nu edge detector circuit. When the 
+   Nu neuron fires, the Nv neuron also fires. It remains active just long enough to change 
+   the motor position about 180 degrees, but then times out (even if the feeler is still 
+   over the edge). The Nv neuron will not fire again until the Nu resets itself.
+
+   <P>
+     <IMG SRC="sldr_x_03-01.gif" ALIGN="left" WIDTH="400" HEIGHT="350" Border="1"
+          VSPACE="10" HSPACE="20" ALT="Complete circuit with improved sensory capability.">
+
+   The diagram on the left shows the new edge detectors circuit in red. In order to fit it 
+   on a single 74HC14, the flashing LED had to be sacrificed. While this may seem fairly 
+   trivial, remember that Slider has no "front". With two LEDs mounted on the main control 
+   board (one to indicate when all three motors are turning), it was very useful to know 
+   which one indicated an edge or an obstacle.
+   <P>
+   I've also changed the values in this circuit to better suit an Omron gearmotor. My 
+   motors turn at about 24 RPM with a 6 volt supply, or 144 degrees per second. A neuron 
+   delay of just under half a second gives about 60 degrees of motion, which is perfect 
+   for this configuration. If your motors are faster or slower, you will need to adjust 
+   the RC values in proportion. 
+   <P>
+   In normal operation, the microcore behaves as ususal. The fourth neuron has a tiny bit 
+   more resistance (0.25%) in this case due to the extra 4.7 k resistor, but that is hardly 
+   significant. In fact, if your motors turn a little bit slower during the "all together" 
+   cycle, you can increase this resistor value to make them run longer.
+   <P>
+   When a feeler goes over the edge, the Nu neuron (in red, on the left) fires and the 
+   output goes from its normally low condition to high. This rising signal fires the Nv 
+   neuron to the right, which bypasses the 2.0 Meg resistor in the microcore circuit. 
+   This causes the reverse cycle (where all three motors turn together) to virtually 
+   disappear. Instead, the motors keep going through their individual forward cycles until 
+   the Nv neuron times out, after which the microcore resumes its normal operation. By 
+   this time the motors will have gone through enough forward-only cycles to rotate the 
+   feet around by about 180 degrees. When the motors resume their normal cycle, the 
+   robot will head away from the edge.
+   <P>
+   Finally, the edge detector Nu neuron has a rather long delay as well. This means the 
+   robot has to have pulled it's feeler away from the edge for a while before the edge 
+   detector can reset. If this delay is too short, the robot can oscillate on the brink 
+   with a feeler just going back and forth over the edge. Each time it pulls up, the 
+   circuit resets. When it goes back over, the circuit trips again, and the motors begin 
+   to turn forward 180 degrees once more. All to often, when the feeler finally gets 
+   shifted away from the edge, it's hanging in space and the robot is going in the wrong 
+   direction.
+   <P>
+   This circuit works quite well, but does not absolutely guarantee your robot won't get 
+   hung up on an edge (or worse). If it manages not to reverse direction while a feeler 
+   is hanging out in space, then it will keep heading for the edge. In fact, the edge 
+   detector works best when the motors are mechanically synchronized.
+
+   <BR CLEAR="all">
+
+   <P>
+   <H3>Keeping The Motors Aligned</H3>
+
+   Slider moves well when the motors are aligned. That is, when their legs sweep out exactly 
+   the same angle, so they are always parallel. Unfortunately the legs always seem to 
+   drift out of alignment. The problem is that the legs travel slightly different amounts 
+   from each 
+   other on their forward strokes. And the distance travelled on the reverse stroke may 
+   be different from on the forward stroke. So gradually, one or more of the motors begin 
+   to slowly "drift" around to different positions. There are two ways to fix this problem. 
+   One is to make sure the legs all move the same distance as each other. The other is to 
+   at least make sure each leg moves the same distance forward as backward.
+   <P>
+   There are two ways to control the distance a leg travels. One is to adjust the length 
+   of time the motor runs; the other is to adjust the speed of the motor. Usually the 
+   practice is to adjust the motor run time by using a variable resistor in the Nv 
+   neurons that operate the motor. The preference for this method can be attributed to two 
+   factors: it's very simple to do; and up until now there hasn't been a simple, convenient 
+   method to vary the speed.
+   <P>
+   In a recent discussion regarding the synchronization problems I was having, Wilf Rigter 
+   suggested a simple Pulse Width Modulation (PWM) speed control circuit. While it uses 
+   more components than the method of changing the neuron delay, it has the useful feature 
+   that it can be added to an existing microcore circuit by making just four 
+   "add-on" connections to the robot. There is no need to break open existing connections 
+   to add variable resistors to the Nv neurons. Wilf's original message and circuit can be 
+   found at:
+     <BR><A HREF="http://groups.yahoo.com/group/beam/message/15797">
+     http://groups.yahoo.com/group/beam/message/15797</A>
+   <P>
+   Wilf has kindly given permission to reproduce his message and diagram. I've redrawn his
+   circuit to conform to the style I use, and combined it with Slider's basic control 
+   circuit to show how all the pieces come together. Wilf's circuit is shown in red.
+   <P>
+
+   <DIV ALIGN="center">
+     <IMG SRC="sldr_x_03-02.gif" WIDTH="600" HEIGHT="460" Border="1"
+          VSPACE="10" HSPACE="20" ALT="Basic circuit with PWM motor speed control.">
+     <BR CLEAR="all">
+   </DIV>
+
+   A few things to note:
+   <UL>
+    <LI>Both the main control circuit and the PWM circuit are microcores.
+    <LI>Both circuits are entirely independent. They are not synchronized in any way.
+    <LI>The PWM microcore completes 60 full cycles in the time it takes the 
+        main control circuit to complete one cycle.
+    <LI>The PWM microcore is not balanced: the fourth neuron has a delay ten times 
+        longer than each of the other neurons.
+    <LI>The first three neurons in the PWM circuit turn <EM>off</EM> the motor drivers 
+        when they fire. Each of these neurons are inactive most of the time, so they 
+        only turn off the motor drivers for a small portion of the time.
+   </UL>
+   And with that, I'll let Wilf explain the circuit.
+   <P>
+
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="top" WIDTH="3%"></TD>
+     <TD ALIGN="top" WIDTH="90%">
+      <HR>
+      <CITE>
+      <BR>Date: Mon, 9 Jul 2001
+      <BR>From: Wilf Rigter
+      <BR>To: Bruce Robinson
+      <P>
+      As a follow up ...
+      <P>
+      ... the effectiveness and efficiency of the
+      control circuit depends on the synchronization of the three motors. If a
+      simple circuit could be added to adjust the relative speed of rotation in
+      the three Slider motors, this would reduce the need for careful matching of
+      the gear motors.
+      <P>
+      All that is needed is a simple microcore circuit to control the relative
+      speed of each motor by pulse width modulation of the existing 74AC240 motor
+      driver enable pins.  This speed control is relatively simple to build and
+      since the PWM sigals for all three motors operate near 100% there is little
+      overall power loss. The main idea is to use a fast active high output uCore
+      with 3 Nvs adjusted for approximately .5-2ms and the 4th Nv adjusted for
+      20ms. That means the overall uCore period is about 25ms and the PWM
+      frequency is about 40Hz. Since the active high Nv outputs disable each motor
+      driver between 2%-8% of the total ON time, the overall speed is only
+      minimally affected and is meant only to adjust for small differences in the
+      motor performance. Since it is only necesary to control motor speed during
+      the return stroke, the PWM signal can be forced to 100% during the time of
+      the individual leg forward strokes. This is conveniently done by holding
+      the 4th PWM uCore Nv input low with the 4th Nv of the slider core during all
+      but the return stroke. The slider core 4th Nv acts like a sort of PNC signal
+      for the PWM uCore so the PNCfree diodes are not required for the PWM uCore.
+      <P>
+      wilf
+      </CITE>    
+      <DIV ALIGN="right"><SMALL>Copyright &copy; 2001 Wilf Rigter</SMALL></DIV>
+      <HR>
+     </TD>
+     <TD ALIGN="top" WIDTH="3%"></TD>
+    </TR>
+   </TABLE>
+
+   <P>
+   I can't yet say whether it makes any difference using the PWM method of changing the 
+   distance the motor travels, or changing the delay in the neurons in the main circuit.
+   In theory it shouldn't make any difference, but there may be dynamic affects that 
+   make one method superior. Were I starting from scratch, my inclination would be to 
+   install both methods and experiment with each of them. They are perfectly compatible.
+
+   <P>
+   <H3>Synchronizing The Motors With Feedback</H3>
+
+   There is one problem with the two methods discussed in the previous section. Neither one 
+   responds to what the motor is actually doing. The assumption is that we can balance the 
+   motor control circuits perfectly so the motors never get out of synch. The experience of 
+   a great many people with a variety of walkers suggest that this is not likely to happen. 
+   No matter how carefully we try to get those motors moving exactly the same distance, 
+   normal statistical variation will eventually defeat us.
+   <P>
+   The obvious solution is to introduce some type of feedback mechanism that will try to 
+   force the motors back to their proper position should they get too far out of line. 
+   Centering springs provide exactly the mechanism we need. Unfortunately, centering 
+   springs would not be able to adapt to a new motor position (such as when the robot 
+   changed directions), so that solution is very limiting.
+   <P>
+   I have not easy solutions yet. Whatever mechanism is used, it will somehow need to know 
+   the orientation of each motor output shaft. That is proving difficult to do with 
+   Omron gearmotors. I invite suggestions. By the way, synchronization using feedback is 
+   much easier when the legs just swing back and forth in a straight line. It's the rotary 
+   motion with vertical motor shafts that causes difficulties.
+
+   <P>
+   <H3>A Panic Button</H3>
+
+   Slider has already had one accident, when it fell off my desk into a wastebasket. The 
+   edge detectors are not 100 percent reliable. The problem is not when a leg drops over 
+   the edge, but when the other two legs keep shifting slider forward slightly. One very 
+   practical solution is to have a button or contact of some sort directly under each 
+   motor. When a leg goes over the edge, the switch sends a positive signal to the 
+   enable pins on all three motor drivers. This turns off the motors until a human 
+   intervenes. Adding some kind of sound generator to announce the problem would be 
+   useful as well.
+   <P>
+   <EM>Stay tuned for more slider ideas ... </EM>
+   
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="index.html">Home</A>]
+    [<A HREF="m_machine.html">Machines</A>]
+    &nbsp;
+    &nbsp;
+    &nbsp;
+    [<A HREF="sldr_01.html">Slider</A>]
+    [<A HREF="sldr_02.html">Design</A>]
+    [Variations]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2001-07-14.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%"></TD>
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

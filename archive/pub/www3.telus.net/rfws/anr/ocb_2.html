@@ -1,0 +1,276 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>OCB - Receiver</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Basic IR Receiver circuit.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="5%" BGCOLOR="d0d0d0">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="95%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H3 ALIGN="right"><EM>ANR - Advanced</EM></H3>
+   <H1 ALIGN="center">OCB - Receiver</H1>
+   <DIV ALIGN="center">
+     <IMG SRC="ocb_x_hdr_3.gif" ALIGN="baseline" WIDTH="160" HEIGHT="75" ALT="LM324 picture">
+   </DIV>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [Receive]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------- Introductory text --------------------------------->
+   <P>
+   <H2>IR Receiver Module</H2>
+
+   The IR receiver is just as important as the transmitter in the Optically Coupled
+   Bicore. There are two problems that need to be addressed with the design. The receiver 
+   has to distinguish the transmitted IR light from the background IR, and then must 
+   amplify the signal so it can be used with conventional bicore circuitry.
+   <P>
+   A key element in the receiver design is the operational amplifier, or op-amp. This 
+   device can be configured in many different ways using resistor networks. In this 
+   case we'll use one as a signal amplifier, and a second one as a comparator. The 
+   actual device used is an LM324 Quad op-amp.
+   <P>
+
+   <IMG SRC="ocb_x_crt_2.gif" ALIGN="right" WIDTH="380" HEIGHT="200"
+       VSPACE="10" HSPACE="10" Border="1" ALT="Receiver">
+
+   The IR photodiode is the first of 5 elements in our receiver. It produces a small 
+   voltage in response to infrared radiation, less than half a volt. Background IR 
+   can be 1/4 volt or more in a room lit by incandescent bulbs, so the signal must 
+   be processed to distinquish transmitted light from background light.
+   <P>
+   The second element in the receiver is a capacitor-resistor pair used to filter out 
+   the background IR light. This portion of the circuit has a superficial resemblance  
+   to a classic Nv neuron, but it is actually quite different. Capacitor C1 will not 
+   conduct current but will pass through a <EM>change</EM> in voltage when the
+   photodiode detects an IR beam. What passes through the filter is the difference 
+   between the input signal and the background radiation. Resistor R1 keeps the 
+   filter output close to 0 volts unless there is a sudden rise in the photodiode 
+   voltage. This prevents the filter from passing a signal caused by 
+   changing background IR light.
+   <EM>Diode D1 prevents the filter output voltage from going negative when the input 
+   signal drops. Since the LM324 has internal static protection diodes that serve 
+   the same function, D1 isn't required unless you use a different op-amp that has 
+   no internal diodes.</EM>
+   <P>
+   The first op-amp is configured as a voltage multiplier. It increases the filter 
+   output voltage by an order of magnitude, raising it from a fraction of a volt 
+   to several volts.
+   <P>
+   The second op-amp compares the magnified voltage to a reference voltage, which is 
+   set by a trimpot. If the input is higher than the reference voltage, the output of 
+   the second op-amp rises to its maximum level (typically 70% of Vcc). If the 
+   input is below the reference voltage, the second op-amp produces a low output.
+   <P>
+   Finally, a standard Schmitt inverter is used to clean up and invert the signal. This 
+   is the receiver output. When the receiver circuit detects an IR input, the receiver 
+   output is low, and when there is no IR input, the receiver output is high. This is 
+   exactly the type of signal that is needed to operate a grounded Nv neuron in a bicore.
+
+   <BR CLEAR="all">
+
+   <P>
+   <H2>Component Values For Practical Applications</H2>
+
+   Regardless of the intensity of IR light striking it, the photodiode cannot produce 
+   more than 0.52 volts. Typically it will be less, down around 0.35 to 0.4 volts. 
+   Background radiation can produce a signal as high as 0.3 volts, so it's essential 
+   to concentrate on the difference between an IR beam and the background light. 
+   Capacitor C1 was selected based on experiments with a range of values. Values less 
+   than 0.1 did not produce good results. Resistor R1 determines how quickly the
+   filter adjusts to a change in background radiation. If R1 is too high the filter 
+   might pass through a background change as a signal. If R1 is too low, the circuit 
+   may not have time to respond to a legitimate IR pulse. The value of 3.0 Megohms 
+   gave a nice balance.
+   <P>
+   Of special note is the effect of R1 on sensitivity. As R1 is raised, the circuit
+   will detect signals at a greater distance. As R1 is lowered, the system has a 
+   greater tendency to self-activate in low light levels (i.e., create a false 
+   indication).
+   <P>
+   Resistors R2 and R3 turn the first op-amp into a voltage multiplier. The actual 
+   formula is:
+
+   <PRE>
+   f = (R2 + R3) / R3
+   </PRE>
+
+   In the circuit diagram,
+
+   <PRE>
+   f = (220,000 + 10,000) / 10,000 = 23
+   </PRE>
+
+   In other words, the voltage difference produced by the filter is multiplied by a 
+   factor of 23. This means that a weak signal (0.35 volts) with high background IR 
+   light (0.3 volts) will still show up as more than a 1 volt signal leaving the first 
+   op-amp.
+   <P>
+   Notice that it's the ratio that is important, not the actual values. But because 
+   the resistor pair makes a direct path from a positive output to ground, we want to 
+   keep the overall values relatively high to avoid excessive power consumption. Any 
+   value of R2 over 10 kilohms will keep leakage to under a milliamp.
+   <P>
+   Experience shows that if the multiplier is too large, the circuit becomes overly 
+   sensitive and produces false readings. Also, the maximum 
+   output of these op-amps is around 70% of Vcc. If the multiplier is too large, 
+   even tiny input fluctuations will cause a false trigger. As a rough guide, a 
+   multiplier of 40 is too high, and values below 10 are a bit low.
+   <P>
+   Resistor R4 is a potentiometer for setting the trigger threshold supplied to the 
+   comparitor op-amp. It's operation is straightforward -- one end connected to ground, 
+   the other connected to a positive source, and the wiper going to the op-amp. The 
+   pot can be set to any point between ground and the positive source, and that will be 
+   the threshold voltage at which the receiver will trigger. The only consideration is 
+   that R4 be high enough to prevent excessive leakage, as it forms a direct connection 
+   between the supply lines.
+   <P>
+   Resistor R5 needs a bit of explanation. It's in series with R4, on the positive side, 
+   and its value should be close to 1/2 of R4. The second op-amp is comparing the 
+   amplified signal from the first op-amp to the voltage set by R4. However, since the 
+   output of the first op-amp can't be greater that 70% of Vcc, There is no point in 
+   allowing the threshold voltage to be set above that value. If the R4 is connected 
+   directly between Vcc and GND, the upper third of its adjustment would never be used. 
+   Adding R5 means the entire range of movement of R4 is available to tune the receiver.
+
+   <P>
+   <H2>Eliminating The Schmitt Inverter</H2>
+
+   It is actually possible to make the receiver work without the Schmitt Inverter. Recall 
+   that it serves two purposes. One is to invert the output from the second op-amp, and 
+   the other is to increase the high signal from 70% of Vcc to 100%.
+   <P>
+   It is easy enough to invert the output of an op-amp comparator directly. Simply swap 
+   the lines going to the (+) and (-) inputs. Remember, it;s the <EM>second</EM> op-amp
+   we're looking at.
+   <P>
+   This leaves the question, "Is the high output voltage from the op-amp sufficient to 
+   fire an Nv neuron?" The answer, it turns out, is "Most of the time." Chip 
+   manufacturers do not give exact threshold voltages for Schmitt inverters. Instead 
+   they give a guaranteed range of voltages, and a guaranteed amount of hysteresis. The 
+   typical high-going thresholds for a Schmitt inverter are 50% to 70% of Vcc. So unless 
+   the threshold is right at the upper extreme, a high output signal from the op-amp 
+   will fire a standard Nv neuron.
+   <P>
+   I tried this arrangement on my first receiver and it worked just fine. The one thing 
+   you must remember, however, is that it will affect the timing of the first neuron in 
+   the OCB bicore. With the capacitor in the bicore neuron charging to only 70% of Vcc 
+   instead of to 100%, the delay will be considerably shorter.
+   <P>
+   A good rule to follow is this. If you need an extra Schmitt inverter, "steal" it 
+   from the receiver. Otherwise build the receiver as shown.
+
+   <P>
+   <H2>Testing</H2>
+
+   Before building this part of the circuit, be sure to check the 
+   <A HREF="ocb_7.html#lm324">pinouts</A> of the op-amp.
+   Note especially that the two supply leads are <EM>not</EM> the same as on the 
+   74-series logic chips we normally use.
+   <P>
+   The best way to test the receiver is to build it on the same breadboard as the 
+   transmitter. Bend the leads of the transmitter IR LED so it points directly at the 
+   receiver photodiode, at a distance of 6mm or so (1/4 inch). Then build the circuit 
+   one element at a time, testing the output at each stage, first with the transmitter 
+   off, then with it on.
+   <P>
+   The first step is to measure the voltage directly off the photodiode, and this can 
+   present a problem. Most voltmeters will have a one-volt scale which can 
+   show the photodiode output directly. However, sometimes the meter will draw more 
+   current then the 
+   photodiode can supply. You'll get a reading, but it won't be accurate.
+   <P>
+   A simple way around this problem is to turn the first op-amp into a 
+   temporary <EM>voltage follower</EM>. Simply short out resistor R2 (i.e., connect 
+   the op-amp output directly to the (-) input), and remove resistor R3 entirely. 
+   Then hook your meter's positive lead to the op-amp output and ground the negative 
+   lead. Use the (+) input as your 
+   measuring probe. The output voltage will faithfully follow the (+) input voltage, 
+   but will not draw any current from the input.
+   <P>
+   The prefered test procedure is to first measure the photodiode output directly 
+   with a voltmeter under an incandescent light, to determine the polarity. Then hook 
+   the negative lead to ground, set up an op-amp as a voltage follower, and hook the 
+   positive lead of the photodiode to the (+) input of the op-amp. This allows you to 
+   accurately measure the voltage produced by the photodiode with and without the 
+   transmitter.
+   <P>
+   Next insert the filter components (R1 and C1), and once again measure the op-amp 
+   output. This time with the transmitter off, the voltage reading should be close to 
+   zero. When you switch on the transmitter, the voltage should jump up, and then 
+   gradually fall to zero as the the resistor balances the charge on the capacitor.
+   <P>
+   Having got this far, convert the op-amp to a multiplier by adding resistors R2 and 
+   R3, and again measure the output. <EM>Don't forget to adjust the range on your 
+   voltmeter</EM>, especially if it's an analog meter. You'll be multiplying the filtered 
+   voltage by more than 20! Again, you should get a near-zero reading with the transmitter 
+   off, and a sudden rise in voltage as soon as the transmitter is switched on, followed 
+   by a slow fall in the voltage.
+   <P>
+   Next add potentiometer R4 and resistor R5, and the second op-amp. Set the pot to about 
+   the midpoint and measure the output of the second op-amp. There should be no reading. 
+   Switch on the transmitter, and see if the op-amp output jumps to around 70% of Vcc. 
+   If it does, it will stay there until the filter resistor (R1) drains the capacitor. If 
+   the op-amp output doesn't change when the transmitter is swiched on, turn the pot down 
+   toward ground and switch on the transmitter again. Eventually you'll find a setting 
+   where the output responds to a transmitter signal.
+   <P>
+   Having done some preliminary tuning, hook up the inverter and again check out the 
+   circuit. This time the output should be high (Vcc) until the transmitter is switched 
+   on. Then the output will go low until the filter either times out, or the transmitter 
+   is switched off.
+
+   <P>
+   <H2>Next</H2>
+
+   At this point you'll know you have a working transmitter and receiver. The obvious 
+   next step is to build the basic <A HREF="ocb_3.html">Optically Coupled Bicore</A> 
+   and hook up the transmitter and receiver. 
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [Receive]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>&copy; 2000 Bruce N. Robinson.</SMALL></TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2000-12-22.</SMALL></TD>
+    </TR>
+   </TABLE>
+  </TD>
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

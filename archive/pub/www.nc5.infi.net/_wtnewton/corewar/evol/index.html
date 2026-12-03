@@ -1,0 +1,978 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+   <TITLE>Evolved Core-Warriors</TITLE>
+   <META NAME="GENERATOR" CONTENT="Mozilla/3.04Gold (Win95; I) [Netscape]">
+</HEAD>
+<BODY>
+
+<H2>Evolved Core-Warriors</H2>
+
+<H3>Or... If you can't make them, grow them.</H3>
+
+<P>Evolving core warriors usually involves starting with a bunch of random
+redcode then running a process which battles them against each other, removing
+the low scoring ones and imperfectly copying the winners to unoccupied
+space. Several systems are available if you look hard enough, mostly for
+Unix but I managed to get a few running.</P>
+
+<UL>
+<LI><A HREF="#GA_WAR">GA_War section</A></LI>
+
+<LI><A HREF="#sys4">Sys 4 section</A></LI>
+
+<LI><A HREF="#RedMaker">RedMaker section</A></LI>
+
+<LI><A HREF="#yace">YACE section</A> </LI>
+</UL>
+
+<P>Related links and papers...</P>
+
+<UL>
+<LI>Jason Boer's <A HREF="http://www.ezmo.com/jason/projects/corewar/corewar.html">Corewar
+Project Page</A></LI>
+
+<LI><A HREF="http://www.ecst.csuchico.edu/~pizza/koth/evolving_warriors.html">Core
+Wars Genetics: The Evolution of Predation</A> by John Perry</LI>
+
+<LI><A HREF="http://www.GeoCities.com/CapeCanaveral/Launchpad/6898/paper.html">Learning
+By Simulating Evolution Using Corewars</A> by Ryan Coleman </LI>
+
+<LI><A HREF="evolving.txt">Evolving Core Warriors</A> by Dave Hillis</LI>
+
+<LI><A HREF="http://corewars.sourceforge.net/">Corewars at Sourceforge</A>
+- evolved battles taking place on the RC Tiny Hill </LI>
+
+<LI><A HREF="http://www.cs.helsinki.fi/~jpihlaja/exhaust/exhaust.html">Exhaust</A>
+by M Joonas Pihlaja - a redcode simulator suitable for evolvers</LI>
+
+<LI><A HREF="http://www.fhs-hagenberg.ac.at/students/se/se00001/">Yet Another
+Corewar Evolver</A> by Martin Ankerl, uses Exhaust</LI>
+
+<LI><A HREF="http://users.erols.com/dbhillis/">Dave's Corewar Page</A>
+featuring RedRace, uses Exhaust</LI>
+
+<LI><A HREF="franz_ts.zip">Tiny Warriors by Franz</A> &middot; useful for
+benchmarking coresize-800 warriors</LI>
+
+<LI><A HREF="http://www.dd.chalmers.se/~f95lith/CoreWar/Paper.html">Evolved
+Warriors</A> &middot; an interesting document by Linus Thorsell</LI>
+</UL>
+
+<P>Listings and benchmarks of evolved warriors...</P>
+
+<UL>
+<LI><A HREF="report1217.txt">800-size warriors from the SF tiny hill -
+December 2000</A></LI>
+
+<LI><A HREF="report10327.txt">800-size warriors from the SF tiny hill -
+March 2001</A></LI>
+
+<LI><A HREF="report.txt">8000-size warriors - April 1999</A></LI>
+
+<LI><A HREF="report2.txt">8000-size warriors - June 2000</A></LI>
+</UL>
+
+<P>If anyone is wondering why someone might evolve warriors, there isn't
+a simple answer. If you aren't naturally attracted to artificial code-life
+etc this stuff probably won't make much sense. Why do people run Conway's
+Life? look at Mandelbrot plots? study Tierra? carefully tend to an aquarium
+full of evolving core warriors? Who knows, just stuff I do.</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P>I probably need to start a section for dos batch files... these aren't
+particular to any one evolver...</P>
+
+<P><A HREF="testall.bat">TESTALL.BAT</A> - benchmarks all warriors in the
+current directory against c:\warbench\*.red and produces a report in warbench.txt
+containing sorted scores and a listing and performance chart for each warrior
+tested. Requires qbasic and pmars, edit batch to specify command line and
+bench directory, set to 800 size, 100 rounds fixed.</P>
+
+<P><A HREF="battle.bat">BATTLE.BAT</A> - runs a hill on all redcode in
+current directory. Requires pmars and scorelog.bat, edit to specify pmars
+parameters, set to size 800 100 rounds fixed.</P>
+
+<P><A HREF="../scorelog.bat">SCORELOG.BAT</A> - processes a pmars-generated
+log file and produces a sorted list of scores. Requires qbasic.</P>
+
+<P><A HREF="saverd.bat">SAVERD.BAT</A> and <A HREF="loadrd.bat">LOADRD.BAT</A>
+- batch files for saving and loading ram disk contents.</P>
+
+<P>Many other batches are scattered about this page. All are for msdos
+6 or greater, tested only with dos7/win95 except for some old ones from
+the 3.1 days. Most require QBASIC.EXE, which was shipped with older doses
+but nowadays usually isn't installed by default. Sometimes it's on the
+Windows CD in other/oldmsdos, it's also on Microsoft's web site... somewhere.
+Try: <A HREF="ftp://ftp.microsoft.com/Softlib/mslfiles/OLDDOS.EXE">ftp://ftp.microsoft.com/Softlib/mslfiles/OLDDOS.EXE</A>
+- at least that's where it was.</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<H3><A NAME="GA_WAR"></A>GA_WAR</H3>
+
+<P>The first evolved warriors I &quot;brewed&quot; were produced using
+the <A HREF="ga_war.c">GA_WAR</A> program by Jason Boer. No modifications
+were made to the software, just compiled it with Turbo C++ (for Dos) and
+it worked the first time.</P>
+
+<P>These batch tools were also used...</P>
+
+<P><A HREF="../marsbat.htm">MARS.BAT</A> - a shell for pMars with options
+for battling and scoring groups of warriors.<BR>
+<A HREF="../testrc.bat">TESTRC.BAT</A> - a batch for battling and scoring
+group of warriors against one or more groups.<BR>
+<A HREF="../scorelog.bat">SCORELOG.BAT</A> - processes raw scores to produce
+ordered warrior score percentages.<BR>
+<A HREF="../inspects.bat">INSPECTS.BAT</A> - inspects raw scores to see
+how a particular warrior performed.</P>
+
+<P>The latter two are command-line utilities that duplicate the scoring
+and inspect functions of MARS.BAT, but faster when analysing logs from
+previous battles. All require QBasic. Some call LIST for listing results.
+If you use these, you'll probably have to customize them to your system
+and needs, in particular edit TESTRC.BAT to set the correct pMars directory.</P>
+
+<H3><BR>
+Brewing a batch of Warriors.</H3>
+
+<P>If you tuned in earlier you saw preliminary results but I have better
+data now, so time to prune the complexity of this page once again to make
+room for new results. To summarize, I used Jason's GA_WAR program to create
+a population of 40 warriors which I let evolve for a total of 3968 generations,
+taking samples at various points and also making changes to the config
+file as I went. In total, I ended up with twelve directories, a main and
+valhalla directory with 40 warriors apiece sampled at six different generations.</P>
+
+<P>What's interesting about Jason's evolution program is it's a closed
+system - external code is never used to evaluate anything. It all begins
+with randomly chosen instructions which pass only the minimum of fitness,
+then they are mutated and crossed amongst themselves. As they battle each
+other the evolution system copies definite winners over definite losers
+while slowly introducing random mutations into the mix. The good mutations
+win more, so pass their code on to the now lesser members of the population.
+Highly simplified but close. After thousands of iterations a few can hold
+their own against some human-written warriors, but only incidently. Except
+for messing with the config file and picking out winners, these evolved
+warriors have no benefit of human encounter, no opportunity to better themselves
+in response to a new threat. They're at the bomber (and crasher:) stage
+of evolution, it'll be a long time before a paper pops out of the pit.
+A vampire maybe?</P>
+
+<H3><BR>
+Sifting through a mountain of data.</H3>
+
+<P>One thing for certain, consistant corewars is not - a warrior that does
+good against one test set does not necessarily do well against another.
+And unless a large number of rounds are played per battle the results are
+not accurate. That includes the results so far which were scored at 20
+rounds per. Not enough really, a warrior can get lucky a few times and
+end up with an inflated score. The problem is numbers and processing time
+- evolving the ha_ series produced 480 warriors to have to sift through,
+most of which are not very good.</P>
+
+<P>What I did was use a master job batch to call TESTRC many, many times
+to battle everything against three test sets: the first set of 7 older
+warriors (mice, bravo, etc), a group of 28 warriors from my corewar page,
+and a set of 12 benchmark warriors picked out by someone, can't remember
+who. Good set though, they slam. I ran separate tests against all three
+sets at 25 rounds per battle, this took a couple of days. Next I picked
+out everything that scored 45% or better against the easy 7, 33%+ against
+the diverse 28, and 20%+ against the difficult 12. This gave me 23 possibilities
+after weeding out the duplicates (made a neat batch for doing this, of
+course). Currently I'm battling them all at 100 rounds against all of the
+benchmark warriors at once, 44 warriors in all which I hope will give me
+a reasonable cross section. Once I get the best-of-the-best from the ha_
+generations, it'll be time for another full-play battle along with a couple
+of samples from earlier runs (especially that ez_16) and a couple of evolved
+warriors from others to see where we all stand.</P>
+
+<H3><BR>
+Full Battle Results.</H3>
+
+<P>For this test I selected the best 8 of the ha_ series, 2 of Jason's
+evolved warriors (ga_24 and zz_972), 2 evolved warriors from previous runs
+(ez_16 and cz_3), 2 evolved warriors produced by &quot;karl&quot;, the
+12 really good benchmark warriors and 6 more older ones thrown in for good
+measure, 32 in all. In this test, every member plays every other member
+twice, once in each position, and itself once. The battles were run 50
+rounds per match, each warrior battles each warrior a total of 100 times.</P>
+
+<PRE>  073.1       Porch Swing by Randy Graham 
+  073.0       Marcia Trionfale 1.3 by Beppe Bezzi 
+  071.3       nobody special by Mike Nonemacher 
+  070.7       TimeScape (1.0) by J. Pohjalainen 
+  067.7       Rave by Stefan Strack 
+  067.7       Paperone by Beppe Bezzi 
+  062.7       Iron Gate by Wayne Sheppard 
+  061.2       Thermite 1.0 by Robert Macrae 
+  058.1       Cannonade by P.Kline, Paul Kline, pk6811s@&#8230; 
+  056.4       Blue Funk 3 by Steven Morrell 
+  049.6       Ecstacy by : Stefan Roettger / Sandstrasse 3 / W-8525 Uttenreuth / Germany 
+  047.9       MICE by Chip Wendell 
+  047.6       Torch by P.Kline 
+  045.2       Fire Storm v1.1 by W. Mintardjo 
+  042.8       <A HREF="zz_972.red">zz_972.red</A> by Anonymous 
+  042.1       <A HREF="ha_5.red">ha_5.red</A> by Anonymous 
+  040.9       <A HREF="ha_36v.red">ha_36v.red</A> by Anonymous 
+  040.3       Comper-2a by Andy Pierce (ajpierce@&#8230;) 
+  040.1       Virus by Jay Han 
+  039.7       Tornado by Beppe Bezzi 
+  038.5       <A HREF="ha_37.red">ha_37.red</A> by Anonymous 
+  037.6       <A HREF="ha_18.red">ha_18.red</A> by Anonymous 
+  033.5       <A HREF="ga_24.red">GA_24.red</A> by Anonymous 
+  029.2       <A HREF="W0078V00.red">W0078V00</A> by RC94 Evolver v2 
+  029.0       <A HREF="ez_16.red">ez_16.red</A> by Anonymous 
+  028.8       <A HREF="ha_31a.red">ha_31a.red</A> by Anonymous 
+  027.8       <A HREF="ha_28c.red">ha_28c.red</A> by Anonymous 
+  027.8       <A HREF="ha_12c.red">ha_12c.red</A> by Anonymous 
+  027.7       Bravo by Corey Lynn Nelson 
+  027.0       <A HREF="ha_3c.red">ha_3c.red</A> by Anonymous 
+  023.5       <A HREF="G008W041.red">G008W041</A> by RC94 Evolover 
+  023.1       <A HREF="cz_3.red">cz_3.red</A> by Anonymous </PRE>
+
+<P><BR>
+Performance of some using the &quot;Wilkies benchmark&quot;...</P>
+
+<PRE>HA_31A
+pmars -r 100 HA_31A.red HA_31A.red 
+- - - - - -  W   L   T   Score
+time.red :   0  76  24      24
+nobody.re:   0  82  18      18
+paperone.:   4  77  19      31
+marcia13.:   0  84  16      16
+bluefunk.:   0  18  82      82
+cannon.re:  54  33  13     175
+tornado.r:  25  14  61     136
+fstorm.re:  71  26   3     216
+rave.red :  14  86   0      42
+irongate.:  17  78   5      56
+pswing.re:   2  67  31      37
+thermite.:   6  53  41      59
+- - - - - - - - - - - - - - -
+Total wins   =  193 
+Total losses =  694 
+Total ties   =  313 
+Overall score is  74.33334 
+
+
+HA_3C
+pmars -r 100 HA_3C.red HA_3C.red 
+- - - - - -  W   L   T   Score
+time.red :   0  96   4       4
+nobody.re:   1  98   1       4
+paperone.:   0  86  14      14
+marcia13.:   0 100   0       0
+bluefunk.:   0  15  85      85
+cannon.re:  39  60   1     118
+tornado.r:  29  18  53     140
+fstorm.re:  66  33   1     199
+rave.red :  12  88   0      36
+irongate.:  43  54   3     132
+pswing.re:   2  92   6      12
+thermite.:   1  64  35      38
+- - - - - - - - - - - - - - -
+Total wins   =  193 
+Total losses =  804 
+Total ties   =  203 
+Overall score is  65.16666 
+
+
+EZ_16
+pmars -r 100 EZ_16.red EZ_16.red 
+- - - - - -  W   L   T   Score
+time.red :   0  99   1       1
+nobody.re:   0  99   1       1
+paperone.:   5  85  10      25
+marcia13.:   0 100   0       0
+bluefunk.:   0  15  85      85
+cannon.re:  36  63   1     109
+tornado.r:  28  18  54     138
+fstorm.re:  46  54   0     138
+rave.red :  44  56   0     132
+irongate.:  47  51   2     143
+pswing.re:   5  67  28      43
+thermite.:   1  86  13      16
+- - - - - - - - - - - - - - -
+Total wins   =  212 
+Total losses =  793 
+Total ties   =  195 
+Overall score is  69.25 
+</PRE>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<H3><A NAME="sys4"></A>SYS 4</H3>
+
+<P>The Sys 4 evolver is a set of perl scripts written by George Lebl that
+simulates a two-dimensional array of redcode where the warriors battle
+their neighbors. It is alife-like in its approach, very interesting to
+watch...</P>
+
+<P><IMG SRC="sys4.gif" HEIGHT=346 WIDTH=603></P>
+
+<P>Here's a <A HREF="sys4b.zip">dos/win32 version of Sys 4</A>, includes
+the original code in a tar file. It's GPL. See <A HREF="#portnotes">port
+notes</A>. To run you'll need a Windows 95 machine, <A HREF="http://www.ActiveState.com/">Perl
+for Win32</A>, and <A HREF="http://www.koth.org/pmars/">pmars 0.8</A> for
+dos. You'll also need QBasic (and maybe other &quot;missing&quot; dos files,
+get the dos suppliment from MS), and some test warriors like those from
+the <A HREF="http://www.koth.org/wilkies/wilkies.html">Wilkies Benchmark</A>.</P>
+
+<P>Warriors it made for me...</P>
+
+<UL>
+<LI><A HREF="ozel106.red">OzEleekw (10,6)</A></LI>
+
+<LI><A HREF="bmea014.red">BmEa (0,14)</A></LI>
+
+<LI><A HREF="dzar513.red">DzArefloo (5,13)</A></LI>
+</UL>
+
+<P>Benchmarks...</P>
+
+<PRE>OZEL106
+pmars -r 100 OZEL106.red OZEL106.red 
+- - - - - -  W   L   T   Score
+time.red :   1  93   6       9
+nobody.re:   0  95   5       5
+paperone.:   2  83  15      21
+marcia13.:   0 100   0       0
+bluefunk.:   0  22  78      78
+cannon.re:  14  82   4      46
+tornado.r:  23  22  55     124
+fstorm.re:  71  26   3     216
+rave.red :  34  66   0     102
+irongate.:  32  65   3      99
+pswing.re:   7  56  37      58
+thermite.:  11  50  39      72
+- - - - - - - - - - - - - - -
+Total wins   =  195 
+Total losses =  760 
+Total ties   =  245 
+Overall score is  69.16666 
+</PRE>
+
+<PRE>BMEA014
+pmars -r 100 BMEA014.red BMEA014.red 
+- - - - - -  W   L   T   Score
+time.red :   0  91   9       9
+nobody.re:   0  98   2       2
+paperone.:   3  86  11      20
+marcia13.:   0 100   0       0
+bluefunk.:   0  23  77      77
+cannon.re:  42  33  25     151
+tornado.r:  25  37  38     113
+fstorm.re:  68  26   6     210
+rave.red :  15  85   0      45
+irongate.:  47  52   1     142
+pswing.re:   7  70  23      44
+thermite.:  12  56  32      68
+- - - - - - - - - - - - - - -
+Total wins   =  219 
+Total losses =  757 
+Total ties   =  224 
+Overall score is  73.41666
+
+
+DZAR513
+pmars -r 100 dzar513.red dzar513.red 
+- - - - - -  W   L   T   Score
+time.red :   0  94   6       6
+nobody.re:   1  96   3       6
+paperone.:   0  84  16      16
+marcia13.:   0  78  22      22
+bluefunk.:   0  19  81      81
+cannon.re:  21  58  21      84
+tornado.r:  23  21  56     125
+fstorm.re:  83  17   0     249
+rave.red :  23  77   0      69
+irongate.:  43  51   6     135
+pswing.re:   1  73  26      29
+thermite.:   4  56  40      52
+- - - - - - - - - - - - - - -
+Total wins   =  199 
+Total losses =  724 
+Total ties   =  277 
+Overall score is  72.83334  </PRE>
+
+<P><A NAME="portnotes"></A><B>Sys4b port notes... </B></P>
+
+<P>My implementation makes heavy use of batch files and although it's designed
+for Windows 95 it's as dos as it gets. As far as the port itself, the modifications
+are mainly confined to the sys4.pl file. I'm not really a Perl programmer,
+but I can cut paste and hack until it works... Fortunately it didn't take
+much, pipes and messages aren't the same (if they even exist...) in the
+Windows environment so pipes are changed to temp files (that's what they
+are anyway) and messages, unless I figure out how to do it otherwise, are
+passed by deleting signal files. Crude but effective. Another irritating
+aspect of Perl under Dos is a script cannot rerun itself, at least not
+without keeping the old copy in memory. Something about extreme string
+manipulation for hours makes it run out of memory so if it doesn't periodically
+restart it'll be waiting with an 'out of memory' message for the operator.
+To solve this problem, the code was modified to write a flag file and terminate
+so that a batch file can detect the flag and rerun the script. So that
+it remains self-contained the script is contained within the batch itself.</P>
+
+<P>The front end batch handles the starting and stoping of tasks and allows
+the evolved warriors to be charted and examined in various ways. The tasks
+involved are initialization, evolution and testing. Evolution shouldn't
+run while testing, and neither can do anything until initialized, the menu
+options change to indicate what's available to do. For looking at the warriors,
+the array can be mapped by name, size, score or generation. An inspect
+option overlays a cursor for listing, testing, editing, saving and deleting
+individual warriors. Finally got color! All this coolness comes at a price
+though, being &quot;just&quot; a batch file it's subject to errors should
+your installation differ much from mine, to get it running not only to
+you need Perl for Win32, but qbasic, find, mode, debug and other standard
+dos commands. Standard Windows 95 installations leave out some of the files
+but they are on the Windows installation CD and downloadable from Microsoft.</P>
+
+<P>File updated March 6, 1998 - If today's date is anywhere close consider
+it under construction...<BR>
+Latest hacks: minor... makeword.bas now included in slightly cleaned up
+form, handy thing to do between runs. Added back an ansi home option for
+me and anyone who still uses ansi, edit batch to enable.</P>
+
+<P>August 15, 2000 - Link to <A HREF="sys4conv.bat">SYS4CONV.BAT</A> -
+an msdos batch file that converts other warriors to System 4 format, qbasic
+and pmars must be on the path. Warrior must start execution on the first
+redcode line, hardcoded for length 25 - edit batch and change set maxlen=25
+for other lengths.</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P><B>Evolutionary Observations...</B></P>
+
+<P>Scores for evolved warriors made by either Sys 4 or Ga_war tend to top
+out at less than 80 in my experiments, decent man-made warriors usually
+score well over 100. My warriors might get 60 on a good day. There are
+reasons why better warriors don't appear, first and foremost is the evolution
+array usually fills up with brain-dead djn thingies (the worst are like
+<A HREF="ez_16.red">ez_16.red</A>, a single DJN instruction) and a warrior
+that does well against such stupidity usually will not do well when battled
+against real code. The inverse is also true, a warrior that does well in
+benchmarks usually gets devoured by the djns. Good warriors can appear
+only to be swallowed up by simpler forms. Such is life! They must get detected
+and saved before they go away. One trick that seems to work is to delete
+all of the warriors except for a few high scorers. Another trick might
+be to introduce &quot;predator&quot; code into the warrior array, Sys 4
+saves family names, making it easy to ignore the damaged predator code.</P>
+
+<P>Evolved warriors are an alife thing to me, entities which arise out
+of random change and natural selection. Comparing them to warriors written
+by programmers is an indication of strength but there should be no false
+expectations. They are their own kind and play by their rules. To further
+the alife aspect there should be communication of warrior samples between
+evolution pools (all 3:). In a way there is... the samples on this page,
+terrible as they are, can be used to give evolution a kick-start and further
+their own designs. If someone (or something) emailed me an evolved warrior
+it's no biggie to put it in the current brew.</P>
+
+<P>Sys4 brewing notes... here's a frustrating thing... evolving a mix for
+a long time often produces no better results than evolving a short time.
+Evolution is a luck kind of thing, and usually there is not enough luck
+to go around for a core creature family to change from one code form to
+another and survive, the best it can do is improve the existing form. Poor
+forms still make great stupid code killers so they quickly take over, but
+are what they are. The trick is in the genesis, workable forms must exist
+at the get-go. Granted, the evolution can take the most wretched code and
+get it scoring in the 45 (15%) range but a good mix should score that after
+only a few generations. If not, start over. Real life evolution takes millions
+of years and members. Given the limited confines and relatively no pressure
+environment of corewarrior evolvers, it's not surprising that they often
+don't improve much. There is no reason for them to.</P>
+
+<P>Ways to exert more pressure...</P>
+
+<UL>
+<P>Randomly benchmark the warriors and delete the bad performers.<BR>
+Mobility - in Sys4 warriors are stuck where they are, move the files around.<BR>
+Directly insert good warriors, but I keep shying away from the idea.<BR>
+Keep good evolvees from many runs then put them all in the same soup.<BR>
+Generate new random warriors in large unoccupied spaces, one might get
+lucky.</P>
+</UL>
+
+<P>Even with much effort, sometimes they just don't grow into what I would
+consider acceptable. I recently added a 'run' option so that I can cursor
+to a warrior and see what it does when it runs by itself in the core. Facinating...
+and sometimes depressing. In the early going, the only pressure is to make
+code that just runs but doesn't particularly do anything, but if better
+at doing nothing than its neighbors it can take over leaving the brewer
+with a bunch of nothings. If ran long enough they eventually turn into
+something but usually it isn't good. Tweeking the minscore and maxscore
+variables help but got to be careful, warriors that perform halfway decent
+often score 100 against themselves, scores of 300 usually mean the warrior
+was surrounded by nonfunctionals. You can't go by the scores when picking
+out good code, but a cluster of 20s might indicate a species that wins
+or loses against itself, 5 5 0 instead of 0 0 10.</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<H3><A NAME="RedMaker"></A>RedMaker</H3>
+
+<P>This is an experimental evolver I put together using QBasic to serve
+as an idea testbed.I'm too impatient to learn a new language and modify
+existing code, so I decided to start from scratch in a less stressful language.
+It came together a lot faster than I expected, even works...</P>
+
+<UL>
+<P><IMG SRC="redmaker.gif" HEIGHT=286 WIDTH=454></P>
+</UL>
+
+<P>The look of the display is similar to the colorized Sys4 map script,
+updates in real time. In the original Redmaker 1, all variables are set
+by editing the basic program. Redmaker 2 has an interface for browsing
+the warrior array and provides access to most of the parameters without
+editing. For MsDos (or dos under Windows), requires the <A HREF="http://www.koth.org/pmars/">pmars
+software</A>. The .bas files require qbasic.exe to run interpreted, in
+the <A HREF="ftp://ftp.microsoft.com/Softlib/mslfiles/OLDDOS.EXE">olddos.exe</A>
+package from Microsoft.</P>
+
+<UL>
+<LI><A HREF="redmake1.txt">REDMAKE1.TXT</A> &middot; text file with docs
+and qbasic for original version 1</LI>
+
+<LI><A HREF="redbats.txt">REDBATS.TXT</A> &middot; text file containing
+batches for testing warriors</LI>
+
+<LI><A HREF="redmk285.zip">REDMK285.ZIP</A> &middot; latest version 2.85b,
+April 6 2001 (bas and exe)</LI>
+
+<LI><A HREF="redmkr27.zip">REDMKR27.ZIP</A> &middot; older version 2.7
+from Nov 1999 (bas and exe)</LI>
+</UL>
+
+<P>Here are some RedMaker warriors...</P>
+
+<UL>
+<LI><A HREF="hehc.red">HeHc</A> (size 8000, wilkies ~80)</LI>
+
+<LI><A HREF="edau.red">EdAu</A> (size 8000, wilkies ~84)</LI>
+
+<LI><A HREF="facc.red">FaCc</A> (size 800, franz ~160)</LI>
+
+<LI><A HREF="ufih.red">UfIh</A> (size 800, franz ~133)</LI>
+</UL>
+
+<P>September 2000 - lately the <A HREF="http://corewars.sourceforge.net/">SourceForge
+Corewar</A> Tiny Redcode hill has been a battleground for evolved warriors,
+this hill uses a coresize of 800, 800 max processes and 8000 cycles. <A HREF="tinyevol.html">Some
+of my efforts</A>.</P>
+
+<P><B>RedMaker notes...</B></P>
+
+<P>The evolution engines of the original RedMaker 1 and version 2 are practically
+identical, the main difference is version 1 has no user interface, edit
+the source code to change parameters. I got tired of having to browse and
+test the output manually, so added a user interface so I could cursor to
+a warrior and run in pmarsv, list or benchmark. Parameter screens allow
+access to most of the variables, the settings can be saved to a data file
+to make default. The new version is supplied as both a .bas and a compiled
+.exe file, there isn't hardly any speed difference but qbasic.exe is getting
+rare these days. The .exe version needs only dos and the pmars software
+on the path or in the same directory.</P>
+
+<P>I've noticed a few things that majorly impact evolution speed and effectiveness.
+The chosen instruction set makes a lot of difference! If the full corewar
+instruction set is used, the warriors can evolve to be a bit stronger but
+it takes much longer. Selecting fewer, more useful instructions yields
+much faster results. The new version allows no modifiers to be specified
+to produce simpler '88 style instructions. Core size makes a big difference,
+things happen faster at 800 rather than the traditional 8000 location core.
+The evolution rate parameters, particularly line change rate, make a noticeable
+difference. Line change rates of .05 or less eventually yield stronger
+code however the higher rates make things happen quicker and produce more
+differentiation among members of the same species. Directed evolution can
+also be specified, this requires that all new members beat a specified
+warrior, defaults to jmp 0 but that has a tendency to produce many boring
+single instruction core clears (that often score quite well but not quite
+what I'm looking for). If the junk gets too much, remove the DJN instruction.</P>
+
+<P>Link to <A HREF="rdred.bat">RDRED.BAT</A>, a batch I use to run Redmaker
+on a ram disk and keep the warriors compressed in a zip file. Requires
+PkZip and PkUnzip to operate. Before using, edit the batch to indicate
+the letters for the hard drive and the ram drive. As written runs the uncompiled
+version, change the line 'qbasic /run redmaker' to just 'redmaker' to use
+with the compiled version. (Aug 15 2000 - another ramdisk runner for Redmaker,
+<A HREF="red.bat">RED.BAT</A>)</P>
+
+<P>RedMaker 2.5 was posted Aug.15, 1998. Program archive last changed Nov.
+5, 1999 - version 2.7 - modified to allow using small cores, provided access
+to the pmars/pmarsv command line parms for tweeking, like using &quot;-b
+-l 4 -d 4&quot; for making &quot;itty bitty&quot; warriors for coresize
+80. Other minor additions and bug fixes. No changes to the main routines.</P>
+
+<P>August 14, 2000 - Link to <A HREF="rmconv.bat">RMCONV.BAT</A>, a batch
+I made that converts general redcode into a form that Redmaker can evolve.
+Redmaker warriors must begin execution on the first code line, if the warrior
+uses ORG or END x then it cannot be converted as-is - add a jump to the
+entry point to make partially equivalent. Note - RMCONV.BAT requires both
+qbasic.exe and pmars.exe in a path directory. Takes input and output files
+as command line parms, to convert say warrior.red to aa.red, drop to a
+dos prompt in the directory and enter &quot;rmconv warrior.red aa.red&quot;.
+Without the quotes of course. Input and output file can be the same to
+overwrite the original, as in &quot;rmconv my.red my.red&quot;. August
+15 (b) version - 4 character name can be specified on command line, as
+in &quot;rmconv my.red bc.red BcBc&quot;.</P>
+
+<P>August 15, 2000 - here's what I've been using to sort through RedMaker's
+output... <A HREF="rmbench.bas">RMBENCH.BAS</A>. Requires Qbasic [Sept.
+2 - no longer requires scorelog.bat, copied into the program to avoid memory
+problems]. Benchmark paths and pmars command lines are hard-coded, edit
+(or configure your bench directories to match) before using. <A HREF="rmconv.bat">RMCONV.BAT</A>
+updated to ignore assert line, made same mods to <A HREF="sys4conv.bat">SYS4CONV.BAT</A>.
+To make it easy to convert an entire hill to redmaker I made <A HREF="rmall.bat">RMALL.BAT</A>,
+converts all warriors in the current directory (up to 20 or so) to redmaker
+format, leaves in rmconv directory with a log of what's what. Rmconv.bat
+must be on the path or in the current directory.</P>
+
+<P>August 17, 2000 - uploaded Redmaker 2.8 - fairly minor change to add
+an option for battling twice with the warrior positions reversed. Thanks
+to Martin Ankerl for suggesting this little trick that helps to produce
+more interesting forms. Finally I was able to evolve replicators, a few
+appeared in one of the species after about 14000 iterations with the survival
+score at 95 (which also allows lots of dud code to exist if not challenged).
+After raising the survival score to get rid of the duds the replicators
+disappeared too... which was not unexpected since they generally tie against
+themselves.</P>
+
+<P>August 20, 2000 - replaced with Redmaker 2.81 - added an option that
+replicates the selected warrior immediately if it won and the warrior it
+was battling was removed. Before it had to first clear space, wait another
+turn and then possibly get a chance to replicate - if a lesser form doesn't
+crowd it out and force it to do battle again.. now, if the &quot;Replace
+removed loser&quot; option is selected it replaces the beaten warrior with
+an evolved copy of itself, thus rewarding stronger performance with extra
+replication. Sounds good in theory... seems to help but about everything
+about this stuff is a &quot;seems&quot;. Results of any one run do not
+necessarily reflect on the quality of the chosen parameters.. sometimes
+it does.</P>
+
+<P>August 31, 2000 - New features for version 2.83...</P>
+
+<P>Optionally tracks code origin and generation number in comments appended
+to warriors, and if &quot;all&quot; is selected also notes parent(s), number
+of battles survived and average score but that takes more disk access.
+Under parameters, start/eval. The origin comment stays with all offspring.
+To help track re-evolution experiments, updated <A HREF="rmconv.bat">RMCONV.BAT</A>
+so that it extracts and records the original warrior name in converted
+warriors.</P>
+
+<P>Added an experimental crossover option - Normally, Redmaker chooses
+a random warrior, then chooses another surrounding cell. If the surrounding
+cell is occupied it battles the two warriors and removes the one that loses
+or scores below a certain level. If the chosen surrounding cell is not
+occupied, the focus warrior is evolved to create a new warrior to fill
+the empty cell. If crossover is enabled, then before replicating another
+surrounding cell is chosen, if it contains a warrior of the same species,
+then code from both warriors are used to make the offspring otherwise replicates
+from the one parent. A courseness variable (under parameters, other) determines
+how fine the blend is, larger numbers result in larger intact chunks. The
+warrior to pull from first is determined randomly. Well... theoretically
+it should work, we'll see...</P>
+
+<P>Finally, a fun new feature - can now visually battle the selected warrior
+against any of its neighbors to see what becomes of the code under combat
+conditions. Use the numeric keypad to select the warrior to battle against,
+for example [4] for west, [3] for southeast, etc. The [5] key battles against
+self.</P>
+
+<P>September 2, 2000 - apparently the crossover option doesn't hurt...
+at least the strongest of an evolving population increased in strength
+when I enabled mixing. Notes about evolving size-800 warriors have been
+moved to <A HREF="tinyevol.html">tinyevol.html</A>.</P>
+
+<P>March 25, 2001 - new RedMaker version 2.84, mostly interface changes
+but added a new &quot;RedMix&quot; mode that bypasses the species check,
+perfect for mad experiments like evolving hill warriors into an existing
+soup. Made a vain attempt to account for multiple origins on the origin
+comment line. Minor changes like always taking evolved code from the selected
+warrior first regardless of mixing (was random pick), the selected warrior
+is used to determine generation count since usually it's the first lines
+that matter the most. Major interface change, now it can display warriors
+not only by species but also by length or battles survived, gets the color
+back when the soup becomes all the same species and also useful for visualising
+sub-species evolution and hunting down successful code. Useful interface
+change, now the soup directory can be specified, set to a ram disk to avoid
+the hassle of having to copy program and all to ram disk, just use <A HREF="saverd.bat">saverd</A>
+and <A HREF="loadrd.bat">loadrd</A> batch files to save whatever is on
+the ram disk between boots. New default parameters for 800-coresize and
+weighted instructions.</P>
+
+<P>March 29, 2001 - new RedMaker version 2.85 - finally coded it, now there's
+a &quot;fix local refs&quot; option to sometimes or always adjust numbers
+that refer to positions changed by insertion and deletion operations. This
+tends to preserve algorithms and avoid breaking the evolved warrior.. although
+sometimes it is beneficial to break it in the hopes of creating a new algorithm
+so I think I prefer the sometimes option, evolution will sort it out.</P>
+
+<P>April 6/7, 2001 - 2.85a - default parm changes: adjust local refs off,
+double fixed battles on. The adjust local refs option helps to optimise
+an already interesting form, however when starting out it tends to limit
+the production of new strategies in unoptimised warriors. 2.85b - changed
+several other default parms, worked a bit on source code formatting.</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<H3><A NAME="yace"></A>Y.A.C.E</H3>
+
+<P>YACE stands for &quot;Yet Another Corewar Evolver&quot;, it's a Ga_War-style
+evolver from Martin Ankerl, publically released in August of 2000. Source
+and information available at <A HREF="http://www.fhs-hagenberg.ac.at/students/se/se00001/">http://www.fhs-hagenberg.ac.at/students/se/se00001/</A></P>
+
+<P><B>Yace 0.01</B></P>
+
+<P>Local copy in <A HREF="yace01.zip">yace01.zip</A> </P>
+
+<P>This evolver is much like Ga_War - no user interface except that of
+editing a config file, no graphic display of the members, no support for
+separating and tracking multiple species, just an evolving soup of warriors.
+YACE supports Ga_War-style n-dimensional battling plus two different 1-dimensional
+topologies. One of the coolest things about YACE is it uses an internal
+redcode simulator, Exhaust, rather than depending on pmars, making it fast
+and unobtrusive. Exhaust is slightly slower than pmars on long battle runs
+but for short runs, typically 10 battles, and particularly when evolving
+800 size warriors, what speed difference there is is more than made up
+for by not having to load pmars for every battle.</P>
+
+<P>A 32-bit C compiler appropriate to the OS is needed to produce an executable,
+I used the GNU gcc tools that came with <A HREF="http://www.bloodshed.net/devcpp.html">Bloodshed
+Dev-C++</A> to make a console (dos) application for Windows 95, using the
+supplied makefile and also by adding the program sources to new Dev C++
+and <A HREF="http://www.objectcentral.com/downloads.htm">VIDE</A> (another
+shell for gcc/mingw) projects with each environment's default settings.
+The program uses the files yace.c, sim.c and asm.c, the exhaust.c file
+is a stand-alone interface for the exhaust redcode simulator and isn't
+used by the yace program, so does not need to be added to the project file.
+The simple way to make the program if you have compatible compiler tools
+installed is go to a prompt and enter &quot;make&quot;, on my system this
+resulted in a 43K executable. Gcc issued warnings about Exaust's sim.c
+(signed/unsigned comparison on lines 156, 428 and 437) but these can probably
+be safely ignored. Using the integrated environments, Dev C++ produced
+a 31K executable and VIDE produced a 23K executable, no warnings were produced
+by either environment. All three of the executables function properly.</P>
+
+<P>YACE needs to run from a directory besides the root, and the subdirectory
+&quot;valhalla&quot; must exist under yace's directory. Operating parameters
+are initiated by a configuration file, edit the file &quot;yace.cfg&quot;
+to change. Dos/win users must change the path separater to &quot;\\&quot;.
+Each cycle, the file cycle.txt is written with the cycle number on the
+first line followed by current status. If the cycle number reaches the
+maximum specified in yace.cfg, or if the cycle.txt file cannot be written,
+the program terminates. To start a new run, create_new_population (in yace.cfg)
+must be =1, otherwise =0. If 0, starting_cycle should equal the cycle to
+start on. For best results the program should be run from a ram disk, like
+most evolvers it generates lots of disk access.</P>
+
+<P>To make YACE easier to use I created a couple of batch files, <A HREF="yacebats.txt">RUNYACE.BAT</A>
+checks for cycle.txt and if it exists updates yace.cfg using an echoed
+qbasic program then copies yace.exe, yace.cfg and all redcode in current
+and valhalla to ramdrive and runs yace.exe. When yace.exe terminates it
+copies cycle.txt and the redcode back to the harddrive. <A HREF="yacebats.txt">STOPYACE.BAT</A>
+marks the cycle.txt file read-only to cause yace to stop, if a ramdrive
+copy is present it marks that one (as written there must be a drive besides
+the current to check), else marks the cycle.txt in the current directory.
+This is not exactly &quot;proper&quot;, the remaining cycle.txt file refers
+to the previous generation but no other ill effects noticed. To compensate,
+RUNYACE bumps the cycle.txt count by 2 when calculating the starting generation.
+Batch files must be edited to specify the drives before using, as written
+D: is the hard-disk with the evolver program and F: is the ramdisk.</P>
+
+<P>Aug 23, 2000 - I've only fooled around a bit with a population of 20
+warriors, so far by around generation 5000 or so the best score is around
+60 against ten 800-size warriors written by Franz. Similar results against
+the SF tiny hill. I don't think a population this small can take off to
+any great degree but even so diverse forms were produced, no papers but
+some look like they want to replicate.</P>
+
+<P><B>Yace 0.02</B></P>
+
+<P>Local copy in <A HREF="yace_0-02.zip">yace_0-02.zip</A> </P>
+
+<P>This version was released September 3, 2000 and is very different than
+the previous version. It evolves completely in memory, practically eliminating
+any need for ramdisk batches - it is running now as I edit this page and
+there is almost no disk access or any detectable drag on the system, despite
+close to 100% usage of free cpu time. Installation was trouble-free, I
+downloaded it, unzipped to a folder I called Yace02 and it creates directories
+for src, bin, out, save and testset - I went to a command prompt under
+src and entered &quot;make&quot; - worked perfectly, no warnings, just
+an executable in the bin directory. The release I got didn't have any instructions...
+so I ran it. Every 20 cycles (changeable in config file) it saves population
+warriors to the save directory, also at intervals the population is tested
+against the warriors in the testset directory and the highest-scoring warrior
+is placed in the out directory.</P>
+
+<P>Sept. 4, 2000 - The original 0.02 had no exit mechanism, which was a
+problem for my old win95 box with broken control-break processing when
+running 32-bit console apps compiled with mingw/gcc. [ends up mingw has
+worse problems than that, recommend using Cygwin or other to compile] To
+solve this and similar exit problems the author sent to me a modified YACE
+that provides a file which will terminate the program when deleted. Perfect,
+a simple batch that deletes the file can be the &quot;off&quot; switch.</P>
+
+<P>While awaiting termination instructions YACE 0.02 was able to get in
+a full overnight run. (clever :-) The warriors in the out directory are
+named according to their score, together with the file date it's easy to
+see trends... looks like the population steadily grew from the 40's at
+8pm to a peak score of 133 around 11pm, then the scores dropped to 60's
+but came back for a stronger peak of 143 at 2:30am. After dropping slightly
+then another peak of 130 about 3:30am it's been pretty much down-hill,
+currently best scores against the testset are in the 60's. YACE's automatic
+testing and extraction is a very nice feature - no lengthy tests, provides
+a continuous record of the soup's progress, and nothing is missed. Normally
+I would have awoke to find weak warriors, oblivious to the much stronger
+warriors that arose and fell during the night, then have to spend hours
+evaluating the results... just for one datapoint - this is much better.
+Now if the population would just get it together again and make another
+climb...Sept 6 - The 0.02 code crashes intermittently when compiled with
+the mingw tools, so installed the Cygwin compiler from <A HREF="http://sources.redhat.com/cygwin/">sources.redhat.com/cygwin/</A>
+using the setup.exe on the web page, took hours and about 100 megs of disk
+space but don't even think about trying to install the pieces manually.
+After adding cygwin\bin to the path line, &quot;make&quot; worked fine
+and produced a functional exe.</P>
+
+<P>Things are starting to pick up in the soup...</P>
+
+<PRE>filename      date     time    score
+------------  -------- ------  -------:----=----=----=----=----=----=:
+ev_11833.red  09-05-00  9:04p  118.33 :***********                   :
+ev_13167.red  09-05-00  9:41p  131.67 :*************                 :
+ev_13000.red  09-05-00 10:44p  130.00 :*************                 :
+ev_14000.red  09-05-00 11:03p  140.00 :**************                :
+ev_13500.red  09-05-00 11:22p  135.00 :*************                 :
+ev_13667.red  09-05-00 11:42p  136.67 :*************                 :
+ev_14667.red  09-06-00 12:02a  146.67 :**************                :
+--------------------------------------:----=----=----=----=----=----=:</PRE>
+
+<P>Chart by <A HREF="yacebats.txt">chartout.bat</A> - seemed like a thing
+to do. Scores are against the 6 warriors included with the package, tiny
+hill scores are presently in the 80's. All of these are papers, 14667 has
+only 3 functional lines...</P>
+
+<UL>
+<PRE>spl.x  #     17, &lt;    787
+mov.i  &lt;      3, {    247
+djn.f  {    249, {    406
+dat.b  *    208, &gt;     14</PRE>
+</UL>
+
+<P>Sept. 22, 2000 - text file with <A HREF="yacemods.txt">a couple of trivial
+mods</A> for yace 0.02 - my version of an delete-file exit mechanism, and
+a mod that avoids overwriting existing warriors in the out directory.</P>
+
+<P><B>Yace 0.03</B></P>
+
+<P>Local copy in <A HREF="yace_03.zip">yace_03.zip</A> </P>
+
+<P>This version was released September 18, 2000, and includes an executable
+so it's ready to run on Windows computers in console mode, like a dos program.
+</P>
+
+<P>I haven't had time to really give this one a workout yet but initial
+observations... No problems running it, beforehand I edited the config
+file to specify \\ as the path separator and dropped the population size,
+after running for awhile on my slow computer I had a bunch of warriors
+in the bin\status, bin\koth and bin\soup directories. Koth includes an
+html file illustrating who beat who, neat. The warriors aren't that strong
+yet but the run is just getting started.</P>
+
+<P><B>Yace 0.04</B></P>
+
+<P>Released October 6, 2000 on Martin Ankerl's web site with a minor archive
+update on October 9. Compiles fine using Cygwin &quot;make&quot;, produces
+a 65K exe file on my machine. For Windows be sure to edit yace.cfg and
+change the path separator to &quot;\\&quot;. So far it works ok in testing,
+after about 3 hours on my 133mhz the best status warrior was scoring about
+110 against the tiny hill (population size = 50 for testing, will probably
+have to increase to improve scores).</P>
+
+<P>Added to yacebats.txt...<BR>
+<A HREF="yacebats.txt">CHARTSTA.BAT</A> - a modification of chartout.bat
+for charting the performance of warriors in the status directory.</P>
+
+<P><B>Yace 1.0</B></P>
+
+<P>Dec. 16, 2000 - a new release of Yace has been posted to:</P>
+
+<UL>
+<P><A HREF="http://www.fhs-hagenberg.ac.at/students/se/se00001/">http://www.fhs-hagenberg.ac.at/students/se/se00001/</A>
+</P>
+</UL>
+
+<P>This one comes with a pre-compiled Win32 exe and is similar to the 0.04
+version. I tried it out with a population of 100 and it got up to a &quot;sourceforge&quot;
+score of around 110 after an overnight run. Chartsta.bat (for Win95) works
+fine for tracking the results over time.</P>
+
+<P>The new benchmark function doesn't rate my system very well...</P>
+
+<PRE>-------------------------------------------------------------
+Fights per second (the higher the better):            120.67
+Tolerance (should be lower than 2 percent):             3.49%
+-------------------------------------------------------------
+0.09 times faster than AMD Duron650, PC133, Win2k.</PRE>
+
+<P>I have a 133mhz AMD 586 with Windows 95 - I suppose one day I really
+should upgrade...</P>
+
+<P>After a few more days (a few hours on good systems:) the soup is thick
+with papers scoring around 125 on various benchmarks. To help tally the
+results I made &quot;BENCHKOT.BAT&quot; (in the <A HREF="yacebats.txt">yacebats.txt</A>
+file) to take a snapshot of the &quot;koth&quot; directory and produce
+a file containing benchmark charts and listings of the warriors. I had
+to edit some of the test warriors to get their names reasonably correct,
+some were missing the newline after the &quot;&gt;&quot; in the email address,
+in one case resulting in an &quot;unknown&quot; warrior in the bench report
+from my batch. Other files were in unix format which I fixed with &quot;qbasic
+/edit&quot; for compatibility with notepad, but the evolver and most other
+programs don't care. These are minor batch-detected &quot;features&quot;,
+the evolver itself has been totally stable, both the included exe and one
+compiled with Cygwin, benches ~100 fps.</P>
+
+<P>Things were picking up, then the population went down...</P>
+
+<PRE>13400000.red  12-19-00 11:16p  134  :*************                 :
+13200000.red  12-20-00 12:07a  132  :*************                 :
+13020000.red  12-20-00 12:50a  130  :*************                 :
+12925000.red  12-20-00  1:34a  129  :************                  :
+12745000.red  12-20-00  2:24a  127  :************                  :
+12210000.red  12-20-00  3:20a  122  :************                  :
+12085000.red  12-20-00  4:11a  120  :************                  :
+04015000.red  12-20-00  5:01a  040  :****                          :
+03965000.red  12-20-00  5:56a  039  :***                           :
+05360000.red  12-20-00  6:52a  053  :*****                         :</PRE>
+
+<P>The koth directory is doing better, 12 out of 21 warriors are scoring
+120 or better, top score 127, low score 77 using the Franz test set. However
+a previous test performed just after the peak (first line of the above
+chart extract) shows all koth warriors scoring more than 119 with 6 scoring
+around 130. Notes.. the status scores in the chart are against the SF tiny
+warriors and are only roughly comparable with the Franz results (I think
+I'll switch to the Franz set for status too). Population size is 200, hill
+size specified as 20 (results in 21 warriors), duplication_rate from 0.5
+to 0.2, soup battles set to 20, koth/testset battles set to 50.</P>
+
+<P>
+<HR WIDTH="100%"></P>
+
+<P>Page created sometime in 1997<BR>
+Last modified April 7 2001 (redmaker 2.85b)</P>
+
+<UL>
+<H4><A HREF="../index.html">Corewar Page</A></H4>
+</UL>
+
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

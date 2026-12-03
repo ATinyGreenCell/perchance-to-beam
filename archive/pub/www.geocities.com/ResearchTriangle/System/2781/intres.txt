@@ -1,0 +1,52 @@
+I haven't posted one of these for a while, the reasons are mostly to do with a brand new iMac with a
+crashed hard drive and a service shop that wouldn't know if it were bored, reamed, countersunk, or eaten
+out by white ants.  Anyway, here it is:
+
+---------------------------------------------------------------------
+                             Internal Resistance
+                              Ben Hitchcock 20/9/98
+---------------------------------------------------------------------
+
+If you have been building and experimenting with the circuits I have been sending to the group, you may
+have noticed something strange.  Say you have a 6 volt battery, and you want to power a pager motor from
+it.  You know that the pager motor should only have 1.5 volts across it, but all you have is your big old
+6 volt battery.  What do you do?
+Simple, just build a voltage divider.  So you get out a potentiometer, hook it
+up, and adjust it until the voltage at the centre terminal is 1.5 volts.  Eager with anticipation, you
+connect up your motor, and... nothing.  The motor doesn't spin at all.  You disconnect the motor, and
+measure the voltage again.  1.5 volts.  You connect the motor up, and check the voltage across the motor,
+and suddenly the voltage reads about 0.1 volts.  What's going on?
+
+The answer lies in the fact that the motor's resistance is pretty low compared to your potentiometer.  By
+connecting the motor between the centre terminal and 0 volts, you have changed the circuit.  Now the
+resistance between the centre terminal and 0 Volts has decreased dramatically, so the voltage has also
+decreased.
+
+This leads us to a concept which becomes very useful - internal resistance.  This theorem states that no
+matter how complicated the circuit is, if the only things in it are resistors, voltage sources and
+current sources, you can replace the lot with one voltage and one resistor in series.
+
+In this case, we would replace the 6 volt battery with a 1.5 volt battery, and the series resistor would
+be a couple of kiloOhms.
+
+So how do we get around it?  Easy - use a transistor.  Remember that the voltage drop between the base
+and emitter was 0.7 volts?  Well, if we put 2.2 volts on the base, then the emitter will have 1.5 volts
+across it, which is perfect for a pager motor!
+
+                            Emitter-follower circuit
+
++6 volts ----------O----------------------O------------
+                   |                      |
+                   Z                      |
+                   Z       2.2 volts      n
+           Pot     Z <-------------------p 
+                   Z                      N
+                   Z                      |  
+                   |                      O  <----   1.5 volts out
+                   |     
+                   |
+0 volts -----------O-----------------------  <----   0 volts out
+
+This circuit will bypass the problem of internal resistance, so we can give 
+our pager motor 1.5 volts safely and still have it spin properly.                    
+This circuit forms the basis for many cheap (and some not-so-cheap!) regulated power supplies.

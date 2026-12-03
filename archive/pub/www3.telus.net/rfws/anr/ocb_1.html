@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>OCB - Transmitter</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Basic IR transmitter circuit.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="5%" BGCOLOR="d0d0d0">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="95%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H3 ALIGN="right"><EM>ANR - Advanced</EM></H3>
+   <H1 ALIGN="center">OCB - Transmitter</H1>
+   <DIV ALIGN="center">
+     <IMG SRC="ocb_x_hdr_2.gif" ALIGN="baseline" WIDTH="35" HEIGHT="125" ALT="OCB Picture">
+   </DIV>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [Transmit]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------- Introductory text --------------------------------->
+   <P>
+   <H2>IR Transmitter Module</H2>
+
+   A key element in the Optically Coupled Bicore is the infrared transmitter. The 
+   actual emitter is an infrared LED, and all that is required is for the OCB to turn 
+   it on at regular intervals.
+   <P>
+
+   <IMG SRC="ocb_x_crt_1.gif" ALIGN="right" WIDTH="180" HEIGHT="200"
+       VSPACE="10" HSPACE="10" Border="1" ALT="Transmitter">
+
+   The situation is complicated slightly by the fact that the LED draws 
+   considerably more current then can be handled by the inverters used in 
+   the bicore. The solution, then, is to use a PNP transistor such as the 2N3906 or
+   PN2907 to control the LED.
+   <P>
+   The transmitter module is quite simple. The output from the basic OCB circuit
+   is connected to the transistor base via resistor R21. When the OCB output goes 
+   low, current flows through the transistor emitter-base junction and through R21 
+   to ground. This allows a much larger current to flow through the transistor 
+   collector to he IR LED.
+   <P>
+   Resistor R22 determines how much current will flow through the LED. An important 
+   consideration with this resistor is that it has to handle quite a bit more current 
+   then the other resistors in the circuit. If you use a small value for R22, you will 
+   have to pay attention its power rating.
+   <P>
+
+   <BR CLEAR="all">
+
+   <P>
+   <H2>Component Values For Practical Applications</H2>
+
+   For testing and development I use a nominal 6 volt battery source. In practice this 
+   works out to about 5.8 volts, and that is the voltage I assume in all the circuits
+   shown on these pages. As you'll see later, there are some advantages to  using a 
+   lower voltage supply. If you choose to use a different voltage source in your OCB 
+   experiments you will need to adjust some of the resistor values.
+   <P>
+   The 1000 ohm value shown for R21 limits the activation current to 4 mA. This is a 
+   good value for either transistor. There is no need to make R21 smaller, unless your 
+   power supply voltage is less than 5 volts. Doing so will only consume more current 
+   without increasing the output of the IR LED. Higher values for R21 will reduce the 
+   activation current, but if the emitter-base current becomes too small it will start 
+   to limit the current supplied to the LED. I have used 1200 ohms for R21 with no 
+   significant drop in LED current. Higher values may work as well.
+   <P>
+   Using 100 ohms for R22 will limit the LED current to roughly 40 mA. This is 
+   will provide sufficient intensity to be detected by the receiver over a short 
+   distance, but not so high as to deplete a battery power supply too quickly during 
+   testing. In actual operation, lower values for R22 may be required to provide 
+   enough intensity to the IR LED.
+   <P>
+   The 2N3906 transistor is rated for a continuous current of 100 mA, with an absolute 
+   maximum of 200 mA. In actual operation, the transistor will only be carrying the 
+   load intermittently, so it should be able to handle currents near the maximum 
+   rating without difficulty. The IR LED has a maximum continuous output rating of 
+   150 mA, so in practice a 2N3906 should easily handle this application.
+   <P>
+   The IR LED is actually rated much higher for pulsed operation -- up to 1.5 amps in 
+   fact. As the OCB is designed to provide a pulsed output, it's prefectly acceptable to 
+   exceed the continuous rating. In that case, you should consider a PN2907 (or 2N2907) 
+   transistor, which is rated for 500 mA continuous and 800 mA maximum current. However,
+   running the OCB transmitter at these current levels may give some problems with 
+   voltage depression. Specifically, if the voltage reaching the circuit drops 
+   sufficiently with each output pulse, it may trigger the receiver circuit even when 
+   the light path is not completed.
+
+   <P>
+   <H2>Formulas For Choosing Component Values</H2>
+
+   <STRONG>R21</STRONG>: If you use a supply voltage other than 6 volts, 
+   you may need to change R21. Use a target current of 4 mA and a voltage drop of 
+   about 0.8 volts through the transistor B-E junction.
+
+   <PRE>
+   V = Vcc - 0.8  [volts]
+
+   R = V / 0.004  [ohms]
+   </PRE>
+
+   For example, using a 5.8 volt supply, the suggested value for R21 is:
+
+   <PRE>
+   V = 5.8 - 0.8 = 5.0 volts
+
+   R = 5.0 / 0.004 = 1250 ohms --> 1200 ohm resistor
+   </PRE>
+
+   <STRONG>R22</STRONG>: To size R22, chose the desired current (I) 
+   through the IR LED. The LED has a voltage drop of 1.4 volts and the voltage 
+   drop through the transistor E-C junction is negligible.
+
+   <PRE>
+   V = Vcc - 1.4  [volts]
+
+   I = desired current [amps]
+
+   R = V / I  [ohms]
+
+   W = I x V [watts]
+   </PRE>
+
+   For example, with a 5.8 volt supply and a desired LED current of 50 mA, the suggested 
+   value for R22 is:
+
+   <PRE>
+   V = 5.8 - 1.4 = 4.4 volts
+
+   I = 0.05 amps
+
+   R = 4.4 / 0.05 = 88 ohms --> 91 ohm resistor
+
+   W = 0.05 x 4.4 = 0.22 watts - 1/4 watt rating
+   </PRE>
+
+   <P>
+   <H2>Testing</H2>
+
+   One real problem with using IR LEDs is that you can't see when they are on -- infrared 
+   is by definition below the visible spectrum of light. However, we need to know for 
+   certain that our transmitter is working before we go on to test other parts of the 
+   circuit. Remember that it isn't just a faulty LED that can sabotage your efforts -- 
+   installing the LED or transistor wrong way around can be just as troublesome.
+   <P>
+   There are two simple ways to tell if an IR LED is operating properly. One is to 
+   measure the current through it, and the other is to measure the voltage drop across 
+   the LED. The direct current reading is a good way to ensure that your LED is receiving 
+   the proper amount of current; it will confirm your resistor calculations. 
+   The drawback is that you have to break open the circuit to make a current measurement.
+   <P>
+   Measuring voltage drop is less intrusive. Place your voltage probes on either side of 
+   the IR LED, making sure the polarity is correct. If the LED is conducting, you should 
+   see a voltage reading of 1.4 volts (or slighlty less if the current is quite low). If 
+   the LED is <EM>not</EM> conducting, the voltage drop will be very close to Vcc. And if 
+   the LED is shorted out, the voltage drop will be zero.
+   <P>
+   It is usually a good idea to test the IR LED without the transistor. Just use R22 to 
+   limit the current. If the LED appears to be working, then hook up the transistor 
+   and R21. When you connect the free end of R21 (transmitter input) to Vcc, no current 
+   will flow.
+   When you connect the free end to GND, current should flow and there will be a 1.4 volt
+   drop across the LED.
+   <P>
+   In these early stages, I always suggest using largish values for R22 -- try to limit 
+   the current to the 20 mA to 40 mA range. This is especially useful if you are using 
+   batteries as a power source. Once you're confident the circuit is working, you can 
+   start to boost up the LED current.
+
+   <P>
+   <H2>Next</H2>
+
+   Having devised a way to control a fairly large current through the IR LED, the next 
+   step is to detect this invisible light beam. The  
+   <A HREF="ocb_2.html">IR Receiver</A> is the next topic.
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [Transmit]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [<A HREF="ocb_6.html">Complete</A>]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>&copy; 2000 Bruce N. Robinson.</SMALL></TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2000-12-22.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!-------------------------------- Insert the counter -------------------------------->
+  </TD>
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

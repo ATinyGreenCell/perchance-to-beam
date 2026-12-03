@@ -1,0 +1,103 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+<meta name="keywords" content="walker, robot, robotica, beam, microcore, beam microcore, robotica beam">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>MICROCORE: INFLUENZARE LA RETE</title>
+</head>
+
+<body>
+
+  <div align="center">
+    <table border="0" cellpadding="5" cellspacing="0" width="95%">
+      <tr>
+        <td width="435">
+          <p align="left"><b><font color="#CC3300" face="Verdana" size="5">COME INFLUENZARE
+          LA RETE</font><font face="Verdana" size="2"><br>
+          <br>
+          </font></b><font face="Verdana">
+          <b>&nbsp;</b></font>
+          </td>
+      </tr>
+      <tr>
+        <td width="100%">
+  <font face="Verdana" size="2">Prima di continuare, conviene apportare una
+  piccola modifica al uCore, inserendo un trimmer da 4,7M.&nbsp;Questo trimmer
+  può essere sostituito da due resistenze fisse da 2-3 MOhm:</font>
+  <p align="center"><img border="0" src="MICROCORE8.jpg" width="682" height="605"></p>
+  <p><font face="Verdana" size="2">Fatto questo, dobbiamo collegare due fili al primo e
+  al terzo neurone, come indicato nello schema
+  seguente. Questi fili ci serviranno per collegare due sensori (S1 e S2) per
+  influenzare il uCore:</font></p>
+  <p align="center"><img border="0" src="Microcore9.jpg" width="764" height="605"></p>
+  <p><font face="Verdana" size="2">I sensori possono essere di diverso tipo:
+  LDR, IR, fotodiodi, bmupers, ecc. Quello che conta è che ci permettano di
+  influenzare il uCore in base al verificarsi di determinate condizioni ambientali: luce, presenza di ostacoli, ecc.&nbsp;</font></p>
+  <p><font face="Verdana" size="2"> Il sensore più semplice da realizzare è il
+  sensore meccanico di ostacoli (bumper) realizzato con due baffi (whiskers).
+  Questo sensore si può facilmente autocostruire con una corda di chitarra e un
+  contatto di massa recuperato da qualche vecchio stereo, autoradio, o altra
+  apparecchiatura.</font></p>
+  <p><font face="Verdana" size="2">Collegate il sensore come segue, utilizzando
+  i due inverter &quot;avanzati&quot; dal montaggio del uCore (nell'integrato
+  74HC14 ce ne sono 6). Nello schema il sensore è indicato dal simbolo
+  dell'interruttore:</font></p>
+  <p align="center"><img border="0" src="sensore.jpg" width="509" height="418"></p>
+  <p align="left"><b><font size="2" face="Verdana">FUNZIONAMENTO</font></b></p>
+  <ul>
+    <li><font face="Verdana" size="2">Quando il sensore non è attivo, la
+      resistenza da 100K forza l'ingresso dell'inverter a +V e quindi
+      l'uscita è a massa. Il diodo conduce e il uCore funziona
+      normalmente.&nbsp;</font></li>
+    <li><font face="Verdana" size="2">Non appena il bumper si chiude, l'ingresso
+      dell'inverter diventa negativo e l'uscita positiva. Il diodo non conduce e
+      il punto S1 viene cortocircuitato a massa
+      attraverso il trimmer. Il
+      neurone influenzato da S1 emette impulsi più lunghi rispetto al normale.</font></li>
+    <li><font face="Verdana" size="2">Il condensatore elettrolitico, collegato a
+      massa attraverso il bumper, si carica.</font></li>
+    <li><font face="Verdana" size="2">Dopo che il bumper apre il contatto,
+      l'ingresso dell'inverter rimane a massa per alcuni secondi, sinché il
+      condensatore elettrolitico non si è scaricato sulla resistenza da 100K.</font></li>
+  </ul>
+  <p><font face="Verdana" size="2">A questo punto abbiamo realizzato quanto
+  segue:</font>
+  <ol>
+    <li><font face="Verdana" size="2">un microcore</font></li>
+    <li><font face="Verdana" size="2">un circuito di neutralizzazione</font></li>
+    <li><font face="Verdana" size="2">due sensori di contatto con i relativi
+      circuiti di comando</font></li>
+  </ol>
+  <p><font face="Verdana" size="2">Siccome il uCore non può pilotare
+  direttamente i motori, occorre collegare le sue uscite a un <b><a href="74hc240_74hc245.htm">DRIVER</a>
+  </b>(o a un <b><a href="driver_motori.htm">ponte H</a></b>).</font>
+
+        </td>
+      </tr>
+      <tr>
+        <td width="100%">
+
+  <p align="justify"><b>
+
+  <font face="Verdana" size="2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font>
+
+  </b></p>
+
+        </td>
+      </tr>
+      <tr>
+        <td width="100%">
+
+  <p align="center"><a href="index.htm"><font face="Verdana" size="2"><img alt="Retour" src="ArrowLeftGreen.jpg" align="textTop" border="0" width="24" height="24"><b>Main
+  Page</b></font></a>
+
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</body>
+
+</html>

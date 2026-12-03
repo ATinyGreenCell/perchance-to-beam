@@ -1,0 +1,131 @@
+<HTML>
+<HEAD>
+<TITLE></TITLE>
+<META name="description" content="">
+<META name="keywords" content="">
+<META name="generator" content="CuteHTML">
+<META HTTP-EQUIV="imagetoolbar" CONTENT="no">  
+
+<!-- Scrollbar colour -->
+<style>
+BODY{
+scrollbar-arrow-color: #010405;
+scrollbar-3dlight-color: #000F90;
+scrollbar-highlight-color: #6F6FD0;
+scrollbar-face-color: #000F90;
+scrollbar-shadow-color: #000F5F;
+scrollbar-darkshadow-color: #000000;
+scrollbar-track-color: #28B4F7;
+}
+</style>
+<!-- End Scrollbar colour -->
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+if (top.location.href.indexOf("default.htm") == -1)
+	top.location.href = "default.htm?beam_nv_or_nu.htm&2";
+// -->
+</SCRIPT>
+
+</HEAD>
+<BODY BACKGROUND="home_files/White_Wrinkeled_Texture.gif" TEXT="#000000" LINK="#0000FF" VLINK="#800080">
+
+<H1>Nv or Nu?</H1>
+
+Wilf Rigter wrote this in an E-mail to the BEAM mailing list:
+
+<BLOCKQUOTE>
+<p align="left">I say this at the risk of confusing beginners but in my way of looking at
+things Nu and Nv neurons are one and the same.
+What I am about to describe may be a confusing notion at first and please
+don't quote me out of context but once you understand this idea, it becomes
+a unifying principle which should help you understand the nature of
+microcores, bicores and PNCs etc.
+
+<p>Let me suggest a new general purpose neuron which I will call the Nx neuron.
+It looks like this:</p>
+
+<img src="beam_robotics_files/Nx1.gif">
+
+<p>As you can see it has the same components as a Nv or Nu neuron but they are
+not yet connected to their input signals. The input signals may be 0V, +V,
+Transitions or Open Circuit (OC). At least one Nu resistor (Nu1) is used
+and Nu2 resistor may be a much smaller value than Nu1 or even zero ohms (
+Nu1>>N2). Nu2 is generally used in series with a switch contact. However
+the two Nu values may also be the same value (Nu1=Nu2) which introduces some
+interesting possibilities for memory circuit. The concept of the Nx neuron
+is that it's function is defined by the state of the input signals. One
+input may be connected to actively changing signals (transitions) and the
+other permanently connected to either 0V or +V. A microcore Nv is an
+example of a Nv neuron with a changing Nv input and a hardwired Nu1 input.
+The Nu2 input could be OC or used for pulse injection or pulse neutralizing.
+A turning or reversing Nu neuron has the both Nv and Nu1 inputs connected to
+0V or +V and Nu2 connected to a switch contact to the opposite polarity.
+
+<p>When the Nv is hardwired to 0V and the Nu1 input to +V and Nu2 is not used
+we have the Pulse Neutralizing Circuit. The PNC is usually described as a
+classical example of a Nu neuron and has the function of providing a active
+high (+V) output signal immediately after power up, which is used to force
+the Nv input of a microcore to the active state (through a diode not shown)
+while flushing out all remaining pulses in the microcore. After a delay of
+RC seconds, the PNC output drops low and becomes inactive allowing the
+microcore to circulate pulses. Assume that the power switch is in the
+positive side of the power supply and the Nu2 is not connected (OC). </p>
+
+<img src="beam_robotics_files/Nx2.gif">
+ 
+<p>For the PNC function, the Nx behaves like a Nu as follows:
+
+<p>Nv Nu1 Nu2 Nxout Function <br>
+0V 0V OC 0V PNC Nu before power up <br>
+0V +V OC +V PNC Nu immediately after power up <br>
+0V +V OC 0V PNC Nu RC seconds after power up
+
+<p>Now assume that the power switch is in series with the ground (0V) side of
+the power supply:
+Surprise! The PNC now behaves like a Nv with a +V to -V transition on the Nv
+input:
+
+<p>Nv Nu1 Nu2 Nxout Function <br>
++V +V OC +V PNC Nv before power up <br>
+0V +V OC +V PNC Nv immediately after power up <br>
+0V +V OC 0V PNC Nv RC seconds after power up
+
+<p>The result is the same but PNC circuit action can be effectively described
+as either a Nu or an Nv neuron!
+
+<p>Taking care of the power turn on transient is important for another reason
+in Nu circuits used for turning or reversing. In that case, it is
+undesirable to have an active output on powerup and the Nv and Nu1 inputs
+are generally both connected together to +V or 0V depending on the desired
+inactive output state. The Nu2 input is normally OC but when activated is
+connected via a switch contact to the opposite input polarity to produce an
+output pulse of RC duration which controls the turning or reversing action
+of the rest of the circuit.
+
+<p>In the PSH circuit, the Nx circuit is used as a combined Nu and Nv since
+both Nv and Nu1 inputs are connected to actively changing signals. 
+
+<P>Finally, the diodes shown as part of the 74HC14 inverter input play a very
+important role in the way the Nv, Nu microcore or bicore circuits behave
+since they clamp the input signals to +V and 0V and effectively reset the
+charge on the cap to zero. These diodes must never be ignored when analyzing
+these beam circuits since they are a hidden but intrinsic part of the
+design.
+
+<p>In conclusion,
+
+<p>Nv or Nu neuron? It depends on how you look at it and in most cases Nx
+neuron is perhaps a better description. </p>
+
+
+<br><br>
+<font size="1">
+<script language="Javascript">
+<!--
+document.write("last updated on: "+document.lastModified+"")
+//-->
+</script>
+</font>
+</BODY>
+</HTML>

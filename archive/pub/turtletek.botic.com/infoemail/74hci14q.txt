@@ -1,0 +1,103 @@
+Subj:	 [alt-beam] Re: 74HCI4 Microcore Question
+Date:	2/6/00 1:50:13 PM Central Standard Time
+From:	Bruce_Robinson@... (Bruce Robinson)
+Sender:	owner-beam@...
+Reply-to:	alt-beam@egroups.com
+To:	beam@...
+
+> Geoff Waters wrote:
+> 
+> Hi- This has been bothering me for a while now, what is the difference
+> between the bicore and the microcore? The microcore uses a 74HCI14 I.C
+> and the Bicore uses a 74HCT240 I.C right?
+
+Hi, Andrew.
+
+The bicore consists of 2 neurons which are alternately active. Connect a
+motor to them, and the motor runs first one direction, then the other.
+Two motor walkers use 2 bicores (one per motor) in a master-slave
+relationship. This keeps the motors synchronized.
+
+A microcore is a loop of 4 neurons with one or two pulses circulating
+around the loop. Depending how you hook up the motors, and how many
+pulses you have circulating, you can either have a motion similar to the
+bicore (both motors running at once), or you can have a quite different
+motion:
+
+  Motor 1 forward - Motor 2 forward - Motor 1 reverse - Motor 2 reverse.
+
+> I learnt about the Microcore yesterday, on Andrew Miller's
+> site. He explains that, if you put LEDs on the ouput of each
+> Neuron, you should get a "Saturated" state.
+
+To clarify, the LEDs don't cause the staturated state, they let you see
+it. This is a great way to learn about the microcore; if you start right
+away trying to drive a motor, you have too many things that can go
+wrong. If the motor doesn't move, you won't know if it's the microcore,
+the motor driver, the motor, or a loose wire. Using LEDs lets you play
+with the circuit and see exactly what is happening.
+
+> Now this is where i'm confused, where do you connect
+> the PIN , PNC switches, ...
+
+To start, let's define a neuron, because it isn't always obvious when
+you look at a chain of them. Using Andrew Miller's diagram as a
+reference, let's "remove" a neuron. I'll use the middle neuron on the
+bottom of the chip image.
+
+It consists of a capacitor with the right hand lead connected to both a
+resistor (which goes to ground) and a Schmitt inverter input. The input
+to the NEURON is the left hand lead of the capacitor; the output to the
+NEURON is the output of the inverter.
+
+The place where you connect PIN and PNC switches is the point where all
+3 components in the neuron connect to each other, which is the input to
+the INVERTER. This is often refered to as the bias point.
+
+> do you connect them to every Neuron, ...
+
+Nope, not in the circuit he describes. You just connect them to the bias
+point of one neuron. The pulses (or processes) move around a ring of
+neurons, each neuron causing the next one to "fire" after a delay. By
+connecting a PNC switch to the bias point of one neuron, you prevent it
+from reacting to an incoming pulse, so it cannot cause the next neuron
+to "fire". In effect, you are absorbing pulses as the move around the
+loop. Eventually, they are all absorbed and you have a non-functioning
+microcore.
+
+Similarly, the PIN need only be connected to the bias point of one
+neuron. It will inject a pulse, which will then travel around the loop.
+
+And yes, there are PNC circuits which connect to every neuron, but they
+are special cases for specific applications. They aren't required in the
+Miller application.
+
+> where do you connect the motor drivers and motors?
+
+To the output of the neurons, which happen to be the outputs of the
+inverters. Some points to note:
+
+ - you can connect a "driver" chip such as the 74--245 directly
+   to the neuron outputs. This is Miller's approach.
+
+ - you cannot usually connect an H-bridge directly to the neurons,
+   because it's possible then to turn on both sides of the H-bridge
+   at the same time, causing a direct short circuit through your
+   transistors. Heat & smoke!
+
+ - There are "smokeless" H-bridges out there -- Wilf has designed
+   a few -- and Tilden uses a decoder chip to eliminate the
+   problem.
+
+ - Bicores don't have this problem with H-bridges, because you can
+   only have one neuron active at one time in a bicore, so you can
+   only "turn on" one side of the H-bridge.
+
+> How many neurons can fit on a single 74HCI4 chip?
+
+Six, as in HEX. One inverter per neuron.
+
+Hope all this helps. If I haven't been clear, fire away.
+
+Regards,
+Bruce

@@ -1,0 +1,180 @@
+
+<HEAD>
+<TITLE>Intro to Art in '88: Miscellaneous tips & tricks</TITLE>
+</HEAD>
+
+<BODY>
+
+<H1>Miscellaneous tips & tricks</H1>
+
+<UL>
+<A NAME="tlookup">Index</A>
+<LI><A HREF="#bootStrap">Bootstrapping</A>
+<LI><A HREF="#coreClear">Core-clear</A>
+<LI><A HREF="#selfSplit">Self-splitting</A>
+<LI><A HREF="#pattern">Bombing/scanning pattern</A>
+<LI><A HREF="#selfMutate">Self-mutate</A>
+<LI><A HREF="#onlineProc">Online processes</A>
+</UL>
+<P>
+
+<H1><A NAME="bootStrap">Bootstrapping</A></H1>
+
+Some warriors bootstrap their codes by copying their functional ones to
+somewhere distant from their original ones. Its general purposes are to
+arrange a better setup and to leave the original codes as decoys.<P>
+
+<A HREF="#tlookup">(back to Index)</A>
+
+
+<H1><A NAME="coreClear">Core-clear</A></H1>
+
+A core clear is basically a linear bombing stone. Its size and function
+fit in many warriors as the routine that completely clear the arena.<P>
+
+Typical core clear is:
+<pre>        mov 2, &lt;1
+        jmp -1, -1</pre>
+
+or:
+<pre>        spl 0, 0
+        mov 2, <-1
+        jmp -1, -1</pre>
+
+The presence of <EM>SPL 0</EM> is to prevent the warrior from self
+termination.<P>
+
+<A HREF="#tlookup">(back to Index)</A>
+
+
+<H1><A NAME="selfSplit">Self-splitting</A></H1>
+
+Self-splitting or <EM>SPL 0</EM> is such a peculiar instruction that can be
+used as either a weapon or a protection.<P>
+
+As a weapon, SPL 0 is usually accompanied by JMP -1 and thrown together into
+the core. These two instructions are very lethal against
+<A HREF="replicator.html#start">replicators</A> because they can hinder and 
+eventually stall their progress.<P>
+
+Self-splitting can also be used to improve the warrior endurance.
+Consider the following example:
+<pre>        MOV 3, 3
+        ADD #165, -1
+        JMP -2</pre>
+
+If any part of this code is hit, the program will terminate immediately.
+Now compare it with the following:
+<pre>        SPL 0
+        MOV 3, 3
+        ADD #165, -1
+        JMP -2</pre>
+
+After few cycles are running, this small module have accumulated some
+processes in its loop. A hit to any of its parts will not stop it
+from running. Furthermore, a single hit to either the first or the 
+last instruction will still let the program remain operational.<P>
+
+There is a notable difference between the following routines:
+<HR>
+<pre> 
+                           SPL 0              SPL 0
+        MOV 3, 3           MOV 3, 3           ADD #165, -1
+        ADD #165, -1       ADD #165, -1       MOV 3, 3
+        JMP -2             JMP -2             JMP -2</pre><HR>
+
+<UL>
+The difference is due to the way SPL works. For comparison:
+<LI>
+No self-splitting routine works as:<BR>
+MOV, ADD, MOV, ADD, MOV, ADD, MOV, ADD, MOV, ADD, MOV, ADD, ...
+<LI>
+Self-splitting routine 1 works as:<BR>
+MOV, ADD, MOV, ADD, MOV, <EM>MOV</EM>, ADD, MOV, ADD, MOV, ADD, MOV, ...
+<LI>
+Self-splitting routine 2 works as:<BR>
+ADD, MOV, ADD, MOV, ADD, <EM>ADD</EM>, MOV, ADD, MOV, ADD, MOV, ADD, ...
+</UL>
+
+<A HREF="#tlookup">(back to Index)</A>
+
+<H1><A NAME="pattern">Bombing/scanning pattern</A></H1>
+
+Such kind of pattern is typically shown in:
+(<EM>C</EM> * <EM>i</EM>) mod <EM>coresize</EM>.<BR>
+<EM>C</EM> is an integer number that is repetitively added to or subtracted 
+from another number. If C is one, then the formed pattern will be similar 
+to that of linear bombing or scanning.<BR>
+<EM>i</EM> is the nth times of addition or subtraction.<BR>
+<EM>coresize</EM> is the size of the arena.<P>
+
+The measurement of good constant number C is generally characterized by 
+how swift the module employing C can fully break the arena down into smaller
+fragments whose size is equal or less than N. N here is the expected 
+fragmentation size. The smaller the N, the slower the break down process.
+This is understandable as the smaller the N, the more the fragmentation is 
+needed.<P>
+
+There is also a lower limit in which a fragment cannot be broken into smaller 
+ones. Thus this limit number sets as the minimum fragment size and it depends 
+on the chosen constant number. <A NAME="modulo">Modulo</A> is associated with 
+this limit number. A pattern of modulo 5 means that the arena cannot be broken 
+into fragments whose size is smaller than 5. For every five cells in a row, 
+four of them cannot be touched and left as gaps. Another term for modulo is
+the greatest common divisor or gcd between the constant C and the coresize.<P>
+
+<UL>
+Below is the list of some constants that produce best pattern for any given 
+modulo in coresize 8000:
+<LI>1   3039    3359
+<LI>2   2234    3094
+<LI>4   3044    3364
+<LI>5   2365    3315
+<LI>8   2376    2936
+</UL>
+
+There are
+<A HREF="corestep.c">C source
+code</A> and 
+<A HREF="ftp://ftp.csua.berkeley.edu/pub/corewar/documents/num8000.zip">DOS
+executable file</A> that compute best constant for any given modulo.<P>
+
+<A HREF="#tlookup">(back to Index)</A>
+
+<H1><A NAME="selfMutate">Self-mutate</A></H1>
+
+This is a beauty in corewar programming. A simple few lines of code
+can have more than one function or behavior. Not all of them are readily 
+apparent until the code undergoes self-mutation or hits itself on its own
+purpose during its course. This is cheap and highly effective.
+<A HREF="twill.red">Twill</A>, for example is designed as a very capable 
+stone that changes its behavior four times during its full course.<P>
+
+<A HREF="#tlookup">(back to Index)</A>
+
+<H1><A NAME="onlineProc">On-Line Processes</A></H1>
+
+<UL>
+On-Line processes are several processes that run at the same line everytime.
+They are very useful in many prototypes especially 
+<A HREF="replicator.html#start">paper</A>. The formula to create N number of 
+these processes:
+<LI>Subtract N by 1.
+<LI>Encode (N-1) into its equivalent binary value. 
+<LI>Starting from left to right, replace every 1 with "SPL 1" and every 0 with 
+"MOV -1, 0".
+</UL>
+
+Example:<BR>
+For N = 10, its (N-1 or 9) equivalent binary value is: 1001.
+The sequence is:
+<pre>        SPL 1     ;1
+        MOV -1, 0 ;0
+        MOV -1, 0 ;0
+        SPL 1     ;1</pre>
+
+<A HREF="#tlookup">(back to Index)</A>
+<P>
+<A HREF="trilogy.html">(back to Trilogy)</A>
+
+</BODY>

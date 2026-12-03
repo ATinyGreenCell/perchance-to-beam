@@ -1,0 +1,159 @@
+"Loading TBG Support" $PRINT CRLF
+; Time Base Generator support
+; req !IRQ/-IRQ/!ISR 
+; last mod 3/10/03
+"Renaming +IRQ to !IRQ" $PRINT CRLF
+RENAME +IRQ !IRQ
+;
+"Loading +TBG" $PRINT CRLF
+;
+; +TBG   starts time base generator
+;
+CREATE +TBG
+** set to TBG slot...
+TSLOT EQU 10
+**
+TVECT EQU 67         location of z.p. ISR pointer
+ LDA ISRA
+ STA TVECT           put address of ISR in 67
+ LDA HOOK
+ STA TSLOT           put JSB 67,I in 10 (or tbg slot)
+ STC TSLOT,C         enable timer
+ JMP END
+HOOK JSB TVECT,I
+ISRA DEF ISR
+ISR NOP
+ JSB ISAVE,I       save state
+ ISZ TMRLO         increment low word, skip next if zero
+ JMP *+3           if not zero reenable and exit
+ ISZ TMRHI         increment high word, skip next if zero
+ NOP
+ STC TSLOT,C       reenable timer
+ JSB IREST,I       restore state
+ JMP ISR,I
+END
+;
+"Loading -TBG" $PRINT CRLF
+;
+; -TBG    disables time base generator
+;
+CREATE -TBG /KEEP
+ CLC TSLOT
+END
+;
+"Loading >TBG" $PRINT CRLF
+;
+; >TBG    loads course value into time base generator
+; 1 >TBG  produces 1ms ticks
+; 2 >TBG  produces 10ms ticks
+; 3 >TBG  produces 100ms ticks
+;
+CREATE >TBG /KEEP
+ JSB ZSPOP,I
+ AND MASK
+ OTA TSLOT
+ JMP END
+MASK OCT 000007
+END
+;
+"Loading TBGZERO" $PRINT CRLF
+;
+; TBGZERO     zeros the time base count
+;
+CREATE TBGZERO
+ CLF 0
+ CLA
+ STA TMRLO
+ STA TMRHI
+* STF 0
+ JSB IENAV,I       * re-enable only if global ints enabled
+END
+;
+"Loading !100MS" $PRINT CRLF
+;
+; !100MS     start up a 100ms counter clock on startup
+;
+DEFINE !100MS
+3 >TBG TBGZERO +TBG
+END
+;
+"Loading T>>S" $PRINT CRLF
+;
+; T>>S       push timer low, then push timer high
+;
+CREATE T>>S
+ CLF 0
+ LDA TMRLO
+ JSB ZSPSH,I         push low word
+ LDA TMRHI
+ JSB ZSPSH,I         push high word
+* STF 0
+ JSB IENAV,I
+END
+;
+"Loading TIME>>S" $PRINT CRLF
+;
+; TIME>>S    calculates elapsed time since TBGZERO
+; pushes 10ths, seconds, minutes then hours
+;
+CREATE TIME>>S
+ CLF 0
+ LDA TMRLO
+ STA TLO
+ LDA TMRHI
+ STA THI
+* STF 0
+ JSB IENAV,I
+ LDA TLO
+ LDB THI
+ DIV                 double-divide timer
+ DEF BY36K           by 36000 to get hours
+ CMA,INA             compensate for divisor >32767
+ STA HOURS           save results
+ LDA 1               put remainder in A
+ CLB
+ DIV                 double-divide
+ DEF BY600           by 600 to get minutes
+ STA MINTS           save minutes
+ LDA 1               put remainder in A
+ CLB
+ DIV                 double divide
+ DEF BY10            by 10 to get seconds
+ STA SCNDS           save seconds
+ LDA 1
+ JSB ZSPSH,I         push 10ths
+ LDA SCNDS
+ JSB ZSPSH,I         push seconds
+ LDA MINTS
+ JSB ZSPSH,I         push minutes
+ LDA HOURS
+ JSB ZSPSH,I         push hours
+ JMP END
+* divide constants...
+BY10  DEC 10
+BY600 DEC 600
+BY36K DEC 36000
+* temp storage...
+TLO   OCT 0
+THI   OCT 0
+HOURS OCT 0
+MINTS OCT 0
+SCNDS OCT 0
+END
+;
+"Loading PTIME" $PRINT CRLF
+;
+; PTIME      prints time
+;
+DEFINE PTIME
+RADIX    ;save original radix
+DECIMAL  ;we think of time in decimal
+TIME>>S PNUM "HOURS " $PRINT PNUM "MINUTES " $PRINT
+$STR $PRINT "." $PRINT PNUM "SECONDS" $PRINT
+CASE
+= 2 BINARY   ;restore original radix
+= 10 OCTAL   ;10 octal = 8 decimal.. defining in octal
+ENDCASE
+END
+;
+"Done" $PRINT CONSOLE

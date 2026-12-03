@@ -1,0 +1,110 @@
+<HTML>
+<HEAD>
+<TITLE></TITLE>
+<META name="description" content="">
+<META name="keywords" content="">
+<META name="generator" content="CuteHTML">
+<META HTTP-EQUIV="imagetoolbar" CONTENT="no">  
+
+<!-- Scrollbar colour -->
+<style>
+BODY{
+scrollbar-arrow-color: #010405;
+scrollbar-3dlight-color: #000F90;
+scrollbar-highlight-color: #6F6FD0;
+scrollbar-face-color: #000F90;
+scrollbar-shadow-color: #000F5F;
+scrollbar-darkshadow-color: #000000;
+scrollbar-track-color: #28B4F7;
+}
+</style>
+<!-- End Scrollbar colour -->
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+if (top.location.href.indexOf("default.htm") == -1)
+	top.location.href = "default.htm?beam_1381_sync_se_v2.htm&2";
+// -->
+</SCRIPT>
+
+</HEAD>
+<BODY BACKGROUND="home_files/White_Wrinkeled_Texture.gif" TEXT="#000000" LINK="#0000FF" VLINK="#800080">
+
+<H1>1381 SYNC Solar Engine v2 - Solar Bicore</H1>
+
+<img src="beam_robotics_files/1381_sync_se_v2.gif">
+
+<br><br>
+
+Wilf Rigter wrote this in an email to the BEAM mailing list about this circuit:
+
+<BLOCKQUOTE>
+<p align="left">After some experimentation with 1381 control of bicores (for walkers,
+crawlers, swimmers, rollers) I found a simple circuit which I would like to
+share with you.
+
+<p>It works as follows:
+
+<p>Single 1381 Bicore with synchronizing: 
+
+<p>The 1381 Sync SE v2.0 uses part of a 74AC240 chip for the latch function
+normally provided by two transistors. Four of the inverters are enabled with
+pin 1 connected to GND. The latch uses a pair of cross coupled inverters and
+a grounded (actually a positive referenced) bicore uses the second pair. The
+bicore is disabled when one 3M timing resistor is grounded. The latch and
+bicore use uA standby current during charging. 
+
+<p>The remaining four 74AC240 inverters are used as motor drivers with pin 19
+used as a tristate enable pin.
+
+<p>When the solar cell charges up the main storage capacitor (0.047F-1.0F) to
+above the 1381 trigger threshold, it turns on and the 1381 high output is
+coupled through the OR diode to SET input (pin 2) of the SE latch.
+
+<p>Once the latch is set, output pin 18 goes active low which enables the motor
+drivers and turns on the LED. Pin 18 is also connected through a 10K
+resistor to the second inverter input pin 4 which makes latch output pin 16
+go high providing positive DC feedback through the 10K resistor to pin 2 and
+providing the enable reference voltage for the Bicore timing resistor. Once
+triggered the 1381 remains on until the capacitor voltage drops about 100mV.
+This difference between the trigger and the reset voltage is called the
+hysteresis voltage. 
+
+<p>While the latch is set, the storage capacitor delivers current through the
+motor drivers. The capacitor should be large enough to provide enough
+current for one or more full leg cycles while the capacitor voltage drops
+100mV. This means a gold cap of at least 0.047F. When the capacitor voltage
+drops below the 1381 reset threshold, the 1381 output goes low but the latch
+remains set through the feedback resistor from pin 16. 
+
+<p>The latch remains set until reset by a synchronizing pulse from the bicore.
+The rising edge of bicore ouput pin 14, coupled through a small (0.01uF) cap
+to pin 4 of the latch, causes the latch to reset and the motor drivers to
+tri-state. 
+
+<p>Once the latch is reset, the Bicore is disabled while the main storage
+capacitor recharges from the solar cell. As a result the bicore always
+starts and ends with pin 12 low and pin 14 high and always generates an
+integer number of complete steps before the SE resets for efficient
+synchronized operation of the legs.
+
+<p>Various combinations of motors and capacitors with a 5V solar cell and a 60W
+lamp at 12 inches gave results of one step every 5 seconds and a full 10
+step sequence once a minute. 
+
+<p>This basic design is easy to understand and illustrates the principle of an
+SE latch triggered by voltage and reset by a sync pulse. The sync pulse in
+the circuit example is from a bicore but a signal from the end of a
+microcore or Nv branch sequence can also be used.</p>
+</BLOCKQUOTE>
+
+<br><br>
+<font size="1">
+<script language="Javascript">
+<!--
+document.write("last updated on: "+document.lastModified+"")
+//-->
+</script>
+</font>
+</BODY>
+</HTML>

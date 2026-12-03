@@ -1,0 +1,302 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Hider - Hearing</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Hider likes to bask in the light but is easily 
+    frightened. It will run and hide whenever it hears a loud noise.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <TABLE BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH="100%"><TR ALIGN="center">
+     <TD ALIGN="left" VALIGN="top" WIDTH="10%"></TD>
+     <TD ALIGN="left" VALIGN="top" WIDTH="80%">
+       <H2 ALIGN="center">Hider - Hearing</H2>
+     </TD>
+     <TD ALIGN="right" VALIGN="top" WIDTH="10%">
+         <IMG SRC="m_hidr_x_logo.gif" ALIGN="center" WIDTH="75" HEIGHT="50" BORDER="0">
+     </TD>
+   </TR></TABLE>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [Hearing]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+
+   Since Hider is frightened by loud noises, it has to be able to "hear". In other words, 
+   it has to produce a signal in response to a sound. I used the front end of Wilf 
+   Rigter's BEAMSonics circuit for this purpose.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_06-01.gif" ALIGN="center" WIDTH="550" HEIGHT="220" BORDER="1"
+         HSPACE="10" ALT="Hider's sound processor.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+   The left part of the circuit is a two-stage amplifier, which filters out low frequency 
+   noise that might be caused by the motors or the movement of the robot. Nv1 turns the 
+   sound signal into a square-wave and filters out low-volume noise. Nu2 filters 
+   out short, clicks. The output of the circuit is a signal that goes high and remains 
+   high as long as the sound continues. The power supply to the circuit board has an 
+   unusual amount of filtering. This is required to suppress voltage spikes caused by 
+   the motors starting and stopping; without the filtering these spikes might be amplified 
+   and interpretted as a sound.
+
+   <P>
+   <H4>Sound Response Sequencer</H4>
+
+   The entire response to noise can be viewed as a sequence of events which includes the 
+   following 5 activities:
+   <OL>
+    <LI><EM>Look for a safe spot</EM>: pivot toward the darkest spot in the surroundings.
+    <LI><EM>Run away</EM>: roll toward the dark area as quickly as possible.
+    <LI><EM>Face the threat</EM>: at the dark area, turn around.
+    <LI><EM>Hide</EM>: wait in the dark until things have been quiet for a while.
+    <LI><EM>Emerge</EM>: slowly move forward into the light.
+   </OL>
+
+   <P>
+   These are activated in turn by a string of 5 Nv neurons. It seems simple to just 
+   use the output pulse from the sound processor to trigger the first neuron, but there 
+   are complications. The first neuron in the chain causes the robot to turn. If the 
+   neuron is triggered at the start of the sound pulse, the sound must continue long 
+   enough for the pivoting action to be completed. A short sound, such as a slamming door, 
+   will trigger the first neuron, but then turn it off again the moment the sound pulse 
+   stops. The robot's motors will have barely had time to start moving. On the other hand, 
+   if the first neuron is triggered at the end of the sound pulse, the robot won't 
+   even begin to respond until the sound pulse is finished. If the sound is caused by 
+   a loud stereo, the robot may not move for a long time. This is kind of like running for 
+   shelter after the tornado has passed. Another case to consider is what happens when a 
+   loud sound occurs after Hider has already begun its "running away" sequence. If the 
+   sequence is allowed to start again the robot may receive two conflicting instructions 
+   at once. Both these issues are addressed in the following circuit.
+   <P>
+ 
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_06-02.gif" ALIGN="center" WIDTH="590" HEIGHT="440" BORDER="1"
+         HSPACE="10" ALT="Hider's sound response sequencer.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+   A <EM>conditioning</EM> neuron (Nv3) receives the sound pulse from the sound processor 
+   circuit. Nv3 has a very short delay so regardless of the length of the sound pulse, 
+   Nv3 will produce a very short low-going pulse when the sound is first detected. Nv3 
+   is connected directly to a positively-connected <EM>filter</EM> neuron (Nv4). The bias 
+   point of Nv4 is connected through diodes to the outputs of all the remaining neurons 
+   in the chain. When <EM>any</EM> of the remaining neurons is active, Nv4 also remains 
+   in an active condition. This effectively prevents any further sound pulses from entering 
+   the chain, as they will have no affect on Nv4 until it switches off again. Nv4 also 
+   provides a short delay after the "hiding" sequence is finished before it will allow 
+   sound pulses to trigger the chain again. This ensures that any physical noise or voltage 
+   spikes caused when the robot stops will not trigger another "hide" sequence. The 
+   nature of the first three neurons in the overall chain (Nv3 is grounded, Nv4 is 
+   positively-connected, Nv5 is grounded) is such that when Nv3 is triggered, Nv4 and Nv5 
+   are also triggered almost instantly. There is not the usual delay that occurs in a chain 
+   of identical neurons.
+   <P>
+   There are several peripheral connections to the simple chain of neurons. Dealing with 
+   these as they occur in the chain ...
+   <UL>
+    <LI>When input (R) is low, indicating the robot is moving under instructions from 
+        the light response sequencer, Nv3 is clamped to ground. This prevents it from 
+        responding to noise while it is moving, so it cannot be "frightened" by 
+        voltage spikes from the motor, or from bumping into obstacles.
+    <LI>When input (P) is low, indicating the robot is in a dark region, Nv3 is clamped 
+        to ground. This prevents the robot from running away in the dark when it is 
+        already effectively hidden.
+    <LI>Input (X) goes low whenever the vision system is pointing straight at its target. 
+        This reduces the delay in Nv5 (pivot) to a tiny fraction of a second. If the 
+        robot is turning toward a dark region, input (X) will cause it to stop the 
+        instant it is on target, allowing it to start "running" with no further delay. 
+        If the robot is already on target when the neuron fires, the neuron will turn 
+        on and off just long enough to pass the triggering pulse onto the next neuron.
+    <LI>A low signal at input (P) will also cut short the "running" activity produced 
+        by Nv6. This causes the robot to stop when it enters a dark region and triggers 
+        the next step in the hiding sequence.
+    <LI>Nv7 has an extra grounding resistor which can be switched on with a manual switch. 
+        This reduces the turning time when the robot is to do an about-face. Hider turns 
+        much more quickly on a hard floor than when it is on carpet; a delay that will 
+        cause an about-face on carpet will cause a complete 360 degree turn on a hard floor.
+        The switch allows the operator to change Hider's response to its environment.
+    <LI>The peripheral neuron, Nv10, determines Hider's response to loud noises that 
+        occur when it is already hiding. Every loud noise generates a low-going pulse at 
+        Nv3, but these pulses cannot get past Nv4 if the chain of neurons is already 
+        active. However, the pulse from Nv3 goes directly to the input of Nv10. This 
+        neuron can only repond to pulses when the Hide neuron (Nv8) is active. When 
+        Nv10 fires, it restores the charge on Nv8, causing it to start it's hiding delay 
+        all over again. The effect, then, is to cause Hider to remain in hiding for 
+        a reasonable time <EM>after</EM> all noise has stopped.
+    <LI>A diagnostic LED is also connected to the output of Nv3. The LED will flicker 
+        whenever a noise is received, even when the noise is blocked from triggering the 
+        neuron chain. This is very useful in determining what sorts of sounds trigger 
+        the circuit.
+    <LI>Finally, inverter (Inv11) is connected to the output of the filter neuron (Nv4) 
+        and is used to turn off the light response sequencer whenever Hider is responding 
+        to a noise.
+   </UL>
+
+   The components in the circuit are all sized to suit Hider's performance characteristics 
+   in its prefered environment. The timing delays depend very much on the way the completed 
+   robot behaves so this circuit was not finalized until the rest of the robot was 
+   assembled and operating independently.
+
+   <P>
+   <H4>Circuit Timing</H4>
+
+   The following timing diagram shows how the various neurons activate and limit each 
+   other. The top two lines show the sound signal coming in and the corresponding 
+   Conditioner output. Note how the conditioner output signal is the lesser of the 
+   Conditioner delay and the sound pulse duration.
+
+   <P>
+    <IMG SRC="m_hidr_x_06-03.gif" ALIGN="left" WIDTH="520" HEIGHT="320" BORDER="1"
+       HSPACE="10" ALT="Hider Sequencer timing chart.">
+
+   The Filter is shown on the third line. It becomes active when a sound signal is first 
+   received, and remains active until a short time after the entire sequence is complete. 
+   This is shown by the red arrow drawn from the end of the Emerge element. Notice also 
+   how the Sound In signal simultaneously triggers the Conditioner, Filter, and Turn to 
+   Dark elements. This is characteristic of alternating positively-connected neurons with 
+   grounded neurons.
+   <P>
+   The five main elements, <EM>turn to dark</EM>, <EM>Run away</EM>, <EM>Turn around</EM>, 
+   <EM>Hide</EM>, and <EM>Emerge</EM> trigger one another in sequence until the 
+   <EM>emerge</EM> activity is complete.
+   <P>
+   The diagram shows how incoming sound pulses can't get past the filter neuron once the 
+   chain has been activated. The effect of an extra sound pulse during the hiding activity 
+   is <EM>not</EM> shown in the diagram.
+
+   <BR CLEAR="left">
+ 
+   <P>
+   <H4>Beacon</H4>
+
+   Hider has a beacon which flashes every few seconds when it is shut down in the dark, 
+   partly to prevent accidents with unsuspecting humans and also to let "owners" know 
+   that the robot is still switched on.
+
+   <P>
+     <IMG SRC="m_hidr_x_06-04.gif" ALIGN="left" WIDTH="160" HEIGHT="150" BORDER="1"
+       HSPACE="10" ALT="Hider Beacon.">
+
+     This wonderfully simple circuit was designed by Wilf Rigter in response to a 
+     challenge I issued to see if anyone could improve on my own design (Wilf did.)  While 
+     the beacon is not part of the sound processor, it was convenient to install it on 
+     the sound circuit board for several reasons ...
+   <UL>
+    <LI>There was a spare Schmitt inverter on the sound circuit board.
+    <LI>Input (P) that signals a dark condition is avalable on the sound board.
+    <LI>The sound board is the highest one on the robot.
+   </UL>
+
+   <BR CLEAR="left">
+
+   <P>
+   <H4>Circuit Board</H4>
+
+   <P>
+     <IMG SRC="m_hidr_x_06-05.jpg" ALIGN="left" WIDTH="372" HEIGHT="534" BORDER="1"
+       HSPACE="10" ALT="Hider - Sound sequencer circuit board.">
+
+   To the left is a close-up view of Hider's sound card. The all-important microphone 
+   is the black-capped cylinder on top of the white foam cushion, located next to the 
+   red LED at the top center. The LED is the sound signal indicator. The dark cluster 
+   of components to the right of the microphone is the BEAMSonics amplifier. The beacon is 
+   the clear LED near the very center of the circuit board (it actually produces a 
+   bright red light).
+   <P>
+   The white connector in the upper left is for the four output 
+   signals from the neuron chain. The yellow connect at center-right sends out the 
+   (Z) output and receives the (X) and (P) inputs. The (R) input was an afterthought 
+   and comes in through the yellow wire and white jumper just above the yellow connector.
+   <P>
+   The three socketed resistors in the lower right corner are all part of the sound 
+   processor and are used to make small adjustments to Hider's sound sensitivity. 
+   Ideally the various timing resistors in the neuron chain would also be in sockets 
+   but there was simply not the space to do it.
+
+   <BR CLEAR="left">
+
+   <P>
+   <H4>Summary</H4>
+
+   This circuit allows a sound to trigger a complex sequence of events. The unique 
+   features of the circuit are the grounded nervous neuron (Nv3) to condition 
+   the incoming signal, followed by the positively-connected nervous neuron (Nv4) to 
+   filter additional incoming signals once the chain of events has been initiated. 
+   The charge-restore circuit (Nv10) provides a way to prolong the "hiding" activity 
+   indefinitely as long as loud noises are occuring. External inputs (P & X) are used to 
+   shorten the delays of two neurons when the necessary conditions have been met.
+
+   <P>
+   <DIV ALIGN="right">
+    <A HREF="m_hidr_05.html">[&lt;= Prev]</A>
+    <A HREF="m_hidr_07.html">[Next =&gt;]</A>
+   </DIV>
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [Hearing]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 - 2003 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2003-11-24.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

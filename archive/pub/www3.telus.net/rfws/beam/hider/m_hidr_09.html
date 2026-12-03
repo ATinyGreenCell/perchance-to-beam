@@ -1,0 +1,227 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Hider - Update</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Hider likes to bask in the light but is easily 
+    frightened. It will run and hide whenever it hears a loud noise.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <TABLE BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH="100%"><TR ALIGN="center">
+     <TD ALIGN="left" VALIGN="top" WIDTH="10%"></TD>
+     <TD ALIGN="left" VALIGN="top" WIDTH="80%">
+       <H2 ALIGN="center">Hider - Updated Circuits</H2>
+     </TD>
+     <TD ALIGN="right" VALIGN="top" WIDTH="10%">
+         <IMG SRC="m_hidr_x_logo.gif" ALIGN="center" WIDTH="75" HEIGHT="50" BORDER="0">
+     </TD>
+   </TR></TABLE>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [Update]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+
+   <P>
+   This page shows some of the specific circuits I plan to use on an updated version of 
+   Hider. <EM>Be warned -- they aren't tested yet so if you want to use them, try them out 
+   on the breadboard first.</EM> The contents of this page will change frequently over the 
+   next few weeks as I add the new circuits.
+
+   <P>
+   <H4><A NAME="design">Block Diagram</A></H4>
+
+   This is an updated copy of the block diagram found on the 
+   <A HREF="m_hidr_01.html">design page</A>. It shows an extra connection (labeled "Y") 
+   between the touch sensor module and the spinal cord.
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_09-0101.gif" ALIGN="center" WIDTH="600" HEIGHT="500" BORDER="1"
+         HSPACE="10" ALT="Revised block diagram.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+   <H4><A NAME="driver">Motor Drivers</A></H4>
+
+   This new motor control system is a direct replacement for the original motor control 
+   system. This one features H-bridges instead of 74AC240 Buffer/Driver chips. The bridges 
+   are based on Wilf Rigter's Power Smart H-Bridge, with a brake feature added.
+   <P>
+   The diagram below shows the bridge control circuit. It uses the same dual-bicores for 
+   PWM speed control as the original circuit. The pulsed bicore outputs go to the select 
+   inputs of a 74HC139 one-of-four decoder. This chip ensures that both inputs of either 
+   H-Bridge cannot be activated at once, thus preventing smoking transistors. A jumper is 
+   used to determine which set of input conditions will activate the brake feature (both
+   direction inputs high / both inputs low / no brake).
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_09-0201.gif" ALIGN="center" WIDTH="680" HEIGHT="492" BORDER="1"
+         HSPACE="10" ALT="New motor driver control circuit.">
+
+     <BR CLEAR="left">
+     </DIV>
+   <P>
+   The next diagram shows the actual H-bridges. These are active-low bridges, meaning 
+   they are turned off when both inputs are high. Pulling one input low drives the motor. 
+   Pulling both inputs low is an illegal condition which will toast the transistors. The 
+   optional brake input should only be activated when the bridge is off.
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_09-0202.gif" ALIGN="center" WIDTH="640" HEIGHT="380" BORDER="1"
+         HSPACE="10" ALT="New motor driver.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+   <H4><A NAME="touch">Touch Sensor Processor</A></H4>
+
+   My biggest problem with Hider was the way it avoided obstacles. When it encountered an 
+   edge or an object, it would swivel backwards away from the side that sensed the 
+   obstacle. Then it would move straight ahead for a short distance and resume its 
+   normal business. This behaviour sometimes allowed Hider to swivel itself over an edge, 
+   or to get stuck in a corner or beside a wall. You can see the original circuits on 
+   the <A HREF="m_hidr_03.html">touch page</A>.
+
+   <P>
+     <IMG SRC="m_hidr_x_09-0302.gif" ALIGN="left" WIDTH="450" HEIGHT="420" BORDER="1"
+         HSPACE="10" ALT="Revised touch sensor circuit.">
+
+   Only the sensor processor circuit changes. The edge detector remains the same.
+   <P>
+   The new circuit causes Hider to back up in a straight line, then swivel backwards away 
+   from the obstacle, then proceed straight forward for a short distance. This ought
+   to keep Hider from getting into trouble because in theory it will be backing away from 
+   the obstacle along the same path it got there.
+   <P>
+   Nu7 is triggered when an obstacle is detected on the right, and Nu8 is triggered when 
+   an obstacle is detected on the left. These neurons reverse the rotation of the wheel on 
+   the side opposite to the sensor. They remain on for the entire backing up sequence. Nu9 
+   is triggered when <EM>either</EM> side detects an object and forces <em>both</EM> wheels 
+   to reverse. Nu9 has a shorter delay than Nu7 & Nu8 so at the beginning of the sequence 
+   it forces the robot to back up. After it times out whichever one of Nu7 or Nu8 remains 
+   active causes the robot to turn as it backs up.
+   <P>
+   Nu10 sends a signal to the spinal cord, blocking any light-seeking or dark-seeking 
+   responsesignals. It is triggered and held on by either Nu7 or Nu8. When either of those 
+   two neurons times out Nu10 remains active for a short delay while the robot moves 
+   forward again. This prevents it from retracing its previous path and running into the 
+   same obstacle. The Nu10 neuron is optional.
+   <P>
+   <EM>Jo Charles noticed a problem with revision 1 of this circuit. Nu7 and Nu8 would 
+   discharge through the diodes leading to Nu9, thus affecting the back-and-turn delays.
+   Revision 2 shows the circuit with a couple of extra diodes added to prevent this.</EM>
+
+   <BR CLEAR="left">
+
+   <P>
+   <H4><A NAME="spine">Spinal Cord Logic & Circuit</A></H4>
+
+   I made one small modification to the spinal cord module to allow the new touch module 
+   to block light-sensitive behaviour when the robot is avoiding obstacles and edges. 
+   The original logic and circuit can be found on the <A HREF="m_hidr_04.html">spinal
+   cord page</A>.
+
+   <P>
+   <TABLE>
+    <TR>
+     <TD>
+      <IMG SRC="m_hidr_x_09-0403.gif" ALIGN="center" WIDTH="420" HEIGHT="600" BORDER="1"
+          HSPACE="10" ALT="Revised spinal cord logic.">
+
+      <BR CLEAR>
+     </TD>
+     <TD>
+      The only change is the addition of input (Y) which inhibits the turning response 
+      in the "advance" section of the spinal cord. This change is necessary only if 
+      you choose to provide the (Y) output from the touch module.
+     </TD>
+    </TR>
+    <TR>
+     <TD>
+      <IMG SRC="m_hidr_x_09-0404.gif" ALIGN="center" WIDTH="500" HEIGHT="760" BORDER="1"
+         HSPACE="10" ALT="Revised spinal cord circuit.">
+  
+      <BR CLEAR>
+     </TD>
+     <TD>
+      Here you can see how the change is implemented in the actual circuit. All it takes 
+       is a couple of extra diodes.
+     </TD>
+    </TR>
+   </TABLE>
+
+
+   <P>
+   <H4>Summary</H4>
+
+   These are the ideas I intend to apply to an updated version of Hider. I'm not going to 
+   change the motor drivers, but several people have asked about an H-bridge version of 
+   the driver.
+
+   <P>
+   <DIV ALIGN="right">
+    <A HREF="m_hidr_08.html">[&lt;= Prev]</A>
+   </DIV>
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [<A HREF="m_hidr_04.html">Spine</A>]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [Update]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 - 2004 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2004-10-09.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

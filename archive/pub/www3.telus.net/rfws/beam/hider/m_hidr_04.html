@@ -1,0 +1,243 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Hider - Spinal Cord</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Hider likes to bask in the light but is easily 
+    frightened. It will run and hide whenever it hears a loud noise.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <TABLE BORDER=0 CELLPADDING=0 CELLSPACING=0 WIDTH="100%"><TR ALIGN="center">
+     <TD ALIGN="left" VALIGN="top" WIDTH="10%"></TD>
+     <TD ALIGN="left" VALIGN="top" WIDTH="80%">
+       <H2 ALIGN="center">Hider - Spinal Cord</H2>
+     </TD>
+     <TD ALIGN="right" VALIGN="top" WIDTH="10%">
+         <IMG SRC="m_hidr_x_logo.gif" ALIGN="center" WIDTH="75" HEIGHT="50" BORDER="0">
+     </TD>
+   </TR></TABLE>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [Spine]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   I use the term "spinal cord" to refer to Hider's mid-level and low-level logic 
+   because, like the human nervous system, these circuits are an extension of the higher 
+   level "brain". In Hider's case the brain is embedded in the sound and light circuits, 
+   close to the senses.
+
+   <P>
+   <H4>Basic Elements: Inhibit and Excite</H4>
+
+   I invented a set of generic symbols for designing the spinal cord. They're a convenient 
+   shorthand and have no other significance. Once a design is complete I substitute actual 
+   hardware elements to create the circuit diagram.
+   The two elements in the spinal cord are <EM>Inhibit</EM>, which blocks 
+   signals, and <EM>Excite</EM>, which combines signals. The symbols are shown below, along 
+   with the two hardware variations I use for each one.
+
+   <P>
+     <IMG SRC="m_hidr_x_04-01.gif" ALIGN="left" WIDTH="272" HEIGHT="360" BORDER="1"
+         HSPACE="10" ALT="Spinal cord inhibit & excite elements.">
+
+   The generic symbols are shown in panel "A" at the left of the diagram. The "inhibit" 
+   element allows a signal to pass through as long as the "inhibit" line is not active. 
+   When the "inhibit" line becomes active, the input is blocked and the output stays in 
+   its default condition. The "excite" element combines two or more signals.
+   If any input is active, the output becomes active, just like a logical OR gate.
+   <P>
+   It's possible to build "inhibit" and "excite" elements from standard logic chips but 
+   this is not always convenient for experimental designs. Instead I chose to build up the 
+   two elements using standard Schmitt inverters, pullup/pulldown resistors, and diodes. 
+   This makes it very easy to add inputs or insert extra elements, and I need only one type 
+   of logic device, the 74HC14. The only drawback is that each element inverts the signals 
+   that pass through it. This is the reason for two hardware variations. This approach 
+   requires extra care in keeping track of logic levels through the circuit and will 
+   occaisionally need an extra inverter to get the right logic. The "B" and "C" panels in 
+   the diagram show two hardware versions for each element.
+
+   <BR CLEAR="left">
+   <P>
+
+     <IMG SRC="m_hidr_x_04-02.gif" ALIGN="left" WIDTH="100" HEIGHT="110" BORDER="1"
+         HSPACE="10" ALT="Inhibit element with inverted inhibit line.">
+
+   Sometimes an "inhibit" element needs to block the signal when the "inhibit" line is 
+   <EM>not</EM> active. In that case I use a small circle on inhibit line to indicate the 
+   logic is inverted, as shown at the left.
+
+   <BR CLEAR="left">
+
+   <P>
+   <H4>Spinal Cord Logic</H4>
+
+   I designed the spinal cord using the generic symbols shown in panel "A". Once the 
+   concept was thoroughly checked I added small "H" and "L" symbols to the logic elements 
+   to show the <EM>inactive</EM> state of each input and output. Finally, I added 
+   inverters where required to bring the logic into line. I separated the logic into two 
+   levels and each one fit nicely on a separate circuit board, allowing me to test the 
+   low level functions independently.
+   <P>
+
+   <IMG SRC="m_hidr_x_04-03.gif" ALIGN="left" WIDTH="400" HEIGHT="600" BORDER="1"
+          HSPACE="10" ALT="Spinal cord logic.">
+
+   The upper spinal has seven basic "instruction" inputs, two of which are 
+   duplicates. It sorts these into two primary "commands", <EM>pivot</EM> and 
+   <EM>advance</EM>. This is done with a pair of "excite" elements which are labelled 
+   appropriately in the diagram. For reference, the instruction inputs are;
+   <UL>
+    <LI>A - Pivot to dark.
+    <LI>B - Advance quickly (dark seeking).
+    <LI>C - Pivot 180 degrees.
+    <LI>D - Advance slowly (light seeking).
+    <LI>E - Pivot to light.
+    <LI>F - Advance slowly (light seeking).
+    <LI>G - Pivot to dark.
+   </UL>
+   The outputs from the pivot and advance elements are passed on to the lower spinal cord
+   where they are used to produce motor control signals that will operate the motors 
+   appropriately. The lower spinal cord also receives direction information from the 
+   vision system and information about obstacles from the touch circuit.
+   <P>
+   Two of the "excite" elements in the upper spinal cord are show with a clipped corner. 
+   These represent several inputs brought together through diodes, but with no inverter 
+   or pullup resistor. This is a convenient way to bring several inputs to an "excite" 
+   element that's located on another circuit board.
+   <P>
+   I have modified the spinal cord to allow a better response to obstacle and edge 
+   detection. You can see the improved design on the 
+   <A HREF="m_hidr_09.html#spine">update page</A>.
+
+   <BR CLEAR="left">
+
+   <P>
+   To illustrate how the diagram works, consider the <EM>pivot</EM> action outlined in the 
+   dashed box. Two inputs from the vision system indicate whether the robot is to turn to 
+   the left (J) or the right (K). Assume the LEFT turn signal (J) is active, 
+   indicating the robot is to pivot to turn toward the left. As long as the "pivot" input 
+   is inactive both "turn" signals are inhibited in the pivot action box and have no 
+   effect on the motors (at least not through that particular path). However, when the 
+   "pivot" input is active, the active (J) signal is passed through where it splits 
+   and goes to two merge elements, one to run the right motor forward (2) and one to 
+   run the left motor in reverse (3). This causes the robot to pivot to the left.
+
+   <P>
+   <H4>Spinal Cord Circuits</H4>
+
+   <P>
+   <IMG SRC="m_hidr_x_04-04.gif" ALIGN="left" WIDTH="500" HEIGHT="760" BORDER="1"
+         HSPACE="10" ALT="Hider - Spinal cord circuit.">
+
+   This is the final hardware diagram that corresponds to the generic diagram above. 
+   The output marked (R) is an afterthought. It's there to turn off the sound detection 
+   circuit whenever Hider is moving about in light-seeking mode. My early tests suggested 
+   that the sound circuit would not respond to motor noise so I left the sound detection 
+   on when the robot was moving. When I placed the sound card on the completed robot, I 
+   quickly discovered a couple of points I had overlooked. First of all, Hider is 
+   <EM>noisy</EM> on a hard-surfaced floor. Second, it makes a clicking sound when it 
+   bumps into something. So Hider actually "frightened" itself when looking for the light 
+   and was never really able to rest.
+   <P>
+   Ideally I would have made a direct connection between the light response sequencer 
+   and the sound response sequencer, but by this time I had the circuit boards completed 
+   and they were very crowded. Fortunately, it was not that much trouble to retrofit 
+   three diodes to the spinal cord since all the light response output were already 
+   on that board.
+   <P>
+   You can see the improved circuit design on the <A HREF="m_hidr_09.html#spine">update 
+   page</A>.
+
+   <BR CLEAR="left">
+
+   <P>
+   <H4>Spinal Cord Circuit Boards</H4>
+
+   Like the spinal cord in mammals, there are a great many cross connections. This results 
+   in a very complex layout. Although it doesn't look bad from the top, there are several 
+   layers of jumpers below the boards. Even though the upper spine has fewer components, 
+   the board is just as complicate underneath. As with the other circuit boards, the 
+   bypass caps are under the boards.
+
+   <P>
+   <DIV ALIGN="center">
+     <IMG SRC="m_hidr_x_04-05.jpg" WIDTH="535" HEIGHT="386" BORDER="1"
+         HSPACE="10" ALT="Hider - upper and lower spine.">
+     <BR CLEAR="left">
+     <P>
+     Spinal cord circuit boards, upper on the left, lower on the right. 
+   </DIV>
+
+   <P>
+   <H4>Summary</H4>
+
+   The spinal cord is just basic logic, although I chose to build my own logic devices 
+   using inverters, diodes, and resistors. I could have used pulsing neurons made from 
+   bicores and Nu neurons but that would triple the chip count to no advantage. In a more 
+   complex robot where decisions are less clear cut, pulsing neurons may be a better choice.
+
+   <P>
+   <DIV ALIGN="right">
+    <A HREF="m_hidr_03.html">[&lt;= Prev]</A>
+    <A HREF="m_hidr_05.html">[Next =&gt;]</A>
+   </DIV>
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_machine.html">Machines</A>]
+    <BR>
+    [<A HREF="m_hidr_00.html">Hider</A>]
+    [<A HREF="m_hidr_01.html">Design</A>]
+    [<A HREF="m_hidr_02.html">Motor</A>]
+    [<A HREF="m_hidr_03.html">Touch</A>]
+    [Spine]
+    [<A HREF="m_hidr_05.html">Vision</A>]
+    [<A HREF="m_hidr_06.html">Hearing</A>]
+    [<A HREF="m_hidr_07.html">Next time ...</A>]
+    [<A HREF="m_hidr_08.html">Images</A>]
+    [<A HREF="m_hidr_09.html">Update</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 - 2003 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2003-11-24.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

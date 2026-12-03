@@ -1,0 +1,117 @@
+<HTML>
+<HEAD>
+<TITLE></TITLE>
+<META name="description" content="">
+<META name="keywords" content="">
+<META name="generator" content="CuteHTML">
+<META HTTP-EQUIV="imagetoolbar" CONTENT="no">  
+
+<!-- Scrollbar colour -->
+<style>
+BODY{
+scrollbar-arrow-color: #010405;
+scrollbar-3dlight-color: #000F90;
+scrollbar-highlight-color: #6F6FD0;
+scrollbar-face-color: #000F90;
+scrollbar-shadow-color: #000F5F;
+scrollbar-darkshadow-color: #000000;
+scrollbar-track-color: #28B4F7;
+}
+</style>
+<!-- End Scrollbar colour -->
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+if (top.location.href.indexOf("default.htm") == -1)
+	top.location.href = "default.htm?beam_dual_slope_sampling_se.htm&2";
+// -->
+</SCRIPT>
+
+</HEAD>
+<BODY BACKGROUND="home_files/White_Wrinkeled_Texture.gif" TEXT="#000000" LINK="#0000FF" VLINK="#800080">
+
+<H1> Dual Slope Sampling Solar Engine </H1> <br>
+
+<img src="beam_robotics_files/dual_slope_sampling_se.gif">
+
+<br><br>
+
+Wilf Rigter wrote this in an E-mail to the BEAM mailing list about this circuit:
+
+<BLOCKQUOTE>
+<p align="left">Dual Slope Sampling Solar Engine
+
+<p>If you had time to experiment with the ALF type SE circuit you may have
+discovered some of its shortcomings with regard to a PSH adaptation. 
+The problem is that HCMOS gates are power hungry when used as SE voltage
+comparators when the analog input voltage is near the CMOS switching
+threshold. If an HCMOS gate is used without sampling, the chip supply
+current can be as high as 70ma with the comparator input voltage near the
+trigger threshold (Vcc/2). Sampling the analog input voltage, which
+represents the level of Vcc, with narrow pulses can reduce powersupply
+current by the on/off ratio of the sampling pulse width. With the ALF
+circuit the worst case average current during a sampling period with a
+comparator input voltage near the threshold is reduced to less than 100uA
+although the peak currents will still be in the 50ma range. Once the ALF
+circuit is triggered, the rest of the circuit which the SE controls is
+enabled and becomes active. During this active period, the main storage
+capacitor is quickly discharged through the load with a duration much
+shorter than the charging time. This is an important consideration since the
+same high chip supply currents caused by analog voltages at the comparator
+input during charging also occur during the discharge period.
+
+<p>For circuits like the Power Smart Head, that have a low power standby mode
+when locked on to balanced light, the discharge time can take much longer.
+In the standby mode, the total circuit supply current may be less than 1mA
+which would conserve the charge on the main capacitor to many tens of
+minutes if it were not for the inefficient method used to compare the reset
+voltage level.  During the discharge, the analog comparator input voltage is
+not sampled and the chip current will rapidly increase and prematurely
+discharges the storage cap. 
+
+<p>The dual slope sampling SE is the first SE of it's kind which samples the
+voltage comparator input voltage during charging AND during discharging. 
+If the PSH is in standby, the storage cap will likely remain fully charged
+provided the <???????>1ma supply current is available from the solar cell.
+
+<p>The DS SE uses about the same number of components for the SE part as the
+ALF circuit but the circuit performance is improved several ways.
+
+<p>A bicore circuit was used for the oscilator to set the sample period and
+pulse width. This "grounded" bicore can control the pulse dutycycle by
+switching the reference voltage to the timing resistors form positive to Vcc
+to change the pulse output from postive to negative pulses. 
+
+<p>The comparator uses a transistor front end to amplify the 1.2V reference
+voltage. The latch and the oscillator outputs connected through 200K
+resistors with a summed sampling voltage applied to the diode and transistor
+base emitter junction. The two resistors form a divide by two circuit so the
+trigger level is approximately 2x1.2V=2.4V and a trigger level of 2.1V that
+is just 300mV lower. 
+
+<p>Other resistor ratios should give different trigger and reset voltages.
+While charging the sampling circuit analog output voltage that is applied to
+the left hand comparator inverter input is mostly near 0V but the circuit
+generates narrow pulses that approach Vcc/2 when the trigger level is
+reached. Conversely, while discharging, the sampling circuit output voltage
+that is applied to the left hand comparator inverter input is mostly near
+Vcc and now the circuit generates narrow pulses that approach Vcc/2 when the
+reset level is reached. 
+
+<p>As a result of dual slope sampling, the average supply current of the SE
+circuit remains less than 100ua during charging and during discharging
+making this circuit suitable to control a PSH type circuit.
+
+<p>I have build and tested the attached circuit. I will continue to look for
+ways to independently set the trigger and reset levels. </p>
+
+<br><br>
+<font size="1">
+<script language="Javascript">
+<!--
+document.write("last updated on: "+document.lastModified+"")
+//-->
+</script>
+</font>
+</BODY>
+</HTML>

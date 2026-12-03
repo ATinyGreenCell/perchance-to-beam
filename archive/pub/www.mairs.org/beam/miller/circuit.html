@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"><HTML><HEAD>  
+<SCRIPT language="JavaScript">
+<!--
+
+function getUrlSubstring (startsWith, endsWith) {
+startPosition = locationString.indexOf(startsWith)
+ if (startPosition != -1) {
+  endPosition = locationString.indexOf(endsWith, startPosition)
+  returnString = locationString.substring(startPosition, endPosition)
+  } 
+ else { 
+  returnString = ""
+  }
+return returnString
+}
+
+function checkQuery () {
+	if (location.search.indexOf ('scriptFramed') == -1) {
+		return "?scriptFramed";
+	} else {
+		return "";
+	}
+}
+
+function writeFrameset(locationString, macNumber) {
+if (macNumber != "") {
+ macNumber = "/" + macNumber
+ }
+
+var frameQuery = checkQuery();
+ 
+document.clear()
+document.open()
+document.write ('<frameset cols="153,679*" frameborder="NO" border="0" framespacing="0" rows="*"> ')
+document.write ('<frame name="leftFrame" scrolling="NO" noresize src="../../../../sidebar.html">')
+document.write ('<frameset rows="20,411*" frameborder="NO" border="0" framespacing="0" cols="*"> ')
+document.write ('<frame name="topFrame" scrolling="NO" noresize src="../../../../header.html" >')
+document.write ('<frame name="mainFrame" src="'+ frameQuery +'">')
+document.write ('<\/FRAMESET>')
+document.write ('<\/FRAMESET>')
+  
+
+
+
+document.write ('<\/HTML>')
+}
+
+function frameIt () {
+if (location.href.indexOf("mairs.org") != -1) {
+ var l = location
+locationString = l.protocol + "//" + l.hostname + ":" + l.port + l.pathname;
+macNumber = ""
+macNumber = getUrlSubstring("@@", "/")
+writeFrameset(locationString, macNumber)
+}
+}
+var isNs4 = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) == 4)
+if ((parent == self && isNs4 == false) || (parent == self && isNs4 == true && window.innerWidth != 0)) {
+frameIt()
+}
+
+//-->
+</script>  
+ <TITLE>Microcore - The Basic Circuit</TITLE>   <META NAME="Author" CONTENT="andrew miller">   <META NAME="GENERATOR" CONTENT="Mozilla/3.0b7Gold (Win95; I) [Netscape]"></HEAD>
+<BODY bgcolor="#FFFFFF">
+<div align="left"><B><I><FONT COLOR="#400040"><font size="5" face="Verdana, Arial, Helvetica, sans-serif" color="#000000">Microcore 
+  - </font></FONT></I><FONT COLOR="#400040"><font size="5" face="Verdana, Arial, Helvetica, sans-serif" color="#000000"><font size="3">THE 
+  BASIC CIRCUIT</font></font></FONT> </B> </div>
+  <HR WIDTH="100%" align="left">
+<font color="#000000"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2">ALL 
+CAPACITOR VALUES ARE 0.22uF</font></b></font> 
+<div align="left"><font color="#000000"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2">ALL 
+  RESISTORS ARE 1 Megohm</font></b></font></div>
+<div align="left"><font color="#000000"><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2">POWER 
+  SUPPLY IS 3-10VDC (make&nbsp;sure&nbsp;its&nbsp;WELL regulated,&nbsp;any&nbsp;ripple&nbsp;in&nbsp;the&nbsp;power&nbsp;causes&nbsp;the&nbsp;MicroCore&nbsp;to&nbsp;go&nbsp;screwy)&nbsp;</font></b></font></div>
+  <HR WIDTH="100%" align="left">
+  
+<div align="left"><font color="#000000"><i><b><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><IMG SRC="images/microcore.gif" BORDER=3 HEIGHT=504 WIDTH=720></font> 
+  </b> </i> </font> </div>
+  <HR WIDTH="100%" align="left">
+<div align="left"></div>
+</BODY></HTML>

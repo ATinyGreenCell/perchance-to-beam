@@ -1,0 +1,223 @@
+<HTML>
+<HEAD>
+<TITLE></TITLE>
+<META name="description" content="">
+<META name="keywords" content="">
+<META name="generator" content="CuteHTML">
+<META HTTP-EQUIV="imagetoolbar" CONTENT="no">  
+
+<!-- Scrollbar colour -->
+<style>
+BODY{
+scrollbar-arrow-color: #010405;
+scrollbar-3dlight-color: #000F90;
+scrollbar-highlight-color: #6F6FD0;
+scrollbar-face-color: #000F90;
+scrollbar-shadow-color: #000F5F;
+scrollbar-darkshadow-color: #000000;
+scrollbar-track-color: #28B4F7;
+}
+</style>
+<!-- End Scrollbar colour -->
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+if (top.location.href.indexOf("default.htm") == -1)
+	top.location.href = "default.htm?motion_dynamics_of_snakes_and_worms.htm&2";
+// -->
+</SCRIPT>
+
+</HEAD>
+<BODY BACKGROUND="home_files/White_Wrinkeled_Texture.gif" TEXT="#000000" LINK="#0000FF" VLINK="#800080">
+
+<h1 align="center">The Motion Dynamics of Snakes and Worms</h1>
+
+<p>Reference: Gavin S.P. Miller, &quot;The Motion Dynamics of
+Snakes and Worms&quot;, <b>Computer Graphics 22</b>:4, pp.
+169-173, August, 1988. </p>
+
+<p><b>Introduction</b> </p>
+
+<p>It is difficult to realistically model biological forms. The
+creatures should look realistic both statically and dynamically.
+In this paper the relatively simple forms of snakes and worms are
+modeled using physics. </p>
+
+<p>Animals have a strong emotive effect on audience and are
+usually percieved as either lovable or freightening. Thus they
+are very popular in animations, or in films in general. But, they
+are difficult to train. Puppets have been used but this is also
+not fully satisfactory since they require alteration with every
+frame. Animals change shape with every frame and this should be
+done automatically. For example, snakes deform (change shape)
+elastically when external forces are applied. </p>
+
+<p><b>Modeling Elastically Deformable Strands</b> </p>
+
+<p>We can use a simple model of the internal structure of a
+snake. Each segment is modeled as a cube of masses with springs
+along each edge and across the face diagonals. At each time
+interval the forces exerted on the masses at the end of each
+spring can be computed by the formula: </p>
+
+<p>f = k (L -l) -D dl/dt </p>
+
+<p>with </p>
+
+<p>f = force along the spring direction <br>
+k = spring constant <br>
+D = the damping force <br>
+l = current length of the spring <br>
+L = minimum energy spring length. Note that L can be animated as
+a function of time to model muscle contractions </p>
+
+<p>Gravity was added to this equation and the acceleration, a,
+was computed by: <br>
+a = f/mass. Then the new position was computed by integrating the
+acceleration twice with respect to time: </p>
+
+<p><img src="article_files/snakes1.gif" width="161" height="41"> </p>
+
+<p>We also need to consider external constraints, e.g., the
+ground, a wall, etc. Impulse-based collisions detect whether a
+point intersects a surface, and if so, then it computes the new
+position and velocity analytically as shown below. </p>
+
+<p><img src="article_files/snakes2.gif" width="437" height="186"> </p>
+
+<p>Sharp discontinuities need to be tested against the cube edges
+as well as the vertices, so to avoid this, his paper only
+considers two types of constraint, a horizontal floor and a
+rounded cliff edge. </p>
+
+<p><b>Muscle Contraction and Directional Friction</b> </p>
+
+<p>Forces must be exerted on the system to make it move. To be
+realistic, the motive forces must be generated internally and
+then the system will use friction and constraints and shape
+changes to move. With humans, the frictional forces are
+isotropic, i.e., sliding a foot forward causes the other foot to
+slide backwards. That is why we must lift one foot to reposition
+it while the other foot remains static. But snakes and worms
+remain in contact with the ground and can have anisotropic
+frictional forces because of their scales. When sliding forward
+the frictional forces are minimal, but when a body segment slides
+backward, the scales dig in and the frictional force becomes very
+large. Below is a figure of a one spring, two mass worm. </p>
+
+<p><img src="article_files/snakes3.gif" width="451" height="201"></p>
+
+<p>When the spring is expanded (l increases) scale B slides over
+the ground and scale A grips the ground. Then the spring is
+contracted and scale A slides and scale B digs in and grips. So
+changing (oscillating) the spring length will result in forward
+motion. </p>
+
+<p>A real worm consists of many segments like the above. To
+prevent having only one scale gripping, the worm sends a wave of
+compression from its head to its tail. In a real worm, the wave
+is a square wave. However, with the simple spring-mass model, a
+square wave creates shape distortions and a sine wave works
+better and looks more realistic. </p>
+
+<p>They modeled the directional friction as follows. The local
+forward spine unit vector <strong>S</strong> was computed by: </p>
+
+<p><strong>S</strong> = (<strong>X</strong><sub><strong>p+1</strong></sub>
+- <strong>X</strong><sub><strong>p-1</strong></sub>)/ (|<strong>X</strong><sub><strong>p+1</strong></sub>
+- <strong>X</strong><sub><strong>p-1</strong></sub>|) where <strong>Xp</strong>
+is the center position of segment p </p>
+
+<p>So<strong> S </strong>is the direction the worm is heading (it
+does not go backwards). </p>
+
+<p>Then the velocity is set as: </p>
+
+<p>if (<strong>S*V</strong> &lt; 0.0) then <strong>V</strong> = <strong>V</strong>
+- <strong>S</strong>(<strong>S</strong>*<strong>V</strong>) </p>
+
+<p>This stops any backwards sliding of the worm. This is applied
+only if the point mass is close to the floor, i.e., in
+&quot;contact&quot; with the floor. </p>
+
+<p>In a real worm the muscles bulge out as they contract. This
+was modeled by keeping the volume of each segment constant, i.e.,
+1/(l)<sup>1/2</sup> was used to scale L for the springs around
+the worm circumference. So as l decreases for the
+&quot;forward&quot; springs, then L increases for the
+circumference springs. </p>
+
+<p><b>Snakes</b> </p>
+
+<p>Snakes are quite different internally than worms, since they
+have a ribs attached to a flexible backbone. The worm motion
+described above is called &quot;rectilinear progression&quot; and
+can be done by a sliding its skin over its ribs. The more
+familiar horizontal motion of a snake is called &quot;horizontal
+undulatory progression&quot;. </p>
+
+<p>This is simulated by sending compression waves down the body,
+as with the worm, but the springs on the left side are 180
+degrees out of phase with those on the left side, i.e., one side
+is expanding while the other is compressing. This bends the
+snakes into waves. As with the worm, directional friction causes
+the snake to move forward. If the snake has a good grip on the
+ground then the body segments all follow the same path. If the
+snake has a poor grip on the ground then the segments move
+sideways. </p>
+
+<p>The &quot;sidewinding&quot; motion occurs with real snakes
+when they don't have good contact with the ground, e.g., sand.
+The snake also partially lifts itself off the ground to reduce
+thermal contact and increase the pressure on the remaining part.
+This is simulated by adding a vertical sinusoidal flexing that is
+90 degrees out of phase with the horizontal waves. This raises
+most of the snake off the ground. The wavelength used was the
+length of the snake divided by 1.4 </p>
+
+<p><b>Sample Parameter Values</b> </p>
+
+<table border="0">
+    <tr>
+        <td width="246">Animal&gt;</td>
+        <td width="246">Spring Strength (k)</td>
+        <td width="246">Damping</td>
+    </tr>
+    <tr>
+        <td width="246">Worm</td>
+        <td width="246">1.5</td>
+        <td width="246">0.9 </td>
+    </tr>
+    <tr>
+        <td width="246">Snake</td>
+        <td width="246">0.5</td>
+        <td width="246">3.5 </td>
+    </tr>
+    <tr>
+        <td width="246">caterpiller</td>
+        <td width="246">0.3</td>
+        <td width="246">0.6 </td>
+    </tr>
+</table>
+
+<p>Since the snake tail moves from side to side, it requires a
+greater damping force or else standing waves appear. </p>
+
+<p><b>Rendering the Animals</b> </p>
+
+<p>The lattice of masses was used to create control points for
+bicubic parametric patches. The worms were rendered using a color
+map and a bump map (for the wrinkles). </p>
+
+<a href="http://www.css.tayloru.edu/instrmat/graphics/hypgraph/animation/art_life/snakes.htm" target="_blank">Source</a>
+
+<br><br>
+<font size="1">
+<script language="Javascript">
+<!--
+document.write("Last updated on: "+document.lastModified+"")
+//-->
+</script>
+</font>
+</BODY>
+</HTML>

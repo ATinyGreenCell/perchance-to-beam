@@ -1,0 +1,190 @@
+<HTML>
+<HEAD>
+ <TITLE>Circuit - ShyHead II.</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Another BEAM Head circuits that track light but 
+             turns away if the light gets too bright.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%"></TD>
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H2 ALIGN="center">ShyHead II</H2>
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_circuit.html">Circuits</A>]
+    &nbsp; &nbsp; &nbsp; &nbsp;
+    [<A HREF="c_shy_00.html">Main</A>]
+    [<A HREF="c_shy_01.html">Head I</A>]
+    [Head II]
+    [<A HREF="c_shy_03.html">Head III</A>]
+    [<A HREF="c_shy_05.html">Follow</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+   <H3>Introduction</H3>
+
+   The obvious shortcoming of ShyHead I is the requirement for a third sensor element 
+   to detect the overall brightness level. The PowerSmart Head and many other head 
+   circuits measure the relative difference between two sensors and are not concerned 
+   with absolute light levels. ShyHead II introduces an entirely new head concept.
+
+   <P>
+   <H3>ShyHead II</H3>
+
+   Strangely enough, I was designing the main part of this circuit about two weeks 
+   before Ori suggested the idea that led to these head designs. But the original circuit 
+   is not a head circuit -- it's part of a more complex vision circuit that is supposed 
+   to send information to a "spinal cord" in a wheeled robot. As it turns out, the 
+   new circuit is perfectly suited for head control <EM>and</EM> brightness detection. 
+   <P>
+   There are three parts to this circuit, each using two neurons. At the core is a signal 
+   generator consisting of a bicore that uses LDR's instead of grounding resistors. When 
+   the light striking the LDR's is approximately equal it sends a symmetrical high 
+   frequency pulse. When one LDR receives more light than the other, the pulse becomes 
+   assymetric. When the overall light level is higher, the frequency of the pulses 
+   increases. Thus there are two independent components to the bicore signal -- the 
+   amount of assymetry indicates the amount of imbalance in light while the frequency 
+   indicates the intensity of the light.
+   <P>
+   The head portion of the circuit uses two Nu neuron which monitor complimentary output 
+   signals and check for symmetry. If the signal reaching one neuron is high more than it 
+   is low, the Nu neuron will trigger (it's companion will automatically be low more than 
+   it is high).
+   <P>
+   The brightness detector consists of an Nv neuron which sends an extremely short pulse 
+   on each cycle to an Nu neuron. If the pulses are produced at a sufficiently high 
+   rate the Nu will fire. The Nu output is used to ground the LDR's in the head circuit 
+   under "normal" conditions. When it fires under bright light it will connect the LDR's 
+   to Vcc, thus inverting the bicore and making the head light-avoiding instead of 
+   light-seeking.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="shhd_x_02-01.gif" ALIGN="center" WIDTH="400" HEIGHT="350" BORDER="1"
+         HSPACE="10" ALT="ShyHead II -- an original design.">
+
+     <BR CLEAR="left">
+     </DIV>
+   <P>
+
+   The bicore, consisting of Nv1 and Nv2 is straightforward. The LDR's replace the 
+   conventional resistors and connect to the output of Nu6. Since Nu6 normally has a low 
+   output, this is the same as connecting the LDR's to ground. The output(s) of the 
+   bicore are in the form of square waves, or on/off pulses. Examples of the wave form 
+   under different light conditions are shown below.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="shhd_x_02-02.gif" ALIGN="center" WIDTH="410" HEIGHT="250" BORDER="1"
+         HSPACE="10" ALT="ShyHead II bicore signals.">
+
+     <BR CLEAR="left">
+     </DIV>
+   <P>
+
+   The head circuit is made up of two identical Nu neurons (Nu3 and Nu4) which receive 
+   pulsing inputs from Nv1 and Nv2 respectively. The waveforms they receive are as 
+   shown in the diagram. During the positive portion of the pulse the voltage on capacitor 
+   C2 increases and on the negative portion it decreases. For any given pulse factor 
+   C2 will reach an equilibrium voltage after sufficient time has passed. Resistor R1 
+   determines how quickly the voltage on C2 reaches equilibrium. Depending on the trigger 
+   thresholds of the 74HC14, the Nu neuron may trigger at too low a pulse factor. Resistor 
+   R2 pulls down the equilibrium voltage on C2, making the circuit less dependent on 
+   built-in chip thresholds. Resistor R3 is only in use after the Nu neuron fires. It 
+   ensures that the Nu neuron turns off while the pulse factor is still above 50% (the 
+   neutral position). Careful selection of resistors R1, R2, and R3 is critical to the 
+   successful operation of the circuit. Furthermore, they depend on the rising and falling 
+   thresholds of the 74HC14 chip, which must be measured before selecting resistor values. 
+   <P>
+   A selection procedure is available <A HREF="c_shy_02a.html">here</A> for those wanting to 
+   experiment with this circuit.
+   <P>
+   The brightness detector consists of Nv5 and Nu6. Nv5 is an ordinary grounded Nv neuron 
+   which sends a very short low-going pulse on each complete cycle of the bicore (it is 
+   triggered by each rising signal out of Nv2, which you can see in the pulse diagram.) The 
+   signals out of Nv5 are very, very short compared to the cycle time of the bicore. Each 
+   time Nv5 fires, it pulls the voltage on capacitor C4 down very slightly through a portion 
+   of pot R5. During the time when Nv5 is not active, the voltage on C4 is pulled back up 
+   through the other portion of R5. Since the "on" time of Nv5 is constant, the faster Nv5 
+   fires, the lower the voltage on C4 falls. When Nv5 is firing fast enough (in very bright 
+   light) the voltage on C4 drops below the falling threshold of Nu6, causing it to fire. 
+   This inverts the ground connection to the bicore and switches the head circuit to a 
+   dark-seeking mode. The effect (in theory) is to cause the head to shy away from very 
+   bright light.
+
+   <P>
+   <H3>Summary</H3>
+
+   The circuit works but has some serious shortcomings in its present form. While the 
+   head circuit can be made to work reliably, selection of the components is critical. 
+   There is a fine band between a head that oscillates constantly and one that runs in 
+   circles. Proper selection of components depends, furthermore, on determining 
+   trigger thresholds in the Schmitt triggers actually used in a head. The brightness 
+   detector works quite well but there is no provision to keep the head in dark-seeking 
+   mode for more than a fraction of a second. Instead of turning away from a bright light 
+   for more than a split second, the head turns just far enough for one eye to move 
+   out of the light, after which it immediately seeks out the light again.
+   <P>
+   These problems can be overcome with additional neurons. This means two IC chips are 
+   required for a practical design. This in itself is not enough to 
+   condemn the design; however the circuit is also very "twitchy" circuit and lacks 
+   the smooth motion of the PSH-based circuits. This is an interesting design for 
+   experimenters but less so for those who want a ready-made ShyHead-type circuit.
+   <P>
+   Not long after Ori suggested the concept, Robert Morris, quite independently, proposed 
+   a circuit remarkably similar to this one. You can see the message and the ensuing 
+   discussion starting at <A HREF="http://groups.yahoo.com/group/beam/message/19140">
+   http://groups.yahoo.com/group/beam/message/19140</A>.
+   Robert reported having trouble with the circuit when he tried substituting LDR's for 
+   the photodiodes. Considering my own difficulties this isn't surprising.
+
+   <P>
+   <H3>Next</H3>
+
+   The next circuit is a different way to build a head circuit with a brightness detector 
+   that does not require a third sensor. Even though I designed it later, I actually 
+   tested and debugged <A HREF="c_shy_03.html">ShyHead III</A> before testing ShyHead II.
+   This was simply because half of the circuit was already on my breadboard, salvaged from 
+   testing ShyHead I.
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_circuit.html">Circuits</A>]
+    &nbsp; &nbsp; &nbsp; &nbsp;
+    [<A HREF="c_shy_00.html">Main</A>]
+    [<A HREF="c_shy_01.html">Head I</A>]
+    [Head II]
+    [<A HREF="c_shy_03.html">Head III</A>]
+    [<A HREF="c_shy_05.html">Follow</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2001-11-18.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>OCB - Applications</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Complete circuit and possible variations.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="5%" BGCOLOR="d0d0d0">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="95%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H3 ALIGN="right"><EM>ANR - Advanced</EM></H3>
+   <H1 ALIGN="center">Complete Circuit and Variations</H1>
+   <DIV ALIGN="center">
+     <IMG SRC="ocb_x_hdr_1.gif" ALIGN="baseline" WIDTH="150" HEIGHT="45" ALT="OCB Picture">
+   </DIV>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [Complete]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------- Introductory text --------------------------------->
+   <P>
+   <H2>Complete circuit</H2>
+
+   The complete circuit, assembled from the five independent modules, is shown below. You 
+   will notice some changes in component values -- these are the values I am currently 
+   using in my test circuit. I have omitted the indicator LEDs on Nv1 and Nv2, because 
+   the neuron delays make these two indicators useless. I have also exchanged the 
+   positions of resistor R22 and the IR LED. This does not change the circuit function 
+   in any way, but makes it more apparent that the two IR devices can be mounted remotely 
+   from the circuitry and connected with only three wires (GND, input, output).
+
+   <P>
+     <IMG SRC="ocb_x_crt_6.gif" ALIGN="left" WIDTH="620" HEIGHT="340"
+       VSPACE="10" HSPACE="10" Border="1" ALT="Complete OCB">
+
+   <BR CLEAR="all">
+   <BR>
+   <BR>
+
+   <P>
+   <H2>Limitations</H2>
+
+   The main limitation to this circuit is its variable sensitivity depending on the 
+   intensity of ambient infrared light. In a dark room (low IR), the circuit can be 
+   tuned to detect signals at considerable distance. For example, a reflected signal can 
+   detect a surface 15 cm (6 inches) away. However, in a room lit by incandescent lights
+   (high IR), the detection distance drops to 3 cm (1 inch).
+   <P>
+   On the other hand, if the circuit is tuned to give maximum detection distance in a 
+   high IR environment, it will be so sensitive in the dark that it will self-excite 
+   even when there is no object to detect.
+   <P>
+   I have not yet experimented with ways to detect background light levels and adjust 
+   sensitivity accordingly. That will be a good research subject for anyone 
+   interested. Notice also that the modular design of the circuit allows for a completely 
+   new receiver to be used if necessary.
+   <P>
+   A second limitation is the reliable detection distance. With the present circuit 
+   driving the IR LED at 200 mA, in a well-lit room the reflective distance is 5 to 7 
+   cm, and the interactive distance between two OCBs is about 20 cm (8 inches). In the 
+   latter case, the main restriction seems to be in focussing the transmitting element 
+   on the receiving element.
+   <P>
+   While these distances are a little short for some types of applications, they are 
+   very useful for communications between small robots, and for collision avoidance.
+
+   <P>
+   <H2>Applications</H2>
+
+   There are a great many ways to use this circuit but they all derive from three 
+   basic configurations.
+   <OL>
+    <LI><STRONG>Interference:</STRONG> Objects passing through the light path
+        of a single OCB are detected by turning the OCB off.
+    <LI><STRONG>Reflective:</STRONG> The light from the transmitter is reflected off 
+        a surface back to the receiver of the same OCB.
+    <LI><STRONG>Interaction:</STRONG> Two OCBs exchange siganls.
+   </OL>
+
+   The following is a partial list of ways that the circuit might be used. I invite any 
+   other suggestions from interested readers.
+   <UL>
+    <LI>Have the IR LED and phododiode remote from circuit board.
+    <LI>Use a pair of reflective OCBs mounted on a robot, one to a side, to detect a
+        surface that the robot approaches. This will indicate the direction of approach.
+    <LI>Use several OCB's on a moving arm or leg to detect proximity to surfaces and 
+        avoid collision. Mounting the LED / photodiode remotely may help.
+    <LI>Use OCBs on two robots to indicate when they are heading directly at each other.
+    <LI>Use an OCB as a central beacon to send a location signal to a group of robots. 
+        To prevent the robots from interacting with each other, only the beacon will 
+        have a signal injector. The robots will then respond to the beacon but not to 
+        each other.
+    <LI>Put two or more OCB circuits around the perimeter of a robot so it will detect 
+        from which side a signal is coming.
+    <LI>Use an OCB as a non-contact leg limit switch in a walker.
+    <LI>Use an Interference OCB as a joint position indicator in a moving limb.
+    <LI>Set up the receiver module with 2 or 3 different thresholds (using the extra
+        op-amps) to detect different distances from a surface.
+    <LI>Use two OCBs pointed at each other across a path to provide information about 
+        an object travelling along the path. When both receive a signal, the path is 
+        unoccupied. If neither one receives a signal, an object is near the center of 
+        the path. When only one receives a signal, an object is near that side of the 
+        path.
+   </UL>
+
+   <P>
+   <H2>Variations</H2>
+
+   One interesting application occurs when you have several OCB circuits on one robot, but 
+   only need one signal injector. For example, if you have two circuits with the receiver 
+   and transmitter elements mounted in a head, you might want both circuits to send out 
+   signals periodically. However, once <EM>one</EM> of them receives a response, you 
+   might want <EM>both</EM> signal injectors to shut off. The signal injector circuit 
+   can be modified so it will feed two or more OCB circuits, but only operate when 
+   <EM>none</EM> of them are receiving signals.
+
+   <P>
+     <IMG SRC="ocb_x_crt_6a.gif" ALIGN="left" WIDTH="280" HEIGHT="220"
+       VSPACE="10" HSPACE="10" Border="1" ALT="Complete OCB">
+
+   In this circuit, instead of connecting the "Bicore Receiving" signal to the resistor 
+   of Nv3, we connect it through diodes D13. When all the OCB bicores are inactive, all 
+   the "Bicore Receiving" signals will be high, and the diodes will prevent these signals 
+   from affecting the signal injector. The signal injector will operate normally, and send 
+   periodic impulses to all the OCB circuits. The diodes (D12) in each of those circuits 
+   will prevent the individual OCB bicores from interacting with each other.
+   <P>
+   As soon as any OCB bicore starts receiving, it will give a low output signal 
+   which will drive the Nv3 output permanently high and prevent the signal injector from 
+   working. This arrangement allows any number of OCB circuits to share one signal 
+   injector module.
+
+   <BR CLEAR="all">
+   <P>
+
+   You may also find it interesting to experiment with two OCB circuits with different 
+   pulse frequencies. You'll find that when the two circuits synchonize with each other, 
+   they both respond with the <EM>highest</EM> pulse frequency. This can be monitored to 
+   provide information about the sendor, or to indicate whether the signal is reflected 
+   or received from another robot.
+
+   <P>
+
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="anr_49.html">ANR</A>]
+    [<A HREF="ocb_0.html">OCB Main Page</A>]
+    [<A HREF="ocb_1.html">Transmit</A>]
+    [<A HREF="ocb_2.html">Receive</A>]
+    [<A HREF="ocb_3.html">Basic OCB</A>]
+    [<A HREF="ocb_4.html">Inject</A>]
+    [<A HREF="ocb_5.html">Output</A>]
+    [Complete]
+    [<A HREF="ocb_7.html">Parts</A>]
+    [<A HREF="ocb_8.html">Improvements</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>&copy; 2000 Bruce N. Robinson.</SMALL></TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2000-12-22.</SMALL></TD>
+    </TR>
+   </TABLE>
+  </TD>
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

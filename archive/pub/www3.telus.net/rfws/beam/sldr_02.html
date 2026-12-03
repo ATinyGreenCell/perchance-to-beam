@@ -1,0 +1,440 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+ <TITLE>Machines - Slider Design</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="Slider has very limited walking capability. It was 
+   built to test various theories about motor control feedback.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H4 ALIGN="right"><EM>Robinson's Robots</EM></H4>
+   <H2 ALIGN="center">Slider Design Page</H2>
+   <BR>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="index.html">Home</A>]
+    [<A HREF="m_machine.html">Machines</A>]
+    &nbsp;
+    &nbsp;
+    &nbsp;
+    [<A HREF="sldr_01.html">Slider</A>]
+    [Design]
+    [<A HREF="sldr_03.html">Variations</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+   I've often been asked how I go about designing a robot. I thought it might be 
+   instructive to follow some of the steps I took in arriving at Slider's design. 
+   First, however, some general guidelines:
+   <UL>
+    <LI>Know your subject well. A basic understanding of mechanics and the various 
+        Nv and Nu neurons is essential. Don't be afraid to experiment, and never be 
+        afraid to ask for help if you're stuck.
+    <LI>Be systematic. Design systematically and build systematically. Test as you 
+        build -- a discouraging number of perfectly good designs have been scrapped 
+        because of a bad breadboard connection or a weak mechanical joint.
+    <LI>Let your mind roam -- don't get <EM>too</EM> wrapped up in the systematic approach. 
+        Follow up wierd ideas to see where they take you.
+    <LI>Make notes. Lots of them. Save your bad ideas, too, and make notes on them to 
+        tell you what was wrong.
+    <LI>Doodle. Sketch. Try things out on paper. Instead of working out one single design 
+        in incredible detail, sketch alternative designs.
+    <LI>Build it. Theory is great, but reality often gets in the way. Try out partial 
+        ideas to make sure you are on the right track.
+    <LI>If something strange happens when you are building, follow it up. If you don't have 
+        time right away, make notes about exactly what happened so you can reproduce it 
+        later. Many of the world's most significant inventions were preceded by the words, 
+        "That's strange!"
+    <LI>Practice. Design is a skill that improves the more you do it. Get experience.
+   </UL>
+
+   <P>
+   <H3>Slider's Design</H3>
+
+   Slider started as a question: "Can a three-legged robot move in a controlled manner 
+   without lifting its feet off the ground?" There were a couple of conditions implied 
+   in the question: no grasping of the surface, and no weight shifting. I already knew 
+   that motion of this type was possible using an earthworm configuration, but I had 
+   never considered it for a robot that had a non-linear configuration.
+
+   <P>
+   <H3>Basic Mechanics</H3>
+
+   Slider uses the principles of sliding friction to move. Any foot will resist a 
+   lateral force up to a point; once the static friction force is reached, the foot 
+   will start to move. The trick, then, is to move one foot at a time. The single 
+   foot will slide because the remaining two stationary feet offer twice the lateral 
+   resistance and will hold the robot's body in place.
+   <P>
+   This suggests a useful sequence of operation for a three-legged robot. Move one leg 
+   forward. Move a second leg forward. Then move the third leg forward. The robot will 
+   remain stationary because it is always supported by two un-moving legs. The amount of 
+   motion is very slight, so weight shifting is insignificant. Now with all three legs 
+   shifted forward, moving them all backward at the same time will simply shift the body 
+   of the robot forward. Repeating this cycle will allow the robot to shuffle along. This 
+   is a 4-step cycle: one step to move each leg independently followed by a fourth step 
+   to shift the body.
+
+   <P>
+   <H3>Refining the Mechanics</H3>
+
+   The problem with the basic mechanism is the robot will only move forward on one step 
+   out of every four, or about 1/4 of the time. I set out to improve this, reasoning 
+   as follows. Instead of waiting until all three legs have moved forward, why not shift 
+   the body as soon as two legs have moved? The third leg will be dragged along with the 
+   body, and one fewer step is required. In fact, with this scheme the third leg never 
+   moves; it doesn't even need a motor. This scheme is really a two-legged robot, using 
+   a shift-shift-drag motion. It works, but it wasn't what I set out to do. I wanted to 
+   keep that third leg in action.
+   <P>
+   Sliding friction has an interesting characteristic not found in fluids (e.g., air, 
+   water, etc.). Once a surface is sliding, the friction doesn't change much when the 
+   speed of the moving surface changes. It seemed to me that the shift-shift-drag 
+   motion could be modified to take advantage of this. With the new scheme, one leg 
+   shifts forward, a second leg shifts forward, and then the third leg shifts forward 
+   <EM>while the body is shifing forward</EM>. At first glance, this doesn't seem to 
+   have changed things much, but consider the next sequence. One leg is already 
+   forward (the one that moved as the body was shifting). All that is needed is for one 
+   other leg to slide forward and then the body-plus-leg shift can take place. This 
+   reduces the original 4-step process to only 2 steps, with the body moving forward on 
+   every second step. The only thing unusual is that each pair of steps involves a 
+   different pairing of legs. This means it takes a total of 6 steps before the pattern 
+   repeats itself. Half of these steps move the body forward.
+
+   <P>
+   <DIV ALIGN="center">
+     <IMG SRC="sldr_x_02-01.gif" ALIGN="center" WIDTH="600" HEIGHT="210" Border="1"
+          VSPACE="10" HSPACE="10" ALT="Efficient three legged sliding gait.">
+
+   <BR CLEAR="all">
+   </DIV>
+
+   <P>
+   <H3>Mechanical - Electrical Interface</H3>
+
+   The motors in a robot usually act as the interface between mechanical motion and 
+   electrical control. 
+   My first step in devising an electrical control circuit is to define the pattern 
+   of motor movements. This is shown in the following motor movement table, which 
+   assumes each leg is driven by its own motor.
+
+   <P>
+   <TABLE BORDER="2" CELLSPACING="0" CELLPADDING="4" ALIGN="LEFT">
+     <TR ALIGN="center">
+      <TD COLSPAN="7">Motor Direction</TD>
+     </TR>
+     <TR ALIGN="center">
+      <TD ROWSPAN="2">&nbsp;</TD>
+      <TD COLSPAN="6">Step Number</TD>
+     </TR>
+     <TR ALIGN="center">
+      <TD>1</TD>
+      <TD>2</TD>
+      <TD>3</TD>
+      <TD>4</TD>
+      <TD>5</TD>
+      <TD>6</TD>
+     </TR>
+     <TR ALIGN="center">
+      <TD>Motor 1</TD>
+      <TD>CW</TD>
+      <TD>-</TD>
+      <TD>CCW</TD>
+      <TD>-</TD>
+      <TD>CW</TD>
+      <TD>CCW</TD>
+     </TR>
+     <TR ALIGN="center">
+      <TD>Motor 2</TD>
+      <TD>CW</TD>
+      <TD>CCW</TD>
+      <TD>CW</TD>
+      <TD>-</TD>
+      <TD>CCW</TD>
+      <TD>-</TD>
+     </TR>
+     <TR ALIGN="center">
+      <TD>Motor 3</TD>
+      <TD>CCW</TD>
+      <TD>-</TD>
+      <TD>CW</TD>
+      <TD>CCW</TD>
+      <TD>CW</TD>
+      <TD>-</TD>
+     </TR>
+   </TABLE>
+
+   The terms CW (Clockwise) and CCW (Counterclockwise) were assigned arbitrarily at this 
+   stage. To relate the table to the above diagram, assume that CW moves the leg backward 
+   and CCW moves the leg forward. Motor 1 in the diagram would control the lower left 
+   leg, motor 2 the lower right leg, and motor 3 the top leg.
+
+   <BR CLEAR="all">
+
+   <P>
+   <H3>Electrical Development</H3>
+   With the pattern of motor operation defined, the next task is to devise a circuit that 
+   will control the motors. First I consider running the motors in one direction only. 
+   In other words, I don't worry yet about how to make them run the other way.
+   The motor direction table provides some valuable information: first, each motor 
+   follows a six-step cycle (which suggests a hexcore); second, on every second step, 
+   two adjacent motors are running clockwise, and that is the <EM>only</EM> time any 
+   motor runs clockwise. The following circuit fragment accomplishs this pattern. 
+   Note that the active neurons are shaded with orange.
+   
+
+   <P>
+   <DIV ALIGN="center">
+     <IMG SRC="sldr_x_02-02.gif" ALIGN="center" WIDTH="550" HEIGHT="200" Border="1"
+          VSPACE="10" HSPACE="10" ALT="Slider circuit - motor reversing.">
+   <BR CLEAR="all">
+   </DIV>
+
+   <P>
+   The next design step is to operate the motors in the opposite direction. Looking at 
+   the table again, only one motor at a time operates counterclockwise, and this 
+   occurs on every third step. It is easy enough to draw in a second hexcore connected 
+   to the other motor leads that provides this motion.
+
+   <P>
+   <DIV ALIGN="center">
+     <IMG SRC="sldr_x_02-03.gif" ALIGN="center" WIDTH="550" HEIGHT="270" Border="1"
+          VSPACE="10" HSPACE="10" ALT="Slider circuit - second loop.">
+   <BR CLEAR="all">
+   </DIV>
+
+   <P>
+   As long as the two hexcores are kept in synch, this circuit will give the desired 
+   sliding gait. However, it is always worthwhile trying to simplify things. One very 
+   obvious thing to check out is whether a single loop can be used to drive both sides 
+   of the motors. This will eliminate any synchronizing concerns. Unfortunately, the 
+   pulse patterns in the two circuits are different. Using a single loop is clearly 
+   not an option.
+   <P>
+   A second way to simplify things is to see if a pattern repeats itself two or more 
+   times in a cycle. Looking at the upper circuit, there is clearly a repeating pattern. 
+   The motors run CCW in the following sequence: M3, M2, M1, M3, M2, M1. In other words, 
+   on every complete cycle, the CCW cycle is performed twice, but the motors are operated 
+   in the reverse sequence. The next diagram shows the revised circuit.
+
+   <P>
+   <DIV ALIGN="center">
+     <IMG SRC="sldr_x_02-04.gif" ALIGN="center" WIDTH="550" HEIGHT="250" Border="1"
+          VSPACE="10" HSPACE="10" ALT="Slider circuit - simplified.">
+   <BR CLEAR="all">
+   </DIV>
+
+   <P>
+   This kind of simplification is always worth investigating. There is now one less pulse 
+   to supply on start-up, and three fewer neurons required. This is, in fact, the 
+   bare-bones circuit that I first used in Slider. However, the design process wasn't 
+   finished yet.
+
+   <P>
+   <H3>Identifying Problems</H3>
+
+   In my original design I realized I would have to keep the two loops synchronized. My 
+   original idea was to have "soft" synchronization. That is, I wanted one loop to 
+   influence the other, rather than force it into alignment. This was as far as the 
+   design got until I actually built an operating device.
+   <P>
+   My synchronization scheme did not work very well. But even before I had a chance 
+   to experiment with synchronization, I had to deal with an entirely unexpected problem. 
+   The impulse pattern in the outer loop degenerated rather quickly after the circuit 
+   was turned on.
+   <P>
+   The problem with circulating pulse patterns in large loops of neurons is this: after 
+   several cycles the impulses will try to space themselves evenly around the loop. This 
+   is the result of random variations in neuron timing, and is aggravated by circuit noise 
+   (such as when motors are operating in the circuit). In this case, I need the two 
+   impulses to be separated by one "off" neuron. But the pattern always degenerated so the 
+   impulses would be separated by two "off" neurons.
+
+   <P>
+   <H3>Eliminating Pattern Degradation</H3>
+
+   After some tinkering on paper, I came up with a reliable way to prevent this 
+   particular pattern from degenerating. The idea is to make the delay much longer on 
+   one neuron in the hexcore. This means that when the first impulse reachs the slow 
+   neuron, it will pause there. Two impulses cannot occupy adjacent neurons, so when 
+   the second impulse shifts to the neuron just before the slow one, it will "bump" the 
+   first impulse along. With this arrangement, once per cycle the first impulse will 
+   "wait" for the second one to catch up.
+   <P>
+   This by itself is not enough, however. When the pattern shifts two neurons along 
+   the second impulse will be at the slow neuron and start to lag behind. The trick,
+   then, is to change the delay in the slow neuron to the "normal" value whenever 
+   the second impulse comes along.
+
+   <P>
+   <DIV ALIGN="center">
+     <IMG SRC="sldr_x_02-05.gif" ALIGN="center" WIDTH="520" HEIGHT="220" Border="1"
+          VSPACE="10" HSPACE="20" ALT="Pattern degeneration preventer.">
+   <BR CLEAR="all">
+   </DIV>
+   <P>
+  
+   In the diagram you can follow the travels of the two impulses. The first
+   impulse (shown at C in the diagram) slows down due to the much longer delay. It 
+   remains there until the second impulse (at A) shifts along to B. This bumps the 
+   first impulse to D, and the two move along with the proper spacing between them.
+   When the second impulse reaches C, it will slow down as well -- except that 
+   the first impulse will be at E and the output from that neuron will short out the 
+   second resistor at C. This restores the delay at C to the same value as the other 
+   neurons have.
+   <P>
+   In this way, the two impulses will always be maintained at the same spacing. If 
+   the first impulse starts to move ahead, it will always be held up at C until the 
+   second impulse catches up. On the other hand, the second impulse can't move too 
+   close to the first one because of the nature of the neuron design. Impulses cannot 
+   exist in adjacent neurons.
+
+   <P>
+   <H3>Synchronizing</H3>
+
+   As I mentioned, the early attempts at coaxing the two loops into synchronization failed. 
+   Instead of staying more-or-less in synch, the loops were forced out of synch more 
+   quickly. This suggested a "hard" approach would be more appropriate.
+   <P>
+   The first step is to find some way of detecting when a six-step cycle is starting. 
+   Monitoring motor input signals won't work because each motor operates twice in each 
+   cycle. The one clear indicator is in the hexcore: any two adjacent motors operate 
+   at the same time only once in a cycle. This can be detected by building a simple 
+   "AND" gate using a Schmitt inverter, a pair of diodes, and a resistor.
+   <P>
+   Having identified the start of a cycle, the next step is to send a very short pulse 
+   that will:
+   <UL>
+    <LI>turn off any neurons that shouldn't be active, and 
+    <LI>turn on all the active neurons.
+   </UL>
+   The need for a short pulse suggests an Nv neuron with a small time constant. The 
+   fact that both "on" and "off" signals are needed suggests an inverter is needed  
+   after the Nv pulse neuron.
+   <P>
+   In practice, it is only necessary to activate one neuron (in the tricore). The other 
+   two neurons that ought to be active (in the hexcore) will already <EM>be</EM> active 
+   in order to trip the AND gate. Also, it isn't necessary to deactivate the neuron between 
+   the two active ones in the hexcore; it can't possibly be active when the 
+   adjacent two are. Not only does this "hard" synchronizing circuit work well, it 
+   provides a bonus: it is the perfect startup circuit.
+ 
+   <P>
+   <DIV ALIGN="center">
+     <IMG SRC="sldr_x_02-06.gif" WIDTH="600" HEIGHT="400" Border="1"
+          VSPACE="10" HSPACE="20" ALT="Complete circuit.">
+
+   <BR CLEAR="all">
+   </DIV>
+   <P>
+
+   In the diagram above, the pattern degrade prevention circuit is shown in blue, and the 
+   loop synchronizing/startup circuit in red.
+
+   <P>
+   <H3>Testing The Robot</H3>
+
+   At this point, I had a control circuit that worked perfectly, and a mechanical concept 
+   that had been proven. All appeared to be well, until I combined the control circuit and 
+   the test base. Then a new problem arose.
+   <P>
+   It turns out that just like a conventional walker, the motors do not remain synchronized 
+   with each other. As soon as they get a little out of parallel, the principles of 
+   controlled friction are violated, and the robot begins to wander at random in a very 
+   small area. I began to think about ways to acheive mechanical synchronization, but any 
+   obvious schemes would negate the benefits of the vertical shaft design.
+   <P>
+   Finally I realized that what started as a simple concept was getting bogged down with a 
+   growing layer of "fixes" to solve problems. This is a sure sign that there is a 
+   fundamental flaw in the design somewhere.
+
+   <P>
+   <H3>Repeating the Design Sequence</H3>
+
+   A design is rarely done in a straight line sequence. It usually involves going through 
+   a cycle, perhaps several times. And such was the case with Slider. As I started to get 
+   bogged down in problems, I decided to do another cycle through the design loop.
+   <P>
+   The original design sequence went something like this:
+   <OL>
+    <LI>Basic mechanics (move once in 4 steps).
+    <LI>Improved mechanics (move once in 3 steps).
+    <LI>Refined mechanics (move 3 times in 6 steps).
+    <LI>Motor direction table.
+    <LI>Circuit for one motor direction.
+    <LI>Circuit for other motor direction.
+    <LI>Try to join the circuits (can't be done).
+    <LI>Simplify circuits where possible (one hexcore changed to tricore).
+    <LI>Identify and fix problems (e.g., pulse pattern, synchronizing).
+    <LI>Startup circuit (built in to synchronizing).
+   </OL>
+
+   So on my second pass, I decided <EM>not</EM> to refine the mechanics. This left me 
+   with an inefficient movement pattern, but it greatly simplified the control circuit. 
+   From the new motor direction table and the circuit design sequence, I quickly 
+   discovered that a simple microcore was all that was needed.
+   <P>
+   I suspected that this would still be insufficient, because I did nothing to fix the 
+   mechanical synchronization problem. However, much to my surprise, the new design 
+   worked rather well. Even though the motors <EM>do</EM> get out of synch, because 
+   they advance their feet independently, the robot manages to always acheive some 
+   degree of forward motion.
+
+   <P>
+   <H3>In Conclusion</H3>
+
+   I could do more with Slider. The microcore allowed for easy direction changing in 
+   response to sensory input, and I incorporated that. The lack of mechanical 
+   synchronization makes for an inefficient gait, but trying in order to fix it, I would 
+   have to:
+
+   <OL TYPE="A">
+     <LI>give up the ability to instantly change direction, or ...
+     <LI>complicate both the mechanical and electronic design enormously.
+   </OL>
+
+   Slider was supposed to prove a principle of motion, and it did that more than 
+   adequately. So it is essentially complete. But that doesn't mean someone else can't 
+   take the idea and improve on it ...
+   <P>
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="index.html">Home</A>]
+    [<A HREF="m_machine.html">Machines</A>]
+    &nbsp;
+    &nbsp;
+    &nbsp;
+    [<A HREF="sldr_01.html">Slider</A>]
+    [Design]
+    [<A HREF="sldr_03.html">Variations</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2001-07-07.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

@@ -1,0 +1,99 @@
+
+HP Utilities
+============
+
+Here is the HPASM assembler used to make HP-IPL/OS and some
+of the utilities I wrote for various tasks. They're not pretty.
+
+hpasm.exe      HP21xx cross-assembler
+mpa.bat        batch that runs hpasm, drag hp assembly source to it
+hpiplos.bat    batch that runs HP-IPL/OS under the HP2100 simulator
+oct_tool.exe   compound instruction packing, string-octal functions
+oct_tool.bas   qbasic source for Oct_Tool
+dump_abs.exe   reads an abs file and dumps to a file in octal ascii
+dump_abs.bas   qbasic source for Dump_Abs
+mergeabs.exe   merges multiple abs files into one
+mergeabs.bas   qbasic source for MergeAbs
+make_mt.exe    copies PC files to a magtape volume file
+make_mt.bas    qbasic source for Make_MT
+
+HPASM...
+
+C Source for hpasm.exe can be found at:
+http://oscar.taurus.com/~jeff/2100/index.html
+As far as I know there are no docs for HPASM, it is mostly
+compatible with the original HP symbolic assembler but beware
+of compound instructions, not all forms assemble correctly.
+When not correct I noticed HPASM replaces the first character
+of the instruction with a space in the listing file.
+
+MPA.BAT...
+
+This batch file assembles the file specified on the command line
+with HPASM then renames the results to the same base name as the
+source (HPASM only outputs HPASM.LST and HPASM.OUT). It contains
+hacks that allow it to be drag-n-drop compatible, you can make
+a shortcut to it on the desktop and drag hp asm sources to it
+to assemble them.
+
+Oct_Tool...
+
+This utility prints the octal equivalents of compound instructions
+(not all combinations have been tested) and converts text to and
+from octal numbers. It also has an option for automatically "fixing"
+an hpasm source, I don't use this option much these days but it was
+helpful in the past for getting the octapus source into a form
+that would run.. if I remember it still missed a few things that
+had to be fixed by hand.
+
+Dump_Abs...
+
+This program is useful for verifying and examining ABS paper-tape
+load files. After running enter the filename of the file you want
+to examine, and a filename to write the contents to in the form
+of address: data plus a two-character ascii equivalent if printable.
+
+MergeAbs...
+
+Prompts for an output file then prompts for ABS files to add,
+enter without entry to finish up. If there are duplicate
+addresses then later files will overwrite. Don't use much
+but you never know.. at one time it was useful for adding
+octapus to HP-IPL/OS but these days I use an encoded IPL
+to decode octapus into memory.
+
+Make_MT...
+
+This one is new, written because I got tired of having to
+determine file lengths, attach them and MS2MT them to magtape
+one at a time. Now I can specify an output tape file and enter
+a list of filenames to add to it. The tape file can be mounted
+directly under simulation, or added to a real or simulated
+magtape using HP-IPL/OS' MTRESTORE command.
+
+HPIPLOS.BAT...
+
+This is the batch I use to run HP-IPL/OS under simulation.
+As configured it uses the Windows Telnet client for the console,
+43 line simulator window (blue if ANSI is installed) with magtape.
+Edit if you want different. The batch loads and runs hpiplos1.out
+or hpiplosx.out depending on if hpiplosx.out exists. Upon entry
+PTR is attached to hpiplos.sav, PTP is attached to a temp file
+and MSC (magtape) is attached to tape0.tap, creates the files
+if they don't exist. After exiting the simulator the batch runs
+in-line BASM code to check the contents of the PTP temp, if it
+appears to be a SYSGEN or SYSALL created ABS file then it copies
+it to the hpiplosx.out file, otherwise if not empty copies to
+the hpiplos.sav file. What it means is I can save what I have
+by simply entering SYSALL instead of always having to attach
+files and other fumbling.
+
+These programs are supplied as-is with no guarantees.
+Do what you want with the qbasic and batch code, if you see
+something you want to scarf for something else go for it.
+Fair warning: I code to accomplish a task, not to write
+"proper" code so I don't want to hear it... :)
+
+-------------------------------------------
+Terry Newton <wtnewton@...>
+Last modified 12/4/02 6/29/03

@@ -1,0 +1,92 @@
+<HTML>
+<HEAD>
+<TITLE>BEAM ROBOT - Game of Life</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="black" TEXT="white" LINK="red" VLINK="yellow">
+<CENTER>  
+<FONT SIZE=5>BEAM ROBOTS - THE GAME OF LIFE</FONT><br>
+© 1999 Wilf Rigter<br>
+</CENTER>
+<br>
+<br>
+Know the GAME of LIFE by John Conway? That wonderful example of software automata inhabiting a virtual reality in which individual cells are born, live and die according to 2 simple rules. The rules may be simple but they have remarkable effect on the collective behaviour of the cells.<br>
+<br>
+<B><U>The mythology of LIFE</U></B><br>
+<br>
+Imagine FLATLAND - a plane divided into a matrix of square spaces with each space either empty or occupied by a cell. Perhaps Flatland started in a spontaneous big bang of a cellular singularity. Initial conditions were extremely hot with the cellular protoplasm rapidly expanding and cooling and cells condensing into random clumpy patterns on a two dimensional matrix of spaces. With space comes time and in Flatland the rules of the GAME are applied with every tick of the clock. The conditions are hard in Flatland with solitary individuals starving for company and tightly packed groups of cells suffocating from overcrowding. An immense mass extinction event occurs in the first tick of the clock. (Is there no justice?) But some, in the company of 2 or 3 others, survive, are nurtured and from the ashes under the right conditions, new cells grow while old cells die all dancing to the GAME of LIFE.<br>
+<br>
+<B>Rule 1 -</B> cells are born in this virtual world into an empty space, which is surrounded by 3 other cells (it takes three to tango).<br>
+<br>
+<B>Rule 2 -</B> cells can continue to live only if surrounded by only 2 or 3 other cells or conversely, cells surrounded by less than two or more than three, die from loneliness or overcrowding.<br>
+<br>
+These two rules and the environment of the local conditions surrounding each cell determine if cells live or die or will be born.<br>
+<br>
+As a result, the community of cells undergoes constant changes with a most amazing variety of patterns emerging from random beginnings. Some of the patterns are static frozen niches of stability, others pattern oscillate
+in stable processes. These processes range from simple 2 pattern processes to large assemblies of cellular clusters with churning interiors, launching satellite cell clusters into the surrounding space, with never repeating but regenerative processes.  
+<br>
+If you have never seen the Game of Life, download the program and try it.<br>
+It will open your mind to the concept of virtually limitless complex patterns which can result from just a few simple rules.<br>
+<br>
+Although the GAME evokes images of evolving amoebae or bacterial cultures, fighting for survival, in practice the GAME relies on divine intervention. At each tick of the clock, the Game Lord giveth and taketh away!<br>
+<br>
+What if robots could take the place of cells in a BEAM ROBOT - GAME OF LIFE?<br>
+<br>
+While the cost of BEAM ROBOTS is relatively modest and Rule 2 could be easily applied, unfortunately Rule 1 dictates that we must to wait a while for a self-replicating form of BEAM bots.<br>
+<br>
+However all is not lost! Perhaps the GAME of LIFE is a little too ruthless and more benign simple rules could also lead to complex social behaviour.<br>
+<br>
+For social behaviour to emerge there must be communication and rules.<br>
+<br>
+The type of social behaviour depends on the relationship of the individuals in a group. If the relationship is one sided, it becomes a behaviour template imposed by the stronger member of the group on the weaker. This may be called a transmitter/receiver, talker/listener, master/slave or my preference master/remote relationship. Since the relationship is unidirectional, the master speaks and the remote listens. The end result of this relationship is the imprinting of one type of behaviour. For example, ranks of robot soldiers walking in lockstep behind a robot general. What happens however, if they are walking down a dead-end street, when the master turns and finds himself facing a wall of disgruntled slaves?  Not so predictable I would guess!<br>
+<br>
+What if the relationship is bi-directional, between peers, and each robot is capable of communicating his own behaviour to the group but in turn listens and is influenced by other robots? Would this lead to a type of collective behaviour as complex as that exhibited in the GAME of LIFE?<br>
+<br>
+We will just have to try it to find out and hardware required may turn out to be exquisitely simple.<br>
+<br>
+The first example is that of a master-remote.<br>
+<br>
+<B>Master-Remote</B><br>
+<br>
+A master simply broadcasts his internal processes as they occur in sequential (serial) order on an omnidirectional beacon (LED) thereby imprinting (synchronizing) his behaviour on remotes. The remotes use photo sensors to lock their processes to the master message when they enter the sphere of influence of a master. When not under control of the master, the remotes are free to roam as individuals. <br>
+  <br>
+To build the master transmitter, we need to extract the "sum" of the processes from the master's core and use this to modulate the beacon LED. When in range, the remote uses a photo sensor to receive this broadcasted master process, and modulates it's own core processes with the message. In theory, the remote's process with lock on and a collective behaviour will emerge. This may be easier done than said!<br>
+  <br>
+<B>ETC nodes rule ok!</B><br>
+  <br>
+Assuming that walkers are controlled by a microcore equipped with the voltage control node described in my earlier ETC microcore circuit (ie disconnect the common bus of the Nv  resistors from ground and that bus becomes the ETC control node) the master's processes can be "observed" and remotes processes can be "modified" at this "bi-directional"  ETC control node.<br>
+  <br>
+<B>The Master</B><br>
+  <br>
+When the ETC node is connected to ground through the base of a transistor, the base current has a characteristic saw tooth waveform  during each process which can be used to turn the transistor on for a short time (adjustable with a base emitter resistor). A Darlington could drive a LED directly but one additional Nv can improve control over the LED pulse current magnitude and duration. A spherical or cone shaped reflector can be used to broadcast this LED pulse in an efficient circular > <  radiation pattern. In a noisy environment it may be necessary to uses a modulated carrier ie 40KHz and an IR receiver module.<br>
+<br>
+<B>The Remote</B><br>
+<br>
+Each remote is equipped with a photo diode or 40KHz IR receiver module using a similar reflector as the master beacon for omnidirectional sensitivity. The remotes use the ETC node as an input for a serial pulse train which by modulating by the ETC node voltage nudges each remote's microcore processes as they occur.  For this to be useful, the pulse train of the master's processes has to be in sync with the remote's processes. It is not clear if remote walkers designed with the same microcore circuit and mechanics as the master are sufficiently close in their behaviour for them to sync process cycles but in any case a extra synchronizing process "start bit" which is NOT broadcast could used for example to phase lock the #1 process.
+So in general the TC of remote Nv RC networks should be either slightly longer or shorter for the master to nudge them into sync. A more complex core process modulator could push or pull process duration but may not be necessary for the Master-Remote application.<br>
+<br>
+<B>Peer to Peer</B><br>
+<br>
+The Peer to Peer relationship is more complex. Identical robots are each equipped an omnidirectional LED beacon that pulses with the sum of all internal processes and with an omnidirectional photosensor that receives the beacon signals of other walkers but rejects its own. The photo transistor amplifier is a Nv type, only sensitive to transitions, with output pulses that drives an voltage control input of a ETC microcore to synchronize internal processes. Since all peers are identical, the ETC node would be used in such a way that the LED beacon operates at a low output level when out of sync and at a high output level when in sync with the detected beacon patterns of other Peers. The low radiation levels allow for the initial synchronizing individuals in close proximity.   This coupling of processes is bi-directional but locking patterns is rewarded with stronger beacon level.
+This becomes a rule of group behaviour: individuals have more influence on the group if they conform to the current group behaviour. This way individuals are attracted to the group and the group will be attracted to simple or complex group patterns which favour this behaviour.  <br>
+  <br>
+In a large low, information environment (level, flat surface no walls or obstacles, etc), the group may assume ordered behaviour patterns like walking in file, in geometric patterns or in oscillating collisions or near collisions. Given imperfect matching characteristics (or rogue individualistic behaviours), or external stimuli or just enough "free" chaos in the system to breakup symmetry, from time to time these patterns may form and reform as macro processes.<br>
+     <br>
+If the total environment is heterogeneous it may contain a number of "potential behaviour wells" determined by static factors such as obstacles and physical boundaries (walls or edges) and dynamic factors such as group size and group topology. Since the inhabitants are part of the environment this provides for complex self referential-processes surrounding chaotic attractors. Some behaviours are unstable and others may be long lasting, some are simple low information patterns while others may have long complicated never repeating patterns. Ideally the environment should be large and varied and the number of inhabitants should have a critical density.
+In a Jurassic Robot Park scenario, the size of the group is limited and the environment small and bounded.  Nevertheless, this pattern phase locking mechanism should be able to induce group behaviour which would help us understand and refine (tune) the rules for some pretty interesting high level group behaviour.<br>
+<br>
+What if neural networks take the place of the virtual reality of the Game of Life and Processes take the place of cells?  This will described in a future article called "NuLIFE - Process automata in NuLIFE Networks".<br>
+<br>
+<br>
+<br>
+<br>
+<B><U>Notes:</U></B><br>
+<br>
+<BLINK><FONT COLOR="red">Warning!</FONT></BLINK> CD player opticals could supply the "transmitter/receiver" with it's inline laser, photo diode array, focus and tracking capability but I DO NOT recommend working with lasers unless you know what you are doing!!! <br>
+<br>
+I know the pitch and yaw of the platform of walkers present problems but the circular  ><  radiation and receiving pattern for IR Tx and Rx would make the system tolerant over some range of motion.<br>
+<br>
+</BODY>
+</HTML>
+<!-- text below generated by server. PLEASE REMOVE --></object></layer></div></span></style></noscript></table></script></applet><script language="JavaScript" src="http://us.geocities.com/js_source/geov2.js"></script><script language="javascript">geovisit();</script><noscript><img src="http://visit.geocities.com/visit.gif?1002416024" border=0 width=1 height=1></noscript>
+<IMG SRC="http://geo.yahoo.com/serv?s=76001084&t=1002416024" ALT=1 WIDTH=1 HEIGHT=1>

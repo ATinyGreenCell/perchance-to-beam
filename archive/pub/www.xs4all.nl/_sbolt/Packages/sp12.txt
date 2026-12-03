@@ -1,0 +1,982 @@
+
+NAME
+     SP12: A serial programmer for working with Atmel AVR uCs.
+     Copyright (C) 1997-2001 Ken Huntington, Kevin Towers, Pitronics.
+   
+     This program is free software; you can redistribute it and/or
+     modify it under the terms of the GNU General Public License
+     as published by the Free Software Foundation; either version 2
+     of the License, or (at your option) any later version.
+   
+     This program is distributed in the hope that it will be useful,
+     but WITHOUT ANY WARRANTY; without even the implied warranty of
+     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+     GNU General Public License for more details.
+   
+     You should have received a copy of the GNU General Public License
+     along with this program; if not, write to the Free Software
+     Foundation, Inc., 59 Temple Place - Suite 330, Boston,
+     MA  02111-1307, USA.
+   
+     Pitronics can be reached by email: sbolt@...
+     Kevin Towers can be reached by email: ktowers@...
+     Ken Huntington can be reached by email: kenh@...
+
+SYNOPSIS 
+     SP12 -<options> [filename or address(:data)] -<options> [filename...
+         
+   OPTION SUMMARY
+   i<nnn> - init                    L2, L3 - lock modes
+        e - eprom area              S0, S1 - FSTRT modes
+        p - program area            R0, R1 - RC enable/disable
+        w - write to area           D0, D1 - BODEN modes
+        r - read from area          V0, V1 - BODLEVEL select
+        a - address(:data) next     K[nnn] - CKSEL fuses
+        f - filename next           A0, A1 - EESAVE modes
+        I - create Intel Hex file    U[nn] - SUT fuses
+        H - Hex dump with ascii         rF - read lock & fuse bits
+        E - chip erase              M[n.n] - match Sck to uC clock
+        B - blank check             P[nnn] - parallel port control
+        C - calculate checksum      o0, o1 - optimization
+     
+     Each option is described in detail under `options' below.
+     You might also read the paragraph `examples'.
+
+OPERATING SYSTEM COMPATIBILITY
+     SP12 binaries intended for Linux should be compatible with all
+     versions of that excellent OS. The dynamically linked binary
+     requires libc.so.5; the (much heavier) statically linked binary
+     contains all it needs. See linux.txt (part of the sp12v1_0-Linux
+     packages) for further information.
+     The 32-bit Dos protected mode executable found in this version of
+     SP12 relies on MS-DOS and BIOS for file I/O and other basic
+     functions such as keyboard input, screen cursor position, etc.
+     It uses "DPMI" (the DOS Protected Mode Interface) to allow
+     DOS/BIOS calls from protected mode.
+     SP12 is known to run in MS-DOS, in a Windows-3.X Dosbox and in 
+     a Windows-9X Dosbox, on machines ranging from a slow 386 to a
+     450MHz Pentium-II. Windows NT does not provide the access to the
+     parallel port required by SP12.
+
+INSTALLATION
+     SP12.exe should be put somewhere in your PATH. If you are using
+     plain MS-DOS or something like it without a DPMI host, you must
+     also put CWSDPMI.EXE (found in SP12\CSDPMI\BIN) in your PATH.
+     Finally, it is advisable to set the environment variable SP12 by 
+     adding a line like "Set SP12=C:\SP12\" to your autoexec.bat file.
+     When you run SP12 for the first time, use option -i. SP12 then
+     creates the runtime configuration file _sp12rc, in the directory
+     as defined by the environment variable SP12, or in the current
+     directory if this variable is not set. Depending on your computer
+     it may take half a minute or longer to calibrate the timing loop.
+     _sp12rc is in plain language and may be edited (with care), for
+     instance to make SP12 use a different parallel port (read _sp12rc
+     for details). 
+     NOTE: Be sure to erase any previous runtime configuration file
+     (_sp12rc) and let this version make a new one.
+     NOTE: When running sp12 in a Windows DosBox (rather than DosMode)
+     you should let sp12 generate _sp12rc while your computer is
+     lightly loaded. If heavy multitasking is going on, the
+     autocalibration will produce time constants which are too small.
+     When you are actually programming an uC, heavy background loads
+     may slow down the job, but they won't really hurt; the AVR serial
+     mode programming time constraints are minimum values.
+
+     SP12 expects the AVR uC to be connected to the Centronics
+     parallel port of your PC. Look at progrmmr.gif and icp_intr.gif
+     for details.
+     If you want the connection to be high-Z except when sp12 is
+     active, or if you don't trust your parallel port, then try the
+     `dongle' designed by Ken Huntington (dongle.gif). It helps when
+     the parallel port signal is marginal, and avoids the need for
+     Sck termination as shown in the above two .gifs. It also makes
+     the cable high-Z except when sp12 is active, which can be very
+     useful. And it is perfectly transparent to the software, except
+     that you can't use the port control option (see below).
+     NOTE: when using the dongle, your target board should have a
+     reset circuit - at the very least a 10K resistor between the
+     uC's reset pin and Vcc.
+
+     WARNING: The `VCC' connection should only be made if the pcb
+     containing the microcontroller has to use the Centronics port as
+     its power supply. This can be done safely if a supply current of
+     less than 5 mA is sufficient, which is the case if you are using a
+     `stand alone' programmer board with just a clock generator and a
+     Zip socket for the microcontroller. SP12 will then automatically
+     switch the supply current on and off as appropriate. This works
+     with or without the `dongle' mentioned above, which is always
+     powered by the parallel port.
+     Progrmmr.gif shows the layout and diagram of the programmer board
+     Steve is using. If you use the `dongle', you don't need the Sck
+     termination cap and resistor.
+     
+     NOTE: The AVRCOM software found in previous SP12 packages has
+     been replaced by the AVRmon package, which uses the programming
+     lines Sck, Miso and Mosi. It offers interactive access to your
+     AVR target hardware. You'll find it here:
+
+         http://www.xs4all.nl/~sbolt/e-avrMon.html
+     
+DESCRIPTION
+     The present version (1.0) is suitable for the following uCs.
+     On all of them, you have read and write access to the flash and
+     eeprom memory (from/to file or single address), and you can set
+     the lock bits. Some of them offer extra functions as shown in
+     this (fixed pitch font) table:
+     
+                   Read, set/clear:
+                   Lock  RCEN  FSTRT  BODEN  BODLEVEL  CKSEL  SUT  EESAVE
+     AT90S1200
+     AT90S2313
+     AT90(L)S2323  YES         YES
+     AT90(L)S2333  YES                YES    YES       YES
+     AT90(L)S2343  YES   YES(*)
+     AT90S4414
+     AT90(L)S4433  YES                YES    YES       YES
+     AT90(L)S4434  YES         YES
+     AT90S8515
+     AT90(L)S8535  YES         YES
+     ATTiny22      YES   YES(**) 
+     ATmega103     YES                                        YES  YES
+     ATmega603     YES                                        YES  YES
+
+     (*)  The 2343 is still treated as if it has an RCEN-bit, which
+          may not be true for the series now being sold - the 02/2000
+          errata sheet for the Tiny22 says "If external oscillator is
+          required, use the 100% pin- and code-compatible
+          AT90S/LS2343 which has external clock option only."
+          It appears that the RCEN fuse proved recalcitrant in some
+          cases, and Atmel felt this to be the quick and safe
+          solution.
+     (**) The same errata sheet says that only the Tiny22L is now 
+          available, with the internal RC oscillator as the single 
+          clock option. However, I have several Tiny22s with a
+          switchable RCEN fuse, making them fully compatible with a
+          number of clock-switchable 2343s I have lying around.
+          Moreover, my Tiny22 (8PC) chips even have the same
+          signature bytes (device code) as my 2343s...
+          To make all versions as useful as possible, it was decided
+          to make sp12 version 0.8 treat all Tiny22s and 2343s as if
+          they are identical, and have a switchable RCEN fuse. It's
+          up to the user to determine or find out the use of of the
+          -R0/R1 option.
+
+     Note that on `YES' marked devices, you have access to the fuse
+     bits even if the device is locked. For instance, you can switch
+     the 2343 from internal to external clock oscillator and back
+     even if you can't read the program inside.
+
+     `stand alone' programming procedure:
+     The PC is switched on. Run SP12 -i to ensure that all Centronics
+     data bits are zero. Connect the programmer board to the Centronics
+     port. Use SP12 for whatever you wish to do, then switch off and
+     disconnect the programmer board.
+
+     The software is just as suitable for `in circuit' programming. In
+     that case, the target board must allow free access to MOSI (PB5),
+     MISO (PB6), SCK (PB7) and Reset. SCK must be terminated on the
+     target board using a 22pf capacitor and a 100 ohms resistor,
+     except when using the `dongle' mentioned above. On the reset
+     pin, a 10K resistor and a 100N (100 nano-farad) capacitor may
+     be used to make power-on reset more reliable. That combination
+     allows SP12 sufficient access to Reset. Check icp_intr.gif for
+     details. When using the `dongle', the minimum reset circuit is
+     10K between the uC's reset pin and Vcc.
+     
+     `In circuit' programming procedure: 
+     The PC is switched on. Run SP12 -i to ensure that all Centronics
+     data bits are zero. Power up the target board (to between 3 and 5
+     volt). Connect it to the PC. Use SP12 for whatever you wish to
+     do, then switch off and disconnect the target board.
+
+_SP12RC SETTINGS
+     You can set KANDA=1 (default is 0). SP12 1.0 is compatible with
+     three programming cables; the one as used with previous
+     versions - with or without Ken Huntington's `dongle' - and the
+     cable/dongles supplied with the Kanda STK200/300 starter kits.
+     The latter two are functionally equivalent. When `Kanda' is
+     set, the parallel port pin usage is then adapted to Kanda's,
+     which means that the port control option (see below) is of
+     limited use.
+     
+     You can set a log path/file, where SP12 will log its write and
+     lock operations. The default is "sp12log.txt" in the current 
+     directory. 
+
+     You can set LOGGING=1 (Default is 0.) When `logging' is set,
+     every write and lock operation will cause a single line to be
+     appended to the log.
+
+     You can also set QUERY=1 (Default is 0). SP12 normally checks
+     each location (or ATmega page) right after writing; if the
+     content doesn't match what was written, SP12 retries a couple
+     of times before giving up. This procedure achieves correct
+     programming when conditions or memory cells are marginal, and
+     also catches the large majority of hard errors. But defects and
+     averse conditions may sometimes cause the content of one
+     address to change, while another is being written to. You can
+     catch these (extremely rare) errors by setting both `logging'
+     and `query'. After writing a file content into the designated
+     memory area, the flash or eeprom will then be read back and
+     compared with the file, address by address. When all is well, a
+     checksum is calculated and added to the log; else "readback
+     ERROR" is reported. For instance:
+
+AT90S2313    -wpf   diz_2.hex        checksum cb46   Sat Sep 23 18:43:49 2000
+AT90S2313    -wef   diz_2.eep        checksum 0f37   Sat Sep 23 18:43:53 2000
+AT90S2313    -wea   00000052:0xaa    verified        Sat Sep 23 18:43:54 2000 
+AT90S2313    -wpa   00000006:0x5679  readback ERROR  Sat Sep 23 19:30:24 2000
+AT90S2313    -wpf   diz_2.hex        readback ERROR  Fri Sep 23 19:33:02 2000
+
+     NOTE: The overlay option modifies the `query' behaviour; see
+     below.
+     Lock operations are preceded by memory checksum calculations,
+     and results are logged like this:
+     
+AT90S1200(A) -L3    flash cb46       eeprom 11cf     Sat Sep 23 18:47:08 2000
+
+     When logging is set but query is not, the address by address 
+     comparison is not performed, and writes are logged like this:
+
+AT90S2313    -wpf   diz_2.hex        not queried     Fri Sep 29 14:42:21 2000
+AT90S2313    -wef   diz_2.eep        not queried     Fri Sep 29 14:42:22 2000
+
+ERROR CODES RETURNED ON PROGRAM EXIT
+     0 - accomplished writing/reading task - "life is wonderful :)"
+     1 - no device present - "nothing to do"
+     2 - bad command line options, corrupt _sp12rc, file not found,
+         unable to write to file - "don't know what to do"
+     3 - verification or blank check error - "device doesn't respond
+         as expected"
+
+OPTIONS
+     Options must be used in meaningful groups, but you may use more
+     than one group on a single command line. The command line is
+     processed from left to right, and it is up to you to put the groups
+     in a meaningful order (see EXAMPLES below). Within a group, the
+     order of the options is not significant.
+
+     -A   EESAVE fuse bit
+          The command -A0 programs the EESAVE fuse on an ATmega103
+          or 603, causing the eeprom NOT to be erased when a `chip
+          erase' is executed (by -E or -wpf). Command -A1 unprograms
+          the fuse.
+          This option can be used on its own or in combination with
+          option U, forming words like -A0U10 (see `examples' below).
+          NOTE: When a device is locked, this fuse bit can't be
+          programmed or unprogrammed.
+
+     -a   address(:data) next
+          To specify a single address to read from, or an address:data
+          combination for writing. Both address and data can be entered
+          in hexadecimal, decimal or octal format. For eeprom data
+          binary format is also allowed. So the addresses 0x1ff, 511 and
+          0777 are identical, as are the address:data combinations
+          0x3f:0xab, 0x3f:171, 63:171, 077:B10101011 and so on. 
+
+     -B   blank check
+          Checks both program and eeprom area's to see if every address
+          has been erased. Program addresses should contain 0xffff,
+          eeprom addresses 0xff. 
+          NOTE: using options -w, -p and -f together (to write a file
+          from disk to program area) cause an automatic erase, but no
+          blank check. So -wpf foo.hex is equivalent to -Ewpf foo.hex.
+          If you want a blank check to precede the actual programming,
+          use -Bwpf foo.hex.
+
+     -C   calculate checksum
+          Reads the internal (program or eeprom) buffer and calculates a
+          BSD-type 16-bit checksum. The buffer is an image of the
+          corresponding area in the device, including empty addresses,
+          but the content may be read from device or file. -Cp results
+          in a checksum of the device program area, while -Cpf foo.rom
+          gives you a checksum of the content of file foo.rom, as it
+          would look like when written to the device. So after writing
+          foo.rom to the device (-wpf foo.rom), -Cp and -Cpf foo.rom
+          should result in the same checksum. Using files in Intel HEX
+          format makes no difference to the checksum. If foo.rom is the
+          same program as foo.hex, then -Cpf foo.rom and -Cpf foo.hex
+          result in the same checksum.
+          During a device read, you will see a progress bar like this:
+          
+          oooooooooooooooooooooooo.......................................
+
+          NOTE:The combination -wpfC foo.hex writes foo.hex to the
+          device, then reads the program area back into the buffer and
+          calculates the checksum. So -wpfC foo.hex is equal to
+          -wpf foo.hex -Cp
+          NOTE:-Ce and -Cef apply to the eeprom buffer. Of course these
+          options make sense only if your program is not intended to
+          write to eeprom addresses. 
+          NOTE: The checksum value depends on what's in the buffer and
+          also on the total size of the buffer. So if you move a file
+          from an AT90S2313 to an AT90S8515, the checksum changes.
+          -i12 -Cpf foo.hex and -i15 -Cpf foo.hex show different
+          checksums for the same file, matching those calculated when
+          doing -Cp with a 1200 or an 8515 connected.
+          SPECIAL NOTE: When a device has been locked mode 3, and SP12
+          is used with the option -innn (no check of device code), the
+          program / eeprom area checksums will be invalid.
+          
+     -D   BODEN fuse bit
+          The command -D0 programs the BODEN fuse on an AT90S2333
+          or 4433, enabling brown-out detection. Command -D1
+          unprograms the fuse, switching brown-out detection off.
+          This option can be used on its own or in combination with
+          options K and V.
+          NOTE: This option must be the final one on your command
+          line. If options -K and/or -V are also used, you must 
+          combine them with -D to form a single command word. (See
+          `examples' below.)
+     
+     -E   chip erase
+          Executes the AVR command `chip erase', which erases both
+          program and eeprom area's. It is not possible to erase just
+          one of the area's, but when writing to the eeprom area each
+          address is automatically erased first. So you can write 0xff
+          to an address containing 0x00. (You can write only 0's to the
+          program area.)
+          NOTE: Using options -w, -p and -f together (to write a file
+          from disk to program area) cause an automatic erase, so -wpf
+          foo.hex is equivalent to -Ewpf foo.hex.
+
+     -e   eprom area
+          Targets the eeprom area when used in combination with -r, -w
+          or -C
+          
+     -F   Lock and fuse bits
+          Use in combination with -r to make the command -rF, for
+          reading the lock and fuse bits. Valid only if an AT90S2323,
+          2343, 4434 or 8535 is connected.
+
+     -f   filename next
+          The next argument on the command line must be a valid
+          filename, or drive:path\filename. 
+          Program files must be either in the Atmel `generic' format or
+          in Intel HEX format, both as provided by the Atmel assembler
+          (w)avrasm.exe version 1.03 or higher. SP12 recognizes the file
+          by content, so you don't need to use specific extensions; 
+          but .rom and .hex do seem logical.
+          The generic format contains only lines like 00000c:99e1 (both
+          address and data in hexadecimal notation without prefix; six
+          digits for the address, four for the data).
+          Eeprom files must be either in SP12 `native' format, or Intel
+          HEX format as provided by (w)avrasm.exe version 1.21 or
+          higher. To conform to SP12 format, the file must contain only
+          lines like 0x0d:0xcf (Address in hexadecimal, decimal or octal
+          notation, data in hexadecimal, decimal, octal or binary
+          notation, all with appropriate prefix. So the lines 0x0d:153,
+          13:0231 and 015:B10011001 have the same meaning.)
+
+     -H   Hex dump with ascii translation modifier for the -r (read)
+          option, see below.
+
+     -I   Intel Hex modifier for the -r (read) option, see below.
+
+ -i<nnn>  init
+          First initializes communication with the Centronics parallel
+          port and some timing constants. SP12 looks for the runtime
+          configuration file _sp12rc, in the directory as defined by
+          the environment variable SP12, or in the current directory
+          if this variable is not set. If _sp12rc is not found, a new
+          one is created. Depending on your computer it may take half
+          a minute or longer to calibrate the timing loop.
+          _sp12rc is in plain language and may be edited (with care),
+          for instance to make SP12 use a different parallel port
+          (read _sp12rc for details). 
+          Next the device code of your device (contained in the
+          signature bytes) will be read to determine which member of
+          the AVR family has been connected. This enables SP12 to use
+          the correct programming command subset and to know the size
+          of the flash and eeprom memory. When a device has been
+          locked mode 3, the device code (signature bits) will be
+          unreadable. To regain access, you must put the correct number
+          behind the -i, thus forcing SP12 to assume that a certain
+          device is connected. Here is a table of supported uCs and init
+          numbers:
+                          Force recognition 
+                          with:
+             AT90S1200           -i12
+             AT90S2313           -i13
+             AT90S2323           -i23
+             AT90S2333           -i233
+             AT90S2343           -i43
+             AT90S4414           -i14
+             AT90S4433           -i433
+             AT90S4434           -i34
+             AT90S8515           -i15
+             AT90S8535           -i35
+             ATTiny22            -i22
+             ATmega103           -i103
+             ATmega603           -i603
+
+          -i0, -i or no use of this option (when there are others on
+          the command line) results in automatic init and device check.
+          NOTE: option -iNNN must be the first on the command line.
+          NOTE: init is the only valid option if no device is connected,
+          though you might for instance check a file checksum using 
+          -i15 -Cpf foo.hex, if foo.hex is intended for the 8515.
+          
+ -K[nnn]  CKSEL fuse bits
+          The command -Knnn programs the CKSEL fuses on an AT90S2333
+          or 4433, thus enabling various reset delays as detailed in
+          the datasheet (page 20, table 5, 04/1999). This option can
+          be used on its own or in combination with options D and V.
+          NOTE: This option must be the final one on your command
+          line. If options -D and/or -V are also used, you must 
+          combine them with -K to form a single command word. (See
+          `examples' below.)
+
+     -L   lock modes
+          Mode 2 (-L2): further writing to both program and eeprom
+          area's is disabled.
+          Mode 3 (-L3): as mode 2, but read (verify) is also disabled.
+          The lock bits can be reset only by erasing the device.
+          NOTE: when a device has been locked mode 3, the device code
+          (signature bits) will be unreadable, making sp12 refuse to
+          do anything whatsoever with the device. If you need to
+          regain access, You will have to erase the device using a
+          command like -innn -EB
+          The use of option -innn bypasses the device code check, see
+          above. For example, -i12 makes sp12 assume an AT90S1200 is
+          connected. Command -EB erases the device and performs a blank
+          check.
+          
+ -M[n.n]  uC clock frequency
+          n.n is the uCs clock speed in MHz, not lower than 0.1. 
+          _sp12rc contains autocalibrated timing data (delay caused
+          by outportb(), loop count/s), from which an Sck frequency is
+          calculated, fitting the uC's clock speed as indicated by 
+          -Mn.n. You can safely set -Mn.n lower than the default (also
+          in _sp12rc), but only if the command precedes all others
+          except -i<nn>. For instance:
+
+            sp12 -M4 -wpf foo.hex
+            sp12 -i103 -M4 -wpf foo.hex
+          
+          When this option is not on the command line, the default
+          is used. Unless you change it (in _sp12rc), the default
+          makes sp12 version 1.0 behave like previous versions, which
+          means that the Sck frequency and wave form will be suitable
+          for uCs running on an internal RC clock, at fairly low Vcc.
+          WARNING: When -Mn.n is set too high, the uC will misread
+          commands and fill its memory with garbage.
+          NOTE: In practice, the outportb() function needs a certain
+          amount of time to actually change a parallel port data bit.
+          Depending on the hardware, this is likely to limit the
+          shortest timing to about 1.3us for an Sck half cycle. Most
+          AVR uCs need the Sck low and high phases to be at least two
+          clock cycles long; the AT89S1200 is an exception, needing an
+          Sck high phase of at least four clock cycles.
+          So while SP12 works correctly with very fast uCs, the time
+          needed to execute a command line is not likely to decrease
+          for Mnn settings above 3MHz for the 1200, and 1.5MHz for
+          the other family members. SP12 reports the timing achieved.
+
+     -O   overlay
+          The commands -wpf and -wef cause SP12 to read files into
+          0xFFFF or 0xFF padded buffers, and to make sure that the
+          flash or eeprom area contains the buffer image after
+          programming is done. -wpf is automatically preceded by a
+          `chip erase', and -wef writes 0xFF into all addresses which
+          don't have their content specified by the file (addresses
+          which already contain 0xFF are skipped). This guarantees
+          that programming is actually possible (new uploads to
+          flash could easily conflict with `leftovers' from previous
+          work). It also results in equal checksums for uC content
+          and file.
+          However, You may sometimes want to add calibration
+          constants, configuration data and/or serial numbers to
+          what's already in flash or eeprom. To overlay files on
+          data already in the uC's memory, you'd do:
+
+            sp12 -Owpf foo.hex -Owef foo.eep
+
+          In combination with -wpf, the -O precludes chip erase. 
+          If there is a conflict, the flash overlay will stop with an
+          error report - it isn't possible to write a 1 over a 0 in an
+          AVR flash location. However, foo.eep is always written, even
+          if it (partially) replaces earlier data.
+          Both -Owpf and -Owef only upload the file (as opposed to
+          the buffer) and cause a query (performed when `logging' and
+          `query' are set in _sp12rc) to also be limited to the
+          file, or where the flash area is concerned, to addresses
+          which according to the file should contain something other
+          than 0xffff.
+          Checksums are always calculated for the entire area, as the
+          commands -Cp and -Ce refer to the entire uC areas. So
+          after an -Owpf or -Owef, the log will show a checksum
+          which only matches area content. The overlayed files each
+          have their own checksum.
+
+     -o   optimization
+          Default (option not on command line): the Bytewrite time
+          constant - which determines how much time a flash or eeprom
+          address gets to settle, after it has been written to - is
+          dynamically adjusted, with the value in _sp12rc as upper limit.
+          This makes sp12 1.0 program significantly faster version 0.8
+          and earlier when conditions allow, and should cause less
+          trouble at low Vcc. As older versions of the AT90S1200 were
+          found to react unreliably when a flash address is polled during
+          programming, default behaviour is to not optimize when a
+          1200(A) is detected, or when its recognition is forced using
+          option -i12.
+          Level 0 (-o0): No optimization for any uC.
+          Level 1 (-o1): forces optimization for all uCs, including the
+          1200(A).
+          NOTE: If used, this option must be the first option on the
+          command line, or the first after -i<nnn>
+          NOTE: Allow this version to make a new _sp12rc, because it
+          should have 12ms as default.
+
+ -P[nnn]  Port control
+          When used as the final option on the command line, this
+          option leaves the parallel port data pins in the state
+          determined by NNN, which can be a decimal or hexadecimal
+          number: For instance, -P124 and -P0x7C both leave the
+          port in 01111100 state. When used like this: 
+             
+             SP12 -P4 -wpf uC1.hex -P8 -wpf uC2.hex -P2
+
+          The first two -P's are limited to controlling pins 2-6
+          (those not used for the programming interface itself).
+          Kevin invented this usage for programming two AVR uCs
+          on a single board, using a single connector and a single
+          command. There is a 10ms delay after each -P, to give
+          analog switches on the target board some time to do their
+          job.
+          NOTE: You can't use Ken Huntington's `dongle' together
+          with option -P, since buffers inside it are powered as well
+          as high-Z/enabled using the data 2-6 pins. So only the exit
+          state of the parallel port can be set, as with the old -T
+          option (see below).
+          NOTE: it is possible to set different communication speeds
+          for each uC, using the -Mn.n command, but you have to put
+          the -P first on the command line:
+             
+             SP12 -P4 -M0.2 -wpf uC1.hex -P8 -M4 -wpf uC2.hex -P2
+
+          NOTE: -P has immediate control over data pins 2-6 only 
+          when it's the first option on the command line. In this
+          case:
+                  SP12 -iNNN -P4 -wpf ...
+
+          Pins 2-6 will all be high during init, which takes about a
+          quarter of a second, depending on settings in _sp12rc and
+          the possible need for resynchronization of the uC's
+          programming interface.
+          
+          NOTE: When sp12 is used with the Kanda STK200 cable/dongle,
+          a -P which is not the final option on the command line will
+          control only data bits 0, 1 and 6. Bits 2 and 3 have to be
+          used to high-Z/enable buffers inside the Kanda dongle; bits
+          4 and 7 are programming lines, and bit 7 handles reset. 
+
+     -p   program area
+          Targets the program area when used in combination with -r, -w
+          or -C
+          NOTE: It is possible to write to a single address, by using
+          the command -wpa address:data. In this case the device will
+          *not* be automatically erased first. So unless the address was
+          empty (0xffff), data are unlikely to be written correctly, as
+          you can write only 0's to the program area.
+          
+     -R   RCEN fuse bit
+          The command -R0 programs the RCEN bit on an AT90S2343, thus
+          enabling the internal RC clock oscillator. Command -R1
+          unprograms the bit, switching the internal clock off.
+          While RCEN is available on other AT90S uCs, it can only be
+          accessed by a serial programmer (like SP12) on the 2343.
+          
+     -r   read
+          To read from either program or eeprom area, a single address
+          (-rpa address, or -rea address) or the whole area. In the
+          latter case output can be directed to a file using the -f
+          option: -rpf foo.rom reads the program area and writes an
+          image into foo.rom. Use of the `I' modifier (-rpfI foo.hex)
+          changes the format from `native' avrasm to Intel Hex, while 
+          use of `H' (-rpH to screen or -rpfH foo.dmp to file)
+          results in a hex dump with ascii translation, ending with 
+          a checksum:
+
+            000078  95 08 24 ee 24 ff 27 cc 77 d7   ..$.$.'.w.......
+            000080  bf 02 2f 4d 70 47 30 45 f0 10   ../MpG0E..=...h.
+            000088  e0 00 16 e0 f0 89 16 f0 f0 79   .........y...i..
+            000090  f4 18 16 fc f4 08 c0 04 14 fe   ...........0... 
+            Checksum: cb46
+
+          The above is just a sample of (shortened) lines taken from
+          actual output. 
+          During a read, you will see a progress bar like this:
+          
+          oooooooooooooooooooooooo.......................................
+
+          NOTE: 16-bit word addresses are used when displaying the
+          program space, and words are shown hi byte first.
+          By default, data read from the eeprom area is presented in
+          this format:
+
+               Address:  Data in hex,  dec, oct,  bin
+                  0000:          0xc0  192  0300  11000000
+                  0x01:          0x99  153  0231  10011001
+          
+          Or in this format when a single address is read to the screen
+          (stdout):
+
+               The byte 0x99 (153, 0231, B10011001) was read from 
+               eeprom address 0x0001
+
+          But you can also use the commands -reH, -refH or -refI
+          with appropriate effect. Byte addressing is used for the
+          hex dump display.
+             
+     -S   FSTRT fuse bit
+          The command -S0 programs the FSTRT bit on the AT90S4434 and
+          8535, thus selecting the fast start-up time. Command -S1
+          unprograms the bit, selecting the default (long) start-up
+          time.
+
+     -T   This option was retained to remain compatible with older
+          versions, but option -P offers much more control over the
+          parallel port.
+          By default, SP12 will leave the Centronics parallel port
+          databits all zero on exit. Command -T1 leaves the reset 
+          pin high, so a connected device will start running immediately
+          after SP12 has finished, assuming it uses an external power
+          source. Command -T2 also leaves the `powerbits' (2-6, as 
+          shown by progrmmr.gif) high, to run a device without external 
+          power.
+
+  -U[nn]  SUT fuse bits
+          The command -U[nn] programs the SUT fuses on an ATmega103
+          or 603, thus enabling various reset delays as detailed in
+          the datasheet (page 23/24, tables 5 and 6, 11/1999). 
+          This option can be used on its own or in combination with
+          option A, forming words like -A0U10 (see `examples' below).
+
+     -V   BODLEVEL fuse bit
+          The command -V0 programs the BODLEVEL fuse on an AT90S2333
+          or 4433, setting the brown-out detection level to 4.0V. 
+          Command -V1 unprograms the fuse, setting the lever to 2.7V.
+          This option can be used on its own or in combination with
+          options K and D.
+          NOTE: This option must be the final one on your command
+          line. If options -K and/or -D are also used, you must 
+          combine them with -V to form a single command word. (See
+          `examples' below.)
+
+     -w   write 
+          To write to either program or eeprom area, a single address
+          (-wpa address:data, or -wea address:data) or the whole area.
+          In the latter case, input has to be taken from a file, so the
+          -f option is mandatory: -wpf foo.hex reads foo.hex and writes
+          to the program area; the device is automatically erased
+          first, unless the overlay option is used (as in -Owpf).
+          -wef foo.eep reads foo.eep and writes to the eeprom area;
+          there is *no* preceding erase, but SP12 will ensure that
+          all locations which are not specifically addressed by the
+          file contain 0xff - unless the overlay option is used.
+          During a write, you will see a progress bar like this:
+          
+          oooooooooooooooooooooooo.......................................
+
+          NOTE: All writes are automatically verified; SP12 immediately
+          reads back from the current address and compares the response 
+          with the data that was written. If the response is not
+          correct, SP12 tries to write to the same address two more
+          times before coming back with "ERROR: Verify has failed."
+          
+EXAMPLES
+     A command like this is suitable for rapidly writing a program and 
+     some data into a series of devices:
+          SP12 -wpfC prog.hex -wefC data.eep -L2 
+     This erases the device (this function is automatically included
+     when you use the -wpf group). Then prog.hex is written into the
+     program area, and data.eep into the eeprom area. Checksums are
+     provided for both. Finally the device is locked mode 2
+     (write-protected).
+
+     Within a group, the order of options is not significant, so the
+     above is equivalent to:
+          SP12 -fwCp prog.hex -Cfew data.eep -L2
+
+     However, the order of arguments on the command line *is*
+     significant. The following is wrong:
+          SP12 -wefC data.eep -wpfC prog.hex -L2 
+     because it writes data.eep to the eeprom area, then erases it
+     (erase being automatically included with the -wpf group), writes
+     prog.hex to the program area and write-protects the device, so you
+     would have to erase the device again to correct this mistake.
+
+     This command outputs checksums for both area's:
+          SP12 -Cp -Ce
+     SPECIAL NOTE: When a device has been locked mode 3, and sp12
+     is used with the option -innn on the command line (no check of
+     device code), the program / eeprom area checksums will be
+     invalid. 
+
+     While this one outputs checksums for both files, equal to what the
+     checksums would be if they are read back from the respective
+     area's:
+          SP12 -Cpf prog.hex -Cef data.eep
+     NOTE: The checksum value depends on what's in the buffer and
+     also on the total size of the buffer. So if you move a file
+     from an AT90S2313 to an AT90S8515, the checksum changes.
+
+     This command reads the program area and ouputs to the screen
+     (stdout):
+          SP12 -rp
+
+     While this one reads both area's into files:
+          SP12 -rpf prog.out -ref eeprom.out
+
+     This command erases the device and does a blank check:
+          SP12 -EB
+
+     This one does only a blank check:
+          SP12 -B
+
+     And this one locks the device against both writing and reading:
+          SP12 -L3
+     NOTE: when a device has been locked mode 3, the device code
+     (signature bits) will be unreadable, making sp12 refuse to
+     do anything whatsoever with the device. If you need to
+     regain access, You will have to erase the device using a
+     command like -i12 -E
+     The use of option -innn bypasses the device code check, see
+     above. For example, -i12 makes sp12 assume an AT90S1200 is
+     connected. Option -E erases the device.
+
+     When an ATmega103 or 603 is connected, the command
+         SP12 -rF
+     Will result in something like:
+
+         The following information was read from the
+         lock and fuse bits:
+            Start-up time code selected is 3 (16K WDT cycles)
+            EEPROM is NOT preserved thru chip erase
+            Device is not protected
+
+     When an AT90S2333 or 4433 is connected, the command
+         SP12 -rF
+     Will result in something like:
+     
+        The following information was read from the
+        lock and fuse bits:
+           Brown-out detection enabled.
+           Brown-out trigger set at 4.0V.
+           CKSEL = 100 (datasheet page 20, table 5)
+           Device is not protected
+        Writing 0 to all Centronics data bits.
+     
+     But when an AT90S2343 is connected, you might see
+     
+         The following information was read from the
+         lock and fuse bits:
+            Internal RC clock enabled.
+            Device is write-protected.
+            
+     And when an AT90S4434 or 8535 is connected, the report might be:
+
+         The following information was read from the
+         lock and fuse bits:
+            Short start-up time selected.
+            Device is write-protected.    
+
+     The command:
+         SP12 -A0U10   
+     Will cause the eeprom NOT to be erased when a `chip erase' is
+     executed (by -E or -wpf). The reset delay is set at 4K WDT
+     cycles. SP12 will report:
+     
+         The following information was read back from
+         the fuse bits:
+            Start-up time code selected is 2 (4K WDT cycles)
+            EEPROM is preserved thru chip erase
+
+     The command:
+         SP12 -D0V0K100
+     Will switch on the brown-out detection of an AT90S2333 or 4433,
+     set the detection level to 4.0V and provides a start-up delay
+     of 16K CK (datasheet 04/1999, page 20, table 5). SP12 will
+     report:
+
+            Brown-out detection enabled.
+            Brown-out trigger set at 4.0V.
+            CKSEL = 100 (datasheet page 20, table 5)
+         (Re)enabling brown-out detection usually causes the
+         AT90(L)S2333/4433 to hang, so there is nothing further
+         to do for sp12. Before programming can continue, power
+         to the 2333/4433 must be switched off and back on again.
+         Writing 0 to all Centronics data bits.
+     
+     Atmel had this to say about the `hangup' mentioned above:
+     
+     "This is a known problem with the current revision of the 
+      AT90S4433. There is no other workaround than to program the
+      BODEN bit after you have programmed the flash and the EEPROM."
+      (Communication via Mark Korsloot of Alcom, the Dutch
+      distributor of Atmel products, on 27 Apr 2000.)
+
+     When this version of sp12 was prepared, the AT90(L)S2333 was
+     not available. (Re)enabling BOD may or may not cause this uC to
+     hang, but it seems best to make fuse programming the final
+     word on your command line. So if you want to write to eeprom
+     and flash, lock the device and program the fuses in one go,
+     this is the correct order of the command words:
+
+         SP12 -wpf prog.hex -wef data.epr -L3 -D0V0K100
+
+     The flash must be written to first, because that command first 
+     erases the device. The fuses can be programmed after locking
+     the device, because in serial programming mode, you have access
+     to the fuse bits even when a device is locked mode 3.
+
+     Using one of the fuse programming options on its own is of
+     course possible. The command:
+         SP12 -V1
+     Sets the brown-out detection level of an AT90S2333 or 4433 to
+     2.7V.
+  
+     The command:
+         SP12 -R0
+     Will program the RCEN fuse bit on an AT90S2343, enabling the
+     internal RC clock oscillator.
+     On an AT90S4434 or 8535, the command:
+         SP12 -S0
+     programs the FSTRT fuse bit, to select the short start-up time. 
+     
+     The command:
+         SP12 -M4 -wpf foo.hex
+     Will attempt to set communication timing to match a device
+     clock speed of 4MHz. Hardware will usually limit the achievable
+     com speed, so while SP12 works correctly with very fast uCs, the
+     time needed to execute a command line is not likely to decrease
+     for Mnn settings above 1.5MHz. SP12 will report the speed
+     actually achieved. For instance:
+        
+         Sck timing set for 1.5MHz or higher.
+
+     The command:
+         SP12 -Owpf foo.hex -Owef foo.eep
+     Will NOT erase the device before writing in the new data. 
+     The files foo.hex and foo.eep are added to what is already in the
+     flash and eeprom area's. If there is a conflict, the flash
+     overlay will stop with an error report - it isn't possible to
+     write a 1 over a 0 in an AVR flash location. However, foo.eep is
+     always written, even if it (partially) replaces earlier data.
+
+     With suitable hardware, this command:
+         SP12 -P4 -wpf uC1.hex -P8 -wpf uC2.hex -P2
+     will program two uCs on a single target board, using a single
+     command line. The first -P would make parallel port data bit 3
+     high, making a set of analog switches route the programming lines
+     to the first uC. The second -P disconnects the first and connects
+     the second uC. Finally, the third -P leaves reset high when SP12
+     exits, allowing the new software to run. There is a 10ms delay
+     after each -P, to give analog switches on the target board some
+     time to do their job.
+
+     The command:
+         SP12 -rpfH foo.dmp
+     Reads the program area and writes a `hex dump with ascii
+     translation' into the file foo.dmp. If you type just -rpH, the
+     output is directed to the screen (stdout). You can dump the 
+     eeprom area using -refH.
+
+     The command:
+         SP12 -rpfI foo.hex
+     Reads the program area and writes it into the Intel HEX file
+     foo.hex. -rpI (without the f) is not a valid command. You can
+     dump the eeprom area using -refI.
+
+     To force byteWrite optimization for a 1200:
+        sp12 -o1 -wpfC foo.hex -Cpf foo.hex
+     Or:
+        sp12 -i12 -o1 -wpfC foo.hex -Cpf foo.hex
+     Compare the two checksums to make sure that the upload was
+     correct.
+     To force a fixed byteWrite equal to the value in _sp12rc
+     (behaviour equal to previous versions):
+        sp12 -o0 -wpf foo.hex
+
+FILES
+     sp12.exe        The executable.
+     sp12.txt        This file
+     changes.txt     Describes the changes between versions.
+     _sp12rc         The runtime configuration file
+     licence.txt     The GNU general public licence states the terms and
+                     conditions for copying, distribution and modification
+                     of this software
+     dongle.txt      Describes Ken Huntington's `dongle'.
+     progrmmr.gif    Shows the layout and diagram of the programmer board
+                     Steve is using.
+     icp_intr.gif    Shows the connections between the Centronics parallel
+                     port and a target board which uses external power,
+                     and has an sp12-compatible time constant for providing
+                     power-on reset.
+     dongle.gif      `Dongle' designed by Ken Huntington. Helps when
+                     the parallel port signal is marginal. Avoids
+                     the need for Sck termination as shown in the
+                     above two .gifs. Makes the cable high-Z except
+                     when sp12 is active. Perfectly transparent to
+                     the software.
+     SOURCE          This directory contains the source files and a
+                     makefile for use with gcc or djgpp, see below.
+     CSDPMI          This directory contains cwsdpmi. Read the
+                     paragraph `installation' for details.
+
+ACKNOWLEDGEMENTS
+     SP12 binaries intended for Linux are compiled with gcc 2.7.2.1.
+     The 32-bit Dos protected mode executable found in this version of
+     SP12 was compiled with gcc 2.8.1, as found in the DJGPP packages. 
+     You can obtain a copy of this excellent compiler from any
+     SimTel.NET mirror in the pub/simtelnet/gnu/djgpp/ subdirectory, or
+     from one of the CCT mirrors, world-wide. For instance:
+     ftp://ftp.euro.net/d5/simtelnet/gnu/djgpp/ (in The Netherlands).
+     
+     This product includes software developed by the University of
+     California, Berkeley and its contributors.
+
+     The authors would like to thank Chris Jackson for pointing out
+     the timing problems version 0.5 has on very fast machines, and 
+     for testing this version on those same machines.
+
+     Kevin Towers improved the code for reading Intel HEX files, to be
+     compatible with flash data as generated by the IAR C compiler.
+     He contributed code to support the ATmega page mode, and conceived 
+     the method for programming multiple uCs on a single target, using 
+     a single command line. 
+     He also noted further timing problems on a fast Celeron with
+     version 0.6; these are solved by the more accurate and faster
+     autocalibration routine in version 0.7 and higher.  
+
+     Others who have contributed bug reports and/or suggested 
+     improvements:
+                       Arian van Dorsten
+                       Robert Hyde
+                       Zoran Kostic
+                       Ludger Manten
+                       Walter Waldner
+     
+BUGS & BOTHER
+     Please report them to the authors.
+     
+     SP12 is known to run in MS-DOS, in a Windows 3.X Dosbox and in 
+     a Windows 9X Dosbox, on machines ranging from a slow 386 to a
+     450MHz Pentium-II. Windows NT does not provide the access to the
+     parallel port required by SP12.
+     
+     As reported by Chris Jackson:
+     "One of the machines that I tried it on had a Parallel Port
+     PCMCIA adapter installed. Unless the machine was powered up with
+     this device fully disconnected, the driver for it was loaded by
+     Windows. This meant that whenever SP12 set the port lines high,
+     the driver would kick in and set them back low again. Depending on
+     the speed of the driver's response, the programmer would sometimes
+     work, and sometimes not - which caused a bit of confusion at first."
+
+AUTHORS
+     Software: Steven Bolt (sbolt@...)
+               Kevin Towers (ktowers@...)
+     Hardware: Ken Huntington (kenh@...)
