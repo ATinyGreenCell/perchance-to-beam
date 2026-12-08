@@ -108,8 +108,10 @@ export const PARTS = {
          + 'detector itself would have let go. Pick a push-pull output (MCP112, '
          + 'TC54VC, TPS3839): an open-drain part needs a pull-up resistor, and '
          + 'that resistor bleeds the cap the whole time it charges.',
-    // Trip voltages for the 1381 suffixes are the ones BEAM builders quoted
-    // on the lists (C 2.0, E 2.2, G 2.4, J 2.7, L 3.0 V).
+    // Trip voltages for the 1381 suffixes are the listed values from the BEAM
+    // Reference Library's rank table (C 2.0, E 2.2, G 2.4, J 2.7, L 3.0 V). A
+    // real part trips anywhere from its listed value to 0.2 V above it (0.3 V
+    // from J up); the Studio uses the listed value.
     variants: {
       '1381C (2.0 V)':      { vtrip: 2.0, vhyst: 0.08, vpor: 0.85 },
       '1381E (2.2 V)':      { vtrip: 2.2, vhyst: 0.09, vpor: 0.85 },

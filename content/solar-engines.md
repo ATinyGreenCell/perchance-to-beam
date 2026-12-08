@@ -54,9 +54,15 @@ The grown-up version replaces the FLED with a **voltage detector**: a three-pin
 IC that watches its own supply and flips its output when the supply crosses a
 set threshold. The community standard was the Panasonic **MN1381**, and the part
 number became the name of the circuit — people still say "a 1381 solar engine"
-the way they say "a 555 timer". The suffix letter was the trip voltage: builders
-on the lists quoted the 1381C at 2.0 V, the E at 2.2 V, the G at 2.4 V, the J at
-2.7 V and the L at 3.0 V.
+the way they say "a 555 timer". The suffix letter, its "rank", set the trip
+voltage. The [BEAM Reference Library's parts
+page](../../archive/view.html?u=http%3A%2F%2Flibrary.solarbotics.net%2Fpieces%2Fparts_elect_ic.html),
+by Eric Seale and Wilf Rigter, lists the 1381C at 2.0 V, the E at 2.2 V, the G at
+2.4 V, the J at 2.7 V and the L at 3.0 V, and adds that each part trips anywhere
+from its listed value to 0.2 V above it (0.3 V from the J up). So "a 1381C will
+trigger between 2.0 and 2.2V", and Solarbotics' [Miller engine
+instructions](../../archive/view.html?u=http%3A%2F%2Fbeamlinks.solarbotics.net%2Falt-beam2%2F08362.html)
+call it a 2.2 V trigger. The Studio uses the listed values.
 
 <figure>
 <svg viewBox="0 0 560 236" role="img" aria-label="Solar cell and storage capacitor across the rail. A three pin voltage detector drives the base of NPN transistor Q1. The motor runs from the positive rail to Q1's collector, with a flyback diode across it. R1 runs from Q1's collector to the base of PNP transistor Q2, whose emitter is on the positive rail and whose collector feeds Q1's base: the latch." style="width:100%;height:auto">

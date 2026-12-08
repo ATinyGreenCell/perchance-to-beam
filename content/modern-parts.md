@@ -21,7 +21,10 @@ grain of rice. The circuits did not get better; the packages did.
 
 The **Panasonic MN1381** is the part the classic solar engine is named after and
 it has not been made for years. Its suffix letter was its trip voltage — C 2.0 V,
-E 2.2 V, G 2.4 V, J 2.7 V, L 3.0 V — so choose a replacement by voltage. Any
+E 2.2 V, G 2.4 V, J 2.7 V, L 3.0 V — though the [BEAM Reference Library's
+table](../../archive/view.html?u=http%3A%2F%2Flibrary.solarbotics.net%2Fpieces%2Fparts_elect_ic.html)
+adds that each part tripped anywhere from that value to 0.2 V above it (0.3 V from
+the J up), so a 1381C fires at 2.0–2.2 V. Choose a replacement by voltage. Any
 three-pin voltage detector does the job, but on a solar engine two more numbers
 matter: the output type and the supply current.
 
