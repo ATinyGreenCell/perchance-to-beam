@@ -102,31 +102,52 @@ export const PARTS = {
     name: 'Voltage trigger (1381)', category: 'trigger', icon: 'trig',
     blurb: 'Watches the storage cap and says "now". The original Panasonic '
          + 'MN1381 is long gone from catalogues, but the function is everywhere: '
-         + 'any 3-pin voltage detector / reset IC does the same job. Its output '
-         + 'collapses below about 0.9 V of supply, which is exactly why a 1381 '
-         + 'solar engine empties the cap instead of chattering.',
+         + 'any 3-pin voltage detector / reset IC does the same job. In a solar '
+         + 'engine it only has to start the dump: the transistor latch around it '
+         + 'holds the motor on until the cap is nearly empty, long after the '
+         + 'detector itself would have let go. Pick a push-pull output (MCP112, '
+         + 'TC54VC, TPS3839): an open-drain part needs a pull-up resistor, and '
+         + 'that resistor bleeds the cap the whole time it charges.',
+    // Trip voltages for the 1381 suffixes are the ones BEAM builders quoted
+    // on the lists (C 2.0, E 2.2, G 2.4, J 2.7, L 3.0 V).
     variants: {
+      '1381C (2.0 V)':      { vtrip: 2.0, vhyst: 0.08, vpor: 0.85 },
+      '1381E (2.2 V)':      { vtrip: 2.2, vhyst: 0.09, vpor: 0.85 },
+      '1381G (2.4 V)':      { vtrip: 2.4, vhyst: 0.09, vpor: 0.85 },
+      '1381J (2.7 V)':      { vtrip: 2.7, vhyst: 0.10, vpor: 0.85 },
+      '1381L (3.0 V)':      { vtrip: 3.0, vhyst: 0.11, vpor: 0.90 },
+      'MCP112-270 (2.63 V)':{ vtrip: 2.63, vhyst: 0.08, vpor: 1.00, iq: 1e-6 },
+      'TC54VN2102 (2.1 V)': { vtrip: 2.1, vhyst: 0.10, vpor: 0.70, openDrain: true },
+      'STM1061N31 (3.1 V)': { vtrip: 3.1, vhyst: 0.04, vpor: 0.80, openDrain: true },
+      'TPS3839 (2.5 V)':    { vtrip: 2.5, vhyst: 0.06, vpor: 0.65, iq: 1.5e-7 },
+    },
+    // Names earlier versions of the Studio used, so an exported bench still
+    // loads with the trip voltage it was saved with.
+    legacy: {
       '1381C (2.5 V)':      { vtrip: 2.5, vhyst: 0.09, vpor: 0.85 },
       '1381E (2.8 V)':      { vtrip: 2.8, vhyst: 0.10, vpor: 0.85 },
       '1381J (3.3 V)':      { vtrip: 3.3, vhyst: 0.12, vpor: 0.90 },
-      'TC54VN2102 (2.1 V)': { vtrip: 2.1, vhyst: 0.10, vpor: 0.70, openDrain: true },
-      'MCP100-270 (2.7 V)': { vtrip: 2.7, vhyst: 0.05, vpor: 1.00 },
-      'STM1061N31 (3.1 V)': { vtrip: 3.1, vhyst: 0.04, vpor: 0.80, openDrain: true },
-      'TPS3839 (2.5 V)':    { vtrip: 2.5, vhyst: 0.06, vpor: 0.65, openDrain: true, iq: 1.5e-7 },
+      'MCP100-270 (2.7 V)': { vtrip: 2.7, vhyst: 0.05, vpor: 1.00, iq: 45e-6 },
     },
-    // vhyst is exposed on purpose: it is the single number that decides how
-    // deeply a solar engine dumps, and watching it change the behaviour is
-    // the fastest way to understand the circuit.
-    params: { variant: '1381C (2.5 V)', vhyst: null },
+    // vhyst is exposed so you can see how little it matters once a latch is
+    // wrapped around the detector -- and how much it matters without one.
+    params: { variant: '1381J (2.7 V)', vhyst: null },
     units: { vhyst: 'V' },
     tht: { pkg: 'TO-92', body: { w: 4.6, h: 3.6 }, pins: [P('out', -2.54, 2, 'OUT'), P('gnd', 0, 2, 'GND'), P('vdd', 2.54, 2, 'VDD')] },
     smd: { pkg: 'SOT-23-3', body: { w: 2.9, h: 1.3 }, pins: [P('out', -0.95, -1.1, 'OUT'), P('gnd', 0.95, -1.1, 'GND'), P('vdd', 0, 1.1, 'VDD')] },
-    mpn: { tht: 'MCP100-270DI/TO', smd: 'TC54VN2102ECB / STM1061N31 / TPS3839' },
-    subs: ['TC54VN series (Microchip)', 'MCP100/MCP101', 'STM1061', 'NCP302/303',
-           'TPS3839 (150 nA -- best modern choice)', 'MAX803/MAX809',
-           'A TL431 plus one transistor, if you like discrete'],
+    mpn: { tht: 'MCP112-270E/TO or TC54VC2702EZB', smd: 'MCP112T-270 / TC54VC2702ECB / TPS3839' },
+    subs: ['MCP112 (push-pull, about 1 uA) / MCP111 (open drain)', 'TC54VC (push-pull) / TC54VN (open drain), about 1 uA',
+           'TPS3839 (push-pull, 150 nA, SMD only)', 'STM1061', 'NCP302/303', 'MAX803/MAX809',
+           'Not the MCP100/MCP101: about 45 uA, more than many panels make in dim light',
+           'No chip at all: Ken Huntington\'s MicroPower SE uses an LED and two diodes'],
+    /** The figures behind a variant name, old names included; null if the
+     *  name is unknown. */
+    spec(name) {
+      const T = PARTS.trigger1381, own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+      return own(T.variants, name) ? T.variants[name] : own(T.legacy, name) ? T.legacy[name] : null;
+    },
     make(ctx, n, p) {
-      const v = Object.assign({}, PARTS.trigger1381.variants[p.variant] || {});
+      const v = Object.assign({}, PARTS.trigger1381.spec(p.variant) || {});
       if (p.vhyst != null && p.vhyst !== '' && Number.isFinite(+p.vhyst)) v.vhyst = +p.vhyst;
       return [new D.VoltageTrigger(ctx.name, n.vdd, n.out, n.gnd, v)];
     },

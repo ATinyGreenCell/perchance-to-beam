@@ -27,6 +27,7 @@ export class Circuit {
     this.elements = [];
     this.nodeNames = ['gnd'];
     this.nodeIndex = new Map([['gnd', 0]]);
+    this.internals = new Map();     // device -> its private nodes, by tag
     this.branches = [];             // extra unknowns (source/inductor currents)
     this.size = 0;
     this.t = 0;
@@ -62,6 +63,22 @@ export class Circuit {
       i = this.nodeNames.length;
       this.nodeNames.push(name);
       this.nodeIndex.set(name, i);
+    }
+    return i;
+  }
+  /** A node private to one device, such as the point behind a series
+      resistance. It is keyed by the device itself rather than by a name, so
+      two parts that share a name, or a net whose label happens to match,
+      can never be joined to it. Asking again, on a rebuild, returns the
+      same node. */
+  internalNode(owner, tag) {
+    let tags = this.internals.get(owner);
+    if (!tags) this.internals.set(owner, (tags = new Map()));
+    let i = tags.get(tag);
+    if (i === undefined) {
+      i = this.nodeNames.length;
+      this.nodeNames.push(`${owner.name ?? 'device'}#${tag}`);
+      tags.set(tag, i);
     }
     return i;
   }

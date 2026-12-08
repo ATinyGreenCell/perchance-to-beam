@@ -80,7 +80,11 @@ export function importSpice(text) {
         is: has('is') ? num('is') : 1e-14, bf: has('bf') ? num('bf') : 100,
         br: has('br') ? num('br') : 1, nf: has('nf') ? num('nf') : 1,
         nr: has('nr') ? num('nr') : 1, vaf: has('vaf') ? num('vaf') : 0,
-        rc: has('rc') ? num('rc') : 0, raw: params };
+        // SPICE reads ikf = 0 as "no knee", and so does the BJT device
+        ikf: has('ikf') ? num('ikf') : 0, ise: has('ise') ? num('ise') : 0,
+        ne: has('ne') ? num('ne') : 1.5,
+        rb: has('rb') ? num('rb') : 0, rc: has('rc') ? num('rc') : 0, raw: params };
+      for (const k of ['cje', 'cjc', 'tf']) if (has(k)) mo[k] = num(k);
       out.push(mo);
     } else if (kind === 'd') {
       out.push({ kind: 'diode', name, source: 'spice',

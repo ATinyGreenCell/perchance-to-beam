@@ -134,7 +134,7 @@ export class Diode extends Device {
   setup(c) {
     this.na = c.node(this.a); this.nk = c.node(this.k);
     // series resistance gets its own internal node so the exponential stays clean
-    this.ni = this.rs > 1e-4 ? c.node(`${this.name}#i`) : this.nk;
+    this.ni = this.rs > 1e-4 ? c.internalNode(this, 'i') : this.nk;
   }
   init() { this.vd = 0; this.i = 0; }
   syncLimits(c) { this.vd = c.v(this.na) - c.v(this.ni); }
@@ -156,68 +156,132 @@ export class Diode extends Device {
 }
 
 /* ----------------------------------------------------------------------- BJT */
+/* The 2N3904 and 2N3906 entries carry the DC parameters of the Fairchild model
+   cards that ship with LTspice, and the equations below are SPICE's
+   Gummel-Poon ones for those parameters. Left out: the temperature terms and
+   the finer charge-storage terms (junction-capacitance grading, Tr, Itf/Vtf/
+   Xtf), which matter at microseconds, not across a solar engine's dump.
+   Three of the numbers carry most of a solar engine's story:
+     ikf      the knee where gain starts to fall. Without it a 2N3906 keeps a
+              gain of 180 at 100 mA, where the datasheet only promises 30.
+     ise/ne   recombination in the base, which makes gain sag at microamps.
+     rb, rc   base and collector resistance; rc is most of Vce(sat) at motor
+              currents.
+   The other entries are older and simpler: no ikf, so their gain never falls. */
+const Q2N3904 = { type: 'npn', is: 6.734e-15, bf: 416.4, br: 0.7371, nf: 1.0, nr: 1.0, vaf: 74.03,
+  ise: 6.734e-15, ne: 1.259, ikf: 66.78e-3, rb: 10, rc: 1.0,
+  cje: 4.493e-12, cjc: 3.638e-12, tf: 301.2e-12 };
+const Q2N3906 = { type: 'pnp', is: 1.41e-15, bf: 180.7, br: 4.977, nf: 1.0, nr: 1.0, vaf: 18.7,
+  ikf: 80e-3, rb: 10, rc: 2.5,
+  cje: 8.063e-12, cjc: 9.728e-12, tf: 179.3e-12 };
 export const BJT_MODELS = {
-  '2N3904': { type: 'npn', is: 6.73e-15, bf: 300, br: 4,   nf: 1.0, nr: 1.0, vaf: 74,  rc: 1.0, cje: 4.5e-12, cjc: 3.6e-12, tf: 301e-12, note: 'classic BEAM NPN, TO-92' },
-  '2N3906': { type: 'pnp', is: 1.41e-14, bf: 250, br: 4,   nf: 1.0, nr: 1.0, vaf: 18.7,rc: 1.5, cje: 10e-12, cjc: 9.7e-12, tf: 180e-12, note: 'classic BEAM PNP, TO-92' },
+  '2N3904': { ...Q2N3904, note: 'classic BEAM NPN, TO-92' },
+  '2N3906': { ...Q2N3906, note: 'classic BEAM PNP, TO-92' },
   '2N2222': { type: 'npn', is: 3.0e-14,  bf: 220, br: 6,   nf: 1.0, nr: 1.0, vaf: 100, rc: 0.4, cje: 22e-12, cjc: 8e-12,  tf: 411e-12, note: 'tougher NPN, 800 mA' },
   '2N3055': { type: 'npn', is: 1.0e-12,  bf: 70,  br: 4,   nf: 1.0, nr: 1.0, vaf: 200, rc: 0.1, cje: 1.5e-9, cjc: 400e-12,tf: 20e-9,   note: 'power NPN' },
   'BC547':  { type: 'npn', is: 1.8e-14,  bf: 330, br: 5,   nf: 1.0, nr: 1.0, vaf: 63,  rc: 1.0, cje: 11e-12, cjc: 5e-12,  tf: 410e-12, note: 'European equivalent of 2N3904' },
   'BC557':  { type: 'pnp', is: 1.0e-14,  bf: 300, br: 5,   nf: 1.0, nr: 1.0, vaf: 50,  rc: 1.2, cje: 30e-12, cjc: 11e-12, tf: 500e-12, note: 'European equivalent of 2N3906' },
-  'MMBT3904':{type: 'npn', is: 6.73e-15, bf: 300, br: 4,   nf: 1.0, nr: 1.0, vaf: 74,  rc: 1.0, cje: 4.5e-12, cjc: 3.6e-12, tf: 301e-12, note: 'SOT-23 2N3904 -- the SMD BEAM workhorse' },
-  'MMBT3906':{type: 'pnp', is: 1.41e-14, bf: 250, br: 4,   nf: 1.0, nr: 1.0, vaf: 18.7,rc: 1.5, cje: 10e-12, cjc: 9.7e-12, tf: 180e-12, note: 'SOT-23 2N3906' },
+  'MMBT3904':{ ...Q2N3904, note: 'SOT-23 2N3904 -- the SMD BEAM workhorse' },
+  'MMBT3906':{ ...Q2N3906, note: 'SOT-23 2N3906' },
 };
+
+/** Fill in and repair a BJT's parameters, whatever their source -- built in,
+ *  imported from a SPICE card, or a tolerance corner. A zero or negative gain,
+ *  saturation current or emission coefficient divides by zero; a negative Ise,
+ *  resistance or capacitance makes the matrix unstable. Each falls back to
+ *  what a card that left it out would get, and 0 keeps its SPICE meaning for
+ *  vaf and ikf: no effect. The junction capacitances keep at least 0.1 pF,
+ *  because the solver needs some charge storage (see the stamp). */
+export function cleanBjtModel(m) {
+  const pos = (v, d) => (Number.isFinite(+v) && +v > 0 ? +v : d);
+  const nonneg = (v, d) => (v != null && Number.isFinite(+v) && +v >= 0 ? +v : d);
+  m.is = pos(m.is, 1e-14); m.bf = pos(m.bf, 100); m.br = pos(m.br, 1);
+  m.nf = pos(m.nf, 1); m.nr = pos(m.nr, 1); m.ne = pos(m.ne, 1.5);
+  m.vaf = pos(m.vaf, 0); m.ikf = pos(m.ikf, 0); m.ise = pos(m.ise, 0);
+  m.rb = pos(m.rb, 0); m.rc = pos(m.rc, 0);
+  m.cje = Math.max(nonneg(m.cje, 4e-12), 1e-13); m.cjc = Math.max(nonneg(m.cjc, 3e-12), 1e-13);
+  m.tf = nonneg(m.tf, 0); m.tr = nonneg(m.tr, 0);
+  return m;
+}
 
 export class BJT extends Device {
   constructor(name, c_, b_, e_, model = '2N3904', props = {}) {
     super(name, props);
     this.c_ = c_; this.b_ = b_; this.e_ = e_;
-    const m = typeof model === 'string' ? (BJT_MODELS[model] || BJT_MODELS['2N3904']) : model;
+    const m = (model && typeof model === 'object') ? model : (BJT_MODELS[model] || BJT_MODELS['2N3904']);
     this.modelName = typeof model === 'string' ? model : (m.name || 'custom');
-    this.m = Object.assign({}, m, props);
+    this.m = cleanBjtModel(Object.assign({}, m, props));
     this.p = this.m.type === 'pnp' ? -1 : 1;
   }
-  setup(ck) { this.nc = ck.node(this.c_); this.nb = ck.node(this.b_); this.ne = ck.node(this.e_); }
+  setup(ck) {
+    this.nc = ck.node(this.c_); this.nb = ck.node(this.b_); this.ne = ck.node(this.e_);
+    // Base and collector resistance get internal nodes, as the diode's Rs
+    // does, so the junction equations see the transistor inside them.
+    this.nbi = this.m.rb > 1e-4 ? ck.internalNode(this, 'b') : this.nb;
+    this.nci = this.m.rc > 1e-4 ? ck.internalNode(this, 'c') : this.nc;
+  }
   init() {
     this.vbe = 0; this.vbc = 0; this.ic = 0; this.ib = 0;
     this.qbePrev = 0; this.qbcPrev = 0;
   }
   syncLimits(ck) {
     const p = this.p;
-    this.vbe = p * (ck.v(this.nb) - ck.v(this.ne));
-    this.vbc = p * (ck.v(this.nb) - ck.v(this.nc));
+    this.vbe = p * (ck.v(this.nbi) - ck.v(this.ne));
+    this.vbc = p * (ck.v(this.nbi) - ck.v(this.nci));
   }
   stamp(ck) {
-    const m = this.m, p = this.p;
+    const m = this.m, p = this.p, nb = this.nbi, nc = this.nci, ne = this.ne;
     const vtf = m.nf * VT_300K, vtr = m.nr * VT_300K;
     const vcritF = vtf * Math.log(vtf / (Math.SQRT2 * m.is));
     const vcritR = vtr * Math.log(vtr / (Math.SQRT2 * m.is));
-    let vbe = p * (ck.v(this.nb) - ck.v(this.ne));
-    let vbc = p * (ck.v(this.nb) - ck.v(this.nc));
+    let vbe = p * (ck.v(nb) - ck.v(ne));
+    let vbc = p * (ck.v(nb) - ck.v(nc));
     vbe = ck.limit(vbe, this.vbe, vtf, vcritF);
     vbc = ck.limit(vbc, this.vbc, vtr, vcritR);
     this.vbe = vbe; this.vbc = vbc;
 
     const exf = limExp(vbe / vtf), exr = limExp(vbc / vtr);
     const If = m.is * (exf - 1), Ir = m.is * (exr - 1);
-    const Ibe = If / m.bf,  gbe = (m.is / (m.bf * vtf)) * exf + 1e-12;
-    const Ibc = Ir / m.br,  gbc = (m.is / (m.br * vtr)) * exr + 1e-12;
-    // Early effect: forward transport current rises with reverse base-collector bias
-    const vce = vbe - vbc;
-    const qb = m.vaf ? 1 / (1 - clamp(-vbc, -0.9 * m.vaf, 0.9 * m.vaf) / m.vaf) : 1;
-    const Ict = (If - Ir) * qb;
-    const gif = (m.is / vtf) * exf * qb + 1e-12;
-    const gir = (m.is / vtr) * exr * qb + 1e-12;
+    const dIf = (m.is / vtf) * exf, dIr = (m.is / vtr) * exr;
+    let Ibe = If / m.bf, gbe = dIf / m.bf + 1e-12;
+    if (m.ise > 0) {                   // recombination in the base: gain sags at microamps
+      const vte = m.ne * VT_300K, ex2 = limExp(vbe / vte);
+      Ibe += m.ise * (ex2 - 1); gbe += (m.ise / vte) * ex2;
+    }
+    const Ibc = Ir / m.br,  gbc = dIr / m.br + 1e-12;
+    // Early effect, as SPICE writes it (1/q1 = 1 - vbc/vaf): transport
+    // current rises in step with the collector-base reverse bias. The floor
+    // only matters if a card's vaf is smaller than a forward-biased vbc.
+    let fe = 1, dfe = 0;                                   // dfe = d fe / d vbc
+    if (m.vaf > 0) {
+      fe = 1 - vbc / m.vaf; dfe = -1 / m.vaf;
+      if (fe < 0.1) { fe = 0.1; dfe = 0; }
+    }
+    // High injection (Gummel-Poon's q2, with Ikr infinite): past ikf the
+    // transport current grows only as the square root, so gain falls.
+    let qh = 1, dqh = 0;                                   // dqh = d qh / d If
+    if (m.ikf > 0) {
+      const s = Math.sqrt(Math.max(1 + 4 * If / m.ikf, 1e-12));
+      qh = (1 + s) / 2; dqh = 1 / (m.ikf * s);
+    }
+    const Ict = (If - Ir) * fe / qh;
+    // Exact partial derivatives, so Newton converges quadratically: gif is
+    // dIct/dvbe and gir is -dIct/dvbc, matching the stamps below.
+    const gif = fe * dIf * (1 / qh - (If - Ir) * dqh / (qh * qh)) + 1e-12;
+    const gir = (fe * dIr - (If - Ir) * dfe) / qh + 1e-12;
 
     this.ic = p * (Ict - Ibc); this.ib = p * (Ibe + Ibc); this.ie = -(this.ic + this.ib);
-    this.vceOut = p * vce;
+    this.vceOut = ck.v(this.nc) - ck.v(this.ne);
 
-    ck.stampG(this.nb, this.ne, gbe);
-    ck.stampI(this.nb, this.ne, p * (Ibe - gbe * vbe));
-    ck.stampG(this.nb, this.nc, gbc);
-    ck.stampI(this.nb, this.nc, p * (Ibc - gbc * vbc));
-    ck.stampVCCS(this.nc, this.ne, this.nb, this.ne, gif);
-    ck.stampVCCS(this.nc, this.ne, this.nc, this.nb, gir);
-    ck.stampI(this.nc, this.ne, p * (Ict - gif * vbe + gir * vbc));
+    if (nb !== this.nb) ck.stampG(this.nb, nb, 1 / m.rb);
+    if (nc !== this.nc) ck.stampG(this.nc, nc, 1 / m.rc);
+    ck.stampG(nb, ne, gbe);
+    ck.stampI(nb, ne, p * (Ibe - gbe * vbe));
+    ck.stampG(nb, nc, gbc);
+    ck.stampI(nb, nc, p * (Ibc - gbc * vbc));
+    ck.stampVCCS(nc, ne, nb, ne, gif);
+    ck.stampVCCS(nc, ne, nc, nb, gir);
+    ck.stampI(nc, ne, p * (Ict - gif * vbe + gir * vbc));
 
     /* ---- charge storage ----
        Without these the collector node has no capacitance at all, which makes
@@ -230,21 +294,21 @@ export class BJT extends Device {
     // exponential, and a Newton iteration that overshoots vbe by a few
     // hundred mV would compute hundreds of nF of base capacitance and wreck
     // the Jacobian. Bound it at a value no real small-signal part exceeds.
-    const cje = m.cje ?? 4e-12;
-    const cbe = cje + Math.min((m.tf ?? 0) * gif, cje * 2000);
-    const cbc = (m.cjc ?? 3e-12) + (m.tr ?? 0) * gir;
-    const vbeT = ck.v(this.nb) - ck.v(this.ne);
-    const vbcT = ck.v(this.nb) - ck.v(this.nc);
+    const cje = m.cje;
+    const cbe = cje + Math.min(m.tf * gif, cje * 2000);
+    const cbc = m.cjc + m.tr * gir;
+    const vbeT = ck.v(nb) - ck.v(ne);
+    const vbcT = ck.v(nb) - ck.v(nc);
     const gbeC = cbe / ck.dt, gbcC = cbc / ck.dt;
-    ck.stampG(this.nb, this.ne, gbeC);
-    ck.stampI(this.nb, this.ne, -gbeC * this.qbePrev);
-    ck.stampG(this.nb, this.nc, gbcC);
-    ck.stampI(this.nb, this.nc, -gbcC * this.qbcPrev);
+    ck.stampG(nb, ne, gbeC);
+    ck.stampI(nb, ne, -gbeC * this.qbePrev);
+    ck.stampG(nb, nc, gbcC);
+    ck.stampI(nb, nc, -gbcC * this.qbcPrev);
     this._vbeT = vbeT; this._vbcT = vbcT;
   }
   commit(ck) {
-    this.qbePrev = ck.v(this.nb) - ck.v(this.ne);
-    this.qbcPrev = ck.v(this.nb) - ck.v(this.nc);
+    this.qbePrev = ck.v(this.nbi) - ck.v(this.ne);
+    this.qbcPrev = ck.v(this.nbi) - ck.v(this.nci);
   }
 }
 
@@ -382,10 +446,11 @@ export class SolarCell extends Device {
 /** Voltage detector: the 1381 and its modern descendants.
  *
  *  OUT goes HIGH once the sensed rail climbs past `vtrip`, and drops again
- *  when it falls below vtrip - vhyst. Crucially it also needs `vpor` volts to
- *  function at all -- below that the output collapses low. That single detail
- *  is what makes a real 1381 solar engine dump its capacitor almost empty
- *  instead of chattering inside a 100 mV hysteresis window. */
+ *  when it falls below vtrip - vhyst. It also needs `vpor` volts to function
+ *  at all -- below that the output collapses low. On its own a detector would
+ *  let a solar engine go again after its ~0.1 V of hysteresis; what makes a
+ *  1381 engine dump its capacitor almost empty is the transistor latch wired
+ *  around it, which holds the motor on after the detector resets. */
 export class VoltageTrigger extends Device {
   constructor(name, vdd, out, gnd, props = {}) {
     super(name, props);
@@ -522,7 +587,7 @@ export class FLED extends Device {
     this.ileak = props.ileak ?? 2e-7;
     this.phase = 0; this.on = false;
   }
-  setup(c) { this.na = c.node(this.a); this.nk = c.node(this.k); this.ni = c.node(`${this.name}#i`); }
+  setup(c) { this.na = c.node(this.a); this.nk = c.node(this.k); this.ni = c.internalNode(this, 'i'); }
   init() { this.phase = 0; this.on = false; this.vd = 0; }
   syncLimits(c) { this.vd = c.v(this.na) - c.v(this.ni); }
   stamp(c) {

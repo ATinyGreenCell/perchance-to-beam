@@ -515,9 +515,19 @@ function renderInspector() {
     }
 
     if (part.variants) {
-      sec.appendChild(row('variant', select(Object.keys(part.variants), inst.params.variant, v => {
+      // Say which detectors are open drain: in a solar engine they do nothing
+      // until a pull-up resistor is added. A name an older Studio saved stays
+      // in the list, so the bench shows what it is really simulating.
+      const opts = Object.keys(part.variants);
+      const labels = {};
+      for (const k of opts) if (part.variants[k].openDrain) labels[k] = `${k} · open drain, needs a pull-up`;
+      const cur = inst.params.variant;
+      if (cur != null && !opts.includes(cur) && part.legacy && Object.prototype.hasOwnProperty.call(part.legacy, cur)) {
+        opts.push(cur); labels[cur] = `${cur} · from an older Studio`;
+      }
+      sec.appendChild(row('variant', select(opts, cur, v => {
         inst.params.variant = v; recompile();
-      })));
+      }, labels)));
     }
     if (part.choices) {
       for (const [k, opts] of Object.entries(part.choices)) {
@@ -730,7 +740,8 @@ function cornerReport() {
         p.params.model = MODELS.sample(p.params.model, mode);
       }
       if (p.partId === 'trigger1381' && p.params) {
-        const v = PARTS.trigger1381.variants[p.params.variant] || {};
+        const v = PARTS.trigger1381.spec(p.params.variant);
+        if (!v) continue;                // unknown name: simulate it as saved
         const t = MODELS.detectorFromDatasheet({ vdet: v.vtrip, vhyst: v.vhyst, tolPct: 2.4 });
         const s = MODELS.sample(t, mode);
         p.params.vhyst = s.vhyst;

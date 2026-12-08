@@ -45,27 +45,27 @@ for (const id of PRESET_ORDER) {
     console.log(`       body moved ${(moved*1000).toFixed(1)} mm`);
     ok('the creature moved', moved>0.002, `${(moved*1000).toFixed(1)} mm`);
   }
-  // A solar engine has to actually CYCLE, not just charge up once.
+  // A solar engine has to actually CYCLE, not just charge up once: count
+  // dumps by the motor current (a FLED blinks whether or not it fires the
+  // engine), and check that each dump really drains the rail.
   if (/^se_|solaroller|symet/.test(id)) {
-    const trig = circuit.elements.find(e => e.constructor.name === 'VoltageTrigger');
-    const fled = circuit.elements.find(e => e.constructor.name === 'FLED');
-    const watcher = trig || fled;
-    let fires = 0, prev = false;
     const c2 = compile(loadPreset(id), { sim: { dtMax: 1e-3 } });
-    const w2 = c2.circuit.elements.find(e => e.constructor.name === (trig ? 'VoltageTrigger' : 'FLED'));
+    const mot = c2.circuit.elements.find(e => e.constructor.name === 'Motor');
     c2.circuit.dt = 1e-6;
-    let vmin = 1e9, vmax = -1e9;
+    let dumps = 0, on = false, offSince = 0, vStart = 0, swings = [];
     while (c2.circuit.t < 40) {
       c2.circuit.step();
-      const on = trig ? w2.state : w2.on;
-      if (on && !prev) fires++;
-      prev = on;
-      const v = c2.circuit.vn('V+');
-      if (v < vmin) vmin = v; if (v > vmax) vmax = v;
+      const i = Math.abs(mot.i), v = c2.circuit.vn('V+'), t = c2.circuit.t;
+      if (!on && i > 5e-3) { on = true; dumps++; vStart = v; offSince = null; }
+      else if (on && i < 1e-3) {
+        if (offSince === null) offSince = t;
+        else if (t - offSince > 0.05) { on = false; swings.push(vStart - v); }
+      } else if (on) offSince = null;
     }
-    console.log(`       engine fired ${fires}x in 40 s; rail swung ${vmin.toFixed(2)}..${vmax.toFixed(2)} V`);
-    ok('the engine cycles repeatedly', fires >= 3, `fires=${fires}`);
-    ok('the rail actually discharges each time', vmax - vmin > 0.3, `swing ${(vmax-vmin).toFixed(2)} V`);
+    const swing = swings.length ? swings.reduce((a, b) => a + b, 0) / swings.length : 0;
+    console.log(`       engine dumped ${dumps}x in 40 s; the rail fell ${swing.toFixed(2)} V per dump on average`);
+    ok('the engine cycles repeatedly', dumps >= 3, `dumps=${dumps}`);
+    ok('the rail actually discharges each time', swing > 0.3, `swing ${swing.toFixed(2)} V`);
   }
 }
 console.log(`\n${'='.repeat(58)}\n  ${pass} passed, ${fail} failed\n${'='.repeat(58)}`);

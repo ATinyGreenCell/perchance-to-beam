@@ -20,11 +20,12 @@ function buildPhotovore({ vcc = 3.0, crossed = true, startX = 0.25, startY = 0.4
   // every BEAM photovore schematic has a trimpot here. The load must put the
   // base at the transistor's knee (~0.65 V) at the ambient light level: too
   // small and the robot is blind, too large and both sides saturate and it
-  // drives straight. 1.5 mA/sun eyes into 10k lands it right.
+  // drives straight. 1.5 mA/sun eyes into 22k lands it right with the
+  // 2N3904's real gain (about 150 at a few milliamps, not a flat 300).
   const eyeL = c.add(new D.Phototransistor('EYE_L', 'vcc', 'bl', { iscale: 1.5e-3 }));
   const eyeR = c.add(new D.Phototransistor('EYE_R', 'vcc', 'br', { iscale: 1.5e-3 }));
-  c.add(new D.Resistor('RL', 'bl', 'gnd', 10000));
-  c.add(new D.Resistor('RR', 'br', 'gnd', 10000));
+  c.add(new D.Resistor('RL', 'bl', 'gnd', 22000));
+  c.add(new D.Resistor('RR', 'br', 'gnd', 22000));
 
   // low-side switches: motor from vcc to collector, emitter to ground
   const mLeft  = c.add(new D.Motor('M_L', 'vcc', 'cl', { rm: 9, ke: 0.0019, kt: 0.0019, gear: 1 }));
@@ -78,7 +79,9 @@ console.log('\n--- control: uncrossed eyes should NOT home in (photophobe)');
   const lamp = a.world.lamps[0];
   const d = (bd) => Math.hypot(lamp.x - bd.x, lamp.y - bd.y);
   const d0 = d(a.body);
-  a.c.run(5); b.c.run(5);
+  // 10 s: with a 2N3904's real gain at motor currents the creature turns
+  // toward the lamp quickly but drives forward slowly, as Bolt measured.
+  a.c.run(10); b.c.run(10);
   const da = d(a.body), db = d(b.body);
   console.log(`       crossed:   ${(d0*1000).toFixed(0)} -> ${(da*1000).toFixed(0)} mm`);
   console.log(`       uncrossed: ${(d0*1000).toFixed(0)} -> ${(db*1000).toFixed(0)} mm`);

@@ -30,6 +30,9 @@ near('2N3904 Is', q.is, 6.734e-15, 1e-6);
 near('2N3904 Bf', q.bf, 416.4, 1e-6);
 near('2N3904 Vaf', q.vaf, 74.03, 1e-6);
 near('2N3904 Br', q.br, 0.7371, 1e-6);
+near('2N3904 Ikf', q.ikf, 66.78e-3, 1e-6);
+near('2N3904 Ise', q.ise, 6.734e-15, 1e-6);
+near('2N3904 Rb', q.rb, 10, 1e-9);
 ok('2N3904 typed npn', q.type==='npn');
 const f = got.find(g=>g.name==='BSS138');
 near('BSS138 vto', f.vto, 1.3, 1e-9); near('BSS138 kp', f.kp, 0.22, 1e-9);
@@ -43,7 +46,22 @@ console.log('\n--- the imported card actually simulates');
   const t=c.add(new D.BJT('Q1','col','b','gnd',q));
   c.build(); c.dt=1e-7; c.run(1e-3);
   const beta=t.ic/t.ib;
-  ok('imported 2N3904 gain 150..450', beta>150&&beta<450, `= ${beta.toFixed(0)}`);
+  // About 1.4 mA flows here, where the card's Ise/Ne recombination term holds
+  // gain near 145 -- the datasheet promises at least 70 at 1 mA.
+  ok('imported 2N3904 gain 100..450', beta>100&&beta<450, `= ${beta.toFixed(0)}`);
+}
+
+console.log('\n--- the imported card loses gain at motor currents, as the datasheet says');
+{
+  // hFE is only guaranteed 30 at 100 mA; Ikf is what reproduces that fall.
+  const c=new Circuit();
+  c.add(new D.VSource('VCC','vcc','gnd',5));
+  c.add(new D.Resistor('RC','vcc','col',10));
+  c.add(new D.ISource('IB','gnd','b',1e-3));
+  const t=c.add(new D.BJT('Q1','col','b','gnd',q));
+  c.build(); c.dt=1e-7; c.run(1e-3);
+  const beta=t.ic/t.ib;
+  ok('imported 2N3904 gain at ~100 mA in 30..150', beta>30&&beta<150, `= ${beta.toFixed(0)} at ${(t.ic*1e3).toFixed(0)} mA`);
 }
 
 console.log('\n--- datasheet figures -> model -> measured behaviour');
@@ -131,6 +149,64 @@ console.log('\n--- tolerance corners change the answer (this is the point)');
   }
   const lo = gain(M.sample(m,'min')), ty = gain(M.sample(m,'typ')), hi = gain(M.sample(m,'max'));
   ok('weak < typical < strong', lo<ty && ty<hi, `${lo.toFixed(0)} < ${ty.toFixed(0)} < ${hi.toFixed(0)}`);
+}
+
+console.log('\n--- a transistor\'s private nodes stay private');
+{
+  // Two stages with different base drive. Each transistor's base and
+  // collector resistance hide a node of its own, which must not be shared
+  // with a part that happens to have the same name, or with a net whose label
+  // happens to match.
+  const stages = (names, label) => {
+    const c = new Circuit();
+    c.add(new D.VSource('VCC','vcc','gnd',5));
+    const qs = [];
+    for (let k = 0; k < 2; k++) {
+      c.add(new D.Resistor(`RB${k}`,'vcc',`b${k}`,100e3*(k+1)));
+      c.add(new D.Resistor(`RC${k}`,'vcc',`c${k}`,1000));
+      qs.push(c.add(new D.BJT(names[k],`c${k}`,`b${k}`,'gnd','2N3904')));
+    }
+    if (label) c.add(new D.Resistor('RX',label,'gnd',1));
+    c.build(); c.dt=1e-7; c.run(1e-3);
+    return qs.map(q => q.ic);
+  };
+  const a = stages(['Q1','Q2']), b = stages(['Q1','Q1']), l = stages(['Q1','Q2'],'Q1#b');
+  near('two parts both named Q1: first stage unchanged', b[0], a[0], 1e-6);
+  near('two parts both named Q1: second stage unchanged', b[1], a[1], 1e-6);
+  near('a net labelled "Q1#b" leaves Q1 alone', l[0], a[0], 1e-6);
+}
+
+console.log('\n--- a card with nonsense in it cannot poison the solver');
+{
+  const bad = M.importSpice('.model JUNK NPN(IS=0 BF=0 BR=-1 NE=0 ISE=-1f IKF=-5 VAF=-10 RB=-3 CJE=-1p)')[0];
+  const c=new Circuit();
+  c.add(new D.VSource('VCC','vcc','gnd',5));
+  c.add(new D.Resistor('RB','vcc','b',100e3));
+  c.add(new D.Resistor('RC','vcc','col',1000));
+  const t=c.add(new D.BJT('Q1','col','b','gnd',bad));
+  c.build(); c.dt=1e-7; c.run(1e-3);
+  ok('it still simulates, with no NaN', Number.isFinite(t.ic) && Number.isFinite(c.vn('col')), `ic = ${t.ic}`);
+  ok('zeros and negatives fall back to defaults',
+     t.m.is>0 && t.m.bf===100 && t.m.br===1 && t.m.ne===1.5 && t.m.ise===0 && t.m.ikf===0 &&
+     t.m.vaf===0 && t.m.rb===0 && t.m.cje>0, JSON.stringify({is:t.m.is,bf:t.m.bf,ne:t.m.ne,cje:t.m.cje}));
+  ok('a bare card gains no knee or resistance', (()=>{ const m=new D.BJT('Q','c','b','e',{type:'npn',is:1e-14,bf:200}).m;
+     return m.ikf===0 && m.rb===0 && m.rc===0 && m.vaf===0; })());
+}
+
+console.log('\n--- the Early effect is SPICE\'s');
+{
+  // At a fixed Vbe, SPICE's transport current scales with 1 - Vbc/Vaf. With
+  // Vaf = 20 V, going from Vce = 1 V to 10 V should raise Ic by
+  // (1 + 9.4/20) / (1 + 0.4/20) = 1.441. The Studio's old formula gave 1.85.
+  const ic = vce => {
+    const c=new Circuit();
+    c.add(new D.VSource('VB','b','gnd',0.6));
+    c.add(new D.VSource('VC','col','gnd',vce));
+    const t=c.add(new D.BJT('Q1','col','b','gnd',{type:'npn',is:1e-14,bf:100,vaf:20}));
+    c.build(); c.dt=1e-7; c.run(1e-4);
+    return t.ic;
+  };
+  near('Ic(10 V) / Ic(1 V)', ic(10)/ic(1), 1.47/1.02, 1e-3);
 }
 
 console.log(`\n${'='.repeat(56)}\n  ${pass} passed, ${fail} failed\n${'='.repeat(56)}`);

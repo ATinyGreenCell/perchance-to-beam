@@ -157,29 +157,36 @@ export const PRESETS = {
       family: 'Solar engine',
       blurb: 'The cheapest solar engine that works. A flashing LED is an LED '
            + 'with an oscillator chip inside: below about 2 V it is nearly an '
-           + 'open circuit, and above it the chip starts up and winks. That wink '
-           + 'is the trigger. Sunlight fills the capacitor, the FLED decides it '
-           + 'is time, the transistor pair dumps the lot into the motor.',
-      watch: ['V+', 'fled_k'],
+           + 'open circuit, and above it the chip starts up and winks. Here the '
+           + 'FLED hangs from the 2N3906\'s base, so a wink that pulls enough '
+           + 'current turns the 2N3906 on. That turns on the 2N3904, which pulls '
+           + 'the motor\'s low side to ground and puts the rail across R1 -- more '
+           + 'base current for the 2N3906. The pair has latched, and as Wilf '
+           + 'Rigter put it, both stay on until the capacitor is nearly empty, '
+           + 'whatever the FLED does next. On this bench it fires at about 2.3 V '
+           + 'and lets go at about 0.85 V.',
+      watch: ['V+', 'fled', 'motor'],
       tryThis: 'Drag the sun slider down. The engine does not stop -- it just '
-             + 'breathes more slowly. That is the whole idea of a solar engine: '
-             + 'it trades time for power.',
+           + 'breathes more slowly. That is the whole idea of a solar engine: it '
+           + 'trades time for power. Then make R1 10k: the 2N3904 gets a third '
+           + 'of the base current, and more of every dump reaches the motor.',
     });
     const sc = d._place('solarcell', 'SC1', 30, 30, { variant: 'SCC3733 (37x33 mm)', sun: 1 });
     const c1 = d._place('cap_store', 'C1', 30, 96, { c: 3300e-6 });
-    const fl = d._place('fled', 'FLED1', 96, 40, { vstart: 2.0 });
-    const r1 = d._place('resistor', 'R1', 96, 84, { r: 2200 });
-    const q1 = d._place('npn', 'Q1', 152, 60, { model: '2N3904' });
-    const q2 = d._place('pnp', 'Q2', 206, 40, { model: '2N3906' });
-    const m1 = d._place('motor', 'M1', 206, 104, { variant: 'Pager motor (vibe)' });
-    const d1 = d._place('diode_schottky', 'D1', 258, 104, { model: '1N5817' });
-    const g  = d._place('gnd', 'GND', 30, 132);
-    d._solder(30, 62, 'V+', [[sc, 'p'], [c1, 'p'], [fl, 'a'], [q2, 'e'], [d1, 'k']]);
-    d._solder(30, 132, 'gnd', [[sc, 'n'], [c1, 'n'], [q1, 'e'], [m1, 'n'], [g, 'g']]);
-    d._solder(96, 62, 'fled_k', [[fl, 'k'], [r1, 'a']]);
-    d._solder(126, 84, null, [[r1, 'b'], [q1, 'b']]);
-    d._solder(180, 40, null, [[q1, 'c'], [q2, 'b']]);
-    d._solder(206, 76, 'motor', [[q2, 'c'], [m1, 'p'], [d1, 'a']]);
+    const q2 = d._place('pnp', 'Q2', 150, 40, { model: '2N3906' });
+    const q1 = d._place('npn', 'Q1', 150, 100, { model: '2N3904' });
+    const r1 = d._place('resistor', 'R1', 200, 56, { r: 2200 });
+    const fl = d._place('fled', 'FLED1', 184, 104, { vstart: 2.0 });
+    const m1 = d._place('motor', 'M1', 240, 30, { variant: 'Solarbotics GM2 (224:1)' });
+    const d1 = d._place('diode_schottky', 'D1', 240, 62, { model: '1N5817' });
+    const g  = d._place('gnd', 'GND', 30, 140);
+    d._solder(30, 62, 'V+', [[sc, 'p'], [c1, 'p'], [q2, 'e'], [m1, 'p'], [d1, 'k']]);
+    d._solder(30, 140, 'gnd', [[sc, 'n'], [c1, 'n'], [q1, 'e'], [fl, 'k'], [g, 'g']]);
+    // the latch: Q1 pulls the motor low, which pulls Q2's base low through R1,
+    // and Q2's collector feeds Q1's base
+    d._solder(120, 74, 'q1b', [[q2, 'c'], [q1, 'b']]);
+    d._solder(176, 56, 'fled', [[q2, 'b'], [r1, 'a'], [fl, 'a']]);
+    d._solder(222, 90, 'motor', [[q1, 'c'], [r1, 'b'], [m1, 'n'], [d1, 'a']]);
     return d;
   },
 
@@ -187,51 +194,45 @@ export const PRESETS = {
     const d = doc({
       title: '1381 solar engine',
       family: 'Solar engine',
-      blurb: 'The solar engine that defined the hobby. A three-pin voltage '
-           + 'detector watches the storage capacitor and holds its output low '
-           + 'until the cap reaches the trip voltage, then flips and dumps the '
-           + 'charge into the motor through a complementary pair.\n\n'
-           + 'Then watch the scope, because this circuit as drawn does not do '
-           + 'what the folklore says. The dump does not end when the capacitor '
-           + 'empties -- it ends when the rail sags past the detector\'s '
-           + 'hysteresis, about 90 mV. So you get roughly 1.5 mJ per shot and a '
-           + '35 Hz buzz, and the recharge time is simply that 90 mV refilled '
-           + 'at the panel current. Adding mechanical load does not change it: '
-           + 'the limit is electrical. This is exactly why BEAM builders argued '
-           + 'about solar engines for a decade, and why every improved variant '
-           + 'adds a way to hold the output on past the trip point.',
+      blurb: 'The solar engine that defined the hobby, wired as the BEAM '
+           + 'Reference Library drew it. A three-pin voltage detector watches '
+           + 'the storage capacitor. At its trip voltage it turns on the 2N3904, '
+           + 'which pulls the motor\'s low side to ground. That puts the rail '
+           + 'across R1, which turns on the 2N3906, and the 2N3906 feeds the '
+           + '2N3904\'s base in turn: the pair latches, and the detector is out '
+           + 'of the circuit until the cap is nearly empty. On this bench it '
+           + 'fires at 2.7 V and lets go at about 0.9 V: one 160 ms lurch, then '
+           + 'about 0.4 s to refill.\n\nThe latch has a price. R1 gives the 2N3906 '
+           + 'close to a milliamp of base current, and the 2N3906 multiplies that '
+           + 'into nearly 80 mA for the 2N3904\'s base -- enough, as Wilf Rigter '
+           + 'wrote, for motors drawing up to 500 mA. This gearmotor needs far '
+           + 'less, so almost a quarter of every dump goes through the 2N3904\'s '
+           + 'base instead of the motor.',
       watch: ['V+', 'trig', 'motor'],
-      tryThis: 'Select U1 and type 1.2 into hysteresis. The same circuit stops '
-             + 'humming and starts lurching: about twelve times fewer dumps, '
-             + 'each carrying roughly seven times the energy (1.5 mJ becomes '
-             + '10 mJ). The total shaft rotation over twenty seconds barely '
-             + 'changes, because the panel still only collects what it collects '
-             + '-- all you altered was the size of the parcels. That is the '
-             + 'whole solar-engine argument in one number. Then try the modern '
-             + 'TPS3839 detector: 150 nA of standby instead of microamps, so '
-             + 'the same panel fires it sooner in dim light.',
+      tryThis: 'Select R1 and type 10k. The engine still latches, but the 2N3904 '
+           + 'gets less than half the base current and the shaft turns about a '
+           + 'quarter further in the same light. The dump now ends a little '
+           + 'early, at about 1.1 V, because the detector\'s output pulls the '
+           + 'base down once it resets; a 2.2k between the detector\'s output and '
+           + 'the 2N3904\'s base stops that. Then swap U1 for the MCP112: '
+           + 'push-pull and about a microamp, it drops straight in.',
     });
     const sc = d._place('solarcell', 'SC1', 30, 30, { variant: 'SCC3733 (37x33 mm)', sun: 1 });
     const c1 = d._place('cap_store', 'C1', 30, 96, { c: 4700e-6 });
-    const u1 = d._place('trigger1381', 'U1', 100, 40, { variant: '1381C (2.5 V)' });
-    const r1 = d._place('resistor', 'R1', 100, 88, { r: 2200 });
-    const q1 = d._place('npn', 'Q1', 158, 60, { model: '2N3904' });
-    const q2 = d._place('pnp', 'Q2', 212, 40, { model: '2N3906' });
-    const m1 = d._place('motor', 'M1', 212, 104, { variant: 'Solarbotics GM2 (224:1)' });
-    const d1 = d._place('diode_schottky', 'D1', 264, 104, { model: '1N5817' });
-    // Q2 needs its own base resistor. Tying Q1's collector straight to a PNP
-    // base lets Q1's full collector capability pour into that junction -- tens
-    // of milliamps of base drive, which on a capacitor-powered robot is energy
-    // going nowhere useful.
-    const r3 = d._place('resistor', 'R3', 186, 16, { r: 1000 });
+    const u1 = d._place('trigger1381', 'U1', 96, 40, { variant: '1381J (2.7 V)' });
+    const q2 = d._place('pnp', 'Q2', 150, 40, { model: '2N3906' });
+    const q1 = d._place('npn', 'Q1', 150, 100, { model: '2N3904' });
+    const r1 = d._place('resistor', 'R1', 200, 56, { r: 2200 });
+    const m1 = d._place('motor', 'M1', 240, 30, { variant: 'Solarbotics GM2 (224:1)' });
+    const d1 = d._place('diode_schottky', 'D1', 240, 62, { model: '1N5817' });
     const g  = d._place('gnd', 'GND', 30, 140);
-    d._solder(30, 62, 'V+', [[sc, 'p'], [c1, 'p'], [u1, 'vdd'], [q2, 'e'], [d1, 'k']]);
-    d._solder(30, 140, 'gnd', [[sc, 'n'], [c1, 'n'], [u1, 'gnd'], [q1, 'e'], [m1, 'n'], [g, 'g']]);
-    d._solder(100, 64, 'trig', [[u1, 'out'], [r1, 'a']]);
-    d._solder(130, 88, 'q1b', [[r1, 'b'], [q1, 'b']]);
-    d._solder(186, 40, null, [[q1, 'c'], [r3, 'a']]);
-    d._solder(206, 16, null, [[r3, 'b'], [q2, 'b']]);
-    d._solder(212, 76, 'motor', [[q2, 'c'], [m1, 'p'], [d1, 'a']]);
+    d._solder(30, 62, 'V+', [[sc, 'p'], [c1, 'p'], [u1, 'vdd'], [q2, 'e'], [m1, 'p'], [d1, 'k']]);
+    d._solder(30, 140, 'gnd', [[sc, 'n'], [c1, 'n'], [u1, 'gnd'], [q1, 'e'], [g, 'g']]);
+    // the detector starts Q1; Q2 then holds Q1 on (the latch), so the
+    // detector is out of the circuit until the cap is nearly empty
+    d._solder(120, 74, 'trig', [[u1, 'out'], [q2, 'c'], [q1, 'b']]);
+    d._solder(176, 56, 'q2b', [[q2, 'b'], [r1, 'a']]);
+    d._solder(222, 90, 'motor', [[q1, 'c'], [r1, 'b'], [m1, 'n'], [d1, 'a']]);
     return d;
   },
 
@@ -274,8 +275,8 @@ export const PRESETS = {
     const bat = d._place('battery', 'BAT', 24, 80, { v: 3 });
     const eL = d._place('phototransistor', 'EYE_L', 90, 24, { iscale: 1.5e-3 });
     const eR = d._place('phototransistor', 'EYE_R', 90, 124, { iscale: 1.5e-3 });
-    const rL = d._place('resistor', 'RL', 90, 62, { r: 10000 });
-    const rR = d._place('resistor', 'RR', 90, 92, { r: 10000 });
+    const rL = d._place('resistor', 'RL', 90, 62, { r: 22000 });
+    const rR = d._place('resistor', 'RR', 90, 92, { r: 22000 });
     const qL = d._place('npn', 'Q_L', 160, 40, { model: '2N3904' });
     const qR = d._place('npn', 'Q_R', 160, 108, { model: '2N3904' });
     const mL = d._place('motor', 'M_L', 232, 30, { variant: 'Solarbotics GM2 (224:1)' });

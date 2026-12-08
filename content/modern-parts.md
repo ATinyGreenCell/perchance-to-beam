@@ -20,29 +20,54 @@ grain of rice. The circuits did not get better; the packages did.
 ## Voltage triggers
 
 The **Panasonic MN1381** is the part the classic solar engine is named after and
-it has not been made for years. Replace it with any three-pin voltage detector:
+it has not been made for years. Its suffix letter was its trip voltage — C 2.0 V,
+E 2.2 V, G 2.4 V, J 2.7 V, L 3.0 V — so choose a replacement by voltage. Any
+three-pin voltage detector does the job, but on a solar engine two more numbers
+matter: the output type and the supply current.
 
 | Instead of | Use | Why |
 |---|---|---|
-| MN1381 | **TPS3839** | ~150 nA quiescent. On a solar engine the detector competes with your panel for current, and this one essentially does not. |
-| MN1381 | **TC54VN** series | Open drain, wide choice of trip voltages, cheap. |
-| MN1381 (through-hole) | **MCP100 / MCP101** | TO-92, drops straight into a 1990s build. |
-| MN1381 | **STM1061**, **NCP302/303**, **MAX803/809** | All the same function. |
+| MN1381 (through-hole) | **MCP112** | Push-pull, about 1 µA, TO-92. Drops straight into the classic circuit. The MCP111 is the open-drain version. |
+| MN1381 | **TC54VC** series | Push-pull, about 1 µA, TO-92 or SOT-23, wide choice of trip voltages. The TC54VN is the open-drain version. |
+| MN1381 (SMD) | **TPS3839** | Push-pull, about 150 nA, the lowest of the lot. Surface mount only. |
+| MN1381 | **STM1061**, **NCP302/303**, **MAX803/809** | The same function; check the output type and the current. |
 
-Check whether the output is push-pull or open drain before you wire it — an
-open-drain part needs a pull-up resistor, and leaving it out is the single most
-common reason a rebuilt solar engine does nothing.
+Avoid the **MCP100** and **MCP101**. They come in TO-92, but they draw about
+45 µA, which in dim light is a large share of what a small panel makes. This page
+used to recommend them.
+
+Prefer a push-pull output. An open-drain part needs a pull-up resistor —
+leaving it out is the single most common reason a rebuilt solar engine does
+nothing — and that resistor bleeds the capacitor the whole time it charges.
 
 ## Transistors
 
 The **2N3904** and **2N3906** still exist and are still perfectly good. Their
 surface-mount equivalents are **MMBT3904** and **MMBT3906** in SOT-23, same die,
-a tenth of the board area.
+a tenth of the board area. Their leakage is not a problem either: small-signal
+silicon leaks nanoamps (the 2N3904 is guaranteed under 50 nA at 30 V), far less
+than the trigger or the storage capacitor draws while an engine charges.
 
-Where you should genuinely upgrade is the output stage. A bipolar transistor
-needs base current — on a robot whose entire energy budget is a charged
-capacitor, that is energy you are throwing away. A modern logic-level MOSFET
-needs none:
+Where you should genuinely upgrade is the output stage, for two reasons.
+
+**The 2N3904 is a weak motor switch.** It is a 200 mA part whose gain is only
+guaranteed to be 30 at 100 mA. Steven Bolt measured one on the list in 1999
+([archived](../../archive/view.html?u=http%3A%2F%2Fbeamlinks.solarbotics.net%2Falt-beam2%2F00484.html)):
+0.24 V across it at 100 mA, 1.2 V at 240 mA, and "not really an appropriate
+driver in most cases". In through-hole the easy upgrade is the **BC337-40**
+(NPN) and **BC327-40** (PNP): 800 mA parts with a gain of 250–630 at 100 mA,
+still in production. Ben Hitchcock was driving motors with BC337s and BC327s in
+1999
+([archived](../../archive/view.html?u=http%3A%2F%2Fbeamlinks.solarbotics.net%2Falt-beam2%2F01102.html)).
+The Zetex **ZTX618** that some BEAM pages suggest saturates better still, but it
+and its E-Line relatives went to last-time-buy in October 2026.
+
+**Base current is energy.** In the classic solar-engine latch the base current is
+set by a resistor, not by the transistor, and with a small motor it can take
+almost a quarter of every dump — see [Solar engines](../solar-engines/index.html#where-the-charge-goes).
+A logic-level MOSFET's gate draws nothing once it has switched. The catch is the
+threshold: through-hole MOSFETs such as the 2N7000 and BS170 are not specified to
+turn fully on at 2–3 V. The SOT-23 parts are:
 
 | Job | 1995 | Now |
 |---|---|---|
@@ -52,6 +77,14 @@ needs none:
 
 The AO3400 will dump a capacitor into a motor harder than any TO-92 bipolar,
 and it does it on a gate charge of a few nanocoulombs.
+
+For the sensing transistors in a discrete trigger, where the currents are
+microamps, use the high-gain grades: **BC549C** or **BC550C** (NPN) and
+**BC559C** or **BC560C** (PNP), with gains of 420–800. Hitchcock used BC549Cs and
+BC559Cs as voltage sensors, and Steven Bolt built Ken Huntington's MicroPower
+solar engine with them. Mind the pinout: the BC parts are C-B-E and the 2N3904
+and 2N3906 are E-B-C, so a straight swap puts the collector where the emitter
+was.
 
 ## Inverters and neurons
 
@@ -95,8 +128,12 @@ the panel's open-circuit voltage to the trigger, not to the motor.
 
 ## Storage
 
-Aluminium electrolytics are cheap and leaky; tantalums are small and
-unforgiving about reverse voltage; **supercapacitors** (0.1–1 F) are the modern
+Aluminium electrolytics are cheap and leaky. A general-purpose one is only
+guaranteed to leak less than 0.01 × C × V microamps — about 300 µA for a 4700 µF,
+6.3 V part — and although real ones do far better once formed and run well below
+their rating, the store is often the biggest drain on an engine while it
+charges. Buy one rated well above your trip voltage, or a low-leakage series.
+Tantalums are small and unforgiving about reverse voltage; **supercapacitors** (0.1–1 F) are the modern
 option and move the whole behaviour onto a timescale of minutes. A supercap
 solar engine is a very different creature — it sits still for a long time and
 then does something substantial — and it is a corner of the design space the

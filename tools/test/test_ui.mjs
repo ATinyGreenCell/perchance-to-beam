@@ -197,6 +197,33 @@ console.log('\n--- build sheet and part lab open without throwing');
   document.querySelector('#modalclose').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 }
 
+console.log('\n--- the detector dropdown flags open-drain parts and keeps old names');
+{
+  const sel = document.querySelector('#preset');
+  sel.value = 'se_1381';
+  sel.dispatchEvent(new window.Event('change', { bubbles: true }));
+  const u1 = B.S.doc.parts.find(p => p.partId === 'trigger1381');
+  B.S.selected = u1.uid;
+  B.recompile();
+  const pick = () => [...document.querySelectorAll('#insp select')]
+    .find(s => [...s.options].some(o => o.value.startsWith('1381J')));
+  const shown = s => (s && s.selectedIndex >= 0 ? s.options[s.selectedIndex].textContent : '(nothing)');
+  let s = pick();
+  ok('it shows the preset\'s 1381J', s && s.value === '1381J (2.7 V)', shown(s));
+  const flagged = s ? [...s.options].filter(o => /open drain/.test(o.textContent)).map(o => o.value) : [];
+  ok('exactly the open-drain detectors are flagged',
+     flagged.length === 2 && flagged.includes('TC54VN2102 (2.1 V)') && flagged.includes('STM1061N31 (3.1 V)'),
+     flagged.join(', '));
+  u1.params.variant = '1381C (2.5 V)';     // as a bench saved before the voltages were corrected
+  B.recompile();
+  s = pick();
+  ok('a bench saved under an old name still shows that name',
+     s && s.value === '1381C (2.5 V)' && /older Studio/.test(shown(s)), shown(s));
+  const trig = B.S.compiled.circuit.elements.find(e => e.constructor.name === 'VoltageTrigger');
+  ok('...and still simulates at its saved 2.5 V', trig && trig.vtrip === 2.5, trig ? `${trig.vtrip} V` : 'no trigger');
+  B.S.selected = null;
+}
+
 ok('no uncaught errors anywhere', errors.length === 0, errors.slice(0, 3).join(' | '));
 console.log(`\n${'='.repeat(58)}\n  ${pass} passed, ${fail} failed\n${'='.repeat(58)}`);
 process.exit(fail ? 1 : 0);

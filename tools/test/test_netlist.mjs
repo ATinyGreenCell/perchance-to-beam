@@ -1,6 +1,7 @@
 /* Does a document built out of solder joints simulate the same as the
    hand-written circuit? If so, the workbench is trustworthy.            */
 import { mkdoc, compile, toNetlistText, buildNets } from '../../studio/js/netlist.js';
+import { PARTS } from '../../studio/js/parts.js';
 let pass=0, fail=0;
 const ok=(l,c,x='')=>{c?(pass++,console.log('  ok  ',l,x)):(fail++,console.log('  FAIL',l,x));};
 
@@ -29,7 +30,7 @@ console.log('\n--- a soldered 1381 solar engine runs, and matches hand-built');
   const d = mkdoc();
   const sc  = d.place('solarcell','SC1',{variant:'SCC3733 (37x33 mm)', sun:1});
   const c1  = d.place('cap_store','C1',{c:4700e-6});
-  const tr  = d.place('trigger1381','U1',{variant:'1381C (2.5 V)'});
+  const tr  = d.place('trigger1381','U1',{variant:'1381J (2.7 V)'});
   const rb  = d.place('resistor','R1',{r:2200});
   const q1  = d.place('npn','Q1',{model:'2N3904'});
   const m1  = d.place('motor','M1',{variant:'Pager motor (vibe)'});
@@ -57,7 +58,7 @@ console.log('\n--- a soldered 1381 solar engine runs, and matches hand-built');
   }
   console.log(`       ${fires} fires in 30 s, peak rail ${peak.toFixed(2)} V, shaft ${Math.abs(mot.theta).toFixed(1)} rad`);
   ok('it fires repeatedly', fires>=3, `fires=${fires}`);
-  ok('cap reaches the trip point', peak>=2.45, `${peak.toFixed(2)} V`);
+  ok('cap reaches the trip point', peak>=2.65, `${peak.toFixed(2)} V`);
   ok('the motor turns', Math.abs(mot.theta)>0.5);
   console.log('\n       netlist export:');
   console.log(toNetlistText(d).split('\n').map(l=>'         '+l).join('\n'));
@@ -79,8 +80,8 @@ console.log('\n--- a soldered photovore with wheels and eyes drives');
   const bat = d.place('battery','BAT',{v:3});
   const eL = d.place('phototransistor','EYE_L',{iscale:1.5e-3});
   const eR = d.place('phototransistor','EYE_R',{iscale:1.5e-3});
-  const rL = d.place('resistor','RL',{r:10000});
-  const rR = d.place('resistor','RR',{r:10000});
+  const rL = d.place('resistor','RL',{r:22000});
+  const rR = d.place('resistor','RR',{r:22000});
   const qL = d.place('npn','Q_L',{model:'2N3904'});
   const qR = d.place('npn','Q_R',{model:'2N3904'});
   const mL = d.place('motor','M_L',{variant:'Pager motor (vibe)'});
@@ -105,12 +106,39 @@ console.log('\n--- a soldered photovore with wheels and eyes drives');
   const lamp = world.lamps[0];
   const d0 = Math.hypot(lamp.x-body.x, lamp.y-body.y);
   circuit.dt = 1e-6;
-  circuit.run(6);
+  // 10 s: with the 2N3904's real gain the dark-side motor turns slowly, so
+  // the robot spends about eight seconds swinging round to face the lamp
+  // before it drives in. Stopping at 6 s caught it mid-turn, where the
+  // bearing depends on numerical detail rather than on the circuit.
+  circuit.run(10);
   const d1 = Math.hypot(lamp.x-body.x, lamp.y-body.y);
   let b1 = Math.atan2(lamp.y-body.y, lamp.x-body.x) - body.theta;
   while (b1>Math.PI) b1-=2*Math.PI; while (b1<-Math.PI) b1+=2*Math.PI;
   console.log(`       ${(d0*1000).toFixed(0)} mm -> ${(d1*1000).toFixed(0)} mm, final bearing ${b1.toFixed(3)} rad`);
   ok('the soldered photovore homes in', d1 < d0-0.005 && Math.abs(b1)<0.35);
 }
+console.log('\n--- detector names: old ones still load, unknown ones do not crash');
+{
+  const detector = variant => {
+    const d = mkdoc();
+    const b = d.place('battery','BAT',{v:3});
+    const u = d.place('trigger1381','U1',{variant});
+    const r = d.place('resistor','RL',{r:10000});
+    const g = d.place('gnd','GND');
+    d.solder([b,'p'],[u,'vdd'],'V+');
+    d.solder([u,'out'],[r,'a']);
+    d.ground([b,'n'],[u,'gnd'],[r,'b'],[g,'g']);
+    const { circuit } = compile(d);
+    return circuit.elements.find(e => e.constructor.name === 'VoltageTrigger');
+  };
+  ok('a bench saved as "1381C (2.5 V)" keeps its 2.5 V trip', detector('1381C (2.5 V)').vtrip === 2.5);
+  ok('the corrected 1381C trips at 2.0 V', detector('1381C (2.0 V)').vtrip === 2.0);
+  ok('a saved MCP100 keeps its 45 uA', detector('MCP100-270 (2.7 V)').iq === 45e-6);
+  ok('the TPS3839 is push-pull', detector('TPS3839 (2.5 V)').openDrain === false);
+  ok('an unknown name gets the default detector', detector('no such part').vtrip > 0);
+  ok('names off the object prototype are unknown, not inherited',
+     PARTS.trigger1381.spec('constructor') === null && PARTS.trigger1381.spec('toString') === null);
+}
+
 console.log(`\n${'='.repeat(58)}\n  ${pass} passed, ${fail} failed\n${'='.repeat(58)}`);
 process.exit(fail?1:0);
