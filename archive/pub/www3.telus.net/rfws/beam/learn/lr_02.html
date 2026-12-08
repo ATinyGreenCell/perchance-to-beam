@@ -1,0 +1,387 @@
+<HTML>
+<HEAD>
+ <TITLE>Article - Learning Robots.</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="A discussion of the learning process in robots.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%"></TD>
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!------------------------------------ Page title ------------------------------------>
+   <H2 ALIGN="center">Learning Robots</H2>
+   <H3 ALIGN="center">Discussion</H3>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_article.html">Articles</A>]
+    <BR>
+    [<A HREF="lr_00.html">Intro</A>]
+    [Discussion]
+    [<A HREF="lr_03.html">Contest</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+   <H4>What's an Agent Anyway?</H4>
+
+   I've used the term "agent" throughout the discussion on learning as something that might 
+   reach the goal. But what exactly does an agent look like? In the case where the goal 
+   involves a physical task such as pointing or reaching, the agents can be control 
+   circuits that move a motorized arm in different patterns.
+   <UL>
+    <LI>An agent might be a short chain of Nv neurons that operates a motor for a certain 
+        amount of time. It might run the motor in one direction, pause, and reverse it, 
+        for example. Several different chains could be used to provide several different 
+        run-times, each one a separate agent.
+    <LI>An agent might be a two-neuron loop, a bicore, used to send pulses to a motor to 
+        change its speed. Several different bicores could provide several different 
+        speeds.
+    <LI>An agent might simply be a set of resistors, each connected to each Nv neuron 
+        in a chain through a diode. By grounding one set of resistors, a single neuron 
+        chain can be made to have one set of delay times. Grounding a different set of 
+        resistors can change the delay times on the same chain.
+    <LI>An agent might be a tri-state device, with the enable line for the device connected 
+        to one of the learning circuit outputs. That way the learning circuit can "turn on" 
+        several tri-state outputs to make something happen.
+    <LI>An agent might operate two different motors in one of many possible combinations of
+        speed and direction. This would allow a wheeled robot to maneuver in evey possible 
+        way.
+   </UL>
+   These are just a few examples. I discussed many of these possibilites in my earlier 
+   article, <A HREF="../mtrprg/mp_00.html">"The Application of Human Motor Control Theory 
+   to Robotics"</A>.
+
+   <P>
+   <H4>Is It Really Learning?</H4>
+
+   Is the circuit on the previous page really able to learn? Or is it just a very 
+   complicated adaptive circuit? Perhaps the best way to distinguish between learning 
+   and adapting is this. Adaptive behaviour alters the conditions <EM>inside</EM> a 
+   system in response to some change in the environment. Learning behaviour 
+   <EM>changes the system itself</EM>. The learning circuit starts off making random 
+   selections but eventually learns to make the same choice every single time it is 
+   triggered. Once this point has been reached the entire learning circuit behaves like 
+   a diode! In fact, we could remove the circuit and connect the "start" input to 
+   the successful output with a diode. This is certainly a change to the system.
+
+   <P>
+   <H4>And Does It Have To Be Random?</H4>
+   
+   No. It's true that infants seem to make a lot of random movements 
+   at first, but that quickly changes. Other animals are born with movement patterns 
+   already in place and learn to use those movements within a few minutes of birth. The 
+   general biological model seems to be something like this.
+   <OL>
+    <LI>General large-scale random movements.
+    <LI>Random, small-scale movements centered around some pattern.
+    <LI>Adapting an existing movement to suit a new requirement.
+    <LI>Refinement of an existing movement through repetition to make it more efficient.
+   </OL>
+   Many animals don't seem to need the first step. They're born with the patterns that 
+   humans learn in step 1.
+   <P>
+   To put the basic learning circuit in perspective, in his book, The Society of Mind, 
+   Marvin Minsky asserts that a computer can be programmed to solve any problem by 
+   systematic trial and error. We don't need to know in advance how to solve the 
+   problem, we just need to be able to recognize that it has been 
+   solved.</EM><SUP><SMALL>3</SMALL></SUP> 
+
+   <!-- DL><DD><EM>
+   We can program a computer to solve any problem by trial and error, without knowing 
+   how to solve it in advance, provided only that we have a way to recognize when the 
+   problem is solved.
+   </DD></DL -->
+
+   The basic learning circuit embodies this principle. It is very much a trial and error 
+   circuit, and the really tricky part is being able to recognize when the goal is reached. 
+   The learning circuit will take longer to reach a solution because it can easily repeat 
+   an unsuccessful attempt many times.
+   <P>
+   Minsky also suggests a way to speed up the process. The time and effort to solve a 
+   problem can be reduced if we, or the learning circuit, have a way to detect that 
+   "progress" has been made.
+
+   <!-- DL><DD><EM>
+   Any process of exhaustive search can be greatly reduced if we possess some way to detect 
+   when "progress" has been made.</EM><SUP><SMALL>4</SMALL></SUP>
+   </DD></DL -->
+
+   In other words, we want to do more than just have a success/fail response. We want to 
+   devise a system that tells us if the present attempt yields better results than the 
+   last "best effort". This doesn't seem worthwhile when we have only 4 alternatives to 
+   choose from. It's something we need to keep in mind when dealing with more complex 
+   learning systems. In fact, as we design more complex systems we should be 
+   making them suitable for recognizing progress.
+
+   <P>
+   <H4>More Alternatives</H4>
+
+   Having only 4 agents is pretty restrictive. How can we increase the number? An 
+   obvious way is to increase the number of neurons in the loop (as well as the number of 
+   short-term and long-term memory cells.) Six is a manageable number -- loops of 6 
+   Nv neurons have been used in robots before. We might even be able to double the number 
+   of neurons to 8, but that's starting to get a bit tricky. As the size of the loop 
+   increases, it becomes easier to accidentally introduce an extra impulse into the loop. 
+   Then we'd end up signalling <EM>two</EM> agents to try to solve the problem at once. 
+   That would never work.
+   <P>
+   It might make more sense with large numbers of agents to have two independent learning 
+   circuits with 4 agents each. Then use a higher-level learning circuit to choose between 
+   the two lower-level circuits. With this arrangement the lower-level circuits would each 
+   choose one of 4 possible agents at random, but the higher level circuit would only 
+   activate one of those choices. To illustrate this, imagine a robotic arm that can sweep 
+   along a row of 8 squares. Each agent causes the arm to point to a different square. We 
+   place a marker in one of the squares and the goal is to "point" the arm at the marker.
+
+   <P>
+     <IMG SRC="lrnr_x_02-01.gif" ALIGN="left" WIDTH="250" HEIGHT="220"
+          VSPACE="10" HSPACE="10" Border="1" ALT="8-agent pointer.">
+
+   If we assign each of the agents from the two lower-level circuits to one of the 
+   squares at random then this circuit wouldn't behave much differently from a 
+   single 8-neuron loop. It would spend a lot of time pointing at the wrong square. 
+   But what if we arrange it so one low-level circuit has its agents assigned to the 
+   left 4 squares and the other circuit has its agents assigned to the right 4 squares? 
+   If we are able to detect that the arm is to the left of centre or the right 
+   of centre then we can "teach" the arm more efficiently. Whenever the arm 
+   points to the side that the marker is on, we can indicate a "success" to the higher 
+   level control circuit, even though the arm isn't pointed at the marker. After a few 
+   trials the arm will start to always point at the "proper" side of the row, 
+   causing it to learn much more quickly where the marker is. The penalty we pay for 
+   more efficient learning is an extra higher-level selector.
+   <P>
+   The human brain is actually organized this way. Sensory neurons in the body that are 
+   physically close to each other connect to neurons in the brain that are close to each 
+   other. 
+
+   <BR CLEAR="left">
+   <P>
+   We can logically extend this idea of high- and low-level selector circuits by having 
+   a high-level 4-choice selector which chooses between 4 lower-level 4-choice selectors.
+   This gives us 16 choices, using a total 20 selector neurons in 5 circuits. For an 
+   analog design, that's a lot of components and a lot of work for what is still a very 
+   primitive device. Perhaps there's a better way. What if we can eliminate most of the 
+   lower-level selectors?
+   <P>
+   To illustrate this, let's go back to the row of 8 squares. This time instead of 
+   using one high-level 2-choice selector and two lower-level selectors, let's put a 
+   second gearmotor on the pointing arm and attach a short pointer to it.
+
+     <IMG SRC="lrnr_x_02-02.gif" ALIGN="left" WIDTH="250" HEIGHT="220"
+          VSPACE="10" HSPACE="10" Border="1" ALT="8-agent articulated pointer.">
+
+   The agents from 
+   the high-level selector will move the main arm and the agents from the low-level 
+   selector will move the short pointer. "Teaching" the arm occurs as before; first the 
+   upper-level selector learns which side to choose and then the lower-level selector 
+   learns which of its 4 agents will point it at the proper square. If we increase this 
+   scheme to allow for sixteen choices, we only need two 4-choice circuits, one for the 
+   high-level selection and one for the low-level selection. This is a considerable 
+   improvement over the 5 circuits in the original scheme.
+   <P>
+   What this arrangement has done, in effect, is use one lower-level selector in several 
+   different physical locations. The upper-level selector, instead of choosing a 
+   <EM>circuit</EM>, chooses a <EM>position</EM> from which the lower level circuit can 
+   operate.
+   There is a cost to this new method; we need an extra motor. But there are additional 
+   benefits. With this type of arrangement the higher-level motor only has to 
+   make large movements, which is appropriate considering that it has to move a greater 
+   mass. The lower-level motor needs to make smaller movements, but is moving a much 
+   lighter pointer. This is exactly how the human body is organized.
+
+   <BR CLEAR="left">
+   <P>
+   By organizing the simple selector circuit in layers, and by taking advantage of the 
+   physical layout of the robotic device, we can greatly reduce the number of basic 
+   learning circuits a robot needs. This is only possible, however, if we are able to 
+   detect <EM>progress</EM> toward the goal. In the examples just discussed, progress 
+   is indicated by the ability to detect whether the arm is on the same side of the 
+   row as the target.
+
+   <P>
+   <H4>Multiple Goals</H4>
+
+   A robotic arm would be pretty useless if it could only learn to do one thing. Normally 
+   we would set a goal and have the robot learn how to accomplish it. Then, using the same 
+   motors and control circuits, we would set a different goal and have the robot learn how 
+   to do that. Then we'd repeat it all again. What we would have, then is several goals 
+   connected to some kind of "learning black box" that eventually controls a single 
+   robotic arm. In the case of the articulated arm described above, we would probably set 
+   each of the 8 squares as a separate goal. That would allow the arm to learn how to point 
+   at each square. Then we could put the marker in any square and have the arm point to it.
+
+     <IMG SRC="lrnr_x_02-03.gif" ALIGN="left" WIDTH="360" HEIGHT="250"
+          VSPACE="10" HSPACE="10" Border="1" ALT="Multiple goals.">
+
+   <P>
+   What might be inside the black box? At first it seem as though we would have 
+   a whole bunch of learning circuits, one for each of the goals. Each circuit would 
+   control its own set of agents, and the agents would all connect together to operate 
+   the motors on the robotic arm. But perhaps this can be simplified.
+   <P>
+   If we have a large enough number of agents and if the arm is articulated as described 
+   above, then we might find that the one set of agents is sufficient to allow the arm 
+   to achieve any of the goals. That means we don't need to have a separate set of 
+   agents for each goal we want the robot to achieve. Each of the learning 
+   circuits can connect to the same agents and each circuit can learn to reach a 
+   different goal using those agents. Perhaps we can go further yet.
+
+   <BR CLEAR="left">
+   <P>
+   What happens when learning is complete? The learning circuit freezes into a single state 
+   that activates one agent whenever it receives a start signal. As I've already suggested, 
+   we can replace the entire learning circuit with a diode between the "start" signal 
+   and the successful agent. That leaves us with a perfectly good, unused learning 
+   circuit that is already connected to all the agents! Why can't we use it again to 
+   achieve another goal? All we need to do is, 
+   <UL>
+    <LI>Disconnect the previous start signal from the learning circuit and use a diode to 
+        connect it to the successful agent in the last learning trial.
+    <LI>Disconnect the success/fail sensors used in the previous trial.
+    <LI>Connect a new start signal for a different goal to the learning circuit.
+    <LI>Connect new success/fail sensors for the new goal to the learning circuit.
+   </UL>
+   That's all! Remove three connections, install a diode, and add three new connections. 
+   Then we can re-use the same learning circuit over and over. The black box has become 
+   a single learning circuit with the ability to switch between new goals and new 
+   success/fail signals. Of course it may not be all that simple to switch all the 
+   connections over automatically.
+   <P>
+   While it's very enticing to simplify the multi-goal learning process, we have to keep 
+   in mind the nature of learning. Will our robot be able to learn one new task at a time? 
+   Or will it be learning two or three tasks simultaneously? We can't use just one 
+   learning circuit to learn several goals at once. In the case of the articulated pointing 
+   arm, however, it's reasonable for the robot to learn to point at each square, one 
+   at a time.
+
+   <P>
+   <H4>Creating New Agents</H4>
+
+   So far all the applications I've discussed deal with learning circuits that 
+   control a set of pre-defined agents. This isn't very exciting when there are only 4 
+   agents or so, but it does get interesting when we introduce levels of control. That 
+   allows the circuit to "assemble" sub-agents that do part of the task. With three 
+   levels of learning circuit, each controlling 4 agents that can work in any combination 
+   to perform a task, we end up with 64 different combinations. But these are still 
+   pre-defined agents. Can we do better? Can the learning circuit be made to assemble 
+   <EM>new</EM> agents that never existed before?
+   <P>
+   I think this might be possible. Consider a motor controller made up of two Nv neurons 
+   linked in series. When an agent is activated, it grounds a pair of resistors, one per 
+   neuron, thus changing the running time of the motors that are connected to the 
+   controller. What would happen if we turn on <EM>two</EM> agents at once? What we'd 
+   have is two sets of two parallel resistors -- each pair with a resistance that 
+   is <EM>less</EM> than the lowest resistor value. That will introduce some new 
+   randomness, but it isn't too useful.
+   <P>
+   On the other hand, what if we connect two agents to a bicore, so that when 
+   <EM>one</EM> output activates the bicore it locks up, turning on one agent. When the 
+   second output activates the bicore, it locks up in the inverted state, turning on 
+   the other agent. But when both outputs turn on together, the bicore runs normally 
+   and turns on the agents alternately, thus producing <EM>average</EM> resistances 
+   for each pair of resistors. With a scheme like this, if two different agents 
+   produced  repeated successes, we can have the learning circuit create an average 
+   condition midway between them. That way if the two "regular" results are less than 
+   perfect, the new combined agent may turn out to be better.
+
+   <P>
+   <H4>Pattern Recognition - Sensory Learning</H4>
+
+   Up to this point I've only talked about using learning circuits to <EM>create</EM> 
+   patterns. What about <EM>recognizing</EM> patterns? Is that possible? I think it 
+   can be done, on a simple scale. Imagine having 4 sensors that produce 4 independent 
+   analog voltages between GND and Vcc. It should be possible to have a learning circuit
+   produce patterns of 4 voltages and compare them to the sensor inputs. Then by 
+   reproducing a sensory event, we can have the device learn which pattern of inputs 
+   voltages is being created by the event.
+   <P>
+   I don't think this will be a straight-forward use of the basic learning circuit. For 
+   one thing, we'll probably be interested in matching a <EM>range</EM> of input voltages. 
+   We may also want to check for <EM>progress</EM> in making the match. It will be a lot 
+   easier to define and measure progress when comparing an input voltage to an 
+   agent-generated voltage. But that leaves us with the problem of biasing the learning 
+   selector systematically instead of randomly. That sounds like a whole new circuit.
+
+   <P>
+   <H4>Is This Analog Approach Useful?</H4>
+
+   It's an interesing point. The original 4-choice learning circuit had over 100 discrete 
+   components and as many as 10 learning circuits might be needed to move a simple arm to 
+   several goals. The present circuit is vastly improved, with just over half as many 
+   components. Better yet, the short-term memory can be shared between several learning 
+   circuits that share the same agents. This brings the component count down to around 
+   500 -- manageable but still a lot of work. Since we're ultimately going to 
+   replace each learning result with a diode, might it not be simpler to just hardwire 
+   all those start signals to their appropriate agents to start with?
+   <P>
+   The answer is that it will lead to faster construction, but we might find that the 
+   learning approach is a simpler way (for us, the builders) to give the robot a set of 
+   skills. As long as we have the sensors in place to detect all the desirable outcomes, 
+   we can design a control circuit that runs the robot through the learning process 
+   for every single skill. This leave's us free to do other things while the robot learns. 
+   Eventually we can come back, unplug the learning circuit, and solder in a set of diodes 
+   that give optimum performance.
+   <P>
+   In any event, using a basic learning circuit in a variety of ways can help <EM>us</EM> 
+   learn a great deal about the learning process.
+   <P>
+
+   <P>
+   <H4>A Summary</H4>
+
+   On this page I've touched briefly on a number of issues that ought to be investigated 
+   to further our understanding of analog learning circuits. Although I have a number of 
+   ideas about how to deal with these issues, I have deliberately left the details vague. 
+   I hope that this will encourage others to investigate these issues and find (and 
+   hopefully share) innovative approaches that are quite different from my own.
+
+   <P>
+   <DIV ALIGN="right">
+    <A HREF="lr_00.html">[&lt;= Prev]</A>
+    <A HREF="lr_03.html">[Next =&gt;]</A>
+   </DIV>
+
+   <P>
+   <HR>
+   <DL><DT>Notes:</DT>
+     <DD><OL START="3">
+       <LI>Minsky, Marvin; "The Society of Mind"; Simon and Schuster, 1986; Chapter 7.3.
+       <LI>ibid; Chapter 7.4.
+     </OL></DD>
+   </DL>
+
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="../m_article.html">Articles</A>]
+    <BR>
+    [<A HREF="lr_00.html">Intro</A>]
+    [Discussion]
+    [<A HREF="lr_03.html">Contest</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="../anr_copyright.html">Copyright</A> &copy; 2002 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2002-08-07.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>

@@ -1,0 +1,181 @@
+<HTML>
+<!--------- This page is hand made by A.A. van Zoelen.--------->
+<HEAD>
+   <TITLE>Z-Walker mk II</TITLE>
+   <META NAME="Author" CONTENT="A.A. van Zoelen">
+   <META NAME="Description" CONTENT="The Z-Walker mk II page">
+   <META NAME="KeyWords" CONTENT="BEAM Robotics, robotics, robot, solar energy, survival machines, billboards">
+
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#FFFFFF" LINK="#AA1111" VLINK="#111133">
+
+<BLOCKQUOTE>
+<center>
+<FONT COLOR="#ee1100"><B><font SIZE=+2>B E A M - R o b o t i c s</font></B></font><br>
+<font size=2>Biology - Electronics - Aesthetics - Mechanics</font>
+
+<p><Font size="8">
+Z-Walker mk II</CENTER></FONT> 
+
+<HR SIZE="1">
+<P>Project status : 
+<FONT COLOR="#FF0000">Open</FONT><br>
+Last update : 15 Jan. 1998
+</P>
+<P></P><BLOCKQUOTE>
+<P><B><FONT SIZE="6">A</FONT></B>fter the terrible lost of the Z-Walker mk 1, life went on. I wanted to
+build a better walker. I took some time to make a list with weak and strong
+points of the previous design and then i added the things to the list that i
+like to see in my next design. </P>
+<P><BR><B><FONT COLOR="#FF0000">
+Weak spots</B></P></FONT>
+<FONT COLOR="#0000FF">
+<OL><LI>Leg drift</LI>
+<LI>Leg design</LI>
+<LI>Leg connection to the shaft</LI>
+<LI>Power to motors at start-up</LI>
+<LI>PCB layout</LI>
+<LI>Could not backup</LI>
+<LI>No sensors</LI></OL></FONT>
+<FONT COLOR="#FF0000">
+<P><BR><BR><B>Strong points</B></P></FONT>
+<FONT COLOR="#0000FF">
+<OL><LI>It walks</LI>
+<LI>It looks great</LI>
+<LI>Simple circuit</LI>
+<LI>Robust</LI>
+<LI>Good test platform</LI></OL></FONT>
+<FONT COLOR="#FF0000">
+<P><BR><BR><B>Planned improvements</B></P></FONT>
+<FONT COLOR="#0000FF">
+<OL><LI>Smaller design</LI>
+<LI>Better legs</LI>
+<LI>No power to the legs at start-up</LI>
+<LI>Limiting leg DOF with switches</LI>
+<LI>Backup ability</LI>
+<LI>Improve turning ability</LI>
+<LI>Solarizing</LI>
+<LI>Sensors</LI>
+<LI>Sound</LI>
+<LI>Platform to do further experiments</LI>
+<LI>Optional : NiCd re-charging</LI></OL>
+</FONT>
+<P><BR><BR><B><FONT SIZE="6">I</FONT></B>'ve done allot of experimenting lately. Just to see if it work and
+how it work. My goal is to lessen to number of components needed for the
+complete design. I am especially busy with the backup mechanism. I've tried
+several combinations so far. A 74x244 with a H-bridge, but i didn't find this
+option stable enough. I've tried using the 74x139. This option work very well.
+But you still need to switch wires to backup. This means again extra components.
+A relay is out of the question because a relay use too much current.  Backup the
+walker using bi-lateral switches looks also good. I am familiar with that design
+and my favour will go for it. If i decide to use that approach then the walker
+will have one 40106 as a MicroCore, two 4066 for the backup switching and twelve
+transistors for the H-bridges. That last piece is bothering me, too many parts.
+I still have to try if i could drive the motors directly with a 74S139. I have
+tried a 74LS139 but the LS type do not produce enough output current. However i
+could measure a plus/minus voltage change at the outputs. I got  an 74F139 and
+i tested it. The result can be found here <a HREF="z-bridge.html">Zoelen-bridge
+</a> Improving the turning ability will become probably a mechanical 
+solution. I will keep you informed about the last one.<BR><BR>
+</P>
+</BLOCKQUOTE>
+
+<table>
+   <tr><TABLE BORDER="1">
+      <td><CENTER>GRAPHICS</CENTER></td>
+      <td><CENTER>ASCII</CENTER></td>
+   </tr>
+
+   <TR>
+      <TD><img src="GIFS/mk2-01.gif"></TD>
+      <TD><PRE> 
+<B>Planned design so far</B>
++-----------+   +-----------+
+|           |---|           |
+| MicroCore |   |  Sensors  |
+|           |---|           |
++-----------+   +-----------+
+    |    |
+    |    |
++-----------+   +---------------+   +----------+
+|           |   |               |   |          |
+|  Backup   |---|  2 H-bridges  |---|  Motors  |
+|  switch   |   |               |   |          |
+|  2x  4066 |---| [transistors] |---|          |
+|           |   |               |   |          |
++-----------+   +---------------+   +----------+
+    |    |
+    |    |
++-----------+
+|           |
+|  Sensors  |
+|           |
++-----------+ 
+
+<B>Fig. 1</B></PRE><TD>
+</TABLE>
+<BLOCKQUOTE>
+<P><BR></P> 
+<P><FONT COLOR="#FF0000">To do:</P></FONT>
+<P><B><FONT SIZE="6">W</FONT></B>hat holding the project is that i still have
+to check if the backup circuit can be placed between the MicroCore and H-Bridges.
+I still haven't a good design for a solar engine to power the electronics and i
+have to try a new SE design first. Also i still don't feel right about the 
+backup design. I am not really happy with it.</P>
+<P><BR></P>
+</BLOCKQUOTE>
+<BR>
+<BLOCKQUOTE>
+<P><FONT COLOR="#FF0000">24 Dec. 1997</P></FONT>
+<P><B><FONT SIZE="6">T</FONT></B>he design start to get shape now. The full
+schematic has become far to complicated to convert it to a PCB by hand. To
+design the PCB i use a tool called easytrax. [freely available on the net.]
+The printed PCB was then draw by hand on the copper. The size of the PCB is
+53mm x 78mm. I also descided by now that its time to port PCB drawing using
+photographic layers. Below i've include a schematic i planned to use. If you
+look well you will notice that there are some major differences with the
+previous block design!<P>
+<B><FONT SIZE="6">I</FONT></B> use now two adjusted servo motors. The end
+stop is removed, because if the motor is blocked then you get a enormous
+waist of energy. I plan to use end switches switching the enable line on
+and off. The servo control print is replaced by a Tilden H-bridge. A 
+Zoelen bridge alone would do perfect also. I designed the PCB in such way
+that it is possible to drive the motor with a Z-bridge only. The motors
+can be removed and exchanged with other types if needed.<P>
+<B><FONT SIZE="6">T</FONT></B>he PCB is already prepared for solarizing.
+A timer/oscillator is onboard. I've changed the design a little because
+there is a diffence between the time a walker can move in full light and 
+in the shadow. However the standard design has a fixed time. With the two
+photo-diodes i hope to be able to dynamically adjust the timer values
+according the light intensity.<P>
+</BLOCKQUOTE>
+<CENTER><IMG SRC="GIFS/schema01.gif"></CENTER>
+<BR>
+<P>I hope to expand this page further soon.</P>
+<P>Bram</P>
+</BLOCKQUOTE>
+<br>
+<br>
+<!--------------------------- legal stuff ------------------------------->
+<center>
+<font size=2>
+<a href="legal.html">Copyright</a> © 1998, 
+<a href="http://www.xs4all.nl/~vsim">A.A. van Zoelen</a>. All rights reserved.
+</font>
+<BR>
+</center>
+<!-------------------------- end legal stuff ---------------------------->
+
+<HR size ="1">
+<font size = 2>
+<A HREF="http://www.xs4all.nl/~vsim">A.A. van Zoelen</A> / 
+<A HREF="mailto:vsim@&#8230;">vsim@&#8230;</A> <br>
+<b>Updated: 15 Jan. 1998</b></font> <br>
+<p>
+
+</BLOCKQUOTE>
+
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

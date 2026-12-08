@@ -1,0 +1,400 @@
+<HTML><HEAD>
+<TITLE>The Rich Files:  Programing Hints & Tips</TITLE>
+</HEAD>
+<BODY BACKGROUND="Texture.gif" BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#0000EE" VLINK="#551A8B" ALINK="#FF0000">
+<CENTER><H1><IMG ALIGN=No SRC="RichFiles.gif" WIDTH=232 HEIGHT=166 ALT="The RichFiles"></H1></CENTER>
+<P>
+<CENTER><H2>TI-Calculator Hints & Tips</H2></CENTER>
+<P><HR><p>
+THIS PAGE WILL BE UPDATED... My priority are else where right now. Later I'll try to work on the TI-BASIC tutorials. I will have 1 of EVERY TI Graphing Calculator by then and can make a page specific to each calculator's abilities. The lessons will be similar, however, they will not go very far on the TI-80/81. The TI-82/83/86/92 will have extra graphics lessons and samples of uses. The TI-85 will have a less extensive graphics section due to fewer graphics commands. The 85 lessons may use some programs designed to replace the missing commands. I want to also explain how to use acceleration to improve game speed and quality without making the game actualy run faster.<p>
+These additions will arrive, but may take time...<p>
+<hr>
+<p>
+First, I have a few hints and tips for programming the TI calculators. I don't have references to all the calcs, but just imagine that whenever I say TI-85, I also mean TI-86, because the 86 has all the TI-85 basic commands and that whenever I say TI-82, I also mean TI-83, because the 83 has all the TI-82 basic commands. I may also add comments about specific calculators. I will say important things about the 80/81, but because they are so limited, I won't do much at all with those. My major goal is to talk about the 82 and up. I don't have the 92, so for now my tutorial will not have much on the TI-92, but I have an 82 and an 85. 83 and 86 users can follow the 82 and 85 instructions respectively. 
+<P>
+TI BASIC is a very flexible version of BASIC, when you look at it compared to normal BASIC. The only thing missing is the PEEK and POKE comands (82 doesn't support strings as well), which let BASIC directly control memory locations. I wish TI would have left this feature in, but adding it would leave a lot of people who just type text into their calc with some problems. Other than that loss, It is almost perfect!
+<P>
+I've spent 1 hour and 45 minutes on the first section. (I'll add to it more, but look at your manual and get ideas. This just scratches the surface. If you like, I'll send you the source BASIC for Stickfighters, Starfighters,pong or any of my other programs. These are complex programs that perform numerous commands and instructions. They are for the TI-82, but you can look at them for ideas because the two programming languages are so similar. I'm going to be porting some of these programs to the 85 and they should run on the 86 then, but it may take some time.
+<P>
+<HR>
+<P>
+<CENTER><H2>SECTION 1</H2><BR>
+<H4>Getting started, Input, Disp, Output, ClLCD or ClrHome, Getkey, If, Lbl and Goto, and the For Loop</H4></Center>
+<P>
+To start with, you should get used to a few basic commands and how to stop programs if you mess up.
+<P>
+Just hit ON to stop a program.
+<P>
+<code>Input (variable): </code> Allows you to type a value into a variable
+<P>
+<code>         PROGRAM:BASIC<br>
+         :Input A<p></code>
+
+         results in this screen where it asks you to type a number.<br>
+         you need to hit ENTER to continue:<p>
+
+<code>         BASIC<br>
+         ?6<br>
+                        Done<p></code>
+
+         Type A and it shows what you Typed<p>
+
+<code>         BASIC<br>
+         ?6<br>
+                        Done<br>
+         A<br>
+                           6<p><P></code>
+
+
+<code>Disp (value, var., or string):</code>  Puts a value, contents of a variable,
+     or a string onto the next line of the string. Adding comma to the
+     end and another variable will put them in line<p>
+       
+<code>        PROGRAM:BASIC<br>
+        :Input A<br>
+        :Disp A<P></code>
+
+        Results in (from last program)<P>
+
+<code>        BASIC<br>
+        ?6<br>
+                         6<br>
+                      Done<P><P></code>
+
+
+       
+<code>        BASIC<br>
+        :Input A<br>
+        :Disp "Score is:",A<P></code>
+
+        Results in (from last program)<P>
+
+<code>        BASIC<br>
+        ?6<br>
+        Score is:<br>
+                         6<br>
+                      Done<p></code>
+
+What if you want to clear the screen so that the input line disapears. Use the command <code>ClLCD</code> (spelled different on the 82, 83; <code>CLRHOME</code>). Add it in the program where you want to clear the screen.<P>
+
+       
+<code>        BASIC<br>
+        :Input A<br>
+        :ClLCD<br>
+        :Disp "Score is:",A<P></code>
+
+        Results in (from last program)<P>
+<code>        __________________<br>
+       |BASIC             |<br>
+       |?6_               |  (Cursor still flashing)<br>
+       |                  |<p>
+
+        __________________<br>
+       |Score is:         |<br>
+       |                 6|  (when you hit enter)<br>
+       |              Done|<P></code>
+
+What if you need to place text in an EXACT LOCATION, like if 6 has to be right behind the phrase "Score is:" Then use the Output command.<P>
+
+The screen is arranged like this:<P>
+
+<code>  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21<br>
+  _____________________________________________________________<br>
+1|                                                             |<br>
+2|                                                             |<br>
+3|                                                             |<br>
+4|         S  o  r  r  y     t  h  e     S  c  r  e  e  n      |<br>
+5|               l  o  o  k  s     t  o     W  i  d  e         |<br>
+6|                                                             |<br>
+7|                                                             |<br>
+8|_____________________________________________________________|<p></code>
+
+To draw that message, make the following program:<P>
+
+<code>PROGRAM:SORRY<br>
+:ClLCD<br>
+:Output(4,4,"Sorry the screen"<br>
+:Output(5,6,"looks too wide"<P></code>
+
+This program clears the screen and displays words right in the middle of the screen!!! You should notice too, that the word Done does not appear as in other programs. Whenever the Output command is used, there may be important data on the screen, so the calculator doesn't show done.<P>
+
+Now, to display that score:<P>
+
+<code>        PROGRAM:BASIC<br>
+        :Input A<br>
+        :ClLCD<br>
+        :Disp "Score is:"<br>
+        :Output(1,11,A<p></code>
+
+        Results in (from last program)<p>
+<code>        __________________<br>
+       |BASIC             |<br>
+       |?6_               |  (Cursor still flashing)<br>
+       |                  |<P>
+
+        __________________<br>
+       |Score is:  6      |  (when you hit enter)<br>
+       |_                 |  (note cursor under line you displayed)<br>
+       |                  |<P></code>
+
+Note: <code>Disp 6   Disp A   Disp "A=",A   Disp "A=",6 </code> are all valid forms.<P>
+
+Now you can display text and values and you can input values into variables. Many games need to know what key you press without stoping for you to press enter. The command you need to use is <code>getky</code>, but first you need to learn how to make simple loops.<P>
+
+The <code>Lbl</code> command lets you assign an 8 character name to a location of a program. Say you make a program that needs to loop back to the beggining. You would type <code>Lbl (label name)</code>. You can type any combination of 8 letters (upper or lower case) and numbers as long as it starts with an upper case letter. The <code>Goto</code> command is what jumps there.<P>
+
+for example:<P>
+
+<code>PROGRAM:GETKEY<br>
+:Lbl Loop<br>
+:Disp 6<br>
+:Goto Loop<P></code>
+
+This program displays 6 over and over again and it fills the screen and the lines move up to make room for new ones.<P>
+
+Now for getkey command<P>
+
+<code>PROGRAM:GETKEY<br>
+:Lbl Loop<br>
+:Disp getky<br>
+:Goto Loop<P></code>
+
+The program just shows line after line of 0s, but hit a key, a number will appear (and quickly dissapear). Each key has a separate number arranged in a grid like this:<P>
+
+<code>   11   12   13   14   15    (Graphing keys)<P>
+
+                    25<br>
+   21   22   23  24    26    (Arrow keys)<br>
+   31   32   33     34<br>
+   41   42   43   44   45<br>
+   51   52   53   54   55<br>
+   61   62   63   64   65<br>
+   71   72   73   74   75<br>
+   81   82   83   84   85<br>
+   91   92   93   94   95<br>
+   ON  102  103  104  105    (The ON key stops programs<br>
+                              and has no number)<P></code>
+
+If you like, try holding down the arrow keys or DEL. Those keys (but no others) repeat themselves. That's why you can hold down the delete or the arrow keys and the others just do one "press" at a time.<P>
+
+Now for actual use of the getkey command<P>
+
+You need to be able to store and test variables.<P>
+
+Use <code>STO></code> to put variables or values into other varables. It appears as an arrow on the screen.<P>
+
+You can't make very good games without being able to check variables. That is what the <code>If</code> command is for.<P>
+
+If can be used in three ways:<P>
+
+<code>:If A==6:(Command)<br>
+:(Command)<P>
+
+or <P>
+
+:If A==6<br>
+:(Command)<br>
+:(Command)<P></code>
+
+This simply carries out the command dirrectly after if the statement is true and skips to the next command if it is false.<P>
+
+<code>If A==6:Then<br>
+(Commands)<br>
+(Commands)<br>
+(Commands)<br>
+(Commands)<br>
+End<br>
+(Command)<P></code>
+
+This simply carries out the commands up to the next "End" if the statement is true and skips to the command after "End" if it is false.<P>
+
+<code>If A==6:Then<br>
+(Commands)<br>
+(Commands)<br>
+Else<br>
+(Commands)<br>
+(Commands)<br>
+End<br>
+(Command)<P></code>
+
+This carries out the commands up to the "Else" and skips to the command after "End" if the statement is true, but if it is false, it carries out the commands between "Else" and "End" and it skips to the command after "End" when done.<P>
+
+You can use:<P>
+
+<code>A==6   Equal to (Yes yo need two equal signs)<br>
+A<6    Less than<br>
+A>6    Greater than<br>
+A=<6   Equal to or Less Than<br>
+A>=6   Equal to or Greater Than<br>
+A<>6   Not Equal to (equal sign with the slash through it)<P></code>
+
+
+<code>PROGRAM:GETKEY<br>
+:Lbl Loop<br>
+:getky->Key   (arrow is the Store (STO>) key over the on key)<br>
+:If Key<>0    (not equal to)<br>
+:Disp Key<br>
+:Goto Loop<P></code>
+
+Now, the program appears to do nothing, but hit a key and you'll see the keys getkey code appear, and stay!<P>
+
+Now lets make it show only one code at a time AND clear the screen.<P>
+
+<code>PROGRAM:GETKEY<br>
+:Lbl Loop<br>
+:getky->Key<br>
+:If Key<>0:Then<br>
+:ClLCD<br>
+:Disp Key<br>
+:End<br>
+:Goto Loop<P></code>
+
+Would you rather have it appear in the center of the screen?<P>
+
+<code>PROGRAM:GETKEY<br>
+:Lbl Loop<br>
+:getky->Key<br>
+:If Key<>0:Then<br>
+:ClLCD<br>
+:Output(4,10,Key<br>
+:End<br>
+:Goto Loop<P></code>
+
+It doesn't want to show anything when you start up, so lets put up a message that goes away after you hit a key.<P>
+
+<code>PROGRAM:GETKEY<br>
+:Disp "","","","  Hit any key to see"      (the empty quotes <br>
+:Disp "   it's getkey code"                move the text down)<br>
+:Lbl Loop<br>
+:getky->Key<br>
+:If Key<>0:Then<br>
+:ClLCD<br>
+:Disp Key<br>
+:End<br>
+:Goto Loop<P></code>
+
+How about if you make "ENTER" quit the program<P>
+
+<code>PROGRAM:GETKEY<br>
+:Disp "","","","  Hit any key to see"      (the empty quotes <br>
+:Disp "   it's getkey code"                move the text down)<br>
+:Disp "","  Hit ENTER to quit"<br>
+:Lbl Loop<br>
+:getky->Key<br>
+:If Key==105:Then<br>
+:ClLCD<br>
+:Stop<br>
+:Else<br>
+:If Key<>0:Then<br>
+:ClLCD<br>
+:Disp Key<br>
+:End<br>
+:End<br>
+:Goto Loop<P></code>
+
+Do you want to keep the Done from appearing?<br>
+Add:<P>
+
+<code>Output(2,1," " after the ClLCD but before the Stop command.<P> </code>
+
+Remember how the output command keeps the Done from showing? You actualy put a space into a place on the screen where there is already an invisible space. That remains invisible, but still tricks the calculator into thinking it's got something on the screen.<P>
+
+What if you want to make a loop that loops a specific number of times or adds or subtracts a value from a variable each time it goes throught the loop.
+<hr>
+<P>
+<CENTER><H2>SECTION 2</H2><BR>
+<H4>Line, Text, Point on/off/chg, Pixel on/off/change, Tips on graphics.</H4></Center>
+I think that the TI-82 and the TI-83 are really good calculators for the average student who can't afford a TI-92 or who simply don't want to spend the extra money. Along with being affordable, and with their ease of use and features, the 82 and 83 both have some very decent graphics commands. They both have the <CODE><B>Text(Vert,Horz, {Var or "String"} )</B></CODE> command. This command draws text or the contents of a variable directly onto the graphics screen. The <CODE><B>Line(X1,Y1,X2,Y2[,Draw])</B></CODE> command, unlike the TI-80, 81, and 85, has the option to erase all pixels allong a line rather than turn them on. You simply add ",0" to the end of the command to erase the line (",1" draws the line, but is implied, so you don't ever need to type it in. When a variable determines if the line is drawn or erased, you simply put 1 into it to draw and 0 into it to erase. The TI-92 also has a feature that will inverse each pixel along a line when ",-1" is typed after the line command.). The 82 and 83 both have some "nifty" <CODE><B>Pxl {On/Off/Chg} (Vert,Horz)</B></CODE> commands. They map dirrectly to the pixels of the screen, regardless of what the window is set to (the <CODE><B>Text(Vert,Horz,Var or "String")</B></CODE> command also maps directly to the screen in the same manner). These are useful for drawing progress bars or anything else that needs to always remain in the same place when the window settings need to be changed. The <CODE><B>PxlTest(Vert,Horz)</B></CODE> command allows you to test if a pixel is on or off. This too is also very helpfull with advanced graphics programing. I am good at programming these calculators. I have made and helped to make many games (including <B>scaled down</B> versions of games like Mortal Kombat and Doom). The TI-85, unfortunately, doesn't have these marvelous commands. With the 85, you must turn off pixels one by one using the <CODE><B>PtOff(Horz,Vert)</B></CODE> command. This is slow and difficult if the line is a diagonal one. As for the <CODE><B>Pxl {On/Off/Chg} (Vert,Horz)</B></CODE> commands, You can achive them by using this formula (TI-85 version):  <CODE><B>Pt {On/Off/Chg} (X((xMax-xMin)/126),Y((yMax-yMin)/62))</B></CODE> (replace 126 with 94 for the TI-81 and for the TI-80, replace 126 with 64 and 62 with 48). The text command is also not on the 85. I have created a program that draws the text manualy. It is slow, but it works. The program takes around 6K and is easy to use. Just type <CODE># -> texx <B>:</B> # -> texy <B>:</B> {"String" or StringVar} -> text <B>:</B> GTEXT</CODE> into the home screen or into a program and it will draw the text in the text variable at the location determined by the contents of variables texx and texy. As for the PxlTest command, there is, unfortunately, no way that I know of to test if a pixel is on or off without using assembly language.
+<P><HR SIZE=4><P>
+<A NAME="AL"></A>Assembly language (which I, unfortunately, don't know how to use to make programs right now), is the most efficient, the most versatile, and the fastest way to run programs on any machine. It may be difficult to program with it if you don't know much about it, but when you see what you can do with it, I think you may take lessons soon! You can create <B>fluid</B>, <B>grayscale</B> images on the screen. You can create fluid animation, just like portable game systems (what do you think those game boy cartriges use as their programming language)! You can control every aspect of your calculator and even add to its functionality! I have even heard of a project ( being done by <B>Mel Tsai</B>)  that is underway to create a device that can plug into a TI-85 or a TI-92 link port that gives it 512K or even a full <B>1024K</B>-<B>ONE MEGABYTE</B>-of external memory. It is a memory chip with a serial interface. It opperates as if you had a hard drive or a tape drive connected (it <B>doesn't actualy add memory</B>. It just provides a place to store memory like a disk or hard drive, just so that's clear. A lot of people thought that it was an actual memory expansion). This device is nice for TI-BASIC programs because you can store them on it and copy them to the calculator when you need them, but assembly language has an advantage with devices such as these! Remember the phrase "control every aspect of your calculator"? You can also control the link port. This means that the device could posibly access data files no larger than the free memory of the calculator, but if you have 10 files, then your program could be over 200K in total size (it isn't quite like virtual memory though. It is more like using a lot of data files on a hard drive and accessing them one at a time)! Virtual memory is a way to use a storage device as temporary memory for programs to run. The assembly language program can access the link port and read specific blocks of the extender's memory! This means you could have hundreds of kilobytes of stuff like graphics and data files. The assembly language can read these files without having to copy the actual file! If you are interested in assembly language, and you think you have the skills to learn it, go for it! It's an excelent programing tool. 
+<P><HR><P>
+<center>
+<a href="TITopics.html" target="Main">Return to the TI Graphicg Calculator Page</a>
+<P><HR><P>
+<TABLE BORDER=6 CELLSPACING=2 CELLPADDING=4>
+<TR ALIGN=Center VALIGN=Middle>
+	<TD><A HREF=mailto:richfiles@&#8230;><I>E-Mail me at:  richfiles@&#8230;</I></A>
+	<TD><a href="RichNews.html" target="Main">The Richfiles News Page</a>
+<TR ALIGN=Center VALIGN=Middle>
+	<TD><a href="WebLinks.html" target="Main">The Richfiles Links Page</a>
+	<TD><a href="RichInfo.html" target="Main">The "About Me" Page</a>
+<TR ALIGN=Center VALIGN=Middle>
+	<TD><a href="RobotTopics.html" target="Main">The Richfiles Robotics Page</a>
+	<TD><a href="TITopics.html" target="Main">The Richfiles TI Graphing Calculator Page</a>
+<TR ALIGN=Center VALIGN=Middle>
+	<TD><a href="ModelTopics.html" target="Main">The Richfiles Model Building Page</a>
+	<TD><a href="MiscTopics.html" target="Main">The Richfiles "Misc" Page</a>
+</TABLE><p>
+<a href="index.html" target="_top">
+Choose Frames or No Frames?</a><p>
+
+<!-- BEGIN LINKEXCHANGE CODE -->
+  <a href="http://ad.linkexchange.com/1/X456483/gotoad.map"
+  target="_top">
+  <img width=440 height=40 border=1 ismap alt="LinkExchange"
+  src="http://ad.linkexchange.com/1/X456483/logoshowad?free"></a>
+  <br>
+  <table width=440 border=0><tr>
+  <td align=left>
+<font size=1><a href="http://www.linkexchange.com/"
+  target="_top">
+  LinkExchange Member</a></font></td>
+  <td align=center>
+<font size=1><a href="http://www.xoom.com/"
+  target="_top">
+  Free Home Pages at XOOM</a></font></td>
+<td align=right>
+  <font size=1><a href="http://www.geocities.com/" target="_top">
+  Free Home Pages at GeoCities</a></font></td></tr></table><br>
+  <!-- END LINKEXCHANGE CODE -->
+
+<TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0>
+<TR>
+<TD>
+  <!-- START AMAZON CODE -->
+<FORM METHOD="get" ACTION="http://www.amazon.com/exec/obidos/external-search">
+<TABLE BORDER="1" CELLPADDING="0" cellspacing="0" align="center">
+<TR>
+<TD BGCOLOR="#FFFFFF" align="center" valign="middle">
+<font face="verdana,arial,helvetica" size="-1">&nbsp;<b>Search:</b></font>
+<SELECT NAME="mode">
+<OPTION VALUE="books">Books
+<OPTION VALUE="music">Popular Music
+<OPTION VALUE="classical-music">Classical Music
+<OPTION VALUE="video">Video
+</SELECT>
+</TD>
+<TD ROWSPAN="2" VALIGN="middle" ALIGN="center" BGCOLOR="#ffffff">
+Enter keywords...<br>
+<INPUT TYPE="text" NAME="keyword" SIZE=20 VALUE="">
+<INPUT TYPE=hidden NAME=tag VALUE=therichfiles0e><br>
+<INPUT TYPE="submit" BORDER=0 VALUE="Search" NAME="Search">
+</TD>
+</TR>
+<TR>
+<TD VALIGN="top" ALIGN="center" BGCOLOR="#000000">
+<A HREF="http://www.amazon.com/exec/obidos/redirect-home/therichfiles0e">
+<IMG width=125 height=25 SRC="logo.gif" BORDER="0" VSPACE="0" ALT="Amazon.com logo"></A>
+</TD>
+</TR>
+</TABLE>
+</FORM>
+  <!-- END AMAZON CODE -->
+<TD>
+<!-- BEGIN ALLADVANTAGE CODE -->
+<a href="http://www.alladvantage.com/go.asp?refid=ATL-147">
+<img src="alladvantage.gif" border=0 alt="Join AllAdvantage.com">
+</a><br>
+  <!-- END ALLADVANTAGE CODE -->
+</TABLE>
+Get PAID to use the internet! Avaliable for Windows. (I HAVE the Macintosh beta version NOW!)<br>
+Start earning $12.50 a month, and build it up to larger amounts. I pay my internet bill with it!
+
+</center><p>
+The Richfiles is copyright © 1996-2000. All Rights Reserved.
+<P><HR><P>
+<A HREF="http://www.apple.com"><IMG SRC="macmade.gif" ALT="Made With Macintosh"></A>
+</BODY>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

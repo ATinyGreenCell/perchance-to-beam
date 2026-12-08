@@ -1,0 +1,205 @@
+<HTML>
+<HEAD>
+<TITLE>Basic BEAM Robotics/Microcore FAQ</TITLE>
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" >
+
+<P><Center><IMG SRC="title13.gif"></Center></P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+<P><Center><IMG SRC="munch.gif"></Center></P>
+<Center><H6>Sometimes I get so hungry even my robots look like food.</H6></Center>
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:What is a Neuron?</P>
+
+<P><B>A</B>:A neuron is simply another word for a PDC (pulse delay circuit) that is used in a nervous net to control something. PDC's are fully described (in detail...) in the <A HREF="http://www.golden.net/~amiller/patent.html" TARGET="_top">Patent</A>.</P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:What is the difference between a nervous neuron and a neural neuron?</P>
+
+<P><B>A</B>:Quoting one of John A. deVries II's letters :</P>
+
+<P>"The most excruciatingly simple answer is this: a neural net neuron is
+exactly like a nervous net neuron except that the capacitor and the
+resistor on the front end are swapped.</P>
+
+<P>The capacitor which 'normally' performs differentiation performs
+integration instead.  Given some known voltage at the input to the
+resistor, the resistor-capacitor combination works according to the V is
+proportional to 1-exp(-t/rc) rule where t is time and rc are the
+corresponding values of the resistor and the capacitor.  Or something like
+that.</P>
+
+<P>All-in-all, the neural net neuron is a fairly neat dual of the nervous net
+neuron.  Same hardware, just arranged differently."</P>
+
+<P>As far as I know, both the inputs and outputs of neural neurons can be linked to more than one neuron. For example, you could have three inputs (a nervous neuron, and two neural neurons), and 3 outputs (same) all attached to one neuron. Keep in mind: I have not yet experimented with neural neurons that much. Use this info at your own risk. If you know I am wrong, <A HREF="mailto:imivar@&#8230;">email me</A>. </P>
+
+<Center><P><B>Here's the Schematic:</B></P></Center>
+
+<Center><P><IMG SRC="anat2.gif"></P></Center>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:How many neurons does the standard microcore have?</P>
+
+<P><B>A</B>: 23. Actually it really depends on what kind of robot you are using. The solarengine is a version of a microcore (monocore, 1 neuron). Photovores usually are two neuron robots. Walkers usually have two because most walkers have four legs, and the 4 neuron microcore will power a 4 legged walker with reasonable efficiency and simplicity. As you can see, there is no "standard" number of neurons in a particular robot. </P>
+
+<P><Center><P><IMG SRC="sb10-1.gif"></P></Center></P>
+
+<P><B>Q</B>:Who invented the microcore?</P>
+
+<P><B>A</B>:The amazing roboticist <A HREF="mailto:mwtilden@&#8230;">Mark W. Tilden</A>. Nuff said.</P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:What are it's advantages over computer control?</P>
+
+<P><B>A</B>:Quoting a section of Mark Tilden's <A HREF="http://www.golden.net/~amiller/patent.html" TARGET="_top">Patent</A>:</P>
+
+<P>"The advantages of this design are numerous. The pulse delay circuit is very inexpensive, to the extent that a fully autonomous four legged walking device incorporating the present invention can cost less than one hundred dollars to build, and all components are presently available "off the shelf". Power requirements are very small. The control circuits simplify mechanical process controls to mere pulse trains, requiring no microprocessor, so that if a microprocessor is utilized it can be virtually entirely dedicated to task planning and information retrieval. The process controllers are self-stabilizing, and since each limb is essentially autonomous it is unnecessary to hardwire all actuators and sensors to the central torso; moreover, if a limb is damaged or malfunctions it can be removed from the sequence automatically, without affecting the central sequencing processes or the operation of any other limb." </P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:What is saturation?</P>
+
+<P><B>A</B>:Saturation is the maximum number of pulses that can fit in a neural net. This is NOT the number of neurons in a net, but half of the number of neurons in the net, rounded down. A 4 neuron net would have 2 pulses at saturation,  a 7 neuron net would have 3 pulses, a 25 neuron net would have 12 pulses, and so on. The size of the net will also dictate what kind of patterns of pulses will go through a net. A 6 neuron core 
+has a couple of different process patterns: </P>
+
+101010(saturation, 3 pulses)<BR>
+101000(two processes)<BR>
+100100(two processes)<BR>
+100000(1 process)<BR>
+000000 (nothing,off,null,etc.)<BR>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:How do I change the length of a pulse? </P>
+<P><B>A</B>:There are a couple of different ways of changing the length of a pulse. One way to change the length of a pulse is to change the values of the resistor and capacitor that determine the time delay. Making the resistor bigger increases the time length by charging the capacitor slower, and making the resistor smaller makes the capacitor charge faster, decreasing the time length. There is no need to alter both the capacitor's value and the resistors value though. Most people keep their capacitors at a constant value, and change the value of the resistor.</P>
+
+<P>Another way to change the time delay is to attach tactile sensors to the neurons that you want to slow down, and have it change the length of the pulse when it is triggered. This is great for making your robot adaptable to surrounding terrain.   </P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:Where do I attach tactile sensors and such to a neuron?</P>
+
+<P><B>A</B>:All tactile sensors should be attached directly to the inverter, and should be put through a resistor and attached to ground (to shorten the length of the pulse the tactile sensor is attached to), or to +vcc (to increase the length of the pulse the tactile sensor is connected to.) A sample neuron with a tactile sensor:
+</P>
+<P><IMG SRC="tactile.gif"></P>
+
+The first method is for changing the length of a pulse only slightly, and it is simpler to use. The second method has an extra capacitor and resistor, with the additional resistive capacitive circuit adding an extra boost to the length of the pulse. Switch the polarites of the capacitor and momentary switch to make the processes go faster through that neuron.
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:How do I limit the amount of pulses a microcore starts up with? </P>
+<P><B>A</B>: Couple of ways:</P>
+
+<P>Have the Microcore designed to startup with no pulses in the loop, and then introduce pulses. I don't know how you exactly get this to happen, but it is possible. You might want to experiment a bit before trying this option.</P>
+
+<P>Have a neural neuron kill pulses as it starts up. This is very useful in limiting the number of pulses to one when starting up. An example of such a circuit might look like this:</P>
+
+<P><IMG SRC="autopnc.gif" ALT="AutoPNC!" ALIGN=LEFT></P>
+
+<B>R1-</B>Resistor. The standard 1 megaohm works great.<BR>
+<B>C1-</B>Capacitor. 2.2uF (NOT .22uF)<BR>
+<B>D1-</B>Diode. General purpose.<BR>
+<B>U1-</B>Inverter. Use one of the extra inverters from your microcore.<BR>
+
+<B><P>Theory of operation: </P></B>
+1. On startup, the Auto-PNC's capacitor starts charging. Pin 19 is the enable/disable pin on a 74ALS245 (see <A HREF="http://www.golden.net/~amiller/" TARGET="_top">Miller's page</A>) and it shuts off the motors when the Auto-PNC kicks in.<BR>
+2. Since the capacitor is bigger relative to the other neurons, it charges very slowly, and holds the neuron that it is connected to HIGH.<BR>
+3. The other pulses in the loop are absorbed into the pulse held HIGH by the Auto-PNC. <BR>
+4. The pulse is released when the Auto-PNC switches to LOW. <BR>
+5. The Auto-PNC appears to disconnect from the circuit, thanks to D1.<BR>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:How do you amplify the current from a microcore to power a motor?</P>
+
+<P><B>A</B>:<A HREF="http://www.golden.net/~amiller/" TARGET="_top">Andrew Miller's page</A> has a good description of how to use a 74ALS245 to amplify the power from a microcore. It's one of the best for plain simplicity.  Another possibility is to use some transistors in a darlington pair configuration, or Mark Tilden's H-Bridge (look at the BEAM Tek FAQ). </P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:How much current does a microcore take? Voltage?</P>
+
+<P><B>A</B>:Not much. If you get rid of the LED's attached to the motor, it takes even less. I once powered the microcore (with LEDs)  with a mere 2 mA. I would guess less than 1mA without any LEDs , but I am really speculating. Most microcores are happy at about 3-10 volts, though they may be coaxed to run at different voltages. Make sure you power supply has no ripple in voltage, it tends to mess up the microcore.</P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:How would a solar walker work?  Would I just use a solar engine with a large
+capacitor to power the microcore?</P>
+
+<P><B>A</B>: Quoting one of Dave Hrynkiw's letters:</P>
+<P>"Didn't need the solarengine in this application, as a schmitt trigger acts
+enough like a SE to do the same job. Use a standard inverter oscillator
+(uses 2 gates, 2 caps and 3 resistors, I think) to enable/disable the motor
+driver (octal bus) 245 chip. When disabled, you're simply powering the
+uCore, which takes VERY little power to run, especially when no LED's are
+being lit. So put the solarcell and cap in parallel, use them as Vcc and
+Gnd, then simply "enable" the 245 when you want it to walk, or "disable" to
+charge."</P>
+
+<Center><P><IMG SRC="sb10-1.gif"></P></Center>
+
+<P><B>Q</B>:How do you make a walker phototropic?</P>
+
+<P><B>A</B>:Quoting one of John A. deVries II's letters (again) :</P>
+<I><P>(start quote)</P></I>
+<P>**Could you make a solar powered walking robot phototropic by adding some<BR>
+**photoresistors or small solar cells to the front of the robot, and then<BR>
+**connecting them to the microcore somehow?</P>
+<BR>
+<P>*   Yes.  I would say that is a perfect description of<BR>
+*how to add eyes to the microcore</P>
+<P>*-Richard</P>
+
+<P>Well, yes, but... one has their choice of two basic principles: resistive
+and photovoltaic.  If you remember the diagram for a nervous neuron, there
+is an input capacitor and a resistor tied (nominally) to ground.  I say
+(nominally) because it is possible to tie it to Vcc, or even have two
+resistors with the actual input to the gate (i.e. just AFTER the capacitor)
+be the center of a voltage divider.</P>
+
+<P>So: what can you do?  If you were, for example, thinking of using an IR
+detector or a cadmium-sulfide cell, you could put that in parallel to the
+normal resistor, in series with it, or even connect it to Vcc.  If your
+sensor ends up lowering the resistance to ground, then processes going
+through the neuron do so with less delay (and possibly shorter
+pulse-width.)  Fortunately, the contrary is true (more resistance -> longer
+delay.)  Connecting it to Vcc has other effects that you'd basically have
+to work out (no light, some light, awful dam bright in here.)  If you have
+with a resistance to Vcc that is pretty much the same as the resistance to
+ground, you end up with what Tilden calls a latch - if a process comes in,
+it potentially changes the output of the neuron and then the neuron stays
+in that state.... well, forever (or until your sensor changes or the
+battery dies or suchlike.)</P>
+
+<P>As far as photovoltaic sensors are concerned, well, they are obviously not
+just resistors.  To be truthful, I've only thought about their electronics
+a little bit.</P>
+
+<P>Now, the really cool part is this: say you've put two photoresistors onto
+your microcore on the "front" two nervous neurons.  Just what, exactly,
+happens then?  It may seem that it would be as easy as "well this process
+ought to be shorter so this leg doesn't swing as far and the opposite side
+does so it turns toward the nervous neuron that has the sensor with the
+light," but it is much more complicated than that.  The controls are not
+obvious, they get you into complexity and chaos theory and I'm certainly
+not capable of discussing that subject...</P>
+
+<P>Zoz</P>
+
+<I><P>(end quote)</P></I>
+
+<Center><H6>Copyright Ivar Thorson 1997</H6></Center>
+
+<Noscript>
+<Noscripts>
+</BODY>
+<Noscript>
+<Noscripts>
+</HTML>
+
+<!-- Perchance To BEAM, 2026-12-02: in this copy each email address is shortened to the name before the @. Otherwise it is the page exactly as the Wayback Machine captured it. -->

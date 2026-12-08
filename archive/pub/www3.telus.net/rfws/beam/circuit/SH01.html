@@ -1,0 +1,208 @@
+<HTML>
+<HEAD>
+ <TITLE>Circuit - ShyHead I.</TITLE>
+ <META NAME="Author" CONTENT="Bruce N Robinson">
+ <META NAME="Robots" CONTENT="noindex, nofollow">
+ <META NAME="descriptions" CONTENT="The first of several BEAM Head circuits that track
+             light but turn away if the light gets too bright.">
+</HEAD>
+
+<BODY BGCOLOR="ffffff">
+<TABLE BORDER=0 CELLPADDING=2 CELLSPACING=0 WIDTH="100%">
+ <TR ALIGN="center">
+  <!------------ This is the site directory column on the left of the screen ------------>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%"></TD>
+  <!--------------------------- This is the body of the page ---------------------------->
+  <TD ALIGN="left" VALIGN="top" WIDTH="94%">
+   <!-------------------------- Page title (eventually a logo) -------------------------->
+   <H2 ALIGN="center">ShyHead I</H2>
+
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="m_circuit.html">Circuits</A>]
+    &nbsp; &nbsp; &nbsp; &nbsp;
+    [<A HREF="SH00.html">Main</A>]
+    [Head I]
+    [<A HREF="SH02.html">Head II</A>]
+    [<A HREF="SH03.html">Head III</A>]
+    [<A HREF="SH05.html">Follow</A>]
+   </DIV>
+   <HR>
+   <!-------------------------------------- Text ---------------------------------------->
+   <P>
+   <H3>Introduction</H3>
+
+   The first ShyHead circuit is a simple adaptation of Wilf Rigter's PowerSmart Head 
+   (PSH). It is nothing more than a straightforward assembly of a few circuit elements. 
+   One complete PSH circuit is used to turn the head. Half of a second PSH measures 
+   the overall light level. The "half-head" circuit switches the main head circuit 
+   from light-seeking to light-avoiding when the light intensity becomes too great. 
+   The main drawback to this design is that it requires a third photocell to measure 
+   the overall light level. On the other hand it fits onto a single 74AC240 chip and 
+   can drive a low current (15-25 mA) motor directly.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="shhd_x_01-01.gif" ALIGN="center" WIDTH="450" HEIGHT="360" BORDER="1"
+         HSPACE="10" ALT="ShyHead I -- based on the PowerSmart Head.">
+
+     <BR CLEAR="left">
+     </DIV>
+   <P>
+
+   The top half of the diagram is a complete PowerSmart head circuit which is wired to  
+   exhibit light-seeking behaviour. The only thing unusual about this circuit is the 
+   way the photocells are connected. Instead of being inserted between the Vcc and 
+   GND lines they are connected to the input and output of an inverter which is 
+   controlled by the "half-head". The resistors labelled R1 are optional -- they limit 
+   current draw when the head is in very bright light.
+   <P>
+   The bottom half of the circuit consists of 1/2 of a PowerSmart head (left two 
+   inverters) and a simple Nu neuron / inverter pair (right two inverters). One of the 
+   photocells has been replaced by trim-pot R2 which is used to set the threshold for
+   "too bright". This resistor must be selected to match the photocell used in the circuit.
+   <P>
+   Under "normal" conditions the photocell labelled "Bright" has a higher resistance than 
+   the trimpot. This forces the signal at pin 17 to be high which has the following effect.
+   <UL>
+    <LI>Pin 17 > Vcc/2, or "High enough".
+    <LI>Pin 3 & Pin 15 = Low.
+    <LI>Pin 5 = High.
+    <LI>Diode D1 blocks the high signal so the left part of the circuit is isolated 
+        from the right part.
+    <LI>Pin 11 is pulled High through resistor R3.
+    <LI>Pin 9 & Pin 13 = Low.
+    <LI>Pin 7 = High.
+    <LI>This arrangement causes the Left photocell to be on the High side (Vcc) and the 
+        Right photocell to be on the Low side (GND).
+    <LI>The motor is connected to make the head photophilic, or "light loving".
+   </UL>
+   <P>
+   "Bright" conditions occur when the photocell resistance is less than or equal to the 
+   reference resistance. When the resistances are equal, the "half head" begins to 
+   oscillate. This sets off the following sequence of events.
+   <UL>
+    <LI>Pin 17 Oscillates between High and Low.
+    <LI>Pin 3 & 15 Oscillate.
+    <LI>Pin 5 Oscillates.
+    <LI>On each Low pulse from Pin 5, the voltage level at Pin 11 gets pulled Low. The 
+        High pulses at Pin 5 are too short for resistor R3 to pull the voltage 
+        back up to High.
+    <LI>Pin 9 & Pin 13 = High.
+    <LI>Pin 7 = Low.
+    <LI>This arrangement reverses the voltage levels in the main (upper) circuit.
+    <LI>The motor is connected to make the head photophobic, or "light fearing".
+   </UL>
+   <P>
+   When the light is even brighter, the oscillations stop and all the pin voltages become 
+   the opposite of those in the "normal" case, so the head remains photophobic.
+   <P>
+   When the head turns away from a bright light, it is no longer "seeing" bright light, 
+   so it will try to return to normal operation. However, there is a short delay while 
+   the voltage at Pin 11 gets pulled high again. Once this happens the head will begin 
+   to turn toward the light; but as soon as it "sees" light that is too bright 
+   it will once again turn away. Thus you will get the impression that the head is 
+   "peeking" to see if the bright light is gone. To change this delay, adjust the values 
+   of R3 and/or C3. The delay is approximately equal (in seconds) to R3 x C3. The values 
+   shown on the diagram give a 2 second delay which is just right for my test motor.
+   <P>
+   The circuit is very touchy when it comes to adjusting the threshold at which light is 
+   considered "too bright". I ended up adding a resistor in series with the Bright LDR and
+   then fiddling endlessly with the trimpot. I strongly recommend that you put a piece of 
+   black electrical tape over the Bright LDR while you test and debug the main PSH circuit. 
+   You will probably need to shield all the LDRs from overhead light and the Left and Right 
+   LDRs should <EM>not</EM> be parallel to each other -- angle them about 30 degrees away 
+   from the centerline. Ideally the LDRs should be grouped in a small cluster.
+
+   <P>
+   <H3>Improvements and variations</H3>
+
+   Good head circuits have a "dead band". When the light level on both sensors is 
+   <EM>almost</EM> the same the head stops moving. Without this dead band the head 
+   would be constantly shifting with every minor change in the light. It would likely 
+   overshoot the exact balance point each time it moved and never be able to "lock on".
+   This causes a problem when the resistors R1 are present. When the light is very 
+   bright, the sensor resistance is so low that the R1 resistors control the balance 
+   at the midpoint of the sensor circuit. This causes the head to park itself in 
+   the dead band and upsets the whole concept of making the head photophobic in 
+   bright light. When the half-head triggers the main 
+   circuit will likely be in its dead band so it won't attempt to move. The following 
+   improvement on ShyHead I will help to alleviate the problem.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="shhd_x_01-02.gif" ALIGN="center" WIDTH="450" HEIGHT="360" BORDER="1"
+         HSPACE="10" ALT="ShyHead I -- revision 1.">
+
+     <BR CLEAR="left">
+     </DIV>
+   <P>
+
+   In this circuit a pair of diodes have been placed in series with the two R1 resistors.
+   A second, much smaller set of resistors (R4) have been added  in parallel with R1, but 
+   with diodes facing in the other direction. In normal operation, the R1 resistors limit 
+   the current through the sensors, reducing power consumption. When bright light causes 
+   the main circuit to become photophobic the smaller R4 resistors are switched into 
+   the circuit. This makes the sensors more sensitive to small variations in light level, 
+   at the cost of higher power consumption. However, shying away from bright light is not 
+   the normal state of affairs, so the brief power "surge" (perhaps 5 or 6 milliamps) is 
+   acceptable.
+   <P>
+   Finally, Ori has suggested a dual version of ShyHead 1 for a 2 DOF head. In this 
+   version I've shown the 3 enable lines separately. For more complex designs it may 
+   be advantageous to disable one or more of the head circuits at one time or another.
+
+   <P>
+     <DIV ALIGN="center">
+     <IMG SRC="shhd_x_01-03.gif" ALIGN="center" WIDTH="450" HEIGHT="500" BORDER="1"
+         HSPACE="10" ALT="Dual ShyHead I -- based on the PowerSmart Head.">
+
+     <BR CLEAR="left">
+     </DIV>
+
+   <P>
+   This is the first version of ShyHead and it has some obvious shortcomings. Nonetheless, 
+   it requires just one IC and a couple of dozen simple components and it produces 
+   interesting behaviour. The PowerSmart Head is a proven design with an excellent track 
+   record. Getting the right balance on the "bright detect" portion of the circuit is 
+   the most difficult part.
+
+   <P>
+   <H3>Next</H3>
+
+   I don't like the idea of a third sensor and one of my experimental non-head designs 
+   happens to deal with that. It was easily adaptable to a head configuration, so
+   have a look at <A HREF="SH02.html">ShyHead II</A> for a completely new and different 
+   head circuit.
+   <P>
+   <!--------------------------------- Navigation links --------------------------------->
+   <HR>
+   <DIV ALIGN="center">
+    [<A HREF="../index.html">Home</A>]
+    [<A HREF="m_circuit.html">Circuits</A>]
+    &nbsp; &nbsp; &nbsp; &nbsp;
+    [<A HREF="SH00.html">Main</A>]
+    [Head I]
+    [<A HREF="SH02.html">Head II</A>]
+    [<A HREF="SH03.html">Head III</A>]
+    [<A HREF="SH05.html">Follow</A>]
+   </DIV>
+   <HR>
+   <!------------------------- Copyright notice & last updated -------------------------->
+   <TABLE WIDTH="100%">
+    <TR>
+     <TD ALIGN="left" WIDTH="50%"><SMALL>
+        <A HREF="anr_copyright.html">Copyright</A> &copy; 2001 Bruce N. Robinson.</SMALL>
+     </TD>
+     <TD ALIGN="right" WIDTH="50%"><SMALL>Last updated 2001-11-18.</SMALL></TD>
+    </TR>
+   </TABLE>
+   <!--------------------------- Insert the right blank column --------------------------->
+  </TD>
+  <TD ALIGN="left" VALIGN="top" WIDTH="3%">
+ </TR>
+</TABLE>
+</BODY>
+</HTML>
